@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_strategy as B  # noqa: E402 — адрес входа (entry_href), сетка и деления ползунка
 import partners_check as PC  # noqa: E402 — серверы сайта и поддомена, запуск браузера, сбор ошибок
-from api_stub import ApiStub  # noqa: E402 — заглушка продукта
+from api_stub import ApiStub, demo_partners  # noqa: E402 — заглушка продукта и её профили обоих видов (FR-SITE160)
 
 PROBES = (5, 50, 150)
 PERIODS = ("month", "year")
@@ -42,8 +42,19 @@ PRODUCT_PAGE = """<!doctype html><meta charset="utf-8"><title>strategy.andre.tec
 
 
 def expected(pkg, n, period, lang, ref=""):
-    """Адрес кнопки пакета до 250 сотрудников (FR-SITE140, FR-SITE141): тот же, что собирают главная, assets/strategy.js и сборщик."""
+    """Адрес кнопки пакета лендинга ИИ-стратегии до 250 сотрудников (FR-SITE140, FR-SITE141): тот же, что собирают assets/strategy.js и сборщик."""
     return B.entry_href(pkg, n, period, lang) + ref
+
+
+# FR-SITE155: главная (цены v4) — позиция → пакет продукта в контракте входа (Andre AI, §1); размера команды и периода в адресе нет
+HOME_POSITIONS = ("interview", "review", "neuronium", "starter")
+HOME_PKG = {"interview": "strategy", "review": "transformation", "neuronium": "platform", "starter": "transformation"}
+QUOTE_SOURCE = "Pricing: quote (bootcamp, custom work)"
+
+
+def home_expected(key, lang, ref=""):
+    """Адрес кнопки позиции главной: strategy.andre.technology/?pkg=<пакет продукта>&lang=<язык>[&promo=…&partner=…]."""
+    return "%s?pkg=%s&lang=%s%s" % (PRODUCT, HOME_PKG[key], lang, ref)
 
 
 def lead_source(n, period, pkg):
@@ -114,18 +125,16 @@ def open_home(pg, base, lang="ru", query=""):
     pg.wait_for_function("document.querySelector('#pricing').classList.contains('on') && /pkg=/.test(document.querySelector('#pkgs .t-go').getAttribute('href') || '')")
 
 
-def home_set(pg, n=None, period=None):
-    if period:
-        pg.click("#period [data-period=%s]" % period)
-    if n is not None:
-        pg.evaluate("i => { const r = document.querySelector('#emp-n'); r.value = i; r.dispatchEvent(new Event('input', { bubbles: true })); }",
-                    B.EMP_STOPS.index(n))
-
-
 def home_links(pg):
-    """{пакет: (адрес, aria-haspopup, тег)} кнопок пакетов главной."""
+    """{позиция: (адрес, aria-haspopup, тег)} кнопок позиций главной."""
     return {k: tuple(v) for k, v in pg.evaluate(
         "Object.fromEntries([...document.querySelectorAll('#pkgs .t-go')].map(a => [a.dataset.pick, [a.getAttribute('href'), a.getAttribute('aria-haspopup'), a.tagName]]))").items()}
+
+
+def home_cards(pg):
+    """{позиция: {price — строка цены, go — надпись кнопки}} карточек главной (пробелы — обычные)."""
+    return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#pkgs .tier')].map(c => [c.dataset.pkg, "
+                       "{ price: c.querySelector('.pr-row').innerText.replace(/\\s+/g, ' ').trim(), go: c.querySelector('.t-go').innerText.replace(/\\s+/g, ' ').trim() }]))")
 
 
 # ── лендинг ИИ-стратегии: экран «Тарифы» ─────────────────────────────────
@@ -151,9 +160,13 @@ def landing_links(pg):
 # ── прогон для человека ───────────────────────────────────────────────────
 
 def urls_table():
-    """Адреса кнопок на 5, 50, 150 сотрудниках — для отчёта владельцу."""
+    """Адреса кнопок: главная (цены v4) — по позициям; лендинг ИИ-стратегии — на 5, 50, 150 сотрудниках — для отчёта владельцу."""
     for lang in ("ru", "en"):
-        print("\n%s:" % lang.upper())
+        print("\nглавная %s:" % lang.upper())
+        for key in HOME_POSITIONS:
+            print("  %-10s %s" % (key, home_expected(key, lang)))
+    for lang in ("ru", "en"):
+        print("\nлендинг %s:" % lang.upper())
         for n in PROBES:
             for period in PERIODS:
                 for pkg in B.PACKAGES:
@@ -205,38 +218,33 @@ class Check:
         self.fonts(pg)
         if "promo=" in pg.url:
             self.bad("%s: адрес страницы не переписан — проверка промокода ничего не доказывает" % tag)
-        for period in PERIODS:
-            for n in PROBES:
-                home_set(pg, n, period)
-                got = home_links(pg)
-                for pkg in B.PACKAGES:
-                    want = expected(pkg, n, period, lang, PROMO_REF)
-                    if got[pkg][0] != want:
-                        self.bad("%s (%d %s): %s ведёт на %r, а не %r" % (tag, n, period, pkg, got[pkg][0], want))
-        # снимок — 50 сотрудников, «Месяц» («Год» — на снимке лендинга); подгонку цены по ширине карточки проверяет pricing_check.py --fit
-        home_set(pg, 50, "month")
+        # FR-SITE155: у каждой позиции — вход в продукт с пакетом по смыслу позиции, языком и кодом партнёра
+        got = home_links(pg)
+        for key in HOME_POSITIONS:
+            want = home_expected(key, lang, PROMO_REF)
+            if got.get(key, ("",))[0] != want:
+                self.bad("%s: %s ведёт на %r, а не %r" % (tag, key, got.get(key), want))
+        # снимок; подгонку цены по ширине карточки проверяет pricing_check.py --fit
         pg.wait_for_timeout(300)
-        self.caption(pg, '#pkgs .t-go[data-pick="%s"]' % ("transformation" if size == PHONE else "platform"),
+        self.caption(pg, '#pkgs .t-go[data-pick="%s"]' % ("starter" if size == PHONE else "interview"),
                      "кнопка ведёт:" if lang == "ru" else "button opens:")
-        self.shot(pg, "home-%s-%dx%d-1-50-month-promo" % (lang, size[0], size[1]))
+        self.shot(pg, "home-%s-%dx%d-1-positions-promo" % (lang, size[0], size[1]))
         self.uncaption(pg)
-        # 250+: «Связаться» — прежняя заявка с прежним источником
-        home_set(pg, 1000, "year")
-        pg.click('#pkgs .t-go[data-pick="transformation"]')
+        # «по смете» — прежняя заявка с источником «Pricing: quote (bootcamp, custom work)»
+        pg.click("#pricing [data-quote]")
         pg.wait_for_selector("#lead:not([hidden])")
-        self.shot(pg, "home-%s-%dx%d-2-1000-lead-form" % (lang, size[0], size[1]))
+        self.shot(pg, "home-%s-%dx%d-2-quote-lead-form" % (lang, size[0], size[1]))
         pg.fill("#lead-email", "entry-check@example.com")
         pg.evaluate("document.querySelector('#lead-form').requestSubmit()")
         pg.wait_for_selector("#lead-done:not([hidden])")
         got = [x.get("interested_in") for x in pg.leads]
-        if got != [lead_source(1000, "year", "transformation")]:
-            self.bad("%s: заявка 250+ ушла с %r" % (tag, got))
+        if got != [QUOTE_SOURCE]:
+            self.bad("%s: заявка «по смете» ушла с %r" % (tag, got))
         pg.evaluate("document.querySelector('[data-lead-close]').click()")
-        # нажатие до 250 — переход в продукт в той же вкладке
-        home_set(pg, 50, "month")
-        pg.click('#pkgs .t-go[data-pick="transformation"]')
+        # нажатие — переход в продукт в той же вкладке
+        pg.click('#pkgs .t-go[data-pick="starter"]')
         pg.wait_for_url(PRODUCT + "**")
-        want = expected("transformation", 50, "month", lang, PROMO_REF)
+        want = home_expected("starter", lang, PROMO_REF)
         if pg.url != want or len(ctx.pages) != 1:
             self.bad("%s: переход %r (вкладок %d), а не %r" % (tag, pg.url, len(ctx.pages), want))
         self.shot(pg, "home-%s-%dx%d-3-product-opened" % (lang, size[0], size[1]))
@@ -287,7 +295,8 @@ class Check:
         st = self.s.stub
         with open(os.path.join(ROOT, "partners", "partners.json"), encoding="utf-8") as f:
             ex = json.load(f)
-        st.partners = [stand_partner(ex[0], "nika-vetrova", "NIKA10"), stand_partner(ex[1], "lukas-brenner")]
+        # FR-SITE160: оба вида профилей продукта — Ника с уровнем (Middle+) и промокодом, Лукас без уровня (ставка в час)
+        st.partners = demo_partners(ex)
         st.reset("ok", "ok")
         ctx, pg = self.s.page(size, lang, touch=size == PHONE, api=True)
         ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=self.s.base2)
@@ -297,6 +306,10 @@ class Check:
         cards = pg.evaluate("[...document.querySelectorAll('#grid .pc')].map(c => c.dataset.slug)")
         if src != "api" or cards != ["nika-vetrova", "lukas-brenner"]:
             self.bad("%s: каталог %s %s, а не из продукта" % (tag, src, cards))
+        kv = pg.evaluate("Object.fromEntries([...document.querySelectorAll('#grid .pc')].map(c => [c.dataset.slug, c.querySelector('.kv').innerText.replace(/\\s+/g, ' ')]))")
+        lv_price = "€10,90" if lang == "ru" else "€10.90"
+        if "Middle+" not in kv.get("nika-vetrova", "") or lv_price not in kv.get("nika-vetrova", "") or "$300" not in kv.get("lukas-brenner", ""):
+            self.bad("%s: уровень и цена за процесс / ставка в час в карточках — %r" % (tag, kv))
         pg.evaluate("document.querySelector('#catalog').scrollIntoView()")
         pg.wait_for_timeout(500)
         self.shot(pg, "partners-%s-%dx%d-1-catalog-from-product" % (lang, size[0], size[1]))

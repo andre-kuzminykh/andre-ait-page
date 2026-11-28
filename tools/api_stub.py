@@ -28,7 +28,8 @@
     stub.url       # http://127.0.0.1:N
     stub.stop()
 
-Вручную — заглушка с примерами из partners.json на порту 8787 (любой Origin):
+Вручную — заглушка на порту 8787 (любой Origin) с обоими видами профилей (FR-SITE160, demo_partners): консультант с уровнем
+(поле level продукта под флагом PRICING_V4 — карточка показывает уровень и цену за процесс) и без уровня (ставка в час):
 
     python3 tools/api_stub.py [порт]
 """
@@ -158,10 +159,22 @@ class ApiStub:
         self._srv.server_close()
 
 
+def demo_partners(examples):
+    """FR-SITE160: каталог «продукта» с обоими видами профилей — как отдаёт продукт под флагом PRICING_V4: у Ники есть уровень
+    (поле level, записано как в интерфейсе — «Middle+») и промокод; у Лукаса уровня нет — ставка в час, как прежде. Пометки
+    примера у профилей продукта нет."""
+    def one(src, slug, **extra):
+        p = json.loads(json.dumps(src))
+        p.update(slug=slug, example=False)
+        p.update(extra)
+        return p
+    return [one(examples[0], "nika-vetrova", level="Middle+", promo_code="NIKA10"), one(examples[1], "lukas-brenner")]
+
+
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8787
     with open(os.path.join(ROOT, "partners", "partners.json"), encoding="utf-8") as f:
-        partners = json.load(f)
+        partners = demo_partners(json.load(f))
     stub = ApiStub(partners=partners, port=port)
     print("заглушка продукта: %s%s (на странице: window.AIT_API = '%s')" % (stub.url, PUBLIC, stub.url))
     try:

@@ -119,7 +119,7 @@
   body { color: var(--tx); font-family: var(--fd); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
   ::selection { background: var(--p); color: #fff; }
   /* моноширинный — только служебный слой: подписи, номера, кнопки, навигация */
-  .kicker, .meta, .btn, .link, .lang, .nav a, .menu nav a, .sizes, .tabs button, .t-inc, .t-badge, .t-pr small, .orbit .mlab, .orbit .ctr small,
+  .kicker, .meta, .btn, .link, .lang, .nav a, .menu nav a, .tabs button, .t-inc, .t-badge, .t-pr small, .orbit .mlab, .orbit .ctr small,
   .speaker, .hs, .tip, .mission, .legal, .flinks, .news label, .mc b, .os-n b, .os-core b, .hint, #flow .lab { font-family: var(--fm); }
   *:focus-visible { outline: 2px solid var(--p); outline-offset: 3px; border-radius: 6px; }
   a { color: inherit; text-decoration: none; }
@@ -379,7 +379,7 @@
   @container stage (max-width:767px) {
     .split > :first-child, .pr-h > div:first-child, .faq > .st { text-align: center; }
     .split .kicker, .split .actions, .pr-h .kicker, .faq .kicker { justify-content: center; }
-    .pr-h { justify-content: center; } .pr-h > div:first-child { width: 100%; } .pr-h .sizes { margin: 0 auto; }
+    .pr-h { justify-content: center; } .pr-h > div:first-child { width: 100%; }
     /* «Кейсы»: обёртка заголовка — flex, её блок ужимался по тексту и стоял слева («тайтл влево уехал») */
     .cases-h { justify-content: center; } .cases-h > div { width: 100%; }
     .faq .tabs { margin-left: auto; margin-right: auto; }
@@ -565,35 +565,13 @@
   @container stage (max-width:767px) { .mc { width: 17.5rem; } }
   .mc > span:last-child { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 
-  /* ===== 8. пакеты ===== */
+  /* ===== 8. цены v4 (FR-SITE152…156, владелец 29.11) ===== */
   .pr-h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.4rem, 3.6cqh, 2.4rem); }
-  .sizes { display: flex; align-items: center; align-self: flex-end; gap: 0.2rem; padding: 0.3rem; border: 1px solid var(--line2); border-radius: 999px; }
-  .sz-l { padding: 0 0.55rem 0 0.75rem; font-family: var(--fm); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tx3); }
-  .sizes button { background: none; border: 0; border-radius: 999px; padding: 0.55rem 0.85rem; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--tx3); transition: color 0.25s, background 0.25s; }
-  .sizes button:hover { color: #fff; }
-  .sizes button[aria-pressed="true"] { color: #fff; background: rgba(255,255,255,0.1); }
-  /* FR-SITE115 (владелец 26.11: «год/месяц — выше, а размер команды ниже»): справа от заголовка сверху «Месяц | Год −17%», под ним ползунок
-     «сколько сотрудников», под ползунком — группы размеров, активная подсвечена. Значок экономии у «Года» — оранжевым, как «Рекомендуем» */
-  .pr-ctl { display: flex; flex-direction: column; align-self: flex-end; gap: 0.5rem; width: min(100%, 28rem); }
-  #period em { display: inline-block; margin-left: 0.4rem; padding: 0.12rem 0.42rem; border-radius: 999px; font-style: normal; font-size: 10.5px; color: var(--o2); background: rgba(249,115,22,0.14); }
-  .emp { display: flex; align-items: center; gap: 0.6rem; padding: 0 1.1rem 0 0.3rem; border: 1px solid var(--line2); border-radius: 999px; }
-  .emp .sz-l { flex: 0 0 auto; white-space: nowrap; }
-  .emp-v { flex: 0 0 auto; min-width: 3.4em; text-align: right; font-family: var(--fm); font-size: 12px; color: var(--tx3); white-space: nowrap; }
-  .emp-v b { color: #fff; font-weight: 700; }
-  /* ползунок: тонкая дорожка с заливкой до бегунка (--fill ставит скрипт), белый бегунок; поле высотой 44 px — под палец */
-  .rng { flex: 1 1 auto; min-width: 0; height: 44px; margin: 0; padding: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; --fill: 10%; }
-  .rng::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #8854F3, #F97316) 0 0 / var(--fill) 100% no-repeat, rgba(255,255,255,0.16); }
-  .rng::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -7px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(136,84,243,0.32); transition: box-shadow 0.2s; }
-  .rng::-moz-range-track { height: 4px; border-radius: 4px; background: rgba(255,255,255,0.16); }
-  .rng::-moz-range-progress { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #8854F3, #F97316); }
-  .rng::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(136,84,243,0.32); }
-  .rng:focus-visible { outline: none; } .rng:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(136,84,243,0.7); } .rng:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px rgba(136,84,243,0.7); }
-  /* FR-SITE116: группы размеров под ползунком — активная белая, жирная и с полосой бренда (не только цветом) */
-  .bands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.35rem; margin: 0; padding: 0 0.4rem; list-style: none; }
-  .bands li { position: relative; padding-top: 0.45rem; text-align: center; white-space: nowrap; font: 500 11px var(--fm); letter-spacing: 0.04em; color: var(--tx3); transition: color 0.25s; }
-  .bands li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.12); transition: background 0.25s; }
-  .bands li.on { color: #fff; font-weight: 700; }
-  .bands li.on::before { background: linear-gradient(90deg, #8854F3, #F97316); }
+  /* справа от заголовка — что бесплатно (решение 29.11: первый процесс входит в первый блок из 10); ползунка размера команды и периода больше нет —
+     цены от размера компании не зависят */
+  .pr-gift { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; padding: 0.6rem 1.1rem; border: 1px solid var(--line2); border-radius: 999px;
+    font: 600 12px var(--fm); letter-spacing: 0.03em; color: var(--tx2); white-space: nowrap; }
+  .pr-gift i { color: var(--o2); font-size: 13px; }
   .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.8rem, 1.4cqw, 1.2rem); align-items: stretch; }
   .tier { --nf: 52px; position: relative; display: flex; flex-direction: column; gap: 0.8rem; padding: clamp(1.1rem, 2.6cqh, 1.7rem) clamp(1.1rem, 1.8cqw, 1.6rem); border-radius: 26px;
     background: linear-gradient(170deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01)); border: 1px solid var(--line);
@@ -601,7 +579,8 @@
   .slide.on .tier { opacity: 1; transform: none; transition-delay: calc(0.35s + var(--i) * 0.12s), calc(0.35s + var(--i) * 0.12s), 0s; }
   .tier:hover { border-color: rgba(255,255,255,0.22); }
   .tier.hot { border-color: transparent; background: linear-gradient(170deg, #17112a, #0d0b12) padding-box, linear-gradient(140deg, #8854F3, #F97316) border-box; box-shadow: 0 30px 80px -30px rgba(136,84,243,0.55); }
-  /* шапка, название, цена, состав и кнопка стоят на одной линии во всех трёх карточках */
+  /* шапка, название, цена, состав и кнопка стоят на одной линии во всех трёх позициях; стартовый пакет — полосой во всю ширину под ними:
+     название и цена | состав | кнопка — по тем же трём колонкам */
   @container stage (min-width:1024px) or ((min-width:768px) and (orientation: portrait)) {
     @supports (grid-template-rows: subgrid) {
       .tiers { grid-template-rows: repeat(4, auto); row-gap: 0; }
@@ -609,29 +588,26 @@
       .tier { display: grid; grid-row: span 4; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0.8rem; }
       .tier .t-pr { margin-top: 0; } .tier .t-act { align-self: end; }
     }
+    .tier.starter { grid-column: 1 / -1; grid-row: auto; display: grid; grid-template-rows: auto auto; grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-areas: "name inc act" "pr inc act"; column-gap: clamp(0.8rem, 1.4cqw, 1.2rem); row-gap: 0.45rem; align-items: center; margin-top: clamp(0.8rem, 1.6cqh, 1.2rem); }
+    .tier.starter .t-name { grid-area: name; align-self: end; } .tier.starter .t-pr { grid-area: pr; align-self: start; }
+    .tier.starter .t-inc { grid-area: inc; padding: 0 clamp(0.6rem, 1.4cqw, 1.4rem); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .tier.starter .t-act { grid-area: act; align-self: center; }
   }
   .tier > * { min-width: 0; }
-  .t-top { display: flex; align-items: center; gap: 0.8rem; }
-  .t-ic { width: 2.4rem; height: 2.4rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--p2); background: rgba(136,84,243,0.12); }
-  .hot .t-ic { color: #fff; background: #8854F3; }
   .t-badge { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); z-index: 2; white-space: nowrap; background: #0d0b12; font-style: normal; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--o2); padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid rgba(249,115,22,0.55); white-space: nowrap; }
   .t-name { margin: 0; font-family: var(--fm); font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #c4a6ff; }
   .t-pr { margin: 0; color: #fff; }
-  /* FR-SITE114/115, NFR-SITE103: цена — «$ число ,центы период»; над ней в «Год» зачёркнутая прежняя (помесячно × 12), под ней продление и
-     «≈ $X на сотрудника в месяц». Строки держат место и пустыми, строка цены — высоту крупного числа (--nf) и не переносится: карточки не растут
-     ни при каком размере команды и периоде; длинную цену ужимает скрипт (fitPrices) */
+  /* FR-SITE153, NFR-SITE114/116: цена — «знак валюты, число, ,центы» и рядом за что («разово», «за процесс», «в месяц»), у проверки перед ценой
+     «от»; строка цены держит высоту крупного числа (--nf) и не переносится — длинную цену ужимает скрипт (fitPrices) */
   .t-pr .pr-row { display: flex; align-items: flex-start; flex-wrap: nowrap; white-space: nowrap; min-height: var(--nf); }
-  .t-pr .cur { font-size: 24px; color: var(--tx3); margin: 0.35rem 0.25rem 0 0; }
   .t-pr .num { font-size: var(--nf); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+  .t-pr .num .cur { display: inline-block; vertical-align: top; margin: 0.16em 0.12em 0 0; font-size: 0.46em; font-weight: 600; letter-spacing: 0; color: var(--tx3); }
   .t-pr .num small { font-size: 0.5em; letter-spacing: -0.02em; }
   .t-pr .per { align-self: flex-end; font-size: 15px; color: var(--tx3); margin: 0 0 0.3rem 0.5rem; }
-  /* FR-SITE118: у 250+ — «По запросу» мельче числа, по середине строки цены; знака доллара и периода нет */
-  .t-pr .ask .cur, .t-pr .ask .per { display: none; }
-  .t-pr .ask .num { align-self: center; font-size: calc(var(--nf) * 0.48); letter-spacing: -0.01em; }
+  .t-pr .pre { align-self: flex-end; font-size: 15px; color: var(--tx3); margin: 0 0.45rem 0.3rem 0; }
   @container stage (min-width:1024px) { .tier { --nf: 54px; } }
-  .t-pr .t-was { margin: 0 0 0.35rem; min-height: 1.4em; font-size: 14px; line-height: 1.4; white-space: nowrap; color: var(--tx3); }
-  .t-pr .t-was s { text-decoration-thickness: 1.5px; text-decoration-color: rgba(249,115,22,0.85); }
-  .t-pr .t-add { margin: 0.7rem 0 0; min-height: 1.4em; font-size: 13px; line-height: 1.4; color: var(--tx3); white-space: nowrap; } .t-pr .t-add + .t-add { margin-top: 0.15rem; } .t-pr .t-add b { color: #fff; font-weight: 700; }
+  .t-pr .t-add { margin: 0.7rem 0 0; min-height: 1.4em; font-size: 13px; line-height: 1.4; color: var(--tx3); white-space: nowrap; } .t-pr .t-add b { color: #fff; font-weight: 700; }
   .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
   .t-inc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0.2rem; flex: 1 1 auto; }
   .t-inc button { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.3rem 0; background: none; border: 0; color: #fff; font: 600 13.5px var(--fm); letter-spacing: 0.01em; text-align: left; cursor: pointer; transition: color 0.2s; }
@@ -644,8 +620,8 @@
   #pkgs .t-pr, #pkgs .t-pr *, #pkgs .t-c, #pkgs .t-c *, #pricing .frame > .inner { transition: none !important; }
   /* компьютер с холстом уже 1280 (высокое окно): строки чека и кнопка — в одну строку */
   @container stage (min-width:1024px) and (max-width:1279px) { .t-inc button { font-size: 12px; gap: 0.6rem; } .tier .t-go { font-size: 12px; padding: 0.9rem 0.8rem; gap: 0.5rem; white-space: nowrap; } }
-  /* телефон: тарифы листаются вбок — первым рекомендованный (ИИ-трансформация), дальше платформа и стратегия */
-  @container stage (max-width:767px) { .tiers .tier.hot { order: -1; } .tiers .tier[data-pkg="strategy"] { order: 1; } }
+  /* телефон: позиции листаются вбок — первым рекомендованный стартовый пакет, дальше интервью, проверка и Нейроний */
+  @container stage (max-width:1023px) { .tiers .tier.starter { order: -1; } }
   /* телефон невысокий: цены прижаты к верху, чтобы кружок внизу справа не закрывал строки чека */
   @container stage (max-width:767px) and (max-height:760px) { #pricing .frame > .inner { margin-top: 0; } }
   .t-inc .t-c { margin-left: auto; padding-left: 0.8rem; white-space: nowrap; font-weight: 500; color: rgba(255,255,255,0.42); }
@@ -655,17 +631,46 @@
   .t-inc button:hover { color: var(--p2); }
   .t-act { align-self: stretch; display: flex; flex-direction: column; gap: 0.8rem; }
   .tier .t-go { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; padding: 1rem 1.2rem; border: 0; border-radius: 16px; background: #f3eef8; color: #0d0b12;
-    font: 600 13.5px var(--fm); letter-spacing: 0.02em; cursor: pointer; transition: all 0.3s ease; }
+    font: 600 13.5px var(--fm); letter-spacing: 0.02em; cursor: pointer; transition: all 0.3s ease; white-space: nowrap; }
   @media (hover:hover) { .tier .t-go:hover { background: linear-gradient(100deg, #8854F3 0%, #F97316 50%, #8854F3 100%); background-size: 250% 250%; color: #fff;
       box-shadow: 0 10px 25px -5px rgba(136,84,243,0.45); transform: translateY(-2px); animation: gradientShimmer 4.5s ease infinite; } }
-  /* FR-SITE117 (владелец 26.11: «эту кнопку убери, просто должно быть снизу под каждой написано First process free»): под кнопкой каждого пакета */
+  /* под кнопкой — короткое условие позиции: первый процесс из 10 бесплатно, оплата за принятый результат, за каждый оплаченный месяц */
   .t-foot { margin: 0; text-align: center; font-size: 11.5px; color: var(--tx3); white-space: nowrap; }
+  /* FR-SITE154, NFR-SITE116/117: «Цены по уровням» — таблица уровней раскрывается поверх карточки проверки: карточка не растёт, слайд не листается;
+     кнопка — aria-expanded, фокус переходит в таблицу и возвращается на кнопку, Esc сворачивает */
+  .t-inc .lv-open { color: var(--p2); }
+  .lv-open .lv-chev { margin-left: auto; width: auto; font-size: 11px; transition: transform 0.25s; }
+  .lv-open[aria-expanded="true"] .lv-chev { transform: rotate(90deg); }
+  .lv-panel { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; gap: 0.55rem; padding: inherit; border-radius: inherit; background: #0e0b16;
+    box-shadow: inset 0 0 0 1px rgba(160,113,255,0.45); overflow-y: auto; }
+  .lv-panel[hidden] { display: none; }
+  /* под таблицей содержимое карточки неактивно (inert ставит скрипт) и прозрачно; не visibility: при уменьшении движения общее правило делает
+     её переходом в 1 мс, и кнопка «Цены по уровням» в момент возврата фокуса была бы ещё скрыта (та же ловушка, что в FR-SITE149) */
+  .tier.lv-on > :not(.lv-panel) { opacity: 0; }
+  .lv-top { padding-right: 2.6rem; }
+  .lv-h { margin: 0; font: 600 11.5px/1.45 var(--fm); letter-spacing: 0.12em; text-transform: uppercase; color: #c4a6ff; }
+  .lv-x { position: absolute; top: 0.6rem; right: 0.6rem; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%;
+    border: 1px solid var(--line2); background: none; color: var(--tx2); cursor: pointer; }
+  .lv-x:hover { color: #fff; border-color: var(--p2); }
+  .lv-t { width: 100%; border-collapse: collapse; font: 500 12.5px/1.35 var(--fm); }
+  .lv-t th, .lv-t td { padding: 0.3rem 0 0.3rem 0.6rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  .lv-t th:first-child { padding-left: 0; text-align: left; }
+  .lv-t thead th { padding-top: 0; font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx3); }
+  .lv-t tbody th { font-weight: 700; color: #fff; }
+  .lv-t td { color: #fff; } .lv-t td + td { color: var(--tx3); }
+  .lv-note { margin: auto 0 0; font-size: 11px; line-height: 1.45; color: var(--tx3); white-space: normal; }
+  /* FR-SITE155: буткемп и сложные работы — по смете: ссылка открывает прежнюю заявку (Ctrl/Cmd-клик — письмо с той же темой) */
+  .pr-quote { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 1rem; margin: clamp(0.6rem, 1.6cqh, 1rem) 0 0;
+    font: 500 12.5px var(--fm); color: var(--tx3); text-align: center; }
+  .pr-quote .link { display: inline-flex; align-items: center; min-height: 44px; color: var(--p2); }
   /* телефон: карточка компактнее, чтобы блок помещался без прокрутки */
-  @container stage (max-width:767px) { .tier { --nf: 40px; gap: 0.6rem; padding: 1rem 1rem 0.9rem; } .t-pr .cur { font-size: 18px; } .t-pr .per { font-size: 13px; } .t-pr .t-was { margin-bottom: 0.2rem; font-size: 12.5px; }
-    .t-pr .t-add { margin-top: 0.35rem; font-size: 11.5px; } .t-pr .t-add + .t-add { margin-top: 0.05rem; }
-    .t-inc button { padding: 0.18rem 0; font-size: 12px; } .tier .t-go { padding: 0.75rem 1rem; font-size: 12px; } .t-act { gap: 0.5rem; } .t-foot { font-size: 10.5px; } }
+  @container stage (max-width:767px) { .tier { --nf: 40px; gap: 0.6rem; padding: 1rem 1rem 0.9rem; } .t-pr .per, .t-pr .pre { font-size: 13px; }
+    .t-pr .t-add { margin-top: 0.35rem; font-size: 11.5px; }
+    .t-inc button { padding: 0.18rem 0; font-size: 12px; } .tier .t-go { padding: 0.75rem 1rem; font-size: 12px; } .t-act { gap: 0.5rem; } .t-foot { font-size: 10.5px; }
+    .lv-t { font-size: 12px; } .lv-t th, .lv-t td { padding-top: 0.2rem; padding-bottom: 0.2rem; } .lv-note { font-size: 10.5px; }
+    .lv-x { top: 0.3rem; right: 0.3rem; width: 44px; height: 44px; } .lv-top { padding-right: 2.4rem; } .t-inc .lv-open { min-height: 44px; } }
   .hot .btn { border-color: rgba(255,255,255,0.5); }
-  /* телефон: пакеты листаются вбок, следующий виден краем */
+  /* телефон: позиции листаются вбок, следующая видна краем */
   @container stage (max-width:1023px) and (orientation: landscape) {
     .tiers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 1rem 0 3rem; margin: 0 0 -2.4rem; }
     .tiers::-webkit-scrollbar { display: none; }
@@ -676,19 +681,8 @@
     .tier.hot { box-shadow: 0 22px 56px -26px rgba(136,84,243,0.55); }
     .tiers::-webkit-scrollbar { display: none; }
     .tier { scroll-snap-align: center; }
-    .sizes { width: auto; align-self: flex-start; justify-content: flex-start; padding: 0.2rem; gap: 0.1rem; }
-    .sz-l { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0 0.2rem 0 0.5rem; font-size: 9.5px; letter-spacing: 0.1em; white-space: nowrap; }
-    .sizes button { padding: 0.4rem 0.6rem; font-size: 10.5px; }
-    /* FR-SITE115: сверху «Месяц | Год −17%» по центру, под ним ползунок во всю ширину (подпись и число — строкой над ним), под ползунком группы
-       размеров; переключатель, ползунок и кнопки слайда — не ниже 44 px под палец (NFR-SITE103) */
-    #pricing .frame > .inner { margin-top: 0; }
     .pr-h { margin-bottom: 0.9rem; }
-    .pr-h .pr-ctl { align-self: center; width: 100%; gap: 0.45rem; }
-    .pr-h .pr-ctl > #period { align-self: center; }
-    .emp { flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; padding: 0.5rem 1rem 0; border-radius: 22px; }
-    .emp .sz-l { padding: 0; } .emp-v { min-width: 0; font-size: 11.5px; } .emp .rng { order: 1; flex: 1 1 100%; }
-    #period button { min-height: 44px; } #period em { font-size: 9.5px; }
-    .bands { padding: 0 0.2rem; } .bands li { font-size: 10.5px; letter-spacing: 0; }
+    .pr-gift { margin: 0 auto; padding: 0.45rem 0.9rem; font-size: 11px; }
     .tier .t-go { min-height: 44px; }
   }
   /* ===== 9. вопросы ===== */
@@ -1035,10 +1029,11 @@
     </div></div>
   </section>
 
-  <!-- 8. Пакеты (FR-SITE113…118, владелец 26.11): сверху «Месяц | Год −17%», под ним ползунок «сколько сотрудников» и группы размеров
-       1–10 · 11–100 · 101–249 · 250+; три пакета рядом, цены только в долларах и меняются на ходу; под кнопкой каждого — «Первый процесс — бесплатно».
-       FR-SITE140…142: до 250 сотрудников кнопка пакета — ссылка прямо в продукт (пакет, размер, период, язык, промокод партнёра — адрес ставит
-       renderCalc), у 250+ — прежняя заявка; в разметке — адрес состояния по умолчанию (5 сотрудников, «Месяц») -->
+  <!-- 8. Цены v4 (FR-SITE152…156, владелец 29.11): три позиции — ИИ-интервью и подготовка 10 процессов, экспертная проверка по уровню
+       консультанта (раскрывается таблица уровней) и Нейроний на 10 процессов, ниже — стартовый пакет с Lead и «по смете». Цены от размера
+       компании больше не зависят — ползунка, периода и групп нет. Все суммы — из partners/program.json: в разметку и словарь EN их вписывает
+       python3 tools/build_partners.py (data-pv), скрипт переписывает их при смене языка (fillPrices). Кнопки — свои у каждой позиции и ведут в
+       продукт по контракту входа (FR-SITE140, FR-SITE155); адрес ставит renderPrices, в разметке — русская версия -->
   <section class="slide" id="pricing" data-head="bubble">
     <div class="frame"><div class="inner">
       <div class="pr-h st">
@@ -1046,38 +1041,53 @@
           <p class="kicker"><span data-i18n="s8.k">Цены</span></p>
           <h2 class="h2" data-i18n="s8.h"><span class="l">Выберите свой <span class="go">путь</span></span><span class="l">к <span class="pv nw">ИИ-трансформации</span></span></h2>
         </div>
-        <div class="pr-ctl">
-          <div class="sizes" id="period" role="group" aria-label="Оплата: помесячно или за год" data-i18n-aria="period">
-            <button type="button" data-period="month" aria-pressed="true" data-i18n="s8.month">Месяц</button><button type="button" data-period="year" aria-pressed="false" data-i18n="s8.year">Год <em>−17%</em></button>
-          </div>
-          <div class="emp">
-            <label class="sz-l" for="emp-n"><i class="fa-solid fa-arrows-left-right"></i> <span data-i18n="s8.step1">Сотрудников</span></label>
-            <input class="rng" id="emp-n" type="range" min="0" max="41" step="1" value="4">
-            <output class="emp-v" id="emp-v" for="emp-n"><b>5</b></output>
-          </div>
-          <ol class="bands" id="bands" aria-hidden="true"><li class="on">1–10</li><li>11–100</li><li>101–249</li><li>250+</li></ol>
-        </div>
+        <p class="pr-gift"><i class="fa-solid fa-gift"></i><span data-i18n="s8.gift">ИИ-диагностика и первый процесс — бесплатно</span></p>
       </div>
       <div class="tiers st d1" id="pkgs">
-          <article class="tier" data-pkg="strategy" style="--i:0">
-            <p class="t-name" data-i18n="p1">ИИ-стратегия</p>
-            <div class="t-pr"><p class="t-was"></p><div class="pr-row"><span class="cur">$</span><span class="num"></span><span class="per"></span></div><p class="t-add t-next"></p><p class="t-add t-emp"></p></div>
-            <ul class="t-inc"><li><button type="button" data-go="maturity"><i class="fa-solid fa-gauge-high"></i><span data-i18n="sv.a">ИИ-диагностика</span><span class="t-c" data-c="a"></span></button></li><li><button type="button" data-go="strategy"><i class="fa-solid fa-chess-knight"></i><span data-i18n="sv.s">ИИ-стратегия</span><span class="t-c" data-c="s"></span></button></li></ul>
-            <div class="t-act"><a class="t-go" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-pick="strategy"><span data-i18n="s8.c.strategy">Купить ИИ-стратегию</span><i class="fa-solid fa-arrow-right"></i></a><p class="t-foot" data-i18n="s8.first">Первый процесс — бесплатно</p></div>
+          <article class="tier" data-pkg="interview" style="--i:0">
+            <p class="t-name" data-i18n="p4.i">ИИ-интервью</p>
+            <div class="t-pr"><div class="pr-row"><b class="num" data-pv="interview.price"><span class="cur">€</span>10</b><span class="per" data-i18n="s8.once">разово</span></div><p class="t-add" data-i18n="s8.add.i">Подготовка 10 процессов</p></div>
+            <ul class="t-inc"><li><button type="button" data-go="maturity"><i class="fa-solid fa-gauge-high"></i><span data-i18n="sv.a">ИИ-диагностика</span><span class="t-c" data-i18n="s8.c.free">бесплатно</span></button></li><li><button type="button" data-go="strategy"><i class="fa-solid fa-comments"></i><span data-i18n="s8.i.1">ИИ-интервью</span><span class="t-c" data-i18n="s8.c.p10">10 процессов</span></button></li><li><button type="button" data-go="strategy"><i class="fa-solid fa-diagram-project"></i><span data-i18n="s8.i.2">AS-IS и TO-BE</span><span class="t-c" data-i18n="s8.c.maps">схемы</span></button></li><li><button type="button" data-go="strategy"><i class="fa-solid fa-route"></i><span data-i18n="s8.i.3">Дорожная карта</span><span class="t-c" data-i18n="s8.c.draft">проект</span></button></li></ul>
+            <div class="t-act"><a class="t-go" href="https://strategy.andre.technology/?pkg=strategy&amp;lang=ru" data-pick="interview"><span data-i18n="s8.go.interview">Начать интервью — <span data-pv="interview.price">€10</span></span><i class="fa-solid fa-arrow-right"></i></a><p class="t-foot" data-i18n="s8.first">Первый процесс из 10 — бесплатно</p></div>
           </article>
-          <article class="tier" data-pkg="platform" style="--i:1">
-            <p class="t-name" data-i18n="p2">ИИ-платформа</p>
-            <div class="t-pr"><p class="t-was"></p><div class="pr-row"><span class="cur">$</span><span class="num"></span><span class="per"></span></div><p class="t-add t-next"></p><p class="t-add t-emp"></p></div>
-            <ul class="t-inc"><li><button type="button" data-go="maturity"><i class="fa-solid fa-gauge-high"></i><span data-i18n="sv.a">ИИ-диагностика</span><span class="t-c" data-c="a"></span></button></li><li><button type="button" data-go="strategy"><i class="fa-solid fa-chess-knight"></i><span data-i18n="sv.s">ИИ-стратегия</span><span class="t-c" data-c="s"></span></button></li><li><button type="button" data-go="neuronium"><i class="fa-solid fa-microchip"></i><span data-i18n="sv.p">ИИ-платформа</span><span class="t-c" data-c="p"></span></button></li></ul>
-            <div class="t-act"><a class="t-go" href="https://strategy.andre.technology/?pkg=platform&amp;emp=5&amp;period=month&amp;lang=ru" data-pick="platform"><span data-i18n="s8.c.platform">Подключить ИИ-платформу</span><i class="fa-solid fa-arrow-right"></i></a><p class="t-foot" data-i18n="s8.first">Первый процесс — бесплатно</p></div>
+          <article class="tier" data-pkg="review" style="--i:1">
+            <p class="t-name" data-i18n="p4.r">Экспертная проверка</p>
+            <div class="t-pr"><div class="pr-row"><span class="pre" data-i18n="s8.from">от</span><b class="num" data-pv="review.from"><span class="cur">€</span>4<small>,90</small></b><span class="per" data-i18n="s8.per.p">за процесс</span></div><p class="t-add" data-i18n="s8.add.r">По уровню консультанта: Junior — Chief</p></div>
+            <ul class="t-inc"><li><button type="button" data-go="training"><i class="fa-solid fa-list-check"></i><span data-i18n="s8.r.1">Проверка AS-IS и TO-BE</span></button></li><li><button type="button" data-go="training"><i class="fa-solid fa-microchip"></i><span data-i18n="sv.t">ИИ-внедрение</span><span class="t-c" data-i18n="s8.c.nr">в Нейронии</span></button></li><li><button type="button" data-go="training"><i class="fa-solid fa-calendar-check"></i><span data-i18n="s8.r.3">Срок</span><span class="t-c" data-i18n="s8.c.week">неделя</span></button></li><li><button type="button" class="lv-open" aria-expanded="false" aria-controls="lv-panel"><i class="fa-solid fa-table-list"></i><span data-i18n="s8.lv">Цены по уровням</span><i class="fa-solid fa-chevron-right lv-chev"></i></button></li></ul>
+            <div class="t-act"><a class="t-go" href="https://strategy.andre.technology/?pkg=transformation&amp;lang=ru" data-pick="review"><span data-i18n="s8.go.review">Заказать проверку — от <span data-pv="review.from">€4,90</span></span><i class="fa-solid fa-arrow-right"></i></a><p class="t-foot" data-i18n="s8.paid">Платите за принятый результат</p></div>
+            <!-- FR-SITE154: таблица уровней раскрывается поверх карточки — карточка не растёт, слайд не листается (NFR-SITE116) -->
+            <div class="lv-panel" id="lv-panel" role="region" aria-labelledby="lv-h" hidden>
+              <div class="lv-top"><p class="lv-h" id="lv-h" data-i18n="s8.lv.h">Цены по уровням</p><button type="button" class="lv-x" data-lv-close aria-label="Свернуть цены по уровням" data-i18n-aria="lv"><i class="fa-solid fa-xmark"></i></button></div>
+              <table class="lv-t">
+                <thead><tr><th scope="col" data-i18n="s8.lv.c1">Уровень</th><th scope="col" data-i18n="s8.lv.c2">За процесс</th><th scope="col" data-i18n="s8.lv.c3">За 10</th></tr></thead>
+                <tbody>
+                <tr><th scope="row">Junior</th><td data-pv="levels.junior.client">€4,90</td><td data-pv="levels.junior.client10" data-c>€49,00</td></tr>
+                <tr><th scope="row">Junior+</th><td data-pv="levels.junior_plus.client">€6,90</td><td data-pv="levels.junior_plus.client10" data-c>€69,00</td></tr>
+                <tr><th scope="row">Middle</th><td data-pv="levels.middle.client">€8,90</td><td data-pv="levels.middle.client10" data-c>€89,00</td></tr>
+                <tr><th scope="row">Middle+</th><td data-pv="levels.middle_plus.client">€10,90</td><td data-pv="levels.middle_plus.client10" data-c>€109,00</td></tr>
+                <tr><th scope="row">Senior</th><td data-pv="levels.senior.client">€12,90</td><td data-pv="levels.senior.client10" data-c>€129,00</td></tr>
+                <tr><th scope="row">Lead</th><td data-pv="levels.lead.client">€14,90</td><td data-pv="levels.lead.client10" data-c>€149,00</td></tr>
+                <tr><th scope="row">Head</th><td data-pv="levels.head.client">€16,90</td><td data-pv="levels.head.client10" data-c>€169,00</td></tr>
+                <tr><th scope="row">Chief</th><td data-pv="levels.chief.client">€18,90</td><td data-pv="levels.chief.client10" data-c>€189,00</td></tr>
+                </tbody>
+              </table>
+              <p class="lv-note" data-i18n="s8.lv.note">Цена — пропорционально числу процессов. 10 процессов — около часа работы консультанта.</p>
+            </div>
           </article>
-          <article class="tier hot" data-pkg="transformation" style="--i:2"><em class="t-badge" data-i18n="rec">Рекомендуем</em>
-            <p class="t-name" data-i18n="p3">ИИ-трансформация</p>
-            <div class="t-pr"><p class="t-was"></p><div class="pr-row"><span class="cur">$</span><span class="num"></span><span class="per"></span></div><p class="t-add t-next"></p><p class="t-add t-emp"></p></div>
-            <ul class="t-inc"><li><button type="button" data-go="maturity"><i class="fa-solid fa-gauge-high"></i><span data-i18n="sv.a">ИИ-диагностика</span><span class="t-c" data-c="a"></span></button></li><li><button type="button" data-go="strategy"><i class="fa-solid fa-chess-knight"></i><span data-i18n="sv.s">ИИ-стратегия</span><span class="t-c" data-c="s"></span></button></li><li><button type="button" data-go="neuronium"><i class="fa-solid fa-microchip"></i><span data-i18n="sv.p">ИИ-платформа</span><span class="t-c" data-c="p"></span></button></li><li><button type="button" data-go="training"><i class="fa-solid fa-user-graduate"></i><span data-i18n="sv.t">ИИ-внедрение</span><span class="t-c" data-c="t"></span></button></li></ul>
-            <div class="t-act"><a class="t-go" href="https://strategy.andre.technology/?pkg=transformation&amp;emp=5&amp;period=month&amp;lang=ru" data-pick="transformation"><span data-i18n="s8.c.transformation">Начать ИИ-трансформацию</span><i class="fa-solid fa-arrow-right"></i></a><p class="t-foot" data-i18n="s8.first">Первый процесс — бесплатно</p></div>
+          <article class="tier" data-pkg="neuronium" style="--i:2">
+            <p class="t-name" data-i18n="p4.n">Нейроний</p>
+            <div class="t-pr"><div class="pr-row"><b class="num" data-pv="neuronium.price"><span class="cur">$</span>100</b><span class="per" data-i18n="s8.per.m">в месяц</span></div><p class="t-add" data-i18n="s8.add.n">Платформа на 10 процессов</p></div>
+            <ul class="t-inc"><li><button type="button" data-go="neuronium"><i class="fa-solid fa-diagram-project"></i><span data-i18n="s8.n.1">ИИ-процессы</span><span class="t-c" data-i18n="s8.c.p10">10 процессов</span></button></li><li><button type="button" data-go="neuronium"><i class="fa-solid fa-robot"></i><span data-i18n="s8.n.2">ИИ-агенты</span></button></li><li><button type="button" data-go="neuronium"><i class="fa-solid fa-book"></i><span data-i18n="s8.n.3">Знания компании</span></button></li></ul>
+            <div class="t-act"><a class="t-go" href="https://strategy.andre.technology/?pkg=platform&amp;lang=ru" data-pick="neuronium"><span data-i18n="s8.go.neuronium">Подключить Нейроний — <span data-pv="neuronium.price">$100</span>/мес</span><i class="fa-solid fa-arrow-right"></i></a><p class="t-foot" data-i18n="s8.month1">За каждый оплаченный месяц</p></div>
+          </article>
+          <article class="tier hot starter" data-pkg="starter" style="--i:3"><em class="t-badge" data-i18n="rec">Рекомендуем</em>
+            <p class="t-name" data-i18n="p4.s">Стартовый пакет с Lead</p>
+            <div class="t-pr"><div class="pr-row"><b class="num" data-pv="starter.price"><span class="cur">€</span>159</b><span class="per" data-i18n="s8.once">разово</span></div><p class="t-add" data-i18n="s8.add.s">Интервью и базовая проверка 10 процессов</p></div>
+            <ul class="t-inc"><li><button type="button" data-go="strategy"><i class="fa-solid fa-comments"></i><span data-i18n="s8.i.1">ИИ-интервью</span><span class="t-c" data-i18n="s8.c.p10">10 процессов</span></button></li><li><button type="button" data-go="training"><i class="fa-solid fa-user-check"></i><span data-i18n="s8.s.2">Проверка консультантом</span><span class="t-c">Lead</span></button></li><li><button type="button" data-go="neuronium"><i class="fa-solid fa-microchip"></i><span data-i18n="p4.n">Нейроний</span><span class="t-c" data-i18n="s8.c.apart">отдельно</span></button></li></ul>
+            <div class="t-act"><a class="t-go" href="https://strategy.andre.technology/?pkg=transformation&amp;lang=ru" data-pick="starter"><span data-i18n="s8.go.starter">Стартовый пакет — <span data-pv="starter.price">€159</span></span><i class="fa-solid fa-arrow-right"></i></a><p class="t-foot" data-i18n="s8.extra">Доп. работа консультантов — отдельно</p></div>
           </article>
       </div>
+      <p class="pr-quote st d1"><span data-i18n="s8.quote">Буткемп и сложные работы — по смете</span><a class="link" href="mailto:admin@andre.technology?subject=Pricing%3A%20quote" data-quote aria-haspopup="dialog"><span data-i18n="s8.quote.go">Запросить смету</span><i class="fa-solid fa-arrow-right"></i></a></p>
     </div></div>
   </section>
 
@@ -1114,7 +1124,7 @@
           <details><summary><span data-i18n="fq.s1">Что входит в ИИ-стратегию?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.s1">Процессы «как есть» и «как будет»: где работают ИИ-агенты, где решают люди, новые роли и дорожная карта.</p></details>
           <details><summary><span data-i18n="fq.s2">Как она строится?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.s2">Онлайн: вы рассказываете о процессах, ИИ-консультант рисует схемы, я проверяю и дорабатываю.</p></details>
           <details><summary><span data-i18n="fq.s3">Сколько времени это занимает?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.s3">От нескольких дней до двух недель — зависит от числа процессов.</p></details>
-          <details><summary><span data-i18n="fq.s5">Сколько стоит стратегия?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.s5">Разово, по размеру компании: $100 — до 10 сотрудников, $500 — 11–100, $1 000 — 101–249, для 250+ — по запросу. Первый процесс — бесплатно.</p></details>
+          <details><summary><span data-i18n="fq.s5">Сколько стоит стратегия?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.s5">ИИ-интервью и подготовка 10 процессов — <span data-pv="interview.price">€10</span> разово, цена не зависит от размера компании. ИИ-диагностика и первый процесс — бесплатно: первый процесс входит в первый блок из 10.</p></details>
           <details><summary><span data-i18n="fq.s6">Можно ли внедрить её самим?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.s6">Да, стратегия — готовый план. С платформой и консультантом по внедрению дело идёт быстрее.</p></details>
         </div>
         <div class="qa" id="faq-o" role="tabpanel" aria-labelledby="tab-o" data-panel="o" hidden>
@@ -1122,13 +1132,13 @@
           <details><summary><span data-i18n="fq.o3">Что такое навыки?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.o3">Отработанные workflow сохраняются как навыки — их переиспользуют агенты и люди на рабочих местах.</p></details>
           <details><summary><span data-i18n="fq.o4">Как агенты используют знания компании?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.o4">Подключаются к базе знаний — документам, регламентам и данным — и опираются на неё в каждом решении.</p></details>
           <details><summary><span data-i18n="fq.o5">Нужна ли своя IT-команда?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.o5">Нет: платформа готова, процессы настраиваются по вашей стратегии.</p></details>
-          <details><summary><span data-i18n="fq.o6">Сколько стоит платформа?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.o6">Подписка от $100 в месяц в зависимости от размера компании, плюс стратегия — разово. За год — как за 10 месяцев.</p></details>
+          <details><summary><span data-i18n="fq.o6">Сколько стоит платформа?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.o6">Нейроний на 10 процессов — <span data-pv="neuronium.price">$100</span> за каждый оплаченный месяц. Стартовый пакет с Lead — <span data-pv="starter.price">€159</span> разово: интервью и базовая проверка 10 процессов, подписка — отдельно.</p></details>
         </div>
         <div class="qa" id="faq-t" role="tabpanel" aria-labelledby="tab-t" data-panel="t" hidden>
           <details><summary><span data-i18n="fq.t1">Что делает консультант?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t1">Партнёр-консультант проверяет схемы «как есть» и «как будет», загружает их в Нейроний, запускает и передаёт вам работающими.</p></details>
           <details><summary><span data-i18n="fq.t2">Как проходит внедрение?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t2">Вы проходите интервью и получаете схемы «как есть» и «как будет», затем нажимаете «Позвать консультанта». Консультант проверяет схемы, загружает их в Нейроний, запускает и передаёт работающими. Срок — одна неделя.</p></details>
           <details><summary><span data-i18n="fq.t3">Что я получу в итоге?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t3">Процессы работают в Нейронии: агенты ведут их, люди управляют и принимают решения.</p></details>
-          <details><summary><span data-i18n="fq.t4">Сколько стоит внедрение?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t4">От $7,14 за процесс при ставке консультанта $50 в час: 10 процессов — примерно один час работы консультанта. До 120 процессов входят в пакет «ИИ-трансформация».</p></details>
+          <details><summary><span data-i18n="fq.t4">Сколько стоит внедрение?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t4">По уровню консультанта: от <span data-pv="levels.junior.client">€4,90</span> за процесс у Junior до <span data-pv="levels.chief.client">€18,90</span> у Chief. 10 процессов — около часа работы консультанта. Платите только за принятый результат, срок — неделя.</p></details>
           <details><summary><span data-i18n="fq.t5">Когда платить консультанту?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t5">Только за принятый результат.</p></details>
         </div>
       </div>
@@ -1218,6 +1228,9 @@
 
 </div></div>
 
+<!-- FR-SITE152: копия partners/program.json — цены v4 и уровни консультантов. Руками не правится: её и суммы во всех data-pv вписывает
+     python3 tools/build_partners.py (тест сверяет копию с файлом) -->
+<script type="application/json" id="program-data">{"about":"Цены v4 и партнёрская программа Andre AI (владелец 29.11) — одно место правды для главной andre.technology и сайта партнёров (FR-SITE152). Деньги — в центах: {\"eur\": 490} = €4,90, {\"usd\": 10000} = $100. Руками правится только этот файл; встроенные копии и цифры на страницах вписывает python3 tools/build_partners.py, совпадение с таблицей владельца сверяет tests/test_partners.py.","date":"2026-11-29","interview":{"price":{"eur":1000},"processes":10},"neuronium":{"price":{"usd":10000},"processes":10},"starter":{"price":{"eur":15900},"level":"lead","processes":10},"review":{"processes_per_hour":10,"from":{"eur":490},"to":{"eur":1890}},"bootcamp":{"sessions":12,"minutes":60},"commission":{"percent":10,"interview":{"eur":100},"neuronium":{"usd":1000}},"levels":[{"id":"junior","name":"Junior","client":{"eur":490},"client10":{"eur":4900},"payout10":{"eur":3000}},{"id":"junior_plus","name":"Junior+","client":{"eur":690},"client10":{"eur":6900},"payout10":{"eur":4000}},{"id":"middle","name":"Middle","client":{"eur":890},"client10":{"eur":8900},"payout10":{"eur":5000}},{"id":"middle_plus","name":"Middle+","client":{"eur":1090},"client10":{"eur":10900},"payout10":{"eur":6000}},{"id":"senior","name":"Senior","client":{"eur":1290},"client10":{"eur":12900},"payout10":{"eur":7000}},{"id":"lead","name":"Lead","client":{"eur":1490},"client10":{"eur":14900},"payout10":{"eur":8000}},{"id":"head","name":"Head","client":{"eur":1690},"client10":{"eur":16900},"payout10":{"eur":9000}},{"id":"chief","name":"Chief","client":{"eur":1890},"client10":{"eur":18900},"payout10":{"eur":10000}}],"example":{"lines":[{"level":"junior_plus","processes":6,"client":{"eur":4140},"payout":{"eur":2400}},{"level":"middle_plus","processes":4,"client":{"eur":4360},"payout":{"eur":2400}}],"client":{"eur":8500},"payout":{"eur":4800}},"lead_example":{"level":"lead","processes":10,"review":{"eur":8000},"interview":{"eur":100},"neuronium":{"usd":1000},"clients_per_day":1,"workdays":20,"month":12,"clients":240,"orders":{"eur":162000},"subscriptions":{"usd":240000}}}</script>
 <script>
 (function () {
   'use strict';
@@ -1238,40 +1251,38 @@
     en: [[0.69,"Hi, I'm Andre AI"],[2.11,"also known as Dataist"],[3.93,"I help companies adapt"],[5.31,"to the new AI economy"],[7.53,"and scale without growing headcount"],[9.71,"I start by assessing"],[10.89,"where your business is today"],[12.93,"then build a clear"],[14.11,"AI transformation strategy"],[15.45,"and redesign how your company operates"],[18.05,"with AI employees working"],[20.01,"alongside your team"],[21.71,"Beyond business"],[22.91,"I'm building a personal AI assistant"],[24.81,"for a more mindful life"],[26.85,"And I teach people how to build"],[28.07,"AI agents, AI products"],[30.69,"and even AI companies"],[31.89,"on their own, without a team"],[34.27,"Because I believe the new economy"],[36.23,"will be built by people"],[37.17,"who create real value"],[38.83,"and take responsibility"],[39.67,"for what they build"],[41.47,"Through my media"],[42.77,"I share the news, technologies"],[44.41,"and insights shaping what comes next"],[46.95,"Everything I do"],[47.91,"is connected by one mission"],[49.77,"AI for Human Good"],[51.77,"The new AI economy is coming"],[53.97,"Let's build it together"]],
     ru: [[0.49,"Привет, я Андре AI"],[1.65,"также известный как Датаист"],[3.13,"Я помогаю компаниям адаптироваться"],[4.81,"к новой AI-экономике"],[6.15,"и масштабироваться без роста штата"],[8.09,"Сначала я оцениваю"],[9.51,"текущее состояние бизнеса"],[10.79,"затем выстраиваю"],[11.61,"понятную стратегию AI-трансформации"],[13.81,"и перестраиваю работу компании"],[15.49,"так, чтобы AI-сотрудники"],[17.29,"работали вместе с вашей командой"],[19.23,"Помимо бизнеса"],[20.15,"я создаю персонального AI-ассистента"],[22.59,"для более осознанной жизни"],[24.13,"А ещё я учу людей самостоятельно"],[25.87,"создавать AI-агентов, AI-продукты"],[28.53,"и даже AI-компании — без команды"],[30.85,"Я верю, что новую экономику"],[32.59,"будут строить люди"],[33.43,"которые создают реальную ценность"],[35.11,"и берут ответственность"],[36.29,"за то, что они делают"],[37.55,"В своих медиа я рассказываю"],[39.19,"о новостях, технологиях и идеях"],[41.19,"которые формируют наше будущее"],[43.01,"Всё, что я делаю"],[43.99,"объединяет одна миссия"],[45.43,"AI во благо людей"],[46.81,"Новая AI-экономика уже зарождается"],[49.65,"давайте строить её вместе"]]
   };
-  /* Калькулятор цен (FR-SITE113…118, владелец 26.11; ценовая политика §2–§3). Только доллары. Ползунок «сколько сотрудников» (1 … 1000+)
-     выбирает группу размера компании, границы включены: 1–10 — стратегия A = $100 разово, Нейроний N = $100 в месяц; 11–100 — $500 / $500;
-     101–249 — $1 000 / $1 000; 250+ — «По запросу» и заявка. Пакеты: стратегия = A; платформа = A + N за первый месяц, дальше N в месяц;
-     трансформация = A + 3N + B за первые три месяца, дальше N в месяц, где B — буткемп: 12 ч × ставка консультанта ÷ 0,70 (публичная ставка
-     $50/ч → $857,14). Год = 12 месяцев Нейрония по цене 10 (−17%): платформа A + 10N, трансформация A + 10N + B, рядом зачёркнутая цена тех же
-     12 месяцев помесячно; стратегия и буткемп разовые — без скидки. Деньги — в центах. Та же сетка — на лендинге ИИ-стратегии
-     (tools/build_strategy.py: BANDS, EMP_STOPS, BOOTCAMP_*, YEAR_PAID): сверяет тест */
-  var EMP = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 101, 125, 150, 175, 200, 225, 249, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 1000];
-  var BANDS = [{ id: '1–10', hi: 10, a: 100, n: 100 }, { id: '11–100', hi: 100, a: 500, n: 500 }, { id: '101–249', hi: 249, a: 1000, n: 1000 }, { id: '250+', hi: null, a: null, n: null }];
-  var YEAR_PAID = 10, BOOT = Math.round(12 * 50 * 100 / 0.7);   /* буткемп в центах: 12 ч × $50 ÷ 0,70 = 85 714 ($857,14) */
-  function bandOf(n) { for (var i = 0; i < BANDS.length; i++) if (BANDS[i].hi == null || n <= BANDS[i].hi) return i; return BANDS.length - 1; }
-  /* цена пакета в центах: now — в шапке карточки, was — зачёркнутая (только «Год»: те же 12 месяцев помесячно), next — продление; у 250+ — null */
-  function pkgPrice(key, bi, period) {
-    var b = BANDS[bi]; if (b.a == null) return null;
-    var A = b.a * 100, N = b.n * 100, y = period === 'year', B = key === 'transformation' ? BOOT : 0;
-    if (key === 'strategy') return { now: A, was: null, next: null };
-    return { now: A + (y ? YEAR_PAID : key === 'platform' ? 1 : 3) * N + B, was: y ? A + 12 * N + B : null, next: y ? YEAR_PAID * N : N };
+  /* Цены v4 (FR-SITE152…156, владелец 29.11). Одно место правды — partners/program.json: его копию (#program-data) и суммы во всех data-pv
+     вписывает python3 tools/build_partners.py, руками здесь цифр нет (NFR-SITE119). Клиент платит: ИИ-интервью и подготовка 10 процессов —
+     €10 разово; экспертная проверка — по уровню консультанта и объёму, от €4,90 (Junior) до €18,90 (Chief) за процесс; Нейроний на 10
+     процессов — $100 за оплаченный месяц; стартовый пакет с Lead — €159 разово (интервью и базовая проверка 10 процессов, подписка отдельно);
+     буткемп и сложные работы — по смете. Цены от размера компании не зависят. Деньги — в центах {eur|usd: центы} */
+  var PROGRAM = (function () { try { return JSON.parse(document.getElementById('program-data').textContent); } catch (e) { return null; } })();
+  /* путь в program.json: «levels.junior.client», «example.lines.0.client» — в списке по номеру или по id */
+  function pv(path) {
+    var cur = PROGRAM, seg = String(path).split('.');
+    for (var i = 0; i < seg.length && cur != null; i++) {
+      if (Object.prototype.toString.call(cur) === '[object Array]') {
+        var k = seg[i], hit = null;
+        if (/^\d+$/.test(k)) hit = cur[+k]; else for (var j = 0; j < cur.length; j++) if (cur[j] && cur[j].id === k) { hit = cur[j]; break; }
+        cur = hit;
+      } else cur = typeof cur === 'object' ? cur[seg[i]] : null;
+    }
+    return cur && typeof cur === 'object' && (typeof cur.eur === 'number' || typeof cur.usd === 'number') ? cur : null;
   }
-  /* «≈ $X на сотрудника в месяц»: месячная часть Нейрония (за год — 10N / 12) ÷ сотрудников, до доллара */
-  function perEmp(bi, period, n) { var b = BANDS[bi]; return b.n == null ? null : Math.round((period === 'year' ? YEAR_PAID * b.n / 12 : b.n) / n); }
-  /* деньги (FR-SITE151): целые доллары, округление «вверх от .5» — по-русски «$1 257», по-английски «$1,257»; центы — только в оплате продукта */
-  function money(c, L) { var d = Math.floor((c + 50) / 100);
-    return '$' + String(d).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : '\u00a0'); }
-  var PRICE_TXT = {
-    ru: { free: 'Бесплатно', upto: 'до 120 процессов', ask: 'По запросу', ask2: 'по запросу', contact: 'Связаться', was: 'было', mo: '/мес', yr: '/год',
-          per: { strategy: 'разово', platform: 'за 1-й месяц', transformation: 'за 3 месяца', year: 'за 1-й год' },
-          next: function (m, y) { return 'далее ' + m + (y ? ' / год' : ' / мес'); }, perEmp: function (m) { return '≈ ' + m + ' на сотрудника в месяц'; },
-          emp: function (n, more) { var d = n % 10, h = n % 100;
-            return n + (more ? '+' : '') + ' ' + (!more && d === 1 && h !== 11 ? 'сотрудник' : !more && d >= 2 && d <= 4 && (h < 12 || h > 14) ? 'сотрудника' : 'сотрудников'); } },
-    en: { free: 'Free', upto: '≤120 proc.', ask: 'On request', ask2: 'on request', contact: 'Contact us', was: 'was', mo: '/mo', yr: '/yr',
-          per: { strategy: 'one-time', platform: 'first month', transformation: 'first 3 months', year: 'first year' },
-          next: function (m, y) { return 'then ' + m + (y ? ' / yr' : ' / mo'); }, perEmp: function (m) { return '≈ ' + m + ' per employee / mo'; },
-          emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); } }
-  };
+  /* NFR-SITE114: «€4,90», «€1 620», «$100» по-русски, «€4.90», «€1,620» по-английски; целые — без центов («€10», «€159»), always — центы всегда, как в
+     таблице владельца («€49,00»); крупная цена — знак валюты и центы мельче, разряды узким промежутком (те же правила — у сборщика) */
+  var SIGN = { eur: '€', usd: '$' };
+  function parts(o, L) { var cur = typeof o.eur === 'number' ? 'eur' : 'usd', c = Math.round(o[cur]), d = Math.floor(c / 100), r = c % 100;
+    return { s: SIGN[cur], d: String(d), r: r, dec: L === 'en' ? '.' : ',', sep: L === 'en' ? ',' : '\u00a0' }; }
+  function money(o, L, always) { var q = parts(o, L);
+    return q.s + q.d.replace(/\B(?=(\d{3})+(?!\d))/g, q.sep) + (q.r || always ? q.dec + (q.r < 10 ? '0' : '') + q.r : ''); }
+  function bigMoney(o, L) { var q = parts(o, L);
+    return '<span class="cur">' + q.s + '</span>' + q.d.replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : '<span class="th"></span>') +
+      (q.r ? '<small>' + q.dec + (q.r < 10 ? '0' : '') + q.r + '</small>' : ''); }
+  /* FR-SITE155: каждая позиция ведёт в продукт по контракту входа (Andre AI, §1) — тем пакетом продукта, что ближе по смыслу: интервью — вход
+     стратегии (strategy), Нейроний — платформа (platform), проверка и стартовый пакет — пакет с консультантом (transformation). Размера команды и
+     периода в адресе больше нет: цены от них не зависят, продукт берёт размер у компании */
+  var PKG = { interview: 'strategy', review: 'transformation', neuronium: 'platform', starter: 'transformation' };
   var DIMS = { ru: ['Стратегия', 'Люди', 'Инфраструктура', 'Данные', 'Модели', 'Внедрение', 'R&D'], en: ['Strategy', 'People', 'Infrastructure', 'Data', 'Models', 'Deployment', 'R&D'] };
   var SHAPES = [[1, 1, 0.6, 1, 0.6, 0.8, 0.5], [2, 2, 1.2, 2, 1.2, 1.8, 1], [3, 3, 3.6, 3, 2.8, 3, 2], [4, 4, 4.4, 3.8, 3.8, 4.4, 3.2], [5, 4.8, 5, 4.8, 4.7, 5, 4.6]];
   var FLOW = { ru: { asis: 'КАК ЕСТЬ', tobe: 'КАК БУДЕТ', a: ['Клиент', 'Менеджер', 'Аналитик', 'Дизайнер', 'Инженер'], b: ['Клиент', 'Агент', 'Оператор'] },
@@ -1295,12 +1306,24 @@
     'c1a': 'Sales', 'c1': 'AI agent answers inbound leads', 'c2a': 'Support', 'c2': 'AI agent handles routine questions', 'c3a': 'Marketing', 'c3': 'AI agent drafts the content plan',
     'c4a': 'Finance', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers', 'c6a': 'Operations', 'c6': 'AI agent watches the stock',
     'c7a': 'Legal', 'c7': 'AI agent reviews contracts', 'c8a': 'Analytics', 'c8': 'AI agent builds the reports', 'c9a': 'Logistics', 'c9': 'AI agent plans deliveries',
-    's8.k': 'Pricing', 's8.h': '<span class="l">Choose your <span class="go">path</span> to</span><span class="l"><span class="pv">AI transformation</span></span>', 's8.step1': 'Team size',
-    's8.month': 'Month', 's8.year': 'Year <em>−17%</em>', 's8.first': 'First process free',
-    'p1': 'AI Strategy', 'p2': 'AI Platform', 'p3': 'AI Transformation', 'rec': 'Recommended',
+    's8.k': 'Pricing', 's8.h': '<span class="l">Choose your <span class="go">path</span> to</span><span class="l"><span class="pv">AI transformation</span></span>', 
+    's8.gift': 'AI assessment and your first process are free', 'rec': 'Recommended',
+    'p4.i': 'AI interview', 'p4.r': 'Expert review', 'p4.n': 'Neuronium', 'p4.s': 'Starter pack with a Lead',
+    's8.once': 'one-time', 's8.from': 'from', 's8.per.p': 'per process', 's8.per.m': 'per month',
+    's8.add.i': '10 processes prepared', 's8.add.r': 'By consultant level: Junior to Chief', 's8.add.n': 'Platform for 10 processes',
+    's8.add.s': 'Interview and a basic review of 10 processes',
+    's8.c.free': 'free', 's8.i.1': 'AI interview', 's8.c.p10': '10 processes', 's8.i.2': 'AS-IS and TO-BE', 's8.c.maps': 'maps', 's8.i.3': 'Roadmap', 's8.c.draft': 'draft',
+    's8.r.1': 'AS-IS and TO-BE review', 's8.c.nr': 'in Neuronium', 's8.r.3': 'Timeline', 's8.c.week': 'one week', 's8.lv': 'Prices by level',
+    's8.n.1': 'AI processes', 's8.n.2': 'AI agents', 's8.n.3': 'Company knowledge', 's8.s.2': 'Consultant review', 's8.c.apart': 'separately',
+    's8.go.interview': 'Start the interview — <span data-pv="interview.price">€10</span>', 's8.go.review': 'Order a review — from <span data-pv="review.from">€4.90</span>',
+    's8.go.neuronium': 'Connect Neuronium — <span data-pv="neuronium.price">$100</span>/mo', 's8.go.starter': 'Starter pack — <span data-pv="starter.price">€159</span>',
+    's8.first': 'First process of 10 — free', 's8.paid': 'Pay for the accepted result', 's8.month1': 'For each paid month',
+    's8.extra': 'Extra consultant work — separately',
+    's8.lv.h': 'Prices by level', 's8.lv.c1': 'Level', 's8.lv.c2': 'Per process', 's8.lv.c3': 'Per 10',
+    's8.lv.note': 'The price is proportional to the number of processes. 10 processes take about an hour of a consultant’s work.',
+    's8.quote': 'Bootcamp and complex work — by estimate', 's8.quote.go': 'Request an estimate',
     'pd1': 'Processes, roles and a roadmap', 'pd2': 'Strategy plus an AI operating system', 'pd3': 'AI implementation with a consultant: schemes checked, loaded into Neuronium and handed over working',
     'i0': 'AI assessment', 'i1': 'AI strategy', 'i2': 'Neuronium AI platform', 'i3': 'AI implementation',
-    's8.c.strategy': 'Buy AI Strategy', 's8.c.platform': 'Connect AI Platform', 's8.c.transformation': 'Start AI Transformation',
     's9.h': '<span class="l"><span class="pv">Scale</span> your <span class="go">business</span></span><span class="l">without scaling the team</span>',
     'ft1': 'Maturity', 'ft2': 'AI Strategy', 'ft3': 'Business OS', 'ft4': 'Implementation',
     'qm1': 'What does the diagnostic cost and how long is it?', 'am1': 'It’s free and takes about 10 minutes: 35 short questions about how your company works.',
@@ -1351,7 +1374,7 @@
     'fq.s3': 'How long does it take?',
     'fa.s3': 'From a few days to two weeks, depending on the number of processes.',
     'fq.s5': 'How much does it cost?',
-    'fa.s5': 'A one-time payment by company size: $100 for up to 10 employees, $500 for 11–100, $1,000 for 101–249, on request for 250+. Your first process is free.',
+    'fa.s5': 'The AI interview and 10 prepared processes — <span data-pv="interview.price">€10</span> one-time, whatever the size of your company. The AI assessment and your first process are free: the first process is part of your first block of 10.',
     'fq.s6': 'Can we implement it ourselves?',
     'fa.s6': 'Yes, the strategy is a ready plan. With the platform and an implementation consultant it goes faster.',
     'ft.o': 'Business OS',
@@ -1364,7 +1387,7 @@
     'fq.o5': 'Do I need an IT team?',
     'fa.o5': 'No: the platform is ready, and processes are set up from your strategy.',
     'fq.o6': 'How much is the platform?',
-    'fa.o6': 'A subscription from $100/month depending on company size, plus the strategy as a one-time payment. A year costs 10 months.',
+    'fa.o6': 'Neuronium for 10 processes — <span data-pv="neuronium.price">$100</span> for each paid month. The starter pack with a Lead — <span data-pv="starter.price">€159</span> one-time: the interview and a basic review of 10 processes; the subscription is separate.',
     'ft.t': 'Implementation',
     'fq.t1': 'What does the consultant do?',
     'fa.t1': 'A partner consultant checks the as-is and to-be schemes, loads them into Neuronium, runs them and hands them over working.',
@@ -1373,7 +1396,7 @@
     'fq.t3': 'What do I get in the end?',
     'fa.t3': 'The processes work in Neuronium: agents run them, people manage and make decisions.',
     'fq.t4': 'How much is implementation?',
-    'fa.t4': 'From $7.14 per process at the consultant’s $50/hour rate: 10 processes take about one hour of the consultant. Up to 120 processes are included in the AI Transformation package.',
+    'fa.t4': 'By consultant level: from <span data-pv="levels.junior.client">€4.90</span> per process with a Junior to <span data-pv="levels.chief.client">€18.90</span> with a Chief. 10 processes take about an hour of a consultant’s work. You pay only for the accepted result; the deadline is one week.',
     'fq.t5': 'When do I pay the consultant?',
     'fa.t5': 'Only for the accepted result.',
     'f.l1': 'AI Roadmap',
@@ -1434,14 +1457,14 @@
     'ph.name': 'Your name', 'ph.email': 'Your email *', 'lead.err': 'Please enter a valid email.', 'lead.btn': 'Contact me', 'lead.thx': 'Thank you!', 'lead.thxs': 'We’ll contact you soon.'
   };
   var ARIA = {
-    ru: { send: 'Отправить', write: 'Написать Андрею', prev: 'Предыдущий блок', next: 'Следующий блок', period: 'Оплата: помесячно или за год', topics: 'Темы', path: 'Путь', road: 'Путь: диагностика, план ИИ-трансформации, ИИ-сотрудники, ИИ-внедрение с консультантом, ИИ-бизнес', sound: 'Звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть', hero: 'ИИ-трансформация бизнеса', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет',
+    ru: { lv: 'Свернуть цены по уровням', send: 'Отправить', write: 'Написать Андрею', prev: 'Предыдущий блок', next: 'Следующий блок', period: 'Оплата: помесячно или за год', topics: 'Темы', path: 'Путь', road: 'Путь: диагностика, план ИИ-трансформации, ИИ-сотрудники, ИИ-внедрение с консультантом, ИИ-бизнес', sound: 'Звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть', hero: 'ИИ-трансформация бизнеса', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет',
           os: 'ИИ-мозг: запрос бежит по связям и превращается в план, данные, ТЗ, макет, код и релиз', start: 'Начать ИИ-трансформацию', products: 'Продукты' },
-    en: { send: 'Send', write: 'Message Andre', prev: 'Previous block', next: 'Next block', period: 'Billing: monthly or yearly', topics: 'Topics', path: 'Path', road: 'Path: AI assessment, AI playbook, AI employees, AI implementation with a consultant, AI business', sound: 'Sound', sections: 'Sections', menu: 'Menu', close: 'Close', hero: 'AI transformation for business', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be',
+    en: { lv: 'Collapse prices by level', send: 'Send', write: 'Message Andre', prev: 'Previous block', next: 'Next block', period: 'Billing: monthly or yearly', topics: 'Topics', path: 'Path', road: 'Path: AI assessment, AI playbook, AI employees, AI implementation with a consultant, AI business', sound: 'Sound', sections: 'Sections', menu: 'Menu', close: 'Close', hero: 'AI transformation for business', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be',
           os: 'AI brain: a request runs along the connections and turns into a plan, data, specs, a mockup, code and a release', start: 'Start your AI transformation', products: 'Products' }
   };
   var LEAD_TXT = {
-    ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Расчёт пакета', 'Оставьте контакт — пришлю расчёт для вашей компании.'], sending: 'Отправка…' },
-    en: { early: ['Coming soon', 'Leave your email to get early access.'], base: ['Leave your contact', 'I’ll get back to you with the details.'], quote: ['Package quote', 'Leave your contact and I’ll send a quote for your company.'], sending: 'Sending…' }
+    ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Смета', 'Оставьте контакт — пришлю смету: буткемп, интеграции, встречи, пилот.'], sending: 'Отправка…' },
+    en: { early: ['Coming soon', 'Leave your email to get early access.'], base: ['Leave your contact', 'I’ll get back to you with the details.'], quote: ['Estimate', 'Leave your contact and I’ll send an estimate: bootcamp, integrations, meetings, a pilot.'], sending: 'Sending…' }
   };
   var UI = { ru: { listen: 'Послушать', title: 'Andre AI Technologies | ИИ-трансформация бизнеса' }, en: { listen: 'Listen', title: 'Andre AI Technologies | AI Transformation for Business' } };
 
@@ -1466,7 +1489,7 @@
   }
   function rr(el) { var r = el.getBoundingClientRect(), c = CV(); return { left: (r.left - c.x) / c.k, top: (r.top - c.y) / c.k, width: r.width / c.k, height: r.height / c.k }; }
   var slides = $$('.slide'), ORDER = slides.map(function (s) { return s.id; });
-  var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, emp: 4, period: 'month', pkg: 'transformation', lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
+  var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
   var RU = null, RU_PH = null;
   function t(k) { return state.lang === 'en' ? (EN[k] != null ? EN[k] : RU[k]) : RU[k]; }
 
@@ -1942,7 +1965,7 @@
     $$('.lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
     document.title = UI[lang].title; sset('ait_lang', lang); if (!init) syncUrl();
     $$('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); el.setAttribute('aria-label', ARIA[lang][k]); });
-    renderCalc(); buildRadar(); buildFlow(); buildOrbit();
+    renderPrices(); buildRadar(); buildFlow(); buildOrbit();
     if (!init && G) { mobLayout(); buildRoad(); }
     if (!init) runFlow(ORDER[state.i] === 'strategy');
     if (init) { vid.setAttribute('src', headSrc(ORDER[state.i])); vid.muted = true; } else if (changed) applyHeadSrc();
@@ -2263,20 +2286,10 @@
     var d = vid.duration; if (d && isFinite(d)) ringBar.style.strokeDashoffset = (307.9 * (1 - ct / d)).toFixed(1);
   }
 
-  /* ---------- калькулятор (FR-SITE113…118) ---------- */
-  /* разряды — узким промежутком (обычный пробел в моноширинном шрифте шириной с цифру) */
-  function thin(t) { return String(t).replace(/\u00a0/g, '<span class="th"></span>'); }
-  /* FR-SITE116, NFR-SITE104: изменившееся число коротко «прокатывается» — появляется со сдвигом снизу (240 мс); при prefers-reduced-motion —
-     сразу. Первая отрисовка и смена языка без анимации */
-  function roll(el, html, quiet) {
-    if (el.innerHTML === html) return;
-    el.innerHTML = html;
-    if (quiet || !html || !el.animate || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    el.animate([{ opacity: 0, transform: 'translateY(0.35em)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-  }
-  /* ---------- вход в продукт (FR-SITE140…142) ---------- */
-  /* Контракт входа с сайта (Andre AI, §1): strategy.andre.technology/?pkg=…&emp=…&period=…&lang=…[&promo=…][&partner=…] — продукт запоминает
-     выбор и ведёт гостя во вход стратегии, а не в тест зрелости на 35 вопросов (отчёт сквозного прохода 26.11, P1 №1: пакет и размер терялись) */
+  /* ---------- цены v4 (FR-SITE152…156) ---------- */
+  /* ---------- вход в продукт (FR-SITE140…142, ред. FR-SITE155) ---------- */
+  /* Контракт входа с сайта (Andre AI, §1): strategy.andre.technology/?pkg=…&lang=…[&promo=…][&partner=…] — продукт запоминает
+     выбор и ведёт гостя во вход стратегии, а не в тест зрелости на 35 вопросов (отчёт сквозного прохода 26.11, P1 №1: пакет терялся) */
   var PRODUCT = 'https://strategy.andre.technology/';
   /* FR-SITE141: промокод и партнёр — из адреса, с которым открыли страницу (ссылка партнёра andre.technology/?promo=NIKA10&partner=…). Читаются
      здесь, при разборе скрипта: первый же показ слайда (syncUrl) переписывает адрес на ?lang=…, и к нажатию кнопки их там уже нет. Берутся только
@@ -2290,45 +2303,24 @@
     });
     return out;
   })();
-  function entryUrl(pkg, n) { return PRODUCT + '?pkg=' + pkg + '&emp=' + n + '&period=' + state.period + '&lang=' + state.lang + REF; }
-  /* FR-SITE118: источник заявки 250+ — размер, группа, период и пакет без валюты: «Pricing: 1000+ (250+) / year / platform» */
-  function leadSource(pkg) { var n = EMP[state.emp]; return 'Pricing: ' + n + (n >= EMP[EMP.length - 1] ? '+' : '') + ' (' + BANDS[bandOf(n)].id + ') / ' + state.period + ' / ' + pkg; }
-  var calcLang = null;
-  function renderCalc() {
-    var L = state.lang, P = PRICE_TXT[L], n = EMP[state.emp], more = n >= EMP[EMP.length - 1], bi = bandOf(n), y = state.period === 'year',
-        quiet = calcLang !== L, b = BANDS[bi];
-    calcLang = L;
-    /* ползунок: заливка до бегунка, рядом — число; экранному диктору — словами с группой; под ползунком подсвечена группа */
-    var rg = $('#emp-n'); rg.value = String(state.emp); rg.style.setProperty('--fill', (state.emp / (EMP.length - 1) * 100).toFixed(2) + '%');
-    rg.setAttribute('aria-valuetext', P.emp(n, more) + ' (' + b.id + ')');
-    $('#emp-v').innerHTML = '<b>' + n + (more ? '+' : '') + '</b>';
-    $$('#bands li').forEach(function (li, k) { li.classList.toggle('on', k === bi); });
-    $$('#period button').forEach(function (bt) { bt.setAttribute('aria-pressed', bt.getAttribute('data-period') === state.period ? 'true' : 'false'); });
-    /* крупная цена: «$» отдельно и мельче, разряды узким промежутком, центы мельче */
-    function big(c) { var m = money(c, L).slice(1), k = m.search(/[.,]\d\d$/);
-      return k < 0 ? thin(m) : thin(m.slice(0, k)) + '<small>' + m.slice(k) + '</small>'; }
-    $$('#pkgs .tier').forEach(function (c) {
-      var key = c.getAttribute('data-pkg'), p = pkgPrice(key, bi, state.period), row = $('.pr-row', c), pe = perEmp(bi, state.period, n);
-      row.classList.toggle('ask', !p);
-      roll($('.num', row), p ? big(p.now) : P.ask, quiet);
-      $('.per', row).textContent = !p ? '' : key === 'strategy' ? P.per.strategy : y ? P.per.year : P.per[key];
-      /* FR-SITE115: в «Год» над ценой — зачёркнутая прежняя (тот же пакет помесячно за 12 месяцев), экранному диктору — «было $X» */
-      roll($('.t-was', c), p && p.was ? '<s><span class="sr">' + P.was + ' </span>' + thin(money(p.was, L)) + '</s>' : '', quiet);
-      /* продление — своей строкой; «≈ $X на сотрудника в месяц» меняется на каждом шаге ползунка (FR-SITE116) */
-      roll($('.t-next', c), p && p.next ? thin(P.next(money(p.next, L), y)) : '', quiet);
-      roll($('.t-emp', c), p && p.next ? thin(P.perEmp(money(pe * 100, L))) : '', quiet);
-      /* чек: у каждой строки своя цена — диагностика бесплатно, стратегия разово, платформа за месяц или год, внедрение — до 120 процессов (FR-SITE151: цена пакета прежняя, в чеке — объём) */
-      var CC = { a: P.free, s: p ? money(b.a * 100, L) : P.ask2, p: p ? money((y ? YEAR_PAID : 1) * b.n * 100, L) + (y ? P.yr : P.mo) : P.ask2,
-                 t: p ? P.upto : P.ask2 };
-      $$('[data-c]', c).forEach(function (x) { x.innerHTML = thin(CC[x.getAttribute('data-c')]); });
-      /* FR-SITE118: у 250+ вместо «Начать ИИ-трансформацию» — «Связаться» (та же заявка) */
-      var go = c.querySelector('.t-go [data-i18n]'); go.innerHTML = p ? t(go.getAttribute('data-i18n')) : P.contact;
-      /* FR-SITE140, FR-SITE142: до 250 кнопка — ссылка в продукт с пакетом, размером, периодом и языком (та же вкладка, Ctrl/Cmd-клик — новая);
-         у 250+ клик открывает заявку (ниже), а адрес — письмо с той же темой: на него ведут только Ctrl/Cmd-клик и средняя кнопка */
-      var a = go.parentNode;
-      a.setAttribute('href', p ? entryUrl(key, n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource(key)));
-      if (p) a.removeAttribute('aria-haspopup'); else a.setAttribute('aria-haspopup', 'dialog');
+  function entryUrl(key) { return PRODUCT + '?pkg=' + PKG[key] + '&lang=' + state.lang + REF; }
+  /* FR-SITE155: «Буткемп и сложные работы — по смете» — прежняя заявка (FormSubmit), источник называет, что считать */
+  var QUOTE_SOURCE = 'Pricing: quote (bootcamp, custom work)';
+  /* NFR-SITE114: суммы во всех data-pv — из program.json на языке страницы: в карточках, в таблице уровней, на кнопках и в ответах FAQ.
+     Словарь EN несёт те же data-pv (их вписывает сборщик), поэтому после смены языка их достаточно переписать */
+  function fillPrices() {
+    if (!PROGRAM) return;
+    $$('[data-pv]').forEach(function (el) {
+      var o = pv(el.getAttribute('data-pv')), big = el.classList.contains('num'); if (!o) return;
+      var h = big ? bigMoney(o, state.lang) : money(o, state.lang, el.hasAttribute('data-c'));
+      if (big) { if (el.innerHTML !== h) el.innerHTML = h; } else if (el.textContent !== h) el.textContent = h;
     });
+  }
+  function renderPrices() {
+    fillPrices();
+    /* FR-SITE140, FR-SITE155: кнопка позиции — ссылка в продукт (та же вкладка, Ctrl/Cmd-клик — новая), язык и промокод партнёра — в адресе */
+    $$('#pkgs .t-go').forEach(function (a) { a.setAttribute('href', entryUrl(a.getAttribute('data-pick'))); });
+    $('#pricing [data-quote]').setAttribute('href', 'mailto:admin@andre.technology?subject=' + encodeURIComponent(QUOTE_SOURCE));
     fitPricing();
   }
   /* длинная цена не переносится и не распирает карточку: цифры ужимаются по ширине карточки, высота строки цены прежняя (--nf, NFR-SITE103) */
@@ -2342,7 +2334,7 @@
   }
   function fitPrices() {
     $$('#pkgs .pr-row').forEach(function (r) { shrink(r, $('.num', r), 0.55); });
-    $$('#pkgs .t-add, #pkgs .t-was').forEach(function (a) { shrink(a, a, 0.7); });
+    $$('#pkgs .t-add').forEach(function (a) { shrink(a, a, 0.7); });
     $$('#pkgs .t-inc button').forEach(function (b) { var c = $('.t-c', b); if (c) shrink(b, c, 0.7); });
   }
   /* слайд цен не листается внутри (FR-SITE95): если содержимое выше рамки — короткий телефон, планшет, очень широкое окно, — оно ужимается
@@ -2357,14 +2349,30 @@
       inn.style.zoom = (z * room / now * 0.995).toFixed(4);
     }
   }
-  /* FR-SITE116: цена меняется во время перетаскивания — событие input, а не change */
-  $('#emp-n').addEventListener('input', function (e) { state.emp = +e.target.value; renderCalc(); });
-  $('#period').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; state.period = b.getAttribute('data-period'); renderCalc(); });
-  /* FR-SITE140: до 250 нажатие — обычный переход по ссылке в продукт (адрес уже стоит). FR-SITE142, FR-SITE118: у 250+ — прежняя заявка, её
-     источник называет размер, группу, период и пакет — без валюты: «Pricing: 1000+ (250+) / year / platform» */
-  $('#pkgs').addEventListener('click', function (e) { var b = e.target.closest('[data-pick]'); if (!b) return; state.pkg = b.getAttribute('data-pick');
-    if (BANDS[bandOf(EMP[state.emp])].a != null) return;
-    e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); });
+  /* FR-SITE154, NFR-SITE117: «Цены по уровням» раскрывает таблицу поверх карточки проверки (aria-expanded), фокус — на «Свернуть»; крестик и Esc
+     сворачивают, фокус возвращается на кнопку */
+  var lvBtn = $('#pkgs .lv-open'), lvPanel = $('#lv-panel');
+  function levels(open, focus) {
+    if (!lvBtn || !lvPanel) return;
+    var was = lvBtn.getAttribute('aria-expanded') === 'true';
+    lvBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    lvPanel.hidden = !open; lvPanel.parentNode.classList.toggle('lv-on', open);
+    $$(':scope > :not(.lv-panel)', lvPanel.parentNode).forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+    if (open && focus) { try { $('.lv-x', lvPanel).focus({ preventScroll: true }); } catch (e) {} }
+    else if (!open && was && focus) { try { lvBtn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  if (lvBtn) lvBtn.addEventListener('click', function (e) { e.stopPropagation(); levels(lvBtn.getAttribute('aria-expanded') !== 'true', true); });
+  /* Пробел и Enter на кнопке и в таблице нажимают кнопку, а не листают слайды (общий обработчик клавиш листает по Пробелу) */
+  function keepKey(e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); }
+  if (lvBtn) lvBtn.addEventListener('keydown', keepKey);
+  if (lvPanel) {
+    $('.lv-x', lvPanel).addEventListener('click', function (e) { e.stopPropagation(); levels(false, true); });
+    lvPanel.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); levels(false, true); } else keepKey(e); });
+  }
+  /* FR-SITE140: нажатие на позицию — обычный переход по ссылке в продукт (адрес уже стоит); «по смете» — прежняя заявка, письмо — для Ctrl/Cmd-клика */
+  $('#pricing [data-quote]').addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); openLead(QUOTE_SOURCE, 'quote'); });
 
   /* ---------- заявки и рассылка (FormSubmit, как на текущем сайте) ---------- */
   var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/admin@andre.technology';

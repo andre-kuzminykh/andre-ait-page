@@ -132,10 +132,12 @@ def launch(pw, net=False):
     return pw.chromium.launch(**opts)
 
 
-def new_page(browser, size, net=False, lang=None, reduced=False, touch=False, record=None):
+def new_page(browser, size, net=False, lang=None, reduced=False, touch=False, record=None, scheme=None):
     """Страница со сбором ошибок: консоль, исключения, а также ответы ≥ 400 и сбои своих запросов
-    (чужие хосты без --net закрыты — их сбои не считаются)."""
+    (чужие хосты без --net закрыты — их сбои не считаются). scheme — тема системы посетителя (dark | light)."""
     kw = {"viewport": {"width": size[0], "height": size[1]}, "locale": "en-US" if lang == "en" else "ru-RU"}
+    if scheme:
+        kw["color_scheme"] = scheme
     if reduced:
         kw["reduced_motion"] = "reduce"
     if touch:
@@ -190,16 +192,17 @@ TAPS = """() => [...document.querySelectorAll('a[href], button, input:not(.hp):n
 
 # ── сценарий для снимков и ролика ──────────────────────────────────────────
 
-def shots(browser, url, outdir, net):
+def shots(browser, url, outdir, net, schemes=("dark",)):
+    """Снимки сценария; schemes — тема системы посетителя (NFR-SITE118: страница тёмная и при светлой теме системы)."""
     os.makedirs(outdir, exist_ok=True)
     made = []
     for lang in ("ru", "en"):
-        for size, tag in ((DESKTOP, "desktop"), (PHONE, "phone")):
-            ctx, pg = open_page(browser, url, size, lang, net=net, touch=size == PHONE)
+        for (size, tag), scheme in ((st, sc) for sc in schemes for st in ((DESKTOP, "desktop"), (PHONE, "phone"))):
+            ctx, pg = open_page(browser, url, size, lang, net=net, touch=size == PHONE, scheme=scheme)
             pg.wait_for_timeout(1200)
 
             def snap(name, full=False):
-                path = os.path.join(outdir, "%s-%s-%s.png" % (tag, lang, name))
+                path = os.path.join(outdir, "%s-%s-%s%s.png" % (tag, lang, name, "" if scheme == "dark" else "-" + scheme))
                 pg.screenshot(path=path, full_page=full)
                 made.append(path)
             snap("1-catalog")
@@ -220,6 +223,12 @@ def shots(browser, url, outdir, net):
             pg.evaluate("document.querySelector('.earn').scrollIntoView({block: 'center'})")
             pg.wait_for_timeout(900)
             snap("6-earn")
+            # FR-SITE157: руководство партнёрской программы — по разделам
+            for sel, name in (("#program", "8-guide"), ("#g-roles", "9-roles"), ("#g-levels", "10-levels"), ("#g-order", "11-order"),
+                              ("#g-prices", "12-prices"), ("#g-referral", "13-referral")):
+                pg.evaluate("s => document.querySelector(s).scrollIntoView()", sel)
+                pg.wait_for_timeout(900)
+                snap(name)
             pg.click("#apply")
             pg.wait_for_timeout(500)
             snap("7-apply-form")
@@ -314,6 +323,7 @@ def main():
     ap.add_argument("--net", action="store_true", help="пускать шрифты и логотип из сети (через прокси окружения)")
     ap.add_argument("--shots", help="папка для снимков")
     ap.add_argument("--video", help="папка для ролика сценария")
+    ap.add_argument("--light", action="store_true", help="снимки ещё и при светлой теме системы (страница остаётся тёмной, NFR-SITE118)")
     a = ap.parse_args()
     base, base2, site_url, sub_url, stop = servers()
     problems = []
@@ -325,7 +335,7 @@ def main():
             print("== partners.andre.technology →", sub_url)
             smoke(b, sub_url, "поддомен", problems)
             if a.shots:
-                for p in shots(b, sub_url, a.shots, a.net):
+                for p in shots(b, sub_url, a.shots, a.net, ("dark", "light") if a.light else ("dark",)):
                     print("  снимок", p)
             if a.video:
                 for p in video(b, sub_url, a.video, a.net):

@@ -18,6 +18,10 @@ FR-SITE134…136 — как стать партнёром: шаги, зараб�
 FR-SITE137/138 — partners.json по схеме, встроенная копия, три примера.
 FR-SITE139 — русский и английский по правилу главной.
 NFR-SITE106…110 — клавиатура, телефон, движение, качество, хостинг.
+FR-SITE152…160, NFR-SITE114…120 — партнёрская программа 29.11: partners/program.json — одно место правды (уровни, цены,
+            выплаты, комиссия; копии и суммы вписывает tools/build_partners.py); руководство — текст владельца дословно (из
+            SPEC-SITE.md) и по-английски; «Как стать партнёром» — выплата по уровню и 10 %; у консультанта с уровнем (поле
+            level продукта) — уровень и цена за процесс; заглушка продукта — с обоими видами; таблицы на телефоне.
 FR-SITE143…148, NFR-SITE111…113 — партнёры через продукт: каталог сначала из продукта
             (/api/partners/public), запасной — partners.json; заявки — POST в продукт, при
             сбое — прежнее письмо FormSubmit; ступень после заявки в партнёры; промокод
@@ -307,20 +311,189 @@ def test_prices_follow_the_pricing_policy():
 
 
 def test_become_a_partner_copy_follows_the_policy():
-    """FR-SITE134/135: три шага и «от $50 до $300 в час»; 70 % услуги, +10 % по
-    промокоду (клиенту −10 % на стратегию и первый месяц Нейрония)."""
-    html, en = _html(), _i18n()["en"]
+    """FR-SITE134, FR-SITE158 (ред. FR-SITE135, программа 29.11): три шага; заработок — выплата за проверку по уровню (от €30 у
+    Junior до €100 у Chief за 10 процессов), оплата за принятый объём, +10 % комиссии с ИИ-интервью и подписки Neuronium (с
+    проверки — нет); калькулятор — по уровням program.json вместо ставки в час, «−10 % клиенту» и «70 % ваши» больше не обещаем."""
+    html, en, js = _html(), _i18n()["en"], _js()
     sec = html[html.index('<section class="become"'):html.index("</section>", html.index('<section class="become"'))]
     assert re.findall(r'<span class="step-n">(\d\d)</span>', sec) == ["01", "02", "03"]
     assert 'data-i18n="be.s1.h">Пройдите Академию Andre AI<' in sec
     assert 'data-i18n="be.s2.h">Получите сертификат<' in sec
-    assert 'data-i18n="be.s3.h">Пройдите собеседование<' in sec
-    assert 'Зарабатывайте от <span class="go">$50</span> до <span class="go">$300</span> в час' in sec
-    assert en["be.earn"] == 'Earn from <span class="go">$50</span> to <span class="go">$300</span> an hour'
-    assert "70 % каждой услуги — ваши" in sec and "÷ 0,70" in sec and "Andre AI — 30 %" in sec
-    assert "+10 % за клиентов по вашему промокоду" in sec and "−10 %" in sec and "первый месяц Нейрония" in sec
-    assert 'id="calc-rate" type="range" min="50" max="300" step="5" value="120"' in sec
-    assert "pr = PRICING.promo(50000)" in _js(), "пример промокода — стратегия за $500 (политика §7)"
+    assert 'data-i18n="be.s3.h">Пройдите собеседование<' in sec and "согласуем ваш уровень" in sec
+    assert ('Выплата за проверку — от <span class="go" data-pv="levels.junior.payout10">€30</span> до '
+            '<span class="go" data-pv="levels.chief.payout10">€100</span> за 10 процессов') in sec
+    assert en["be.earn"].startswith("Review payout — from <span class=\"go\" data-pv=\"levels.junior.payout10\">€30</span>")
+    assert "+10 % за приведённых клиентов" in sec and "С проверки комиссии нет." in sec
+    for gone in ("$50", "$300", "÷ 0,70", "70 % каждой услуги", "−10 %", "promo(50000)", "calc-rate"):
+        assert gone not in sec, gone
+    assert 'id="calc-lv" type="range" min="0" max="7" step="1" value="5"' in sec, "по умолчанию — Lead"
+    assert "$('#c-r-client').textContent = pvMoney(lv.client10); $('#c-r-you').textContent = pvMoney(lv.payout10);" in js
+    for k in ("be.earn", "be.e1.h", "be.e1.p", "be.e2.h", "be.e2.p", "be.e3.h", "be.e3.p", "calc.r1", "calc.r2", "calc.r3", "calc.note"):
+        assert not re.search(r"\$50|\$300|70%|10% off|0\.70", en[k]), (k, en[k])
+    assert "$50" not in html[:html.index("</head>")] and "Партнёрская программа: уровни от Junior до Chief" in html[:html.index("</head>")]
+
+
+# ── FR-SITE152…160, NFR-SITE114…120: цены v4 и руководство партнёрской программы ──
+
+OWNER_TABLE = {   # таблица владельца 29.11, дословно: уровень → (клиент за 1, клиент за 10, выплата за 10)
+    "Junior": ("€4,90", "€49,00", "€30,00"), "Junior+": ("€6,90", "€69,00", "€40,00"), "Middle": ("€8,90", "€89,00", "€50,00"),
+    "Middle+": ("€10,90", "€109,00", "€60,00"), "Senior": ("€12,90", "€129,00", "€70,00"), "Lead": ("€14,90", "€149,00", "€80,00"),
+    "Head": ("€16,90", "€169,00", "€90,00"), "Chief": ("€18,90", "€189,00", "€100,00")}
+
+
+def _program():
+    from tools import build_partners as BP
+    return BP, BP.load_program()
+
+
+def test_program_matches_the_owner_table():
+    """FR-SITE152: partners/program.json — одно место правды для главной и сайта партнёров; его числа — те, что в тексте владельца
+    29.11: интервью €10 за 10 процессов, Нейроний $100 в месяц, таблица уровней, пример с двумя исполнителями (€41,40 / €24,00,
+    €43,60 / €24,00, итого €85,00 / €48,00), стартовый пакет с Lead €159, комиссия 10 % (€1 с €10, $10 с $100), доход Lead (€80,
+    €1, $10; к 12-му месяцу €1 620 и $2 400 при 240 клиентах). Проверка сборщика ловит ошибку в любом из этих чисел."""
+    BP, prog = _program()
+    assert BP.validate_program(prog) == []
+    m = lambda o, c=False: BP.money(o, "ru", c).replace("\u00a0", " ")  # noqa: E731
+    assert [(lv["name"], (m(lv["client"], True), m(lv["client10"], True), m(lv["payout10"], True))) for lv in prog["levels"]] == list(OWNER_TABLE.items())
+    assert (m(prog["interview"]["price"]), prog["interview"]["processes"], m(prog["neuronium"]["price"]), prog["neuronium"]["processes"]) == ("€10", 10, "$100", 10)
+    assert (m(prog["starter"]["price"]), prog["starter"]["level"], m(prog["review"]["from"]), m(prog["review"]["to"])) == ("€159", "lead", "€4,90", "€18,90")
+    ex = prog["example"]
+    assert [(ln["level"], ln["processes"], m(ln["client"], True), m(ln["payout"], True)) for ln in ex["lines"]] == \
+        [("junior_plus", 6, "€41,40", "€24,00"), ("middle_plus", 4, "€43,60", "€24,00")]
+    assert (m(ex["client"], True), m(ex["payout"], True)) == ("€85,00", "€48,00")
+    c = prog["commission"]
+    assert (c["percent"], m(c["interview"]), m(c["neuronium"])) == (10, "€1", "$10")
+    le = prog["lead_example"]
+    assert (m(le["review"]), m(le["interview"]), m(le["neuronium"]), le["clients"], m(le["orders"]), m(le["subscriptions"])) == \
+        ("€80", "€1", "$10", 240, "€1 620", "$2 400")
+    assert (prog["review"]["processes_per_hour"], prog["bootcamp"]["sessions"], prog["bootcamp"]["minutes"]) == (10, 12, 60)
+    for path, bad in (("levels.1.client10", {"eur": 7000}), ("example.client", {"eur": 8400}), ("starter.price", {"eur": 15000}),
+                      ("commission.interview", {"eur": 200}), ("lead_example.orders", {"eur": 160000}), ("review.from", {"eur": 500})):
+        broken = json.loads(json.dumps(prog))
+        seg = path.split(".")
+        node = broken
+        for k in seg[:-1]:
+            node = node[int(k)] if k.isdigit() else node[k]
+        node[seg[-1]] = bad
+        assert BP.validate_program(broken), "проверка пропустила ошибку в %s" % path
+
+
+def test_program_copies_and_amounts_are_built_from_the_file():
+    """FR-SITE152, NFR-SITE119: копии program.json на главной и на странице партнёров совпадают с файлом; каждая сумма в
+    руководстве, в блоке заработка и в английском словаре — элемент data-pv с путём в program.json (руками чисел нет); сборщик
+    ничего не меняет (`python3 tools/build_partners.py --check`)."""
+    BP, prog = _program()
+    for rel in ("index.html", "partners/index.html"):
+        inline = re.search(r'<script type="application/json" id="program-data">(.*?)</script>', _read(rel), re.S).group(1)
+        assert json.loads(inline.replace("<\\/", "</")) == prog, rel
+    assert BP.render_js(_js(), prog) == _js() and BP.render_main(_read("index.html"), prog) == _read("index.html")
+    assert BP.render_index(_html(), _data()) == _html()
+    html = _html()
+    for a, b in (('<section class="guide"', "</section>"), ('<div class="earn rv">', '<div class="be-cta rv">')):
+        i = html.index(a)
+        part = BP.PV_RE.sub("", html[i:html.index(b, i)])
+        assert not re.search(r"[€$]\s?\d", part), re.findall(r".{30}[€$]\s?\d.{10}", part)[:3]
+    en = _js()[_js().index('    "en": {'):_js().index('\n    },')]
+    for k in re.findall(r'"((?:g|be|calc)\.[\w.]+)":', en):
+        v = _i18n()["en"][k]
+        assert not re.search(r"[€$]\s?\d", BP.PV_RE.sub("", v)), (k, v)
+    for path in set(re.findall(r'data-pv=\\?"([a-z0-9_.\-]+)', html + _js())):
+        assert BP._money_ok(BP.resolve(prog, path)), path
+
+
+def _owner_text():
+    """Текст владельца 29.11 — дословно, из SPEC-SITE.md (FR-SITE157)."""
+    spec = _read("SPEC-SITE.md")
+    return spec[spec.index("<!-- owner-text:begin -->"):spec.index("<!-- owner-text:end -->")].split("```text\n", 1)[1].rsplit("```", 1)[0]
+
+
+def _norm(s):
+    import html as H
+    return re.sub(r"\s+", " ", H.unescape(s).replace("\u00a0", " ")).strip()
+
+
+def test_guide_publishes_the_owner_text_verbatim():
+    """FR-SITE157: руководство партнёрской программы — текст владельца 29.11 целиком и дословно: каждый абзац и заголовок есть на
+    странице (номера шагов — счётчиком списка), каждая строка каждой таблицы — строкой таблицы с теми же ячейками; суммы — из
+    program.json, в русском формате владельца."""
+    html = _html()
+    sec = html[html.index('<section class="guide" id="program"'):html.index("</section>", html.index('<section class="guide" id="program"'))]
+    text = _norm(re.sub(r"<[^>]+>", " ", re.sub(r"<(?:span|b|sup)\b[^>]*>|</(?:span|b|sup)>", "", sec)))
+    rows = [[_norm(re.sub(r"<[^>]+>", "", c)) for c in re.findall(r"<t[hd]\b[^>]*>(.*?)</t[hd]>", tr, re.S)]
+            for tr in re.findall(r"<tr\b[^>]*>(.*?)</tr>", sec, re.S)]
+    lines = [ln.strip() for ln in _owner_text().splitlines() if ln.strip()]
+    assert len(lines) > 60, len(lines)
+    seen_tables = 0
+    for ln in lines:
+        if " | " in ln:
+            cells = [_norm(c) for c in ln.split(" | ")]
+            assert cells in rows, "нет строки таблицы: %s" % ln
+            seen_tables += 1
+            continue
+        ln = re.sub(r"^\d\. ", "", ln)
+        assert _norm(ln) in text, "нет текста владельца: %s" % ln
+    assert seen_tables == 30, seen_tables
+    assert 'id="apply-g"' in sec and 'data-i18n="g.cta">Стать партнёром<' in sec
+
+
+def _inner(html, key):
+    """Содержимое элемента data-i18n="key" до его собственного закрывающего тега (вложенные теги того же имени учтены)."""
+    m = re.search(r'<(\w+)\b[^>]*\bdata-i18n="%s"[^>]*>' % re.escape(key), html)
+    tag, i, depth = m.group(1), m.end(), 1
+    for t in re.finditer(r"<(/?)%s\b[^>]*>" % tag, html[i:]):
+        depth += -1 if t.group(1) else 1
+        if not depth:
+            return html[i:i + t.start()]
+    raise AssertionError("не закрыт элемент " + key)
+
+
+def test_guide_is_in_english_too():
+    """FR-SITE157, FR-SITE139: у каждого текста руководства — английский (переводом простыми словами), с теми же суммами data-pv;
+    оглавление ведёт на свои разделы; пункт меню «Программа»."""
+    html, en = _html(), _i18n()["en"]
+    sec = html[html.index('<section class="guide" id="program"'):html.index("</section>", html.index('<section class="guide" id="program"'))]
+    keys = re.findall(r'data-i18n="([^"]+)"', sec)
+    assert len(keys) > 100 and not [k for k in keys if k not in en], [k for k in keys if k not in en]
+    for k in keys:
+        assert sorted(re.findall(r'data-pv="([^"]+)"', en[k])) == sorted(re.findall(r'data-pv="([^"]+)"', _inner(sec, k))), \
+            (k, "суммы в английском — те же, что в русском")
+    for a in re.findall(r'<a href="#(g-\w+)"', sec):
+        assert 'id="%s"' % a in sec, a
+    assert '<a href="#program" data-i18n="nav.program">Программа</a>' in html and en["nav.program"] == "Program"
+    assert en["g.lv.c2"] == "What the consultant does" and en["g.com.h"] == "What the 10% is paid on"
+    assert re.search(r"[А-Яа-яЁё]", " ".join(v for k, v in en.items() if k.startswith("g."))) is None, "в английском нет кириллицы"
+
+
+def test_level_is_optional_and_read_tolerantly():
+    """FR-SITE159: у профиля может быть уровень (`level` — поле продукта под флагом PRICING_V4): «Middle+», «middle_plus»,
+    «middle-plus» читаются одинаково, незнакомое — как без уровня; с уровнем ставка в час необязательна; в своих данных
+    сборщик пропускает только известный уровень. Правило записи одно у страницы и у сборщика."""
+    BP, prog = _program()
+    for v, want in (("Middle+", "middle_plus"), ("middle_plus", "middle_plus"), ("middle-plus", "middle_plus"), ("JUNIOR PLUS", "junior_plus"),
+                    (" Chief ", "chief"), ("lead", "lead"), ("guru", None), ("", None), (5, None)):
+        assert BP.level_id(v, [lv["id"] for lv in prog["levels"]]) == want, v
+    js = _js()
+    assert "var id = v.trim().toLowerCase().replace(/\\+/g, '_plus').replace(/[\\s_-]+/g, '_').replace(/^_+|_+$/g, '');" in js
+    assert "if (!levelOf(p.level) && (typeof p.rate_usd !== 'number' || !(p.rate_usd >= RATE_MIN))) return 'rate_usd';" in js
+    ok = json.loads(json.dumps(_data()[0]))
+    ok["level"] = "Middle+"
+    assert BP.validate([ok]) == []
+    ok["level"] = "guru"
+    assert any("level" in e for e in BP.validate([ok]))
+    assert "if (p.rate_usd == null) { if (state.min > RATE_MIN || state.max < RATE_MAX) return false; }" in js
+    assert "if (x == null || y == null) return x == null && y == null ? 0 : x == null ? 1 : -1;" in js
+
+
+def test_stub_serves_both_kinds_of_profiles():
+    """FR-SITE160: заглушка продукта (tools/api_stub.py, demo_partners) отдаёт оба вида профилей — с уровнем (Ника, «Middle+»,
+    промокод) и без (Лукас, ставка в час); оба проходят проверку схемы; ручной запуск заглушки отдаёт их же."""
+    from api_stub import demo_partners
+    from tools import build_partners as BP
+    got = demo_partners(_data())
+    assert [(p["slug"], p.get("level"), p.get("promo_code"), p["example"]) for p in got] == \
+        [("nika-vetrova", "Middle+", "NIKA10", False), ("lukas-brenner", None, None, False)]
+    assert BP.validate(got) == []
+    assert "partners = demo_partners(json.load(f))" in _read("tools/api_stub.py")
 
 
 def test_academy_step_leads_to_the_course():
@@ -966,8 +1139,11 @@ def test_render_request_form_validates_and_sends_the_slug():
 
 
 def test_render_become_a_partner():
-    """FR-SITE134/135: три шага, «от $50 до $300», Академия — курс на языке
-    посетителя; калькулятор считает по политике."""
+    """FR-SITE134, FR-SITE158 в Chromium: три шага, Академия — курс на языке посетителя; заработок — выплата по уровню (€30 … €100
+    за 10 процессов) и комиссия; калькулятор по уровням program.json: Junior — €49 / €30, Lead — €149 / €80, Chief — €189 / €100;
+    строки комиссии — €10 / €1 и $100 / $10; на английском — тем же смыслом."""
+    from tools import build_partners as BP
+    prog = BP.load_program()
     for lang in ("ru", "en"):
         ctx, pg = _page(lang=lang)
         pg.evaluate("document.querySelector('#become').scrollIntoView()")
@@ -975,17 +1151,106 @@ def test_render_become_a_partner():
         assert steps == (["Пройдите Академию Andre AI", "Получите сертификат", "Пройдите собеседование"] if lang == "ru" else
                          ["Complete the Andre AI Academy", "Get certified", "Pass the interview"]), steps
         big = pg.inner_text("#earn-big")
-        assert "$50" in big and "$300" in big
+        assert "€30" in big and "€100" in big and "$" not in big, big
         assert pg.get_attribute("#academy", "href") == ("https://andre.technology/automation_ru/" if lang == "ru" else "https://andre.technology/automation/")
-        rows = lambda: pg.evaluate("[...document.querySelectorAll('.calc-row dd')].map(d => d.textContent)")
-        for v in (120, 50, 200, 300):
-            if v != 120:
-                pg.evaluate("(v) => { const r = document.querySelector('#calc-rate'); r.value = v; r.dispatchEvent(new Event('input')); }", v)
-            w = _policy(v)
-            assert pg.text_content("#calc-v") == _money(v * 100, lang) + ("/ч" if lang == "ru" else "/h")
-            assert rows() == [_money(w["review"], lang) + _money(w["pay_review"], lang), _money(w["boot"], lang) + _money(w["pay_boot"], lang),
-                              _money(45000, lang) + _money(4500, lang)], (lang, v, rows())
+        rows = lambda: pg.evaluate("[...document.querySelectorAll('.calc-row dd')].map(d => [...d.children].map(x => x.textContent))")  # noqa: E731
+        for i in (5, 0, 7, 3):
+            if i != 5:
+                pg.evaluate("(v) => { const r = document.querySelector('#calc-lv'); r.value = v; r.dispatchEvent(new Event('input')); }", i)
+            lv = prog["levels"][i]
+            assert pg.text_content("#calc-v") == lv["name"]
+            assert rows() == [[BP.money(lv["client10"], lang), BP.money(lv["payout10"], lang)], ["€10", "€1"], ["$100", "$10"]], (lang, i, rows())
+            assert lv["name"] in pg.get_attribute("#calc-lv", "aria-valuetext")
         _clean(pg, "как стать партнёром " + lang)
+        ctx.close()
+
+
+def test_render_guide_reads_on_the_phone():
+    """NFR-SITE115 в Chromium: 390×844 и 1440×900, RU и EN — руководство без прокрутки страницы вбок: каждая таблица не шире своей
+    колонки; на телефоне текстовые таблицы (что оплачивает клиент, уровни, комиссия) — строками, у каждой ячейки подпись столбца на
+    языке страницы; числовые (цены, пример) — таблицей во всю ширину; всё, что нажимают, — не меньше 44 px."""
+    for size in SIZES:
+        for lang in ("ru", "en"):
+            ctx, pg = _page(size, lang, touch=size[0] < 600)
+            pg.evaluate("document.querySelector('#program').scrollIntoView()")
+            pg.wait_for_timeout(300)
+            got = pg.evaluate("""() => { const de = document.documentElement;
+              return { doc: de.scrollWidth - de.clientWidth,
+                tables: [...document.querySelectorAll('#program .gt')].map(t => [t.className, t.getBoundingClientRect().width - t.parentNode.clientWidth, t.scrollWidth - t.clientWidth]),
+                stacked: [...document.querySelectorAll('#program .gt-lv, #program .gt-com, #program .gt-pay')].map(t => getComputedStyle(t).display),
+                labels: [...document.querySelectorAll('#program .gt-lv td, #program .gt-com td, #program .gt-pay td')].map(td => td.getAttribute('data-l')),
+                head: document.querySelector('#program .gt-lv thead th:nth-child(2)').textContent,
+                taps: [...document.querySelectorAll('#program a[href], #program button')].map(e => Math.round(e.getBoundingClientRect().height)) }; }""")
+            assert got["doc"] <= 0, (size, lang, got["doc"])
+            assert all(w <= 1 and sw <= 1 for _c, w, sw in got["tables"]), (size, lang, got["tables"])
+            assert got["stacked"] == (["block"] * 3 if size[0] < 600 else ["table"] * 3), (size, lang, got["stacked"])
+            assert all(got["labels"]) and got["head"] in got["labels"], (size, lang, got["labels"][:4])
+            assert got["head"] == ("Работа консультанта" if lang == "ru" else "What the consultant does")
+            assert min(got["taps"]) >= 44, (size, lang, got["taps"])
+            _clean(pg, "руководство %s %s" % (size, lang))
+            ctx.close()
+
+
+def test_render_guide_amounts_follow_the_language():
+    """NFR-SITE114 в Chromium: суммы руководства — из program.json на языке страницы: «€4,90», «€49,00», «€1 620», «$2 400» по-русски
+    и «€4.90», «€49.00», «€1,620», «$2,400» по-английски; EN | RU переписывает их на месте."""
+    ctx, pg = _page(lang="en")
+    row = lambda: pg.evaluate("[...document.querySelectorAll('#g-prices .gt-prices tbody tr')][0].innerText.split('\\t').map(x => x.trim())")  # noqa: E731
+    assert row() == ["Junior", "€4.90", "€49.00", "€30.00"], row()
+    lead = pg.inner_text("#g-referral")
+    assert "€1,620" in lead and "$2,400" in lead and "€80" in lead and "€1 from a €10 payment" in lead, lead
+    assert "€85.00" in pg.inner_text("#g-prices .gt-ex") and "€159" in pg.inner_text("#g-prices .g-starter")
+    pg.click(".lang button[data-lang=ru]")
+    assert row() == ["Junior", "€4,90", "€49,00", "€30,00"], row()
+    lead = pg.inner_text("#g-referral").replace(" ", " ")
+    assert "€1 620" in lead and "$2 400" in lead and "€1 с оплаты €10" in lead, lead
+    _clean(pg, "суммы руководства")
+    ctx.close()
+
+
+def test_render_guide_cta_opens_the_application():
+    """FR-SITE157 в Chromium: «Стать партнёром» в конце руководства открывает существующую заявку в партнёры (имя, почта,
+    LinkedIn, опыт, ставка — продукт принимает её с CV и LinkedIn), фокус — в форме, закрытие возвращает его на кнопку."""
+    ctx, pg = _page((390, 844), touch=True)
+    pg.evaluate("document.querySelector('#apply-g').scrollIntoView({block: 'center'})")
+    pg.click("#apply-g")
+    pg.wait_for_selector("#app:not([hidden])")
+    assert pg.evaluate("document.activeElement.id") == "app-name"
+    for f in ("app-name", "app-email", "app-in", "app-exp", "app-rate"):
+        assert pg.is_visible("#" + f), f
+    pg.keyboard.press("Escape")
+    pg.wait_for_selector("#app", state="hidden")
+    assert pg.evaluate("document.activeElement.id") == "apply-g"
+    _clean(pg, "заявка из руководства")
+    ctx.close()
+
+
+def test_render_level_partner_shows_level_and_price_per_process():
+    """FR-SITE159, FR-SITE160 в Chromium: каталог из заглушки продукта с обоими видами — у Ники уровень Middle+: в карточке «Уровень»
+    и «€10,90» за процесс вместо ставки в час, в профиле — «Middle+ · €10,90 за процесс», проверка — «€109 за 10 процессов», буткемп —
+    по смете, в окне заявки — уровень и цена; у Лукаса без уровня — «$300/ч», как прежде; на английском — «€10.90»."""
+    from api_stub import demo_partners
+    st = _stub()
+    st.partners = demo_partners(_data())
+    st.reset("ok", "ok")
+    for lang in ("ru", "en"):
+        ctx, pg = _api_page(lang=lang)
+        assert pg.evaluate("window.AndrePartners.source") == "api"
+        kv = pg.evaluate("Object.fromEntries([...document.querySelectorAll('#grid .pc')].map(c => [c.dataset.slug, c.querySelector('.kv').innerText.replace(/\\s+/g, ' ')]))")
+        price = "€10,90" if lang == "ru" else "€10.90"
+        assert "Middle+" in kv["nika-vetrova"] and price in kv["nika-vetrova"] and "$" not in kv["nika-vetrova"], kv
+        assert "$300" in kv["lukas-brenner"] and ("/ч" if lang == "ru" else "/h") in kv["lukas-brenner"], kv
+        pg.click('#grid .pc[data-slug="nika-vetrova"] .pc-link')
+        pg.wait_for_selector("#profile:not([hidden])")
+        facts = pg.inner_text("#profile .pf-facts")
+        assert ("Middle+ · €10,90 за процесс" if lang == "ru" else "Middle+ · €10.90 per process") in facts, facts
+        svc = pg.evaluate("Object.fromEntries([...document.querySelectorAll('#profile .sv')].map(s => [s.dataset.svc, s.querySelector('.sv-p').innerText.replace(/\\s+/g, ' ')]))")
+        assert svc["review"].startswith("€109") and ("за 10 процессов" if lang == "ru" else "per 10 processes") in svc["review"], svc
+        assert svc["bootcamp"].lower().startswith("по смете" if lang == "ru" else "by estimate"), svc   # капсом — через CSS
+        pg.click("#profile [data-choose]")
+        pg.wait_for_selector("#req:not([hidden])")
+        assert pg.text_content("#req-sub") == ("Ника Ветрова · Middle+ · €10,90 за процесс" if lang == "ru" else "Nika Vetrova · Middle+ · €10.90 per process")
+        assert not _page_errors(pg), pg.errors
         ctx.close()
 
 

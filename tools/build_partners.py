@@ -21,6 +21,13 @@
 
 Добавить партнёра: дописать профиль в partners/partners.json → запустить сборку →
 python3 tests/test_partners.py → коммит.
+
+FR-SITE152 (цены v4, владелец 29.11) — второй источник правды, partners/program.json: уровни консультантов,
+цены, выплаты, комиссия, стартовый пакет и примеры владельца. Сборщик проверяет его (поля и арифметику: за 10
+процессов = 10 × за процесс, пример €85,00 / €48,00, €159 = интервью + проверка Lead…), вписывает встроенную копию
+<script type="application/json" id="program-data"> в главную (index.html) и в partners/index.html и ставит суммы
+во все элементы с data-pv="<путь в program.json>" — по-русски в разметке, по-английски в словарях (EN главной,
+I18N.en partners.js). Страницы при смене языка переписывают те же элементы теми же правилами (NFR-SITE114).
 """
 import argparse
 import datetime
@@ -36,6 +43,8 @@ INDEX = os.path.join(DIR, "index.html")
 DATA = os.path.join(DIR, "partners.json")
 CSS = os.path.join(DIR, "partners.css")
 JS = os.path.join(DIR, "partners.js")
+PROGRAM = os.path.join(DIR, "program.json")
+MAIN = os.path.join(ROOT, "index.html")
 
 SERVICES = ("review", "bootcamp", "neuronium")
 CERTIFIED = "andre-ai-certified"
@@ -171,7 +180,184 @@ def validate(partners, i18n=None):
                 errs.append(tag + ": reviews_count меньше числа опубликованных отзывов")
         if not _date(p.get("joined")):
             errs.append(tag + ": joined — дата ГГГГ-ММ-ДД")
+        # FR-SITE159: уровень консультанта (поле продукта под флагом PRICING_V4) — необязателен; в своих данных — только известный
+        if "level" in p and level_id(p["level"], _levels()) is None:
+            errs.append(tag + ": level — один из %s" % ", ".join(_levels()))
     return errs
+
+
+# ── FR-SITE152: цены v4 и партнёрская программа — partners/program.json ─────
+
+SIGN = {"eur": "€", "usd": "$"}
+LEVEL_IDS = ("junior", "junior_plus", "middle", "middle_plus", "senior", "lead", "head", "chief")
+PV_RE = re.compile(r'(<(span|td|b)\b[^>]*?\bdata-pv=(\\?)"([a-z0-9_.\-]+)\\?"[^>]*>)(.*?)(</\2>)', re.S)
+PROGRAM_INLINE_RE = re.compile(r'(<script type="application/json" id="program-data">)(.*?)(</script>)', re.S)
+
+
+def load_program():
+    return json.loads(_read(PROGRAM))
+
+
+def _levels():
+    try:
+        return [lv["id"] for lv in load_program()["levels"]]
+    except (OSError, ValueError, KeyError, TypeError):
+        return list(LEVEL_IDS)
+
+
+def level_id(value, ids=LEVEL_IDS):
+    """Уровень из продукта — как бы ни был записан: «Middle+», «middle_plus», «middle-plus», «MIDDLE PLUS» → middle_plus.
+    Незнакомое — None (карточка показывает ставку в час, как без уровня)."""
+    if not isinstance(value, str):
+        return None
+    v = re.sub(r"[\s_-]+", "_", value.strip().lower().replace("+", "_plus")).strip("_")
+    return v if v in ids else None
+
+
+def _money_ok(o):
+    return isinstance(o, dict) and len(o) == 1 and next(iter(o)) in SIGN and _int(next(iter(o.values())))
+
+
+def cents(o):
+    return next(iter(o.values()))
+
+
+def resolve(prog, path):
+    """Значение по пути «levels.junior.client», «example.lines.0.client»: в списке — по номеру или по id."""
+    cur = prog
+    for seg in path.split("."):
+        if isinstance(cur, list):
+            if seg.isdigit() and int(seg) < len(cur):
+                cur = cur[int(seg)]
+            else:
+                cur = next((x for x in cur if isinstance(x, dict) and x.get("id") == seg), None)
+        elif isinstance(cur, dict):
+            cur = cur.get(seg)
+        else:
+            return None
+        if cur is None:
+            return None
+    return cur
+
+
+def money(o, lang, always=False):
+    """NFR-SITE114: «€4,90», «€1 620» (неразрывный пробел), «$2 400» по-русски; «€4.90», «€1,620», «$2,400» по-английски.
+    Целые — без центов («€10», «€159»), always — центы всегда, как в таблицах владельца («€49,00»)."""
+    cur, c = next(iter(o.items()))
+    d, r = divmod(c, 100)
+    g = "{:,}".format(d).replace(",", " " if lang == "ru" else ",")
+    return SIGN[cur] + g + (("," if lang == "ru" else ".") + "%02d" % r if (r or always) else "")
+
+
+def big_money(o, lang):
+    """Крупная цена карточки главной: знак валюты мельче (span.cur), центы мельче (small), разряды узким промежутком (span.th)."""
+    cur, c = next(iter(o.items()))
+    d, r = divmod(c, 100)
+    g = "{:,}".format(d).replace(",", '<span class="th"></span>' if lang == "ru" else ",")
+    return '<span class="cur">%s</span>%s%s' % (SIGN[cur], g, ("<small>%s%02d</small>" % ("," if lang == "ru" else ".", r)) if r else "")
+
+
+def validate_program(prog):
+    """Ошибки program.json — список строк. Кроме полей — арифметика владельца: за 10 процессов = 10 × за процесс; от и до —
+    крайние уровни; стартовый пакет = интервью + проверка 10 процессов уровнем пакета; комиссия = процент от оплаты; пример
+    с двумя исполнителями и доход Lead — из цен уровней."""
+    errs = []
+    if not isinstance(prog, dict):
+        return ["program.json: верхний уровень — объект"]
+    money_paths = ["interview.price", "neuronium.price", "starter.price", "review.from", "review.to", "commission.interview",
+                   "commission.neuronium", "example.client", "example.payout", "lead_example.review", "lead_example.interview",
+                   "lead_example.neuronium", "lead_example.orders", "lead_example.subscriptions"]
+    for path in money_paths:
+        if not _money_ok(resolve(prog, path)):
+            errs.append("%s — деньги {\"eur\"|\"usd\": центы}" % path)
+    lv = prog.get("levels")
+    if not isinstance(lv, list) or [x.get("id") for x in lv if isinstance(x, dict)] != list(LEVEL_IDS):
+        errs.append("levels — восемь уровней по порядку: %s" % ", ".join(LEVEL_IDS))
+        return errs
+    for x in lv:
+        for k in ("client", "client10", "payout10"):
+            if not _money_ok(x.get(k)) or next(iter(x[k])) != "eur":
+                errs.append("levels.%s.%s — в евро" % (x["id"], k))
+        if not isinstance(x.get("name"), str) or not x["name"]:
+            errs.append("levels.%s.name — подпись уровня" % x["id"])
+    if errs:
+        return errs
+    by = {x["id"]: x for x in lv}
+    for x in lv:
+        if cents(x["client10"]) != 10 * cents(x["client"]):
+            errs.append("levels.%s: за 10 процессов ≠ 10 × за процесс" % x["id"])
+    pays = [cents(x["payout10"]) for x in lv]
+    if pays != sorted(pays) or [cents(x["client"]) for x in lv] != sorted(cents(x["client"]) for x in lv):
+        errs.append("levels: цены и выплаты растут от Junior к Chief")
+    if cents(prog["review"]["from"]) != min(cents(x["client"]) for x in lv) or cents(prog["review"]["to"]) != max(cents(x["client"]) for x in lv):
+        errs.append("review.from / review.to — цена за процесс у первого и последнего уровня")
+    st = prog["starter"]
+    if st.get("level") not in by or cents(st["price"]) != cents(prog["interview"]["price"]) + cents(by[st["level"]]["client10"]):
+        errs.append("starter.price — интервью + проверка 10 процессов уровнем пакета")
+    pct = prog["commission"].get("percent")
+    for k in ("interview", "neuronium"):
+        base = prog[k]["price"]
+        if not isinstance(pct, int) or next(iter(prog["commission"][k])) != next(iter(base)) or cents(prog["commission"][k]) * 100 != cents(base) * pct:
+            errs.append("commission.%s — %s %% от оплаты %s" % (k, pct, k))
+    ex = prog["example"]
+    tot_c = tot_p = 0
+    for i, line in enumerate(ex.get("lines") or []):
+        x = by.get(line.get("level"))
+        n = line.get("processes")
+        if not x or not _int(n) or cents(line["client"]) != n * cents(x["client"]) or cents(line["payout"]) * 10 != n * cents(x["payout10"]):
+            errs.append("example.lines.%d — клиент = процессы × цена уровня, исполнитель = процессы × выплата за 10 ÷ 10" % i)
+            continue
+        tot_c += cents(line["client"])
+        tot_p += cents(line["payout"])
+    if (tot_c, tot_p) != (cents(ex["client"]), cents(ex["payout"])):
+        errs.append("example.client / example.payout — суммы строк")
+    le = prog["lead_example"]
+    x = by.get(le.get("level"))
+    month_new = le.get("clients_per_day", 0) * le.get("workdays", 0)
+    if not x or cents(le["review"]) != cents(x["payout10"]) or le["interview"] != prog["commission"]["interview"] \
+            or le["neuronium"] != prog["commission"]["neuronium"] or le.get("clients") != month_new * le.get("month", 0) \
+            or cents(le["orders"]) != month_new * (cents(le["review"]) + cents(le["interview"])) \
+            or cents(le["subscriptions"]) != le["clients"] * cents(le["neuronium"]):
+        errs.append("lead_example — выплата Lead за 10 процессов, комиссии и суммы к 12-му месяцу")
+    return errs
+
+
+def fill_prices(text, prog, lang):
+    """Суммы во всех data-pv: у b.num — крупная цена, у остальных — строка (data-c — центы всегда)."""
+    def sub(m):
+        o = resolve(prog, m.group(4))
+        if not _money_ok(o):
+            raise ValueError("data-pv=\"%s\": нет такой суммы в program.json" % m.group(4))
+        if re.search(r'class=\\?"[^"\\]*\bnum\b', m.group(1)):
+            if m.group(3):
+                raise ValueError("data-pv=\"%s\": крупная цена (.num) — только в разметке, не в строках словаря" % m.group(4))
+            body = big_money(o, lang)
+        else:
+            body = money(o, lang, always=" data-c" in m.group(1))
+        return m.group(1) + body + m.group(6)
+    return PV_RE.sub(sub, text)
+
+
+def _split(text, start, end):
+    """(до, участок, после): участок — от строки start до строки end включительно (словарь другого языка)."""
+    i = text.index(start)
+    j = text.index(end, i) + len(end)
+    return text[:i], text[i:j], text[j:]
+
+
+def render_main(html, prog):
+    """Главная: копия program.json для скрипта, суммы — по-русски в разметке, по-английски в словаре EN."""
+    if not PROGRAM_INLINE_RE.search(html):
+        raise ValueError("index.html: нет <script type=\"application/json\" id=\"program-data\">")
+    html = PROGRAM_INLINE_RE.sub(lambda m: m.group(1) + inline_json(prog) + m.group(3), html, count=1)
+    a, en, b = _split(html, "  var EN = {", "\n  };")
+    return fill_prices(a, prog, "ru") + fill_prices(en, prog, "en") + fill_prices(b, prog, "ru")
+
+
+def render_js(js, prog):
+    """partners.js: суммы в строках I18N — по-английски в «en», по-русски в «ru»."""
+    a, en, b = _split(js, '    "en": {', '\n    },')
+    return a + fill_prices(en, prog, "en") + fill_prices(b, prog, "ru")
 
 
 def inline_json(partners):
@@ -184,11 +370,19 @@ def version(path):
         return hashlib.sha1(f.read()).hexdigest()[:8]
 
 
-def render_index(html, partners):
+def render_index(html, partners, prog=None, js=None):
+    """partners/index.html: копии partners.json и program.json, суммы руководства по-русски (FR-SITE152), метки версий CSS и JS.
+    js — текст partners.js после сборки (метка версии считается от него), по умолчанию — файл как есть."""
     if not INLINE_RE.search(html):
         raise ValueError("partners/index.html: нет <script type=\"application/json\" id=\"partners-data\">")
     html = INLINE_RE.sub(lambda m: m.group(1) + inline_json(partners) + m.group(3), html, count=1)
-    vers = {"partners.css": version(CSS), "partners.js": version(JS)}
+    prog = prog if prog is not None else load_program()
+    if not PROGRAM_INLINE_RE.search(html):
+        raise ValueError("partners/index.html: нет <script type=\"application/json\" id=\"program-data\">")
+    html = PROGRAM_INLINE_RE.sub(lambda m: m.group(1) + inline_json(prog) + m.group(3), html, count=1)
+    html = fill_prices(html, prog, "ru")
+    js_ver = hashlib.sha1(js.encode("utf-8")).hexdigest()[:8] if js is not None else version(JS)
+    vers = {"partners.css": version(CSS), "partners.js": js_ver}
     return VER_RE.sub(lambda m: "%s?v=%s" % (m.group(1), vers[m.group(1)]), html)
 
 
@@ -197,17 +391,27 @@ def build(check=False):
     errs = validate(partners)
     if errs:
         raise SystemExit("partners.json не прошёл проверку схемы:\n  " + "\n  ".join(errs))
+    prog = load_program()
+    errs = validate_program(prog)
+    if errs:
+        raise SystemExit("program.json не прошёл проверку:\n  " + "\n  ".join(errs))
+    js_cur = _read(JS)
+    js_new = render_js(js_cur, prog)
+    outs = [(JS, js_cur, js_new)]
     cur = _read(INDEX)
-    new = render_index(cur, partners)
+    outs.append((INDEX, cur, render_index(cur, partners, prog, js_new)))
+    main_cur = _read(MAIN)
+    outs.append((MAIN, main_cur, render_main(main_cur, prog)))
+    stale = [os.path.relpath(p, ROOT) for p, a, b in outs if a != b]
     if check:
-        if new != cur:
-            raise SystemExit("partners/index.html устарел: запустите python3 tools/build_partners.py")
+        if stale:
+            raise SystemExit("устарело: %s — запустите python3 tools/build_partners.py" % ", ".join(stale))
         return False
-    if new != cur:
-        with open(INDEX, "w", encoding="utf-8") as f:
-            f.write(new)
-        return True
-    return False
+    for path, a, b in outs:
+        if a != b:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(b)
+    return bool(stale)
 
 
 # ── превью для соцсетей ────────────────────────────────────────────────────
@@ -228,9 +432,9 @@ OG_HTML = r"""<!doctype html><html><head><meta charset="utf-8"><style>
 </style></head><body><div class="frame"></div>
   <div class="top"><img src="%LOGO%" alt=""><span><b>Andre AI</b> Partners</span></div>
   <h1><span class="p">Certified AI</span><br><span class="o">Consultants</span></h1>
-  <p class="sub">map reviews · team bootcamps · Neuronium launches</p>
+  <p class="sub">model reviews · team bootcamps · Neuronium launches</p>
   <div class="pill">partners.andre.technology</div>
-  <div class="earn">become a partner · $50–300/h</div>
+  <div class="earn">partner program · Junior → Chief</div>
 </body></html>"""
 
 
@@ -259,9 +463,9 @@ def main():
     a = ap.parse_args()
     changed = build(check=a.check)
     if a.check:
-        print("PARTNERS BUILD OK — страница собрана из текущих partners.json, partners.css, partners.js")
+        print("PARTNERS BUILD OK — страницы собраны из текущих partners.json, program.json, partners.css, partners.js")
         return
-    print("partners/index.html " + ("обновлён" if changed else "уже актуален"))
+    print("partners/index.html, partners/partners.js, index.html " + ("обновлены" if changed else "уже актуальны"))
     if a.og:
         print("превью:", build_og())
 

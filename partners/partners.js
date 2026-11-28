@@ -19,15 +19,18 @@
       "aria.rmax": "Rate up to",
       "nav.catalog": "Catalog",
       "nav.become": "Become a partner",
+      "nav.program": "Program",
+      "aria.toc": "Guide sections",
       "cta.join": "Become a partner",
       "hero.k": "Andre AI Partners",
       "hero.h": "Certified <span class=\"pv\">AI transformation</span> consultants",
       "hero.sub": "They take your company further after the Andre AI strategy: review your AS-IS → TO-BE process maps, train your team and launch processes in Neuronium.",
-      "st.1.v": "10 maps an hour",
-      "st.1": "process map review pace",
+      "st.1.v": "10 processes an hour",
+      "st.1": "basic review pace",
       "st.2.v": "12 sessions",
-      "st.2": "team bootcamp over 3 months",
-      "st.3": "consultant rate per hour",
+      "st.2": "bootcamp for one team",
+      "st.3.v": "8 levels",
+      "st.3": "from Junior to Chief",
       "cat.h": "Partner catalog",
       "cat.sub": "best first — by rating adjusted for the number of reviews",
       "cat.examples": "For now the catalog shows example profiles — this is how the cards of certified partners will look.",
@@ -63,22 +66,124 @@
       "be.s2.h": "Get certified",
       "be.s2.p": "An exam on process analysis and map review — and you are an Andre AI Certified Consultant.",
       "be.s3.h": "Pass the interview",
-      "be.s3.p": "We go through a real case with the Andre AI team, agree on your rate — and your profile appears in the catalog.",
-      "be.earn": "Earn from <span class=\"go\">$50</span> to <span class=\"go\">$300</span> an hour",
-      "be.e1.h": "You set your own rate",
-      "be.e1.p": "From $50 an hour. A new rate applies to new orders.",
-      "be.e2.h": "70% of every service is yours",
-      "be.e2.p": "Map reviews and bootcamps: the client pays rate × hours ÷ 0.70 — you get 70%, Andre AI 30%.",
-      "be.e3.h": "+10% for clients with your promo code",
-      "be.e3.p": "The client gets 10% off the AI strategy and the first Neuronium month, you get 10% of what they pay.",
-      "calc.rate": "Your rate",
+      "be.s3.p": "We go through a real case with the Andre AI team, agree on your level — and your profile appears in the catalog.",
+      "be.earn": "Review payout — from <span class=\"go\" data-pv=\"levels.junior.payout10\">€30</span> to <span class=\"go\" data-pv=\"levels.chief.payout10\">€100</span> for 10 processes",
+      "be.e1.h": "You work within your level",
+      "be.e1.p": "From Junior to Chief: a Junior reviews simple processes, a Middle connects integrations, a Lead runs the launch, a Head or Chief takes the whole strategy.",
+      "be.e2.h": "You are paid for the accepted scope",
+      "be.e2.p": "A basic review runs at about 10 processes an hour. Meetings, a pilot, complex integrations and strategy work are estimated before payment.",
+      "be.e3.h": "+10% for the clients you bring",
+      "be.e3.p": "<span data-pv=\"commission.interview\">€1</span> from every AI interview at <span data-pv=\"interview.price\">€10</span> and <span data-pv=\"commission.neuronium\">$10</span> from every paid Neuronium month at <span data-pv=\"neuronium.price\">$100</span>. No commission on reviews.",
+      "calc.lv": "Your level",
       "calc.client": "Client pays",
       "calc.you": "You get",
-      "calc.r1": "Review of 10 maps · 1 hour",
-      "calc.r2": "Bootcamp · 12 sessions over 3 months",
-      "calc.r3": "Promo code · e.g. a $500 strategy",
-      "calc.note": "Review pace — 10 maps an hour. Bootcamp — 12 weekly 60-minute sessions for one team of 10 people.",
+      "calc.r1": "Review of 10 processes · about an hour",
+      "calc.r2": "Client’s AI interview with your code",
+      "calc.r3": "Client’s Neuronium · every month",
+      "calc.note": "Amounts are before the partner’s taxes. Bootcamp — 12 weekly one-hour sessions for one team: the price and payout are set in the training estimate.",
       "be.cta": "Apply",
+      "g.k": "Partner guide",
+      "g.h": "Andre AI <span class=\"pv\">partner program</span>",
+      "g.lead": "A guide for Andre AI consultants and for partners who bring clients. It explains what the client buys, who is responsible for the result and how payouts work.",
+      "g.toc.1": "Who takes part",
+      "g.toc.2": "Levels",
+      "g.toc.3": "Working on an order",
+      "g.toc.4": "Review prices",
+      "g.toc.5": "Referrals and payouts",
+      "g.p.h": "Andre AI consulting and the Neuronium platform",
+      "g.p.t": "The client describes the company, its goal and its processes in the Andre AI interview. From the answers we automatically build the AS-IS — how the processes work today, the TO-BE — how they will work after the changes, and a draft roadmap. The client can ask an Andre AI consultant to review them. Neuronium is the runtime where the agreed processes are launched and run.",
+      "g.r.h": "Who takes part in an order",
+      "g.r.1.h": "Client.",
+      "g.r.1": "Describes the business, confirms the rules and priorities, gives the access needed and accepts the result.",
+      "g.r.2.h": "Referral partner.",
+      "g.r.2": "Introduces the client to the product and records the referral with their code or another agreed way. Earns a commission on the products.",
+      "g.r.3.h": "Consultant.",
+      "g.r.3": "Takes the chosen processes within their certification, reviews the models, asks clarifying questions and hands over the agreed result.",
+      "g.r.4.h": "Andre AI.",
+      "g.r.4": "Runs the partner program and the expert work with clients, agrees what goes into each order, records who does which part and calculates the payouts.",
+      "g.r.note": "One partner can bring a client and also do the order. If they brought the client and other consultants did the work, the referral commission goes to them and the payment for the work goes to the consultants who did it.",
+      "g.pay.h": "What the client pays for",
+      "g.pay.c1": "Item",
+      "g.pay.c2": "Price and period",
+      "g.pay.1": "Andre AI interview and 10 prepared processes",
+      "g.once": "one-time",
+      "g.pay.2": "Expert review of Andre AI models",
+      "g.pay.2v": "One-time, by consultant level and scope",
+      "g.pay.3": "Neuronium platform for 10 processes",
+      "g.pay.3v": "per paid month",
+      "g.lv.h": "Consultant levels",
+      "g.lv.t": "Every consultant can run work on their own within their level. Any consultant can ask the client quick questions. The level is chosen by how complex the task is and what kind it is. A client can order a review of a few simple processes from a Junior and give the processes with integrations to another specialist.",
+      "g.lv.c1": "Level",
+      "g.lv.c2": "What the consultant does",
+      "g.lv.c3": "What raises the level",
+      "g.lv.junior.w": "Reviews the AS-IS and TO-BE of simple processes. Finishes the executable model from a template and checks the main scenario.",
+      "g.lv.junior.r": "A standard sequence of steps.",
+      "g.lv.junior_plus.w": "Sets up branches, approvals, requests for missing data and handing a task to a person. Checks the regular variants of the process.",
+      "g.lv.junior_plus.r": "Several regular scenarios inside one process.",
+      "g.lv.middle.w": "Connects ready-made integrations, maps the fields and checks the data exchange. For example, a request from the website creates a record in the CRM.",
+      "g.lv.middle.r": "The process links systems through ready-made integrations.",
+      "g.lv.middle_plus.w": "Checks non-standard exchange, handles duplicates and failures, sets up retries or manual handling.",
+      "g.lv.middle_plus.r": "Integrations must cope with exceptions and recover after a failure.",
+      "g.lv.senior.w": "Runs working meetings with the client. Agrees disputed scenarios and acceptance criteria with the process owners.",
+      "g.lv.senior.r": "The order includes meetings and agreeing on decisions.",
+      "g.lv.lead.w": "Runs the launch preparation and the pilot. Agrees the order in which processes are switched on, who is responsible, when to stop and how the work is accepted.",
+      "g.lv.lead.r": "The order includes coordinating the launch.",
+      "g.lv.head.w": "Takes the whole strategy. Checks the goals, picks the processes to change, owns the set of models and the overall roadmap.",
+      "g.lv.head.r": "The client hands over the strategy expertise and the make-up of the program.",
+      "g.lv.chief.w": "Takes the whole strategy and helps the leadership pick a transformation option, allocate resources and set the conditions for scaling.",
+      "g.lv.chief.r": "The leadership has to make decisions about investment and priorities.",
+      "g.diff.h": "How to explain the difference to a client",
+      "g.diff.t": "Junior+ and Middle+ handle more complexity within their own work. A Senior agrees with the client how the processes should work. A Lead coordinates the launch. A Head or Chief can revisit the goals, the priorities and the very set of processes that go into the program.",
+      "g.o.h": "Working on an order",
+      "g.o.1.h": "Get the source materials.",
+      "g.o.1": "The client takes the Andre AI interview. Check the goal, the AS-IS, the TO-BE and the draft roadmap. Find out which models the client wants a consultant to take.",
+      "g.o.2.h": "Agree the scope.",
+      "g.o.2": "Before payment, write down the list of processes, who does each part, the result, the deadline and the price. If integrations, meetings, launch work or the whole strategy are needed, put them in the estimate. Several consultants can work on one order.",
+      "g.o.3.h": "Review the models.",
+      "g.o.3": "Check the roles, steps, data and results. Ask the client when the answer affects the logic of the process or whether it can be launched. Fix the model and check in Neuronium the scenarios included in the order.",
+      "g.o.4.h": "Update the roadmap.",
+      "g.o.4": "Mark the processes ready for a pilot, the dependencies, the access needed, the decisions and who is responsible. If several consultants work on the order, agree how results are passed on where processes meet. The overall strategy and its priorities are run by the assigned Head or Chief.",
+      "g.o.5.h": "Hand over the result.",
+      "g.o.5": "Show the client the fixed models, the review results and the conditions still left before launch. Write down which work the client accepted and which next steps are agreed.",
+      "g.see.h": "What the client sees",
+      "g.see.t": "In the order, give the consultant’s name, level, assigned processes, price and expected result. For example: “Middle+ · 4 processes with a CRM · checking how requests are recorded, re-sent and recovered after a failure”. When several consultants work on it, the client sees separate lines in one order.",
+      "g.est.h": "When a separate estimate is needed",
+      "g.est.t": "Complex integration, working meetings, pilot coordination, strategy expertise and turnkey implementation are priced by the agreed scope. For a strategy you can assign one Head or Chief to the whole program and split the work on individual models between specialists.",
+      "g.boot.t": "If the team needs training, offer a separate bootcamp. It is designed for one team and has 12 weekly one-hour sessions. The team and the consultant pick processes to launch together. The price and payout terms are set in the training estimate.",
+      "g.pr.h": "Process review prices",
+      "g.pr.t": "For a basic review of ready models, the guide is 10 processes an hour. The consultant’s payout depends on the level and the agreed scope of work. The difference between the client price and the payout stays with Andre AI.",
+      "g.pr.c1": "Level",
+      "g.pr.c2": "Client, per process¹",
+      "g.pr.c3": "Client, per 10 processes",
+      "g.pr.c4": "Payout, per 10 processes",
+      "g.pr.fn": "¹ For a basic review, the price and the payout are proportional to the number of processes chosen. The rate in the right-hand column is for reviewing 10 processes.",
+      "g.ex.h": "Example order with two consultants",
+      "g.ex.c1": "Work",
+      "g.ex.c2": "Client pays",
+      "g.ex.c3": "Consultant gets",
+      "g.ex.1": "Junior+ · 6 processes with branches",
+      "g.ex.2": "Middle+ · 4 processes with complex integrations²",
+      "g.ex.t": "Total for the expert review",
+      "g.ex.fn": "² In this example both consultants stay within the basic review pace. When a task goes beyond such a review, the estimate is agreed on the actual scope before payment.",
+      "g.st.t": "With the starter pack with a Lead, the client pays <span data-pv=\"starter.price\">€159</span> one-time for the interview and a basic Andre AI review. The subscription to run the processes in Neuronium is <span data-pv=\"neuronium.price\">$100</span> a month. The client orders any extra consultant work separately.",
+      "g.ref.h": "Bringing clients and payouts",
+      "g.bind.h": "How a client is linked to you",
+      "g.bind.t": "Suggest the client start with the Andre AI interview and give them your partner code, or record the referral in another agreed way before the first payment. The client can choose who does the work after seeing the models. If you take the order too, both of your roles are recorded in it.",
+      "g.com.h": "What the 10% is paid on",
+      "g.com.c1": "Item",
+      "g.com.c2": "Referral commission",
+      "g.com.c3": "Payment for the work",
+      "g.com.1": "Andre AI interview and model preparation",
+      "g.com.1c": "<span data-pv=\"commission.interview\">€1</span> from a <span data-pv=\"interview.price\">€10</span> payment",
+      "g.com.2": "Neuronium subscription",
+      "g.com.2c": "<span data-pv=\"commission.neuronium\">$10</span> from a <span data-pv=\"neuronium.price\">$100</span> payment for every paid month",
+      "g.com.3": "Expert review",
+      "g.com.3w": "By level and accepted scope",
+      "g.com.t": "The commission is calculated from the amount actually paid for the product, without VAT and after refunds. The commission itself does not raise the client’s price. If the client stops paying for the subscription, new commissions stop.",
+      "g.lead.h": "How much a Lead earns",
+      "g.lead.t1": "If you brought the client and reviewed 10 processes yourself at the basic estimate, you get <span data-pv=\"lead_example.review\">€80</span> for the work, <span data-pv=\"lead_example.interview\">€1</span> for the interview and <span data-pv=\"lead_example.neuronium\">$10</span> for the first month of the subscription. Every paid renewal brings another <span data-pv=\"lead_example.neuronium\">$10</span>. When another consultant does the order, you get the referral commission and they get paid for the work.",
+      "g.lead.t2": "With one new client per working day and 20 working days a month, by month 12 that is <span data-pv=\"lead_example.orders\">€1,620</span> for new orders and <span data-pv=\"lead_example.subscriptions\">$2,400</span> of subscription commission for that month. The example assumes all 240 clients bought the full package and keep paying, and the Lead does the basic review of every new order. Amounts are before the partner’s taxes.",
+      "g.cta": "Become a partner",
       "foot.strategy": "AI strategy",
       "foot.neuronium": "Neuronium",
       "foot.academy": "Academy",
@@ -157,6 +262,13 @@
       "pu.quote": "By estimate",
       "pu.quote.s": "scope and price agreed before payment",
       "pf.note": "Service price = rate × hours ÷ 0.70: the consultant gets 70%, Andre AI 30%. The final amount is shown in the order before payment.",
+      "c.level": "Level",
+      "c.pp": "Per process",
+      "pu.review4": "per 10 processes",
+      "pu.one4": "%s per process",
+      "pf.lvprice": "%level · %price per process",
+      "pf.note4": "The review price depends on the consultant’s level and is proportional to the number of processes. Bootcamp and complex work — by estimate before payment.",
+      "req.sub4": "%name · %level · %price per process",
       "req.sub": "%name · rate %rate",
       "sending": "Sending…",
       "app.stage": "Next step — the Academy. An email is on its way to %email",
@@ -252,6 +364,13 @@
       "pu.quote": "По смете",
       "pu.quote.s": "объём и цена — до оплаты",
       "pf.note": "Цена услуги = ставка × часы ÷ 0,70: 70 % получает консультант, 30 % — Andre AI. Итоговая сумма — в заказе до оплаты.",
+      "c.level": "Уровень",
+      "c.pp": "За процесс",
+      "pu.review4": "за 10 процессов",
+      "pu.one4": "%s за процесс",
+      "pf.lvprice": "%level · %price за процесс",
+      "pf.note4": "Цена проверки — по уровню консультанта, пропорционально числу процессов. Буткемп и сложные работы — по смете до оплаты.",
+      "req.sub4": "%name · %level · %price за процесс",
       "req.sub": "%name · ставка %rate",
       "sending": "Отправляем…",
       "app.stage": "Следующий шаг — Академия. Письмо придёт на %email",
@@ -341,6 +460,31 @@
     }
   };
 
+  /* FR-SITE152: партнёрская программа 29.11 — уровни консультантов, цены, выплаты и комиссия из partners/program.json (копию #program-data и
+     суммы во всех data-pv вписывает python3 tools/build_partners.py). Цены выше (ставка ÷ 0,70) остаются у консультантов без уровня */
+  var PROGRAM = (function () { try { var p = JSON.parse(document.getElementById('program-data').textContent); return p && p.levels ? p : null; } catch (e) { return null; } })();
+  var SIGN = { eur: '€', usd: '$' };
+  /* путь в program.json: «levels.junior.client», «example.lines.0.client» — в списке по номеру или по id */
+  function pv(path) {
+    var cur = PROGRAM, seg = String(path).split('.');
+    for (var i = 0; i < seg.length && cur != null; i++) {
+      if (Array.isArray(cur)) {
+        var k = seg[i], hit = null;
+        if (/^\d+$/.test(k)) hit = cur[+k]; else for (var j = 0; j < cur.length; j++) if (cur[j] && cur[j].id === k) { hit = cur[j]; break; }
+        cur = hit;
+      } else cur = typeof cur === 'object' ? cur[seg[i]] : null;
+    }
+    return cur && typeof cur === 'object' && (typeof cur.eur === 'number' || typeof cur.usd === 'number') ? cur : null;
+  }
+  /* FR-SITE159: уровень из продукта (поле level под флагом PRICING_V4) — как бы ни был записан: «Middle+», «middle_plus», «middle-plus» →
+     middle_plus; незнакомый — как без уровня (ставка в час). То же правило — у сборщика (level_id) */
+  function levelOf(v) {
+    if (typeof v !== 'string' || !PROGRAM) return null;
+    var id = v.trim().toLowerCase().replace(/\+/g, '_plus').replace(/[\s_-]+/g, '_').replace(/^_+|_+$/g, '');
+    for (var i = 0; i < PROGRAM.levels.length; i++) if (PROGRAM.levels[i].id === id) return PROGRAM.levels[i];
+    return null;
+  }
+
   /* ---------- мелочи ---------- */
   var D = document, root = D.documentElement;
   function $(s, r) { return (r || D).querySelector(s); }
@@ -373,6 +517,23 @@
     if (r) s += (en ? '.' : ',') + (r < 10 ? '0' : '') + r;
     return (neg ? '−' : '') + '$' + s;
   }
+  /* NFR-SITE114: суммы программы — «€4,90», «€1 620», «$100» по-русски, «€4.90», «€1,620» по-английски; целые — без центов, always — центы
+     всегда, как в таблицах владельца («€49,00»). Те же правила — у сборщика (tools/build_partners.py: money) */
+  function pvMoney(o, always) {
+    var cur = typeof o.eur === 'number' ? 'eur' : 'usd', c = Math.round(o[cur]), d = Math.floor(c / 100), r = c % 100, en = state.lang === 'en';
+    return SIGN[cur] + String(d).replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : ' ') + (r || always ? (en ? '.' : ',') + (r < 10 ? '0' : '') + r : '');
+  }
+  function fillPrices() {
+    if (!PROGRAM) return;
+    $$('[data-pv]').forEach(function (el) { var o = pv(el.getAttribute('data-pv')), t = o && pvMoney(o, el.hasAttribute('data-c')); if (t && el.textContent !== t) el.textContent = t; });
+  }
+  /* NFR-SITE115: на телефоне широкие таблицы руководства — строками; подпись столбца у ячейки — из шапки таблицы на языке страницы */
+  function tableLabels() {
+    $$('.gt').forEach(function (t) {
+      var heads = $$('thead th', t).map(function (th) { return th.textContent; });
+      $$('tbody tr, tfoot tr', t).forEach(function (tr) { $$('td', tr).forEach(function (td, i) { td.setAttribute('data-l', heads[i + 1] || ''); }); });
+    });
+  }
   function rateTxt(r) { var s = (Math.round(r * 10) / 10).toFixed(1); return state.lang === 'en' ? s : s.replace('.', ','); }
   function dateTxt(iso, kind) {
     var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); if (!m) return '';
@@ -393,7 +554,8 @@
     if (!both(p.name) || !both(p.headline) || !both(p.about)) return 'name/headline/about';
     if (typeof p.rating !== 'number' || !(p.rating >= 0 && p.rating <= 5)) return 'rating';
     if (!isInt(p.reviews_count) || !isInt(p.projects)) return 'reviews_count/projects';
-    if (typeof p.rate_usd !== 'number' || !(p.rate_usd >= RATE_MIN)) return 'rate_usd';
+    /* FR-SITE159: у консультанта с уровнем цена — по уровню, ставка в час необязательна; без уровня — обязательна, как прежде */
+    if (!levelOf(p.level) && (typeof p.rate_usd !== 'number' || !(p.rate_usd >= RATE_MIN))) return 'rate_usd';
     if (!strs(p.services) || !p.services.length || !p.services.every(function (s) { return SVC.indexOf(s) >= 0; })) return 'services';
     if (!strs(p.industries) || !strs(p.languages) || !p.languages.length) return 'industries/languages';
     var l = p.location; if (!l || !both(l.city) || !both(l.country) || typeof l.country_code !== 'string' || typeof l.remote !== 'boolean') return 'location';
@@ -409,6 +571,8 @@
       var why = problem(p);
       if (why || seen[p.slug]) { if (window.console && console.warn) console.warn('partners.json: профиль #' + i + ' пропущен (' + (why || 'повтор slug') + ')'); return; }
       seen[p.slug] = 1;
+      p._lv = levelOf(p.level);
+      if (typeof p.rate_usd !== 'number' || !(p.rate_usd >= RATE_MIN)) p.rate_usd = null;   // с уровнем — без ставки: фильтр ставки и сортировка ставят его в конец
       p.certificates = p.certificates.filter(function (c) { return c && typeof c.id === 'string' && both(c.title); });
       p.reviews = p.reviews.filter(function (r) { return r && both(r.author) && both(r.text) && typeof r.rating === 'number'; })
         .sort(function (a, b) { return (b.date || '') < (a.date || '') ? -1 : (b.date || '') > (a.date || '') ? 1 : 0; });
@@ -419,6 +583,7 @@
       p.industries.forEach(function (k) { hay.push(I18N.ru['ind.' + k] || k, I18N.en['ind.' + k] || k); });
       p.services.forEach(function (k) { hay.push(I18N.ru['svc.' + k], I18N.en['svc.' + k], I18N.ru['svcl.' + k], I18N.en['svcl.' + k]); });
       p.languages.forEach(function (k) { hay.push(I18N.ru['lng.' + k] || k, I18N.en['lng.' + k] || k); });
+      if (p._lv) hay.push(p._lv.name);
       p._hay = norm(hay.join(' \u0001 '));
       out.push(p);
     });
@@ -509,10 +674,16 @@
     return (b._score - a._score) || (b.projects - a.projects) || (b.reviews_count - a.reviews_count) ||
       (a.joined < b.joined ? -1 : a.joined > b.joined ? 1 : 0) || (a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0);
   }
+  /* FR-SITE159: консультант с уровнем и без ставки в час — в конце сортировки по ставке */
+  function rateCmp(a, b, dir) {
+    var x = a.rate_usd, y = b.rate_usd;
+    if (x == null || y == null) return x == null && y == null ? 0 : x == null ? 1 : -1;
+    return dir * (x - y);
+  }
   var SORTS = {
     best: cmpBest,
-    rate_up: function (a, b) { return (a.rate_usd - b.rate_usd) || cmpBest(a, b); },
-    rate_down: function (a, b) { return (b.rate_usd - a.rate_usd) || cmpBest(a, b); },
+    rate_up: function (a, b) { return rateCmp(a, b, 1) || cmpBest(a, b); },
+    rate_down: function (a, b) { return rateCmp(a, b, -1) || cmpBest(a, b); },
     projects: function (a, b) { return (b.projects - a.projects) || cmpBest(a, b); }
   };
   function matches(p, toks) {
@@ -521,8 +692,11 @@
     if (state.lng && p.languages.indexOf(state.lng) < 0) return false;
     if (state.loc === 'remote' && !p.location.remote) return false;
     if (state.loc.indexOf('c:') === 0 && p.location.country_code !== state.loc.slice(2)) return false;
-    if (p.rate_usd < state.min) return false;
-    if (state.max < RATE_MAX && p.rate_usd > state.max) return false;
+    if (p.rate_usd == null) { if (state.min > RATE_MIN || state.max < RATE_MAX) return false; }   // ставки нет — только без фильтра ставки
+    else {
+      if (p.rate_usd < state.min) return false;
+      if (state.max < RATE_MAX && p.rate_usd > state.max) return false;
+    }
     for (var i = 0; i < toks.length; i++) if (p._hay.indexOf(toks[i]) < 0) return false;
     return true;
   }
@@ -561,8 +735,10 @@
         '<div class="pc-id"><h3 class="pc-name"><a class="pc-link" href="?p=' + encodeURIComponent(p.slug) + '" data-open="' + esc(p.slug) + '">' + esc(L(p.name)) + '</a></h3>' +
         '<p class="pc-head">' + nb(L(p.headline)) + '</p></div>' + inHTML(p, 'pc-in') + '</div>' +
       '<div class="badges">' + badgesHTML(p) + '</div>' + ratingHTML(p) +
-      '<dl class="kv"><div><dt>' + esc(tx('c.projects')) + '</dt><dd>' + p.projects + '</dd></div>' +
-        '<div><dt>' + esc(tx('c.rate')) + '</dt><dd>' + money(Math.round(p.rate_usd * 100)) + '<small>' + esc(tx('per.h')) + '</small></dd></div></dl>' +
+      '<dl class="kv' + (p._lv ? ' kv3' : '') + '"><div><dt>' + esc(tx('c.projects')) + '</dt><dd>' + p.projects + '</dd></div>' +
+        /* FR-SITE159: с уровнем — уровень и цена за процесс по программе вместо ставки в час */
+        (p._lv ? '<div><dt>' + esc(tx('c.level')) + '</dt><dd class="lvl">' + esc(p._lv.name) + '</dd></div><div><dt>' + esc(tx('c.pp')) + '</dt><dd>' + esc(pvMoney(p._lv.client)) + '</dd></div>'
+          : '<div><dt>' + esc(tx('c.rate')) + '</dt><dd>' + money(Math.round(p.rate_usd * 100)) + '<small>' + esc(tx('per.h')) + '</small></dd></div>') + '</dl>' +
       '<ul class="tags">' + inds + '</ul>' +
       '<div class="meta">' +
         '<p>' + icon('case') + '<span class="sr">' + esc(tx('c.svc')) + ': </span><span>' + esc(svcOrder(p).map(function (s) { return tx('svc.' + s); }).join(' · ')) + '</span></p>' +
@@ -744,7 +920,12 @@
   function servicesHTML(p) {
     var rows = svcOrder(p).map(function (s) {
       var price;
-      if (s === 'review') {
+      if (p._lv && s === 'review') {
+        /* FR-SITE159: проверка у консультанта с уровнем — цена уровня (program.json): за 10 процессов и за процесс, пропорционально числу процессов */
+        price = '<b data-price="' + p._lv.client10.eur + '">' + esc(pvMoney(p._lv.client10)) + '</b><small>' + esc(tx('pu.review4')) + '</small><small>' + esc(fmt(tx('pu.one4'), { s: pvMoney(p._lv.client) })) + '</small>';
+      } else if (p._lv) {
+        price = '<b class="q">' + esc(tx('pu.quote')) + '</b><small>' + esc(tx('pu.quote.s')) + '</small>';     // буткемп и внедрение — по смете
+      } else if (s === 'review') {
         var r10 = PRICING.review(p.rate_usd, 10), r1 = PRICING.review(p.rate_usd, 1);
         price = '<b data-price="' + r10.client + '">' + money(r10.client) + '</b><small>' + esc(tx('pu.review')) + '</small><small>' + esc(fmt(tx('pu.one'), { s: money(r1.client) })) + '</small>';
       } else if (s === 'bootcamp') {
@@ -756,7 +937,7 @@
       return '<div class="sv" data-svc="' + s + '"><div class="sv-t"><p class="sv-n">' + esc(tx('svcl.' + s)) + '</p><p class="sv-d">' + nb(tx('sd.' + s)) + '</p></div><div class="sv-p">' + price + '</div></div>';
     }).join('');
     var priced = p.services.indexOf('review') >= 0 || p.services.indexOf('bootcamp') >= 0;
-    return '<div class="svcs">' + rows + '</div>' + (priced ? '<p class="pf-note">' + esc(tx('pf.note')) + '</p>' : '');
+    return '<div class="svcs">' + rows + '</div>' + (priced ? '<p class="pf-note">' + esc(tx(p._lv ? 'pf.note4' : 'pf.note')) + '</p>' : '');
   }
   function reviewsHTML(p) {
     var head = '<p class="rev-sum">' + starsHTML(p.rating) + '<b>' + rateTxt(p.rating) + '</b><span>' + esc(plural(p.reviews_count, tx('reviews'))) + '</span></p>';
@@ -778,7 +959,8 @@
           '<h2 class="pf-name" id="pf-name">' + esc(L(p.name)) + '</h2><p class="pf-head">' + nb(L(p.headline)) + '</p>' +
           '<div class="pf-facts">' + ratingHTML(p) +
             '<span>' + icon('case') + esc(plural(p.projects, tx('projects'))) + '</span>' +
-            '<span class="pf-rate"><b>' + money(Math.round(p.rate_usd * 100)) + '</b><small>' + esc(tx('per.h')) + '</small></span>' +
+            (p._lv ? '<span class="pf-rate pf-lvl">' + esc(fmt(tx('pf.lvprice'), { level: p._lv.name, price: pvMoney(p._lv.client) })) + '</span>'
+              : '<span class="pf-rate"><b>' + money(Math.round(p.rate_usd * 100)) + '</b><small>' + esc(tx('per.h')) + '</small></span>') +
             '<span>' + icon('pin') + esc(placeTxt(p)) + '</span>' +
             '<span>' + icon('globe') + esc(p.languages.map(lngLabel).join(', ')) + '</span></div></div>' +
         '<div class="pf-act"><button class="btn" type="button" data-choose>' + esc(tx('pf.choose')) + icon('arrow') + '</button>' +
@@ -900,9 +1082,14 @@
   }
 
   var reqOv = $('#req'), reqForm = $('#req-form'), reqFor = null, reqGen = 0;
+  /* FR-SITE159: в окне заявки — имя и ставка, у консультанта с уровнем — уровень и цена за процесс */
+  function reqSub(p) {
+    return p._lv ? fmt(tx('req.sub4'), { name: L(p.name), level: p._lv.name, price: pvMoney(p._lv.client) })
+      : fmt(tx('req.sub'), { name: L(p.name), rate: money(Math.round(p.rate_usd * 100)) + tx('per.h') });
+  }
   function openReq(p, opener) {
     reqFor = p; reqGen++; clearForm(reqForm);
-    $('#req-sub').textContent = fmt(tx('req.sub'), { name: L(p.name), rate: money(Math.round(p.rate_usd * 100)) + tx('per.h') });
+    $('#req-sub').textContent = reqSub(p);
     $('#req-ex').hidden = !p.example;
     $('#req-step').hidden = false; $('#req-done').hidden = true;
     openDlg(reqOv, opener, $('#req-name'));
@@ -918,6 +1105,7 @@
     var payload = stamp({ _subject: 'Consultant request — partners.andre.technology', type: 'consultant_request',
       partner: p.slug, partner_name: p.name.en + ' / ' + p.name.ru, partner_rate_usd: p.rate_usd, partner_example: !!p.example,
       name: n.value.trim(), email: em.value.trim(), company: company || '—', message: msg || '—' });
+    if (p._lv) payload.partner_level = p._lv.name;
     /* FR-SITE144: у примера профиля партнёра в продукте нет — заявка сразу письмом команде, как обещает окно (FR-SITE133) */
     var body = p.example ? null : { partner_slug: p.slug, name: n.value.trim(), email: em.value.trim(), company: company, message: msg, lang: state.lang };
     submitFlow($('#req-btn'), gen, function () { return reqGen; }, '/api/partners/requests', body, payload, $('#req-step'), $('#req-done'), reqOv);
@@ -937,6 +1125,8 @@
     st.innerHTML = appStage ? fmt(esc(tx('app.stage')), { email: '<b>' + esc(appStage) + '</b>' }) : '';
   }
   $('#apply').addEventListener('click', function () { openApp(this); });
+  /* FR-SITE157: «Стать партнёром» в конце руководства — та же заявка в партнёры */
+  $('#apply-g').addEventListener('click', function () { openApp(this); });
   appForm.addEventListener('submit', function (e) {
     e.preventDefault();
     var gen = appGen;
@@ -961,16 +1151,17 @@
       function (via) { appStage = via === 'product' ? body.email : ''; stageUI(); });
   });
 
-  /* ---------- калькулятор заработка (FR-SITE135) ---------- */
-  var calcIn = $('#calc-rate');
+  /* ---------- калькулятор заработка (FR-SITE158, ред. FR-SITE135) ---------- */
+  /* уровень Junior … Chief → проверка 10 процессов: сколько платит клиент и сколько получает консультант (program.json); строки интервью и
+     Нейрония — комиссия 10 % за приведённого клиента (их суммы — data-pv) */
+  var calcIn = $('#calc-lv');
   function renderCalc() {
-    var r = +calcIn.value, rv = PRICING.review(r, 10), bc = PRICING.bootcamp(r), pr = PRICING.promo(50000);
-    $('#calc-v').innerHTML = money(r * 100) + '<small>' + esc(tx('per.h')) + '</small>';
-    calcIn.setAttribute('aria-valuetext', money(r * 100) + ' ' + tx('per.h'));
-    calcIn.style.setProperty('--fill', ((r - RATE_MIN) / (RATE_MAX - RATE_MIN) * 100).toFixed(2) + '%');
-    $('#c-r-client').textContent = money(rv.client); $('#c-r-you').textContent = money(rv.consultant);
-    $('#c-b-client').textContent = money(bc.client); $('#c-b-you').textContent = money(bc.consultant);
-    $('#c-p-client').textContent = money(pr.client); $('#c-p-you').textContent = money(pr.commission);
+    if (!PROGRAM) return;
+    var n = PROGRAM.levels.length, i = Math.max(0, Math.min(n - 1, Math.round(+calcIn.value || 0))), lv = PROGRAM.levels[i];
+    $('#calc-v').textContent = lv.name;
+    calcIn.setAttribute('aria-valuetext', lv.name + ' — ' + fmt(tx('pu.one4'), { s: pvMoney(lv.client) }));
+    calcIn.style.setProperty('--fill', (i / (n - 1) * 100).toFixed(2) + '%');
+    $('#c-r-client').textContent = pvMoney(lv.client10); $('#c-r-you').textContent = pvMoney(lv.payout10);
     $$('.calc-row dd span').forEach(function (x) { x.setAttribute('data-l', tx('calc.l.client')); });
     $$('.calc-row dd b').forEach(function (x) { x.setAttribute('data-l', tx('calc.l.you')); });
   }
@@ -995,13 +1186,14 @@
     if (!init) { state.langInUrl = true; syncUrl(true); }
     var p = state.open ? bySlug(state.open) : null;
     D.title = p ? fmt(tx('title.p'), { s: L(p.name) }) : tx('title');
+    fillPrices(); tableLabels();                       // NFR-SITE114/115: суммы программы и подписи столбцов — на языке страницы
     renderCalc(); rateUI();
     if (ready) {
       var shown = state.shown;
       buildOptions(); apply('none');
       if (shown > state.shown) renderMore(false, shown - state.shown, 'none');
       if (p) renderProfile(p);
-      if (reqFor && !reqOv.hidden) $('#req-sub').textContent = fmt(tx('req.sub'), { name: L(reqFor.name), rate: money(Math.round(reqFor.rate_usd * 100)) + tx('per.h') });
+      if (reqFor && !reqOv.hidden) $('#req-sub').textContent = reqSub(reqFor);
     }
     if (appStage) stageUI();
     root.className = root.className.replace(/\s*i18n-wait\b/g, '');
@@ -1022,6 +1214,7 @@
   /* ---------- старт ---------- */
   var API = window.AndrePartners = {
     source: null, pricing: PRICING, money: function (c) { return money(c); },
+    program: PROGRAM, levelOf: function (v) { var l = levelOf(v); return l ? l.id : null; }, pvMoney: function (o, always) { return pvMoney(o, always); },
     view: function () { return VIEW.map(function (p) { return p.slug; }); },
     shown: function () { return state.shown; },
     state: function () { return JSON.parse(JSON.stringify(state)); }
