@@ -16,7 +16,8 @@
   stub.mode       — каталог: "ok" | "empty" | "error" (500) | "slow" (ответ позже тайм-аута страницы) |
                     "nocors" (без Access-Control-Allow-Origin) | "badjson" | "notok" ({ok: false});
   stub.post_mode  — заявки: "ok" | "error" (500) | "off" (404, флаг выключен) | "nocors" (предзапрос без CORS) |
-                    "notok" (200 {ok: false}) | "slow".
+                    "notok" (200 {ok: false}) | "slow" | "nomultipart" (заявка с CV формой multipart — 400, JSON — 201).
+  Заявка с CV приходит формой multipart (FR-SITE157): в stub.seen — поля строками и cv = {filename, size, type}.
 
 Страница партнёров берёт адрес продукта из строки window.AIT_API, если она задана до загрузки скрипта
 (в Playwright — add_init_script); из адреса страницы он не подменяется.
@@ -111,13 +112,17 @@ class ApiStub:
                 path, mode = self._path(), stub.post_mode
                 n = int(self.headers.get("Content-Length") or 0)
                 raw = self.rfile.read(n) if n else b""
+                ctype = self.headers.get("Content-Type") or ""
+                multipart = ctype.startswith("multipart/form-data")
                 try:
-                    body = json.loads(raw.decode("utf-8")) if raw else None
+                    body = form_fields(ctype, raw) if multipart else (json.loads(raw.decode("utf-8")) if raw else None)
                 except ValueError:
                     body = raw.decode("utf-8", "replace")
                 stub._note("POST", path, self.headers.get("Origin"), body)
                 if path not in POSTS or mode == "off":
                     return self._reply(404, {"ok": False, "error": "not found"}, mode)
+                if mode == "nomultipart" and multipart:     # продукт без приёма файлов (флаг IMPL_V1 выключен): форма с CV — 400
+                    return self._reply(400, {"ok": False, "error": "form", "field": "form"}, mode)
                 if mode == "slow":
                     time.sleep(stub.delay)
                 if mode == "error":
@@ -157,6 +162,18 @@ class ApiStub:
     def stop(self):
         self._srv.shutdown()
         self._srv.server_close()
+
+
+def form_fields(ctype, raw):
+    """FR-SITE157: заявка с CV — multipart, как её принимает продукт: текстовые поля — строками, файл — {filename, size, type}."""
+    from email.parser import BytesParser
+    from email.policy import HTTP
+    msg = BytesParser(policy=HTTP).parsebytes(b"Content-Type: " + ctype.encode("latin-1") + b"\r\n\r\n" + raw)
+    out = {}
+    for part in msg.iter_parts():
+        name, data = part.get_param("name", header="content-disposition"), part.get_payload(decode=True) or b""
+        out[name] = {"filename": part.get_filename(), "size": len(data), "type": part.get_content_type()} if part.get_filename() else data.decode("utf-8")
+    return out
 
 
 def demo_partners(examples):

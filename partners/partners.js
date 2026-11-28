@@ -203,6 +203,8 @@
       "app.h": "Partner application",
       "app.sub": "Tell us about yourself — we will reply by email and invite you to the Academy and the interview.",
       "app.in": "LinkedIn profile",
+      "app.cv": "CV — PDF or DOCX up to 10 MB, optional",
+      "err.cv": "The CV must be a PDF or DOCX file of up to 10 MB.",
       "app.exp": "Experience",
       "app.exp.ph": "What you have done: processes, industries, tools, AI projects",
       "app.rate": "Rate, $ per hour",
@@ -1048,6 +1050,9 @@
     } catch (e) {}
   }
   function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  /* FR-SITE157: CV — по желанию; PDF или DOCX до 10 МБ — как принимает продукт (PARTNERS_CV_MAX_MB) */
+  var CV_MAX = 10 * 1024 * 1024;
+  function cvOk(f) { return !f || (f.size > 0 && f.size <= CV_MAX && /\.(pdf|docx)$/i.test(f.name || '')); }
   function normIn(v) { v = String(v || '').trim(); if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v.replace(/^\/+/, ''); return v; }
   function validIn(v) { return /^https?:\/\/([a-z]{2,3}\.)?linkedin\.com\/in\/[^\/?#\s]+\/?([?#]\S*)?$/i.test(v); }
   function mark(input, ok) {
@@ -1064,9 +1069,20 @@
     return product(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) }, POST_WAIT)
       .then(function (j) { if (j && j.ok === false) throw new Error('not accepted'); return 'product'; });
   }
-  function submitFlow(btn, gen, getGen, path, body, payload, step, doneEl, ov, onDone) {
+  /* FR-SITE157: заявка с CV — та же заявка формой multipart (поля договорённости и файл cv), как её принимает продукт; не принял — та же
+     заявка без файла (JSON), затем письмом. Без CV — JSON, как прежде */
+  function toProductForm(path, body, file) {
+    if (!window.FormData) return Promise.reject(new Error('no FormData'));
+    var fd = new FormData(), k;
+    for (k in body) if (own(body, k)) fd.append(k, String(body[k]));
+    fd.append('cv', file, file.name);
+    return product(path, { method: 'POST', headers: { 'Accept': 'application/json' }, body: fd }, POST_WAIT)
+      .then(function (j) { if (j && j.ok === false) throw new Error('not accepted'); return 'product'; });
+  }
+  function submitFlow(btn, gen, getGen, path, body, payload, step, doneEl, ov, onDone, file) {
     var keep = btn.innerHTML; btn.disabled = true; btn.textContent = tx('sending');
-    toProduct(path, body).catch(function () { return send(payload).then(function () { return 'mail'; }, function () { queue(payload); return 'queue'; }); }).then(function (via) {
+    (file ? toProductForm(path, body, file).catch(function () { return toProduct(path, body); }) : toProduct(path, body))
+      .catch(function () { return send(payload).then(function () { return 'mail'; }, function () { queue(payload); return 'queue'; }); }).then(function (via) {
       btn.disabled = false; btn.innerHTML = keep;
       API.sent = via;
       if (gen !== getGen() || ov.hidden) return;
@@ -1131,12 +1147,13 @@
     e.preventDefault();
     var gen = appGen;
     if (appForm.elements._honey.value) { $('#app-step').hidden = true; $('#app-done').hidden = false; return; }
-    var n = $('#app-name'), em = $('#app-email'), li = $('#app-in'), ex = $('#app-exp'), rt = $('#app-rate');
-    var inUrl = normIn(li.value), rate = Number(rt.value);
+    var n = $('#app-name'), em = $('#app-email'), li = $('#app-in'), ex = $('#app-exp'), rt = $('#app-rate'), cvIn = $('#app-cv');
+    var inUrl = normIn(li.value), rate = Number(rt.value), cv = (cvIn.files && cvIn.files[0]) || null;
     var checks = [
       [n, n.value.trim().length >= 2],
       [em, validEmail(em.value.trim())],
       [li, validIn(inUrl)],
+      [cvIn, cvOk(cv)],
       [ex, ex.value.trim().length >= 20],
       [rt, rt.value !== '' && isFinite(rate) && Math.floor(rate) === rate && rate >= RATE_MIN && rate <= RATE_MAX]
     ];
@@ -1147,8 +1164,9 @@
     var payload = stamp({ _subject: 'Partner application — partners.andre.technology', type: 'partner_application',
       name: n.value.trim(), email: em.value.trim(), linkedin: inUrl, experience: ex.value.trim(), rate_usd: rate });
     var body = { name: n.value.trim(), email: em.value.trim(), linkedin: inUrl, experience: ex.value.trim(), rate_usd: rate, lang: state.lang };
+    if (cv) payload.cv_file = cv.name;          // письмом файл не уходит — в письме его имя, сам файл — у кандидата
     submitFlow($('#app-btn'), gen, function () { return appGen; }, '/api/partners/applications', body, payload, $('#app-step'), $('#app-done'), appOv,
-      function (via) { appStage = via === 'product' ? body.email : ''; stageUI(); });
+      function (via) { appStage = via === 'product' ? body.email : ''; stageUI(); }, cv);
   });
 
   /* ---------- калькулятор заработка (FR-SITE158, ред. FR-SITE135) ---------- */

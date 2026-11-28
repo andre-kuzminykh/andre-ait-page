@@ -65,7 +65,7 @@
     setTimeout(function () { if (!window.__pjs) d.className = d.className.replace(/\s*rv-on\b/g, ''); }, 3000);
   })();
 </script>
-<link rel="stylesheet" href="partners.css?v=07f1e22b">
+<link rel="stylesheet" href="partners.css?v=66cd95cc">
 </head>
 <body>
 <a class="skip" href="#catalog" data-i18n="skip">Перейти к каталогу</a>
@@ -449,6 +449,9 @@
         <p class="err" id="app-email-err" hidden data-i18n="err.email">Введите корректный email.</p>
         <label class="fld"><span data-i18n="app.in">Профиль LinkedIn</span><input id="app-in" name="linkedin" type="url" inputmode="url" autocomplete="url" placeholder="https://www.linkedin.com/in/…" required aria-describedby="app-in-err"></label>
         <p class="err" id="app-in-err" hidden data-i18n="err.in">Нужна ссылка на профиль LinkedIn: linkedin.com/in/…</p>
+        <!-- FR-SITE157: CV — необязательно; продукт принимает его вместе с заявкой (multipart, поле cv: PDF или DOCX до 10 МБ) -->
+        <label class="fld fld-file"><span data-i18n="app.cv">CV — PDF или DOCX до 10 МБ, по желанию</span><input id="app-cv" name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="app-cv-err"></label>
+        <p class="err" id="app-cv-err" hidden data-i18n="err.cv">CV — файл PDF или DOCX не больше 10 МБ.</p>
         <label class="fld"><span data-i18n="app.exp">Опыт</span><textarea id="app-exp" name="experience" rows="4" required aria-describedby="app-exp-err" placeholder="Чем занимались: процессы, отрасли, инструменты, проекты с ИИ" data-i18n-ph="app.exp.ph"></textarea></label>
         <p class="err" id="app-exp-err" hidden data-i18n="err.exp">Расскажите об опыте — хотя бы пару предложений.</p>
         <label class="fld"><span data-i18n="app.rate">Ставка, $ в час</span><input id="app-rate" name="rate_usd" type="number" inputmode="numeric" min="50" max="300" step="1" placeholder="50–300" required aria-describedby="app-rate-err"></label>
@@ -474,6 +477,6 @@
 <!-- FR-SITE152: встроенная копия partners/program.json — цены v4 и уровни консультантов (руководство, калькулятор, карточки партнёров с уровнем).
      Руками не правится: её и суммы во всех data-pv вписывает python3 tools/build_partners.py (тест сверяет копию с файлом) -->
 <script type="application/json" id="program-data">{"about":"Цены v4 и партнёрская программа Andre AI (владелец 29.11) — одно место правды для главной andre.technology и сайта партнёров (FR-SITE152). Деньги — в центах: {\"eur\": 490} = €4,90, {\"usd\": 10000} = $100. Руками правится только этот файл; встроенные копии и цифры на страницах вписывает python3 tools/build_partners.py, совпадение с таблицей владельца сверяет tests/test_partners.py.","date":"2026-11-29","interview":{"price":{"eur":1000},"processes":10},"neuronium":{"price":{"usd":10000},"processes":10},"starter":{"price":{"eur":15900},"level":"lead","processes":10},"review":{"processes_per_hour":10,"from":{"eur":490},"to":{"eur":1890}},"bootcamp":{"sessions":12,"minutes":60},"commission":{"percent":10,"interview":{"eur":100},"neuronium":{"usd":1000}},"levels":[{"id":"junior","name":"Junior","client":{"eur":490},"client10":{"eur":4900},"payout10":{"eur":3000}},{"id":"junior_plus","name":"Junior+","client":{"eur":690},"client10":{"eur":6900},"payout10":{"eur":4000}},{"id":"middle","name":"Middle","client":{"eur":890},"client10":{"eur":8900},"payout10":{"eur":5000}},{"id":"middle_plus","name":"Middle+","client":{"eur":1090},"client10":{"eur":10900},"payout10":{"eur":6000}},{"id":"senior","name":"Senior","client":{"eur":1290},"client10":{"eur":12900},"payout10":{"eur":7000}},{"id":"lead","name":"Lead","client":{"eur":1490},"client10":{"eur":14900},"payout10":{"eur":8000}},{"id":"head","name":"Head","client":{"eur":1690},"client10":{"eur":16900},"payout10":{"eur":9000}},{"id":"chief","name":"Chief","client":{"eur":1890},"client10":{"eur":18900},"payout10":{"eur":10000}}],"example":{"lines":[{"level":"junior_plus","processes":6,"client":{"eur":4140},"payout":{"eur":2400}},{"level":"middle_plus","processes":4,"client":{"eur":4360},"payout":{"eur":2400}}],"client":{"eur":8500},"payout":{"eur":4800}},"lead_example":{"level":"lead","processes":10,"review":{"eur":8000},"interview":{"eur":100},"neuronium":{"usd":1000},"clients_per_day":1,"workdays":20,"month":12,"clients":240,"orders":{"eur":162000},"subscriptions":{"usd":240000}}}</script>
-<script src="partners.js?v=6c104410"></script>
+<script src="partners.js?v=840e8d83"></script>
 </body>
 </html>

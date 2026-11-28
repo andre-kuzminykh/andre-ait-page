@@ -659,8 +659,11 @@ def test_request_and_application_bodies_follow_the_contract():
             "rate_usd: rate, lang: state.lang };") in js
     assert "headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) }, POST_WAIT)" in js
     assert "if (j && j.ok === false) throw new Error('not accepted'); return 'product';" in js
-    assert ("toProduct(path, body).catch(function () { return send(payload).then(function () { return 'mail'; }, "
+    # FR-SITE157 (ред.): с CV — сначала форма multipart, не принял — та же заявка JSON; дальше, как прежде, письмо и очередь
+    assert "(file ? toProductForm(path, body, file).catch(function () { return toProduct(path, body); }) : toProduct(path, body))" in js
+    assert (".catch(function () { return send(payload).then(function () { return 'mail'; }, "
             "function () { queue(payload); return 'queue'; }); })") in js, "продукт не принял — письмо, письмо не ушло — очередь"
+    assert "fd.append('cv', file, file.name);" in js and "for (k in body) if (own(body, k)) fd.append(k, String(body[k]));" in js
     assert "company: company || '—', message: msg || '—'" in js, "письмо FormSubmit — как прежде"
 
 
@@ -1223,6 +1226,42 @@ def test_render_guide_cta_opens_the_application():
     assert pg.evaluate("document.activeElement.id") == "apply-g"
     _clean(pg, "заявка из руководства")
     ctx.close()
+
+
+def test_render_application_sends_the_cv_to_the_product():
+    """FR-SITE157 в Chromium: к заявке в партнёры можно приложить CV (PDF или DOCX до 10 МБ) — заявка уходит в продукт формой
+    multipart с теми же полями договорённости и файлом в поле cv; неверный файл — подсказка у поля, ничего не уходит; продукт без
+    приёма файлов — та же заявка без файла (JSON), ступень та же; без CV — JSON, как прежде."""
+    st = _stub()
+    fields = {"name": "Мария Пример", "email": "maria@example.com", "linkedin": "https://linkedin.com/in/maria-example",
+              "experience": "Пять лет в операционном консалтинге, BPMN, n8n", "rate_usd": "150", "lang": "ru"}
+    for mode in ("ok", "nomultipart"):
+        st.reset("empty", mode)
+        ctx, pg = _api_page((390, 844), touch=True)
+        sent = _capture_formsubmit(pg)
+        pg.evaluate("document.querySelector('#become').scrollIntoView()")
+        pg.click("#apply")
+        pg.wait_for_selector("#app:not([hidden])")
+        for f, v in (("name", fields["name"]), ("email", fields["email"]), ("in", "linkedin.com/in/maria-example"), ("exp", fields["experience"]), ("rate", "150")):
+            pg.fill("#app-" + f, v)
+        pg.set_input_files("#app-cv", files=[{"name": "cv.txt", "mimeType": "text/plain", "buffer": b"plain text"}])
+        pg.click("#app-btn")
+        assert pg.is_visible("#app-cv-err") and pg.evaluate("document.activeElement.id") == "app-cv" and not st.posts("/api/partners/applications")
+        pg.set_input_files("#app-cv", files=[{"name": "maria-cv.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.4 example"}])
+        pg.click("#app-btn")
+        pg.wait_for_selector("#app-done:not([hidden])", timeout=15000)
+        got = st.posts("/api/partners/applications")
+        cv = {"filename": "maria-cv.pdf", "size": 16, "type": "application/pdf"}
+        if mode == "ok":
+            assert got == [dict(fields, cv=cv)], got
+        else:
+            assert got == [dict(fields, cv=cv), dict(fields, rate_usd=150)], got     # форма с файлом — 400, та же заявка JSON — принята
+        assert sent == [] and pg.is_visible("#app-stage"), (sent, mode)
+        if mode == "ok":
+            _clean(pg, "заявка с CV")
+        else:   # отказ продукта на форму с файлом — ожидаемый 400 самого запроса, других ошибок нет
+            assert not _page_errors(pg) and all("/api/partners/applications" in b for b in pg.bad), (pg.errors, pg.bad)
+        ctx.close()
 
 
 def test_render_level_partner_shows_level_and_price_per_process():
