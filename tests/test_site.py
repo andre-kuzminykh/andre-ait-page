@@ -828,6 +828,18 @@ def test_workforce_card_chips_and_tier_prices():
                  "fillPrices(); fillTier();"):
         assert line in js, line
     assert "team: ['Больше рабочих сил', 'Оставьте контакт — подберём условия Нейрония под ваш объём.']" in html
+    # координатор 29.11: подсказка и докупка — в значке «i» у вопроса (наведение, фокус, нажатие; на телефоне — нажатие), не строкой
+    tip = re.search(r'<button type="button" class="wf-i" aria-expanded="false" aria-controls="wf-tip"[^>]*>i</button>'
+                    r'<div class="wf-tip" id="wf-tip" role="tooltip">(.*?)</div>', card, re.S)
+    assert tip and 'data-i18n="s8.wf.hint"' in tip.group(1) and 'data-i18n="s8.topup"' in tip.group(1)
+    assert "wf-line2" not in html and ".wf-qbox:hover .wf-tip, .wf-qbox:focus-within .wf-tip, .wf-tip.open { display: block; }" in html
+    assert "wfTip.classList.toggle('open', on); wfI.setAttribute('aria-expanded', on ? 'true' : 'false');" in html
+    # координатор 29.11: середина карточки Нейрония — два пункта в стиле соседних карточек
+    neu = card[card.index('data-pkg="neuronium"'):]
+    neu = neu[:neu.index('</article>')] if '</article>' in neu else neu
+    assert re.findall(r'<span data-i18n="(s8\.n\.\d)">([^<]+)</span><span class="t-c" data-i18n="(s8\.c\.\w+)">([^<]+)</span>', neu)[:2] == \
+        [("s8.n.2", "ИИ-агенты", "s8.c.agents", "работают за людей"), ("s8.n.3", "Знания компании", "s8.c.know", "в одном месте")]
+    assert "'s8.c.agents': 'work for people', 's8.c.know': 'in one place'," in html
 
 
 def test_home_reads_the_product_catalog():

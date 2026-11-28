@@ -575,9 +575,14 @@ def test_landing_positions_follow_the_program_and_the_home_page():
                 assert _strip(_inner(home_cards, 'data-pv="%s"' % paths[key])) == _norm(money), (key, money)
             name_k, per_k, add_k, go_k, foot_k = home_keys[key]
             assert text("pk-name").startswith(home(name_k)), (lang, key, text("pk-name"))
-            free = _strip(re.sub(r"<button\b.*?</button>", "", re.search(r'<p class="pk-free">(.*?)</p>', body, re.S).group(1), flags=re.S))
-            assert text("pk-per") == home(per_k) and free == home(foot_k), (lang, key, free)
-            if add_k:
+            assert text("pk-per") == home(per_k), (lang, key)
+            # координатор 29.11 (экран без прокрутки, минимализм): у позиции одна строка под ценой — у проверки условие оплаты и
+            # «Цены по уровням», у интервью и Нейрония — что входит
+            assert body.count('class="pk-free"') + body.count('class="pk-next"') == 1, (lang, key)
+            if key == "review":
+                free = _strip(re.sub(r"<button\b.*?</button>", "", re.search(r'<p class="pk-free">(.*?)</p>', body, re.S).group(1), flags=re.S))
+                assert free == home(foot_k), (lang, key, free)
+            elif add_k:
                 assert text("pk-ren") == home(add_k), (lang, key)
             else:   # Нейроний Workforce: «≈ $9,90 за рабочую силу» и «работа моделей включена» — одной строкой
                 ren = _strip(re.search(r'<p class="pk-next"><span class="pk-ren">(.*?)</span></p>', body, re.S).group(1))
@@ -595,6 +600,11 @@ def test_landing_positions_follow_the_program_and_the_home_page():
         # FR-SITE166 (ред. 4): «Сколько рабочих сил вам нужно?», чипы ступеней program.json (по умолчанию 10), «больше N», подсказка
         assert _strip(re.search(r'<p class="wf-q" id="wf-q">(.*?)</p>', sec).group(1)) == home("s8.wf.q"), lang
         assert _strip(re.search(r'<p class="wf-hint">(.*?)</p>', sec).group(1)) == home("s8.wf.hint"), lang
+        # координатор 29.11: подсказка и докупка — в значке «i» у вопроса (наведение, фокус, нажатие)
+        tip = re.search(r'<button type="button" class="wf-i" aria-expanded="false" aria-controls="wf-tip" aria-label="[^"]+">i</button>'
+                        r'<div class="wf-tip" id="wf-tip" role="tooltip">(.*?)</div>', sec, re.S)
+        assert tip and 'class="wf-hint"' in tip.group(1) and 'class="wf-top"' in tip.group(1), lang
+        assert '<div class="calc-top"><p class="calc-gift">' in sec, lang   # «Что вам нужно?» и подарок — одной строкой на компьютере
         assert re.findall(r'data-emp="(\d+)" aria-pressed="(true|false)"', sec) == \
             [(str(x["employees"]), "true" if x["employees"] == prog["team"]["default_employees"] else "false") for x in prog["team"]["tiers"]]
         assert _strip(re.search(r'data-more rel="noopener">(.*?)</a>', sec).group(1)) == home("s8.wf.more"), lang

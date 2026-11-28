@@ -174,7 +174,8 @@ STRAT = r"""() => {
     cards: [...sc.querySelectorAll('.pk, .pk-st')].map(c => ({ key: c.getAttribute('data-pkg') || 'starter',
       price: (c.querySelector('.pk-price') || c.querySelector('.pk-go')).innerText.replace(/\s+/g, ' ').trim(),
       go: c.querySelector('.pk-go').innerText.replace(/\s+/g, ' ').trim(), href: c.querySelector('.pk-go').getAttribute('href'),
-      foot: (c.querySelector('.pk-free') || c.querySelector('.pk-st-h')).textContent.trim(), size: box(c) })),
+      // у позиции одна строка под ценой (координатор 29.11): у проверки — условие оплаты, у интервью и Нейрония — что входит
+      foot: (c.querySelector('.pk-free') || c.querySelector('.pk-next') || c.querySelector('.pk-st-h')).textContent.trim(), size: box(c) })),
     quote: [q.getAttribute('href'), q.getAttribute('aria-haspopup'), q.innerText.trim()],
     text: sc.innerText,
     over: [...sc.querySelectorAll('.pk-price, .pk-next, .pk-name, .pk-free, .calc-gift')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
@@ -324,6 +325,8 @@ class Check:
         self.compare_home(tag, s0, lang, quote=[B.quote_href(), None])
         if s0["clipped"] and not s0["scrolls"]:   # экран тарифов не ужимается — выше окна листается внутри (координатор 29.11)
             self.bad("%s: экран срезает содержимое" % tag)
+        if s0["scrolls"] and w >= 1440 and h >= 900:   # владелец лендинга: «не листать, только по блокам» — на 1440×900 без прокрутки
+            self.bad("%s: экран тарифов листается внутри" % tag)
         for p in levels_check(pg, lang, w < PHONE_W, LAND_LV):
             self.bad("%s: %s" % (tag, p))
         pg.click(LAND_LV["btn"])

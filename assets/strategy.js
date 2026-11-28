@@ -604,6 +604,13 @@
     b.addEventListener('click', function (e) { e.stopPropagation(); calcStep(+b.getAttribute('data-step')); });
     b.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
   });
+  /* значок «i»: нажатие открывает и закрывает подсказку (телефон), Esc закрывает; Пробел и Enter не листают экраны */
+  var wfI = calc && $('.wf-i', calc), wfTip = calc && $('#wf-tip', calc);
+  if (wfI && wfTip) {
+    wfI.addEventListener('click', function (e) { e.stopPropagation(); var on = !wfTip.classList.contains('open'); wfTip.classList.toggle('open', on); wfI.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+    wfI.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Esc') { wfTip.classList.remove('open'); wfI.setAttribute('aria-expanded', 'false'); } if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
+    document.addEventListener('click', function (e) { if (!wfI.contains(e.target)) { wfTip.classList.remove('open'); wfI.setAttribute('aria-expanded', 'false'); } });
+  }
   var chipsBox = calc && $('#team-chips', calc);
   if (chipsBox) chipsBox.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
   /* FR-SITE163, NFR-SITE121: каталог продукта — GET /api/pricing/catalog без кук, не дольше 4 с; пришло v: 4 (сервер продукта писал и

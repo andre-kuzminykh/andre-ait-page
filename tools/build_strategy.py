@@ -355,15 +355,18 @@ def position_html(t, key, prog, lang):
           <article class="pk{hot}" data-pkg="{key}">
             <p class="pk-name">{name}{badge}</p>
             <p class="pk-price">{pre}<b class="pk-num" data-pv="{path}"{tv}>{num}</b> <span class="pk-per">{per}</span></p>
-            <p class="pk-next"><span class="pk-ren">{add}</span></p>{wf}
-            <a class="btn {btn} btn-sm pk-go" href="{href}" data-pick="{key}" rel="noopener"><span>{go}</span> <i class="fa-solid fa-arrow-right"></i></a>
-            <p class="pk-free"><span>{foot}</span>{lv}</p>{st}
+{next}
+            <a class="btn {btn} btn-sm pk-go" href="{href}" data-pick="{key}" rel="noopener"><span>{go}</span> <i class="fa-solid fa-arrow-right"></i></a>{free}{st}
           </article>""".format(
         hot=" hot" if hot else "", key=key, name=pos["name"], badge=(' <em class="pk-badge">%s</em>' % c["rec"]) if hot else "",
         pre=pre, path=PRICE_PATH[key], tv=tv, num=num, per=pos["per"], add=add, lv=lv, wf=wf, btn="btn-primary" if hot else "btn-ghost",
         href=html.escape(entry_href(key, lang), quote=True),
         go=pos["go"].replace("{price}", '<span data-tv="price">%s</span>' % num if key == "neuronium" else num), foot=foot,
-        st=starter_html(t, prog, lang) if key == "review" else "")
+        st=starter_html(t, prog, lang) if key == "review" else "",
+        # координатор 29.11 (минимализм, экран без прокрутки): у позиции — одна строка под ценой: у интервью и Нейрония — что входит, у
+        # проверки — «Платите за принятый результат» и «Цены по уровням»
+        next="" if key == "review" else '\n            <p class="pk-next"><span class="pk-ren">%s</span></p>' % add,
+        free='\n            <p class="pk-free"><span>%s</span>%s</p>' % (foot, lv) if key == "review" else "")
 
 
 def starter_html(t, prog, lang):
@@ -384,10 +387,9 @@ def workforce_html(t, prog, lang):
     last = prog["team"]["tiers"][-1]["employees"]
     return """
         <div class="calc-wf" role="group" aria-labelledby="wf-q">
-          <div class="wf-line"><p class="wf-q" id="wf-q">{q}</p><div class="wf-chips" id="team-chips">{chips}<a class="chip chip-more" href="{more}" data-more rel="noopener">{more_t}</a></div><div class="wf-nav"><button type="button" class="wf-step" data-step="-1" aria-label="{less}">−</button><b id="wf-n" aria-live="polite">{n}</b><button type="button" class="wf-step" data-step="1" aria-label="{more_a}">+</button></div><p class="wf-price">{frm} <b data-pv="team.tiers.{id}.price" data-tv="price">{price}</b> {per}</p></div>
-          <div class="wf-line2"><p class="wf-hint">{hint}</p><p class="wf-top">{top}</p></div>
+          <div class="wf-line"><div class="wf-qbox"><p class="wf-q" id="wf-q">{q}</p><button type="button" class="wf-i" aria-expanded="false" aria-controls="wf-tip" aria-label="{tip_l}">i</button><div class="wf-tip" id="wf-tip" role="tooltip"><p class="wf-hint">{hint}</p><p class="wf-top">{top}</p></div></div><div class="wf-chips" id="team-chips">{chips}<a class="chip chip-more" href="{more}" data-more rel="noopener">{more_t}</a></div><div class="wf-nav"><button type="button" class="wf-step" data-step="-1" aria-label="{less}">−</button><b id="wf-n" aria-live="polite">{n}</b><button type="button" class="wf-step" data-step="1" aria-label="{more_a}">+</button></div><p class="wf-price">{frm} <b data-pv="team.tiers.{id}.price" data-tv="price">{price}</b> {per}</p></div>
         </div>""".format(
-        q=c["wf"]["q"], chips=chips, more=html.escape(more_href(last), quote=True), more_t=c["wf"]["more"].replace("{n}", '<span data-tv="max">%d</span>' % last),
+        q=c["wf"]["q"], tip_l=c["wf"]["tip"], chips=chips, more=html.escape(more_href(last), quote=True), more_t=c["wf"]["more"].replace("{n}", '<span data-tv="max">%d</span>' % last),
         less=c["wf"]["less"], more_a=c["wf"]["plus"], n=d["employees"], frm=c["from"], id=d["id"], price=BP.money(d["price"], lang),
         per=c["pos"]["neuronium"]["per"], hint=c["wf"]["hint"],
         top=c["wf"]["top"].replace("{topup}", '<span data-pv="team.topup.price" data-tv="topup">%s</span>' % BP.money(prog["team"]["topup"]["price"], lang)))
@@ -423,8 +425,8 @@ def calc(t, lang):
     data = {"entry": PRODUCT_ENTRY, "api": PRODUCT_API, "pkg3": PKG_V3, "pkg4": PKG_V4, "team": team, "mail": CONTACT_MAIL}
     return """
       <div class="calc" id="calc" data-calc="{data}">
-        <p class="calc-gift"><i class="fa-solid fa-gift"></i> {gift}</p>
-        <h3 class="calc-need">{need}</h3>
+        <div class="calc-top"><p class="calc-gift"><i class="fa-solid fa-gift"></i> {gift}</p>
+        <h3 class="calc-need">{need}</h3></div>
         <div class="pks">{pkgs}{levels}
         </div>{wf}
         <p class="calc-quote"><span>{quote}</span> <a class="calc-quote-go" href="{qhref}" rel="noopener">{quote_go} <i class="fa-solid fa-arrow-right"></i></a></p>

@@ -767,6 +767,14 @@ strong { color: var(--w); font-weight: 700; }
 .calc-wf { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.6rem 0.9rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); text-align: left; }
 .wf-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.8rem; }
 .wf-line .wf-chips { flex: 1 1 auto; }
+  /* координатор 29.11: подсказка «1 рабочая сила — …» и докупка — в значке «i» у вопроса: по наведению, фокусу и нажатию (телефон) */
+  .wf-qbox { position: relative; display: flex; align-items: center; gap: 0.45rem; }
+  .wf-i { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border-radius: 50%;
+    border: 1px solid var(--line); background: none; color: var(--p-l); font: 700 13px inherit; cursor: pointer; flex: none; }
+  .wf-tip { display: none; position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 6; width: max-content; max-width: min(26rem, 82vw);
+    padding: 0.6rem 0.85rem; border-radius: 14px; border: 1px solid var(--line); background: #0e0b16; box-shadow: 0 18px 40px -18px rgba(0,0,0,0.9); }
+  .wf-qbox:hover .wf-tip, .wf-qbox:focus-within .wf-tip, .wf-tip.open { display: block; }
+  .wf-tip p { margin: 0; text-align: left; } .wf-tip p + p { margin-top: 0.25rem; }
 .wf-price { margin: 0 0 0 auto; white-space: nowrap; color: var(--tx-d); } .wf-price b { font-size: 1.45em; font-weight: 800; color: var(--w); }
 .wf-line2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1rem; }
 .wf-top { margin: 0; color: var(--tx-d); }
@@ -788,12 +796,30 @@ strong { color: var(--w); font-weight: 700; }
 /* координатор 29.11: текст тарифов не мельче 12 px (компьютер — 12,6: запас на ужатие), чипы и −/+ — 36 px (телефон — 44) */
 #calc .pk-name, #calc .wf-q, #calc .calc-need, #calc .pk-st-h { font-size: 13px; } #calc .pk-price { font-size: 13.5px; }
 #calc .pk-next, #calc .pk-free, #calc .calc-gift, #calc .calc-quote, #calc .pk-lv, #calc .wf-hint, #calc .wf-top, #calc .wf-price,
-#calc .pk-badge, #calc .pk-lv-h, #calc .pk-lv-t, #calc .pk-lv-t thead th, #calc .pk-lv-note { font-size: 12.6px; }
-#calc .pk .pk-go, #calc .pk-st .pk-go { font-size: 12.6px; } #calc .chip { min-width: 2.5rem; min-height: 36px; font-size: 13px; }
+#calc .pk-badge, #calc .pk-lv-h, #calc .pk-lv-t, #calc .pk-lv-t thead th, #calc .pk-lv-note { font-size: 12px; }
+#calc .pk .pk-go, #calc .pk-st .pk-go { font-size: 12px; }
+/* экран тарифов не ужимается — кегль 12 px и есть на экране; на компьютере всё помещается без прокрутки: строка рабочих сил двумя рядами,
+   стартовый пакет одной строкой, отступы плотнее */
+@media (min-width:1024px) {
+  #calc { gap: 0.45rem; } #calc .pks { gap: 0.35rem; } #calc .pk { padding: 0.5rem 0.95rem 0.45rem; row-gap: 0.08rem; }
+  #calc .calc-wf .wf-line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "q price price" "chips chips nav"; gap: 0.4rem 0.6rem; }
+  /* цена над «− N +» может быть шире их (EN) — она занимает и средний столбец, чипы — его же снизу: чипы помещаются одним рядом */
+  #calc .calc-wf .wf-qbox { grid-area: q; } #calc .calc-wf .wf-chips { grid-area: chips; } #calc .calc-wf .wf-nav { grid-area: nav; }
+  #calc .calc-wf .wf-price { grid-area: price; margin: 0; } #calc .calc-wf { padding: 0.5rem 0.9rem; }
+  #calc .calc-quote-go { min-height: 36px; }
+  #calc .pk-st { flex-wrap: nowrap; padding: 0.35rem 0.5rem 0.35rem 0.7rem; margin-top: 0.25rem; } #calc .pk-st .pk-badge { letter-spacing: 0.02em; }
+} #calc .chip { min-width: 2.5rem; min-height: 36px; font-size: 13px; }
 #calc .wf-step { width: 36px; height: 36px; } #calc #wf-n { font-size: 18px; }
+/* координатор 29.11 (экран без прокрутки и на 16:9 — 1920×1080, 1536×864): на компьютере «Что вам нужно?» и подарок — одной строкой
+   (вопрос слева, подарок справа); на телефоне — как раньше, подарок над вопросом */
+.calc-top { display: contents; }
+@media (min-width:1024px) { #calc .calc-top { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 0.8rem; }
+  #calc .calc-top .calc-gift { flex: none; } #calc .calc-top .calc-need { flex: 1 1 auto; min-width: 0; } }
+/* на компьютере чипы и «− N +» — одним рядом под вопросом: чип 36 px, кегль 12,5 */
+@media (min-width:1024px) { #calc .wf-chips .chip { min-width: 36px; padding: 0 0.3rem; font-size: 12.5px; } #calc .wf-chips { gap: 0.2rem; } #calc .wf-nav { gap: 0.3rem; } #calc .wf-chips .chip-more { padding: 0 0.4rem; } }
 @media (max-width:1023px) { #calc .pk-next, #calc .pk-free, #calc .calc-gift, #calc .calc-quote, #calc .pk-lv, #calc .wf-hint, #calc .wf-top,
   #calc .wf-price, #calc .pk-badge, #calc .pk .pk-go, #calc .pk-st .pk-go { font-size: 12px; } #calc .chip { min-width: 44px; min-height: 44px; }
-  #calc .wf-step { width: 44px; height: 44px; } #calc .wf-line .wf-q, #calc .wf-line .wf-chips { flex-basis: 100%; } #calc .wf-line2 { flex-direction: column; } }
+  #calc .wf-step { width: 44px; height: 44px; } #calc .wf-line .wf-qbox, #calc .wf-line .wf-chips { flex-basis: 100%; } #calc .wf-i { width: 44px; height: 44px; } }
 /* экран тарифов не ужимается (fitScreen) — если выше окна, листается внутри (колесо и свайп сначала листают его, потом — экраны) */
 #pricing.screen { overflow-y: auto; overflow-x: hidden; } #pricing.screen > .wrap { margin-top: auto; margin-bottom: auto; }
 #calc .fit-wrap, #calc .fit-wrap > span { white-space: normal !important; }
@@ -824,6 +850,8 @@ strong { color: var(--w); font-weight: 700; }
 .compare .cmp.old { color: var(--tx-d); text-decoration: line-through; }
 .compare .cmp.now { color: var(--w); font-weight: 700; flex-basis: 100%; }
 .compare i { font-size: 3px; color: rgba(255,255,255,0.3); vertical-align: middle; }
+/* экран тарифов: текст не мельче 12 px (на 1024–1142px строка сравнения была 11,5) */
+@media (min-width:1024px) { #pricing .compare { font-size: clamp(12px, 1.05vw, 15px); } }
 
 /* ===== Финал ===== */
 /* призыв — по центру экрана, подвал прижат к низу: раньше блок висел под самой
