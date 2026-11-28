@@ -377,12 +377,14 @@ def test_each_position_has_its_own_button_into_the_product():
                "'s8.go.starter': 'Starter pack — <span data-pv=\"starter.price\">€159</span>'"):
         assert en in html, en
     assert "var PKG = { interview: 'strategy', review: 'transformation', neuronium: 'platform', starter: 'transformation' };" in js
-    assert "function entryUrl(key) { return PRODUCT + '?pkg=' + PKG[key] + '&lang=' + state.lang + REF; }" in js
+    assert "function entryUrl(key) { return PRODUCT + '?pkg=' + (V4 ? PKG4 : PKG)[key] + '&lang=' + state.lang + REF; }" in js   # FR-SITE163
     assert "$$('#pkgs .t-go').forEach(function (a) { a.setAttribute('href', entryUrl(a.getAttribute('data-pick'))); });" in js
     assert "var PRODUCT = 'https://strategy.andre.technology/';" in js and '<button class="t-go"' not in sec and "target=" not in sec
     from tools import entry_check as E
     assert E.HOME_PKG == HOME_PKG and E.home_expected("review", "en", E.PROMO_REF) == \
         "https://strategy.andre.technology/?pkg=transformation&lang=en&promo=NIKA10&partner=nika-vetrova"
+    assert E.home_expected("review", "en", E.PROMO_REF, v4=True) == \
+        "https://strategy.andre.technology/?pkg=review&lang=en&promo=NIKA10&partner=nika-vetrova"
 
 
 def test_quote_opens_the_lead_form():
@@ -438,14 +440,14 @@ def test_spec_lists_the_entry_requirements_and_their_tests():
 
 
 def test_spec_lists_the_v4_requirements_and_their_tests():
-    """Трассировка FR-SITE152…160, NFR-SITE114…120: у каждого — раздел в спеке, каждый названный там тест есть в своём файле."""
+    """Трассировка FR-SITE152…165, NFR-SITE114…122: у каждого — раздел в спеке, каждый названный там тест есть в своём файле."""
     spec = _read("SPEC-SITE.md")
     sec = spec[spec.index("## Цены v4 и руководство партнёров"):]
-    for n in range(152, 161):
+    for n in range(152, 166):
         assert "### FR-SITE%d — " % n in sec, "нет FR-SITE%d" % n
-    for n in range(114, 121):
+    for n in range(114, 123):
         assert "### NFR-SITE%d — " % n in sec, "нет NFR-SITE%d" % n
-    for mod in ("test_site", "test_partners"):
+    for mod in ("test_site", "test_partners", "test_strategy"):
         src = _read("tests/%s.py" % mod)
         named = set(re.findall(r"%s\.(test_\w+)" % mod, sec))
         assert named, mod
@@ -476,6 +478,22 @@ def test_price_fit_has_no_transitions_to_wait_for():
     sec = sec[:sec.index("\n## ")]
     named = set(re.findall(r"test_site\.(test_\w+)", sec))
     assert len(named) >= 2 and all("\ndef %s(" % t in _read("tests/test_site.py") for t in named), named
+
+
+def test_position_button_label_fits_inside_its_padding():
+    """FR-SITE161 (координатор 29.11, снимок main-ru-1440x900: «Подключить Нейроний — $100/мес →» прижат к левому краю, отступа нет):
+    надпись кнопки позиции — внутри отступов кнопки; длинная («Заказать проверку — от €4,90», «Подключить Нейроний — $100/мес»,
+    английские) ужимается тем же расчётом, что цена (не меньше 0,7 кегля), а мерится по содержимому: у центрированной надписи
+    переполнение уходит в обе стороны, и scrollWidth видел только половину; у ужимаемой надписи нет переходов (FR-SITE149). В Chromium —
+    tools/pricing_check.py (goOut) и test_render_price_fit_is_deterministic_and_inside_the_card (1440, 1280, 1024, 390; RU и EN)."""
+    html, js = _html(), _calc_js()
+    assert "function shrinkGo(a) {" in js and "$$('#pkgs .t-go').forEach(shrinkGo);" in js
+    assert ("w = label.offsetWidth, over = w + (icon && icon !== label ? icon.offsetWidth + (parseFloat(cs.columnGap) || 0) : 0) - room;") in js
+    assert "label.style.fontSize = Math.max(fs * 0.7, fs * (w - over - 1) / w).toFixed(2) + 'px';" in js
+    assert "if (over <= 1) return;" in js, "ширины округлены до пикселя — перебор в 1 px не ужимаем"
+    assert "#pkgs .t-go > span, #pkgs .t-go > span * { transition: none !important; }" in html
+    from tools import pricing_check as PRC
+    assert "goOut:" in PRC.MAIN and "spill: spill.concat(go)" in PRC.FIT
 
 
 def test_pricing_slide_never_scrolls_inside():
@@ -535,14 +553,20 @@ def test_v4_prices_come_only_from_the_program():
         assert BP._money_ok(BP.resolve(prog, path)), path
 
 
-def test_home_left_the_size_grid_and_the_landing_keeps_it():
-    """FR-SITE152 (ред. FR-SITE119, NFR-SITE105): главная считает по program.json и сетки по размеру компании больше не
-    держит; лендинг ИИ-стратегии до решения владельца остаётся на своей сетке — она согласована сама с собой."""
+def test_home_and_the_landing_left_the_size_grid():
+    """FR-SITE152 (ред. FR-SITE119, NFR-SITE105), FR-SITE162: главная и лендинг ИИ-стратегии считают по program.json — сетки по
+    размеру компании (группы, буткемп по ставке, «год = 10 месяцев», пакеты по размеру) нет ни на одной странице и ни в одном
+    сборщике; позиции и карта позиция → пакет продукта — одни у главной и у лендинга."""
     from tools import build_strategy as B
     html = _html()
     assert "{ id: '1–10', hi: 10" not in html and "BANDS" not in html
-    assert [b[0] for b in B.BANDS] == ["1–10", "11–100", "101–249", "250+"]
-    assert round(12 * 50 * 100 / 0.7) == B.BOOTCAMP_CENTS and B.YEAR_PAID == 10
+    for gone in ("BANDS", "BOOTCAMP_CENTS", "BOOTCAMP_HOURS", "YEAR_PAID", "PACKAGES", "band_of", "package_price", "per_employee"):
+        assert not hasattr(B, gone), gone
+    for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):
+        page = _read(rel)
+        for gone in ('id="calc-n"', "data-period", "calc-bands", "250+"):
+            assert gone not in page, (rel, gone)
+    assert list(B.POSITIONS) == POSITIONS and B.PKG_V3 == HOME_PKG
 
 
 def test_footer_antropolis_mark_is_centred_over_the_socials():
@@ -756,6 +780,57 @@ def test_render_partner_link_promo_reaches_the_product():
         E.open_home(pg, st.base, "ru", qs)
         assert E.home_links(pg)["interview"][0] == E.home_expected("interview", "ru", ref), qs
         ctx.close()
+
+
+def test_home_reads_the_product_catalog():
+    """FR-SITE163, NFR-SITE121: главная спрашивает каталог цен продукта — GET /api/pricing/catalog по CORS, без кук, не дольше 4 с.
+    Каталог v4 (`v: 4` по договорённости; сервер продукта в 73b9ff3 писал `version: 4` — понимаем оба) — кнопки позиций шлют пакеты v4: интервью →
+    interview, проверка → review, Нейроний → platform, стартовый пакет → starter; нет ответа, сбой, не JSON, прежний каталог — прежние
+    пакеты. Адрес продукта — одна строка; подменить его может только скрипт страницы (window.AIT_API), не адрес страницы."""
+    js = _calc_js()
+    from tools import build_strategy as B
+    for line in ("var PKG4 = { interview: 'interview', review: 'review', neuronium: 'platform', starter: 'starter' }, V4 = false;",
+                 "function catalogV4(j) { return !!j && typeof j === 'object' && (Number(j.v) === 4 || Number(j.version) === 4); }",
+                 "var PRODUCT_API = (typeof window.AIT_API === 'string' && /^https?:\\/\\/[^\\s\"'<>]+$/.test(window.AIT_API) ? window.AIT_API : 'https://strategy.andre.technology').replace(/\\/+$/, '');",
+                 "var opt = { method: 'GET', mode: 'cors', credentials: 'omit', headers: { 'Accept': 'application/json' } };",
+                 "fetch(PRODUCT_API + '/api/pricing/catalog', opt)",
+                 ".then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })",
+                 ".then(function (j) { clearTimeout(tm); if (catalogV4(j)) { V4 = true; renderPrices(); } }, function () { clearTimeout(tm); });",
+                 "tm = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);",
+                 "e.preventDefault(); openLead(QUOTE_SOURCE, 'quote'); });\n  readCatalog();"):
+        assert line in js, line
+    assert B.PKG_V4 == {"interview": "interview", "review": "review", "neuronium": "platform", "starter": "starter"}
+    assert B.PRODUCT_API == "https://strategy.andre.technology"
+    body = js[js.index("var PRODUCT_API"):js.index("var QUOTE_SOURCE")]
+    assert "location.search" not in body and "location.hash" not in body, "адрес продукта — не из адреса страницы"
+
+
+def test_render_home_follows_the_product_catalog():
+    """FR-SITE163, NFR-SITE121 в Chromium: каталог цен продукта (заглушка tools/api_stub.py) в каждом виде — v4 (`v: 4` и `version: 4`):
+    кнопки позиций главной шлют пакеты v4, промокод партнёра — как прежде, после EN | RU — тоже v4 на другом языке; прежний каталог, нет
+    каталога (404), сбой, не JSON, закрытый CORS — прежние пакеты (FR-SITE155), суммы на кнопках прежние."""
+    E, st = _stand()
+    BP, prog = _program()
+    for mode in ("v4", "v4_product", "v3", "off", "error", "badjson", "nocors"):
+        v4 = mode.startswith("v4")
+        st.stub.reset("empty", "ok", mode)
+        for lang in ("ru", "en"):
+            ctx, pg = st.page(lang=lang, api=True)
+            ctx.add_cookies([{"name": "sid", "value": "secret", "url": st.stub.url}])
+            E.open_home(pg, st.base, lang, E.PROMO_QS)
+            E.wait_catalog(pg, st.stub, v4)
+            got = E.home_links(pg)
+            for key in POSITIONS:
+                assert got[key] == (E.home_expected(key, lang, E.PROMO_REF, v4), None, "A"), (mode, lang, key, got[key])
+            assert BP.money(prog["neuronium"]["price"], lang) in E.home_cards(pg)["neuronium"]["go"], mode
+            if v4 and lang == "ru":
+                pg.click('.lang [data-lang="en"]')
+                assert E.home_links(pg)["starter"][0] == E.home_expected("starter", "en", E.PROMO_REF, True), mode
+            if mode != "nocors":   # закрытый CORS браузер сам пишет в консоль — это и есть сбой, который страница переживает
+                assert not [x for x in pg.errors if "Failed to load resource" not in x], (mode, pg.errors)
+            ctx.close()
+        asked = list(st.stub.catalogs)    # у заглушки на столе есть кука — каталог спрашивают без неё (NFR-SITE121)
+        assert asked and all(p == "/api/pricing/catalog" and c is None for p, o, c in asked), (mode, asked)
 
 
 def test_render_quote_keeps_the_lead_form():

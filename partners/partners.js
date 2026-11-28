@@ -1127,6 +1127,21 @@
     submitFlow($('#req-btn'), gen, function () { return reqGen; }, '/api/partners/requests', body, payload, $('#req-step'), $('#req-done'), reqOv);
   });
 
+  /* FR-SITE164, NFR-SITE121: каталог цен продукта (GET /api/pricing/catalog, без кук, не дольше 3,5 с). Каталог v4 (`v: 4`; сервер продукта
+     писал и `version: 4` — понимаем оба) — уровень назначает Andre AI, поле «Ставка, $ в час» в заявке в партнёры прячется, не проверяется и не
+     уходит ни в продукт, ни в письмо (продукт под PRICING_V4 его не читает). Нет ответа, ошибка, прежний каталог — форма как сейчас */
+  var V4 = false;
+  function catalogV4(j) { return !!j && typeof j === 'object' && (Number(j.v) === 4 || Number(j.version) === 4); }
+  function rateField() {
+    var f = $('#app-rate'), lab = f && f.closest ? f.closest('.fld') : null; if (!lab) return;
+    lab.hidden = V4;
+    if (V4) { f.removeAttribute('required'); f.removeAttribute('aria-invalid'); $('#app-rate-err').hidden = true; } else f.setAttribute('required', '');
+  }
+  function readCatalog() {
+    if (location.protocol === 'file:' || !window.fetch) return;
+    product('/api/pricing/catalog', { method: 'GET', headers: { 'Accept': 'application/json' } }, API_WAIT)
+      .then(function (j) { if (catalogV4(j)) { V4 = true; API.v4 = true; rateField(); } }, function () {});
+  }
   var appOv = $('#app'), appForm = $('#app-form'), appGen = 0, appStage = '';
   function openApp(opener) {
     appGen++; clearForm(appForm); appStage = ''; stageUI();
@@ -1154,9 +1169,9 @@
       [em, validEmail(em.value.trim())],
       [li, validIn(inUrl)],
       [cvIn, cvOk(cv)],
-      [ex, ex.value.trim().length >= 20],
-      [rt, rt.value !== '' && isFinite(rate) && Math.floor(rate) === rate && rate >= RATE_MIN && rate <= RATE_MAX]
+      [ex, ex.value.trim().length >= 20]
     ];
+    if (!V4) checks.push([rt, rt.value !== '' && isFinite(rate) && Math.floor(rate) === rate && rate >= RATE_MIN && rate <= RATE_MAX]);
     var bad = null;
     checks.forEach(function (c) { if (!mark(c[0], c[1]) && !bad) bad = c[0]; });
     if (bad) { bad.focus(); return; }
@@ -1164,6 +1179,7 @@
     var payload = stamp({ _subject: 'Partner application — partners.andre.technology', type: 'partner_application',
       name: n.value.trim(), email: em.value.trim(), linkedin: inUrl, experience: ex.value.trim(), rate_usd: rate });
     var body = { name: n.value.trim(), email: em.value.trim(), linkedin: inUrl, experience: ex.value.trim(), rate_usd: rate, lang: state.lang };
+    if (V4) { delete body.rate_usd; delete payload.rate_usd; }     // FR-SITE164: каталог v4 — ставку консультант не задаёт
     if (cv) payload.cv_file = cv.name;          // письмом файл не уходит — в письме его имя, сам файл — у кандидата
     submitFlow($('#app-btn'), gen, function () { return appGen; }, '/api/partners/applications', body, payload, $('#app-step'), $('#app-done'), appOv,
       function (via) { appStage = via === 'product' ? body.email : ''; stageUI(); }, cv);
@@ -1233,6 +1249,7 @@
   var API = window.AndrePartners = {
     source: null, pricing: PRICING, money: function (c) { return money(c); },
     program: PROGRAM, levelOf: function (v) { var l = levelOf(v); return l ? l.id : null; }, pvMoney: function (o, always) { return pvMoney(o, always); },
+    v4: false,    // FR-SITE164: продукт отдал каталог цен v4 (поле ставки в заявке спрятано)
     view: function () { return VIEW.map(function (p) { return p.slug; }); },
     shown: function () { return state.shown; },
     state: function () { return JSON.parse(JSON.stringify(state)); }
@@ -1240,6 +1257,7 @@
   var startP = readUrl();
   controlsUI();
   setLang(state.lang, true);
+  readCatalog();                // FR-SITE164: каталог цен продукта — параллельно с каталогом партнёров
   var skT = setTimeout(function () { if (!ready) grid.innerHTML = '<li aria-hidden="true"><div class="sk"></div></li><li aria-hidden="true"><div class="sk"></div></li><li aria-hidden="true"><div class="sk"></div></li>'; }, 160);
   load(function (list) {
     clearTimeout(skT);

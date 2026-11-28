@@ -485,15 +485,93 @@ def test_level_is_optional_and_read_tolerantly():
 
 
 def test_stub_serves_both_kinds_of_profiles():
-    """FR-SITE160: заглушка продукта (tools/api_stub.py, demo_partners) отдаёт оба вида профилей — с уровнем (Ника, «Middle+»,
-    промокод) и без (Лукас, ставка в час); оба проходят проверку схемы; ручной запуск заглушки отдаёт их же."""
+    """FR-SITE160, FR-SITE165: заглушка продукта (tools/api_stub.py, demo_partners) отдаёт оба вида профилей, как продукт под PRICING_V4
+    (andre-ai-strategy 73b9ff3): с уровнем — Ника: level (id `middle_plus`), level_name «Middle+», price_per_process_eur 10.9, certificate и
+    промокод; без уровня — Лукас, ставка в час. Оба проходят проверку схемы; ручной запуск заглушки отдаёт их же."""
     from api_stub import demo_partners
     from tools import build_partners as BP
     got = demo_partners(_data())
-    assert [(p["slug"], p.get("level"), p.get("promo_code"), p["example"]) for p in got] == \
-        [("nika-vetrova", "Middle+", "NIKA10", False), ("lukas-brenner", None, None, False)]
+    keys = ("slug", "level", "level_name", "price_per_process_eur", "certificate", "promo_code", "example")
+    assert [tuple(p.get(k) for k in keys) for p in got] == \
+        [("nika-vetrova", "middle_plus", "Middle+", 10.9, "AAI-2026-0001", "NIKA10", False),
+         ("lukas-brenner", None, None, None, None, None, False)]
+    prog = BP.load_program()
+    lv = [x for x in prog["levels"] if x["id"] == got[0]["level"]][0]
+    assert lv["name"] == got[0]["level_name"] and lv["client"]["eur"] == round(got[0]["price_per_process_eur"] * 100), "цена уровня — та же"
     assert BP.validate(got) == []
     assert "partners = demo_partners(json.load(f))" in _read("tools/api_stub.py")
+
+
+def test_stub_catalog_follows_the_product_contract():
+    """FR-SITE165, NFR-SITE122: заглушка отдаёт каталог цен продукта по договорённости (andre-ai-strategy 73b9ff3, GET /api/pricing/catalog под
+    PRICING_V4): {v: 4, levels[{id, name, price_cents, price10_cents, payout10_cents, work, raises}], interview{cents: 1000, block: 10},
+    platform{cents: 10000, block: 10}, starter{cents: 15900, level: 'lead'}, ops_per_unit: 12, commission_bp: 1000} — числа из
+    program.json; то же с version: 4 (так писал сервер продукта в 73b9ff3); без флага — прежний каталог без v: 4; ручки нет — 404.
+    CORS — только своим адресам, OPTIONS — 204; запрос каталога записан отдельно от заявок, с Cookie."""
+    import urllib.error
+    import urllib.request
+    from api_stub import ApiStub, catalog_v3, catalog_v4
+    from tools import build_partners as BP
+    prog = BP.load_program()
+    v4 = catalog_v4()
+    assert v4["v"] == 4 and "version" not in v4
+    assert [(x["id"], x["name"], x["price_cents"], x["price10_cents"], x["payout10_cents"]) for x in v4["levels"]] == \
+        [(x["id"], x["name"], x["client"]["eur"], x["client10"]["eur"], x["payout10"]["eur"]) for x in prog["levels"]]
+    assert all({"id", "name", "price_cents", "price10_cents", "payout10_cents", "work", "raises"} <= set(x) for x in v4["levels"])
+    assert (v4["levels"][0]["id"], v4["levels"][0]["price_cents"], v4["levels"][-1]["price10_cents"]) == ("junior", 490, 18900)
+    assert v4["interview"] == {"cents": 1000, "block": 10} and v4["platform"] == {"cents": 10000, "block": 10}
+    assert v4["starter"] == {"cents": 15900, "level": "lead"} and v4["ops_per_unit"] == 12 and v4["commission_bp"] == 1000
+    prod = catalog_v4("version")
+    assert prod["version"] == 4 and "v" not in prod
+    assert {k: x for k, x in prod.items() if k != "version"} == {k: x for k, x in v4.items() if k != "v"}
+    old = catalog_v3()
+    assert old.get("v") != 4 and old.get("version") != 4
+    st = ApiStub(origins=["http://site.test"])
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    url = st.url + "/api/pricing/catalog"
+    try:
+        assert st.catalog_mode == "v3", "по умолчанию — как продукт без PRICING_V4"
+        for mode, want in (("v4", v4), ("v4_product", prod), ("v3", old)):
+            st.reset("ok", "ok", mode)
+            r = opener.open(urllib.request.Request(url, headers={"Origin": "http://site.test", "Cookie": "sid=x"}), timeout=5)
+            assert r.status == 200 and r.headers.get("Access-Control-Allow-Origin") == "http://site.test", mode
+            assert json.loads(r.read()) == want, mode
+            assert st.catalogs == [("/api/pricing/catalog", "http://site.test", "sid=x")] and st.seen == [], (mode, st.catalogs, st.seen)
+        r = opener.open(urllib.request.Request(url, headers={"Origin": "http://evil.test"}), timeout=5)
+        assert r.headers.get("Access-Control-Allow-Origin") is None, "чужому адресу CORS не открыт"
+        r = opener.open(urllib.request.Request(url, method="OPTIONS", headers={"Origin": "http://site.test", "Access-Control-Request-Method": "GET"}),
+                        timeout=5)
+        assert r.status == 204 and r.headers.get("Access-Control-Allow-Origin") == "http://site.test"
+        for mode, code in (("off", 404), ("error", 500)):
+            st.reset("ok", "ok", mode)
+            try:
+                opener.open(urllib.request.Request(url, headers={"Origin": "http://site.test"}), timeout=5)
+                raise AssertionError("%s: ответ без ошибки" % mode)
+            except urllib.error.HTTPError as e:
+                assert e.code == code, (mode, e.code)
+    finally:
+        st.stop()
+
+
+def test_application_drops_the_rate_under_catalog_v4():
+    """FR-SITE164, NFR-SITE121: страница партнёров спрашивает каталог цен продукта (GET /api/pricing/catalog тем же запросом без кук, что и
+    каталог партнёров, не дольше 3,5 с); каталог v4 (`v: 4` или `version: 4`) — поле «Ставка, $ в час» в заявке в партнёры прячется, не
+    проверяется и не уходит ни в продукт (JSON и форма с CV), ни в письмо; нет ответа, сбой, прежний каталог — поле как прежде."""
+    js = _read("partners/partners.js")
+    for line in ("function catalogV4(j) { return !!j && typeof j === 'object' && (Number(j.v) === 4 || Number(j.version) === 4); }",
+                 "product('/api/pricing/catalog', { method: 'GET', headers: { 'Accept': 'application/json' } }, API_WAIT)",
+                 ".then(function (j) { if (catalogV4(j)) { V4 = true; API.v4 = true; rateField(); } }, function () {});",
+                 "lab.hidden = V4;",
+                 "if (V4) { f.removeAttribute('required'); f.removeAttribute('aria-invalid'); $('#app-rate-err').hidden = true; } else f.setAttribute('required', '');",
+                 "if (!V4) checks.push([rt, rt.value !== '' && isFinite(rate) && Math.floor(rate) === rate && rate >= RATE_MIN && rate <= RATE_MAX]);",
+                 "if (V4) { delete body.rate_usd; delete payload.rate_usd; }",
+                 "opt.credentials = 'omit'; opt.mode = 'cors'; if (ctl) opt.signal = ctl.signal;",
+                 "var API_WAIT = 3500, POST_WAIT = 8000;",
+                 "readCatalog();                // FR-SITE164"):
+        assert line in js, line
+    html = _html()
+    assert re.search(r'<label class="fld"[^>]*>(?:(?!</label>).)*id="app-rate"', html, re.S), "поле ставки — в своей подписи .fld"
+    assert 'id="app-rate-err"' in html
 
 
 def test_academy_step_leads_to_the_course():
@@ -1262,6 +1340,73 @@ def test_render_application_sends_the_cv_to_the_product():
         else:   # отказ продукта на форму с файлом — ожидаемый 400 самого запроса, других ошибок нет
             assert not _page_errors(pg) and all("/api/partners/applications" in b for b in pg.bad), (pg.errors, pg.bad)
         ctx.close()
+
+
+def test_render_application_follows_the_product_catalog():
+    """FR-SITE164, NFR-SITE121 в Chromium: каталог цен продукта v4 (`v: 4` и `version: 4`) — поля «Ставка, $ в час» в заявке в партнёры нет,
+    заявка проходит без него, ставка не уходит ни в продукт (JSON и форма с CV), ни в письмо FormSubmit (продукт не принял); прежний каталог,
+    нет каталога (404), сбой — поле на месте и обязательно, как прежде (FR-SITE145): без ставки — подсказка у поля, ничего не уходит."""
+    st = _stub()
+    fields = {"name": "Мария Пример", "email": "maria@example.com", "linkedin": "https://linkedin.com/in/maria-example",
+              "experience": "Пять лет в операционном консалтинге, BPMN, n8n"}
+
+    def opened(mode, size=(1440, 900), lang="ru", post="ok"):
+        st.reset("empty", post, mode)
+        ctx, pg = _api_page(size, lang, touch=size[0] < 600)
+        sent = _capture_formsubmit(pg)
+        if mode.startswith("v4"):
+            pg.wait_for_function("window.AndrePartners.v4 === true", timeout=8000)
+        else:
+            for _ in range(80):
+                if st.catalogs:
+                    break
+                pg.wait_for_timeout(100)
+            pg.wait_for_timeout(500)
+            assert pg.evaluate("window.AndrePartners.v4") is False, mode
+        pg.evaluate("document.querySelector('#become').scrollIntoView()")
+        pg.click("#apply")
+        pg.wait_for_selector("#app:not([hidden])")
+        for f, v in (("name", fields["name"]), ("email", fields["email"]), ("in", "linkedin.com/in/maria-example"), ("exp", fields["experience"])):
+            pg.fill("#app-" + f, v)
+        return ctx, pg, sent
+
+    for mode in ("v4", "v4_product", "v3", "off", "error"):
+        v4 = mode.startswith("v4")
+        for size, lang in (((390, 844), "ru"), ((1440, 900), "en")):
+            ctx, pg, sent = opened(mode, size, lang)
+            assert pg.is_visible("#app-rate") is not v4, (mode, lang)
+            assert pg.evaluate("document.querySelector('#app-rate').required") is not v4, (mode, lang)
+            pg.click("#app-btn")
+            if not v4:
+                assert pg.is_visible("#app-rate-err") and pg.evaluate("document.activeElement.id") == "app-rate", (mode, lang)
+                assert not st.posts("/api/partners/applications"), mode
+                pg.fill("#app-rate", "150")
+                pg.click("#app-btn")
+            pg.wait_for_selector("#app-done:not([hidden])", timeout=15000)
+            want = dict(fields, lang=lang) if v4 else dict(fields, rate_usd=150, lang=lang)
+            assert st.posts("/api/partners/applications") == [want], (mode, lang, st.posts())
+            assert sent == [] and pg.is_visible("#app-stage"), (mode, sent)
+            if mode in ("off", "error"):   # сбой каталога — ожидаемый ответ самого запроса, других ошибок нет
+                assert not _page_errors(pg) and all("/api/pricing/catalog" in b for b in pg.bad), (mode, pg.errors, pg.bad)
+            else:
+                _clean(pg, "заявка в партнёры, каталог %s %s" % (mode, lang))
+            ctx.close()
+    # каталог v4, продукт заявку не принял — письмо FormSubmit, тоже без ставки
+    ctx, pg, sent = opened("v4", post="error")
+    pg.click("#app-btn")
+    pg.wait_for_selector("#app-done:not([hidden])", timeout=15000)
+    assert len(sent) == 1 and sent[0]["type"] == "partner_application" and "rate_usd" not in sent[0], sent
+    ctx.close()
+    # каталог v4, заявка с CV — форма multipart без ставки
+    ctx, pg, sent = opened("v4")
+    pg.set_input_files("#app-cv", files=[{"name": "maria-cv.pdf", "mimeType": "application/pdf", "buffer": b"%PDF-1.4 example"}])
+    pg.click("#app-btn")
+    pg.wait_for_selector("#app-done:not([hidden])", timeout=15000)
+    cv = {"filename": "maria-cv.pdf", "size": 16, "type": "application/pdf"}
+    assert st.posts("/api/partners/applications") == [dict(fields, lang="ru", cv=cv)], st.posts()
+    assert sent == []
+    _clean(pg, "заявка с CV, каталог v4")
+    ctx.close()
 
 
 def test_render_level_partner_shows_level_and_price_per_process():

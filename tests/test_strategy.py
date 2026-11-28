@@ -459,19 +459,23 @@ def test_learning_has_an_endless_roles_ticker():
 # ── Pricing ───────────────────────────────────────────────────────────────
 
 def test_pricing_is_one_block_with_strikethrough_comparison():
-    """FR-SITE102/119: на экране тарифов один блок-калькулятор (ползунок и три
-    пакета) и прежнее зачёркнутое сравнение с консалтингом."""
+    """FR-SITE102 (ред. FR-SITE162): на экране тарифов один блок цен — четыре позиции v4 — и прежнее зачёркнутое сравнение с
+    консалтингом; ни сетки по размеру компании, ни ползунка, ни периода, ни прежних пакетов по операциям."""
     for lang, html in _pages():
         sec = _pricing_sec(html)
-        assert '<article class="plan' not in html and sec.count('class="calc"') == 1, lang + ": один калькулятор"
+        assert '<article class="plan' not in html and sec.count('class="calc"') == 1, lang + ": один блок цен"
         assert sec.count('class="cmp old"') >= 1, lang + ": сравнение зачёркнуто"
-        for gone in ("$59", "$199", "$499", "operations", "операций", "One-time purchase", "Разовая покупка"):
-            assert gone not in sec, lang + ": прежние разовые пакеты по операциям убраны: " + gone
+        for gone in ("$59", "$199", "$499", "operations", "операций", "One-time purchase", "Разовая покупка", 'id="calc-n"', "data-period",
+                     "calc-bands", "−17%", "On request", "По запросу", "per employee", "на сотрудника", "1–10", "250+", "$857", "$1,257",
+                     "$1 257", 'type="range"', "Month", "Месяц"):
+            assert gone not in sec, lang + ": " + gone
         assert "What is an operation?" not in html and "Что такое операция?" not in html, \
             lang + ": пояснение про операции владелец просил убрать"
     css = _read("assets/strategy.css")
     assert "text-decoration: line-through" in css, "старая цена зачёркнута"
-    assert ".calc { width: 100%; max-width: 34rem; margin: 1rem auto 0.9rem;" in css, "калькулятор не вылезает за экран"
+    assert ".calc { width: 100%; max-width: 34rem; margin: 1rem auto 0.9rem;" in css, "блок цен не вылезает за экран"
+    for gone in (".calc-rng", ".calc-bands", ".seg button", ".calc-card", ".pk-was", ".pk-emp", ".calc-per"):
+        assert gone not in css, gone
 
 
 def _pricing_sec(html):
@@ -483,7 +487,7 @@ def _calc_data(raw):
     import html as H
     import json
     m = re.search(r'<div class="calc" id="calc" data-calc="([^"]+)">', raw)
-    assert m, "нет калькулятора тарифов"
+    assert m, "нет блока цен"
     return json.loads(H.unescape(m.group(1)))
 
 
@@ -494,263 +498,190 @@ def _builder():
     return B
 
 
-# цены ценовой политики (§3, R = 0, ставка $50/ч), центы: (группа, сотрудников) → пакет → период → (сейчас, зачёркнуто, продление)
-POLICY = {
-    5: {"strategy": {"month": (10000, None, None), "year": (10000, None, None)},
-        "platform": {"month": (20000, None, 10000), "year": (110000, 130000, 100000)},
-        "transformation": {"month": (125714, None, 10000), "year": (195714, 215714, 100000)}},
-    50: {"strategy": {"month": (50000, None, None), "year": (50000, None, None)},
-         "platform": {"month": (100000, None, 50000), "year": (550000, 650000, 500000)},
-         "transformation": {"month": (285714, None, 50000), "year": (635714, 735714, 500000)}},
-    150: {"strategy": {"month": (100000, None, None), "year": (100000, None, None)},
-          "platform": {"month": (200000, None, 100000), "year": (1100000, 1300000, 1000000)},
-          "transformation": {"month": (485714, None, 100000), "year": (1185714, 1385714, 1000000)}},
-}
+def _program():
+    import sys
+    sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import build_partners as BP
+    return BP, BP.load_program()
 
 
-def test_bands_and_packages_follow_the_pricing_policy():
-    """FR-SITE114, NFR-SITE105: группы 1–10 / 11–100 / 101–249 / 250+ (A и N по
-    политике: $100 / $500 / $1 000), буткемп — 12 ч × $50 ÷ 0,70 = $857,14 в центах,
-    год — 10 месяцев; в data-calc уходит та же сетка (главная считает по ней же —
-    test_site)."""
+def _norm(s):
+    """Текст для сравнения: неразрывные пробелы и дефисы (FR-SITE42) — обычные, пробелы схлопнуты."""
+    return " ".join(s.replace(u" ", " ").replace(u"‑", "-").split())
+
+
+def _strip(s):
+    import html as H
+    return _norm(H.unescape(re.sub(r"<[^>]+>", "", s)))
+
+
+def _inner(src, attr):
+    """Содержимое элемента, у которого есть attr (первого), — с вложенными элементами того же тега."""
+    i = src.index(attr)
+    k = src.rindex("<", 0, i)
+    tag = re.match(r"<(\w+)", src[k:]).group(1)
+    j = src.index(">", i) + 1
+    pat, depth, pos = re.compile(r"<(/?)%s\b[^>]*>" % tag), 1, j
+    while True:
+        m = pat.search(src, pos)
+        depth += -1 if m.group(1) else 1
+        if not depth:
+            return src[j:m.start()]
+        pos = m.end()
+
+
+def _home_words(lang):
+    """Слова главной (index.html) по ключу словаря: по-русски — из разметки, по-английски — из словаря EN."""
+    home = _raw("index.html")
+    if lang == "ru":
+        return lambda k: _strip(_inner(home, 'data-i18n="%s"' % k))
+    a = home.index("  var EN = {")
+    en = home[a:home.index("\n  };", a)]
+    return lambda k: _strip(re.search(r"'%s': '((?:[^'\\]|\\.)*)'" % re.escape(k), en).group(1).replace("\\'", "'"))
+
+
+def test_landing_positions_follow_the_program_and_the_home_page():
+    """FR-SITE162 (координатор 29.11: «цифры совпадали с главной, структура и кнопки — как на главной»): четыре позиции — ИИ-интервью,
+    экспертная проверка, Нейроний, стартовый пакет с Lead (выделен, «Рекомендуем»); суммы — из partners/program.json на языке страницы;
+    названия, «за что», строки под ценой, надписи кнопок, условия под ними, таблица уровней и «по смете» — те же слова, что на главной."""
+    import sys
+    BP, prog = _program()
     B = _builder()
-    assert B.BANDS == [("1–10", 1, 10, 100, 100), ("11–100", 11, 100, 500, 500), ("101–249", 101, 249, 1000, 1000),
-                       ("250+", 250, None, None, None)]
-    assert B.BOOTCAMP_HOURS == 12 and B.BOOTCAMP_RATE == 50 and str(B.EXPERT_SHARE) == "0.70"
-    assert B.BOOTCAMP_CENTS == 85714 and B.YEAR_PAID == 10
-    assert B.half_up("0.5") == 1 and B.half_up("2.5") == 3, "half-up, а не банковское округление"
+    sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import strategy_copy as SC
+    paths = {"interview": "interview.price", "review": "review.from", "neuronium": "neuronium.price", "starter": "starter.price"}
+    home_keys = {"interview": ("p4.i", "s8.once", "s8.add.i", "s8.go.interview", "s8.first"),
+                 "review": ("p4.r", "s8.per.p", "s8.add.r", "s8.go.review", "s8.paid"),
+                 "neuronium": ("p4.n", "s8.per.m", "s8.add.n", "s8.go.neuronium", "s8.month1"),
+                 "starter": ("p4.s", "s8.once", "s8.add.s", "s8.go.starter", "s8.extra")}
+    assert B.POSITIONS == ("interview", "review", "neuronium", "starter") and B.PRICE_PATH == paths
+    home_raw = _raw("index.html")
+    home_cards = home_raw[home_raw.index('id="pkgs"'):]
     for lang, raw in (("en", _raw("ai-strategy/index.html")), ("ru", _raw("ai-strategy/ru/index.html"))):
-        data = _calc_data(raw)
-        assert data["emp"] == B.EMP_STOPS and data["boot"] == 85714 and data["yearPaid"] == 10, lang
-        assert [(b["id"], b["lo"], b["hi"], b["a"], b["n"]) for b in data["bands"]] == \
-            [(r[0], r[1], r[2], r[3] and r[3] * 100, r[4] and r[4] * 100) for r in B.BANDS], lang
-        assert data["mail"] == "admin@andre.technology", lang
-    for gone in ("Solo", "Micro", "Small", "Medium", "Large", "Соло", "Микро", "Малый", "Средний", "Крупный", "TARIFFS"):
-        assert gone not in _read("tools/build_strategy.py") + _read("tools/strategy_copy.py"), gone
-        for lang, html in _pages():
-            assert gone not in _pricing_sec(html), lang + ": " + gone
+        sec, home = _pricing_sec(raw), _home_words(lang)
+        rows = re.findall(r'<article class="pk( hot)?" data-pkg="(\w+)">(.*?)</article>', sec, re.S)
+        assert [(h, k) for h, k, _ in rows] == [("", "interview"), ("", "review"), ("", "neuronium"), (" hot", "starter")], lang
+        for _h, key, body in rows:
+            text = lambda cls: _strip(re.search(r'class="%s"[^>]*>(.*?)</(?:p|span|b)>' % cls, body, re.S).group(1))  # noqa: E731
+            money = BP.money(BP.resolve(prog, paths[key]), lang)
+            assert '<b class="pk-num" data-pv="%s">%s</b>' % (paths[key], money) in body, (lang, key)
+            if lang == "ru":   # разметка главной — русская; английские суммы ставит её скрипт из той же программы
+                assert _strip(_inner(home_cards, 'data-pv="%s"' % paths[key])) == _norm(money), (key, money)
+            name_k, per_k, add_k, go_k, foot_k = home_keys[key]
+            assert text("pk-name").startswith(home(name_k)), (lang, key, text("pk-name"))
+            assert text("pk-per") == home(per_k) and text("pk-ren") == home(add_k) and text("pk-free") == home(foot_k), (lang, key)
+            go = _strip(re.search(r'class="btn [^"]*pk-go"[^>]*><span>(.*?)</span>', body).group(1))
+            assert go == home(go_k) and _norm(money) in go, (lang, key, go)
+        assert ('<em class="pk-badge">%s</em>' % home("rec")) in sec, lang
+        assert _strip(re.search(r'<p class="calc-gift"><i [^>]*></i> (.*?)</p>', sec).group(1)) == home("s8.gift"), lang
+        quote = re.search(r'<p class="calc-quote"><span>(.*?)</span> <a class="calc-quote-go"[^>]*>(.*?)<i ', sec)
+        assert _strip(quote.group(1)) == home("s8.quote") and _strip(quote.group(2)) == home("s8.quote.go"), lang
+        assert _strip(re.search(r'<button type="button" class="pk-lv"[^>]*>(.*?)<i ', sec).group(1)) == home("s8.lv"), lang
+        assert _strip(re.search(r'<p class="pk-lv-h" id="pk-lv-h">(.*?)</p>', sec).group(1)) == home("s8.lv.h"), lang
+        assert [_strip(c) for c in re.findall(r'<th scope="col">(.*?)</th>', sec)] == [home("s8.lv.c%d" % i) for i in (1, 2, 3)], lang
+        assert _strip(re.search(r'<p class="pk-lv-note">(.*?)</p>', sec).group(1)) == home("s8.lv.note"), lang
+
+    def strings(o):
+        if isinstance(o, dict):
+            for v in o.values():
+                yield from strings(v)
+        elif isinstance(o, (list, tuple)):
+            for v in o:
+                yield from strings(v)
+        elif isinstance(o, str):
+            yield o
+    for words in (SC.EN["pr_v4"], SC.RU["pr_v4"]):
+        for t in strings(words):
+            assert not re.search(r"[€$]\s?\d", t), "суммы в текстах лендинга — только из program.json ({price}): " + t
+    for gone in ("pr_calc", "plans"):
+        assert gone not in SC.EN and gone not in SC.RU, gone
 
 
-def test_package_formulas_in_both_periods():
-    """FR-SITE114/115: стратегия = A в обоих периодах; «Месяц»: платформа A + N,
-    трансформация A + 3N + B, продление N; «Год»: платформа A + 10N (зачёркнуто
-    A + 12N), трансформация A + 10N + B (зачёркнуто A + 12N + B), продление 10N.
-    Сверка с ценами «от» политики на 5, 50 и 150 сотрудниках; 300 — «По запросу»."""
+def test_landing_buttons_lead_into_the_product():
+    """FR-SITE155, FR-SITE162: кнопки позиций лендинга — тот же вход в продукт, что на главной (?pkg=<пакет продукта>&lang=<язык>, без
+    размера и периода); карта позиция → пакет — одна у сборщика, у главной и в data-calc; промокод партнёра — как прежде (FR-SITE141)."""
     B = _builder()
-    for n, pkgs in POLICY.items():
-        band = B.band_of(n)
-        for pkg, periods in pkgs.items():
-            for period, want in periods.items():
-                p = B.package_price(pkg, band, period)
-                assert (p["now"], p["was"], p["next"]) == want, (n, pkg, period, p)
-    assert all(B.package_price(k, B.band_of(300), per) is None for k in B.PACKAGES for per in ("month", "year"))
-    js = _read("assets/strategy.js")
-    assert "if (key === 'strategy') return { now: b.a, was: null, next: null };" in js
-    assert ("return { now: b.a + (y ? CD.yearPaid : key === 'platform' ? 1 : 3) * b.n + B, was: y ? b.a + 12 * b.n + B : null, "
-            "next: y ? CD.yearPaid * b.n : b.n };") in js
-    assert "B = key === 'transformation' ? CD.boot : 0;" in js
-
-
-def test_band_bounds_are_inclusive():
-    """FR-SITE114/116: 10 — первая группа, 11 — вторая, 100 — вторая, 101 — третья,
-    249 — третья, 250 — «по запросу»; обе границы каждой группы — деления ползунка."""
-    B = _builder()
-    for n, band in ((1, "1–10"), (10, "1–10"), (11, "11–100"), (100, "11–100"), (101, "101–249"), (249, "101–249"),
-                    (250, "250+"), (1000, "250+")):
-        assert B.band_of(n)[0] == band, (n, band)
-        assert n in B.EMP_STOPS, "граница — деление ползунка: %d" % n
-    assert B.EMP_STOPS[0] == 1 and B.EMP_STOPS[-1] == 1000 and B.EMP_STOPS == sorted(B.EMP_STOPS)
-    js = _read("assets/strategy.js")
-    assert "if (CD.bands[i].hi == null || n <= CD.bands[i].hi) return CD.bands[i];" in js
-
-
-def test_pricing_is_dollars_only():
-    """FR-SITE113. Владелец 26.11: «прайсинг на сайте убери рубли и выбор валют» —
-    и у русской версии: ни ₽, ни переключателя валюты, ни рублёвой валюты по умолчанию."""
-    for lang, html in _pages():
-        sec = _pricing_sec(html)
-        assert "₽" not in html, lang + ": рублей нет"
-        for gone in ("data-cur", "Currency", "Валюта", "rub"):
-            assert gone not in sec, lang + ": " + gone
-    for src in ("tools/build_strategy.py", "tools/strategy_copy.py", "assets/strategy.js", "assets/strategy.css"):
-        body = _read(src)
-        for gone in ("₽", "data-cur", "pr_cur", "calcSt.cur", "'rub'", '"rub"'):
-            assert gone not in body, src + ": " + gone
-
-
-def test_money_format_follows_the_language():
-    """FR-SITE113: «$1 257,14» по-русски (разряды неразрывным пробелом, центы через
-    запятую), «$1,257.14» по-английски; целые — без центов."""
-    B = _builder()
-    from strategy_copy import EN, RU
-    assert (EN["pr_calc"]["sep"], EN["pr_calc"]["dec"]) == (",", ".")
-    assert (RU["pr_calc"]["sep"], RU["pr_calc"]["dec"]) == (u"\u00a0", ",")
-    assert B.money(125714, ",", ".") == "$1,257.14" and B.money(125714, u"\u00a0", ",") == u"$1\u00a0257,14"
-    assert B.money(100000, ",", ".") == "$1,000" and B.money(10000, u"\u00a0", ",") == "$100"
-    assert B.money(1385714, ",", ".") == "$13,857.14" and B.money(70, ",", ".") == "$0.70"
-    js = _read("assets/strategy.js")
-    assert ("return '$' + String(d).replace(/\\B(?=(\\d{3})+(?!\\d))/g, CD.txt.sep) + "
-            "(r ? CD.txt.dec + (r < 10 ? '0' : '') + r : '');") in js
-
-
-def test_period_switch_is_above_the_team_size_with_savings_badge():
-    """FR-SITE115. Владелец 26.11: «month и year поставь у года процент экономии»,
-    «год/месяц — выше, а размер команды ниже»: «Месяц | Год −17%» стоит над карточкой
-    с ползунком; прежних «2 месяца в подарок» нет."""
-    B = _builder()
-    en, ru = _en(), _ru()
-    assert ('<button type="button" data-period="month" aria-pressed="true">Month</button>'
-            '<button type="button" data-period="year" aria-pressed="false">Year <em>−17%</em></button>') in en
-    assert ('<button type="button" data-period="month" aria-pressed="true">Месяц</button>'
-            '<button type="button" data-period="year" aria-pressed="false">Год <em>−17%</em></button>') in ru
-    assert B.YEAR_SAVE == 17 == round(100.0 * (12 - B.YEAR_PAID) / 12)
-    for lang, html in _pages():
-        sec = _pricing_sec(html)
-        assert sec.index('class="calc-sw"') < sec.index('class="calc-card"') < sec.index('class="pks"'), lang
-        assert "2 months free" not in html and "2 месяца в подарок" not in html, lang
-    js = _read("assets/strategy.js")
-    assert "calcSt.period = b.getAttribute('data-period'); renderCalc();" in js
-    assert ".seg em { display: inline-block;" in _read("assets/strategy.css")
-
-
-def test_three_packages_replace_the_single_tariff_card():
-    """FR-SITE119: вместо одной карточки тарифа — те же три пакета, что на главной:
-    название и кнопка, цена с периодом, продление и «на сотрудника», «Первый
-    процесс — бесплатно»; «ИИ-трансформация» выделена рамкой и белой кнопкой."""
-    B = _builder()
-    for lang, html in _pages():
-        sec = _pricing_sec(html)
-        assert re.findall(r'<article class="pk( hot)?" data-pkg="(\w+)">', sec) == \
-            [("", "strategy"), ("", "platform"), (" hot", "transformation")], lang
-        assert sec.count('class="pk-was"') == sec.count('class="pk-num"') == sec.count('class="pk-ren"') == 3, lang
-        for gone in ("calc-plan", "calc-price", "calc-contact", "calc-free", "calc-from"):
-            assert gone not in sec, lang + ": " + gone
-    en, ru = _en(), _ru()
-    for name in ("AI Strategy", "AI Platform", "AI Transformation"):
-        assert '<p class="pk-name">%s</p>' % name in en, name
-    for name in ("ИИ-стратегия", "ИИ-платформа", "ИИ-трансформация"):
-        assert '<p class="pk-name">%s</p>' % name in ru, name
-    css = _read("assets/strategy.css")
-    assert '.pk { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name go" "price go" "next next" "free free";' in css
-    assert ".pk.hot { border-color: rgba(136,84,243,0.55);" in css
-    assert ".pk-next { grid-area: next; margin: 0; min-height: 1.4em; white-space: nowrap;" in css, "строка держит место и пустой"
-    assert B.PACKAGES == ("strategy", "platform", "transformation")
-
-
-def test_page_is_built_in_the_default_state():
-    """FR-SITE119: без скрипта экран читается в состоянии по умолчанию — 5
-    сотрудников (группа 1–10), «Месяц»: $100 разово, $200 за 1-й месяц, $1 257,14 за 3
-    месяца, далее $100 / мес, ≈ $20 на сотрудника."""
-    en, ru = _en(), _ru()
-    for page in (en, ru):
-        assert '<input class="calc-rng" id="calc-n" type="range" min="0" max="41" step="1" value="4"' in page
-        assert '<output class="calc-v" id="calc-v" for="calc-n">5</output>' in page
-        assert '<li class="on">1–10</li><li>11–100</li><li>101–249</li><li>250+</li>' in page
-    assert '<b class="pk-num">$100</b> <span class="pk-per">one-time</span>' in en
-    assert '<b class="pk-num">$200</b> <span class="pk-per">first month</span>' in en
-    assert '<b class="pk-num">$1,257.14</b> <span class="pk-per">first 3 months</span>' in en
-    assert '<span class="pk-ren">then $100 / mo</span><span class="pk-emp">≈ $20 per employee / mo</span>' in en
-    assert '<b class="pk-num">$1 257,14</b> <span class="pk-per">за 3 месяца</span>' in ru
-    assert '<b class="pk-num">$200</b> <span class="pk-per">за 1-й месяц</span>' in ru
-    assert '<span class="pk-ren">далее $100 / мес</span><span class="pk-emp">≈ $20 на сотрудника в месяц</span>' in ru
-    assert 'aria-valuetext="5 employees (1–10)"' in en and 'aria-valuetext="5 сотрудников (1–10)"' in ru
-    for page in (en, ru):
-        assert page.count('<s class="pk-was"></s>') == 3, "в «Месяц» зачёркнутых цен нет"
-
-
-def test_price_updates_live_on_input_with_a_short_roll():
-    """FR-SITE116, NFR-SITE104: цена пересчитывается на `input` ползунка (во время
-    перетаскивания), смена числа — короткая «прокрутка» ≤ 300 мс, при
-    prefers-reduced-motion — сразу; зачёркнутая цена — «было $X» для диктора."""
-    js, css = _read("assets/strategy.js"), _read("assets/strategy.css")
-    assert "$('#calc-n', calc).addEventListener('input', renderCalc);" in js
-    assert "addEventListener('change'" not in js
-    dur = int(re.search(r"\{ duration: (\d+), easing: 'cubic-bezier\(0\.22, 1, 0\.36, 1\)' \}", js).group(1))
-    assert dur <= 300, dur
-    assert "if (calcReady && html && !reduce && el.animate)" in js
-    assert "var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;" in js
-    assert ("calcRoll($('.pk-was', pk), p && p.was ? '<span class=\"sr\">' + TX.was + ' </span>' + calcMoney(p.was) : '');") in js
-    assert ".sr { position: absolute; width: 1px; height: 1px;" in css
-    from strategy_copy import EN, RU
-    assert EN["pr_calc"]["was"] == "was" and RU["pr_calc"]["was"] == "было"
-
-
-def test_per_employee_line_and_active_band():
-    """FR-SITE116: «≈ $X на сотрудника в месяц» — месячная часть Нейрония (за год —
-    10N / 12) ÷ сотрудников, до доллара; группы размеров под ползунком, активная
-    подсвечена не только цветом."""
-    B = _builder()
-    js, css = _read("assets/strategy.js"), _read("assets/strategy.css")
-    assert "pe = b.n == null ? 0 : Math.round((y ? CD.yearPaid * b.n / 12 : b.n) / n / 100);" in js
-    assert "calcRoll($('.pk-emp', pk), p && p.next ? TX.emp_line.replace('{m}', calcMoney(pe * 100)) : '');" in js
-    assert "$$('.calc-bands li', calc).forEach(function (li, k) { li.classList.toggle('on', CD.bands[k] === b); });" in js
-    assert ".calc-bands li.on { color: var(--w); font-weight: 700; }" in css
-    assert ".calc-bands li.on::before { background: linear-gradient(90deg, var(--p), var(--o)); }" in css
-    for n, month, year in ((5, 20, 17), (50, 10, 8), (150, 7, 6)):
-        band = B.band_of(n)
-        assert (B.per_employee(band, "month", n), B.per_employee(band, "year", n)) == (month, year), n
-    from strategy_copy import EN, RU
-    assert EN["pr_calc"]["emp_line"] == "≈ {m} per employee / mo" and RU["pr_calc"]["emp_line"] == "≈ {m} на сотрудника в месяц"
-    assert "' (' + b.id + ')'" in js, "диктору — число и группа"
-
-
-def test_no_start_free_button_and_first_process_free_under_each_card():
-    """FR-SITE117. Владелец 26.11: «"Start free — 1 process" — эту кнопку убери,
-    просто должно быть снизу под каждой написано First process free», строку «One
-    process pool for the whole company …» — убрать."""
-    from strategy_copy import EN, RU
-    for key in ("pr_free", "pr_sub", "pr_cur", "pr_cur_aria", "pr_contact", "pr_contact_href"):
-        assert key not in EN and key not in RU, key
-    assert EN["pr_first"] == "First process free" and RU["pr_first"] == "Первый процесс — бесплатно"
-    for lang, html in _pages():
-        sec = _pricing_sec(html)
-        for gone in ("Start free — 1 process", "Начать бесплатно — 1 процесс", "process pool", "Запас процессов", 'class="lead"'):
-            assert gone not in sec, lang + ": " + gone
-        free = EN["pr_first"] if lang == "en" else RU["pr_first"]
-        assert sec.count('<p class="pk-free">%s</p>' % free) == 3, lang + ": под каждым из трёх пакетов"
-
-
-def test_large_company_is_on_request_and_writes_to_the_owner():
-    """FR-SITE118: с 250 — «On request» / «По запросу», кнопки — «Contact us» /
-    «Связаться» на почту из подвала с темой в формате заявки главной
-    («Pricing: 300 (250+) / year / platform»); до 250 — «Start» / «Начать» в продукт."""
-    B = _builder()
-    from strategy_copy import EN, RU
-    assert (EN["pr_calc"]["ask"], EN["pr_calc"]["contact"], EN["pr_calc"]["go"]) == ("On request", "Contact us", "Start")
-    assert (RU["pr_calc"]["ask"], RU["pr_calc"]["contact"], RU["pr_calc"]["go"]) == ("По запросу", "Связаться", "Начать")
-    assert B.lead_subject(300, False, B.band_of(300), "year", "platform") == "Pricing: 300 (250+) / year / platform"
-    assert B.lead_subject(1000, True, B.band_of(1000), "month", "transformation") == "Pricing: 1000+ (250+) / month / transformation"
-    t = dict(EN, pr_calc=EN["pr_calc"])
-    card = B.package_html(t, "platform", 300, "year", "en")
-    assert 'class="pk ask"' in card and '<b class="pk-num">On request</b>' in card
-    assert 'href="mailto:admin@andre.technology?subject=Pricing%3A%20300%20(250%2B)%20%2F%20year%20%2F%20platform"' in card, \
-        "тема кодируется как encodeURIComponent в скрипте"
-    js = _read("assets/strategy.js")
-    assert ("go.setAttribute('href', p ? calcEntry(key, n) : 'mailto:' + CD.mail + '?subject=' +\n"
-            "        encodeURIComponent('Pricing: ' + n + (more ? '+' : '') + ' (' + b.id + ') / ' + calcSt.period + ' / ' + key));") in js
-    assert "pk.classList.toggle('ask', !p);" in js
-    assert ".pk.ask" not in _read("assets/strategy.css"), "«По запросу» тем же кеглем, что цена: строка не меняет высоту"
-
-
-def test_package_buttons_lead_into_the_product_with_the_choice():
-    """FR-SITE140: до 250 сотрудников кнопки пакетов — вход в продукт по контракту (Andre AI, §1):
-    пакет, размер, период и язык страницы (у английской — тоже, lang=en: витрина откроется на
-    языке страницы, где выбран пакет); собрано в состоянии по умолчанию, адрес собирает
-    assets/strategy.js из data-calc.entry — тот же, что у главной."""
-    B = _builder()
-    assert B.PRODUCT_ENTRY == "https://strategy.andre.technology/"
-    assert B.entry_href("transformation", 150, "year", "ru") == \
-        "https://strategy.andre.technology/?pkg=transformation&emp=150&period=year&lang=ru"
+    home = _read("index.html")
+    assert B.PKG_V3 == {"interview": "strategy", "review": "transformation", "neuronium": "platform", "starter": "transformation"}
+    assert "var PKG = { interview: 'strategy', review: 'transformation', neuronium: 'platform', starter: 'transformation' };" in home
+    assert B.entry_href("review", "ru") == "https://strategy.andre.technology/?pkg=transformation&lang=ru"
+    assert B.entry_href("review", "en", True) == "https://strategy.andre.technology/?pkg=review&lang=en"
     for lang, raw in (("en", _raw("ai-strategy/index.html")), ("ru", _raw("ai-strategy/ru/index.html"))):
-        hrefs = re.findall(r'class="btn btn-[a-z]+ btn-sm pk-go" href="([^"]+)"', raw)
-        assert hrefs == [B.entry_href(k, 5, "month", lang).replace("&", "&amp;") for k in B.PACKAGES], (lang, hrefs)
+        hrefs = re.findall(r'class="btn btn-[a-z]+ btn-sm pk-go" href="([^"]+)" data-pick="(\w+)"', raw)
+        assert hrefs == [(B.entry_href(k, lang).replace("&", "&amp;"), k) for k in B.POSITIONS], (lang, hrefs)
         data = _calc_data(raw)
-        assert data["entry"] == B.PRODUCT_ENTRY and "go" not in data, sorted(data)
+        assert data == {"entry": B.PRODUCT_ENTRY, "api": B.PRODUCT_API, "pkg3": B.PKG_V3, "pkg4": B.PKG_V4}, data
+        assert 'target="_blank"' not in _pricing_sec(raw), "та же вкладка"
     js = _read("assets/strategy.js")
-    assert ("function calcEntry(key, n) { return CD.entry + '?pkg=' + key + '&emp=' + n + '&period=' + calcSt.period + '&lang=' + lang + "
-            "calcRef; }") in js
+    assert "function calcEntry(key) { return CD.entry + '?pkg=' + (calcV4 ? CD.pkg4 : CD.pkg3)[key] + '&lang=' + lang + calcRef; }" in js
+    assert "$$('.pk-go', calc).forEach(function (a) { a.setAttribute('href', calcEntry(a.getAttribute('data-pick'))); });" in js
     assert "var lang = document.documentElement.lang === 'ru' ? 'ru' : 'en';" in js
-    assert 'target="_blank"' not in _pricing_sec(_raw("ai-strategy/index.html")), "та же вкладка"
+
+
+def test_landing_levels_table_and_quote():
+    """FR-SITE154/162, NFR-SITE117: «Цены по уровням» у проверки раскрывает таблицу восьми уровней поверх строк (aria-expanded,
+    role=region с заголовком, суммы из program.json); «Свернуть» и Esc сворачивают; «Запросить смету» — письмо с темой заявки «по смете»."""
+    BP, prog = _program()
+    B = _builder()
+    for lang, raw in (("en", _raw("ai-strategy/index.html")), ("ru", _raw("ai-strategy/ru/index.html"))):
+        sec = _pricing_sec(raw)
+        assert '<button type="button" class="pk-lv" aria-expanded="false" aria-controls="pk-levels">' in sec
+        assert '<div class="pk-levels" id="pk-levels" role="region" aria-labelledby="pk-lv-h" hidden>' in sec
+        for lv in prog["levels"]:
+            row = ('<tr><th scope="row">%s</th><td data-pv="levels.%s.client">%s</td><td data-pv="levels.%s.client10" data-c>%s</td></tr>'
+                   % (lv["name"], lv["id"], BP.money(lv["client"], lang), lv["id"], BP.money(lv["client10"], lang, True)))
+            assert row in sec, (lang, lv["id"])
+        assert sec.count('<th scope="row">') == len(prog["levels"]) == 8
+        assert 'class="calc-quote-go" href="%s"' % B.quote_href().replace("&", "&amp;") in sec
+        assert B.quote_href() == "mailto:admin@andre.technology?subject=Pricing%3A%20quote%20(bootcamp%2C%20custom%20work)"
+    js = _read("assets/strategy.js")
+    for line in ("lvBtn.setAttribute('aria-expanded', open ? 'true' : 'false');",
+                 "$$(':scope > :not(.pk-levels)', lvPanel.parentNode).forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });",
+                 "if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); levels(false, true); } else keepKey(e);",
+                 "function keepKey(e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); }"):
+        assert line in js, line
+    css = _read("assets/strategy.css")
+    assert ".pk-levels { position: absolute; inset: 0;" in css, "таблица — поверх строк, строки не растут"
+    assert ".pks.lv-on > :not(.pk-levels) { opacity: 0; }" in css, "под таблицей строки не видны (opacity, не visibility: фокус возвращается)"
+
+
+def test_landing_reads_the_product_catalog():
+    """FR-SITE163, NFR-SITE121: лендинг спрашивает каталог цен продукта (GET /api/pricing/catalog, без кук, не дольше 4 с); каталог v4
+    (`v: 4` или `version: 4`) — кнопки шлют пакеты v4 interview / review / platform / starter; иначе — прежние. Адрес продукта — из
+    data-calc, подменить его может только window.AIT_API."""
+    B = _builder()
+    js = _read("assets/strategy.js")
+    assert B.PKG_V4 == {"interview": "interview", "review": "review", "neuronium": "platform", "starter": "starter"}
+    assert "var PKG4 = { interview: 'interview', review: 'review', neuronium: 'platform', starter: 'starter' }, V4 = false;" in _read("index.html")
+    for line in ("var calcApi = (typeof window.AIT_API === 'string' && /^https?:\\/\\/[^\\s\"'<>]+$/.test(window.AIT_API) ? window.AIT_API : (CD && CD.api) || '').replace(/\\/+$/, '');",
+                 "var opt = { method: 'GET', mode: 'cors', credentials: 'omit', headers: { 'Accept': 'application/json' } };",
+                 "fetch(calcApi + '/api/pricing/catalog', opt)",
+                 "if (j && (Number(j.v) === 4 || Number(j.version) === 4)) { calcV4 = true; renderCalc(); }",
+                 "t = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);"):
+        assert line in js, line
+    assert "location.search" not in js[js.index("var calcApi"):js.index("function calcCatalog")], "адрес продукта — не из адреса страницы"
+
+
+def test_pricing_keys_and_phone_targets():
+    """FR-SITE102 (ред. FR-SITE162), NFR-SITE103/116: длинные строки позиций ужимаются по ширине, когда экран показан (скрытый экран мерить
+    нечем), высота строки прежняя; надпись кнопки — внутри её отступов (FR-SITE161); на телефоне кнопки позиций, «Цены по уровням»,
+    «Свернуть» и «Запросить смету» — не ниже 44px; клавиши в полях ввода экраны не листают."""
+    js, css = _read("assets/strategy.js"), _read("assets/strategy.css")
+    assert "if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;" in js
+    assert "fitHeadings(screens[cur]);\n    fitCalcPrice();\n    fitScreen(screens[cur]);" in js
+    assert "$$('.pk-price, .pk-next, .pk-name', calc).forEach(fitLine);" in js and "$$('.pk-go', calc).forEach(fitGo);" in js
+    assert "if (el.style.fontSize) el.style.minHeight = h + 'px';" in js
+    assert ".pk-go > span, .pk-go > span * { transition: none !important; }" in css
+    assert ".calc-quote-go { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px;" in css
+    assert "if (over <= 1) return;" in js, "ширины округлены до пикселя — перебор в 1 px не ужимаем"
+    mob = _mobile_block()
+    for rule in (".pk .pk-go { min-height: 44px;", ".pk-lv { min-height: 44px; }", ".pk-lv-x { width: 44px; height: 44px;"):
+        assert rule in mob, rule
+    # телефон: кнопка не шире 52 % строки, надпись — в две строки, название и цена слева не ужимаются в мелочь; бейдж — на рамке
+    for rule in (".pk { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 52%); }",
+                 ".pk .pk-go { padding: 0.4rem 0.75rem; font-size: 10.5px; line-height: 1.2; white-space: normal; text-wrap: balance; }",
+                 ".pk-badge { position: absolute; top: 0; right: 1.2rem; transform: translateY(-50%);"):
+        assert rule in mob, rule
 
 
 def test_partner_promo_passes_through_on_the_landing():
@@ -760,21 +691,6 @@ def test_partner_promo_passes_through_on_the_landing():
     a, b = js.index("var calcRef = (function () {"), home.index("var REF = (function () {")
     body = lambda src, i: src[src.index("var out = '';", i):src.index("return out;", i)]  # noqa: E731
     assert " ".join(body(js, a).split()) == " ".join(body(home, b).split()), "выборка промокода — одна на двух страницах"
-
-
-def test_pricing_keys_and_phone_targets():
-    """FR-SITE102, NFR-SITE103: стрелки на ползунке двигают ползунок, а не листают
-    экраны; на телефоне переключатель, ползунок и кнопки пакетов — не ниже 44px;
-    длинная цена ужимается по ширине, когда экран показан (скрытый экран мерить
-    нечем), высота строки прежняя."""
-    js, css = _read("assets/strategy.js"), _read("assets/strategy.css")
-    assert "if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;" in js
-    assert "fitHeadings(screens[cur]);\n    fitCalcPrice();\n    fitScreen(screens[cur]);" in js
-    assert "$$('.pk-price, .pk-next, .pk-name', calc).forEach(fitLine);" in js
-    assert "if (el.style.fontSize) el.style.minHeight = h + 'px';" in js
-    assert ".calc-rng { display: block; width: 100%; height: 44px;" in css
-    mob = _mobile_block()
-    assert ".seg button { min-height: 44px;" in mob and ".pk .pk-go { min-height: 44px;" in mob
 
 
 # ── финал и подвал ────────────────────────────────────────────────────────
@@ -791,17 +707,15 @@ def test_final_screen_carries_the_footer():
 
 
 def test_cta_targets_the_product():
-    """Все кнопки — в продукт. Единственное исключение — «Связаться» у пакетов при
-    250+ (FR-SITE102, FR-SITE118): её адрес ставит скрипт — на почту из подвала, как
-    значок письма; в собранной странице (5 сотрудников) все кнопки ведут в продукт.
-    FR-SITE140: кнопки пакетов — во вход с выбранным пакетом, размером, периодом и языком."""
+    """Все кнопки — в продукт. FR-SITE140, FR-SITE162: кнопки четырёх позиций — во вход с выбранным
+    пакетом и языком (без размера и периода); «Запросить смету» — ссылка-письмо, не кнопка (FR-SITE155)."""
     B = _builder()
     for lang, html in _pages():
         hrefs = re.findall(r'class="btn btn-[a-z]+[^"]*" href="([^"]+)"', html)
         assert hrefs, lang + ": на странице должны быть кнопки"
         pk = re.findall(r'class="btn btn-[a-z]+ btn-sm pk-go" href="([^"]+)"', html)
-        assert pk == [B.entry_href(k, 5, "month", lang).replace("&", "&amp;") for k in B.PACKAGES], \
-            lang + ": кнопки трёх пакетов — вход в продукт с выбором"
+        assert pk == [B.entry_href(k, lang).replace("&", "&amp;") for k in B.POSITIONS], \
+            lang + ": кнопки четырёх позиций — вход в продукт с выбором"
         for h in hrefs:
             if h in pk:
                 continue
@@ -1540,16 +1454,22 @@ def test_every_step_subtitle_is_one_short_line():
 
 def test_pricing_buttons_all_say_start():
     """Правка владельца: «вместо choose везде start, просто, без SMB/Стартап».
-    FR-SITE117/118 (26.11): кнопки трёх пакетов — «Start» / «Начать», у 250+ —
-    «Contact us» / «Связаться»; «Start free — 1 process» убрана."""
+    FR-SITE162 (29.11): у каждой позиции своя кнопка, как на главной — «Start the interview — €10»,
+    «Order a review — from €4.90», «Connect Neuronium — $100/mo», «Starter pack — €159»
+    (суммы — из program.json); «Start free — 1 process», «Contact us» и «Choose» убраны."""
     import sys, os
     sys.path.insert(0, os.path.join(_ROOT, "tools"))
     from strategy_copy import EN, RU
-    assert "plans" not in EN and "plans" not in RU, "прежних карточек тарифов нет"
-    assert EN["pr_calc"]["go"] == "Start" and RU["pr_calc"]["go"] == "Начать"
-    assert EN["pr_calc"]["contact"] == "Contact us" and RU["pr_calc"]["contact"] == "Связаться"
+    assert "plans" not in EN and "plans" not in RU and "pr_calc" not in EN and "pr_calc" not in RU, "прежних карточек тарифов нет"
+    assert [EN["pr_v4"]["pos"][k]["go"] for k in ("interview", "review", "neuronium", "starter")] == [
+        "Start the interview — {price}", "Order a review — from {price}", "Connect Neuronium — {price}/mo", "Starter pack — {price}"]
+    assert [RU["pr_v4"]["pos"][k]["go"] for k in ("interview", "review", "neuronium", "starter")] == [
+        "Начать интервью — {price}", "Заказать проверку — от {price}", "Подключить Нейроний — {price}/мес", "Стартовый пакет — {price}"]
     for lang, html in _pages():
+        sec = _pricing_sec(html)
         assert "Choose" not in html and "Выбрать" not in html, lang + ": старых надписей нет"
+        for gone in ("Contact us", "Связаться", "— 1 process", "— 1 процесс"):
+            assert gone not in sec, lang + ": " + gone
 
 
 def test_pricing_and_learning_headings_break_in_two():
@@ -1705,15 +1625,15 @@ def test_owner_batch_of_short_copy_and_card_sizes():
     «Что автоматизировать с ИИ» и «Что именно разрабатывать» по-русски,
     вторая строка обучения про самостоятельную разработку агентов, точки
     после «business model» и «Start free» убраны, в подвале нет точки-
-    разделителя, кнопка тарифа одинаковая у всех (с FR-SITE119 — три пакета: у
-    стратегии и платформы ghost-кнопка, у рекомендованной трансформации — белая,
-    размер у всех один — btn-sm)."""
+    разделителя, кнопка тарифа одинаковая у всех (с FR-SITE162 — четыре позиции: у
+    интервью, проверки и Нейрония ghost-кнопка, у рекомендованного стартового пакета —
+    белая, размер у всех один — btn-sm)."""
     en, ru = _en(), _ru()
     for page in (en, ru):
         assert "&middot;" not in page.split('class="legal"')[1][:200], \
             "в подвале между ссылками нет точки"
-        assert page.count('class="btn btn-ghost btn-sm pk-go"') == 2 and page.count('class="btn btn-primary btn-sm pk-go"') == 1, \
-            "на экране тарифов кнопки трёх пакетов одного размера"
+        assert page.count('class="btn btn-ghost btn-sm pk-go"') == 3 and page.count('class="btn btn-primary btn-sm pk-go"') == 1, \
+            "на экране тарифов кнопки четырёх позиций одного размера"
     assert "Who does what</p>" in en and "Кто что делает</p>" in ru, "без «человек или ИИ»"
     assert "Your business processes</p>" in en and "Ваши бизнес-процессы</p>" in ru
     assert "How people think</p>" in en and "Как люди думают</p>" in ru
@@ -1905,10 +1825,10 @@ def test_ru_page_leads_to_the_russian_product():
     без параметра, язык по браузеру."""
     ru, en = _raw("ai-strategy/ru/index.html"), _raw("ai-strategy/index.html")
     hrefs = re.findall(r'href="(https://strategy\.andre\.technology/[^"]*)"', ru)
-    # FR-SITE140: кнопки трёх пакетов на экране тарифов — вход с выбором, язык в нём же (&lang=ru)
+    # FR-SITE140, FR-SITE162: кнопки четырёх позиций на экране тарифов — вход с выбором, язык в нём же (&lang=ru)
     plain = [h for h in hrefs if "pkg=" not in h]
     assert len(plain) >= 4 and set(plain) == {"https://strategy.andre.technology/?lang=ru"}, hrefs   # шапка, первый экран, кейсы, финал
-    assert len(hrefs) - len(plain) == 3 and all(h.endswith("&amp;lang=ru") for h in hrefs if "pkg=" in h), hrefs
+    assert len(hrefs) - len(plain) == 4 and all(h.endswith("&amp;lang=ru") for h in hrefs if "pkg=" in h), hrefs
     en_hrefs = re.findall(r'href="(https://strategy[^"]*)"', en)
     assert "lang=" not in "".join(h for h in en_hrefs if "pkg=" not in h), "прочие кнопки английской — без языка"
     assert [h for h in en_hrefs if "pkg=" in h] and all(h.endswith("&amp;lang=en") for h in en_hrefs if "pkg=" in h), \
@@ -2020,11 +1940,10 @@ def _stand():
     return E, st
 
 
-def test_render_package_buttons_carry_size_period_language_and_promo():
-    """FR-SITE140…142 в Chromium: RU и EN, компьютер и телефон — при 5, 50, 150 сотрудниках в
-    «Месяц» и «Год» кнопка каждого пакета ведёт во вход в продукт; страница, открытая по ссылке
-    партнёра, — с промокодом и партнёром; у 250+ — письмо с темой заявки; нажатие — переход в
-    продукт в той же вкладке."""
+def test_render_landing_positions_carry_language_and_promo():
+    """FR-SITE140…142, FR-SITE162 в Chromium: RU и EN, компьютер и телефон — кнопка каждой позиции ведёт во вход в продукт (?pkg=…&lang=…),
+    со ссылки партнёра — с промокодом и партнёром; «Запросить смету» — письмо с темой заявки; «Цены по уровням» раскрывает таблицу
+    (фокус — на «Свернуть»), Esc сворачивает (фокус — на кнопку); нажатие кнопки — переход в продукт в той же вкладке."""
     E, st = _stand()
     B = _builder()
     for size in (E.DESKTOP, E.PHONE):
@@ -2032,22 +1951,46 @@ def test_render_package_buttons_carry_size_period_language_and_promo():
             for query, ref in (("", ""), (E.PROMO_QS, E.PROMO_REF)):
                 ctx, pg = st.page(size, lang, touch=size == E.PHONE)
                 E.open_landing(pg, st.base, lang, query)
-                for period in E.PERIODS:
-                    for n in E.PROBES:
-                        E.landing_set(pg, n, period)
-                        got = E.landing_links(pg)
-                        for pkg in B.PACKAGES:
-                            assert got[pkg] == E.expected(pkg, n, period, lang, ref), (size, lang, query, n, period, pkg, got[pkg])
-                E.landing_set(pg, 300, "year")
                 got = E.landing_links(pg)
-                for pkg in B.PACKAGES:
-                    assert got[pkg] == "mailto:admin@andre.technology?subject=" + B.mail_quote(E.lead_source(300, "year", pkg)), got[pkg]
-                E.landing_set(pg, 50, "month")
-                pg.click('#calc .pk[data-pkg="platform"] .pk-go')
+                assert got == {k: E.home_expected(k, lang, ref) for k in B.POSITIONS}, (size, lang, query, got)
+                assert pg.evaluate("document.querySelector('#calc .calc-quote-go').getAttribute('href')") == B.quote_href()
+                pg.click("#calc .pk-lv")
+                pg.wait_for_selector("#pk-levels:not([hidden])")
+                assert pg.evaluate("document.activeElement.classList.contains('pk-lv-x')"), (size, lang)
+                assert pg.evaluate("document.querySelector('#calc .pk[data-pkg=review]').hasAttribute('inert')"), "строки под таблицей неактивны"
+                pg.keyboard.press("Escape")
+                pg.wait_for_selector("#pk-levels", state="hidden")
+                assert pg.evaluate("document.activeElement.classList.contains('pk-lv')"), (size, lang)
+                pg.click('#calc .pk[data-pkg="neuronium"] .pk-go')
                 pg.wait_for_url(E.PRODUCT + "**")
-                assert pg.url == E.expected("platform", 50, "month", lang, ref) and len(ctx.pages) == 1, pg.url
+                assert pg.url == E.home_expected("neuronium", lang, ref) and len(ctx.pages) == 1, pg.url
                 assert not [x for x in pg.errors if "Failed to load resource" not in x], pg.errors
                 ctx.close()
+
+
+def test_render_landing_follows_the_product_catalog():
+    """FR-SITE163, NFR-SITE121 в Chromium: каталог цен продукта (заглушка tools/api_stub.py) в каждом виде. v4 — как в договорённости
+    (`v: 4`) и как писал сервер продукта в 73b9ff3 (`version: 4`): кнопки позиций шлют пакеты v4 interview / review / platform / starter, промокод
+    партнёра — как прежде. Прежний каталог, нет каталога (404), сбой, не JSON, закрытый CORS — прежние пакеты, страница работает."""
+    E, st = _stand()
+    B = _builder()
+    for mode in ("v4", "v4_product", "v3", "off", "error", "badjson", "nocors"):
+        v4 = mode.startswith("v4")
+        st.stub.reset("empty", "ok", mode)
+        for lang in ("ru", "en"):
+            ctx, pg = st.page(E.DESKTOP, lang, api=True)
+            ctx.add_cookies([{"name": "sid", "value": "secret", "url": st.stub.url}])
+            E.open_landing(pg, st.base, lang, E.PROMO_QS)
+            E.wait_catalog(pg, st.stub, v4)
+            got = E.landing_links(pg)
+            assert got == {k: E.home_expected(k, lang, E.PROMO_REF, v4) for k in B.POSITIONS}, (mode, lang, got)
+            if v4:
+                assert got["neuronium"].startswith(B.PRODUCT_ENTRY + "?pkg=platform&lang=" + lang), got
+            if mode != "nocors":   # закрытый CORS браузер сам пишет в консоль — это и есть сбой, который страница переживает
+                assert not [x for x in pg.errors if "Failed to load resource" not in x], (mode, pg.errors)
+            ctx.close()
+        asked = list(st.stub.catalogs)    # у заглушки на столе есть кука — каталог спрашивают без неё (NFR-SITE121)
+        assert asked and all(p == "/api/pricing/catalog" and c is None for p, o, c in asked), (mode, asked)
 
 
 if __name__ == "__main__":

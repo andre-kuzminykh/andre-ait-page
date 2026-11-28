@@ -10,7 +10,6 @@ assets/strategy.js, тексты — tools/strategy_copy.py. Точек в ко�
 import html
 import json
 import math
-from decimal import Decimal, ROUND_HALF_UP
 import os
 import re
 import sys
@@ -49,43 +48,24 @@ BIZ_ICONS = ["fa-briefcase", "fa-user-tie", "fa-bullhorn", "fa-pen-nib",
 OUT_ICONS = ["fa-gauge-high", "fa-diagram-project", "fa-brain", "fa-lightbulb",
              "fa-people-arrows", "fa-wand-magic-sparkles", "fa-robot", "fa-route"]
 
-# FR-SITE114 — сетка цен по размеру компании (ценовая политика §2–§3, владелец 26.11). Только доллары (FR-SITE113).
-# Строка: подпись группы, сотрудников от, до (границы включены), A — стратегия разово, N — Нейроний в месяц, $. У 250+
-# цены нет — «По запросу» и заявка (FR-SITE118). Та же сетка — в калькуляторе главной (index.html, BANDS): сверяет тест.
-BANDS = [
-    ("1–10", 1, 10, 100, 100),
-    ("11–100", 11, 100, 500, 500),
-    ("101–249", 101, 249, 1000, 1000),
-    ("250+", 250, None, None, None),
-]
-# Буткемп (политика §4): 12 занятий по часу; клиент платит вознаграждение консультанта ÷ 0,70, публичная ставка — $50/ч.
-BOOTCAMP_HOURS = 12
-BOOTCAMP_RATE = 50
-EXPERT_SHARE = Decimal("0.70")
-# Год Нейрония — 12 месяцев по цене 10 (FR-SITE115): значок «−17%» у «Года»; стратегия и буткемп разовые, без скидки.
-YEAR_PAID = 10
-YEAR_SAVE = 17   # 2 / 12 = 16,7 % → 17
-# Деления ползунка «сколько сотрудников»: прежняя ступенчатая шкала 1 … 1000+ и обе границы каждой группы (10 | 11, 100 | 101,
-# 249 | 250) — цена меняется ровно на границе (FR-SITE116). Те же деления — на главной (EMP).
-EMP_STOPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100,
-             101, 125, 150, 175, 200, 225, 249, 250, 300, 350, 400, 450, 500, 600, 700, 800, 900, 1000]
-EMP_START = 5   # по умолчанию — 5 сотрудников, первая группа
-PACKAGES = ("strategy", "platform", "transformation")
+# FR-SITE162 (цены v4, владелец 29.11): экран «Тарифы» — те же позиции и кнопки, что на главной (FR-SITE153…155): ИИ-интервью, экспертная
+# проверка по уровню консультанта (таблица уровней), Нейроний, стартовый пакет с Lead и «по смете». Суммы — из partners/program.json (одно
+# место правды, FR-SITE152, tools/build_partners.py); сетки по размеру компании, периода и ползунка больше нет.
+import build_partners as BP  # noqa: E402 — program.json и формат денег (NFR-SITE114)
+
+POSITIONS = ("interview", "review", "neuronium", "starter")
+PRICE_PATH = {"interview": "interview.price", "review": "review.from", "neuronium": "neuronium.price", "starter": "starter.price"}
+# FR-SITE155: позиция → пакет продукта в контракте входа (Andre AI, §1) — сегодня продукт понимает только strategy / platform /
+# transformation (иначе гость не попадёт во вход стратегии). FR-SITE163: продукт отдаёт каталог v4 (GET /api/pricing/catalog → v: 4) —
+# кнопки шлют его значения: interview / review / platform / starter. Те же карты — у главной (PKG, PKG4 в index.html): сверяет тест.
+PKG_V3 = {"interview": "strategy", "review": "transformation", "neuronium": "platform", "starter": "transformation"}
+PKG_V4 = {"interview": "interview", "review": "review", "neuronium": "platform", "starter": "starter"}
+QUOTE_SOURCE = "Pricing: quote (bootcamp, custom work)"   # тот же источник заявки «по смете», что на главной
 CONTACT_MAIL = "admin@andre.technology"   # тот же адрес, что у значка письма в подвале
-# FR-SITE140: вход с сайта в продукт — контракт входа (Andre AI, §1): ?pkg=<пакет>&emp=<число>&period=month|year&lang=ru|en
-# [&promo=<код>][&partner=<slug>]. Продукт запоминает выбор и ведёт гостя во вход стратегии, а не в тест зрелости (отчёт сквозного
-# прохода 26.11, P1 №1). Тот же адрес собирают assets/strategy.js (calcEntry) и главная (entryUrl); промокод и партнёр из адреса
-# страницы дописывает скрипт (FR-SITE141).
+# FR-SITE140: вход с сайта в продукт — ?pkg=<пакет>&lang=ru|en[&promo=<код>][&partner=<slug>]. Продукт запоминает выбор и ведёт гостя во
+# вход стратегии, а не в тест зрелости (отчёт сквозного прохода 26.11, P1 №1). Промокод и партнёр из адреса страницы дописывает скрипт.
 PRODUCT_ENTRY = "https://strategy.andre.technology/"
-
-
-def half_up(x):
-    """Округление до целого «половина вверх» (политика §4: деньги — half-up), а не банковское round()."""
-    return int(Decimal(x).quantize(Decimal(1), rounding=ROUND_HALF_UP))
-
-
-# буткемп в центах: 12 ч × $50 ÷ 0,70 = 857,142… → $857,14
-BOOTCAMP_CENTS = half_up(Decimal(BOOTCAMP_HOURS * BOOTCAMP_RATE * 100) / EXPERT_SHARE)
+PRODUCT_API = "https://strategy.andre.technology"   # FR-SITE163: каталог продукта (страница может подменить строкой window.AIT_API)
 
 
 def flip_key(name):
@@ -333,131 +313,73 @@ def stages(t):
     return out
 
 
-def band_of(n):
-    """Группа размера компании: первая, в чью верхнюю границу число помещается (границы включены)."""
-    for row in BANDS:
-        if row[2] is None or n <= row[2]:
-            return row
-
-
-def package_price(pkg, band, period):
-    """FR-SITE114/115: цена пакета в центах — now (в шапке карточки), was (зачёркнутая: тот же пакет помесячно
-    за 12 месяцев — только «Год»), next (продление: N в месяц или 10N за год). У 250+ — None («По запросу»)."""
-    a, n = band[3], band[4]
-    if a is None:
-        return None
-    a, n = a * 100, n * 100
-    if pkg == "strategy":
-        return {"now": a, "was": None, "next": None}
-    year = period == "year"
-    boot = BOOTCAMP_CENTS if pkg == "transformation" else 0
-    months = YEAR_PAID if year else (1 if pkg == "platform" else 3)
-    return {"now": a + months * n + boot, "was": a + 12 * n + boot if year else None,
-            "next": YEAR_PAID * n if year else n}
-
-
-def per_employee(band, period, n):
-    """FR-SITE116: «≈ $X на сотрудника в месяц» — месячная часть Нейрония (за год — 10N / 12) ÷ сотрудников, до доллара."""
-    if band[4] is None:
-        return None
-    month = Decimal(band[4] * YEAR_PAID) / 12 if period == "year" else Decimal(band[4])
-    return half_up(month / n)
-
-
-def money(cents, sep, dec):
-    """$1 257,14 / $1,257.14 (FR-SITE113): разряды и центы — по языку страницы, целые — без центов."""
-    d, r = divmod(cents, 100)
-    return "$" + "{:,}".format(d).replace(",", sep) + ((dec + "%02d" % r) if r else "")
-
-
-def emp_word(n, words):
-    """«5 сотрудников» / «5 employees»: у русского три формы, у английского две."""
-    if len(words) == 2:
-        return words[0] if n == 1 else words[1]
-    d, h = n % 10, n % 100
-    if d == 1 and h != 11:
-        return words[0]
-    if 2 <= d <= 4 and not 12 <= h <= 14:
-        return words[1]
-    return words[2]
-
-
-def lead_subject(n, more, band, period, pkg):
-    """FR-SITE118: тот же источник заявки, что на главной, — без валюты: «Pricing: 5 (1–10) / month / platform»."""
-    return "Pricing: %d%s (%s) / %s / %s" % (n, "+" if more else "", band[0], period, pkg)
-
-
 def mail_quote(s):
     """Тема письма — как encodeURIComponent в assets/strategy.js: «( ) ! * '» не кодируются."""
     return quote(s, safe="!*'()")
 
 
-def entry_href(pkg, n, period, lang):
-    """FR-SITE140: адрес кнопки пакета до 250 сотрудников — вход в продукт с пакетом, размером, периодом и языком страницы."""
-    return "%s?pkg=%s&emp=%d&period=%s&lang=%s" % (PRODUCT_ENTRY, pkg, n, period, lang)
+def entry_href(key, lang, v4=False):
+    """FR-SITE155, FR-SITE163: адрес кнопки позиции — вход в продукт с пакетом продукта и языком страницы; с каталогом v4 — свои пакеты."""
+    return "%s?pkg=%s&lang=%s" % (PRODUCT_ENTRY, (PKG_V4 if v4 else PKG_V3)[key], lang)
 
 
-def package_html(t, pkg, n, period, lang):
-    """Карточка пакета (FR-SITE119) в заданном состоянии: та же разметка, что дорисовывает assets/strategy.js."""
-    c = t["pr_calc"]
-    more = n >= EMP_STOPS[-1]
-    band = band_of(n)
-    p = package_price(pkg, band, period)
-    m = lambda v: money(v, c["sep"], c["dec"])  # noqa: E731
-    was = ('<span class="sr">%s </span>%s' % (c["was"], m(p["was"]))) if p and p["was"] else ""
-    if p:
-        per = c["per"]["strategy"] if pkg == "strategy" else c["per"]["year" if period == "year" else pkg]
-        num, ren = m(p["now"]), (c["next"][period].replace("{m}", m(p["next"])) if p["next"] else "")
-        emp = c["emp_line"].replace("{m}", m(100 * per_employee(band, period, n))) if p["next"] else ""
-        go, href = c["go"], entry_href(pkg, n, period, lang)
-    else:
-        per, num, ren, emp = "", c["ask"], "", ""
-        go = c["contact"]
-        href = "mailto:%s?subject=%s" % (CONTACT_MAIL, mail_quote(lead_subject(n, more, band, period, pkg)))
-    hot = pkg == "transformation"
+def quote_href():
+    """FR-SITE155: «Запросить смету» — письмо на admin@andre.technology с темой заявки «по смете» (своей формы у лендинга нет)."""
+    return "mailto:%s?subject=%s" % (CONTACT_MAIL, mail_quote(QUOTE_SOURCE))
+
+
+def position_html(t, key, prog, lang):
+    """Строка позиции (FR-SITE162): название, цена из program.json и за что, строка под ценой, кнопка с ценой в продукт, условие под ней.
+    У проверки перед ценой «от» и кнопка «Цены по уровням»; стартовый пакет выделен («Рекомендуем»)."""
+    c = t["pr_v4"]
+    pos, num = c["pos"][key], BP.money(BP.resolve(prog, PRICE_PATH[key]), lang)
+    pre = '<span class="pk-pre">%s</span> ' % c["from"] if key == "review" else ""
+    lv = (' <button type="button" class="pk-lv" aria-expanded="false" aria-controls="pk-levels">%s <i class="fa-solid fa-chevron-right"></i>'
+          '</button>' % c["lv"]) if key == "review" else ""
+    hot = key == "starter"
     return """
-          <article class="pk{hot}{ask}" data-pkg="{pkg}">
-            <p class="pk-name">{name}</p>
-            <p class="pk-price"><s class="pk-was">{was}</s><b class="pk-num">{num}</b> <span class="pk-per">{per}</span></p>
-            <p class="pk-next"><span class="pk-ren">{ren}</span><span class="pk-emp">{emp}</span></p>
-            <a class="btn {btn} btn-sm pk-go" href="{href}" rel="noopener">{go} <i class="fa-solid fa-arrow-right"></i></a>
-            <p class="pk-free">{free}</p>
+          <article class="pk{hot}" data-pkg="{key}">
+            <p class="pk-name">{name}{badge}</p>
+            <p class="pk-price">{pre}<b class="pk-num" data-pv="{path}">{num}</b> <span class="pk-per">{per}</span></p>
+            <p class="pk-next"><span class="pk-ren">{add}</span>{lv}</p>
+            <a class="btn {btn} btn-sm pk-go" href="{href}" data-pick="{key}" rel="noopener"><span>{go}</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <p class="pk-free">{foot}</p>
           </article>""".format(
-        hot=" hot" if hot else "", ask="" if p else " ask", pkg=pkg, name=t["pr_pkgs"][pkg], was=was, num=num, per=per,
-        ren=ren, emp=emp, btn="btn-primary" if hot else "btn-ghost", href=html.escape(href, quote=True), go=go, free=t["pr_first"])
+        hot=" hot" if hot else "", key=key, name=pos["name"], badge=(' <em class="pk-badge">%s</em>' % c["rec"]) if hot else "",
+        pre=pre, path=PRICE_PATH[key], num=num, per=pos["per"], add=pos["add"], lv=lv, btn="btn-primary" if hot else "btn-ghost",
+        href=html.escape(entry_href(key, lang), quote=True), go=pos["go"].replace("{price}", num), foot=pos["foot"])
+
+
+def levels_html(t, prog, lang):
+    """FR-SITE154/162: таблица восьми уровней — поверх строк позиций (карточки от неё не растут), крестик и Esc сворачивают."""
+    c = t["pr_v4"]
+    rows = "".join('<tr><th scope="row">%s</th><td data-pv="levels.%s.client">%s</td><td data-pv="levels.%s.client10" data-c>%s</td></tr>' % (
+        lv["name"], lv["id"], BP.money(lv["client"], lang), lv["id"], BP.money(lv["client10"], lang, True)) for lv in prog["levels"])
+    return """
+          <div class="pk-levels" id="pk-levels" role="region" aria-labelledby="pk-lv-h" hidden>
+            <div class="pk-lv-top"><p class="pk-lv-h" id="pk-lv-h">{h}</p><button type="button" class="pk-lv-x" aria-label="{close}"><i class="fa-solid fa-xmark"></i></button></div>
+            <table class="pk-lv-t"><thead><tr><th scope="col">{c1}</th><th scope="col">{c2}</th><th scope="col">{c3}</th></tr></thead><tbody>{rows}</tbody></table>
+            <p class="pk-lv-note">{note}</p>
+          </div>""".format(h=c["lv_h"], close=c["lv_close"], c1=c["lv_cols"][0], c2=c["lv_cols"][1], c3=c["lv_cols"][2], rows=rows, note=c["lv_note"])
 
 
 def calc(t, lang):
-    """Тарифы (FR-SITE113…119): «Месяц | Год −17%» → ползунок «сколько сотрудников» с группами размеров → три пакета
-    (стратегия, платформа, трансформация) по ценовой политике, только доллары. Разметка собрана в состоянии по
-    умолчанию (5 сотрудников, «Месяц») — без скрипта страница тоже читается; сетка, буткемп, деления и подписи
-    для скрипта лежат в data-calc (assets/strategy.js), скрипт общий на оба языка. Кнопки пакетов до 250 — вход
-    в продукт с выбором (FR-SITE140): адрес собирается из entry, язык скрипт берёт у страницы."""
-    c = t["pr_calc"]
-    n, period = EMP_START, "month"
-    band = band_of(n)
-    data = {"emp": EMP_STOPS, "txt": c, "boot": BOOTCAMP_CENTS, "yearPaid": YEAR_PAID, "entry": PRODUCT_ENTRY, "mail": CONTACT_MAIL,
-            "bands": [{"id": b[0], "lo": b[1], "hi": b[2], "a": b[3] and b[3] * 100, "n": b[4] and b[4] * 100} for b in BANDS]}
-    bands = "".join('<li%s>%s</li>' % (' class="on"' if b is band else "", b[0]) for b in BANDS)
+    """Тарифы (FR-SITE162, цены v4): «ИИ-диагностика и первый процесс — бесплатно» → четыре позиции строками (интервью, проверка с таблицей
+    уровней, Нейроний, стартовый пакет) → «Буткемп и сложные работы — по смете». Суммы — из partners/program.json на языке страницы;
+    кнопки — вход в продукт (адрес состояния без скрипта — карта v3); скрипт (assets/strategy.js) дописывает промокод партнёра и, если
+    продукт отдал каталог v4, ставит его пакеты (FR-SITE163). Карты пакетов и адреса — в data-calc."""
+    c, prog = t["pr_v4"], BP.load_program()
+    data = {"entry": PRODUCT_ENTRY, "api": PRODUCT_API, "pkg3": PKG_V3, "pkg4": PKG_V4}
     return """
       <div class="calc" id="calc" data-calc="{data}">
-        <div class="calc-sw">
-          <div class="seg" role="group" aria-label="{period_aria}"><button type="button" data-period="month" aria-pressed="true">{month}</button><button type="button" data-period="year" aria-pressed="false">{year}</button></div>
+        <p class="calc-gift"><i class="fa-solid fa-gift"></i> {gift}</p>
+        <div class="pks">{pkgs}{levels}
         </div>
-        <div class="calc-card">
-          <label class="calc-q" for="calc-n"><span>{q}</span><output class="calc-v" id="calc-v" for="calc-n">{n}</output></label>
-          <input class="calc-rng" id="calc-n" type="range" min="0" max="{imax}" step="1" value="{i0}" aria-valuetext="{vt}" style="--fill: {fill}%">
-          <ol class="calc-bands" aria-hidden="true">{bands}</ol>
-        </div>
-        <div class="pks">{pkgs}
-        </div>
+        <p class="calc-quote"><span>{quote}</span> <a class="calc-quote-go" href="{qhref}" rel="noopener">{quote_go} <i class="fa-solid fa-arrow-right"></i></a></p>
       </div>""".format(
-        data=html.escape(json.dumps(data, ensure_ascii=False, separators=(",", ":")), quote=True),
-        period_aria=t["pr_period_aria"], month=t["pr_month"], year=t["pr_year"],
-        q=t["pr_q"], n=n, imax=len(EMP_STOPS) - 1, i0=EMP_STOPS.index(n),
-        fill="%.2f" % (EMP_STOPS.index(n) * 100.0 / (len(EMP_STOPS) - 1)),
-        vt="%d %s (%s)" % (n, emp_word(n, c["emp"]), band[0]), bands=bands,
-        pkgs="".join(package_html(t, k, n, period, lang) for k in PACKAGES))
+        data=html.escape(json.dumps(data, ensure_ascii=False, separators=(",", ":")), quote=True), gift=c["gift"],
+        pkgs="".join(position_html(t, k, prog, lang) for k in POSITIONS), levels=levels_html(t, prog, lang),
+        quote=c["quote"], qhref=html.escape(quote_href(), quote=True), quote_go=c["quote_go"])
 
 
 def page(t, lang):
@@ -517,7 +439,7 @@ def page(t, lang):
 
     roles = "".join('<span class="role"><i class="fa-solid %s"></i>%s</span>' % (ic, name) for name, ic in t["roles"])
 
-    # FR-SITE119: ползунок «сколько сотрудников» и те же три пакета, что на главной (только доллары, «Месяц | Год −17%»)
+    # FR-SITE162: те же позиции и кнопки, что на главной (цены v4 из partners/program.json)
     calc_html = calc(t, lang)
 
     # Разделитель ставится ТОЛЬКО между зачёркнутыми ценами: строка

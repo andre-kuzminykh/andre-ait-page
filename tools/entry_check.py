@@ -12,7 +12,7 @@
 tests/test_strategy.py, tests/test_partners.py (test_render_*): они берут стенд отсюда.
 
     python3 tools/entry_check.py                     → «ENTRY OK»
-    python3 tools/entry_check.py --urls              # адреса кнопок на 5, 50, 150 сотрудниках (RU и EN, «Месяц» и «Год»)
+    python3 tools/entry_check.py --urls              # адреса кнопок позиций (RU и EN; прежний каталог продукта и v4), затем проверка
     python3 tools/entry_check.py --shots DIR         # и снимки изменённых кнопок и состояний
     python3 tools/entry_check.py --net --shots DIR   # то же со шрифтами и значками из сети (через прокси окружения)
 """
@@ -27,8 +27,6 @@ import build_strategy as B  # noqa: E402 — адрес входа (entry_href),
 import partners_check as PC  # noqa: E402 — серверы сайта и поддомена, запуск браузера, сбор ошибок
 from api_stub import ApiStub, demo_partners  # noqa: E402 — заглушка продукта и её профили обоих видов (FR-SITE160)
 
-PROBES = (5, 50, 150)
-PERIODS = ("month", "year")
 PROMO_QS = "promo=NIKA10&partner=nika-vetrova"
 PROMO_REF = "&" + PROMO_QS
 PRODUCT = B.PRODUCT_ENTRY
@@ -41,25 +39,18 @@ PRODUCT_PAGE = """<!doctype html><meta charset="utf-8"><title>strategy.andre.tec
 <p id="u" style="margin:0;word-break:break-all;color:#c4a6ff"></p></div><script>document.getElementById('u').textContent = location.href;</script></body>"""
 
 
-def expected(pkg, n, period, lang, ref=""):
-    """Адрес кнопки пакета лендинга ИИ-стратегии до 250 сотрудников (FR-SITE140, FR-SITE141): тот же, что собирают assets/strategy.js и сборщик."""
-    return B.entry_href(pkg, n, period, lang) + ref
+# FR-SITE155, FR-SITE162: позиции главной и лендинга — одни: карта позиция → пакет продукта и адрес входа — в tools/build_strategy.py
+# (PKG_V3, PKG_V4, entry_href), их же держат index.html (PKG, PKG4) и data-calc лендинга — сверяет тест. FR-SITE163: каталог продукта v4 —
+# свои пакеты interview / review / platform / starter
+HOME_POSITIONS = B.POSITIONS
+HOME_PKG = B.PKG_V3
+QUOTE_SOURCE = B.QUOTE_SOURCE
+CATALOG_MODES = ("v4", "v4_product", "v3", "off", "error")   # каталог цен заглушки: v4 (v: 4 / version: 4), прежний, без флага, сбой
 
 
-# FR-SITE155: главная (цены v4) — позиция → пакет продукта в контракте входа (Andre AI, §1); размера команды и периода в адресе нет
-HOME_POSITIONS = ("interview", "review", "neuronium", "starter")
-HOME_PKG = {"interview": "strategy", "review": "transformation", "neuronium": "platform", "starter": "transformation"}
-QUOTE_SOURCE = "Pricing: quote (bootcamp, custom work)"
-
-
-def home_expected(key, lang, ref=""):
-    """Адрес кнопки позиции главной: strategy.andre.technology/?pkg=<пакет продукта>&lang=<язык>[&promo=…&partner=…]."""
-    return "%s?pkg=%s&lang=%s%s" % (PRODUCT, HOME_PKG[key], lang, ref)
-
-
-def lead_source(n, period, pkg):
-    """FR-SITE118: источник заявки 250+ — как на главной (без валюты)."""
-    return B.lead_subject(n, n >= B.EMP_STOPS[-1], B.band_of(n), period, pkg)
+def home_expected(key, lang, ref="", v4=False):
+    """Адрес кнопки позиции (главная и лендинг): strategy.andre.technology/?pkg=<пакет продукта>&lang=<язык>[&promo=…&partner=…]."""
+    return B.entry_href(key, lang, v4) + ref
 
 
 def stand_partner(src, slug, promo=None):
@@ -145,33 +136,33 @@ def open_landing(pg, base, lang="ru", query=""):
     pg.wait_for_function("document.querySelector('#pricing').classList.contains('active')")
 
 
-def landing_set(pg, n=None, period=None):
-    if period:
-        pg.click("#calc [data-period=%s]" % period)
-    if n is not None:
-        pg.evaluate("i => { const r = document.querySelector('#calc-n'); r.value = i; r.dispatchEvent(new Event('input', { bubbles: true })); }",
-                    B.EMP_STOPS.index(n))
-
-
 def landing_links(pg):
-    return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#calc .pk')].map(c => [c.dataset.pkg, c.querySelector('.pk-go').getAttribute('href')]))")
+    """{позиция: адрес} кнопок позиций лендинга."""
+    return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#calc .pk-go')].map(a => [a.dataset.pick, a.getAttribute('href')]))")
 
 
 # ── прогон для человека ───────────────────────────────────────────────────
 
 def urls_table():
-    """Адреса кнопок: главная (цены v4) — по позициям; лендинг ИИ-стратегии — на 5, 50, 150 сотрудниках — для отчёта владельцу."""
-    for lang in ("ru", "en"):
-        print("\nглавная %s:" % lang.upper())
-        for key in HOME_POSITIONS:
-            print("  %-10s %s" % (key, home_expected(key, lang)))
-    for lang in ("ru", "en"):
-        print("\nлендинг %s:" % lang.upper())
-        for n in PROBES:
-            for period in PERIODS:
-                for pkg in B.PACKAGES:
-                    print("  %3d %-5s %-14s %s" % (n, period, pkg, expected(pkg, n, period, lang)))
+    """Адреса кнопок позиций (главная и лендинг — одни): прежний каталог продукта и каталог v4 — для отчёта владельцу."""
+    for v4 in (False, True):
+        print("\nкаталог продукта %s:" % ("v4" if v4 else "прежний / нет ответа"))
+        for lang in ("ru", "en"):
+            for key in HOME_POSITIONS:
+                print("  %s %-10s %s" % (lang, key, home_expected(key, lang, v4=v4)))
     print("\nпо ссылке партнёра (?%s) к каждому адресу дописывается %s" % (PROMO_QS, PROMO_REF))
+
+
+def wait_catalog(pg, st, v4, ready="/pkg=(interview|review|starter)/.test((document.querySelector('.t-go, .pk-go') || {}).getAttribute('href') || '')"):
+    """Дождаться ответа каталога: v4 — пока страница не применит его; иначе — пока заглушка не получит запрос, и ещё полсекунды."""
+    if v4:
+        pg.wait_for_function(ready, timeout=8000)
+        return
+    for _ in range(80):
+        if list(st.catalogs):
+            break
+        pg.wait_for_timeout(100)
+    pg.wait_for_timeout(500)
 
 
 class Check:
@@ -255,33 +246,27 @@ class Check:
         print("  ok", tag)
 
     def landing(self, size, lang):
+        """FR-SITE162: лендинг ИИ-стратегии — те же позиции и адреса, что на главной; «по смете» — письмо с темой заявки."""
         tag = "ИИ-стратегия %s %dx%d" % (lang, size[0], size[1])
         ctx, pg = self.s.page(size, lang, touch=size == PHONE)
         open_landing(pg, self.s.base, lang, PROMO_QS)
         self.fonts(pg)
-        for period in PERIODS:
-            for n in PROBES:
-                landing_set(pg, n, period)
-                got = landing_links(pg)
-                for pkg in B.PACKAGES:
-                    want = expected(pkg, n, period, lang, PROMO_REF)
-                    if got[pkg] != want:
-                        self.bad("%s (%d %s): %s ведёт на %r, а не %r" % (tag, n, period, pkg, got[pkg], want))
-        landing_set(pg, 150, "year")
+        got = landing_links(pg)
+        for key in HOME_POSITIONS:
+            want = home_expected(key, lang, PROMO_REF)
+            if got.get(key) != want:
+                self.bad("%s: %s ведёт на %r, а не %r" % (tag, key, got.get(key), want))
+        q = pg.evaluate("document.querySelector('#calc .calc-quote-go').getAttribute('href')")
+        if q != B.quote_href():
+            self.bad("%s: «Запросить смету» ведёт на %r" % (tag, q))
         pg.evaluate("window.dispatchEvent(new Event('resize'))")
         pg.wait_for_timeout(600)
-        self.caption(pg, '#calc .pk[data-pkg="platform"] .pk-go', "кнопка ведёт:" if lang == "ru" else "button opens:")
-        self.shot(pg, "landing-%s-%dx%d-1-150-year-promo" % (lang, size[0], size[1]))
+        self.caption(pg, '#calc .pk[data-pkg="neuronium"] .pk-go', "кнопка ведёт:" if lang == "ru" else "button opens:")
+        self.shot(pg, "landing-%s-%dx%d-1-positions-promo" % (lang, size[0], size[1]))
         self.uncaption(pg)
-        landing_set(pg, 300, "month")
-        got = landing_links(pg)
-        want = "mailto:%s?subject=%s" % (B.CONTACT_MAIL, B.mail_quote(lead_source(300, "month", "platform")))
-        if got["platform"] != want:
-            self.bad("%s: у 250+ кнопка ведёт на %r" % (tag, got["platform"]))
-        landing_set(pg, 5, "month")
-        pg.click('#calc .pk[data-pkg="strategy"] .pk-go')
+        pg.click('#calc .pk[data-pkg="interview"] .pk-go')
         pg.wait_for_url(PRODUCT + "**")
-        want = expected("strategy", 5, "month", lang, PROMO_REF)
+        want = home_expected("interview", lang, PROMO_REF)
         if pg.url != want or len(ctx.pages) != 1:
             self.bad("%s: переход %r (вкладок %d), а не %r" % (tag, pg.url, len(ctx.pages), want))
         errs = [e for e in pg.errors if "Failed to load resource" not in e]
@@ -289,6 +274,40 @@ class Check:
             self.bad("%s: ошибки в консоли %s" % (tag, errs[:3]))
         ctx.close()
         print("  ok", tag)
+
+    def catalog(self, size, lang):
+        """FR-SITE163…165: каталог цен продукта (заглушка) в каждом виде — v4 (v: 4 и version: 4): кнопки главной и лендинга шлют пакеты v4, в
+        заявке в партнёры поля ставки нет и ставка не уходит; прежний, без флага, сбой — всё как сейчас."""
+        st = self.s.stub
+        for mode in CATALOG_MODES:
+            v4 = mode.startswith("v4")
+            st.reset("empty", "ok", mode)
+            tag = "каталог %s %s %dx%d" % (mode, lang, size[0], size[1])
+            for name, url, links in (("главная", self.s.base + "/?lang=%s#pricing" % lang, home_links),
+                                     ("лендинг", self.s.base + ("/ai-strategy/ru/" if lang == "ru" else "/ai-strategy/"), landing_links)):
+                ctx, pg = self.s.page(size, lang, touch=size == PHONE, api=True)
+                pg.goto(url, wait_until="load")
+                wait_catalog(pg, st, v4)
+                got = links(pg)
+                for key in HOME_POSITIONS:
+                    href = got[key][0] if isinstance(got[key], (list, tuple)) else got[key]
+                    if href != home_expected(key, lang, v4=v4):
+                        self.bad("%s, %s: %s ведёт на %r" % (tag, name, key, href))
+                ctx.close()
+            ctx, pg = self.s.page(size, lang, touch=size == PHONE, api=True)
+            pg.goto(self.s.partners_sub + "?lang=" + lang, wait_until="load")
+            PC.wait_ready(pg)
+            wait_catalog(pg, st, v4, "window.AndrePartners.v4 === true")
+            pg.evaluate("document.querySelector('#become').scrollIntoView()")
+            pg.click("#apply")
+            pg.wait_for_selector("#app:not([hidden])")
+            if pg.is_visible("#app-rate") == v4:
+                self.bad("%s: поле ставки в заявке %s" % (tag, "видно" if v4 else "спрятано"))
+            if v4 and lang == "ru":
+                self.shot(pg, "partners-%s-%dx%d-catalog-%s-application" % (lang, size[0], size[1], mode))
+            ctx.close()
+            print("  ok", tag)
+
 
     def partners(self, size, lang):
         tag = "партнёры %s %dx%d" % (lang, size[0], size[1])
@@ -368,7 +387,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--net", action="store_true", help="пускать шрифты и значки из сети (через прокси окружения)")
     ap.add_argument("--shots", help="папка для снимков")
-    ap.add_argument("--urls", action="store_true", help="напечатать адреса кнопок на 5, 50, 150 сотрудниках")
+    ap.add_argument("--urls", action="store_true", help="напечатать адреса кнопок позиций (прежний каталог продукта и v4)")
     a = ap.parse_args()
     if a.urls:
         urls_table()
@@ -382,6 +401,7 @@ def main():
                     check.home(size, lang)
                     check.landing(size, lang)
                     check.partners(size, lang)
+                    check.catalog(size, lang)
         finally:
             stand.close()
     if check.problems:

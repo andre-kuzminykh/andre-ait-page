@@ -15,6 +15,10 @@
 
   stub.mode       — каталог: "ok" | "empty" | "error" (500) | "slow" (ответ позже тайм-аута страницы) |
                     "nocors" (без Access-Control-Allow-Origin) | "badjson" | "notok" ({ok: false});
+  stub.catalog_mode — каталог цен (GET /api/pricing/catalog): "v3" (прежний, без v: 4 — продукт без флага PRICING_V4; по
+                    умолчанию) | "off" (404 — ручки нет) | "v4" ({v: 4, levels, interview, platform, starter, ops_per_unit, commission_bp}) | "v4_product" (то же
+                    с version: 4 вместо v — так писал сервер продукта в 73b9ff3; с da992a3 он пишет оба) | "error" | "badjson" | "slow" |
+                    "nocors";
   stub.post_mode  — заявки: "ok" | "error" (500) | "off" (404, флаг выключен) | "nocors" (предзапрос без CORS) |
                     "notok" (200 {ok: false}) | "slow" | "nomultipart" (заявка с CV формой multipart — 400, JSON — 201).
   Заявка с CV приходит формой multipart (FR-SITE157): в stub.seen — поля строками и cv = {filename, size, type}.
@@ -24,7 +28,8 @@
 
     stub = ApiStub(origins=[site, sub])   # без origins — любой Origin
     stub.partners = [...]; stub.mode = "empty"
-    stub.seen      # [(метод, путь, Origin, тело JSON или None)] — без предзапросов
+    stub.seen      # [(метод, путь, Origin, тело JSON или None)] — запросы API партнёров, без предзапросов
+    stub.catalogs  # [(путь, Origin, Cookie)] — запросы каталога цен (GET /api/pricing/catalog); Cookie — None, если кук не прислали
     stub.preflights  # [(путь, Origin, запрошенные заголовки)] — предзапросы CORS (с перехватом запросов Playwright их не шлёт)
     stub.url       # http://127.0.0.1:N
     stub.stop()
@@ -46,6 +51,7 @@ import urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = "/api/partners/public"
 POSTS = ("/api/partners/requests", "/api/partners/applications")
+CATALOG = "/api/pricing/catalog"   # FR-SITE163…165: каталог цен продукта (контракт andre-ai-strategy 73b9ff3)
 
 
 class ApiStub:
@@ -53,7 +59,8 @@ class ApiStub:
         self.origins = set(origins) if origins else None
         self.partners = list(partners or [])
         self.mode, self.post_mode, self.delay = "ok", "ok", delay
-        self.seen, self.preflights, self._ids, self._lock = [], [], 0, threading.Lock()
+        self.catalog_mode = "v3"    # как продукт без флага PRICING_V4: прежний каталог, без v: 4
+        self.seen, self.preflights, self.catalogs, self._ids, self._lock = [], [], [], 0, threading.Lock()
         stub = self
 
         class Handler(http.server.BaseHTTPRequestHandler):
@@ -82,7 +89,7 @@ class ApiStub:
                 return urllib.parse.urlsplit(self.path).path
 
             def do_OPTIONS(self):
-                mode = stub.post_mode if self._path() in POSTS else stub.mode
+                mode = stub.post_mode if self._path() in POSTS else stub.catalog_mode if self._path() == CATALOG else stub.mode
                 with stub._lock:
                     stub.preflights.append((self._path(), self.headers.get("Origin"), self.headers.get("Access-Control-Request-Headers")))
                 self.send_response(204)
@@ -95,6 +102,8 @@ class ApiStub:
 
             def do_GET(self):
                 path, mode = self._path(), stub.mode
+                if path == CATALOG:
+                    return self._catalog(stub.catalog_mode)
                 stub._note("GET", self.path, self.headers.get("Origin"), None)
                 if path != PUBLIC:
                     return self._reply(404, {"ok": False, "error": "not found"}, mode)
@@ -107,6 +116,23 @@ class ApiStub:
                 if mode == "notok":
                     return self._reply(200, {"ok": False}, mode)
                 return self._reply(200, {"ok": True, "partners": [] if mode == "empty" else stub.partners}, mode)
+
+            def _catalog(self, mode):
+                """FR-SITE165: каталог цен продукта — v4 (как в договорённости: v: 4; как в коде продукта: version: 4), прежний (без
+                v: 4), без флага цен — 404, и сбои: 500, не JSON, молчание дольше ожидания, закрытый CORS. Запрос — в stub.catalogs, с Cookie:
+                сайт спрашивает каталог без кук (NFR-SITE121)."""
+                with stub._lock:
+                    stub.catalogs.append((self.path, self.headers.get("Origin"), self.headers.get("Cookie")))
+                if mode == "slow":
+                    time.sleep(stub.delay)
+                if mode == "off":
+                    return self._reply(404, {"ok": False, "error": "not found"}, mode)
+                if mode == "error":
+                    return self._reply(500, {"ok": False, "error": "boom"}, mode)
+                if mode == "badjson":
+                    return self._reply(200, b"<html>not json</html>", mode)
+                body = catalog_v3() if mode == "v3" else catalog_v4("version" if mode == "v4_product" else "v")   # v4 / v4_product
+                return self._reply(200, body, mode)
 
             def do_POST(self):
                 path, mode = self._path(), stub.post_mode
@@ -154,10 +180,10 @@ class ApiStub:
         with self._lock:
             return [b for m, p, o, b in self.seen if m == "POST" and (path is None or p == path)]
 
-    def reset(self, mode="ok", post_mode="ok"):
+    def reset(self, mode="ok", post_mode="ok", catalog="v3"):
         with self._lock:
-            self.seen, self.preflights = [], []
-        self.mode, self.post_mode = mode, post_mode
+            self.seen, self.preflights, self.catalogs = [], [], []
+        self.mode, self.post_mode, self.catalog_mode = mode, post_mode, catalog
 
     def stop(self):
         self._srv.shutdown()
@@ -176,16 +202,44 @@ def form_fields(ctype, raw):
     return out
 
 
+def _program():
+    with open(os.path.join(ROOT, "partners", "program.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def catalog_v4(key="v"):
+    """FR-SITE165: каталог цен v4 в виде продукта (andre-ai-strategy 73b9ff3, GET /api/pricing/catalog под PRICING_V4) — числа из
+    partners/program.json. key — как называется номер версии: «v» (договорённость) или «version» (так писал сервер продукта в 73b9ff3;
+    с da992a3 — оба ключа)."""
+    prog = _program()
+    return {"ok": True, key: 4,
+            "levels": [{"id": lv["id"], "rank": i + 1, "name": lv["name"], "price_cents": lv["client"]["eur"], "price10_cents": lv["client10"]["eur"],
+                        "payout10_cents": lv["payout10"]["eur"], "payout_cents": lv["payout10"]["eur"] // 10,
+                        "work": {"ru": "", "en": ""}, "raises": {"ru": "", "en": ""}}
+                       for i, lv in enumerate(prog["levels"])],
+            "interview": {"cents": prog["interview"]["price"]["eur"], "block": prog["interview"]["processes"]},
+            "platform": {"cents": prog["neuronium"]["price"]["usd"], "block": prog["neuronium"]["processes"]},
+            "starter": {"cents": prog["starter"]["price"]["eur"], "level": prog["starter"]["level"]},
+            "ops_per_unit": 12, "commission_bp": prog["commission"]["percent"] * 100}
+
+
+def catalog_v3():
+    """Прежний каталог продукта (без PRICING_V4): цены «от» по размеру компании, без номера версии 4."""
+    return {"ok": True, "currency": "usd", "bands": [], "packages": ["strategy", "platform", "transformation"], "min_rate_cents": 5000,
+            "review_maps_per_hour": 10}
+
+
 def demo_partners(examples):
-    """FR-SITE160: каталог «продукта» с обоими видами профилей — как отдаёт продукт под флагом PRICING_V4: у Ники есть уровень
-    (поле level, записано как в интерфейсе — «Middle+») и промокод; у Лукаса уровня нет — ставка в час, как прежде. Пометки
-    примера у профилей продукта нет."""
+    """FR-SITE160, FR-SITE165: каталог «продукта» с обоими видами профилей — как отдаёт продукт под флагом PRICING_V4 (73b9ff3,
+    decorate_card): у Ники уровень — level (id), level_name, price_per_process_eur и номер сертификата, и промокод; у Лукаса уровня
+    нет — ставка в час, как прежде. Пометки примера у профилей продукта нет."""
     def one(src, slug, **extra):
         p = json.loads(json.dumps(src))
         p.update(slug=slug, example=False)
         p.update(extra)
         return p
-    return [one(examples[0], "nika-vetrova", level="Middle+", promo_code="NIKA10"), one(examples[1], "lukas-brenner")]
+    return [one(examples[0], "nika-vetrova", level="middle_plus", level_name="Middle+", price_per_process_eur=10.9, certificate="AAI-2026-0001",
+                promo_code="NIKA10"), one(examples[1], "lukas-brenner")]
 
 
 def main():

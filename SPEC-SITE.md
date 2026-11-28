@@ -3869,12 +3869,20 @@ Free $0 (1 процесс), Startup $59 / 60 операций, SMB $199 / 300, C
 `test_owner_batch_of_short_copy_and_card_sizes`,
 `test_ru_page_leads_to_the_russian_product`.
 
+Ред. 29.11, второй круг (FR-SITE162): экран тарифов лендинга — цены v4, как на главной (четыре позиции, таблица уровней, «по смете»);
+ползунка, периода и пакетов по размеру нет; тесты этого раздела, которых больше нет, заменены тестами FR-SITE162.
+
 ### Цены 26.11 — доллары, «Месяц | Год −17%», пакеты по размеру компании (FR-SITE113…FR-SITE119, NFR-SITE103…NFR-SITE105)
 
 Ред. 29.11: для главной FR-SITE113…118 заменены ценами v4 (FR-SITE152…156): евро и доллары, без размера компании и периода; тесты
 главной этого раздела (`test_site.test_pricing_is_dollars_only`, `…_bands_…`, `…_period_…`, `…_year_…`, `…_per_employee_…`,
 `…_large_company_…`, `test_home_and_ai_strategy_page_share_the_grid`) сняты вместе с ними. Для лендинга ИИ-стратегии раздел действует
 целиком (его тесты — в tests/test_strategy.py); «одна сетка у главной и лендинга» (FR-SITE119, NFR-SITE105) снята.
+
+Ред. 29.11, второй круг (FR-SITE162): лендинг ИИ-стратегии тоже перешёл на цены v4 — раздел снят и для него; тесты сетки в
+tests/test_strategy.py (`…_bands_…`, `…_package_formulas_…`, `…_band_bounds_…`, `…_dollars_only`, `…_money_format_…`, `…_period_switch_…`,
+`…_three_packages_…`, `…_default_state`, `…_price_updates_live_…`, `…_per_employee_…`, `…_no_start_free_button_…`, `…_large_company_…`,
+`…_package_buttons_lead_…`) сняты, вместо них — тесты FR-SITE162.
 
 Story (владелец 26.11, дословно): «прайсинг на сайте убери рубли и выбор валют,
 month и year поставь у года процент экономии и новые цены напиши зачеркнутые от
@@ -4050,6 +4058,8 @@ FR-SITE102 (ред. 26.11) — экран тарифов лендинга ИИ-�
 Тесты: `test_strategy.test_three_packages_replace_the_single_tariff_card`,
 `test_strategy.test_page_is_built_in_the_default_state`,
 `test_site.test_home_and_ai_strategy_page_share_the_grid`.
+
+Ред. 29.11, второй круг (FR-SITE162): снято — экран «Тарифы» лендинга на ценах v4, как на главной; тесты выше сняты.
 
 ### NFR-SITE103 — вёрстка блоков цен не ломается
 
@@ -4721,11 +4731,14 @@ https://strategy.andre.technology/?pkg=strategy|platform|transformation&emp=<ч�
 
 Ред. 29.11 (FR-SITE155): на главной — кнопки позиций v4, адрес `?pkg=…&lang=…` без размера и периода.
 
+Ред. 29.11, второй круг (FR-SITE162, FR-SITE163): на лендинге — те же кнопки позиций, что на главной; пришёл каталог продукта v4 —
+пакеты v4 (`interview`, `review`, `platform`, `starter`).
+
 Тесты: `test_site.test_each_position_has_its_own_button_into_the_product`,
 `test_site.test_render_package_buttons_lead_into_the_product`,
-`test_strategy.test_package_buttons_lead_into_the_product_with_the_choice`,
+`test_strategy.test_landing_buttons_lead_into_the_product`,
 `test_strategy.test_cta_targets_the_product` (ред.), `test_strategy.test_ru_page_leads_to_the_russian_product` (ред.),
-`test_strategy.test_render_package_buttons_carry_size_period_language_and_promo`.
+`test_strategy.test_render_landing_positions_carry_language_and_promo`.
 
 ### FR-SITE141 — промокод и партнёр из ссылки партнёра доезжают до продукта
 
@@ -4746,7 +4759,7 @@ https://strategy.andre.technology/?pkg=strategy|platform|transformation&emp=<ч�
 Тесты: `test_site.test_partner_promo_is_read_before_the_address_is_rewritten`,
 `test_site.test_render_partner_link_promo_reaches_the_product`,
 `test_strategy.test_partner_promo_passes_through_on_the_landing`,
-`test_strategy.test_render_package_buttons_carry_size_period_language_and_promo`.
+`test_strategy.test_render_landing_positions_carry_language_and_promo`.
 
 ### FR-SITE142 — 250+ — заявка, как прежде
 
@@ -4761,10 +4774,13 @@ https://strategy.andre.technology/?pkg=strategy|platform|transformation&emp=<ч�
 
 Ред. 29.11 (FR-SITE155): на главной 250+ больше нет — та же заявка открывается «Запросить смету» (буткемп и сложные работы).
 
+Ред. 29.11, второй круг (FR-SITE162): на лендинге 250+ тоже нет — «Запросить смету» ведёт письмом с темой
+`Pricing: quote (bootcamp, custom work)`, как прежде «Связаться».
+
 Тесты: `test_site.test_quote_opens_the_lead_form`,
 `test_site.test_lead_form_payload_is_unchanged`, `test_site.test_render_quote_keeps_the_lead_form`,
-`test_strategy.test_large_company_is_on_request_and_writes_to_the_owner` (ред.),
-`test_strategy.test_render_package_buttons_carry_size_period_language_and_promo`.
+`test_strategy.test_landing_levels_table_and_quote`,
+`test_strategy.test_render_landing_positions_carry_language_and_promo`.
 
 ### FR-SITE143 — каталог партнёров — сначала из продукта
 
@@ -4812,6 +4828,8 @@ https://strategy.andre.technology/?pkg=strategy|platform|transformation&emp=<ч�
 `{name, email, linkedin, experience, rate_usd, lang}` (LinkedIn — уже с `https://`, ставка — число) → `201 {ok, id}`;
 ступени заявки — applied → academy → certified → interview → active (или rejected), двигает админ, кандидат видит
 ступень в кабинете. Продукт не принял — прежнее письмо FormSubmit (FR-SITE136), затем очередь.
+
+Ред. 29.11 (FR-SITE164): продукт отдал каталог цен v4 — поля ставки в заявке нет, `rate_usd` не уходит ни в продукт, ни в письмо.
 
 Тесты: `test_partners.test_request_and_application_bodies_follow_the_contract`,
 `test_partners.test_render_application_goes_to_the_product_and_shows_the_next_stage`,
@@ -4950,8 +4968,11 @@ Story (владелец 29.11, перед текстом — «давай до �
   240 клиентах. Ошибка в любом числе — сборка не проходит.
 - Главная больше не держит сетку по размеру компании (`BANDS`, `EMP`, буткемп, «год = 10 месяцев»); лендинг ИИ-стратегии — на своей.
 
+Ред. 29.11, второй круг (FR-SITE162): лендинг ИИ-стратегии тоже считает по program.json — сетки по размеру компании нет и в
+`tools/build_strategy.py`.
+
 Тесты: `test_partners.test_program_matches_the_owner_table`, `test_partners.test_program_copies_and_amounts_are_built_from_the_file`,
-`test_site.test_v4_prices_come_only_from_the_program`, `test_site.test_home_left_the_size_grid_and_the_landing_keeps_it`.
+`test_site.test_v4_prices_come_only_from_the_program`, `test_site.test_home_and_the_landing_left_the_size_grid`.
 
 ### FR-SITE153 — главная: три позиции и стартовый пакет с Lead
 
@@ -4991,6 +5012,8 @@ Story (владелец 29.11, перед текстом — «давай до �
   проверка и стартовый пакет → `transformation` (пакет с консультантом). Размера команды и периода в адресе нет: цены от них не зависят,
   продукт берёт размер у компании. Своих значений `pkg` для позиций v4 продукт пока не принимает — когда примет, меняется одна строка
   (`PKG` в index.html, `HOME_PKG` в tools/entry_check.py).
+- Ред. 29.11, второй круг (FR-SITE163): продукт под `PRICING_V4` принимает `?pkg=interview|review|starter|platform` — сайт ставит их,
+  когда каталог продукта пришёл v4 (`PKG4`); без него — прежняя карта.
 - «Буткемп и сложные работы — по смете» и ссылка «Запросить смету»: нажатие открывает прежнюю заявку (FormSubmit на admin@andre.technology,
   те же поля) с источником `Pricing: quote (bootcamp, custom work)`, заголовок окна «Смета»; адрес ссылки — письмо с той же темой (Ctrl/Cmd-
   клик), `aria-haspopup="dialog"`.
@@ -5185,6 +5208,9 @@ Middle+ · 4 процесса со сложными интеграциями² |
 Требование: `tools/api_stub.py` — `demo_partners(примеры)`: Ника с уровнем «Middle+» и промокодом NIKA10, Лукас без уровня (ставка $300/ч);
 ими отвечает ручной запуск заглушки и стенд входа (`tools/entry_check.py`, проверка карточек обоих видов).
 
+Ред. 29.11, второй круг (FR-SITE165): у Ники — поля продукта под `PRICING_V4`: `level` (id `middle_plus`), `level_name` «Middle+»,
+`price_per_process_eur` 10.9, `certificate`.
+
 Тесты: `test_partners.test_stub_serves_both_kinds_of_profiles`, `test_partners.test_render_level_partner_shows_level_and_price_per_process`.
 
 ### NFR-SITE114 — деньги: центы, форматы RU и EN, центы — где они у владельца
@@ -5228,7 +5254,7 @@ Middle+ · 4 процесса со сложными интеграциями² |
 ### NFR-SITE118 — проверка в Chromium и снимки
 
 Требование: `python3 tools/pricing_check.py` (→ «PRICING OK»; главная — позиции, таблица уровней мышью и Пробелом, язык, «по смете»;
-лендинг — прежняя сетка), `--fit` (→ «FIT OK»), `python3 tools/entry_check.py` (→ «ENTRY OK»; адреса позиций, заявка «по смете», каталог
+лендинг — прежняя сетка; ред. 29.11, второй круг — лендинг на ценах v4, NFR-SITE122), `--fit` (→ «FIT OK»), `python3 tools/entry_check.py` (→ «ENTRY OK»; адреса позиций, заявка «по смете», каталог
 продукта с обоими видами профилей) и `python3 tools/partners_check.py` (→ «PARTNERS OK»; оба адреса страницы, снимки и руководство) — на
 1440×900 и 390×844, RU и EN; без ошибок в консоли и прокрутки вбок. Сайт тёмный: при светлой теме системы (`prefers-color-scheme: light`)
 страницы остаются тёмными (`color-scheme: dark`) — снимки делаются в обеих темах системы.
@@ -5249,5 +5275,146 @@ Middle+ · 4 процесса со сложными интеграциями² |
 только слайд «Цены», ответы FAQ о цене и внедрении, их английские строки и код цен; сайт партнёров — свои файлы в `partners/`; заявка в
 партнёры — прежняя форма и контракт продукта (поле ставки остаётся, пока продукт его принимает).
 
-Тесты: `test_site.test_legal_pages_are_built_from_the_generator`, `test_site.test_home_left_the_size_grid_and_the_landing_keeps_it`,
+Ред. 29.11, второй круг: на лендинге ИИ-стратегии меняется экран «Тарифы» (FR-SITE162), остальное на нём — прежнее; поле ставки
+прячется, когда продукт отдал каталог цен v4 (FR-SITE164).
+
+Тесты: `test_site.test_legal_pages_are_built_from_the_generator`, `test_site.test_home_and_the_landing_left_the_size_grid`,
 `test_site.test_spec_lists_the_v4_requirements_and_their_tests`.
+
+## Лендинг ИИ-стратегии на ценах v4 и каталог цен продукта (FR-SITE161…165, NFR-SITE121…122)
+
+Story (координатор 29.11, второй круг, дословно): «**`/ai-strategy/`.** Сейчас там цены v3 по размеру компании. Переведи на v4 из
+того же `partners/program.json`, чтобы цифры совпадали с главной. Структура и кнопки — как на главной. Остальное на странице не
+трогай.» — «**Подстройка под продукт.** Сайт читает `GET /api/pricing/catalog` по CORS. Если пришло `v: 4`: поле «Ставка, $ в час» в
+заявке прячется и не отправляется. Кнопки отправляют новые значения `pkg`: `interview`, `review`, `starter`, `platform`. Если ответа
+нет или он не v4 — всё как сейчас. Заглушка `tools/api_stub.py` отдаёт оба вида каталога, проверка — на обоих.» — «на кнопке
+«Подключить Нейроний — $100/мес →» текст прижат к левому краю, отступа слева нет. У соседних кнопок он есть. Нужен такой же внутренний
+отступ, как у них. Если текст не помещается — уменьши кегль по тому же правилу подгонки, что у цены. Проверь на 1440 и 390, RU и EN:
+английская строка длиннее.» — контракт продукта (andre-ai-strategy 73b9ff3) и «Сделай заглушку по этому виду и строй подстройку по
+нему» — FR-SITE165.
+
+Flow: посетитель открывает лендинг ИИ-стратегии → экран «Тарифы»: те же четыре позиции, суммы и слова, что на главной (из
+program.json) → «Цены по уровням» раскрывает таблицу, «Запросить смету» — письмо → кнопка позиции ведёт во вход продукта. Пока
+страница показывается, она спрашивает у продукта каталог цен: пришёл v4 — кнопки главной и лендинга шлют пакеты v4, а в заявке в
+партнёры поля ставки нет; ответа нет, сбой или прежний каталог — всё как было.
+
+| Файл | Что в нём |
+|---|---|
+| `tools/build_strategy.py`, `tools/strategy_copy.py` | экран «Тарифы» лендинга v4: позиции, таблица уровней, «по смете» (`POSITIONS`, `PRICE_PATH`, `PKG_V3`, `PKG_V4`, `entry_href`, `quote_href`); тексты `pr_v4` — слова главной, суммы — `{price}` из program.json |
+| `assets/strategy.js`, `assets/strategy.css` | лендинг: адреса кнопок, каталог продукта, таблица уровней, подгонка строк и надписей кнопок |
+| `index.html` | главная: каталог продукта (`readCatalog`, `PKG4`), надпись кнопки внутри отступов (`shrinkGo`) |
+| `partners/partners.js` | заявка в партнёры без ставки при каталоге v4 (`readCatalog`, `rateField`) |
+| `tools/api_stub.py` | каталог цен в обоих видах (`catalog_mode`, `catalog_v4`, `catalog_v3`, `stub.catalogs`), карточка с уровнем по контракту |
+| `tools/pricing_check.py`, `tools/entry_check.py` | проверки в Chromium и снимки |
+
+Редакции прежних требований (29.11, второй круг):
+- FR-SITE102, FR-SITE113…119, NFR-SITE105 — для лендинга сняты: экран «Тарифы» на ценах v4 (FR-SITE162); ползунка, периода, групп
+  размеров, «По запросу» и «Связаться» нет.
+- FR-SITE140…142 — на лендинге кнопки позиций, как на главной, без размера и периода; «по смете» — письмо (FR-SITE162).
+- FR-SITE152 («лендинг — на своей сетке»), NFR-SITE118 («лендинг — прежняя сетка»), NFR-SITE120 («лендинг ИИ-стратегии — прежний») —
+  лендинг на program.json (FR-SITE162); тест главной `test_home_left_the_size_grid_and_the_landing_keeps_it` стал
+  `test_home_and_the_landing_left_the_size_grid`.
+- FR-SITE155 — пакеты v4 на кнопках, когда продукт отдал каталог v4 (FR-SITE163); FR-SITE145 — ставка в заявке в партнёры — только без
+  каталога v4 (FR-SITE164); FR-SITE160 — карточка с уровнем — по контракту продукта (FR-SITE165).
+
+### FR-SITE161 — надпись кнопки позиции — внутри её отступов
+
+Требование:
+- У каждой кнопки позиции (главная — `#pkgs .t-go`, лендинг — `.pk-go`) надпись и стрелка стоят внутри внутренних отступов кнопки — тех
+  же, что у соседних кнопок; надпись не прижата к краю и не вылезает за него.
+- Не помещается («Подключить Нейроний — $100/мес →», по-английски «Connect Neuronium — $100/mo →» длиннее) — кегль надписи уменьшается
+  тем же правилом подгонки, что у цены (FR-SITE149): `кегль × (ширина − перебор − 1) / ширина`, не меньше 0,7 прежнего, до трёх
+  проходов; у надписи нет переходов (при уменьшении движения замер видел бы прежнюю раскладку).
+- Проверено на 1440×900 и 390×844, RU и EN (и 1280, 1024).
+
+Тесты: `test_site.test_position_button_label_fits_inside_its_padding`, `test_strategy.test_pricing_keys_and_phone_targets`; в
+Chromium — `tools/pricing_check.py` (кнопки внутри отступов) и `--fit`.
+
+### FR-SITE162 — лендинг ИИ-стратегии: цены v4, как на главной
+
+Требование:
+- Экран «Тарифы» `/ai-strategy/` и `/ai-strategy/ru/`: сверху — «ИИ-диагностика и первый процесс — бесплатно»; четыре позиции строками
+  — «ИИ-интервью» (€10 разово, «Подготовка 10 процессов»), «Экспертная проверка» (от €4,90 за процесс, «По уровню консультанта: Junior —
+  Chief» и «Цены по уровням»), «Нейроний» ($100 в месяц, «Платформа на 10 процессов»), «Стартовый пакет с Lead» (бейдж «Рекомендуем»,
+  €159 разово, «Интервью и базовая проверка 10 процессов»; выделен); у каждой — своя кнопка («Начать интервью — €10», «Заказать проверку
+  — от €4,90», «Подключить Нейроний — $100/мес», «Стартовый пакет — €159»; у стартового пакета — белая) и условие под ней («Первый процесс
+  из 10 — бесплатно», «Платите за принятый результат», «За каждый оплаченный месяц», «Доп. работа консультантов — отдельно»); ниже —
+  «Буткемп и сложные работы — по смете» и «Запросить смету». Английский — словами главной.
+- Суммы — из `partners/program.json` на языке страницы (формат NFR-SITE114), каждая — `data-pv`; слова позиций, таблицы уровней и «по
+  смете» — те же, что на главной (сверяет тест), сумм в текстах (`strategy_copy.pr_v4`) нет — только `{price}`.
+- «Цены по уровням» раскрывает таблицу восьми уровней поверх строк позиций («Уровень · За процесс · За 10» и строка о цене), строки не
+  меняют размер; «Свернуть» и Esc сворачивают (доступность — как NFR-SITE117).
+- Кнопка позиции — тот же вход в продукт, что на главной: `https://strategy.andre.technology/?pkg=<пакет продукта>&lang=<язык страницы>`
+  с промокодом и партнёром из ссылки партнёра (FR-SITE141), та же вкладка; «Запросить смету» — письмо на admin@andre.technology с темой
+  `Pricing: quote (bootcamp, custom work)` (как прежде «Связаться» лендинга).
+- Экран не листается внутри (FR-SITE41): на 1440×900 — без ужатия, на 390×844 весь экран ужимается целиком (`fitScreen`, ≈ 0,92), на
+  телефоне в горизонте позиции — четырьмя колонками. Остальное на странице — прежнее.
+
+Тесты: `test_strategy.test_pricing_is_one_block_with_strikethrough_comparison`,
+`test_strategy.test_landing_positions_follow_the_program_and_the_home_page`, `test_strategy.test_landing_buttons_lead_into_the_product`,
+`test_strategy.test_landing_levels_table_and_quote`, `test_strategy.test_pricing_buttons_all_say_start`,
+`test_strategy.test_render_landing_positions_carry_language_and_promo`, `test_site.test_home_and_the_landing_left_the_size_grid`; в
+Chromium — `tools/pricing_check.py`, `tools/entry_check.py`.
+
+### FR-SITE163 — каталог цен продукта v4 → пакеты v4 на кнопках
+
+Требование:
+- Главная и лендинг ИИ-стратегии спрашивают каталог цен продукта: `GET https://strategy.andre.technology/api/pricing/catalog` по CORS.
+- В ответе `v: 4` (договорённость; сервер продукта в 73b9ff3 писал `version: 4`, с da992a3 пишет оба — сайт понимает любой) — кнопки
+  позиций шлют пакеты v4: интервью → `interview`, проверка → `review`, Нейроний → `platform`, стартовый пакет → `starter`; остальное в
+  адресе — как прежде (язык, промокод, партнёр); смена языка пакеты не теряет.
+- Ответа нет, ошибка, не JSON, закрытый CORS, прежний каталог (без v4) — прежние пакеты (FR-SITE155: `strategy`, `transformation`,
+  `platform`, `transformation`).
+- Суммы на страницах — всегда из program.json: каталог меняет только адреса кнопок.
+- Карты позиция → пакет — одни: `PKG` и `PKG4` главной, `pkg3` и `pkg4` в `data-calc` лендинга (из `PKG_V3`, `PKG_V4` сборщика), сверяет
+  тест.
+
+Тесты: `test_site.test_home_reads_the_product_catalog`, `test_site.test_render_home_follows_the_product_catalog`,
+`test_site.test_each_position_has_its_own_button_into_the_product`, `test_strategy.test_landing_reads_the_product_catalog`,
+`test_strategy.test_render_landing_follows_the_product_catalog`.
+
+### FR-SITE164 — каталог v4 → в заявке в партнёры нет ставки
+
+Требование:
+- Страница партнёров спрашивает тот же каталог; пришёл v4 (`v: 4` или `version: 4`) — подпись «Ставка, $ в час» с полем в заявке в
+  партнёры прячется, поле не обязательно и не проверяется, `rate_usd` не уходит ни в продукт (JSON и форма с CV), ни в письмо FormSubmit
+  (уровень назначает Andre AI; продукт под `PRICING_V4` ставку не читает); `window.AndrePartners.v4 = true`.
+- Ответа нет, сбой, прежний каталог — поле на месте и обязательно, как прежде (FR-SITE145, $50–300).
+
+Тесты: `test_partners.test_application_drops_the_rate_under_catalog_v4`, `test_partners.test_render_application_follows_the_product_catalog`.
+
+### FR-SITE165 — заглушка продукта по контракту 73b9ff3
+
+Требование:
+- `tools/api_stub.py`, `GET /api/pricing/catalog` — `stub.catalog_mode`: `v3` (по умолчанию — продукт без `PRICING_V4`: прежний ответ без
+  v: 4), `v4` — вид договорённости `{v: 4, levels[{id, name, price_cents, price10_cents, payout10_cents, work, raises}], interview{cents:
+  1000, block: 10}, platform{cents: 10000, block: 10}, starter{cents: 15900, level: 'lead'}, ops_per_unit: 12, commission_bp: 1000}`
+  (числа — из program.json), `v4_product` — то же с `version: 4`, и сбои: `off` (404 — ручки нет), `error`, `badjson`, `slow`, `nocors`.
+  CORS — своим адресам, OPTIONS — 204. Запросы каталога записаны отдельно от запросов API партнёров (`stub.catalogs`: путь, Origin,
+  Cookie).
+- Карточка партнёра с уровнем — как у продукта под `PRICING_V4`: `level` (id `middle_plus`), `level_name`, `price_per_process_eur`,
+  `certificate` (Ника); без уровня — Лукас. Заявку в партнёры без `rate_usd` заглушка принимает.
+
+Тесты: `test_partners.test_stub_catalog_follows_the_product_contract`, `test_partners.test_stub_serves_both_kinds_of_profiles`,
+`test_partners.test_render_level_partner_shows_level_and_price_per_process`.
+
+### NFR-SITE121 — каталог продукта не ломает страницу и не уносит лишнего
+
+Требование: один GET без кук (`credentials: 'omit'`), `mode: 'cors'`, `Accept: application/json`; ждём не дольше 4 с (главная, лендинг) и
+3,5 с (партнёры) — `AbortController`; любой сбой (404, 500, не JSON, закрытый CORS, молчание) — страница как прежде, без исключений.
+Адрес продукта — одна строка (`PRODUCT_API` главной и партнёров, `data-calc.api` лендинга); подменяет её только скрипт страницы
+(`window.AIT_API` — стенд и тесты), не адрес страницы. Цены на страницах из каталога не берутся.
+
+Тесты: `test_site.test_home_reads_the_product_catalog`, `test_site.test_render_home_follows_the_product_catalog`,
+`test_strategy.test_landing_reads_the_product_catalog`, `test_strategy.test_render_landing_follows_the_product_catalog`,
+`test_partners.test_application_drops_the_rate_under_catalog_v4`, `test_partners.test_render_application_follows_the_product_catalog`.
+
+### NFR-SITE122 — проверка на обоих видах каталога
+
+Требование: `python3 tools/entry_check.py` (→ «ENTRY OK») проходит каждый вид каталога заглушки (`v4`, `v4_product`, `v3`, `off`, `error`)
+на 1440×900 и 390×844, RU и EN: адреса кнопок главной и лендинга, поле ставки в заявке в партнёры, снимок заявки при v4;
+`python3 tools/pricing_check.py` (→ «PRICING OK») — у лендинга те же позиции, суммы, слова и адреса, что у главной, таблица уровней
+мышью, Пробелом, Esc и крестиком, 44 px на телефоне, надписи кнопок внутри отступов, экран не срезается; `--fit` → «FIT OK».
+
+Тесты: `test_partners.test_stub_catalog_follows_the_product_contract`, `test_site.test_render_home_follows_the_product_catalog`,
+`test_strategy.test_render_landing_follows_the_product_catalog`; в Chromium — `tools/entry_check.py`, `tools/pricing_check.py`.

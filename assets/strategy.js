@@ -505,32 +505,14 @@
     });
   }
 
-  /* ---------- тарифы: размер команды → три пакета (FR-SITE113…119) ----------
-     Владелец 26.11: только доллары, «Месяц | Год» над размером команды, у «Года» — экономия −17% и зачёркнутая прежняя цена, цена
-     меняется на ходу при движении ползунка. Группы размеров (границы включены): 1–10, 11–100, 101–249, 250+ («По запросу»). Пакеты по
-     ценовой политике: стратегия = A разово; платформа = A + N за первый месяц, дальше N; трансформация = A + 3N + B (буткемп) за три
-     месяца, дальше N; год — 12 месяцев Нейрония по цене 10. Сетка, буткемп, деления и подписи — в разметке (data-calc собирает
-     tools/build_strategy.py), деньги — в центах. */
-  var calc = $('#calc'), CD = calc && JSON.parse(calc.getAttribute('data-calc')), calcSt = { period: 'month' }, calcReady = false;
-  function calcBand(n) {
-    for (var i = 0; i < CD.bands.length; i++) if (CD.bands[i].hi == null || n <= CD.bands[i].hi) return CD.bands[i];
-    return CD.bands[CD.bands.length - 1];
-  }
-  /* $1 257,14 / $1,257.14: разряды и центы — по языку страницы, целые — без центов (FR-SITE113) */
-  function calcMoney(c) {
-    var d = Math.floor(c / 100), r = c % 100;
-    return '$' + String(d).replace(/\B(?=(\d{3})+(?!\d))/g, CD.txt.sep) + (r ? CD.txt.dec + (r < 10 ? '0' : '') + r : '');
-  }
-  /* цена пакета в центах: now — в карточке, was — зачёркнутая (только «Год»: те же 12 месяцев помесячно), next — продление; у 250+ — null */
-  function calcPrice(key, b) {
-    if (b.a == null) return null;
-    if (key === 'strategy') return { now: b.a, was: null, next: null };
-    var y = calcSt.period === 'year', B = key === 'transformation' ? CD.boot : 0;
-    return { now: b.a + (y ? CD.yearPaid : key === 'platform' ? 1 : 3) * b.n + B, was: y ? b.a + 12 * b.n + B : null, next: y ? CD.yearPaid * b.n : b.n };
-  }
-  /* FR-SITE140, FR-SITE141: до 250 кнопка пакета ведёт прямо в продукт — адрес контракта входа (Andre AI, §1): пакет, размер, период и язык
-     страницы; продукт запоминает выбор и ведёт гостя во вход стратегии, а не в тест зрелости. Промокод и партнёр из адреса страницы (ссылка
-     партнёра) идут дальше — только латиница, цифры, «_» и «-», до 64 знаков, как на главной */
+  /* ---------- тарифы — цены v4 (FR-SITE162, FR-SITE163) ----------
+     Те же позиции и кнопки, что на главной: ИИ-интервью, экспертная проверка (таблица уровней), Нейроний, стартовый пакет с Lead, «по смете».
+     Суммы собраны из partners/program.json сборщиком (tools/build_strategy.py) на языке страницы; скрипт дописывает к адресам кнопок
+     промокод партнёра, ставит пакеты каталога v4, раскрывает таблицу уровней и ужимает длинные строки. */
+  var calc = $('#calc'), CD = calc && JSON.parse(calc.getAttribute('data-calc')), calcV4 = false;
+  /* FR-SITE140, FR-SITE141: кнопка позиции ведёт прямо в продукт — адрес контракта входа (Andre AI, §1): пакет и язык страницы; продукт
+     запоминает выбор и ведёт гостя во вход стратегии, а не в тест зрелости. Промокод и партнёр из адреса страницы (ссылка партнёра) идут
+     дальше — только латиница, цифры, «_» и «-», до 64 знаков, как на главной */
   var calcRef = (function () {
     var out = '';
     ['promo', 'partner'].forEach(function (k) {
@@ -540,49 +522,46 @@
     });
     return out;
   })();
-  function calcEntry(key, n) { return CD.entry + '?pkg=' + key + '&emp=' + n + '&period=' + calcSt.period + '&lang=' + lang + calcRef; }
-  function calcWord(n) {
-    var w = CD.txt.emp;
-    if (w.length === 2) return n === 1 ? w[0] : w[1];
-    var d = n % 10, h = n % 100;
-    return d === 1 && h !== 11 ? w[0] : (d >= 2 && d <= 4 && (h < 12 || h > 14) ? w[1] : w[2]);
-  }
-  /* FR-SITE116, NFR-SITE104: изменившееся число коротко «прокатывается» (240 мс), при prefers-reduced-motion — сразу */
-  function calcRoll(el, html) {
-    if (el.innerHTML === html) return;
-    el.innerHTML = html;
-    if (calcReady && html && !reduce && el.animate)
-      el.animate([{ opacity: 0, transform: 'translateY(0.35em)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
-  }
+  function calcEntry(key) { return CD.entry + '?pkg=' + (calcV4 ? CD.pkg4 : CD.pkg3)[key] + '&lang=' + lang + calcRef; }
   function renderCalc() {
-    var TX = CD.txt, rng = $('#calc-n', calc), i = +rng.value, n = CD.emp[i], more = n >= CD.emp[CD.emp.length - 1], b = calcBand(n),
-        y = calcSt.period === 'year';
-    rng.style.setProperty('--fill', (i / (CD.emp.length - 1) * 100).toFixed(2) + '%');
-    rng.setAttribute('aria-valuetext', n + (more ? '+ ' + TX.emp[TX.emp.length - 1] : ' ' + calcWord(n)) + ' (' + b.id + ')');
-    $('#calc-v', calc).textContent = n + (more ? '+' : '');
-    $$('.calc-bands li', calc).forEach(function (li, k) { li.classList.toggle('on', CD.bands[k] === b); });
-    $$('[data-period]', calc).forEach(function (bt) { bt.setAttribute('aria-pressed', bt.getAttribute('data-period') === calcSt.period ? 'true' : 'false'); });
-    $$('.pk', calc).forEach(function (pk) {
-      var key = pk.getAttribute('data-pkg'), p = calcPrice(key, b), go = $('.pk-go', pk),
-          pe = b.n == null ? 0 : Math.round((y ? CD.yearPaid * b.n / 12 : b.n) / n / 100);
-      pk.classList.toggle('ask', !p);
-      /* FR-SITE115: в «Год» — зачёркнутая прежняя цена, экранному диктору — «было $X» */
-      calcRoll($('.pk-was', pk), p && p.was ? '<span class="sr">' + TX.was + ' </span>' + calcMoney(p.was) : '');
-      calcRoll($('.pk-num', pk), p ? calcMoney(p.now) : TX.ask);
-      $('.pk-per', pk).textContent = !p ? '' : key === 'strategy' ? TX.per.strategy : y ? TX.per.year : TX.per[key];
-      /* продление — своей строкой; «≈ $X на сотрудника в месяц» меняется на каждом шаге ползунка (FR-SITE116) */
-      calcRoll($('.pk-ren', pk), p && p.next ? TX.next[calcSt.period].replace('{m}', calcMoney(p.next)) : '');
-      calcRoll($('.pk-emp', pk), p && p.next ? TX.emp_line.replace('{m}', calcMoney(pe * 100)) : '');
-      /* FR-SITE118, FR-SITE140: до 250 — «Начать» прямо в продукт с выбором; у 250+ — «Связаться» на почту, тема — тот же источник заявки,
-         что на главной */
-      go.innerHTML = (p ? TX.go : TX.contact) + ' <i class="fa-solid fa-arrow-right"></i>';
-      go.setAttribute('href', p ? calcEntry(key, n) : 'mailto:' + CD.mail + '?subject=' +
-        encodeURIComponent('Pricing: ' + n + (more ? '+' : '') + ' (' + b.id + ') / ' + calcSt.period + ' / ' + key));
-    });
-    calcReady = true;
+    $$('.pk-go', calc).forEach(function (a) { a.setAttribute('href', calcEntry(a.getAttribute('data-pick'))); });
     fitCalcPrice();
   }
-  /* Длинная цена не переносится и не распирает карточку — ужимается по ширине (NFR-SITE103). Скрытый экран (display: none) мерить
+  /* FR-SITE163, NFR-SITE121: каталог продукта — GET /api/pricing/catalog без кук, не дольше 4 с; пришло v: 4 (сервер продукта писал и
+     version: 4 — понимаем оба) — кнопки шлют пакеты v4
+     (interview, review, platform, starter); нет ответа, ошибка, не JSON, не v4 — всё как сейчас. Адрес продукта — data-calc.api; подменить
+     его может только скрипт страницы строкой window.AIT_API (стенд и тесты), из адреса страницы он не берётся */
+  var calcApi = (typeof window.AIT_API === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(window.AIT_API) ? window.AIT_API : (CD && CD.api) || '').replace(/\/+$/, '');
+  function calcCatalog() {
+    if (!calc || !calcApi || !window.fetch || location.protocol === 'file:') return;
+    var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);
+    var opt = { method: 'GET', mode: 'cors', credentials: 'omit', headers: { 'Accept': 'application/json' } };
+    if (ctl) opt.signal = ctl.signal;
+    fetch(calcApi + '/api/pricing/catalog', opt)
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { clearTimeout(t); if (j && (Number(j.v) === 4 || Number(j.version) === 4)) { calcV4 = true; renderCalc(); } }, function () { clearTimeout(t); });
+  }
+  /* FR-SITE154/162, NFR-SITE117: «Цены по уровням» раскрывает таблицу поверх строк позиций (aria-expanded), фокус — на «Свернуть», под
+     таблицей строки неактивны (inert); крестик и Esc сворачивают, фокус возвращается на кнопку; Пробел и Enter нажимают кнопку, а не
+     листают экраны */
+  var lvBtn = calc && $('.pk-lv', calc), lvPanel = calc && $('#pk-levels', calc);
+  function levels(open, focus) {
+    if (!lvBtn || !lvPanel) return;
+    var was = lvBtn.getAttribute('aria-expanded') === 'true';
+    lvBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    lvPanel.hidden = !open; lvPanel.parentNode.classList.toggle('lv-on', open);
+    $$(':scope > :not(.pk-levels)', lvPanel.parentNode).forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+    if (open && focus) { try { $('.pk-lv-x', lvPanel).focus({ preventScroll: true }); } catch (e) {} }
+    else if (!open && was && focus) { try { lvBtn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function keepKey(e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); }
+  if (lvBtn && lvPanel) {
+    lvBtn.addEventListener('click', function (e) { e.stopPropagation(); levels(lvBtn.getAttribute('aria-expanded') !== 'true', true); });
+    lvBtn.addEventListener('keydown', keepKey);
+    $('.pk-lv-x', lvPanel).addEventListener('click', function (e) { e.stopPropagation(); levels(false, true); });
+    lvPanel.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); levels(false, true); } else keepKey(e); });
+  }
+  /* Длинная строка не переносится и не распирает строку позиции — ужимается по ширине (NFR-SITE103). Скрытый экран (display: none) мерить
      нечем — поэтому ещё и в paint(), когда экран показан. */
   function fitLine(el) {
     el.style.fontSize = ''; el.style.minHeight = '';
@@ -593,20 +572,32 @@
       var fs = parseFloat(getComputedStyle(el).fontSize);
       el.style.fontSize = Math.max(fs * 0.6, fs * (el.scrollWidth - over - 1) / el.scrollWidth).toFixed(2) + 'px';
     }
-    /* высота строки прежняя — карточка не прыгает */
+    /* высота строки прежняя — строка позиции не прыгает */
     if (el.style.fontSize) el.style.minHeight = h + 'px';
+  }
+  /* FR-SITE161, FR-SITE162: надпись кнопки — внутри её отступов: длинная («Подключить Нейроний — $100/мес») ужимается тем же расчётом, мерится
+     по содержимому (центрированное переполнение уходит в обе стороны) */
+  function fitGo(a) {
+    var label = a.firstElementChild, icon = a.lastElementChild; if (!label) return;
+    label.style.fontSize = '';
+    for (var k = 0; k < 3; k++) {
+      var cs = getComputedStyle(a), room = a.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
+          w = label.offsetWidth, over = w + (icon && icon !== label ? icon.offsetWidth + (parseFloat(cs.columnGap) || 0) : 0) - room;
+      if (over <= 1) return;     /* ширины округлены до пикселя — перебор в 1 px не ужимаем */
+      var fs = parseFloat(getComputedStyle(label).fontSize);
+      label.style.fontSize = Math.max(fs * 0.7, fs * (w - over - 1) / w).toFixed(2) + 'px';
+    }
   }
   function fitCalcPrice() {
     if (!calc || !calc.clientWidth) return;
     $$('.pk-price, .pk-next, .pk-name', calc).forEach(fitLine);
+    $$('.pk-go', calc).forEach(fitGo);
   }
   if (calc) {
-    /* FR-SITE116: цена меняется во время перетаскивания — событие input, а не change */
-    $('#calc-n', calc).addEventListener('input', renderCalc);
-    $$('[data-period]', calc).forEach(function (b) { b.addEventListener('click', function () { calcSt.period = b.getAttribute('data-period'); renderCalc(); }); });
     window.addEventListener('resize', fitCalcPrice);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCalcPrice);
     renderCalc();
+    calcCatalog();
   }
 
   setPlaying(false);
