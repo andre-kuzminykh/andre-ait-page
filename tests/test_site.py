@@ -25,6 +25,8 @@ FR-SITE113…119, NFR-SITE103…105 — цены 26.11: только долла�
             бесплатно»; 250+ — «По запросу» и заявка. В браузере (RU и EN, компьютер и
             телефон, ползунок через границы групп, ошибки консоли, высота кнопок) это
             проверяет tools/pricing_check.py.
+FR-SITE151 — «ИИ-внедрение» с консультантом (FAQ, пакет, описания), цены без центов, у каждого пакета своя кнопка,
+            на телефоне аватар не закрывает карточки цен.
 FR-SITE149 (ред. NFR-SITE103) — подгонка цены детерминированная и с уменьшением движения: у того, что
             она ужимает и меряет, нет переходов; цена всегда внутри карточки (в браузере —
             tools/pricing_check.py --fit и test_render_price_fit_is_deterministic_and_inside_the_card).
@@ -280,10 +282,9 @@ def test_pricing_is_dollars_only():
     for gone in ('data-cur', 'id="cur"', "#cur", "curOf", "'rub'", "rub:", "state.cur", "Валюта", "Currency"):
         assert gone not in html, gone
     assert sec.count('<span class="cur">$</span>') == 3, "у каждого пакета — доллар"
-    assert ("function money(c, L) { var d = Math.floor(c / 100), r = c % 100;\n"
-            "    return '$' + String(d).replace(/\\B(?=(\\d{3})+(?!\\d))/g, L === 'en' ? ',' : '\\u00a0') + "
-            "(r ? (L === 'en' ? '.' : ',') + (r < 10 ? '0' : '') + r : ''); }") in js, \
-        "разряды: по-русски неразрывный пробел, по-английски запятая; центы — через запятую / точку, целые без центов"
+    assert ("function money(c, L) { var d = Math.floor((c + 50) / 100);\n"
+            "    return '$' + String(d).replace(/\\B(?=(\\d{3})+(?!\\d))/g, L === 'en' ? ',' : '\\u00a0'); }") in js, \
+        "FR-SITE151: разряды — по-русски неразрывный пробел, по-английски запятая; целые доллары, .50 и выше — вверх"
 
 
 def test_bands_and_packages_follow_the_pricing_policy():
@@ -307,11 +308,11 @@ def test_bands_and_packages_follow_the_pricing_policy():
     for gone in ("Соло", "Микро", "Малый", "Средний", "Крупный", "'Solo'", "Micro", "'Small'", "'Medium'", "'Large'",
                  "Тариф «", " plan · ", "TARIFF", "MENTOR", "2900", "$2 900", "$2,900"):
         assert gone not in html, gone
-    # период рядом с ценой и чек: стратегия разово, платформа за месяц или год, обучение (буткемп) разово
+    # период рядом с ценой и чек: стратегия разово, платформа за месяц или год, внедрение — «до 120 процессов»
     assert "per: { strategy: 'разово', platform: 'за 1-й месяц', transformation: 'за 3 месяца', year: 'за 1-й год' }" in js
     assert "per: { strategy: 'one-time', platform: 'first month', transformation: 'first 3 months', year: 'first year' }" in js
     assert ("var CC = { a: P.free, s: p ? money(b.a * 100, L) : P.ask2, p: p ? money((y ? YEAR_PAID : 1) * b.n * 100, L) + "
-            "(y ? P.yr : P.mo) : P.ask2,") in js and "t: p ? money(BOOT, L) : P.ask2 };" in js
+            "(y ? P.yr : P.mo) : P.ask2,") in js and "t: p ? P.upto : P.ask2 };" in js
 
 
 def test_band_bounds_are_inclusive():
@@ -562,7 +563,7 @@ def test_pricing_slide_never_scrolls_inside():
 def test_faq_prices_follow_the_new_grid():
     """FR-SITE114: ответы FAQ о цене не спорят с калькулятором — стратегия разово
     $100 / $500 / $1 000 по размеру, 250+ по запросу; платформа от $100 в месяц, год —
-    как 10 месяцев; обучение — три месяца, 12 занятий по часу, от $857 при $50/ч."""
+    как 10 месяцев; внедрение — от $7,14 за процесс при $50/ч, до 120 процессов в «ИИ-трансформации» (FR-SITE151)."""
     html = _html()
     for gone in ("$29", "2 900", "2,900", "$2,500", "249 000", "Подписка по тарифу", "subscription by plan", "50–249"):
         assert gone not in html, gone
@@ -571,8 +572,8 @@ def test_faq_prices_follow_the_new_grid():
     assert "'fa.s5': 'A one-time payment by company size: $100 for up to 10 employees, $500 for 11–100, $1,000 for 101–249, on request for 250+." in html
     assert '<p data-i18n="fa.o6">Подписка от $100 в месяц в зависимости от размера компании' in html
     assert "'fa.o6': 'A subscription from $100/month depending on company size" in html
-    assert '<p data-i18n="fa.t4">Внедрение — три месяца, 12 встреч по часу с консультантом: от $857 при ставке $50 в час.' in html
-    assert "'fa.t4': 'Implementation is three months, 12 one-hour sessions with a consultant: from $857 at $50/hour." in html
+    assert '<p data-i18n="fa.t4">От $7,14 за процесс при ставке консультанта $50 в час: 10 процессов — примерно один час работы консультанта. До 120 процессов входят в пакет «ИИ-трансформация».' in html
+    assert "'fa.t4': 'From $7.14 per process at the consultant’s $50/hour rate: 10 processes take about one hour of the consultant. Up to 120 processes are included in the AI Transformation package." in html
 
 
 def test_home_and_ai_strategy_page_share_the_grid():
@@ -850,6 +851,64 @@ def test_render_price_fit_is_deterministic_and_inside_the_card():
     assert not problems, "\n".join(problems[:12])
 
 
+def test_implementation_with_consultant_texts():
+    """FR-SITE151 (владелец 29.11): «ИИ-внедрение» — клиент проходит интервью, получает схемы, зовёт консультанта; он проверяет
+    схемы, загружает в Нейроний, запускает и передаёт работающими; 10 процессов ≈ час; платят за принятый результат; срок — неделя.
+    Тексты вкладки «Внедрение», описания для поиска и строка пакета говорят об этом, без «трёх месяцев» и «12 встреч»."""
+    html = open(os.path.join(_ROOT, "index.html"), encoding="utf-8").read()
+    for gone in ("три месяца с консультантом", "12 встреч", "12 one-hour", "Три месяца с консультантом", "Чему научится команда",
+                 "Можно ли учиться самостоятельно", "with a mentor"):
+        assert gone not in html, gone
+    for now in ("Позвать консультанта", "Срок — одна неделя.", "Только за принятый результат.", "The deadline is one week.",
+                "Only for the accepted result.", "Что делает консультант?", "What does the consultant do?",
+                "upto: 'до 120 процессов'", "upto: '≤120 proc.'", "Внедряем <span class=\"go\">ИИ</span>"):
+        assert now in html, now
+    assert "t: p ? P.upto : P.ask2" in html, "строка внедрения в чеке — объём; цена пакета считается прежней BOOT"
+
+
+def test_prices_are_whole_dollars_and_packages_have_own_buttons():
+    """FR-SITE151: деньги округляются до доллара вверх от .5 (центы — только в оплате продукта); три кнопки пакетов называются
+    по-разному, а адреса и параметры прежние."""
+    html, js = _html(), _calc_js()
+    assert "Math.floor((c + 50) / 100)" in js and "r % 100" not in js
+    sec = _pricing()
+    labels = re.findall(r'<span data-i18n="s8\.c\.(\w+)">([^<]+)</span>', sec)
+    assert labels == [("strategy", "Купить ИИ-стратегию"), ("platform", "Подключить ИИ-платформу"),
+                      ("transformation", "Начать ИИ-трансформацию")], labels
+    for en in ("'s8.c.strategy': 'Buy AI Strategy'", "'s8.c.platform': 'Connect AI Platform'",
+               "'s8.c.transformation': 'Start AI Transformation'"):
+        assert en in html, en
+    for k in ("strategy", "platform", "transformation"):
+        assert 'href="https://strategy.andre.technology/?pkg=%s&amp;emp=5&amp;period=month&amp;lang=ru" data-pick="%s"' % (k, k) in sec
+
+
+def test_avatar_is_collapsed_over_pricing_on_phone():
+    """FR-SITE151: на телефоне, пока на экране цены, круг с аватаром свёрнут и не закрывает карточки; «Написать» остаётся."""
+    html = open(os.path.join(_ROOT, "index.html"), encoding="utf-8").read()
+    assert "classList.toggle('on-pricing', id === 'pricing')" in html
+    assert re.search(r"@media \(max-width: 767px\) \{ html\.on-pricing #head, html\.on-pricing #ring, html\.on-pricing #tip, html\.on-pricing #bcap \{ opacity: 0 !important;", html)
+    assert "on-pricing .msg-btn" not in html
+
+
+def test_render_phone_avatar_does_not_cover_price_cards():
+    """FR-SITE151 в Chromium (390×844, RU и EN): на слайде цен аватар прозрачен, на других слайдах виден; цены без центов."""
+    E, st = _stand()
+    for lang in ("ru", "en"):
+        ctx, pg = st.page((390, 844), lang, touch=True)
+        pg.goto(st.base + "/index.html?lang=" + lang + "#pricing")
+        pg.wait_for_function("document.querySelector('#pricing').classList.contains('on')")
+        pg.wait_for_timeout(600)
+        assert pg.evaluate("getComputedStyle(document.querySelector('#head')).opacity") == "0"
+        assert pg.evaluate("getComputedStyle(document.querySelector('#msg-btn')).opacity") == "1"
+        txt = pg.inner_text('#pkgs')
+        assert not re.search(r"[.,]\d\d\b", txt), txt
+        pg.evaluate("location.hash = '#faq'")
+        pg.wait_for_function("document.querySelector('#faq').classList.contains('on')")
+        pg.wait_for_timeout(600)
+        assert pg.evaluate("getComputedStyle(document.querySelector('#head')).opacity") == "1"
+        ctx.close()
+
+
 if __name__ == "__main__":
     n = skipped = 0
     for name, fn in sorted(globals().items(), key=lambda kv: (kv[0].startswith("test_render"), kv[0])):
@@ -876,6 +935,6 @@ def test_implementation_not_training():
         assert gone not in html, gone
     for now in ('data-i18n="sv.t">ИИ-внедрение', 'data-i18n="nav.training">Внедрение<', 'data-i18n="f.l5">ИИ-внедрение<',
                 "'sv.t': 'AI Implementation'", "'nav.training': 'Implementation'", "'f.l5': 'AI Implementation'",
-                'data-i18n="fq.t4">Сколько стоит внедрение?', "3 месяца ИИ-внедрения в команде с ментором"):
+                'data-i18n="fq.t4">Сколько стоит внедрение?', "ИИ-внедрение с консультантом за неделю"):
         assert now in html, now
     assert html.count('data-go="training"') >= 3            # якорь раздела прежний — ссылки не ломаются

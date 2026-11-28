@@ -65,7 +65,7 @@ def norm(s):
     return re.sub(r"\s+", "", (s or "").replace(u"‑", "-"))
 
 
-def expected(lang, n, period):
+def expected(lang, n, period, whole=False):
     """Что должна показать каждая карточка (ценовая политика §2–§3 и тексты лендинга)."""
     c, band = COPY[lang], B.band_of(n)
     sep, dec = c["sep"], c["dec"]
@@ -75,7 +75,8 @@ def expected(lang, n, period):
         if p is None:
             out[k] = {"now": c["ask"], "per": "", "was": "", "next": "", "emp": ""}
             continue
-        m = lambda v: B.money(v, sep, dec)  # noqa: E731
+        # FR-SITE151: главная показывает целые доллары (вверх от .5), лендинг ИИ-стратегии — с центами
+        m = (lambda v: B.money((v + 50) // 100 * 100, sep, dec)) if whole else (lambda v: B.money(v, sep, dec))  # noqa: E731
         out[k] = {
             "now": m(p["now"]),
             "per": c["per"]["strategy"] if k == "strategy" else c["per"]["year" if period == "year" else k],
@@ -210,7 +211,7 @@ class Check:
 
     def compare(self, tag, s, lang, n, period, landing):
         """Карточки против ценовой политики: цена, период, зачёркнутая, продление, «на сотрудника», кнопка, строка под ней."""
-        e, more = expected(lang, n, period), n >= B.EMP_STOPS[-1]
+        e, more = expected(lang, n, period, whole=not landing), n >= B.EMP_STOPS[-1]
         state = "%d %s" % (n, period)
         if s["emp"] != "%d%s" % (n, "+" if more else ""):
             self.bad("%s (%s): у ползунка %r" % (tag, state, s["emp"]))
