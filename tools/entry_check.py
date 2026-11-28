@@ -126,8 +126,8 @@ def home_links(pg):
 
 def home_cards(pg):
     """{позиция: {price — строка цены, go — надпись кнопки}} карточек главной (пробелы — обычные)."""
-    return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#pkgs .tier')].map(c => [c.dataset.pkg, "
-                       "{ price: c.querySelector('.pr-row').innerText.replace(/\\s+/g, ' ').trim(), go: c.querySelector('.t-go').innerText.replace(/\\s+/g, ' ').trim() }]))")
+    return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#pkgs .tier, #pkgs .t-st')].map(c => [c.dataset.pkg || 'starter', "
+                       "{ price: (c.querySelector('.pr-row') || c.querySelector('.t-go')).innerText.replace(/\\s+/g, ' ').trim(), go: c.querySelector('.t-go').innerText.replace(/\\s+/g, ' ').trim() }]))")
 
 
 # ── лендинг ИИ-стратегии: экран «Тарифы» ─────────────────────────────────

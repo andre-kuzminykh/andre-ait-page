@@ -351,29 +351,46 @@ def position_html(t, key, prog, lang):
         tv = ' data-tv="price"'
         add = pos["add"].replace("{unit}", '<span data-pv="team.tiers.%s.per_unit" data-tv="pu">%s</span>' % (
             d["id"], BP.money(d["per_unit"], lang)))
-        chips = "".join('<button type="button" class="chip" data-emp="%d" aria-pressed="%s">%d</button>' % (
-            x["employees"], "true" if x is d else "false", x["employees"]) for x in prog["team"]["tiers"])
-        last = prog["team"]["tiers"][-1]["employees"]
-        wf = ('\n            <div class="pk-wf" role="group" aria-labelledby="wf-q"><p class="wf-q" id="wf-q">{q}</p><div class="wf-chips" id="team-chips">'
-              '{chips}<a class="chip chip-more" href="{more}" data-more rel="noopener">{more_t}</a></div>'
-              '<div class="wf-nav"><button type="button" class="wf-step" data-step="-1" aria-label="{less}">−</button><b id="wf-n" aria-live="polite">{n}</b>'
-              '<button type="button" class="wf-step" data-step="1" aria-label="{more_a}">+</button></div><p class="wf-hint">{hint}</p></div>').format(
-            q=c["wf"]["q"], chips=chips, more=html.escape(more_href(last), quote=True),
-            more_t=c["wf"]["more"].replace("{n}", '<span data-tv="max">%d</span>' % last), hint=c["wf"]["hint"],
-            less=c["wf"]["less"], more_a=c["wf"]["plus"], n=d["employees"])
-        foot = pos["foot"].replace("{topup}", '<span data-pv="team.topup.price" data-tv="topup">%s</span>' % BP.money(prog["team"]["topup"]["price"], lang))
     return """
           <article class="pk{hot}" data-pkg="{key}">
             <p class="pk-name">{name}{badge}</p>
             <p class="pk-price">{pre}<b class="pk-num" data-pv="{path}"{tv}>{num}</b> <span class="pk-per">{per}</span></p>
             <p class="pk-next"><span class="pk-ren">{add}</span></p>{wf}
             <a class="btn {btn} btn-sm pk-go" href="{href}" data-pick="{key}" rel="noopener"><span>{go}</span> <i class="fa-solid fa-arrow-right"></i></a>
-            <p class="pk-free"><span>{foot}</span>{lv}</p>
+            <p class="pk-free"><span>{foot}</span>{lv}</p>{st}
           </article>""".format(
         hot=" hot" if hot else "", key=key, name=pos["name"], badge=(' <em class="pk-badge">%s</em>' % c["rec"]) if hot else "",
         pre=pre, path=PRICE_PATH[key], tv=tv, num=num, per=pos["per"], add=add, lv=lv, wf=wf, btn="btn-primary" if hot else "btn-ghost",
         href=html.escape(entry_href(key, lang), quote=True),
-        go=pos["go"].replace("{price}", '<span data-tv="price">%s</span>' % num if key == "neuronium" else num), foot=foot)
+        go=pos["go"].replace("{price}", '<span data-tv="price">%s</span>' % num if key == "neuronium" else num), foot=foot,
+        st=starter_html(t, prog, lang) if key == "review" else "")
+
+
+def starter_html(t, prog, lang):
+    """Стартовый пакет с Lead — строкой внутри «Консультант внедряет» (координатор 29.11, как в продукте): «Рекомендуем», название, кнопка."""
+    c = t["pr_v4"]
+    pos, num = c["pos"]["starter"], BP.money(prog["starter"]["price"], lang)
+    return """
+            <div class="pk-st"><p class="pk-st-h"><em class="pk-badge">{rec}</em> <b>{name}</b></p><a class="btn btn-primary btn-sm pk-go" href="{href}" data-pick="starter" rel="noopener"><span>{go}</span> <i class="fa-solid fa-arrow-right"></i></a></div>""".format(
+        rec=c["rec"], name=pos["name"], href=html.escape(entry_href("starter", lang), quote=True), go=pos["go"].replace("{price}", num))
+
+
+def workforce_html(t, prog, lang):
+    """FR-SITE166 (координатор 29.11): одна широкая строка выбора рабочих сил под строками позиций — вопрос, чипы ступеней и «больше N»,
+    «− N +» по шагам, живая цена «от», подсказка и докупка."""
+    c, d = t["pr_v4"], team_default(prog)
+    chips = "".join('<button type="button" class="chip" data-emp="%d" aria-pressed="%s">%d</button>' % (
+        x["employees"], "true" if x is d else "false", x["employees"]) for x in prog["team"]["tiers"])
+    last = prog["team"]["tiers"][-1]["employees"]
+    return """
+        <div class="calc-wf" role="group" aria-labelledby="wf-q">
+          <div class="wf-line"><p class="wf-q" id="wf-q">{q}</p><div class="wf-chips" id="team-chips">{chips}<a class="chip chip-more" href="{more}" data-more rel="noopener">{more_t}</a></div><div class="wf-nav"><button type="button" class="wf-step" data-step="-1" aria-label="{less}">−</button><b id="wf-n" aria-live="polite">{n}</b><button type="button" class="wf-step" data-step="1" aria-label="{more_a}">+</button></div><p class="wf-price">{frm} <b data-pv="team.tiers.{id}.price" data-tv="price">{price}</b> {per}</p></div>
+          <div class="wf-line2"><p class="wf-hint">{hint}</p><p class="wf-top">{top}</p></div>
+        </div>""".format(
+        q=c["wf"]["q"], chips=chips, more=html.escape(more_href(last), quote=True), more_t=c["wf"]["more"].replace("{n}", '<span data-tv="max">%d</span>' % last),
+        less=c["wf"]["less"], more_a=c["wf"]["plus"], n=d["employees"], frm=c["from"], id=d["id"], price=BP.money(d["price"], lang),
+        per=c["pos"]["neuronium"]["per"], hint=c["wf"]["hint"],
+        top=c["wf"]["top"].replace("{topup}", '<span data-pv="team.topup.price" data-tv="topup">%s</span>' % BP.money(prog["team"]["topup"]["price"], lang)))
 
 
 def more_href(last):
@@ -406,14 +423,15 @@ def calc(t, lang):
     data = {"entry": PRODUCT_ENTRY, "api": PRODUCT_API, "pkg3": PKG_V3, "pkg4": PKG_V4, "team": team, "mail": CONTACT_MAIL}
     return """
       <div class="calc" id="calc" data-calc="{data}">
-        <p class="calc-need">{need}</p>
         <p class="calc-gift"><i class="fa-solid fa-gift"></i> {gift}</p>
+        <h3 class="calc-need">{need}</h3>
         <div class="pks">{pkgs}{levels}
-        </div>
+        </div>{wf}
         <p class="calc-quote"><span>{quote}</span> <a class="calc-quote-go" href="{qhref}" rel="noopener">{quote_go} <i class="fa-solid fa-arrow-right"></i></a></p>
       </div>""".format(
         data=html.escape(json.dumps(data, ensure_ascii=False, separators=(",", ":")), quote=True), gift=c["gift"], need=c["need"],
-        pkgs="".join(position_html(t, k, prog, lang) for k in POSITIONS), levels=levels_html(t, prog, lang),
+        pkgs="".join(position_html(t, k, prog, lang) for k in POSITIONS if k != "starter"), levels=levels_html(t, prog, lang),
+        wf=workforce_html(t, prog, lang),
         quote=c["quote"], qhref=html.escape(quote_href(), quote=True), quote_go=c["quote_go"])
 
 

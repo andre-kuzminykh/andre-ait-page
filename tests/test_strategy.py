@@ -553,7 +553,7 @@ def test_landing_positions_follow_the_program_and_the_home_page():
     # FR-SITE167 (владелец 29.11, ред. 2–5): ИИ-стратегия с Andre AI, консультант внедряет, Нейроний Workforce — слова главной
     home_keys = {"interview": ("p5.s", "s8.once", "s8.add.i", "s8.go.interview", "s8.first"),
                  "review": ("p5.r", "s8.per.p", "s8.add.r", "s8.go.review", "s8.paid"),
-                 "neuronium": ("p5.n", "s8.per.m", None, "s8.go.neuronium", "s8.topup"),
+                 "neuronium": ("p5.n", "s8.per.m", None, "s8.go.neuronium", "s8.month1"),
                  "starter": ("p4.s", "s8.once", "s8.add.s", "s8.go.starter", "s8.extra")}
     assert B.POSITIONS == ("interview", "review", "neuronium", "starter") and B.PRICE_PATH == paths
     home_raw = _raw("index.html")
@@ -561,7 +561,11 @@ def test_landing_positions_follow_the_program_and_the_home_page():
     for lang, raw in (("en", _raw("ai-strategy/index.html")), ("ru", _raw("ai-strategy/ru/index.html"))):
         sec, home = _pricing_sec(raw), _home_words(lang)
         rows = re.findall(r'<article class="pk( hot)?" data-pkg="(\w+)">(.*?)</article>', sec, re.S)
-        assert [(h, k) for h, k, _ in rows] == [("", "interview"), ("", "review"), ("", "neuronium"), (" hot", "starter")], lang
+        assert [(h, k) for h, k, _ in rows] == [("", "interview"), ("", "review"), ("", "neuronium")], lang   # стартовый — строкой в проверке
+        st = re.search(r'<div class="pk-st"><p class="pk-st-h"><em class="pk-badge">(.*?)</em> <b>(.*?)</b></p><a class="btn btn-primary btn-sm pk-go" '
+                       r'href="[^"]+" data-pick="starter" rel="noopener"><span>(.*?)</span>', sec)
+        assert st and (_strip(st.group(1)), _strip(st.group(2)), _strip(st.group(3))) == (home("rec"), home("p4.s"), home("s8.go.starter")), lang
+        assert _strip(re.search(r'<p class="wf-top">(.*?)</p>', sec).group(1)) == home("s8.topup"), lang
         for _h, key, body in rows:
             text = lambda cls: _strip(re.search(r'class="%s"[^>]*>(.*?)</(?:p|span|b)>' % cls, body, re.S).group(1))  # noqa: E731
             money = BP.money(BP.resolve(prog, paths[key]), lang)
@@ -622,7 +626,8 @@ def test_landing_buttons_lead_into_the_product():
     assert B.entry_href("review", "en", True, 300) == "https://strategy.andre.technology/?pkg=review&employees=300&lang=en"
     for lang, raw in (("en", _raw("ai-strategy/index.html")), ("ru", _raw("ai-strategy/ru/index.html"))):
         hrefs = re.findall(r'class="btn btn-[a-z]+ btn-sm pk-go" href="([^"]+)" data-pick="(\w+)"', raw)
-        assert hrefs == [(B.entry_href(k, lang).replace("&", "&amp;"), k) for k in B.POSITIONS], (lang, hrefs)
+        order = ("interview", "review", "starter", "neuronium")     # стартовый пакет — строкой внутри «Консультант внедряет»
+        assert hrefs == [(B.entry_href(k, lang).replace("&", "&amp;"), k) for k in order], (lang, hrefs)
         data = _calc_data(raw)
         prog = B.BP.load_program()
         team = {"tiers": [{"employees": x["employees"], "price": x["price"]["usd"], "pu": x["per_unit"]["usd"]} for x in prog["team"]["tiers"]],
@@ -690,7 +695,7 @@ def test_pricing_keys_and_phone_targets():
     js, css = _read("assets/strategy.js"), _read("assets/strategy.css")
     assert "if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')) return;" in js
     assert "fitHeadings(screens[cur]);\n    fitCalcPrice();\n    fitScreen(screens[cur]);" in js
-    assert "$$('.pk-price, .pk-next, .pk-name', calc).forEach(fitLine);" in js and "$$('.pk-go', calc).forEach(fitGo);" in js
+    assert "$$('.pk-price, .pk-next, .pk-name, .pk-free, .calc-gift', calc).forEach(fitLine);" in js and "$$('.pk-go', calc).forEach(fitGo);" in js
     assert "if (el.style.fontSize) el.style.minHeight = h + 'px';" in js
     assert ".pk-go > span, .pk-go > span * { transition: none !important; }" in css
     assert ".calc-quote-go { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px;" in css
@@ -735,7 +740,7 @@ def test_cta_targets_the_product():
         hrefs = re.findall(r'class="btn btn-[a-z]+[^"]*" href="([^"]+)"', html)
         assert hrefs, lang + ": на странице должны быть кнопки"
         pk = re.findall(r'class="btn btn-[a-z]+ btn-sm pk-go" href="([^"]+)"', html)
-        assert pk == [B.entry_href(k, lang).replace("&", "&amp;") for k in B.POSITIONS], \
+        assert pk == [B.entry_href(k, lang).replace("&", "&amp;") for k in ("interview", "review", "starter", "neuronium")], \
             lang + ": кнопки четырёх позиций — вход в продукт с выбором"
         for h in hrefs:
             if h in pk:

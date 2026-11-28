@@ -3,7 +3,8 @@
 
 Строковые тесты (tests/test_site.py, tests/test_strategy.py) видят разметку и код, но не то, что получается в браузере. Здесь
 это меряется по факту — компьютер и телефон, по-русски и по-английски; в консоли нет ошибок, страница не уезжает вбок, слайд
-(экран) не листается внутри и не срезается.
+(экран) не листается внутри и не срезается; на телефоне (уже 768 px) слайд цен главной и экран тарифов лендинга листаются внутри —
+текст не мельче 12 px (координатор 29.11).
 
 Главная — цены v4 (владелец 29.11), числа — из partners/program.json:
   * три позиции и стартовый пакет: в строке цены и на кнопке — сумма из program.json на языке страницы («€4,90» / «€4.90»),
@@ -72,9 +73,11 @@ MAIN = r"""() => {
   return {
     side: side(fr), frameOver: fr.scrollHeight - fr.clientHeight, on: sl.classList.contains('on'),
     scale: ((window.__cv && window.__cv.k) || 1) * (parseFloat(sl.querySelector('.frame > .inner').style.zoom) || 1),
-    cards: [...sl.querySelectorAll('.tier')].map(c => ({ key: c.getAttribute('data-pkg'), price: c.querySelector('.pr-row').innerText.replace(/\s+/g, ' ').trim(),
+    // стартовый пакет — строкой внутри «Консультант внедряет» (координатор 29.11): своя «карточка» проверки — .t-st
+    cards: [...sl.querySelectorAll('.tier, .t-st')].map(c => ({ key: c.getAttribute('data-pkg') || 'starter',
+      price: (c.querySelector('.pr-row') || c.querySelector('.t-go')).innerText.replace(/\s+/g, ' ').trim(),
       go: c.querySelector('.t-go').innerText.replace(/\s+/g, ' ').trim(), href: c.querySelector('.t-go').getAttribute('href'),
-      foot: ((c.querySelector('.t-foot') || {}).textContent || '').trim(), size: box(c) })),
+      foot: ((c.querySelector('.t-foot') || c.querySelector('.t-st-h') || {}).textContent || '').trim(), size: box(c) })),
     quote: [q.getAttribute('href'), q.getAttribute('aria-haspopup'), q.innerText.trim()],
     text: sl.innerText,
     over: [...sl.querySelectorAll('.pr-row, .t-add, .t-inc button')].filter(e => vis(e) && e.scrollWidth > e.clientWidth + 1).length,
@@ -140,7 +143,7 @@ def levels_check(pg, lang, phone, sel=MAIN_LV):
             problems.append("таблица уровней не помещается в карточку (fits=%s inside=%s over=%s)" % (s["fits"], s["inside"], s["tableOver"]))
         if any(abs(a - c) > 1 or abs(b - d) > 1 for (a, b), (c, d) in zip(s["sizes"], before["sizes"])):
             problems.append("карточки поменяли размер: %s → %s" % (before["sizes"], s["sizes"]))
-        if s["frameOver"] > 0:
+        if s["frameOver"] > 0 and not phone:   # координатор 29.11: на телефоне текст не мельче 12 px — слайд листается внутри, а не ужимается
             problems.append("слайд листается внутри на %dpx" % s["frameOver"])
         if not pg.evaluate(sel["on"]):
             problems.append("раскрытие таблицы (%s) перелистнуло слайд" % how)
@@ -167,9 +170,11 @@ STRAT = r"""() => {
   const q = sc.querySelector('.calc-quote-go');
   return {
     side: side(sc), scale: parseFloat(w.style.zoom) || 1, clipped: wb.top < s.top - 1 || wb.bottom > s.bottom + 1, on: sc.classList.contains('active'),
-    cards: [...sc.querySelectorAll('.pk')].map(c => ({ key: c.getAttribute('data-pkg'), price: c.querySelector('.pk-price').innerText.replace(/\s+/g, ' ').trim(),
+    scrolls: getComputedStyle(sc).overflowY === 'auto' && sc.scrollHeight > sc.clientHeight,
+    cards: [...sc.querySelectorAll('.pk, .pk-st')].map(c => ({ key: c.getAttribute('data-pkg') || 'starter',
+      price: (c.querySelector('.pk-price') || c.querySelector('.pk-go')).innerText.replace(/\s+/g, ' ').trim(),
       go: c.querySelector('.pk-go').innerText.replace(/\s+/g, ' ').trim(), href: c.querySelector('.pk-go').getAttribute('href'),
-      foot: c.querySelector('.pk-free').textContent.trim(), size: box(c) })),
+      foot: (c.querySelector('.pk-free') || c.querySelector('.pk-st-h')).textContent.trim(), size: box(c) })),
     quote: [q.getAttribute('href'), q.getAttribute('aria-haspopup'), q.innerText.trim()],
     text: sc.innerText,
     over: [...sc.querySelectorAll('.pk-price, .pk-next, .pk-name, .pk-free, .calc-gift')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
@@ -235,8 +240,8 @@ class Check:
     def compare_home(self, tag, s, lang, quote=None):
         """Позиции против program.json: сумма в строке цены и на кнопке, вход в продукт, строка под кнопкой, «по смете»."""
         want = home_expected(lang)
-        keys = [c["key"] for c in s["cards"]]
-        if keys != list(EC.HOME_POSITIONS):
+        keys = sorted(c["key"] for c in s["cards"])
+        if keys != sorted(EC.HOME_POSITIONS):
             self.bad("%s: позиции %s, а не %s" % (tag, keys, list(EC.HOME_POSITIONS)))
         for card in s["cards"]:
             m = want.get(card["key"])
@@ -269,7 +274,7 @@ class Check:
         self.compare_home(tag, s0, lang)
         if not s0["on"]:
             self.bad("%s: слайд цен не открылся" % tag)
-        if s0["frameOver"] > 0:
+        if s0["frameOver"] > 0 and w >= 768:   # телефон: слайд листается внутри (текст не мельче 12 px)
             self.bad("%s: слайд листается внутри на %dpx" % (tag, s0["frameOver"]))
         # FR-SITE154: «Цены по уровням» — мышью и с клавиатуры, Esc и крестик
         for p in levels_check(pg, lang, w < PHONE_W):
@@ -317,7 +322,7 @@ class Check:
         s0 = pg.evaluate(STRAT)
         self.shot(pg, "strategy-%s-%dx%d-1-positions" % (lang, w, h))
         self.compare_home(tag, s0, lang, quote=[B.quote_href(), None])
-        if s0["clipped"]:
+        if s0["clipped"] and not s0["scrolls"]:   # экран тарифов не ужимается — выше окна листается внутри (координатор 29.11)
             self.bad("%s: экран срезает содержимое" % tag)
         for p in levels_check(pg, lang, w < PHONE_W, LAND_LV):
             self.bad("%s: %s" % (tag, p))
@@ -381,7 +386,7 @@ def fit_page(pg, base, lang, net=False):
             if s["over"] or s["spill"]:
                 problems.append("%s: за край карточки: %s %s (%s)" % (tag, s["over"], s["spill"], s["state"]))
                 break
-        if first["scroll"] > 1:
+        if first["scroll"] > 1 and pg.viewport_size["width"] >= 768:   # телефон: листается внутри (текст не мельче 12 px)
             problems.append("%s: слайд листается внутри на %dpx" % (tag, first["scroll"]))
     probe("%s после загрузки шрифтов" % lang)
     pg.click("#pkgs .lv-open")            # таблица уровней поверх карточки — подгонка та же

@@ -191,6 +191,7 @@
     var first = kids[0], last = kids[kids.length - 1];
     var h = last.offsetTop + last.offsetHeight + parseFloat(getComputedStyle(last).marginBottom)
           - first.offsetTop + parseFloat(getComputedStyle(first).marginTop);
+    if (s.id === 'pricing') return;      /* координатор 29.11: тарифы не ужимаются (текст не мельче 12 px) — экран листается внутри */
     if (h > room + 1) w.style.zoom = (room / h * 0.99).toFixed(4);
   }
   window.addEventListener('resize', function () { fitScreen(screens[cur]); });
@@ -647,34 +648,39 @@
   }
   /* Длинная строка не переносится и не распирает строку позиции — ужимается по ширине (NFR-SITE103). Скрытый экран (display: none) мерить
      нечем — поэтому ещё и в paint(), когда экран показан. */
+  /* координатор 29.11: строки ужимаются не мельче 12,6 px (телефон — 12); не влезло и так — переносятся (fit-wrap) */
+  function fitFloor() { return window.innerWidth < 768 ? 12 : 12.6; }
   function fitLine(el) {
-    el.style.fontSize = ''; el.style.minHeight = '';
+    el.style.fontSize = ''; el.style.minHeight = ''; el.classList.remove('fit-wrap');
     var h = el.offsetHeight;
     for (var k = 0; k < 3; k++) {
       var over = el.scrollWidth - el.clientWidth;
       if (over <= 0) break;
-      var fs = parseFloat(getComputedStyle(el).fontSize);
-      el.style.fontSize = Math.max(fs * 0.6, fs * (el.scrollWidth - over - 1) / el.scrollWidth).toFixed(2) + 'px';
+      var fs = parseFloat(getComputedStyle(el).fontSize), f = Math.max(fs * 0.6, fs * (el.scrollWidth - over - 1) / el.scrollWidth);
+      if (f < fitFloor()) { el.style.fontSize = Math.min(fs, fitFloor()) + 'px'; el.classList.add('fit-wrap'); return; }
+      el.style.fontSize = f.toFixed(2) + 'px';
     }
     /* высота строки прежняя — строка позиции не прыгает */
     if (el.style.fontSize) el.style.minHeight = h + 'px';
   }
+
   /* FR-SITE161, FR-SITE162: надпись кнопки — внутри её отступов: длинная («Подключить Нейроний — $100/мес») ужимается тем же расчётом, мерится
      по содержимому (центрированное переполнение уходит в обе стороны) */
   function fitGo(a) {
     var label = a.firstElementChild, icon = a.lastElementChild; if (!label) return;
-    label.style.fontSize = '';
+    label.style.fontSize = ''; a.classList.remove('fit-wrap');
     for (var k = 0; k < 3; k++) {
       var cs = getComputedStyle(a), room = a.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight),
           w = Math.max(label.offsetWidth, label.scrollWidth), over = w + (icon && icon !== label ? icon.offsetWidth + (parseFloat(cs.columnGap) || 0) : 0) - room;
       if (over <= 1) return;     /* ширины округлены до пикселя — перебор в 1 px не ужимаем */
-      var fs = parseFloat(getComputedStyle(label).fontSize);
-      label.style.fontSize = Math.max(fs * 0.7, fs * (w - over - 1) / w).toFixed(2) + 'px';
+      var fs = parseFloat(getComputedStyle(label).fontSize), f = Math.max(fs * 0.7, fs * (w - over - 1) / w);
+      if (f < fitFloor()) { label.style.fontSize = Math.min(fs, fitFloor()) + 'px'; a.classList.add('fit-wrap'); return; }
+      label.style.fontSize = f.toFixed(2) + 'px';
     }
   }
   function fitCalcPrice() {
     if (!calc || !calc.clientWidth) return;
-    $$('.pk-price, .pk-next, .pk-name', calc).forEach(fitLine);
+    $$('.pk-price, .pk-next, .pk-name, .pk-free, .calc-gift', calc).forEach(fitLine);
     $$('.pk-go', calc).forEach(fitGo);
   }
   if (calc) {

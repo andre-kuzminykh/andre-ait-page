@@ -757,8 +757,19 @@ strong { color: var(--w); font-weight: 700; }
 /* FR-SITE161: надпись кнопки ужимается скриптом (fitGo) — у неё нет переходов, иначе при уменьшении движения замер видел бы прежний кегль */
 .pk-go > span, .pk-go > span * { transition: none !important; }
 /* FR-SITE166 (ред. 4–5): у Нейроний Workforce — «Сколько рабочих сил вам нужно?», чипы ступеней и подсказка; над строками — «Что вам нужно?» */
-.pk[data-pkg="neuronium"] { grid-template-areas: "name go" "price go" "next next" "wf wf" "free free"; }
-.pk-wf { grid-area: wf; display: flex; flex-direction: column; gap: 0.3rem; margin: 0.15rem 0 0.1rem; }
+/* координатор 29.11: стартовый пакет — строкой в «Консультант внедряет»; под строками — широкая строка выбора рабочих сил */
+.pk[data-pkg="review"] { grid-template-areas: "name go" "price go" "next next" "free free" "st st"; }
+.pk-st { grid-area: st; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.7rem; margin-top: 0.35rem;
+  padding: 0.45rem 0.6rem 0.45rem 0.8rem; border-radius: 0.8rem; border: 1px solid rgba(136,84,243,0.55);
+  background: linear-gradient(170deg, rgba(136,84,243,0.16), rgba(249,115,22,0.05)); }
+.pk-st-h { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; margin: 0; color: var(--w); }
+#calc .pk-st .pk-badge { position: static; transform: none; margin: 0; }
+.calc-wf { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.6rem 0.9rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); text-align: left; }
+.wf-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.8rem; }
+.wf-line .wf-chips { flex: 1 1 auto; }
+.wf-price { margin: 0 0 0 auto; white-space: nowrap; color: var(--tx-d); } .wf-price b { font-size: 1.45em; font-weight: 800; color: var(--w); }
+.wf-line2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1rem; }
+.wf-top { margin: 0; color: var(--tx-d); }
 .wf-q { margin: 0; font-size: clamp(10.5px, 0.8vw, 12px); font-weight: 700; color: var(--w); }
 .wf-hint { margin: 0; font-size: clamp(9.5px, 0.72vw, 11px); line-height: 1.35; color: var(--tx-d); }
 .wf-chips { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.25rem; }
@@ -773,7 +784,19 @@ strong { color: var(--w); font-weight: 700; }
   border: 1px solid var(--line); background: none; color: var(--w); font: inherit; font-weight: 700; cursor: pointer; }
 .wf-step:disabled { opacity: 0.35; cursor: default; }
 #wf-n { min-width: 3.2ch; text-align: center; font-size: clamp(15px, 1.15vw, 18px); font-weight: 800; color: var(--w); }
-.calc-need { margin: 0; text-align: center; font-size: clamp(11px, 0.85vw, 13px); font-weight: 700; color: var(--w); }
+.calc-need { margin: 0; text-align: left; font-size: clamp(11px, 0.85vw, 13px); font-weight: 700; color: var(--w); }
+/* координатор 29.11: текст тарифов не мельче 12 px (компьютер — 12,6: запас на ужатие), чипы и −/+ — 36 px (телефон — 44) */
+#calc .pk-name, #calc .wf-q, #calc .calc-need, #calc .pk-st-h { font-size: 13px; } #calc .pk-price { font-size: 13.5px; }
+#calc .pk-next, #calc .pk-free, #calc .calc-gift, #calc .calc-quote, #calc .pk-lv, #calc .wf-hint, #calc .wf-top, #calc .wf-price,
+#calc .pk-badge, #calc .pk-lv-h, #calc .pk-lv-t, #calc .pk-lv-t thead th, #calc .pk-lv-note { font-size: 12.6px; }
+#calc .pk .pk-go, #calc .pk-st .pk-go { font-size: 12.6px; } #calc .chip { min-width: 2.5rem; min-height: 36px; font-size: 13px; }
+#calc .wf-step { width: 36px; height: 36px; } #calc #wf-n { font-size: 18px; }
+@media (max-width:1023px) { #calc .pk-next, #calc .pk-free, #calc .calc-gift, #calc .calc-quote, #calc .pk-lv, #calc .wf-hint, #calc .wf-top,
+  #calc .wf-price, #calc .pk-badge, #calc .pk .pk-go, #calc .pk-st .pk-go { font-size: 12px; } #calc .chip { min-width: 44px; min-height: 44px; }
+  #calc .wf-step { width: 44px; height: 44px; } #calc .wf-line .wf-q, #calc .wf-line .wf-chips { flex-basis: 100%; } #calc .wf-line2 { flex-direction: column; } }
+/* экран тарифов не ужимается (fitScreen) — если выше окна, листается внутри (колесо и свайп сначала листают его, потом — экраны) */
+#pricing.screen { overflow-y: auto; overflow-x: hidden; } #pricing.screen > .wrap { margin-top: auto; margin-bottom: auto; }
+#calc .fit-wrap, #calc .fit-wrap > span { white-space: normal !important; }
 .pk-free { grid-area: free; display: flex; align-items: center; gap: 0.8rem; margin: 0; white-space: nowrap; font-size: clamp(10px, 0.75vw, 11.5px); line-height: 1.35; color: var(--tx-d); }
 /* таблица уровней — поверх строк позиций: под ней строки прозрачны и неактивны (inert ставит скрипт), строки и экран не растут */
 .pks.lv-on > :not(.pk-levels) { opacity: 0; }
@@ -1515,4 +1538,11 @@ html[lang="ru"] .nav-legal-link { font-size: clamp(9px, 2.7vw, 11px); letter-spa
   .step-copy, .step-copy h2, .step-copy p, .step-n { text-align: center; }
   .step-copy .step-n { justify-content: center; }
 
+}
+
+/* координатор 29.11: на узком компьютере (1024–1279) кнопка позиции — не шире 52 % строки, надпись — в две строки: иначе колонка названия
+   сужалась до 60–90 px и длинные слова («IMPLEMENTS», «WORKFORCE») вылезали за неё */
+@media (min-width:1024px) and (max-width:1279px) {
+  .pk { grid-template-columns: minmax(0, 1fr) minmax(0, 52%); }
+  .pk .pk-go { white-space: normal; text-wrap: balance; line-height: 1.2; }
 }
