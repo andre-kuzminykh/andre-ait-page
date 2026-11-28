@@ -571,8 +571,8 @@ def test_faq_prices_follow_the_new_grid():
     assert "'fa.s5': 'A one-time payment by company size: $100 for up to 10 employees, $500 for 11–100, $1,000 for 101–249, on request for 250+." in html
     assert '<p data-i18n="fa.o6">Подписка от $100 в месяц в зависимости от размера компании' in html
     assert "'fa.o6': 'A subscription from $100/month depending on company size" in html
-    assert '<p data-i18n="fa.t4">Обучение — три месяца, 12 занятий по часу с консультантом: от $857 при ставке $50 в час.' in html
-    assert "'fa.t4': 'Training is three months, 12 one-hour sessions with a consultant: from $857 at $50/hour." in html
+    assert '<p data-i18n="fa.t4">Внедрение — три месяца, 12 встреч по часу с консультантом: от $857 при ставке $50 в час.' in html
+    assert "'fa.t4': 'Implementation is three months, 12 one-hour sessions with a consultant: from $857 at $50/hour." in html
 
 
 def test_home_and_ai_strategy_page_share_the_grid():
@@ -863,3 +863,19 @@ if __name__ == "__main__":
             print("ok  ", name)
             n += 1
     print("\nВсе тесты сайта пройдены:", n, "(пропущено: %d)" % skipped if skipped else "")
+
+
+
+def test_implementation_not_training():
+    """FR-SITE150 (владелец 29.11: «на сайте и везде не „ИИ-обучение“, а „ИИ-внедрение“»): пакет, меню, вкладка
+    вопросов, подвал, описания для поиска и английские строки называют услугу внедрением; «ИИ-обучение»,
+    «AI Training», «team training» на главной не осталось; цены и разметка прежние."""
+    html = open(os.path.join(_ROOT, "index.html"), encoding="utf-8").read()
+    for gone in ("ИИ-обучение", "AI Training", "team training", "Team training", "Обучение ИИ",
+                 'data-i18n="nav.training">Обучение<', "3 месяца обучения команды"):
+        assert gone not in html, gone
+    for now in ('data-i18n="sv.t">ИИ-внедрение', 'data-i18n="nav.training">Внедрение<', 'data-i18n="f.l5">ИИ-внедрение<',
+                "'sv.t': 'AI Implementation'", "'nav.training': 'Implementation'", "'f.l5': 'AI Implementation'",
+                'data-i18n="fq.t4">Сколько стоит внедрение?', "3 месяца ИИ-внедрения в команде с ментором"):
+        assert now in html, now
+    assert html.count('data-go="training"') >= 3            # якорь раздела прежний — ссылки не ломаются
