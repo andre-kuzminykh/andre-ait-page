@@ -2,11 +2,39 @@
   "about": "Цены v4 и партнёрская программа Andre AI (владелец 29.11) — одно место правды для главной andre.technology и сайта партнёров (FR-SITE152). Деньги — в центах: {\"eur\": 490} = €4,90, {\"usd\": 10000} = $100. Руками правится только этот файл; встроенные копии и цифры на страницах вписывает python3 tools/build_partners.py, совпадение с таблицей владельца сверяет tests/test_partners.py.",
   "date": "2026-11-29",
   "interview": { "price": { "eur": 1000 }, "processes": 10 },
-  "neuronium": { "price": { "usd": 10000 }, "processes": 10 },
+  "neuronium": { "price": { "usd": 10000 }, "processes": 10, "about": "прежняя цена «$100 за 10 процессов» — только для совместимости каталога продукта (platform); на страницах — лестница team (Ред. 29.11 по слову владельца)" },
+  "team": {
+    "about": "Ред. 29.11 по слову владельца (ред. 4–7): Нейроний Workforce — подписка по рабочим силам: сколько сотрудников на полный день заменяют ИИ-агенты клиента, как лошадиные силы, только человеческие; выбор дискретный, клиенту — «от»; работа моделей включена (бюджет моделей на рабочую силу — настройка Нейрония), не хватит — клиент докупает рабочие силы на текущий месяц по topup.price (FR-SITE166, FR-SITE167). employees — рабочих сил ступени (имя поля — как в каталоге продукта); per_unit — цена ÷ рабочие силы, до цента; commission — 10 % партнёру с каждой оплаты подписки и с докупки; больше последней ступени — по договору («Связаться»). steps — допустимые числа рабочих сил (ред. 7: 1…10, 20…100 через 10, 150…1000 через 50) и их цены — линейно между ступенями, до доллара (partners/workforce.js); examples — точки владельца для проверки сборки.",
+    "applies_to": "platform",
+    "default_employees": 10,
+    "topup": { "price": { "usd": 1000 }, "commission": { "usd": 100 } },
+    "steps": [
+      { "employees": 1, "price": { "usd": 1900 } }, { "employees": 2, "price": { "usd": 3400 } }, { "employees": 3, "price": { "usd": 4900 } }, { "employees": 4, "price": { "usd": 5600 } },
+      { "employees": 5, "price": { "usd": 6300 } }, { "employees": 6, "price": { "usd": 7000 } }, { "employees": 7, "price": { "usd": 7800 } }, { "employees": 8, "price": { "usd": 8500 } },
+      { "employees": 9, "price": { "usd": 9200 } }, { "employees": 10, "price": { "usd": 9900 } }, { "employees": 20, "price": { "usd": 19900 } }, { "employees": 30, "price": { "usd": 29900 } },
+      { "employees": 40, "price": { "usd": 39900 } }, { "employees": 50, "price": { "usd": 49900 } }, { "employees": 60, "price": { "usd": 59900 } }, { "employees": 70, "price": { "usd": 69900 } },
+      { "employees": 80, "price": { "usd": 79900 } }, { "employees": 90, "price": { "usd": 89900 } }, { "employees": 100, "price": { "usd": 99900 } }, { "employees": 150, "price": { "usd": 149900 } },
+      { "employees": 200, "price": { "usd": 199900 } }, { "employees": 250, "price": { "usd": 249900 } }, { "employees": 300, "price": { "usd": 299900 } }, { "employees": 350, "price": { "usd": 349900 } },
+      { "employees": 400, "price": { "usd": 399900 } }, { "employees": 450, "price": { "usd": 449900 } }, { "employees": 500, "price": { "usd": 499900 } }, { "employees": 550, "price": { "usd": 549900 } },
+      { "employees": 600, "price": { "usd": 599900 } }, { "employees": 650, "price": { "usd": 649900 } }, { "employees": 700, "price": { "usd": 699900 } }, { "employees": 750, "price": { "usd": 749900 } },
+      { "employees": 800, "price": { "usd": 799900 } }, { "employees": 850, "price": { "usd": 849900 } }, { "employees": 900, "price": { "usd": 899900 } }, { "employees": 950, "price": { "usd": 949900 } },
+      { "employees": 1000, "price": { "usd": 999900 } }
+    ],
+    "examples": [{ "employees": 6, "price": { "usd": 7000 } }, { "employees": 8, "price": { "usd": 8500 } }, { "employees": 40, "price": { "usd": 39900 } }, { "employees": 150, "price": { "usd": 149900 } }, { "employees": 350, "price": { "usd": 349900 } }, { "employees": 1000, "price": { "usd": 999900 } }],
+    "tiers": [
+      { "id": "e1", "employees": 1, "price": { "usd": 1900 }, "per_unit": { "usd": 1900 }, "commission": { "usd": 190 } },
+      { "id": "e3", "employees": 3, "price": { "usd": 4900 }, "per_unit": { "usd": 1633 }, "commission": { "usd": 490 } },
+      { "id": "e10", "employees": 10, "price": { "usd": 9900 }, "per_unit": { "usd": 990 }, "commission": { "usd": 990 } },
+      { "id": "e30", "employees": 30, "price": { "usd": 29900 }, "per_unit": { "usd": 997 }, "commission": { "usd": 2990 } },
+      { "id": "e100", "employees": 100, "price": { "usd": 99900 }, "per_unit": { "usd": 999 }, "commission": { "usd": 9990 } },
+      { "id": "e300", "employees": 300, "price": { "usd": 299900 }, "per_unit": { "usd": 1000 }, "commission": { "usd": 29990 } },
+      { "id": "e1000", "employees": 1000, "price": { "usd": 999900 }, "per_unit": { "usd": 1000 }, "commission": { "usd": 99990 } }
+    ]
+  },
   "starter": { "price": { "eur": 15900 }, "level": "lead", "processes": 10 },
   "review": { "processes_per_hour": 10, "from": { "eur": 490 }, "to": { "eur": 1890 } },
   "bootcamp": { "sessions": 12, "minutes": 60 },
-  "commission": { "percent": 10, "interview": { "eur": 100 }, "neuronium": { "usd": 1000 } },
+  "commission": { "percent": 10, "interview": { "eur": 100 } },
   "levels": [
     { "id": "junior", "name": "Junior", "client": { "eur": 490 }, "client10": { "eur": 4900 }, "payout10": { "eur": 3000 } },
     { "id": "junior_plus", "name": "Junior+", "client": { "eur": 690 }, "client10": { "eur": 6900 }, "payout10": { "eur": 4000 } },
@@ -28,14 +56,15 @@
   "lead_example": {
     "level": "lead",
     "processes": 10,
+    "employees": 10,
     "review": { "eur": 8000 },
     "interview": { "eur": 100 },
-    "neuronium": { "usd": 1000 },
+    "neuronium": { "usd": 990 },
     "clients_per_day": 1,
     "workdays": 20,
     "month": 12,
     "clients": 240,
     "orders": { "eur": 162000 },
-    "subscriptions": { "usd": 240000 }
+    "subscriptions": { "usd": 237600 }
   }
 }

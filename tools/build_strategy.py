@@ -54,7 +54,7 @@ OUT_ICONS = ["fa-gauge-high", "fa-diagram-project", "fa-brain", "fa-lightbulb",
 import build_partners as BP  # noqa: E402 — program.json и формат денег (NFR-SITE114)
 
 POSITIONS = ("interview", "review", "neuronium", "starter")
-PRICE_PATH = {"interview": "interview.price", "review": "review.from", "neuronium": "neuronium.price", "starter": "starter.price"}
+PRICE_PATH = {"interview": "interview.price", "review": "review.from", "neuronium": "team.tiers.e10.price", "starter": "starter.price"}
 # FR-SITE155: позиция → пакет продукта в контракте входа (Andre AI, §1) — сегодня продукт понимает только strategy / platform /
 # transformation (иначе гость не попадёт во вход стратегии). FR-SITE163: продукт отдаёт каталог v4 (GET /api/pricing/catalog → v: 4) —
 # кнопки шлют его значения: interview / review / platform / starter. Те же карты — у главной (PKG, PKG4 в index.html): сверяет тест.
@@ -66,6 +66,12 @@ CONTACT_MAIL = "admin@andre.technology"   # тот же адрес, что у з
 # вход стратегии, а не в тест зрелости (отчёт сквозного прохода 26.11, P1 №1). Промокод и партнёр из адреса страницы дописывает скрипт.
 PRODUCT_ENTRY = "https://strategy.andre.technology/"
 PRODUCT_API = "https://strategy.andre.technology"   # FR-SITE163: каталог продукта (страница может подменить строкой window.AIT_API)
+# FR-SITE166 (владелец 29.11, ред. 4–5): Нейроний Workforce — ступени рабочих сил из program.json (team); страница собрана на ступени по
+# умолчанию, скрипт переключает чипами и берёт ступени каталога продукта, если он их отдал (FR-SITE169)
+
+
+def team_default(prog):
+    return next(t for t in prog["team"]["tiers"] if t["employees"] == prog["team"]["default_employees"])
 
 
 def flip_key(name):
@@ -318,9 +324,11 @@ def mail_quote(s):
     return quote(s, safe="!*'()")
 
 
-def entry_href(key, lang, v4=False):
-    """FR-SITE155, FR-SITE163: адрес кнопки позиции — вход в продукт с пакетом продукта и языком страницы; с каталогом v4 — свои пакеты."""
-    return "%s?pkg=%s&lang=%s" % (PRODUCT_ENTRY, (PKG_V4 if v4 else PKG_V3)[key], lang)
+def entry_href(key, lang, v4=False, employees=None):
+    """FR-SITE140, FR-SITE155, FR-SITE168: вход в продукт — ?pkg=<пакет>&employees=<рабочих сил>&lang=<язык>; ступень по умолчанию — из
+    program.json (team.default_employees)."""
+    n = employees if employees is not None else BP.load_program()["team"]["default_employees"]
+    return "%s?pkg=%s&employees=%d&lang=%s" % (PRODUCT_ENTRY, (PKG_V4 if v4 else PKG_V3)[key], n, lang)
 
 
 def quote_href():
@@ -329,25 +337,48 @@ def quote_href():
 
 
 def position_html(t, key, prog, lang):
-    """Строка позиции (FR-SITE162): название, цена из program.json и за что, строка под ценой, кнопка с ценой в продукт, условие под ней.
-    У проверки перед ценой «от» и кнопка «Цены по уровням»; стартовый пакет выделен («Рекомендуем»)."""
+    """Строка позиции (FR-SITE162, ред. FR-SITE166/167): название, цена из program.json и за что, строка под ценой, кнопка с ценой в продукт,
+    условие под ней. У проверки перед ценой «от» и кнопка «Цены по уровням»; у Нейроний Workforce — «от», цена ступени по умолчанию,
+    «≈ за рабочую силу», «работа моделей включена», чипы рабочих сил с подсказкой и докупка; стартовый пакет выделен («Рекомендуем»)."""
     c = t["pr_v4"]
     pos, num = c["pos"][key], BP.money(BP.resolve(prog, PRICE_PATH[key]), lang)
-    pre = '<span class="pk-pre">%s</span> ' % c["from"] if key == "review" else ""
+    pre = '<span class="pk-pre">%s</span> ' % c["from"] if key in ("review", "neuronium") else ""
     lv = (' <button type="button" class="pk-lv" aria-expanded="false" aria-controls="pk-levels">%s <i class="fa-solid fa-chevron-right"></i>'
           '</button>' % c["lv"]) if key == "review" else ""
-    hot = key == "starter"
+    hot, add, wf, tv, foot = key == "starter", pos["add"], "", "", pos["foot"]
+    if key == "neuronium":
+        d = team_default(prog)
+        tv = ' data-tv="price"'
+        add = pos["add"].replace("{unit}", '<span data-pv="team.tiers.%s.per_unit" data-tv="pu">%s</span>' % (
+            d["id"], BP.money(d["per_unit"], lang)))
+        chips = "".join('<button type="button" class="chip" data-emp="%d" aria-pressed="%s">%d</button>' % (
+            x["employees"], "true" if x is d else "false", x["employees"]) for x in prog["team"]["tiers"])
+        last = prog["team"]["tiers"][-1]["employees"]
+        wf = ('\n            <div class="pk-wf" role="group" aria-labelledby="wf-q"><p class="wf-q" id="wf-q">{q}</p><div class="wf-chips" id="team-chips">'
+              '{chips}<a class="chip chip-more" href="{more}" data-more rel="noopener">{more_t}</a></div>'
+              '<div class="wf-nav"><button type="button" class="wf-step" data-step="-1" aria-label="{less}">−</button><b id="wf-n" aria-live="polite">{n}</b>'
+              '<button type="button" class="wf-step" data-step="1" aria-label="{more_a}">+</button></div><p class="wf-hint">{hint}</p></div>').format(
+            q=c["wf"]["q"], chips=chips, more=html.escape(more_href(last), quote=True),
+            more_t=c["wf"]["more"].replace("{n}", '<span data-tv="max">%d</span>' % last), hint=c["wf"]["hint"],
+            less=c["wf"]["less"], more_a=c["wf"]["plus"], n=d["employees"])
+        foot = pos["foot"].replace("{topup}", '<span data-pv="team.topup.price" data-tv="topup">%s</span>' % BP.money(prog["team"]["topup"]["price"], lang))
     return """
           <article class="pk{hot}" data-pkg="{key}">
             <p class="pk-name">{name}{badge}</p>
-            <p class="pk-price">{pre}<b class="pk-num" data-pv="{path}">{num}</b> <span class="pk-per">{per}</span></p>
-            <p class="pk-next"><span class="pk-ren">{add}</span>{lv}</p>
+            <p class="pk-price">{pre}<b class="pk-num" data-pv="{path}"{tv}>{num}</b> <span class="pk-per">{per}</span></p>
+            <p class="pk-next"><span class="pk-ren">{add}</span></p>{wf}
             <a class="btn {btn} btn-sm pk-go" href="{href}" data-pick="{key}" rel="noopener"><span>{go}</span> <i class="fa-solid fa-arrow-right"></i></a>
-            <p class="pk-free">{foot}</p>
+            <p class="pk-free"><span>{foot}</span>{lv}</p>
           </article>""".format(
         hot=" hot" if hot else "", key=key, name=pos["name"], badge=(' <em class="pk-badge">%s</em>' % c["rec"]) if hot else "",
-        pre=pre, path=PRICE_PATH[key], num=num, per=pos["per"], add=pos["add"], lv=lv, btn="btn-primary" if hot else "btn-ghost",
-        href=html.escape(entry_href(key, lang), quote=True), go=pos["go"].replace("{price}", num), foot=pos["foot"])
+        pre=pre, path=PRICE_PATH[key], tv=tv, num=num, per=pos["per"], add=add, lv=lv, wf=wf, btn="btn-primary" if hot else "btn-ghost",
+        href=html.escape(entry_href(key, lang), quote=True),
+        go=pos["go"].replace("{price}", '<span data-tv="price">%s</span>' % num if key == "neuronium" else num), foot=foot)
+
+
+def more_href(last):
+    """FR-SITE166: «больше N» рабочих сил — письмо «Связаться» с темой заявки, как «по смете»."""
+    return "mailto:%s?subject=%s" % (CONTACT_MAIL, mail_quote("Pricing: Neuronium Workforce over %d" % last))
 
 
 def levels_html(t, prog, lang):
@@ -369,15 +400,19 @@ def calc(t, lang):
     кнопки — вход в продукт (адрес состояния без скрипта — карта v3); скрипт (assets/strategy.js) дописывает промокод партнёра и, если
     продукт отдал каталог v4, ставит его пакеты (FR-SITE163). Карты пакетов и адреса — в data-calc."""
     c, prog = t["pr_v4"], BP.load_program()
-    data = {"entry": PRODUCT_ENTRY, "api": PRODUCT_API, "pkg3": PKG_V3, "pkg4": PKG_V4}
+    team = {"tiers": [{"employees": x["employees"], "price": x["price"]["usd"], "pu": x["per_unit"]["usd"]} for x in prog["team"]["tiers"]],
+            "def": prog["team"]["default_employees"], "topup": prog["team"]["topup"]["price"]["usd"],
+            "steps": [x["employees"] for x in prog["team"]["steps"]]}
+    data = {"entry": PRODUCT_ENTRY, "api": PRODUCT_API, "pkg3": PKG_V3, "pkg4": PKG_V4, "team": team, "mail": CONTACT_MAIL}
     return """
       <div class="calc" id="calc" data-calc="{data}">
+        <p class="calc-need">{need}</p>
         <p class="calc-gift"><i class="fa-solid fa-gift"></i> {gift}</p>
         <div class="pks">{pkgs}{levels}
         </div>
         <p class="calc-quote"><span>{quote}</span> <a class="calc-quote-go" href="{qhref}" rel="noopener">{quote_go} <i class="fa-solid fa-arrow-right"></i></a></p>
       </div>""".format(
-        data=html.escape(json.dumps(data, ensure_ascii=False, separators=(",", ":")), quote=True), gift=c["gift"],
+        data=html.escape(json.dumps(data, ensure_ascii=False, separators=(",", ":")), quote=True), gift=c["gift"], need=c["need"],
         pkgs="".join(position_html(t, k, prog, lang) for k in POSITIONS), levels=levels_html(t, prog, lang),
         quote=c["quote"], qhref=html.escape(quote_href(), quote=True), quote_go=c["quote_go"])
 
@@ -644,6 +679,9 @@ def page(t, lang):
 
 </main>
 
+<script id="workforce-fn">
+{workforce_js}
+</script>
 <script src="/assets/strategy.js"></script>
 </body>
 </html>
@@ -665,6 +703,7 @@ def page(t, lang):
         steps=steps,
         l_eyebrow=t["l_eyebrow"], l_head=t["l_head"], l_sub=t["l_sub"], l_note=t["l_note"], roles=roles,
         pr_eyebrow=t["pr_eyebrow"], pr_head=t["pr_head"], calc=calc_html, compare=compare,
+        workforce_js=BP._read(BP.WORKFORCE_JS).strip(),   # ред. 6: цена за любое число рабочих сил — копия partners/workforce.js
         coins="".join('<i class="fa-solid fa-coins" style="--d:%.2fs"></i>' % (k * 0.8) for k in range(3)),
         f_1=t["f_1"], f_3=t["f_3"], f_cta=t["f_cta"],
         company=t["company"], legal0=t["legal"][0], legal1=t["legal"][1],

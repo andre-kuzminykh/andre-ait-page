@@ -26,6 +26,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_strategy as B  # noqa: E402 — адрес входа (entry_href), сетка и деления ползунка
 import partners_check as PC  # noqa: E402 — серверы сайта и поддомена, запуск браузера, сбор ошибок
 from api_stub import ApiStub, demo_partners  # noqa: E402 — заглушка продукта и её профили обоих видов (FR-SITE160)
+import api_stub as ST  # noqa: E402 — ступени Workforce продукта для проверки каталога (FR-SITE169)
+import build_partners as BP  # noqa: E402 — program.json (ступени Workforce)
 
 PROMO_QS = "promo=NIKA10&partner=nika-vetrova"
 PROMO_REF = "&" + PROMO_QS
@@ -45,12 +47,12 @@ PRODUCT_PAGE = """<!doctype html><meta charset="utf-8"><title>strategy.andre.tec
 HOME_POSITIONS = B.POSITIONS
 HOME_PKG = B.PKG_V3
 QUOTE_SOURCE = B.QUOTE_SOURCE
-CATALOG_MODES = ("v4", "v4_product", "v3", "off", "error")   # каталог цен заглушки: v4 (v: 4 / version: 4), прежний, без флага, сбой
+CATALOG_MODES = ("v4", "v4_team", "v4_product", "v3", "off", "error")   # v4_team — свои ступени Workforce продукта (FR-SITE169)   # каталог цен заглушки: v4 (v: 4 / version: 4), прежний, без флага, сбой
 
 
-def home_expected(key, lang, ref="", v4=False):
+def home_expected(key, lang, ref="", v4=False, employees=None):
     """Адрес кнопки позиции (главная и лендинг): strategy.andre.technology/?pkg=<пакет продукта>&lang=<язык>[&promo=…&partner=…]."""
-    return B.entry_href(key, lang, v4) + ref
+    return B.entry_href(key, lang, v4, employees) + ref
 
 
 def stand_partner(src, slug, promo=None):
@@ -289,10 +291,16 @@ class Check:
                 pg.goto(url, wait_until="load")
                 wait_catalog(pg, st, v4)
                 got = links(pg)
+                emp = ST.ALT_TEAM["default_employees"] if mode == "v4_team" else None    # ступени продукта — своя ступень по умолчанию
                 for key in HOME_POSITIONS:
                     href = got[key][0] if isinstance(got[key], (list, tuple)) else got[key]
-                    if href != home_expected(key, lang, v4=v4):
+                    if href != home_expected(key, lang, v4=v4, employees=emp):
                         self.bad("%s, %s: %s ведёт на %r" % (tag, name, key, href))
+                chips = pg.evaluate("[...document.querySelectorAll('#team-chips [data-emp]')].map(b => +b.dataset.emp)")
+                want = [x["employees"] for x in ST.ALT_TEAM["tiers"] if not x.get("contact")] if mode == "v4_team" else \
+                    [x["employees"] for x in BP.load_program()["team"]["tiers"]]
+                if chips != want:
+                    self.bad("%s, %s: чипы рабочих сил %s, а не %s" % (tag, name, chips, want))
                 ctx.close()
             ctx, pg = self.s.page(size, lang, touch=size == PHONE, api=True)
             pg.goto(self.s.partners_sub + "?lang=" + lang, wait_until="load")

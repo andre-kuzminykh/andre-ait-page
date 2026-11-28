@@ -191,6 +191,8 @@ def validate(partners, i18n=None):
 SIGN = {"eur": "€", "usd": "$"}
 LEVEL_IDS = ("junior", "junior_plus", "middle", "middle_plus", "senior", "lead", "head", "chief")
 PV_RE = re.compile(r'(<(span|td|b)\b[^>]*?\bdata-pv=(\\?)"([a-z0-9_.\-]+)\\?"[^>]*>)(.*?)(</\2>)', re.S)
+WORKFORCE_JS = os.path.join(ROOT, "partners", "workforce.js")   # FR-SITE166 (ред. 2): цена за любое число рабочих сил — одна функция
+WORKFORCE_INLINE_RE = re.compile(r'(<script id="workforce-fn">)(.*?)(</script>)', re.S)
 PROGRAM_INLINE_RE = re.compile(r'(<script type="application/json" id="program-data">)(.*?)(</script>)', re.S)
 
 
@@ -265,7 +267,7 @@ def validate_program(prog):
     if not isinstance(prog, dict):
         return ["program.json: верхний уровень — объект"]
     money_paths = ["interview.price", "neuronium.price", "starter.price", "review.from", "review.to", "commission.interview",
-                   "commission.neuronium", "example.client", "example.payout", "lead_example.review", "lead_example.interview",
+                   "example.client", "example.payout", "lead_example.review", "lead_example.interview",
                    "lead_example.neuronium", "lead_example.orders", "lead_example.subscriptions"]
     for path in money_paths:
         if not _money_ok(resolve(prog, path)):
@@ -295,10 +297,13 @@ def validate_program(prog):
     if st.get("level") not in by or cents(st["price"]) != cents(prog["interview"]["price"]) + cents(by[st["level"]]["client10"]):
         errs.append("starter.price — интервью + проверка 10 процессов уровнем пакета")
     pct = prog["commission"].get("percent")
-    for k in ("interview", "neuronium"):
-        base = prog[k]["price"]
-        if not isinstance(pct, int) or next(iter(prog["commission"][k])) != next(iter(base)) or cents(prog["commission"][k]) * 100 != cents(base) * pct:
-            errs.append("commission.%s — %s %% от оплаты %s" % (k, pct, k))
+    base = prog["interview"]["price"]
+    if not isinstance(pct, int) or next(iter(prog["commission"]["interview"])) != next(iter(base)) or cents(prog["commission"]["interview"]) * 100 != cents(base) * pct:
+        errs.append("commission.interview — %s %% от оплаты интервью" % pct)
+    errs += validate_team(prog.get("team"), pct)
+    if errs:
+        return errs
+    tiers = {t["employees"]: t for t in prog["team"]["tiers"]}
     ex = prog["example"]
     tot_c = tot_p = 0
     for i, line in enumerate(ex.get("lines") or []):
@@ -314,12 +319,93 @@ def validate_program(prog):
     le = prog["lead_example"]
     x = by.get(le.get("level"))
     month_new = le.get("clients_per_day", 0) * le.get("workdays", 0)
-    if not x or cents(le["review"]) != cents(x["payout10"]) or le["interview"] != prog["commission"]["interview"] \
-            or le["neuronium"] != prog["commission"]["neuronium"] or le.get("clients") != month_new * le.get("month", 0) \
+    tier = tiers.get(le.get("employees"))      # FR-SITE170: клиенты Lead — на ступени «10 сотрудников», комиссия — с её подписки
+    if not x or not tier or cents(le["review"]) != cents(x["payout10"]) or le["interview"] != prog["commission"]["interview"] \
+            or le["neuronium"] != tier["commission"] or le.get("clients") != month_new * le.get("month", 0) \
             or cents(le["orders"]) != month_new * (cents(le["review"]) + cents(le["interview"])) \
             or cents(le["subscriptions"]) != le["clients"] * cents(le["neuronium"]):
-        errs.append("lead_example — выплата Lead за 10 процессов, комиссии и суммы к 12-му месяцу")
+        errs.append("lead_example — выплата Lead за 10 процессов, комиссии (подписка — ступень employees) и суммы к 12-му месяцу")
     return errs
+
+
+def validate_team(team, pct):
+    """FR-SITE166, NFR-SITE123: Нейроний Workforce по рабочим силам (Ред. 29.11 по слову владельца, ред. 4). Ступени по возрастанию, id —
+    «e<рабочих сил>»; цена, цена за рабочую силу и комиссия — в долларах; цена за рабочую силу — цена ÷ рабочие силы, до цента; комиссия —
+    процент от оплаты подписки; ступень по умолчанию — одна из ступеней."""
+    tiers = team.get("tiers") if isinstance(team, dict) else None
+    if not isinstance(tiers, list) or not tiers or team.get("applies_to") != "platform":
+        return ["team — {applies_to: \"platform\", default_employees, tiers: [...]}"]
+    errs, prev = [], 0
+    for i, t in enumerate(tiers):
+        e = t.get("employees") if isinstance(t, dict) else None
+        if not _int(e) or e <= prev or t.get("id") != "e%d" % e:
+            errs.append("team.tiers.%d — id e<рабочих сил>, рабочих сил по возрастанию" % i)
+            continue
+        prev = e
+        if not all(_money_ok(t.get(k)) and next(iter(t[k])) == "usd" for k in ("price", "per_unit", "commission")):
+            errs.append("team.tiers.%s — price, per_unit, commission в долларах" % t["id"])
+            continue
+        if cents(t["per_unit"]) != (2 * cents(t["price"]) + e) // (2 * e):
+            errs.append("team.tiers.%s.per_unit — цена ÷ рабочие силы, до цента" % t["id"])
+        if not isinstance(pct, int) or cents(t["commission"]) * 100 != cents(t["price"]) * pct:
+            errs.append("team.tiers.%s.commission — %s %% от оплаты подписки" % (t["id"], pct))
+    if team.get("default_employees") not in [t.get("employees") for t in tiers if isinstance(t, dict)]:
+        errs.append("team.default_employees — одна из ступеней")
+    if not errs:          # ред. 7: допустимые числа — список шагов; цена шага — функция цены (partners/workforce.js и её двойник здесь)
+        anchors = [(t["employees"], cents(t["price"])) for t in tiers]
+        steps = team.get("steps") or []
+        nums = [x.get("employees") for x in steps if isinstance(x, dict)]
+        if len(nums) != len(steps) or nums != sorted(set(nums)) or not all(_int(n) for n in nums) or not set(t["employees"] for t in tiers) <= set(nums):
+            errs.append("team.steps — числа рабочих сил по возрастанию, все ступени — среди них")
+        for x in steps:
+            if isinstance(x, dict) and (not _money_ok(x.get("price")) or workforce_price(x.get("employees"), anchors) != cents(x["price"])):
+                errs.append("team.steps — цена %r ≠ функции цены (линейно между ступенями, до доллара)" % (x,))
+        for x in team.get("examples") or [None]:
+            if not isinstance(x, dict) or not _money_ok(x.get("price")) or workforce_price(x.get("employees"), anchors) != cents(x["price"]) \
+                    or x.get("employees") not in nums:
+                errs.append("team.examples — точка владельца %r не сходится с шагами и функцией цены" % (x,))
+        js = workforce_js_check(anchors, team.get("examples") or [])
+        if js:
+            errs.append("partners/workforce.js: " + js)
+    up = team.get("topup")      # ред. 5: не хватит — докупка рабочей силы на текущий месяц; 10 % партнёру — и с неё
+    if not isinstance(up, dict) or not all(_money_ok(up.get(k)) and next(iter(up[k])) == "usd" for k in ("price", "commission")) \
+            or not isinstance(pct, int) or cents(up["commission"]) * 100 != cents(up["price"]) * pct:
+        errs.append("team.topup — цена докупки рабочей силы и %s %% партнёру, в долларах" % pct)
+    return errs
+
+
+def workforce_price(n, anchors):
+    """Двойник partners/workforce.js (price): цена n рабочих сил — линейно между соседними опорными ступенями, до доллара (половина — вверх)."""
+    if not anchors or not _int(n):
+        return None
+    if n <= anchors[0][0]:
+        return anchors[0][1]
+    for (e0, c0), (e1, c1) in zip(anchors, anchors[1:]):
+        if n == e1:
+            return c1
+        if n < e1:
+            num, den = c0 * (e1 - e0) + (c1 - c0) * (n - e0), e1 - e0
+            return (2 * num + 100 * den) // (200 * den) * 100
+    return anchors[-1][1]
+
+
+def workforce_js_check(anchors, examples):
+    """Сама функция страницы — partners/workforce.js — через node: точки владельца и совпадение с двойником на всех n до последней ступени.
+    Нет node — проверяет тест (tests/test_partners.py)."""
+    import shutil
+    import subprocess
+    if not shutil.which("node"):
+        return ""
+    want = {n: workforce_price(n, anchors) for n in range(1, anchors[-1][0] + 1)}
+    code = ("var W = require(%s), a = %s, out = {}; for (var n = 1; n <= %d; n++) out[n] = W.price(n, a); process.stdout.write(JSON.stringify(out));"
+            % (json.dumps(WORKFORCE_JS), json.dumps(anchors), anchors[-1][0]))
+    try:
+        got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, timeout=30).stdout)
+    except (OSError, ValueError, subprocess.SubprocessError) as e:
+        return "не запускается: %s" % e
+    bad = [n for n in want if got.get(str(n)) != want[n]]
+    bad += [x["employees"] for x in examples if isinstance(x, dict) and got.get(str(x.get("employees"))) != (x.get("price") or {}).get("usd")]
+    return ("расходится с двойником и точками владельца: %s" % bad[:5]) if bad else ""
 
 
 def fill_prices(text, prog, lang):
@@ -350,6 +436,9 @@ def render_main(html, prog):
     if not PROGRAM_INLINE_RE.search(html):
         raise ValueError("index.html: нет <script type=\"application/json\" id=\"program-data\">")
     html = PROGRAM_INLINE_RE.sub(lambda m: m.group(1) + inline_json(prog) + m.group(3), html, count=1)
+    if not WORKFORCE_INLINE_RE.search(html):
+        raise ValueError("index.html: нет <script id=\"workforce-fn\">")
+    html = WORKFORCE_INLINE_RE.sub(lambda m: m.group(1) + "\n" + _read(WORKFORCE_JS).strip() + "\n" + m.group(3), html, count=1)
     a, en, b = _split(html, "  var EN = {", "\n  };")
     return fill_prices(a, prog, "ru") + fill_prices(en, prog, "en") + fill_prices(b, prog, "ru")
 

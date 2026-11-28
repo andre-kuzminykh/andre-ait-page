@@ -107,8 +107,7 @@ LEVELS = r"""(S) => { const card = document.querySelector(S.card), p = document.
 def home_expected(lang):
     """Что должна показать каждая позиция главной (цены v4 — из partners/program.json): сумма в строке цены и на кнопке."""
     prog = BP.load_program()
-    return {k: BP.money(BP.resolve(prog, p), lang) for k, p in (("interview", "interview.price"), ("review", "review.from"),
-                                                                 ("neuronium", "neuronium.price"), ("starter", "starter.price"))}
+    return {k: BP.money(BP.resolve(prog, B.PRICE_PATH[k]), lang) for k in B.POSITIONS}   # Нейроний Workforce — ступень по умолчанию
 
 
 def levels_check(pg, lang, phone, sel=MAIN_LV):
@@ -175,9 +174,11 @@ STRAT = r"""() => {
     text: sc.innerText,
     over: [...sc.querySelectorAll('.pk-price, .pk-next, .pk-name, .pk-free, .calc-gift')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
     spill: 0,
+    // экран ужат целиком (zoom у .wrap): прямоугольники — в ужатых пикселях, отступы из стилей — нет, их тоже ужимаем
     goOut: [...sc.querySelectorAll('.pk-go')].filter(a => a.getClientRects().length).map(a => { const cs = getComputedStyle(a), r = a.getBoundingClientRect(),
-      ks = [...a.children].map(k => k.getBoundingClientRect()); return [a.dataset.pick, Math.min(Math.min(...ks.map(k => k.left)) - r.left - parseFloat(cs.paddingLeft),
-      r.right - parseFloat(cs.paddingRight) - Math.max(...ks.map(k => k.right)))]; }).filter(x => x[1] < -1.5),
+      z = parseFloat(w.style.zoom) || 1, ks = [...a.children].map(k => k.getBoundingClientRect());
+      return [a.dataset.pick, Math.min(Math.min(...ks.map(k => k.left)) - r.left - parseFloat(cs.paddingLeft) * z,
+      r.right - parseFloat(cs.paddingRight) * z - Math.max(...ks.map(k => k.right)))]; }).filter(x => x[1] < -1.5),
     taps: [...sc.querySelectorAll('.pk-go, .pk-lv, .calc-quote-go')].map(e => Math.round(e.getBoundingClientRect().height)),
   };
 }"""

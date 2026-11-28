@@ -76,11 +76,12 @@
    `transition` получает переход в 1 мс, и замер сразу после смены стиля видит прежнюю раскладку.
    Сайт партнёров на обоих адресах (`/partners/` и поддомен через переписывающий прокси) —
    `python3 tools/partners_check.py` (→ «PARTNERS OK»; `--net --shots DIR --video DIR` — снимки и ролик).
-   Вход с сайта в продукт (кнопки позиций → `strategy.andre.technology/?pkg=…&lang=…`, FR-SITE140…142,
-   FR-SITE155), каталог цен продукта (`GET /api/pricing/catalog`: v4 — пакеты v4 на кнопках и заявка в
-   партнёры без ставки, иначе — как прежде, FR-SITE163…165) и партнёры через продукт (FR-SITE143…148) —
+   Нейроний Workforce (FR-SITE166…172): ступени рабочих сил — `team` в `partners/program.json` (сборщик проверяет арифметику),
+   чипы в карточке меняют цену и адреса; слова «токены» на сайте нет. Вход с сайта в продукт (кнопки позиций →
+   `strategy.andre.technology/?pkg=…&employees=…&lang=…`, FR-SITE140…142, FR-SITE155, FR-SITE168), каталог цен продукта (`GET /api/pricing/catalog`: v4 — пакеты v4 на кнопках и заявка в
+   партнёры без ставки, ступени Workforce из `team`, иначе — как прежде, FR-SITE163…165, FR-SITE169) и партнёры через продукт (FR-SITE143…148) —
    `python3 tools/entry_check.py` (→ «ENTRY OK»; `--urls` — адреса кнопок, `--net --shots DIR` — снимки);
-   продукт на столе — заглушка `tools/api_stub.py` (CORS как у продукта; `catalog_mode` — v4, v4_product, v3
+   продукт на столе — заглушка `tools/api_stub.py` (CORS как у продукта; `catalog_mode` — v4, v4_team, v4_badteam, v4_product, v3
    по умолчанию, off, error…), страницы берут её из `window.AIT_API`.
 6. **Комментарии в коде объясняют «почему»** (со ссылкой на FR-SITE-N или
    жалобу пользователя), а не «что». Стиль — как в существующем коде.

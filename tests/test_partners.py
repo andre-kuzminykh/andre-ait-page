@@ -350,7 +350,8 @@ def test_program_matches_the_owner_table():
     """FR-SITE152: partners/program.json — одно место правды для главной и сайта партнёров; его числа — те, что в тексте владельца
     29.11: интервью €10 за 10 процессов, Нейроний $100 в месяц, таблица уровней, пример с двумя исполнителями (€41,40 / €24,00,
     €43,60 / €24,00, итого €85,00 / €48,00), стартовый пакет с Lead €159, комиссия 10 % (€1 с €10, $10 с $100), доход Lead (€80,
-    €1, $10; к 12-му месяцу €1 620 и $2 400 при 240 клиентах). Проверка сборщика ловит ошибку в любом из этих чисел."""
+    €1, $10; к 12-му месяцу €1 620 и $2 400 при 240 клиентах; Ред. 29.11 по слову владельца — подписка Нейроний Workforce на 10 рабочих
+    силах: $9,90 и $2 376, FR-SITE170). Проверка сборщика ловит ошибку в любом из этих чисел."""
     BP, prog = _program()
     assert BP.validate_program(prog) == []
     m = lambda o, c=False: BP.money(o, "ru", c).replace("\u00a0", " ")  # noqa: E731
@@ -362,13 +363,17 @@ def test_program_matches_the_owner_table():
         [("junior_plus", 6, "€41,40", "€24,00"), ("middle_plus", 4, "€43,60", "€24,00")]
     assert (m(ex["client"], True), m(ex["payout"], True)) == ("€85,00", "€48,00")
     c = prog["commission"]
-    assert (c["percent"], m(c["interview"]), m(c["neuronium"])) == (10, "€1", "$10")
+    assert (c["percent"], m(c["interview"])) == (10, "€1") and "neuronium" not in c, "комиссия с подписки — у ступеней Workforce"
     le = prog["lead_example"]
-    assert (m(le["review"]), m(le["interview"]), m(le["neuronium"]), le["clients"], m(le["orders"]), m(le["subscriptions"])) == \
-        ("€80", "€1", "$10", 240, "€1 620", "$2 400")
+    # FR-SITE170 (Ред. 29.11 по слову владельца): клиенты Lead — на ступени «10 рабочих сил»: $99, комиссия $9,90 в месяц
+    assert (m(le["review"]), m(le["interview"]), le["employees"], m(le["neuronium"]), le["clients"], m(le["orders"]), m(le["subscriptions"])) == \
+        ("€80", "€1", 10, "$9,90", 240, "€1 620", "$2 376")
     assert (prog["review"]["processes_per_hour"], prog["bootcamp"]["sessions"], prog["bootcamp"]["minutes"]) == (10, 12, 60)
     for path, bad in (("levels.1.client10", {"eur": 7000}), ("example.client", {"eur": 8400}), ("starter.price", {"eur": 15000}),
-                      ("commission.interview", {"eur": 200}), ("lead_example.orders", {"eur": 160000}), ("review.from", {"eur": 500})):
+                      ("commission.interview", {"eur": 200}), ("lead_example.orders", {"eur": 160000}), ("review.from", {"eur": 500}),
+                      ("team.tiers.2.per_unit", {"usd": 1000}), ("team.tiers.3.commission", {"usd": 3000}), ("team.topup.commission", {"usd": 90}),
+                      ("lead_example.neuronium", {"usd": 1000}), ("lead_example.subscriptions", {"usd": 240000}), ("team.tiers.1.price", {"eur": 4900}),
+                      ("team.default_employees", 20), ("team.tiers.4.employees", 30)):
         broken = json.loads(json.dumps(prog))
         seg = path.split(".")
         node = broken
@@ -376,6 +381,61 @@ def test_program_matches_the_owner_table():
             node = node[int(k)] if k.isdigit() else node[k]
         node[seg[-1]] = bad
         assert BP.validate_program(broken), "проверка пропустила ошибку в %s" % path
+
+
+WORKFORCE = [(1, "$19", "$19"), (3, "$49", "$16,33"), (10, "$99", "$9,90"), (30, "$299", "$9,97"), (100, "$999", "$9,99"),
+             (300, "$2 999", "$10"), (1000, "$9 999", "$10")]
+
+
+def test_workforce_tiers_follow_the_owner():
+    """FR-SITE166, NFR-SITE123 (владелец 29.11, ред. 3–5): Нейроний Workforce — ступени рабочих сил 1 · 3 · 10 · 30 · 100 · 300 · 1000 (по
+    умолчанию 10), $19 … $9 999 в месяц, «≈ за рабочую силу» — цена ÷ рабочие силы до цента (около $10, у малых дороже); 10 % партнёру —
+    с подписки и с докупки рабочей силы за $10; больше 1000 — по договору. Сборка проверяет арифметику."""
+    BP, prog = _program()
+    t = prog["team"]
+    m = lambda o, c=False: BP.money(o, "ru", c).replace("\u00a0", " ")  # noqa: E731
+    assert [(x["employees"], m(x["price"]), m(x["per_unit"])) for x in t["tiers"]] == WORKFORCE
+    assert [x["id"] for x in t["tiers"]] == ["e%d" % e for e, _p, _u in WORKFORCE] and t["default_employees"] == 10 and t["applies_to"] == "platform"
+    assert [m(x["commission"], True) for x in t["tiers"]] == ["$1,90", "$4,90", "$9,90", "$29,90", "$99,90", "$299,90", "$999,90"]
+    assert (m(t["topup"]["price"]), m(t["topup"]["commission"])) == ("$10", "$1")
+    assert not any(k in json.dumps(t, ensure_ascii=False).lower() for k in ("token", "токен")), "ред. 5: токенов клиент не видит"
+    assert BP.validate_team(t, 10) == []
+    bad = json.loads(json.dumps(t))
+    bad["tiers"][5]["per_unit"] = {"usd": 999}
+    assert BP.validate_team(bad, 10), "округление цены за рабочую силу — до цента"
+
+
+def test_workforce_price_function_matches_the_owner_points():
+    """FR-SITE166 (ред. 3), NFR-SITE123 (владелец 29.11, ред. 7: «1 человек, 2, 3 и до 10, потом 20, 30, 40 и тд - а потом 100, 150, 200, и
+    тд до 1000 - вот дискретно»): допустимые числа рабочих сил — 37 шагов (1…10, 20…100 через 10, 150…1000 через 50) с ценами в program.json;
+    цена шага — функция partners/workforce.js (линейно между ступенями, до доллара), её копии — в главной и лендинге; сборка сверяет шаги с
+    функцией и точками владельца: 6 → $70, 8 → $85, 40 → $399, 150 → $1 499, 350 → $3 499, 1000 → $9 999."""
+    import shutil
+    import subprocess
+    BP, prog = _program()
+    t = prog["team"]
+    anchors = [(x["employees"], x["price"]["usd"]) for x in t["tiers"]]
+    assert [x["employees"] for x in t["steps"]] == list(range(1, 11)) + list(range(20, 101, 10)) + list(range(150, 1001, 50)) and "any" not in t
+    assert all(x["price"]["usd"] == BP.workforce_price(x["employees"], anchors) for x in t["steps"])
+    assert [(x["employees"], x["price"]["usd"]) for x in t["examples"]] == [(6, 7000), (8, 8500), (40, 39900), (150, 149900), (350, 349900), (1000, 999900)]
+    assert [x["price"]["usd"] for x in t["steps"][:10]] == [1900, 3400, 4900, 5600, 6300, 7000, 7800, 8500, 9200, 9900]
+    for path, bad in (("team.examples.0.price", {"usd": 7100}), ("team.steps.5.price", {"usd": 7100}), ("team.steps.12.employees", 45)):
+        broken = json.loads(json.dumps(prog))
+        node, seg = broken, path.split(".")
+        for k in seg[:-1]:
+            node = node[int(k)] if k.isdigit() else node[k]
+        node[seg[-1]] = bad
+        assert BP.validate_program(broken), "сборка ловит ошибку в %s" % path
+    if not shutil.which("node"):
+        _skip("нет node")
+    code = ("var W = require(%s), a = %s, o = []; for (var n = 1; n <= 1000; n++) o.push(W.price(n, a)); process.stdout.write(JSON.stringify(o));"
+            % (json.dumps(BP.WORKFORCE_JS), json.dumps(anchors)))
+    got = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, timeout=30).stdout)
+    assert got == [BP.workforce_price(n, anchors) for n in range(1, 1001)], "страница и сборка считают одинаково"
+    src = _read("partners/workforce.js")
+    for page in ("index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html"):
+        inline = re.search(r'<script id="workforce-fn">\n(.*?)\n</script>', _read(page), re.S)
+        assert inline and inline.group(1) == src.strip(), "%s: копия partners/workforce.js устарела" % page
 
 
 def test_program_copies_and_amounts_are_built_from_the_file():
@@ -407,6 +467,16 @@ def _owner_text():
     return spec[spec.index("<!-- owner-text:begin -->"):spec.index("<!-- owner-text:end -->")].split("```text\n", 1)[1].rsplit("```", 1)[0]
 
 
+def _owner_redactions():
+    """FR-SITE170: строки текста владельца, пересчитанные «Ред. 29.11 по слову владельца» (Нейроний Workforce), — {было: стало} из SPEC-SITE.md."""
+    spec = _read("SPEC-SITE.md")
+    block = spec[spec.index("<!-- owner-redactions:begin -->"):spec.index("<!-- owner-redactions:end -->")]
+    was = re.findall(r"^- было: (.+)$", block, re.M)
+    now = re.findall(r"^  стало: (.+)$", block, re.M)
+    assert len(was) == len(now)
+    return dict(zip(was, now))
+
+
 def _norm(s):
     import html as H
     return re.sub(r"\s+", " ", H.unescape(s).replace("\u00a0", " ")).strip()
@@ -423,6 +493,10 @@ def test_guide_publishes_the_owner_text_verbatim():
             for tr in re.findall(r"<tr\b[^>]*>(.*?)</tr>", sec, re.S)]
     lines = [ln.strip() for ln in _owner_text().splitlines() if ln.strip()]
     assert len(lines) > 60, len(lines)
+    red = _owner_redactions()    # FR-SITE170: Нейроний Workforce вместо «$100 за 10 процессов» — с пометкой на странице
+    assert len(red) == 5 and all(w in lines for w in red), sorted(set(red) - set(lines))
+    lines = [red.get(ln, ln) for ln in lines]
+    assert "Ред. 29.11 по слову владельца: Нейроний Workforce — подписка по рабочим силам" in text
     seen_tables = 0
     for ln in lines:
         if " | " in ln:
@@ -521,9 +595,21 @@ def test_stub_catalog_follows_the_product_contract():
     assert (v4["levels"][0]["id"], v4["levels"][0]["price_cents"], v4["levels"][-1]["price10_cents"]) == ("junior", 490, 18900)
     assert v4["interview"] == {"cents": 1000, "block": 10} and v4["platform"] == {"cents": 10000, "block": 10}
     assert v4["starter"] == {"cents": 15900, "level": "lead"} and v4["ops_per_unit"] == 12 and v4["commission_bp"] == 1000
-    prod = catalog_v4("version")
-    assert prod["version"] == 4 and "v" not in prod
-    assert {k: x for k, x in prod.items() if k != "version"} == {k: x for k, x in v4.items() if k != "v"}
+    prod = catalog_v4("version", "v4_product")
+    assert prod["version"] == 4 and "v" not in prod and "team" not in prod
+    assert {k: x for k, x in prod.items() if k != "version"} == {k: x for k, x in v4.items() if k not in ("v", "team")}
+    # FR-SITE171: ступени Workforce в каталоге — {tiers: [{employees, platform_cents, currency}], default_employees}, больше последней — contact
+    team = v4["team"]     # вид каталога продукта andre-ai-strategy c97c120
+    assert [(x["employees"], x["platform_cents"], x["currency"], x["per_employee_cents"], x["contact"]) for x in team["tiers"][:-1]] == \
+        [(x["employees"], x["price"]["usd"], "usd", x["per_unit"]["usd"], False) for x in prog["team"]["tiers"]]
+    assert team["tiers"][-1]["contact"] is True and team["tiers"][-1]["employees"] == 1001 and team["default_employees"] == 10
+    assert (team["from"], team["text"], team["name"]) == (True, "от $19 в месяц", "Нейроний Workforce") and team["hint"].startswith("1 рабочая сила")
+    assert team["addon"] == {"unit_cents": 1000, "units": [1, 3, 10], "currency": "usd", "period": "current_month"}
+    assert team["steps"] == list(range(1, 11)) + list(range(20, 101, 10)) + list(range(150, 1001, 50)) and team["max"] == 1000, "ред. 7: шаги"
+    assert not {"any", "min", "step"} & set(team), "ред. 7 (39fdb26): полей any/min/step в каталоге нет"
+    alt = catalog_v4("v", "v4_team")["team"]
+    assert alt["default_employees"] == 20 and [x["employees"] for x in alt["tiers"]] == [5, 20, 50, 51] and alt["tiers"][-1]["contact"] is True
+    assert alt["addon"]["unit_cents"] == 1200 and alt["tiers"][1]["per_employee_cents"] == 995
     old = catalog_v3()
     assert old.get("v") != 4 and old.get("version") != 4
     st = ApiStub(origins=["http://site.test"])
@@ -531,7 +617,7 @@ def test_stub_catalog_follows_the_product_contract():
     url = st.url + "/api/pricing/catalog"
     try:
         assert st.catalog_mode == "v3", "по умолчанию — как продукт без PRICING_V4"
-        for mode, want in (("v4", v4), ("v4_product", prod), ("v3", old)):
+        for mode, want in (("v4", v4), ("v4_product", prod), ("v3", old), ("v4_team", catalog_v4("v", "v4_team"))):
             st.reset("ok", "ok", mode)
             r = opener.open(urllib.request.Request(url, headers={"Origin": "http://site.test", "Cookie": "sid=x"}), timeout=5)
             assert r.status == 200 and r.headers.get("Access-Control-Allow-Origin") == "http://site.test", mode
@@ -1240,7 +1326,7 @@ def test_render_become_a_partner():
                 pg.evaluate("(v) => { const r = document.querySelector('#calc-lv'); r.value = v; r.dispatchEvent(new Event('input')); }", i)
             lv = prog["levels"][i]
             assert pg.text_content("#calc-v") == lv["name"]
-            assert rows() == [[BP.money(lv["client10"], lang), BP.money(lv["payout10"], lang)], ["€10", "€1"], ["$100", "$10"]], (lang, i, rows())
+            assert rows() == [[BP.money(lv["client10"], lang), BP.money(lv["payout10"], lang)], ["€10", "€1"], ["$99", "$9.90" if lang == "en" else "$9,90"]], (lang, i, rows())
             assert lv["name"] in pg.get_attribute("#calc-lv", "aria-valuetext")
         _clean(pg, "как стать партнёром " + lang)
         ctx.close()
@@ -1273,18 +1359,18 @@ def test_render_guide_reads_on_the_phone():
 
 
 def test_render_guide_amounts_follow_the_language():
-    """NFR-SITE114 в Chromium: суммы руководства — из program.json на языке страницы: «€4,90», «€49,00», «€1 620», «$2 400» по-русски
-    и «€4.90», «€49.00», «€1,620», «$2,400» по-английски; EN | RU переписывает их на месте."""
+    """NFR-SITE114 в Chromium: суммы руководства — из program.json на языке страницы: «€4,90», «€49,00», «€1 620», «$2 376» по-русски
+    и «€4.90», «€49.00», «€1,620», «$2,376» по-английски (пример Lead — на 10 рабочих силах, FR-SITE170); EN | RU переписывает их на месте."""
     ctx, pg = _page(lang="en")
     row = lambda: pg.evaluate("[...document.querySelectorAll('#g-prices .gt-prices tbody tr')][0].innerText.split('\\t').map(x => x.trim())")  # noqa: E731
     assert row() == ["Junior", "€4.90", "€49.00", "€30.00"], row()
     lead = pg.inner_text("#g-referral")
-    assert "€1,620" in lead and "$2,400" in lead and "€80" in lead and "€1 from a €10 payment" in lead, lead
+    assert "€1,620" in lead and "$2,376" in lead and "€80" in lead and "€1 from a €10 payment" in lead, lead
     assert "€85.00" in pg.inner_text("#g-prices .gt-ex") and "€159" in pg.inner_text("#g-prices .g-starter")
     pg.click(".lang button[data-lang=ru]")
     assert row() == ["Junior", "€4,90", "€49,00", "€30,00"], row()
     lead = pg.inner_text("#g-referral").replace(" ", " ")
-    assert "€1 620" in lead and "$2 400" in lead and "€1 с оплаты €10" in lead, lead
+    assert "€1 620" in lead and "$2 376" in lead and "€1 с оплаты €10" in lead, lead
     _clean(pg, "суммы руководства")
     ctx.close()
 

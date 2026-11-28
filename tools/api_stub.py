@@ -16,7 +16,9 @@
   stub.mode       — каталог: "ok" | "empty" | "error" (500) | "slow" (ответ позже тайм-аута страницы) |
                     "nocors" (без Access-Control-Allow-Origin) | "badjson" | "notok" ({ok: false});
   stub.catalog_mode — каталог цен (GET /api/pricing/catalog): "v3" (прежний, без v: 4 — продукт без флага PRICING_V4; по
-                    умолчанию) | "off" (404 — ручки нет) | "v4" ({v: 4, levels, interview, platform, starter, ops_per_unit, commission_bp}) | "v4_product" (то же
+                    умолчанию) | "off" (404 — ручки нет) | "v4" ({v: 4, levels, interview, platform, starter, ops_per_unit, commission_bp, team —
+                    ступени Workforce по program.json}) | "v4_team" (team продукта со своими ступенями и ценами — сайт берёт их) | "v4_badteam"
+                    (team с ошибкой — сайт берёт program.json) | "v4_product" (то же без team
                     с version: 4 вместо v — так писал сервер продукта в 73b9ff3; с da992a3 он пишет оба) | "error" | "badjson" | "slow" |
                     "nocors";
   stub.post_mode  — заявки: "ok" | "error" (500) | "off" (404, флаг выключен) | "nocors" (предзапрос без CORS) |
@@ -131,7 +133,7 @@ class ApiStub:
                     return self._reply(500, {"ok": False, "error": "boom"}, mode)
                 if mode == "badjson":
                     return self._reply(200, b"<html>not json</html>", mode)
-                body = catalog_v3() if mode == "v3" else catalog_v4("version" if mode == "v4_product" else "v")   # v4 / v4_product
+                body = catalog_v3() if mode == "v3" else catalog_v4("version" if mode == "v4_product" else "v", mode)   # v4*
                 return self._reply(200, body, mode)
 
             def do_POST(self):
@@ -207,12 +209,41 @@ def _program():
         return json.load(f)
 
 
-def catalog_v4(key="v"):
+def _team_block(tiers, default, unit_cents, lang="ru", steps=None):
+    """FR-SITE171: блок `team` каталога продукта (andre-ai-strategy c97c120, pricing_team.catalog_block): ступени «от» с ценой за рабочую силу,
+    последняя — «по договору» (contact), подпись и подсказка, «от $N в месяц», докупка рабочих сил (addon)."""
+    def per(c, e):
+        return (2 * c + e) // (2 * e)
+    first = tiers[0][1]
+    money = "$%s" % "{:,}".format(first // 100).replace(",", " ") if first % 100 == 0 else "$%.2f" % (first / 100.0)
+    out = [{"employees": e, "contact": False, "currency": "usd", "cents": c, "platform_cents": c, "from": True, "per_employee_cents": per(c, e),
+            "band": str(e)} for e, c in tiers]
+    out.append({"employees": tiers[-1][0] + 1, "contact": True, "currency": "usd", "platform_cents": None, "cents": None, "from": True})
+    return {"name": "Нейроний Workforce", "hint": "1 рабочая сила — работа одного сотрудника на полный день — как лошадиные силы, только человеческие",
+            "from": True, "from_cents": first, "currency": "usd", "text": "от %s в месяц" % money, "tiers": out, "default_employees": default,
+            "steps": steps or [e for e, _c in tiers], "max": tiers[-1][0],   # ред. 7 (39fdb26): допустимые числа рабочих сил и предел
+            "needs": ["strategy", "consultant", "os"], "period": "month", "auto_renew": True, "process_limit": None,
+            "addon": {"unit_cents": unit_cents, "units": [1, 3, 10], "currency": "usd", "period": "current_month"}}
+
+
+def team_of(prog):
+    """FR-SITE171: ступени Workforce program.json — в виде каталога продукта."""
+    t = prog["team"]
+    return _team_block([(x["employees"], x["price"]["usd"]) for x in t["tiers"]], t["default_employees"], t["topup"]["price"]["usd"],
+                       steps=[x["employees"] for x in t["steps"]])
+
+
+# FR-SITE169: «свои» ступени продукта — заметно другие числа, ступень по умолчанию и цена докупки: так видно, что сайт берёт их из каталога
+ALT_TEAM = _team_block([(5, 5900), (20, 19900), (50, 49900)], 20, 1200, steps=[5, 10, 15, 20, 30, 40, 50])
+
+
+def catalog_v4(key="v", mode="v4"):
     """FR-SITE165: каталог цен v4 в виде продукта (andre-ai-strategy 73b9ff3, GET /api/pricing/catalog под PRICING_V4) — числа из
     partners/program.json. key — как называется номер версии: «v» (договорённость) или «version» (так писал сервер продукта в 73b9ff3;
-    с da992a3 — оба ключа)."""
+    с da992a3 — оба ключа). FR-SITE169, FR-SITE171: в режиме v4 — ступени Workforce (team) по program.json, v4_team — свои ступени
+    продукта, v4_badteam — ступени с ошибкой (сайт их не берёт), v4_product — без team (как продукт до ступеней)."""
     prog = _program()
-    return {"ok": True, key: 4,
+    out = {"ok": True, key: 4,
             "levels": [{"id": lv["id"], "rank": i + 1, "name": lv["name"], "price_cents": lv["client"]["eur"], "price10_cents": lv["client10"]["eur"],
                         "payout10_cents": lv["payout10"]["eur"], "payout_cents": lv["payout10"]["eur"] // 10,
                         "work": {"ru": "", "en": ""}, "raises": {"ru": "", "en": ""}}
@@ -221,6 +252,13 @@ def catalog_v4(key="v"):
             "platform": {"cents": prog["neuronium"]["price"]["usd"], "block": prog["neuronium"]["processes"]},
             "starter": {"cents": prog["starter"]["price"]["eur"], "level": prog["starter"]["level"]},
             "ops_per_unit": 12, "commission_bp": prog["commission"]["percent"] * 100}
+    if mode == "v4":
+        out["team"] = team_of(prog)
+    elif mode == "v4_team":
+        out["team"] = json.loads(json.dumps(ALT_TEAM))   # свои ступени продукта
+    elif mode == "v4_badteam":
+        out["team"] = {"tiers": [{"employees": 10, "platform_cents": 9900}, {"employees": 3, "platform_cents": 4900}], "default_employees": 10}
+    return out
 
 
 def catalog_v3():

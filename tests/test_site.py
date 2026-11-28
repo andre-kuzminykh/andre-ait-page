@@ -296,16 +296,26 @@ def test_v4_has_three_positions_and_the_starter_pack():
     assert '<em class="t-badge" data-i18n="rec">Рекомендуем</em>' in _card("starter")
     for key, path, per in (("interview", "interview.price", '<span class="per" data-i18n="s8.once">разово</span>'),
                            ("review", "review.from", '<span class="per" data-i18n="s8.per.p">за процесс</span>'),
-                           ("neuronium", "neuronium.price", '<span class="per" data-i18n="s8.per.m">в месяц</span>'),
+                           ("neuronium", "team.tiers.e10.price", '<span class="per" data-i18n="s8.per.m">в месяц</span>'),
                            ("starter", "starter.price", '<span class="per" data-i18n="s8.once">разово</span>')):
-        row = '<b class="num" data-pv="%s">%s</b>%s' % (path, BP.big_money(BP.resolve(prog, path), "ru"), per)
+        tv = ' data-tv="price"' if key == "neuronium" else ""
+        row = '<b class="num" data-pv="%s"%s>%s</b>%s' % (path, tv, BP.big_money(BP.resolve(prog, path), "ru"), per)
         assert row in _card(key), (key, row)
-    assert '<span class="pre" data-i18n="s8.from">от</span><b class="num" data-pv="review.from">' in _card("review")
-    got = [BP.money(BP.resolve(prog, p), "ru") for p in ("interview.price", "review.from", "neuronium.price", "starter.price")]
-    assert got == ["€10", "€4,90", "$100", "€159"], got
+    for key in ("review", "neuronium"):    # ред. 3: у Нейрония — «от» (работа моделей включена, не хватит — докупка)
+        assert '<span class="pre" data-i18n="s8.from">от</span><b class="num" data-pv="' in _card(key), key
+    got = [BP.money(BP.resolve(prog, p), "ru") for p in ("interview.price", "review.from", "team.tiers.e10.price", "starter.price")]
+    assert got == ["€10", "€4,90", "$99", "€159"], got
+    # FR-SITE167 (владелец 29.11, ред. 2–5): три позиции в любом сочетании — названия
+    for key, i18n, ru, en in (("interview", "p5.s", "ИИ-стратегия с Andre AI", "AI strategy with Andre AI"),
+                              ("review", "p5.r", "Консультант внедряет", "A consultant implements it"),
+                              ("neuronium", "p5.n", "Нейроний Workforce", "Neuronium Workforce")):
+        assert '<p class="t-name" data-i18n="%s">%s</p>' % (i18n, ru) in _card(key) and "'%s': '%s'" % (i18n, en) in html, key
+    assert 'data-i18n="s8.need">Что вам нужно? Любое сочетание<' in sec and "'s8.need': 'What do you need? Any combination'" in html
     for gone in ('id="emp-n"', 'id="period"', 'id="bands"', 'data-period=', "Сотрудников", "−17%", "По запросу", "On request",
-                 "Team size", "на сотрудника", "per employee", "var BANDS", "var EMP", "YEAR_PAID", "BOOT", "pkgPrice", "perEmp"):
+                 "Team size", "на сотрудника", "per employee", "var BANDS", "YEAR_PAID", "BOOT", "pkgPrice", "perEmp",
+                 "Сколько у вас сотрудников", "How many employees"):     # ред. 4: ступень — рабочие силы, не сотрудники компании
         assert gone not in html, gone
+    assert not re.search(r"(?i)токен|token", html), "ред. 5: слова «токены» на сайте нет — работа моделей включена в рабочие силы"
     assert 'data-i18n="s8.gift">ИИ-диагностика и первый процесс — бесплатно<' in sec
     assert "'s8.gift': 'AI assessment and your first process are free'" in html
     assert 'data-i18n="s8.first">Первый процесс из 10 — бесплатно<' in _card("interview"), "первый процесс входит в первый блок из 10"
@@ -366,25 +376,26 @@ def test_each_position_has_its_own_button_into_the_product():
     sec, js, html = _pricing(), _calc_js(), _html()
     labels = re.findall(r'<a class="t-go" href="([^"]+)" data-pick="(\w+)"><span data-i18n="s8\.go\.(\w+)">(.*?)</span><i', sec)
     assert [(p, k) for _h, p, k, _t in labels] == [(k, k) for k in POSITIONS]
-    want = {"interview": "Начать интервью — €10", "review": "Заказать проверку — от €4,90", "neuronium": "Подключить Нейроний — $100/мес",
+    want = {"interview": "Начать интервью — €10", "review": "Заказать проверку — от €4,90", "neuronium": "Подключить Нейроний — от $99/мес",
             "starter": "Стартовый пакет — €159"}
     for href, key, _k, text in labels:
-        assert href == "https://strategy.andre.technology/?pkg=%s&amp;lang=ru" % HOME_PKG[key], (key, href)
+        assert href == "https://strategy.andre.technology/?pkg=%s&amp;employees=10&amp;lang=ru" % HOME_PKG[key], (key, href)
         assert re.sub(r"<[^>]+>", "", text) == want[key], (key, text)
     for en in ("'s8.go.interview': 'Start the interview — <span data-pv=\"interview.price\">€10</span>'",
                "'s8.go.review': 'Order a review — from <span data-pv=\"review.from\">€4.90</span>'",
-               "'s8.go.neuronium': 'Connect Neuronium — <span data-pv=\"neuronium.price\">$100</span>/mo'",
+               "'s8.go.neuronium': 'Connect Neuronium — from <span data-pv=\"team.tiers.e10.price\" data-tv=\"price\">$99</span>/mo'",
                "'s8.go.starter': 'Starter pack — <span data-pv=\"starter.price\">€159</span>'"):
         assert en in html, en
     assert "var PKG = { interview: 'strategy', review: 'transformation', neuronium: 'platform', starter: 'transformation' };" in js
-    assert "function entryUrl(key) { return PRODUCT + '?pkg=' + (V4 ? PKG4 : PKG)[key] + '&lang=' + state.lang + REF; }" in js   # FR-SITE163
+    assert ("function entryUrl(key) { return PRODUCT + '?pkg=' + (V4 ? PKG4 : PKG)[key] + '&employees=' + tierOf(EMP).employees + '&lang=' + "
+            "state.lang + REF; }") in js   # FR-SITE163, FR-SITE168
     assert "$$('#pkgs .t-go').forEach(function (a) { a.setAttribute('href', entryUrl(a.getAttribute('data-pick'))); });" in js
     assert "var PRODUCT = 'https://strategy.andre.technology/';" in js and '<button class="t-go"' not in sec and "target=" not in sec
     from tools import entry_check as E
     assert E.HOME_PKG == HOME_PKG and E.home_expected("review", "en", E.PROMO_REF) == \
-        "https://strategy.andre.technology/?pkg=transformation&lang=en&promo=NIKA10&partner=nika-vetrova"
-    assert E.home_expected("review", "en", E.PROMO_REF, v4=True) == \
-        "https://strategy.andre.technology/?pkg=review&lang=en&promo=NIKA10&partner=nika-vetrova"
+        "https://strategy.andre.technology/?pkg=transformation&employees=10&lang=en&promo=NIKA10&partner=nika-vetrova"
+    assert E.home_expected("review", "en", E.PROMO_REF, v4=True, employees=300) == \
+        "https://strategy.andre.technology/?pkg=review&employees=300&lang=en&promo=NIKA10&partner=nika-vetrova"
 
 
 def test_quote_opens_the_lead_form():
@@ -440,12 +451,12 @@ def test_spec_lists_the_entry_requirements_and_their_tests():
 
 
 def test_spec_lists_the_v4_requirements_and_their_tests():
-    """Трассировка FR-SITE152…165, NFR-SITE114…122: у каждого — раздел в спеке, каждый названный там тест есть в своём файле."""
+    """Трассировка FR-SITE152…172, NFR-SITE114…125: у каждого — раздел в спеке, каждый названный там тест есть в своём файле."""
     spec = _read("SPEC-SITE.md")
     sec = spec[spec.index("## Цены v4 и руководство партнёров"):]
-    for n in range(152, 166):
+    for n in range(152, 173):
         assert "### FR-SITE%d — " % n in sec, "нет FR-SITE%d" % n
-    for n in range(114, 123):
+    for n in range(114, 126):
         assert "### NFR-SITE%d — " % n in sec, "нет NFR-SITE%d" % n
     for mod in ("test_site", "test_partners", "test_strategy"):
         src = _read("tests/%s.py" % mod)
@@ -488,7 +499,7 @@ def test_position_button_label_fits_inside_its_padding():
     tools/pricing_check.py (goOut) и test_render_price_fit_is_deterministic_and_inside_the_card (1440, 1280, 1024, 390; RU и EN)."""
     html, js = _html(), _calc_js()
     assert "function shrinkGo(a) {" in js and "$$('#pkgs .t-go').forEach(shrinkGo);" in js
-    assert ("w = label.offsetWidth, over = w + (icon && icon !== label ? icon.offsetWidth + (parseFloat(cs.columnGap) || 0) : 0) - room;") in js
+    assert ("w = Math.max(label.offsetWidth, label.scrollWidth), over = w + (icon && icon !== label ? icon.offsetWidth + (parseFloat(cs.columnGap) || 0) : 0) - room;") in js
     assert "label.style.fontSize = Math.max(fs * 0.7, fs * (w - over - 1) / w).toFixed(2) + 'px';" in js
     assert "if (over <= 1) return;" in js, "ширины округлены до пикселя — перебор в 1 px не ужимаем"
     assert "#pkgs .t-go > span, #pkgs .t-go > span * { transition: none !important; }" in html
@@ -522,16 +533,21 @@ def test_faq_prices_follow_v4():
         assert gone not in html, gone
     assert ('<p data-i18n="fa.s5">ИИ-интервью и подготовка 10 процессов — <span data-pv="interview.price">€10</span> разово, '
             'цена не зависит от размера компании. ИИ-диагностика и первый процесс — бесплатно: первый процесс входит в первый блок из 10.</p>') in html
-    assert ('<p data-i18n="fa.o6">Нейроний на 10 процессов — <span data-pv="neuronium.price">$100</span> за каждый оплаченный месяц. '
-            'Стартовый пакет с Lead — <span data-pv="starter.price">€159</span> разово: интервью и базовая проверка 10 процессов, '
-            'подписка — отдельно.</p>') in html
+    # FR-SITE167 (ред. 4–5): Нейроний Workforce — помесячно по рабочим силам, «от», работа моделей включена, не хватит — докупка; без «токенов»
+    assert ('<p data-i18n="fa.o6">Нейроний Workforce — помесячно по рабочим силам: сколько сотрудников на полный день заменяют ваши ИИ-агенты, '
+            'как лошадиные силы, только человеческие. От <span data-pv="team.tiers.e1.price">$19</span> за 1, от '
+            '<span data-pv="team.tiers.e10.price">$99</span> за 10, от <span data-pv="team.tiers.e1000.price">$9\u00a0999</span> за 1000 — около '
+            '<span data-pv="team.topup.price">$10</span> за рабочую силу; работа моделей включена, не хватит — докупите рабочие силы по '
+            '<span data-pv="team.topup.price">$10</span>. Больше 1000 — по договору. Стартовый пакет с Lead — '
+            '<span data-pv="starter.price">€159</span> разово: интервью и базовая проверка 10 процессов, подписка — отдельно.</p>') in html
     assert ('<p data-i18n="fa.t4">По уровню консультанта: от <span data-pv="levels.junior.client">€4,90</span> за процесс у Junior до '
             '<span data-pv="levels.chief.client">€18,90</span> у Chief. 10 процессов — около часа работы консультанта. Платите только '
             'за принятый результат, срок — неделя.</p>') in html
     assert ("'fa.t4': 'By consultant level: from <span data-pv=\"levels.junior.client\">€4.90</span> per process with a Junior to "
             "<span data-pv=\"levels.chief.client\">€18.90</span> with a Chief.") in html
     assert "'fa.s5': 'The AI interview and 10 prepared processes — <span data-pv=\"interview.price\">€10</span> one-time" in html
-    assert "'fa.o6': 'Neuronium for 10 processes — <span data-pv=\"neuronium.price\">$100</span> for each paid month." in html
+    assert ("'fa.o6': 'Neuronium Workforce is paid monthly by workforce — how many full-time employees’ worth of work your AI agents do, like "
+            "horsepower, only human: from <span data-pv=\"team.tiers.e1.price\">$19</span> for 1") in html
 
 
 def test_v4_prices_come_only_from_the_program():
@@ -743,7 +759,7 @@ def test_render_package_buttons_lead_into_the_product():
             for key in POSITIONS:
                 assert got[key] == (E.home_expected(key, lang), None, "A"), (size, lang, key, got[key])
             cards = E.home_cards(pg)
-            for key, path in (("interview", "interview.price"), ("review", "review.from"), ("neuronium", "neuronium.price"), ("starter", "starter.price")):
+            for key, path in (("interview", "interview.price"), ("review", "review.from"), ("neuronium", "team.tiers.e10.price"), ("starter", "starter.price")):
                 m = BP.money(BP.resolve(prog, path), lang)
                 assert m in cards[key]["price"] and m in cards[key]["go"], (size, lang, key, cards[key])
             other = "en" if lang == "ru" else "ru"
@@ -782,6 +798,36 @@ def test_render_partner_link_promo_reaches_the_product():
         ctx.close()
 
 
+def test_workforce_card_chips_and_tier_prices():
+    """FR-SITE166, FR-SITE167 (владелец 29.11, ред. 3–5): карточка «Нейроний Workforce» — «от» и цена ступени по умолчанию (10 → $99),
+    «≈ $9,90 за рабочую силу», «Работа моделей включена», «Сколько рабочих сил вам нужно?» с чипами 1 · 3 · 10 · 30 · 100 · 300 · 1000 (нажат
+    10) и «больше 1000» — заявка «Связаться», подсказка про лошадиные силы, под кнопкой — докупка по $10; скрипт меняет цену и адреса по чипу."""
+    BP, prog = _program()
+    card, js, html = _card("neuronium"), _calc_js(), _html()
+    chips = re.findall(r'<button type="button" class="chip" data-emp="(\d+)" aria-pressed="(true|false)">(\d+)</button>', card)
+    assert [(int(e), pr, int(t)) for e, pr, t in chips] == \
+        [(x["employees"], "true" if x["employees"] == prog["team"]["default_employees"] else "false", x["employees"]) for x in prog["team"]["tiers"]]
+    assert ('<a class="chip chip-more" href="mailto:admin@andre.technology?subject=Pricing%3A%20Neuronium%20Workforce%20over%201000" data-more '
+            'aria-haspopup="dialog"><span data-i18n="s8.wf.more">больше <span data-tv="max">1000</span></span></a>') in card
+    for ru in ('data-i18n="s8.wf.q">Сколько рабочих сил вам нужно?<',
+               'data-i18n="s8.wf.hint">1 рабочая сила — работа одного сотрудника на полный день — как лошадиные силы, только человеческие<',
+               '<span data-i18n="s8.inc">Работа моделей включена</span>', '<span data-pv="team.tiers.e10.per_unit" data-tv="pu">$9,90</span> за рабочую силу',
+               'data-i18n="s8.topup">Не хватит — докупите рабочие силы по <span data-pv="team.topup.price" data-tv="topup">$10</span><'):
+        assert ru in card, ru
+    for en in ("'s8.wf.q': 'How much workforce do you need?'", "'s8.inc': 'Model work included'",
+               "'s8.wf.hint': '1 workforce unit is the work of one full-time employee — like horsepower, only human'",
+               "'s8.pu': '≈ <span data-pv=\"team.tiers.e10.per_unit\" data-tv=\"pu\">$9.90</span> per workforce unit'"):
+        assert en in html, en
+    for line in ("function perUnit(t) { return { usd: t.pu !== null && t.pu !== undefined ? t.pu : Math.floor((2 * t.price.usd + t.employees) / (2 * t.employees)) }; }",
+                 "if (TEAM.topup) val.topup = { usd: TEAM.topup };",
+                 "if (b) { e.stopPropagation(); EMP = +b.getAttribute('data-emp'); EMP_PICKED = true; renderPrices(); return; }",
+                 "e.preventDefault(); e.stopPropagation(); openLead(moreSource(), 'team');",
+                 "function moreSource() { return 'Pricing: Neuronium Workforce over ' + lastTier(); }",
+                 "fillPrices(); fillTier();"):
+        assert line in js, line
+    assert "team: ['Больше рабочих сил', 'Оставьте контакт — подберём условия Нейрония под ваш объём.']" in html
+
+
 def test_home_reads_the_product_catalog():
     """FR-SITE163, NFR-SITE121: главная спрашивает каталог цен продукта — GET /api/pricing/catalog по CORS, без кук, не дольше 4 с.
     Каталог v4 (`v: 4` по договорённости; сервер продукта в 73b9ff3 писал `version: 4` — понимаем оба) — кнопки позиций шлют пакеты v4: интервью →
@@ -795,9 +841,10 @@ def test_home_reads_the_product_catalog():
                  "var opt = { method: 'GET', mode: 'cors', credentials: 'omit', headers: { 'Accept': 'application/json' } };",
                  "fetch(PRODUCT_API + '/api/pricing/catalog', opt)",
                  ".then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })",
-                 ".then(function (j) { clearTimeout(tm); if (catalogV4(j)) { V4 = true; renderPrices(); } }, function () { clearTimeout(tm); });",
+                 "clearTimeout(tm); if (!catalogV4(j)) return;",
+                 "if (t) { TEAM = t; if (!EMP_PICKED || !findTier(EMP)) EMP = TEAM.def; renderChips(); }",
                  "tm = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);",
-                 "e.preventDefault(); openLead(QUOTE_SOURCE, 'quote'); });\n  readCatalog();"):
+                 "    b.addEventListener('keydown', keepKey);\n  });\n  readCatalog();"):
         assert line in js, line
     assert B.PKG_V4 == {"interview": "interview", "review": "review", "neuronium": "platform", "starter": "starter"}
     assert B.PRODUCT_API == "https://strategy.andre.technology"
@@ -811,7 +858,8 @@ def test_render_home_follows_the_product_catalog():
     каталога (404), сбой, не JSON, закрытый CORS — прежние пакеты (FR-SITE155), суммы на кнопках прежние."""
     E, st = _stand()
     BP, prog = _program()
-    for mode in ("v4", "v4_product", "v3", "off", "error", "badjson", "nocors"):
+    import api_stub as ST
+    for mode in ("v4", "v4_team", "v4_badteam", "v4_product", "v3", "off", "error", "badjson", "nocors"):
         v4 = mode.startswith("v4")
         st.stub.reset("empty", "ok", mode)
         for lang in ("ru", "en"):
@@ -820,17 +868,111 @@ def test_render_home_follows_the_product_catalog():
             E.open_home(pg, st.base, lang, E.PROMO_QS)
             E.wait_catalog(pg, st.stub, v4)
             got = E.home_links(pg)
+            emp = ST.ALT_TEAM["default_employees"] if mode == "v4_team" else None     # FR-SITE169: ступени продукта — своя ступень по умолчанию
             for key in POSITIONS:
-                assert got[key] == (E.home_expected(key, lang, E.PROMO_REF, v4), None, "A"), (mode, lang, key, got[key])
-            assert BP.money(prog["neuronium"]["price"], lang) in E.home_cards(pg)["neuronium"]["go"], mode
+                assert got[key] == (E.home_expected(key, lang, E.PROMO_REF, v4, emp), None, "A"), (mode, lang, key, got[key])
+            chips = pg.evaluate("[...document.querySelectorAll('#team-chips [data-emp]')].map(b => +b.dataset.emp)")
+            assert chips == ([5, 20, 50] if mode == "v4_team" else [x["employees"] for x in prog["team"]["tiers"]]), (mode, chips)
+            want = BP.money({"usd": 19900 if mode == "v4_team" else 9900}, lang)     # цена ступени по умолчанию: своя у ступеней продукта
+            assert want in E.home_cards(pg)["neuronium"]["go"], (mode, want)
             if v4 and lang == "ru":
                 pg.click('.lang [data-lang="en"]')
-                assert E.home_links(pg)["starter"][0] == E.home_expected("starter", "en", E.PROMO_REF, True), mode
+                assert E.home_links(pg)["starter"][0] == E.home_expected("starter", "en", E.PROMO_REF, True, emp), mode
+                if mode == "v4_team":   # FR-SITE169: цена за рабочую силу и докупка — из каталога продукта (per_employee_cents, addon)
+                    foot = pg.evaluate("document.querySelector('#pkgs .tier[data-pkg=neuronium] .t-foot').innerText")
+                    add = pg.evaluate("document.querySelector('#pkgs .tier[data-pkg=neuronium] .t-add').innerText")
+                    assert "$12" in foot and "$9.95" in add, (foot, add)
             if mode != "nocors":   # закрытый CORS браузер сам пишет в консоль — это и есть сбой, который страница переживает
                 assert not [x for x in pg.errors if "Failed to load resource" not in x], (mode, pg.errors)
             ctx.close()
         asked = list(st.stub.catalogs)    # у заглушки на столе есть кука — каталог спрашивают без неё (NFR-SITE121)
         assert asked and all(p == "/api/pricing/catalog" and c is None for p, o, c in asked), (mode, asked)
+
+
+def test_render_workforce_chips_change_price_and_links():
+    """FR-SITE166, FR-SITE168 в Chromium: RU и EN, компьютер и телефон — чип ступени меняет цену «от», «≈ за рабочую силу» и надпись кнопки
+    Нейрония и адреса всех кнопок (employees=N; промокод партнёра — как прежде); «больше 1000» открывает заявку «Связаться» с источником
+    «Pricing: Neuronium Workforce over 1000»; на телефоне чипы — не ниже 44 px."""
+    E, st = _stand()
+    BP, prog = _program()
+    probe = ("(() => { const c = document.querySelector('#pkgs .tier[data-pkg=neuronium]'), t = e => e.innerText.replace(/\\s+/g, ' ').trim();"
+             " return [t(c.querySelector('.pr-row')), t(c.querySelector('.t-add')), t(c.querySelector('.t-go')),"
+             " Math.min(...[...c.querySelectorAll('.chip')].map(b => b.getBoundingClientRect().height)) /"
+             " (parseFloat(document.querySelector('#pricing .frame > .inner').style.zoom) || 1)]; })()")   # 44 px вёрстки; ужатый слайд — целиком
+    for size in (E.DESKTOP, E.PHONE):
+        for lang in ("ru", "en"):
+            ctx, pg = st.page(size, lang, touch=size == E.PHONE)
+            E.open_home(pg, st.base, lang, E.PROMO_QS)
+            for x in prog["team"]["tiers"]:
+                pg.evaluate("document.querySelector('#team-chips [data-emp=\"%d\"]').click()" % x["employees"])
+                got = E.home_links(pg)
+                for key in POSITIONS:
+                    assert got[key][0] == E.home_expected(key, lang, E.PROMO_REF, employees=x["employees"]), (size, lang, x["id"], key, got[key])
+                price, add, go, chip = pg.evaluate(probe)
+                m, u = BP.money(x["price"], lang).replace("\u00a0", " "), BP.money(x["per_unit"], lang).replace("\u00a0", " ")
+                bare = lambda v: re.sub(r"[\s,]", "", v)  # noqa: E731 — у крупной цены разряды — узким промежутком
+                assert bare(m) in bare(price) and m in go and u in add, (size, lang, x["id"], price, add, go)
+                if size == E.PHONE:
+                    assert chip >= 43.5, (lang, chip)
+            pg.evaluate("document.querySelector('#team-chips [data-more]').click()")
+            pg.wait_for_selector("#lead:not([hidden])")
+            pg.fill("#lead-name", "Big Co")
+            pg.fill("#lead-email", "big@example.com")
+            pg.evaluate("document.querySelector('#lead-form').requestSubmit()")
+            pg.wait_for_selector("#lead-done:not([hidden])")
+            assert pg.leads[-1]["interested_in"] == "Pricing: Neuronium Workforce over 1000", pg.leads[-1]
+            assert not [x for x in pg.errors if "Failed to load resource" not in x], pg.errors
+            ctx.close()
+
+
+def test_workforce_steps_control():
+    """FR-SITE166 (ред. 3, владелец 29.11, ред. 7): под чипами — −/+ и крупное число: рабочие силы — только из списка шагов (program.json,
+    каталог продукта — team.steps), −/+ — к соседнему шагу, на краях неактивны; цена шага — функцией partners/workforce.js; Пробел и Enter на
+    −/+ слайды не листают. Поля «другое число» нет."""
+    card, js, html = _card("neuronium"), _calc_js(), _html()
+    assert ('<div class="wf-nav"><button type="button" class="wf-step" data-step="-1" aria-label="Меньше рабочих сил" data-i18n-aria="wfm">−</button>'
+            '<b id="wf-n" aria-live="polite">10</b><button type="button" class="wf-step" data-step="1" aria-label="Больше рабочих сил" '
+            'data-i18n-aria="wfp">+</button></div>') in card
+    assert 'id="wf-n" type="number"' not in html and "другое число" not in html and "wfm: 'Less workforce'" in html
+    for line in ("if (W && TEAM.steps.indexOf(n) >= 0) {",
+                 "EMP = st[Math.min(Math.max(i + dir, 0), st.length - 1)]; EMP_PICKED = true; renderPrices();",
+                 "b.disabled = +b.getAttribute('data-step') < 0 ? i <= 0 : i >= TEAM.steps.length - 1;",
+                 "if (!steps || !steps.length) steps = out.map(function (x) { return x.employees; });"):
+        assert line in js, line
+    assert html.index('<script id="workforce-fn">') < html.index('<script type="application/json" id="program-data">') < html.index("\n<script>\n", html.index("program-data"))
+
+
+def test_render_workforce_steps():
+    """FR-SITE166 (ред. 3), FR-SITE168, FR-SITE169 в Chromium: главная и лендинг, RU и EN — от 10 «+» → 20 ($199), «+» → 30 ($299), «−» → 20,
+    «−» → 10, «−» → 9 ($92, «≈ $10,22 за рабочую силу»), адреса — employees=9; на 1 и на 1000 соседней ступени нет — кнопка неактивна;
+    каталог продукта со своими шагами (team.steps) — ходят по ним."""
+    E, st = _stand()
+    pages = (("главная", E.open_home, "#pkgs .tier[data-pkg=neuronium]", ".pr-row", ".t-add", lambda pg: {k: v[0] for k, v in E.home_links(pg).items()}),
+             ("лендинг", E.open_landing, "#calc .pk[data-pkg=neuronium]", ".pk-price", ".pk-next", E.landing_links))
+    for name, opener, card, price_sel, add_sel, links in pages:
+        for lang in ("ru", "en"):
+            ctx, pg = st.page(lang=lang)
+            opener(pg, st.base, lang)
+            text = lambda sel: pg.evaluate("document.querySelector('%s %s').innerText" % (card, sel)).replace("\u00a0", " ")  # noqa: E731
+            num = lambda: pg.evaluate("document.querySelector('#wf-n').textContent")  # noqa: E731
+            for step, want, price in ((1, "20", "$199"), (1, "30", "$299"), (-1, "20", "$199"), (-1, "10", "$99"), (-1, "9", "$92")):
+                pg.evaluate("document.querySelector('.wf-step[data-step=\"%d\"]').click()" % step)
+                assert num() == want and price in text(price_sel), (name, lang, want, text(price_sel))
+            assert ("$10,22" if lang == "ru" else "$10.22") in text(add_sel), (name, lang, text(add_sel))
+            assert all("employees=9&" in href for href in links(pg).values()), (name, lang, links(pg))
+            pg.evaluate("document.querySelector('#team-chips [data-emp=\"1\"]').click()")
+            assert pg.evaluate("document.querySelector('.wf-step[data-step=\"-1\"]').disabled") is True
+            pg.evaluate("document.querySelector('#team-chips [data-emp=\"1000\"]').click()")
+            assert pg.evaluate("document.querySelector('.wf-step[data-step=\"1\"]').disabled") is True and "$9" in text(price_sel)
+            assert not [x for x in pg.errors if "Failed to load resource" not in x], pg.errors
+            ctx.close()
+    st.stub.reset("empty", "ok", "v4_team")
+    ctx, pg = st.page(lang="ru", api=True)
+    E.open_home(pg, st.base, "ru")
+    E.wait_catalog(pg, st.stub, True)
+    pg.evaluate("document.querySelector('.wf-step[data-step=\"1\"]').click()")
+    assert pg.evaluate("document.querySelector('#wf-n').textContent") == "30", "шаги каталога: 20 → 30"
+    ctx.close()
 
 
 def test_render_quote_keeps_the_lead_form():
