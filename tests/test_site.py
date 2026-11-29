@@ -230,35 +230,24 @@ def test_case_cards_are_the_same_size_and_two_lines_at_most():
 
 
 def test_custom_price_does_not_grow_the_cards():
-    """«Почему когда Custom выбираю, увеличиваются блоки»: колонки не растут от
-    содержимого. NFR-SITE103 (ред. 29.11, NFR-SITE116): строка цены не переносится и
-    держит высоту крупного числа (--nf), строка под ценой держит место; длинную цену
-    ужимает скрипт по ширине карточки; таблица уровней раскрывается поверх карточки
-    проверки — карточка от неё не растёт."""
+    """«Почему когда Custom выбираю, увеличиваются блоки»: колонки не растут от содержимого. NFR-SITE103 (ред. 9): карточка цены и
+    дополнение — две колонки (1,25 : 1), дополнение заходит под карточку; строка цены не переносится и держит высоту крупного числа (--nf);
+    длинную цену ($9 999) ужимает скрипт по ширине карточки."""
     html = _html()
-    assert ".tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));" in html
-    assert "grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr);" in html, \
-        "колонка карточки не шире самой карточки"
+    assert ".plan-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }" in html
     assert (".t-pr .pr-row { display: flex; align-items: flex-start; flex-wrap: nowrap; white-space: nowrap; "
             "min-height: var(--nf); }") in html
     assert ".t-pr .num { font-size: var(--nf);" in html
-    assert ".t-pr .t-add { margin: 0.7rem 0 0; min-height: 1.4em;" in html
-    assert ".t-inc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr);" in html
     assert "function fitPrices()" in html and "shrink(r, $('.num', r), 0.55);" in html
-    assert "$$('#pkgs .t-add').forEach(function (a) { shrink(a, a, 0.7); });" in html
-    assert ".lv-panel { position: absolute; inset: 0; z-index: 3;" in html, "таблица уровней — поверх карточки"
-    assert ".tier.lv-on > :not(.lv-panel) { opacity: 0; }" in html, "не visibility: её переход в 1 мс сорвал бы возврат фокуса"
-    assert ("$$(':scope > :not(.lv-panel)', lvPanel.parentNode).forEach(function (el) { if (open) el.setAttribute('inert', ''); "
-            "else el.removeAttribute('inert'); });") in html, "под таблицей содержимое карточки неактивно"
-    for gone in ("t-was", "t-emp", "t-next", "num.txt"):
+    for gone in ("t-was", "t-emp", "t-next", "num.txt", "lv-panel", "t-inc"):
         assert gone not in html, gone
 
 
-# ── FR-SITE152…156 (владелец 29.11): цены v4 — три позиции, стартовый пакет с Lead, «по смете» ──
+# ── FR-SITE173…176 (владелец 29.11, ред. 9): ползунок «Сотрудников в компании», одна цена и дополнение «Внедрение экспертом» ──
 
-POSITIONS = ["interview", "review", "neuronium", "starter"]
-# FR-SITE155: позиция → пакет продукта в контракте входа (Andre AI, §1)
-HOME_PKG = {"interview": "strategy", "review": "transformation", "neuronium": "platform", "starter": "transformation"}
+POSITIONS = ["plan"]
+# FR-SITE155 (ред. 9): «Начать бесплатно» → подписка «Andre AI + Нейроний» (platform) в контракте входа (Andre AI, §1) — в любом каталоге
+HOME_PKG = {"plan": "platform"}
 
 
 def _program():
@@ -278,55 +267,75 @@ def _card(key):
 
 
 def _calc_js():
-    """Код цен главной: данные (PROGRAM … PKG) и отрисовка (renderPrices … «по смете»)."""
+    """Код цен главной: данные (PROGRAM … PKG) и отрисовка (renderPrices … ползунок и поле числа)."""
     html = _html()
     a = html[html.index("/* Цены v4 (FR-SITE152"):html.index("var DIMS = {")]
     b = html[html.index("/* ---------- цены v4 (FR-SITE152…156) ---------- */"):html.index("/* ---------- заявки и рассылка")]
     return a + b
 
 
-def test_v4_has_three_positions_and_the_starter_pack():
-    """FR-SITE153 (владелец 29.11): ИИ-интервью и подготовка 10 процессов — €10 разово; экспертная проверка — от €4,90 за
-    процесс по уровню консультанта; Нейроний на 10 процессов — $100 в месяц; стартовый пакет с Lead — €159 разово. Цены от
-    размера компании не зависят: ползунка, периода, групп размеров и «По запросу» нет; крупная цена — из program.json."""
+def test_one_price_and_the_expert_addon():
+    """FR-SITE174 (владелец 29.11, ред. 9: «будет одна цена и "+ за внедрение человеком экспертом" … красиво вылетает и там своя цена …
+    это типа информативно»): заголовок «ИИ-сотрудники для вашей компании» и «Начните бесплатно. Платите, когда процессы заработали.»; одна
+    карточка «Andre AI + Нейроний» — цена в месяц по ползунку, три строки, кнопка «Начать бесплатно» (градиент #8854F3 → #F97316).
+    Ред. 9.1 (владелец по снимку: «ползунок … должен быть там, где начать бесплатно», «чтобы плюс типа было, что оплата за трансформацию»,
+    «не за 7 дней, а за неделю»): «Сотрудников в компании», поле числа, «больше 1000» и ползунок — внутри карточки над ценой; строки — про
+    то, что Andre AI создаёт ИИ-сотрудников; под кнопкой мелко — «Диагностика и первый процесс — бесплатно». FR-SITE175: из-под карточки
+    выезжает дополнение «+ оплата за трансформацию · Внедрение экспертом · от $5 за ИИ-сотрудника» (лица экспертов, за неделю, платите за
+    принятый результат, «Добавите после старта — одной галочкой») — только информация, без кнопки. FR-SITE173: с блока убрано всё прочее."""
     BP, prog = _program()
     html, sec = _html(), _pricing()
-    # координатор 29.11: три карточки; стартовый пакет с Lead — строкой внутри «Консультант внедряет» («Рекомендуем», €159, кнопка)
-    assert re.findall(r'<article class="tier([^"]*)" data-pkg="(\w+)"', sec) == [("", "interview"), ("", "review"), ("", "neuronium")]
-    assert '<em class="t-st-badge" data-i18n="rec">Рекомендуем</em><b data-i18n="p4.s">Стартовый пакет с Lead</b>' in _card("review")
-    assert 'data-pick="starter"><span data-i18n="s8.go.starter">Стартовый пакет — <span data-pv="starter.price">€159</span></span>' in _card("review")
-    assert sec.index('<h3 class="pr-need st d1" data-i18n="s8.need">') < sec.index('id="pkgs"') < sec.index('class="wf-row') < sec.index('class="pr-quote')
-    for key, path, per in (("interview", "interview.price", '<span class="per" data-i18n="s8.once">разово</span>'),
-                           ("review", "review.from", '<span class="per" data-i18n="s8.per.p">за процесс</span>'),
-                           ("neuronium", "team.tiers.e10.price", '<span class="per" data-i18n="s8.per.m">в месяц</span>')):
-        tv = ' data-tv="price"' if key == "neuronium" else ""
-        row = '<b class="num" data-pv="%s"%s>%s</b>%s' % (path, tv, BP.big_money(BP.resolve(prog, path), "ru"), per)
-        assert row in _card(key), (key, row)
-    for key in ("review", "neuronium"):    # ред. 3: у Нейрония — «от» (работа моделей включена, не хватит — докупка)
-        assert '<span class="pre" data-i18n="s8.from">от</span><b class="num" data-pv="' in _card(key), key
-    got = [BP.money(BP.resolve(prog, p), "ru") for p in ("interview.price", "review.from", "team.tiers.e10.price", "starter.price")]
-    assert got == ["€10", "€4,90", "$99", "€159"], got
-    # FR-SITE167 (владелец 29.11, ред. 2–5): три позиции в любом сочетании — названия
-    for key, i18n, ru, en in (("interview", "p5.s", "ИИ-стратегия с Andre AI", "AI strategy with Andre AI"),
-                              ("review", "p5.r", "Консультант внедряет", "A consultant implements it"),
-                              ("neuronium", "p5.n", "Нейроний Workforce", "Neuronium Workforce")):
-        assert '<p class="t-name" data-i18n="%s">%s</p>' % (i18n, ru) in _card(key) and "'%s': '%s'" % (i18n, en) in html, key
-    assert 'data-i18n="s8.need">Что вам нужно? Любое сочетание<' in sec and "'s8.need': 'What do you need? Any combination'" in html
-    for gone in ('id="emp-n"', 'id="period"', 'id="bands"', 'data-period=', "Сотрудников", "−17%", "По запросу", "On request",
-                 "Team size", "на сотрудника", "per employee", "var BANDS", "YEAR_PAID", "BOOT", "pkgPrice", "perEmp",
-                 "Сколько у вас сотрудников", "How many employees"):     # ред. 4: ступень — рабочие силы, не сотрудники компании
-        assert gone not in html, gone
-    assert not re.search(r"(?i)токен|token", html), "ред. 5: слова «токены» на сайте нет — работа моделей включена в рабочие силы"
-    assert 'data-i18n="s8.gift">ИИ-диагностика и первый процесс — бесплатно<' in sec
-    assert "'s8.gift': 'AI assessment and your first process are free'" in html
-    assert 'data-i18n="s8.first">Первый процесс из 10 — бесплатно<' in _card("interview"), "первый процесс входит в первый блок из 10"
-    assert "'s8.first': 'First process of 10 — free'" in html
+    assert ('<h2 class="h2" data-i18n="s8.h"><span class="l"><span class="nw">ИИ-сотрудники</span></span><span class="l"><span class="pv">для вашей '
+            'компании</span></span></h2>') in sec
+    assert "'s8.h': '<span class=\"l\">AI employees</span><span class=\"l\"><span class=\"pv\">for your company</span></span>'," in html
+    assert '<p class="pr-sub" data-i18n="s8.sub">Начните бесплатно. Платите, когда процессы заработали.</p>' in sec
+    assert "'s8.sub': 'Start free. Pay once your processes work.'," in html
+    assert re.findall(r'<article class="tier" data-pkg="(\w+)">', sec) == ["plan"]
+    card = _card("plan")
+    assert '<p class="t-name" data-i18n="s8.p.plan">Andre AI + Нейроний</p>' in card and "'s8.p.plan': 'Andre AI + Neuronium'" in html
+    price = '<b class="num" data-pv="team.tiers.e10.price" data-tv="price">%s</b><span class="per" data-i18n="s8.per.m">в месяц</span>' % (
+        BP.big_money(BP.resolve(prog, "team.tiers.e10.price"), "ru"))
+    assert price in card
+    assert [re.sub(r"<[^>]+>", "", x) for x in re.findall(r'<li data-i18n="s8\.plan\.\d">(.*?)</li>', card)] == [
+        "Andre AI разбирает ваши процессы и создаёт ИИ-сотрудников", "Нейроний: ИИ-сотрудники работают в ваших процессах", "Andre AI ведёт вас по шагам"]
+    assert ("'s8.plan.1': 'Andre AI maps your processes and creates AI employees', 's8.plan.2': 'Neuronium: AI employees work in your processes', "
+            "'s8.plan.3': 'Andre AI guides you step by step',") in html
+    assert '<span data-i18n="s8.go.plan">Начать бесплатно</span></a>' in card and "'s8.go.plan': 'Start for free'," in html
+    # ред. 9.1: ползунок и поле — внутри карточки над ценой; бесплатная строка — под кнопкой
+    assert card.index('<p class="t-name"') < card.index('<div class="emp">') < card.index('id="emp-n"') < card.index('id="emp-r"') < \
+        card.index('<div class="t-pr">') < card.index('<ul class="t-li">') < card.index('class="t-go"') < card.index('class="pr-free"')
+    assert '<p class="pr-free" data-i18n="s8.free">Диагностика и первый процесс — бесплатно</p>' in card
+    assert "'s8.free': 'Diagnostics and the first process are free'," in html
+    assert 'class="emp st d1"' not in sec, "отдельной строки ползунка над блоком нет"
+    assert '<span class="nw">ИИ-сотрудников</span>' in card, "«ИИ-сотрудников» не рвётся на дефисе"
+    assert "background: linear-gradient(90deg, #8854F3, #F97316); color: #fff;" in html
+    ad = sec[sec.index('<aside class="addon"'):sec.index("</aside>")]
+    for ru in ('data-i18n="s8.ad.k">+ оплата за трансформацию<', 'data-i18n="s8.ad.h">Внедрение экспертом<',
+               '<b data-pv="levels.junior.client">%s</b> <span class="addon-per" data-i18n="s8.ad.per">за <span class="nw">ИИ-сотрудника</span></span>' % BP.money(prog["levels"][0]["client"], "ru"),
+               '<p class="addon-av" aria-hidden="true"><span>МС</span><span>АК</span><span>ИП</span></p>',
+               'data-i18n="s8.ad.1">Сертифицированный эксперт проверит схемы и запустит <span class="nw">ИИ-сотрудников</span> в Нейронии за неделю.<',
+               'data-i18n="s8.ad.2">Платите за принятый результат.<', 'data-i18n="s8.ad.note">Добавите после старта — одной галочкой.<'):
+        assert ru in ad, ru
+    assert BP.money(prog["levels"][0]["client"], "ru") == "$5", "ред. 9: внедрение — от $5 за ИИ-сотрудника (Junior)"
+    assert "<a " not in ad and "<button" not in ad, "дополнение — только информация, без кнопки"
+    for en in ("'s8.ad.k': '+ pay for the transformation'", "'s8.ad.h': 'Implementation by an expert'", "'s8.ad.per': 'per AI employee'",
+               "'s8.ad.1': 'A certified expert checks the maps and launches your AI employees in Neuronium within a week.'",
+               "'s8.ad.2': 'Pay for accepted results.'", "'s8.ad.note': 'Add it after you start — one tick.'"):
+        assert en in html, en
+    assert "7 дней" not in html and "7 days" not in html, "ред. 9.1: «за неделю», не «за 7 дней»"
+    for gone in ("Что вам нужно", "Любое сочетание", "What do you need", "Any combination", "Стартовый пакет", "Starter pack", "докупите",
+                 "Buy more", "за рабочую силу", "per workforce unit", "Работа моделей включена", "Model work included", "Буткемп", "Bootcamp",
+                 "Начать интервью", "Start the interview", "Цены по уровням", "Prices by level", "Рекомендуем", "Запросить смету",
+                 "Request an estimate", "team-chips", "wf-step", "wf-i", "lv-panel", "data-quote", "t-st", "s8.need", "s8.lv", "s8.quote",
+                 "Сами", "On your own", "s8.p.experts", "€"):
+        assert gone not in sec and gone not in html[html.index("  var EN = {"):html.index("  var ARIA = {")], gone
+    assert not re.search(r"(?i)токен|token", html), "ред. 5: слова «токены» на сайте нет"
 
 
 def test_pricing_money_format_follows_the_owner_table():
     """NFR-SITE114: деньги — в центах из program.json; «€10», «€159», «$100» — без лишних центов, «€4,90» — с центами;
-    в таблице уровней «за 10» — с центами, как у владельца («€49,00»); по-английски «€4.90», «€1,620». Те же правила у
-    сборщика (tools/build_partners.py) и у скрипта страницы (money, bigMoney)."""
+    «за 10» в таблице уровней (руководство партнёров) — с центами, как у владельца («€49,00»); по-английски «€4.90», «€1,620». Те же
+    правила у сборщика (tools/build_partners.py) и у скрипта страницы (money, bigMoney)."""
     BP, prog = _program()
     js = _calc_js()
     assert BP.money({"eur": 1000}, "ru") == "€10" and BP.money({"eur": 15900}, "en") == "€159"
@@ -339,77 +348,26 @@ def test_pricing_money_format_follows_the_owner_table():
                  "return q.s + q.d.replace(/\\B(?=(\\d{3})+(?!\\d))/g, q.sep) + (q.r || always ? q.dec + (q.r < 10 ? '0' : '') + q.r : ''); }",
                  "var h = big ? bigMoney(o, state.lang) : money(o, state.lang, el.hasAttribute('data-c'));"):
         assert line in js, line
-    sec = _pricing()
-    for lv in prog["levels"]:
-        row = '<tr><th scope="row">%s</th><td data-pv="levels.%s.client">%s</td><td data-pv="levels.%s.client10" data-c>%s</td></tr>' % (
-            lv["name"], lv["id"], BP.money(lv["client"], "ru"), lv["id"], BP.money(lv["client10"], "ru", True))
-        assert row in sec, row
     assert "₽" not in _html()
 
 
-def test_levels_table_opens_over_the_review_card():
-    """FR-SITE154, NFR-SITE117: у экспертной проверки — «от €4,90 за процесс» и «Цены по уровням»: кнопка с aria-expanded
-    раскрывает таблицу восьми уровней поверх карточки (role=region с заголовком), крестик «Свернуть» и Esc сворачивают,
-    фокус — в таблицу и обратно на кнопку."""
-    card = _card("review")
-    assert '<button type="button" class="lv-open" aria-expanded="false" aria-controls="lv-panel">' in card
-    assert '<div class="lv-panel" id="lv-panel" role="region" aria-labelledby="lv-h" hidden>' in card
-    assert 'data-i18n="s8.lv.h">Цены по уровням</p>' in card and "'s8.lv.h': 'Prices by level'" in _html()
-    assert '<button type="button" class="lv-x" data-lv-close aria-label="Свернуть цены по уровням" data-i18n-aria="lv">' in card
-    assert "lv: 'Свернуть цены по уровням'" in _html() and "lv: 'Collapse prices by level'" in _html()
-    assert re.findall(r'<tr><th scope="row">([^<]+)</th>', card) == ["Junior", "Junior+", "Middle", "Middle+", "Senior", "Lead", "Head", "Chief"]
-    js = _calc_js()
-    for line in ("lvBtn.setAttribute('aria-expanded', open ? 'true' : 'false');",
-                 "lvPanel.hidden = !open; lvPanel.parentNode.classList.toggle('lv-on', open);",
-                 "if (open && focus) { try { $('.lv-x', lvPanel).focus({ preventScroll: true }); } catch (e) {} }",
-                 "else if (!open && was && focus) { try { lvBtn.focus({ preventScroll: true }); } catch (e) {} }",
-                 "if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); levels(false, true); }"):
-        assert line in js, line
-    assert 'data-i18n="s8.lv.note">Цена — пропорционально числу процессов. 10 процессов — около часа работы консультанта.</p>' in card
-
-
-def test_each_position_has_its_own_button_into_the_product():
-    """FR-SITE155 (ред. FR-SITE140): у каждой позиции своя кнопка с ценой — «Начать интервью — €10», «Заказать проверку — от
-    €4,90», «Подключить Нейроний — $100/мес», «Стартовый пакет — €159»; кнопка — ссылка в продукт по контракту входа (тот же
-    адрес, что у прежних кнопок пакетов, без размера команды и периода): пакет продукта по смыслу позиции и язык страницы;
-    промокод и партнёр из ссылки партнёра — как прежде (FR-SITE141)."""
-    BP, prog = _program()
-    sec, js, html = _pricing(), _calc_js(), _html()
-    labels = re.findall(r'<a class="t-go(?: t-go2)?" href="([^"]+)" data-pick="(\w+)"><span data-i18n="s8\.go\.(\w+)">(.*?)</span><i', sec)
-    assert [(p, k) for _h, p, k, _t in labels] == [(k, k) for k in ("interview", "review", "starter", "neuronium")]   # стартовый — в карточке проверки
-    want = {"interview": "Начать интервью — €10", "review": "Заказать проверку — от €4,90", "neuronium": "Подключить Нейроний — от $99/мес",
-            "starter": "Стартовый пакет — €159"}
-    for href, key, _k, text in labels:
-        assert href == "https://strategy.andre.technology/?pkg=%s&amp;employees=10&amp;lang=ru" % HOME_PKG[key], (key, href)
-        assert re.sub(r"<[^>]+>", "", text) == want[key], (key, text)
-    for en in ("'s8.go.interview': 'Start the interview — <span data-pv=\"interview.price\">€10</span>'",
-               "'s8.go.review': 'Order a review — from <span data-pv=\"review.from\">€4.90</span>'",
-               "'s8.go.neuronium': 'Connect Neuronium — from <span data-pv=\"team.tiers.e10.price\" data-tv=\"price\">$99</span>/mo'",
-               "'s8.go.starter': 'Starter pack — <span data-pv=\"starter.price\">€159</span>'"):
-        assert en in html, en
-    assert "var PKG = { interview: 'strategy', review: 'transformation', neuronium: 'platform', starter: 'transformation' };" in js
+def test_start_free_leads_into_the_product():
+    """FR-SITE155 (ред. 9, FR-SITE140, FR-SITE168): «Начать бесплатно» — ссылка в продукт по контракту входа: подписка «Andre AI + Нейроний»
+    (platform — в прежнем каталоге и в v4), число сотрудников с ползунка и язык страницы; промокод и партнёр из ссылки партнёра — как
+    прежде (FR-SITE141). Внедрение экспертом на сайте не продаётся — его добавляют в продукте галочкой."""
+    sec, js = _pricing(), _calc_js()
+    labels = re.findall(r'<a class="t-go" href="([^"]+)" data-pick="(\w+)"><span data-i18n="s8\.go\.(\w+)">(.*?)</span></a>', sec)
+    assert [(p, k, t) for _h, p, k, t in labels] == [("plan", "plan", "Начать бесплатно")]
+    assert labels[0][0] == "https://strategy.andre.technology/?pkg=platform&amp;employees=10&amp;lang=ru"
+    assert "var PKG = { plan: 'platform' };" in js and "var PKG4 = { plan: 'platform' }, V4 = false;" in js
     assert ("function entryUrl(key) { return PRODUCT + '?pkg=' + (V4 ? PKG4 : PKG)[key] + '&employees=' + tierOf(EMP).employees + '&lang=' + "
             "state.lang + REF; }") in js   # FR-SITE163, FR-SITE168
     assert "$$('#pkgs .t-go').forEach(function (a) { a.setAttribute('href', entryUrl(a.getAttribute('data-pick'))); });" in js
     assert "var PRODUCT = 'https://strategy.andre.technology/';" in js and '<button class="t-go"' not in sec and "target=" not in sec
     from tools import entry_check as E
-    assert E.HOME_PKG == HOME_PKG and E.home_expected("review", "en", E.PROMO_REF) == \
-        "https://strategy.andre.technology/?pkg=transformation&employees=10&lang=en&promo=NIKA10&partner=nika-vetrova"
-    assert E.home_expected("review", "en", E.PROMO_REF, v4=True, employees=300) == \
-        "https://strategy.andre.technology/?pkg=review&employees=300&lang=en&promo=NIKA10&partner=nika-vetrova"
-
-
-def test_quote_opens_the_lead_form():
-    """FR-SITE155: «Буткемп и сложные работы — по смете» — ссылка «Запросить смету» открывает прежнюю заявку (FormSubmit) с
-    источником «Pricing: quote (bootcamp, custom work)»; её адрес — письмо с той же темой (для Ctrl/Cmd-клика)."""
-    sec, js, html = _pricing(), _calc_js(), _html()
-    assert '<span data-i18n="s8.quote">Буткемп и сложные работы — по смете</span>' in sec
-    assert '<a class="link" href="mailto:admin@andre.technology?subject=Pricing%3A%20quote" data-quote aria-haspopup="dialog">' in sec
-    assert "var QUOTE_SOURCE = 'Pricing: quote (bootcamp, custom work)';" in js
-    assert "e.preventDefault(); openLead(QUOTE_SOURCE, 'quote'); });" in js
-    assert "$('#pricing [data-quote]').setAttribute('href', 'mailto:admin@andre.technology?subject=' + encodeURIComponent(QUOTE_SOURCE));" in js
-    assert "quote: ['Смета', 'Оставьте контакт — пришлю смету: буткемп, интеграции, встречи, пилот.']" in html
-    assert "var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/admin@andre.technology';" in html
+    assert E.HOME_PKG == HOME_PKG and E.home_expected("plan", "en", E.PROMO_REF) == \
+        "https://strategy.andre.technology/?pkg=platform&employees=10&lang=en&promo=NIKA10&partner=nika-vetrova"
+    assert E.home_expected("plan", "ru", "", v4=True, employees=300) == "https://strategy.andre.technology/?pkg=platform&employees=300&lang=ru"
 
 
 def test_partner_promo_is_read_before_the_address_is_rewritten():
@@ -473,14 +431,13 @@ def test_price_fit_has_no_transitions_to_wait_for():
     по умолчанию all) — смена кегля шла переходом, замер видел прежнюю раскладку, подгонки чередовали
     «влезло» и «вылезло». Поэтому у ужимаемого и меряемого переходов нет, а общее правило — прежнее."""
     html = _html()
-    rule = "#pkgs .t-pr, #pkgs .t-pr *, #pkgs .t-c, #pkgs .t-c *, #pricing .frame > .inner { transition: none !important; }"
+    rule = "#pkgs .t-pr, #pkgs .t-pr *, #pricing .frame > .inner, #pkgs .t-go > span, #pkgs .t-go > span * { transition: none !important; }"
     assert rule in html
     assert ("*, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; "
             "transition-duration: 0.001s !important; transition-delay: 0s !important; }") in html, "общее правило не трогаем"
     js = _calc_js()
     for line in ("$$('#pkgs .pr-row').forEach(function (r) { shrink(r, $('.num', r), 0.55); });",
                  "$$('#pkgs .t-add').forEach(function (a) { shrink(a, a, 0.7); });",
-                 "$$('#pkgs .t-inc button').forEach(function (b) { var c = $('.t-c', b); if (c) shrink(b, c, 0.7); });",
                  "inn.style.zoom = ''; fitPrices();"):
         assert line in js, "ужимаются ровно те элементы, у которых нет переходов: " + line
     assert "document.fonts.ready.then(function () { placeLang(); mobLayout(); buildRoad(); fitPricing(); });" in html
@@ -510,46 +467,43 @@ def test_position_button_label_fits_inside_its_padding():
 
 
 def test_pricing_slide_never_scrolls_inside():
-    """FR-SITE95, NFR-SITE103/116: внутри слайдов прокрутки нет — на коротком окне содержимое ужимается целиком; на телефоне
-    кнопки позиций, «Цены по уровням», «Свернуть» и «Запросить смету» — не ниже 44 px."""
+    """FR-SITE95, NFR-SITE103/116 (ред. 9): на компьютере внутри слайда прокрутки нет — на коротком окне содержимое ужимается целиком; на
+    телефоне слайд листается внутри (текст не мельче 12 px), поле числа, ползунок, кнопка и «больше 1000 — напишите нам» — не ниже 44 px."""
     html = _html()
     assert "function fitPricing()" in html
-    assert "inn.style.zoom = (z * room / now * 0.995).toFixed(4);" in html
+    assert "inn.style.zoom = (z * room / now * 0.995).toFixed(4);" in html and "if (window.innerWidth < 768) return;" in html
     assert "buildRoad(); fitPricing(); });" in html, "после загрузки шрифта"
     assert "placeLang(); fitPricing(); if (ORDER[state.i] === 'pricing')" in html, "при смене размера окна"
-    assert ".tier .t-go { min-height: 44px; }" in html
-    assert ".lv-x { top: 0.3rem; right: 0.3rem; width: 44px; height: 44px; }" in html and ".t-inc .lv-open { min-height: 44px; }" in html
-    assert ".pr-quote .link { display: inline-flex; align-items: center; min-height: 44px;" in html
-    assert "@container stage (max-width:1023px) { .tiers .tier.starter { order: -1; } }" in html, "на телефоне первым — стартовый пакет"
+    assert ".emp-n { font-size: 30px; min-height: 44px; } .emp-r { height: 44px; }" in html
+    assert ".emp-more { min-height: 44px; margin-left: 0; font-size: 12.6px; }" in html and ".tier .t-go { min-height: 48px; font-size: 14px; }" in html
 
 
 def test_faq_prices_follow_v4():
-    """FR-SITE156 (ред. FR-SITE114/151): ответы FAQ о цене не спорят с позициями: стратегия — ИИ-интервью и подготовка 10
-    процессов за €10 разово, не по размеру компании; платформа — $100 за оплаченный месяц, стартовый пакет €159; внедрение —
-    по уровню консультанта от €4,90 (Junior) до €18,90 (Chief) за процесс, 10 процессов — около часа, платят за принятый
-    результат, срок — неделя. Без «$7,14», «$50 в час», «до 120 процессов» и сетки по размеру; суммы — из program.json."""
+    """FR-SITE156 (ред. 9, FR-SITE174…176): ответы FAQ о цене не спорят с блоком цен: стратегия — ИИ-консалтинг входит в подписку вместе с
+    Нейронием, от $19 в месяц по числу сотрудников; платформа — одна цена в месяц по числу сотрудников ($19 за 1, $99 за 10, $9 999 за
+    1000), внедрение экспертом — по желанию, от $5 за ИИ-сотрудника; внедрение — по уровню эксперта от $5 (Junior) до $19 (Chief) за
+    ИИ-сотрудника, платят за принятый результат, срок — неделя. Без «$7,14», «$50 в час», «до 120 процессов» и евро; суммы — из program.json."""
     html = _html()
     for gone in ("$7,14", "$7.14", "$50 в час", "$50/hour", "до 120 процессов", "Up to 120", "≤120", "$29", "2 900", "$2,500",
                  "до 10 сотрудников", "up to 10 employees", "101–249", "250+", "в зависимости от размера компании",
                  "depending on company size", "как за 10 месяцев", "A year costs 10 months"):
         assert gone not in html, gone
-    assert ('<p data-i18n="fa.s5">ИИ-интервью и подготовка 10 процессов — <span data-pv="interview.price">€10</span> разово, '
-            'цена не зависит от размера компании. ИИ-диагностика и первый процесс — бесплатно: первый процесс входит в первый блок из 10.</p>') in html
-    # FR-SITE167 (ред. 4–5): Нейроний Workforce — помесячно по рабочим силам, «от», работа моделей включена, не хватит — докупка; без «токенов»
-    assert ('<p data-i18n="fa.o6">Нейроний Workforce — помесячно по рабочим силам: сколько сотрудников на полный день заменяют ваши ИИ-агенты, '
-            'как лошадиные силы, только человеческие. От <span data-pv="team.tiers.e1.price">$19</span> за 1, от '
-            '<span data-pv="team.tiers.e10.price">$99</span> за 10, от <span data-pv="team.tiers.e1000.price">$9\u00a0999</span> за 1000 — около '
-            '<span data-pv="team.topup.price">$10</span> за рабочую силу; работа моделей включена, не хватит — докупите рабочие силы по '
-            '<span data-pv="team.topup.price">$10</span>. Больше 1000 — по договору. Стартовый пакет с Lead — '
-            '<span data-pv="starter.price">€159</span> разово: интервью и базовая проверка 10 процессов, подписка — отдельно.</p>') in html
-    assert ('<p data-i18n="fa.t4">По уровню консультанта: от <span data-pv="levels.junior.client">€4,90</span> за процесс у Junior до '
-            '<span data-pv="levels.chief.client">€18,90</span> у Chief. 10 процессов — около часа работы консультанта. Платите только '
-            'за принятый результат, срок — неделя.</p>') in html
-    assert ("'fa.t4': 'By consultant level: from <span data-pv=\"levels.junior.client\">€4.90</span> per process with a Junior to "
-            "<span data-pv=\"levels.chief.client\">€18.90</span> with a Chief.") in html
-    assert "'fa.s5': 'The AI interview and 10 prepared processes — <span data-pv=\"interview.price\">€10</span> one-time" in html
-    assert ("'fa.o6': 'Neuronium Workforce is paid monthly by workforce — how many full-time employees’ worth of work your AI agents do, like "
-            "horsepower, only human: from <span data-pv=\"team.tiers.e1.price\">$19</span> for 1") in html
+    assert ('<p data-i18n="fa.s5">ИИ-консалтинг Andre AI входит в подписку вместе с Нейронием: от <span data-pv="team.tiers.e1.price">$19</span> '
+            'в месяц, цена — по числу сотрудников компании. Диагностика и первый процесс — бесплатно.</p>') in html
+    # FR-SITE174 (ред. 9): одна цена в месяц по числу сотрудников; внедрение экспертом — по желанию, за ИИ-сотрудника; без «токенов»
+    assert ('<p data-i18n="fa.o6">Одна цена в месяц — по числу сотрудников компании: от <span data-pv="team.tiers.e1.price">$19</span> за 1, '
+            '<span data-pv="team.tiers.e10.price">$99</span> за 10, <span data-pv="team.tiers.e1000.price">$9\u00a0999</span> за 1000; больше 1000 — '
+            'напишите нам. В неё входят ИИ-консалтинг Andre AI и Нейроний. Внедрение экспертом — по желанию, от <span data-pv="levels.junior.client">$5</span> '
+            'за ИИ-сотрудника.</p>') in html
+    assert ('<p data-i18n="fa.t4">По уровню эксперта: от <span data-pv="levels.junior.client">$5</span> за ИИ-сотрудника у Junior до '
+            '<span data-pv="levels.chief.client">$19</span> у Chief. Эксперт проверит схемы и запустит их в Нейронии. Платите только за принятый '
+            'результат, срок — неделя.</p>') in html
+    assert ("'fa.t4': 'By expert level: from <span data-pv=\"levels.junior.client\">$5</span> per AI employee with a Junior to "
+            "<span data-pv=\"levels.chief.client\">$19</span> with a Chief.") in html
+    assert "'fa.s5': 'AI consulting by Andre AI is part of the subscription together with Neuronium: from <span data-pv=\"team.tiers.e1.price\">$19</span>" in html
+    assert ("'fa.o6': 'One monthly price by the number of employees in your company: from <span data-pv=\"team.tiers.e1.price\">$19</span> for 1") in html
+    faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene" id="start"')]
+    assert "€" not in faq, "ред. 9: одна валюта для клиента — доллары"
 
 
 def test_v4_prices_come_only_from_the_program():
@@ -708,7 +662,7 @@ def test_compound_words_use_a_glyph_the_font_has():
     assert "&#8209;" not in html and "\u2011" not in html
     assert ".nw { white-space: nowrap; }" in html
     for word in ("ИИ-экономику", "ИИ-диагностики", "ИИ-компании", "ИИ-операционная",
-                 "ИИ-стратегии", "ИИ-трансформации", "ИИ-трансформацию"):
+                 "ИИ-стратегии", "ИИ-сотрудники", "ИИ-трансформацию"):   # ред. 9: заголовок цен — «ИИ-сотрудники для вашей компании»
         assert re.search(r'class="[^"]*\bnw\b[^"]*">' + word, html), word
 
 
@@ -749,8 +703,8 @@ def _stand():
 
 
 def test_render_package_buttons_lead_into_the_product():
-    """FR-SITE140, FR-SITE155 в Chromium: компьютер и телефон, RU и EN — кнопка каждой позиции — ссылка на вход в продукт с
-    пакетом по смыслу позиции и языком страницы, надпись — с ценой из program.json; EN | RU меняет язык и в адресе, и суммы."""
+    """FR-SITE140, FR-SITE155 (ред. 9) в Chromium: компьютер и телефон, RU и EN — «Начать бесплатно» — ссылка на вход в продукт с подпиской,
+    числом сотрудников и языком страницы; цена карточки — из program.json; EN | RU меняет язык и в адресе, и суммы."""
     E, st = _stand()
     BP, prog = _program()
     for size in (E.DESKTOP, E.PHONE):
@@ -758,16 +712,14 @@ def test_render_package_buttons_lead_into_the_product():
             ctx, pg = st.page(size, lang, touch=size == E.PHONE)
             E.open_home(pg, st.base, lang)
             got = E.home_links(pg)
-            for key in POSITIONS:
-                assert got[key] == (E.home_expected(key, lang), None, "A"), (size, lang, key, got[key])
-            cards = E.home_cards(pg)
-            for key, path in (("interview", "interview.price"), ("review", "review.from"), ("neuronium", "team.tiers.e10.price"), ("starter", "starter.price")):
-                m = BP.money(BP.resolve(prog, path), lang)
-                assert m in cards[key]["price"] and m in cards[key]["go"], (size, lang, key, cards[key])
+            assert got == {"plan": (E.home_expected("plan", lang), None, "A")}, (size, lang, got)
+            card = E.home_cards(pg)["plan"]
+            m = BP.money(BP.resolve(prog, "team.tiers.e10.price"), lang)
+            assert m in card["price"] and card["go"] == ("Начать бесплатно" if lang == "ru" else "Start for free"), (size, lang, card)
             other = "en" if lang == "ru" else "ru"
             pg.click('.lang [data-lang="%s"]' % other)
-            assert E.home_links(pg)["neuronium"][0] == E.home_expected("neuronium", other)
-            assert BP.money(prog["review"]["from"], other) in E.home_cards(pg)["review"]["price"]
+            assert E.home_links(pg)["plan"][0] == E.home_expected("plan", other)
+            assert pg.evaluate("document.querySelector('#pricing .addon-pr b').textContent") == BP.money(prog["levels"][0]["client"], other)
             assert not [x for x in pg.errors if "Failed to load resource" not in x], pg.errors
             ctx.close()
 
@@ -787,93 +739,80 @@ def test_render_partner_link_promo_reaches_the_product():
         pg.wait_for_function("document.querySelector('#faq').classList.contains('on')")
         pg.evaluate("location.hash = '#pricing'")
         pg.wait_for_function("document.querySelector('#pricing').classList.contains('on')")
-        pg.click('#pkgs .t-go[data-pick="neuronium"]')
+        pg.click('#pkgs .t-go[data-pick="plan"]')
         pg.wait_for_url(E.PRODUCT + "**")
-        assert pg.url == E.home_expected("neuronium", lang, E.PROMO_REF) and len(ctx.pages) == 1, pg.url
+        assert pg.url == E.home_expected("plan", lang, E.PROMO_REF) and len(ctx.pages) == 1, pg.url
         ctx.close()
     for qs, ref in (("promo=%3Cb%3Ex%3C%2Fb%3E&partner=nika-vetrova", "&partner=nika-vetrova"),
                     ("promo=NIKA10&partner=" + "a" * 65, "&promo=NIKA10"),
                     ("promo=NIKA%2010&partner=", ""), ("utm_source=newsletter", "")):
         ctx, pg = st.page()
         E.open_home(pg, st.base, "ru", qs)
-        assert E.home_links(pg)["interview"][0] == E.home_expected("interview", "ru", ref), qs
+        assert E.home_links(pg)["plan"][0] == E.home_expected("plan", "ru", ref), qs
         ctx.close()
 
 
-def test_workforce_card_chips_and_tier_prices():
-    """FR-SITE166, FR-SITE167 (владелец 29.11, ред. 3–5): карточка «Нейроний Workforce» — «от» и цена ступени по умолчанию (10 → $99),
-    «≈ $9,90 за рабочую силу», «Работа моделей включена», «Сколько рабочих сил вам нужно?» с чипами 1 · 3 · 10 · 30 · 100 · 300 · 1000 (нажат
-    10) и «больше 1000» — заявка «Связаться», подсказка про лошадиные силы, под кнопкой — докупка по $10; скрипт меняет цену и адреса по чипу."""
+def test_employees_slider_walks_the_steps():
+    """FR-SITE173 (владелец 29.11, ред. 8–9: «ползунком колво сотрудников»): один ползунок «Сотрудников в компании» — input type=range по
+    индексам шагов program.json (team.steps: 1…10, 20…100 через 10, 150…1000 через 50 — 37 шагов), по умолчанию 10; рядом — поле числа,
+    цена карточки — по ползунку; справа — «больше 1000 — напишите нам» (прежняя заявка «Связаться», письмо — для Ctrl/Cmd-клика). Чипов,
+    «−/+», значка «i» и докупки нет."""
     BP, prog = _program()
-    card, js, html = _pricing(), _calc_js(), _html()   # строка рабочих сил — под карточками
-    chips = re.findall(r'<button type="button" class="chip" data-emp="(\d+)" aria-pressed="(true|false)">(\d+)</button>', card)
-    assert [(int(e), pr, int(t)) for e, pr, t in chips] == \
-        [(x["employees"], "true" if x["employees"] == prog["team"]["default_employees"] else "false", x["employees"]) for x in prog["team"]["tiers"]]
-    assert ('<a class="chip chip-more" href="mailto:admin@andre.technology?subject=Pricing%3A%20Neuronium%20Workforce%20over%201000" data-more '
-            'aria-haspopup="dialog"><span data-i18n="s8.wf.more">больше <span data-tv="max">1000</span></span></a>') in card
-    for ru in ('data-i18n="s8.wf.q">Сколько рабочих сил вам нужно?<',
-               'data-i18n="s8.wf.hint">1 рабочая сила — работа одного сотрудника на полный день<',
-               '<span data-i18n="s8.inc">Работа моделей включена</span>', '<span data-pv="team.tiers.e10.per_unit" data-tv="pu">$9,90</span> за рабочую силу',
-               'data-i18n="s8.topup">Не хватит — докупите по <span data-pv="team.topup.price" data-tv="topup">$10</span><'):
-        assert ru in card, ru
-    for en in ("'s8.wf.q': 'How much workforce do you need?'", "'s8.inc': 'Model work included'",
-               "'s8.wf.hint': '1 workforce unit is the work of one full-time employee'",
-               "'s8.pu': '≈ <span data-pv=\"team.tiers.e10.per_unit\" data-tv=\"pu\">$9.90</span> per workforce unit'"):
-        assert en in html, en
-    for line in ("function perUnit(t) { return { usd: t.pu !== null && t.pu !== undefined ? t.pu : Math.floor((2 * t.price.usd + t.employees) / (2 * t.employees)) }; }",
-                 "if (TEAM.topup) val.topup = { usd: TEAM.topup };",
-                 "if (b) { e.stopPropagation(); EMP = +b.getAttribute('data-emp'); EMP_PICKED = true; renderPrices(); return; }",
+    sec, js, html = _pricing(), _calc_js(), _html()
+    steps = [x["employees"] for x in prog["team"]["steps"]]
+    assert len(steps) == 37 and steps[:10] == list(range(1, 11)) and steps[9:19] == list(range(10, 101, 10)) and steps[18:] == list(range(100, 1001, 50))
+    assert ('<label class="emp-l" for="emp-r" data-i18n="s8.emp">Сотрудников в компании</label>') in sec
+    assert "'s8.emp': 'Employees in your company'" in html
+    assert ('<input type="range" class="emp-r" id="emp-r" min="0" max="%d" step="1" value="%d" aria-valuetext="10">' % (
+        len(steps) - 1, steps.index(prog["team"]["default_employees"]))) in sec
+    assert ('<a class="emp-more" href="mailto:admin@andre.technology?subject=Pricing%3A%20Neuronium%20Workforce%20over%201000" data-more '
+            'aria-haspopup="dialog"><span data-i18n="s8.emp.more">больше <span data-tv="max">1000</span> — напишите нам</span></a>') in sec
+    assert "'s8.emp.more': 'over <span data-tv=\"max\">1,000</span> — contact us'" in html
+    for line in ("empR.addEventListener('input', function () { var v = TEAM.steps[+empR.value]; if (v) { EMP = v; EMP_PICKED = true; overMax(false); renderPrices(); } });",
+                 "r.max = String(TEAM.steps.length - 1); if (i >= 0 && +r.value !== i) r.value = String(i);",
+                 "r.setAttribute('aria-valuetext', String(t.employees));",
                  "e.preventDefault(); e.stopPropagation(); openLead(moreSource(), 'team');",
-                 "function moreSource() { return 'Pricing: Neuronium Workforce over ' + lastTier(); }",
-                 "fillPrices(); fillTier();"):
+                 "function moreSource() { return 'Pricing: Neuronium Workforce over ' + lastTier(); }"):
         assert line in js, line
-    assert "team: ['Больше рабочих сил', 'Оставьте контакт — подберём условия Нейрония под ваш объём.']" in html
-    # координатор 29.11: подсказка и докупка — в значке «i» у вопроса (наведение, фокус, нажатие; на телефоне — нажатие), не строкой
-    tip = re.search(r'<button type="button" class="wf-i" aria-expanded="false" aria-controls="wf-tip"[^>]*>i</button>'
-                    r'<div class="wf-tip" id="wf-tip" role="tooltip">(.*?)</div>', card, re.S)
-    assert tip and 'data-i18n="s8.wf.hint"' in tip.group(1) and 'data-i18n="s8.topup"' in tip.group(1)
-    assert "wf-line2" not in html and ".wf-qbox:hover .wf-tip, .wf-qbox:focus-within .wf-tip, .wf-tip.open { display: block; }" in html
-    assert "wfTip.classList.toggle('open', on); wfI.setAttribute('aria-expanded', on ? 'true' : 'false');" in html
-    # координатор 29.11: середина карточки Нейрония — два пункта в стиле соседних карточек
-    neu = card[card.index('data-pkg="neuronium"'):]
-    neu = neu[:neu.index('</article>')] if '</article>' in neu else neu
-    assert re.findall(r'<span data-i18n="(s8\.n\.\d)">([^<]+)</span><span class="t-c" data-i18n="(s8\.c\.\w+)">([^<]+)</span>', neu)[:2] == \
-        [("s8.n.2", "ИИ-агенты", "s8.c.agents", "работают за людей"), ("s8.n.3", "Знания компании", "s8.c.know", "в одном месте")]
-    assert "'s8.c.agents': 'work for people', 's8.c.know': 'in one place'," in html
+    assert ".emp-r::-webkit-slider-runnable-track { height: 6px;" in html and "var(--fill) 100% no-repeat" in html
+    assert "team: ['Больше рабочих сил', 'Оставьте контакт — подберём условия Нейрония под ваш объём.']" not in html
+    assert "team: ['Больше 1000 сотрудников', 'Оставьте контакт — подберём условия под вашу компанию.']" in html
+    for gone in ("team-chips", "wf-step", "wf-n", "wf-i", "renderChips", "stepEmp", "TEAM.topup"):
+        assert gone not in js and gone not in sec, gone
 
 
 def test_home_reads_the_product_catalog():
     """FR-SITE163, NFR-SITE121: главная спрашивает каталог цен продукта — GET /api/pricing/catalog по CORS, без кук, не дольше 4 с.
-    Каталог v4 (`v: 4` по договорённости; сервер продукта в 73b9ff3 писал `version: 4` — понимаем оба) — кнопки позиций шлют пакеты v4: интервью →
-    interview, проверка → review, Нейроний → platform, стартовый пакет → starter; нет ответа, сбой, не JSON, прежний каталог — прежние
-    пакеты. Адрес продукта — одна строка; подменить его может только скрипт страницы (window.AIT_API), не адрес страницы."""
+    Каталог v4 (`v: 4`; сервер продукта в 73b9ff3 писал `version: 4` — понимаем оба) — его ступени (team) главнее program.json; кнопка — в
+    подписку (platform) в любом каталоге (ред. 9). Адрес продукта — одна строка; подменить его может только скрипт страницы (window.AIT_API),
+    не адрес страницы."""
     js = _calc_js()
     from tools import build_strategy as B
-    for line in ("var PKG4 = { interview: 'interview', review: 'review', neuronium: 'platform', starter: 'starter' }, V4 = false;",
+    for line in ("var PKG4 = { plan: 'platform' }, V4 = false;",
                  "function catalogV4(j) { return !!j && typeof j === 'object' && (Number(j.v) === 4 || Number(j.version) === 4); }",
                  "var PRODUCT_API = (typeof window.AIT_API === 'string' && /^https?:\\/\\/[^\\s\"'<>]+$/.test(window.AIT_API) ? window.AIT_API : 'https://strategy.andre.technology').replace(/\\/+$/, '');",
                  "var opt = { method: 'GET', mode: 'cors', credentials: 'omit', headers: { 'Accept': 'application/json' } };",
                  "fetch(PRODUCT_API + '/api/pricing/catalog', opt)",
                  ".then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })",
                  "clearTimeout(tm); if (!catalogV4(j)) return;",
-                 "if (t) { TEAM = t; if (!EMP_PICKED || !findTier(EMP)) EMP = TEAM.def; renderChips(); }",
-                 "tm = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);",
-                 "    b.addEventListener('keydown', keepKey);\n  });\n  readCatalog();"):
+                 "V4 = true;",
+                 "if (t) { TEAM = t; if (!EMP_PICKED || TEAM.steps.indexOf(EMP) < 0) EMP = TEAM.def; }",
+                 "tm = setTimeout(function () { if (ctl) ctl.abort(); }, 4000);"):
         assert line in js, line
-    assert B.PKG_V4 == {"interview": "interview", "review": "review", "neuronium": "platform", "starter": "starter"}
+    assert B.PKG_V4 == {"plan": "platform"} and B.PKG_V3 == {"plan": "platform"}
     assert B.PRODUCT_API == "https://strategy.andre.technology"
-    body = js[js.index("var PRODUCT_API"):js.index("var QUOTE_SOURCE")]
+    body = js[js.index("var PRODUCT_API"):js.index("function fillTier()")]
     assert "location.search" not in body and "location.hash" not in body, "адрес продукта — не из адреса страницы"
 
 
 def test_render_home_follows_the_product_catalog():
-    """FR-SITE163, NFR-SITE121 в Chromium: каталог цен продукта (заглушка tools/api_stub.py) в каждом виде — v4 (`v: 4` и `version: 4`):
-    кнопки позиций главной шлют пакеты v4, промокод партнёра — как прежде, после EN | RU — тоже v4 на другом языке; прежний каталог, нет
-    каталога (404), сбой, не JSON, закрытый CORS — прежние пакеты (FR-SITE155), суммы на кнопках прежние."""
+    """FR-SITE163, NFR-SITE121 в Chromium: каталог цен продукта (заглушка tools/api_stub.py) в каждом виде — v4 (`v: 4` и `version: 4`): его
+    ступени главнее program.json (свои ступени продукта — свой предел ползунка и цена), кнопка — в подписку, промокод партнёра — как прежде;
+    прежний каталог, нет каталога (404), сбой, не JSON, закрытый CORS — шаги и цены program.json, страница работает."""
     E, st = _stand()
     BP, prog = _program()
     import api_stub as ST
-    for mode in ("v4", "v4_team", "v4_badteam", "v4_product", "v3", "off", "error", "badjson", "nocors"):
+    for mode in ("v4", "v4_team", "v4_live", "v4_badteam", "v4_product", "v3", "off", "error", "badjson", "nocors"):
         v4 = mode.startswith("v4")
         st.stub.reset("empty", "ok", mode)
         for lang in ("ru", "en"):
@@ -883,19 +822,12 @@ def test_render_home_follows_the_product_catalog():
             E.wait_catalog(pg, st.stub, v4)
             got = E.home_links(pg)
             emp = ST.ALT_TEAM["default_employees"] if mode == "v4_team" else None     # FR-SITE169: ступени продукта — своя ступень по умолчанию
-            for key in POSITIONS:
-                assert got[key] == (E.home_expected(key, lang, E.PROMO_REF, v4, emp), None, "A"), (mode, lang, key, got[key])
-            chips = pg.evaluate("[...document.querySelectorAll('#team-chips [data-emp]')].map(b => +b.dataset.emp)")
-            assert chips == ([5, 20, 50] if mode == "v4_team" else [x["employees"] for x in prog["team"]["tiers"]]), (mode, chips)
-            want = BP.money({"usd": 19900 if mode == "v4_team" else 9900}, lang)     # цена ступени по умолчанию: своя у ступеней продукта
-            assert want in E.home_cards(pg)["neuronium"]["go"], (mode, want)
-            if v4 and lang == "ru":
-                pg.click('.lang [data-lang="en"]')
-                assert E.home_links(pg)["starter"][0] == E.home_expected("starter", "en", E.PROMO_REF, True, emp), mode
-                if mode == "v4_team":   # FR-SITE169: цена за рабочую силу и докупка — из каталога продукта (per_employee_cents, addon)
-                    foot = pg.evaluate("document.querySelector('#pricing .wf-top').innerText")
-                    add = pg.evaluate("document.querySelector('#pkgs .tier[data-pkg=neuronium] .t-add').innerText")
-                    assert "$12" in foot and "$9.95" in add, (foot, add)
+            assert got["plan"] == (E.home_expected("plan", lang, E.PROMO_REF, v4, emp), None, "A"), (mode, lang, got)
+            top = pg.evaluate("[+document.querySelector('#emp-r').max, document.querySelector('#emp-n').value]")
+            assert top == ([len(ST.ALT_TEAM["steps"]) - 1, "20"] if mode == "v4_team" else [36, "10"]), (mode, top)
+            want = BP.money({"usd": 19900 if mode == "v4_team" else 9900}, lang)
+            assert want.replace(" ", " ") in E.home_cards(pg)["plan"]["price"].replace(" ", " ") or \
+                re.sub(r"\s", "", want) in re.sub(r"\s", "", E.home_cards(pg)["plan"]["price"]), (mode, want)
             if mode != "nocors":   # закрытый CORS браузер сам пишет в консоль — это и есть сбой, который страница переживает
                 assert not [x for x in pg.errors if "Failed to load resource" not in x], (mode, pg.errors)
             ctx.close()
@@ -903,131 +835,100 @@ def test_render_home_follows_the_product_catalog():
         assert asked and all(p == "/api/pricing/catalog" and c is None for p, o, c in asked), (mode, asked)
 
 
-def test_render_workforce_chips_change_price_and_links():
-    """FR-SITE166, FR-SITE168 в Chromium: RU и EN, компьютер и телефон — чип ступени меняет цену «от», «≈ за рабочую силу» и надпись кнопки
-    Нейрония и адреса всех кнопок (employees=N; промокод партнёра — как прежде); «больше 1000» открывает заявку «Связаться» с источником
-    «Pricing: Neuronium Workforce over 1000»; на телефоне чипы — не ниже 44 px."""
-    E, st = _stand()
-    BP, prog = _program()
-    probe = ("(() => { const c = document.querySelector('#pkgs .tier[data-pkg=neuronium]'), t = e => e.innerText.replace(/\\s+/g, ' ').trim();"
-             " return [t(c.querySelector('.pr-row')), t(c.querySelector('.t-add')), t(c.querySelector('.t-go')),"
-             " Math.min(...[...document.querySelectorAll('#team-chips .chip, #pricing .wf-step')].map(b => b.getBoundingClientRect().height)) /"
-             " (parseFloat(document.querySelector('#pricing .frame > .inner').style.zoom) || 1)]; })()")   # 44 px вёрстки; ужатый слайд — целиком
-    for size in (E.DESKTOP, E.PHONE):
-        for lang in ("ru", "en"):
-            ctx, pg = st.page(size, lang, touch=size == E.PHONE)
-            E.open_home(pg, st.base, lang, E.PROMO_QS)
-            for x in prog["team"]["tiers"]:
-                pg.evaluate("document.querySelector('#team-chips [data-emp=\"%d\"]').click()" % x["employees"])
-                got = E.home_links(pg)
-                for key in POSITIONS:
-                    assert got[key][0] == E.home_expected(key, lang, E.PROMO_REF, employees=x["employees"]), (size, lang, x["id"], key, got[key])
-                price, add, go, chip = pg.evaluate(probe)
-                m, u = BP.money(x["price"], lang).replace("\u00a0", " "), BP.money(x["per_unit"], lang).replace("\u00a0", " ")
-                bare = lambda v: re.sub(r"[\s,]", "", v)  # noqa: E731 — у крупной цены разряды — узким промежутком
-                assert bare(m) in bare(price) and m in go and u in add, (size, lang, x["id"], price, add, go)
-                if size == E.PHONE:
-                    assert chip >= 43.5, (lang, chip)
-            pg.evaluate("document.querySelector('#team-chips [data-more]').click()")
-            pg.wait_for_selector("#lead:not([hidden])")
-            pg.fill("#lead-name", "Big Co")
-            pg.fill("#lead-email", "big@example.com")
-            pg.evaluate("document.querySelector('#lead-form').requestSubmit()")
-            pg.wait_for_selector("#lead-done:not([hidden])")
-            assert pg.leads[-1]["interested_in"] == "Pricing: Neuronium Workforce over 1000", pg.leads[-1]
-            assert not [x for x in pg.errors if "Failed to load resource" not in x], pg.errors
-            ctx.close()
-
-
-def test_workforce_steps_control():
-    """FR-SITE166 (ред. 3, владелец 29.11, ред. 7): под чипами — −/+ и крупное число: рабочие силы — только из списка шагов (program.json,
-    каталог продукта — team.steps), −/+ — к соседнему шагу, на краях неактивны; цена шага — функцией partners/workforce.js; Пробел и Enter на
-    −/+ слайды не листают. Поля «другое число» нет."""
-    card, js, html = _pricing(), _calc_js(), _html()   # строка рабочих сил — под карточками
-    assert ('<div class="wf-nav"><button type="button" class="wf-step" data-step="-1" aria-label="Меньше рабочих сил" data-i18n-aria="wfm">−</button>'
-            '<b id="wf-n" aria-live="polite">10</b><button type="button" class="wf-step" data-step="1" aria-label="Больше рабочих сил" '
-            'data-i18n-aria="wfp">+</button></div>') in card
-    assert 'id="wf-n" type="number"' not in html and "другое число" not in html and "wfm: 'Less workforce'" in html
-    for line in ("if (W && TEAM.steps.indexOf(n) >= 0) {",
-                 "EMP = st[Math.min(Math.max(i + dir, 0), st.length - 1)]; EMP_PICKED = true; renderPrices();",
-                 "b.disabled = +b.getAttribute('data-step') < 0 ? i <= 0 : i >= TEAM.steps.length - 1;",
-                 "if (!steps || !steps.length) steps = out.map(function (x) { return x.employees; });"):
-        assert line in js, line
-    assert html.index('<script id="workforce-fn">') < html.index('<script type="application/json" id="program-data">') < html.index("\n<script>\n", html.index("program-data"))
-
-
-def test_render_workforce_steps():
-    """FR-SITE166 (ред. 3), FR-SITE168, FR-SITE169 в Chromium: главная и лендинг, RU и EN — от 10 «+» → 20 ($199), «+» → 30 ($299), «−» → 20,
-    «−» → 10, «−» → 9 ($92, «≈ $10,22 за рабочую силу»), адреса — employees=9; на 1 и на 1000 соседней ступени нет — кнопка неактивна;
-    каталог продукта со своими шагами (team.steps) — ходят по ним."""
-    E, st = _stand()
-    pages = (("главная", E.open_home, "#pkgs .tier[data-pkg=neuronium]", ".pr-row", ".t-add", lambda pg: {k: v[0] for k, v in E.home_links(pg).items()}),
-             ("лендинг", E.open_landing, "#calc .pk[data-pkg=neuronium]", ".pk-price", ".pk-next", E.landing_links))
-    for name, opener, card, price_sel, add_sel, links in pages:
-        for lang in ("ru", "en"):
-            ctx, pg = st.page(lang=lang)
-            opener(pg, st.base, lang)
-            text = lambda sel: pg.evaluate("document.querySelector('%s %s').innerText" % (card, sel)).replace("\u00a0", " ")  # noqa: E731
-            num = lambda: pg.evaluate("document.querySelector('#wf-n').textContent")  # noqa: E731
-            for step, want, price in ((1, "20", "$199"), (1, "30", "$299"), (-1, "20", "$199"), (-1, "10", "$99"), (-1, "9", "$92")):
-                pg.evaluate("document.querySelector('.wf-step[data-step=\"%d\"]').click()" % step)
-                assert num() == want and price in text(price_sel), (name, lang, want, text(price_sel))
-            assert ("$10,22" if lang == "ru" else "$10.22") in text(add_sel), (name, lang, text(add_sel))
-            assert all("employees=9&" in href for href in links(pg).values()), (name, lang, links(pg))
-            pg.evaluate("document.querySelector('#team-chips [data-emp=\"1\"]').click()")
-            assert pg.evaluate("document.querySelector('.wf-step[data-step=\"-1\"]').disabled") is True
-            pg.evaluate("document.querySelector('#team-chips [data-emp=\"1000\"]').click()")
-            assert pg.evaluate("document.querySelector('.wf-step[data-step=\"1\"]').disabled") is True and "$9" in text(price_sel)
-            assert not [x for x in pg.errors if "Failed to load resource" not in x], pg.errors
-            ctx.close()
-    st.stub.reset("empty", "ok", "v4_team")
-    ctx, pg = st.page(lang="ru", api=True)
-    E.open_home(pg, st.base, "ru")
-    E.wait_catalog(pg, st.stub, True)
-    pg.evaluate("document.querySelector('.wf-step[data-step=\"1\"]').click()")
-    assert pg.evaluate("document.querySelector('#wf-n').textContent") == "30", "шаги каталога: 20 → 30"
-    ctx.close()
-
-
-def test_render_quote_keeps_the_lead_form():
-    """FR-SITE155, FR-SITE142 в Chromium: «Запросить смету» открывает прежнюю заявку и в продукт не уводит; FormSubmit получает
-    прежние поля с источником «Pricing: quote (bootcamp, custom work)» (без промокода); адрес ссылки — письмо с той же темой."""
-    E, st = _stand()
-    from tools import build_strategy as B
-    for lang in ("ru", "en"):
-        ctx, pg = st.page(lang=lang)
-        E.open_home(pg, st.base, lang, E.PROMO_QS)
-        q = pg.evaluate("(a => [a.getAttribute('href'), a.getAttribute('aria-haspopup'), a.innerText.trim()])(document.querySelector('#pricing [data-quote]'))")
-        assert q[:2] == ["mailto:admin@andre.technology?subject=" + B.mail_quote(E.QUOTE_SOURCE), "dialog"], q
-        assert q[2].lower() == ("запросить смету" if lang == "ru" else "request an estimate"), q
-        pg.click("#pricing [data-quote]")
-        pg.wait_for_selector("#lead:not([hidden])")
-        assert pg.url.startswith(st.base), "в продукт не ушли"
-        pg.fill("#lead-name", "Big Co")
-        pg.fill("#lead-email", "big@example.com")
-        pg.evaluate("document.querySelector('#lead-form').requestSubmit()")
-        pg.wait_for_selector("#lead-done:not([hidden])")
-        lead = pg.leads[-1]
-        assert sorted(lead) == sorted(["name", "email", "interested_in", "page", "submitted_at", "_subject", "_template", "_captcha"]), lead
-        assert lead["interested_in"] == E.QUOTE_SOURCE and lead["_subject"] == "New lead — andre.technology" and lead["name"] == "Big Co"
-        assert len(pg.leads) == 1
-        ctx.close()
-
-
-def test_render_levels_table_opens_over_the_card():
-    """FR-SITE154, NFR-SITE116/117 в Chromium (tools/pricing_check.py: levels_check): компьютер и телефон, RU и EN — «Цены по
-    уровням» раскрывает таблицу восьми уровней поверх карточки: суммы из program.json на языке страницы, всё помещается в
-    карточку, карточки не меняют размер, фокус — на «Свернуть», Esc сворачивает и возвращает фокус; на телефоне — 44 px."""
+def test_render_employees_slider_changes_price_and_links():
+    """FR-SITE173, FR-SITE168 в Chromium (tools/pricing_check.py: slider_check): главная и лендинг, RU и EN, компьютер и телефон — ползунок
+    37 шагов с 10, стрелки ходят по шагам (10 → 20 → 10 → 9), End — 1000: цена карточки и адрес «Начать бесплатно» (employees=N, промокод
+    партнёра — как прежде) — по числу; поле числа округляет вверх (15 → 20, 120 → 150, 7 → 7, 1001 → 1000 и выделено «больше 1000 —
+    напишите нам»; 0 и «abc» — прежнее); «больше 1000» на главной — заявка «Связаться» с источником «Pricing: Neuronium Workforce over 1000»."""
     E, st = _stand()
     from tools import pricing_check as PRC
     problems = []
     for size in (E.DESKTOP, E.PHONE):
         for lang in ("ru", "en"):
-            ctx, pg = st.page(size, lang, touch=size == E.PHONE)
-            E.open_home(pg, st.base, lang)
-            problems += ["%dx%d %s: %s" % (size[0], size[1], lang, p) for p in PRC.levels_check(pg, lang, size[0] < PRC.PHONE_W)]
-            ctx.close()
+            for name, opener, probe in (("главная", E.open_home, PRC.MAIN), ("лендинг", E.open_landing, PRC.STRAT)):
+                ctx, pg = st.page(size, lang, touch=size == E.PHONE)
+                opener(pg, st.base, lang, E.PROMO_QS)
+                problems += ["%s %s %s: %s" % (name, lang, size, p) for p in PRC.slider_check(pg, lang, probe, E.home_expected)]
+                href = pg.evaluate("document.querySelector('[data-pick=\"plan\"]').getAttribute('href')")
+                assert href == E.home_expected("plan", lang, E.PROMO_REF), (name, lang, href)
+                if name == "главная":
+                    pg.evaluate("document.querySelector('#pricing [data-more]').click()")
+                    pg.wait_for_selector("#lead:not([hidden])")
+                    pg.fill("#lead-name", "Big Co")
+                    pg.fill("#lead-email", "big@example.com")
+                    pg.evaluate("document.querySelector('#lead-form').requestSubmit()")
+                    pg.wait_for_selector("#lead-done:not([hidden])")
+                    assert pg.leads[-1]["interested_in"] == "Pricing: Neuronium Workforce over 1000", pg.leads[-1]
+                else:
+                    assert pg.evaluate("document.querySelector('#calc [data-more]').getAttribute('href')") == \
+                        "mailto:admin@andre.technology?subject=Pricing%3A%20Neuronium%20Workforce%20over%201000"
+                assert not [x for x in pg.errors if "Failed to load resource" not in x], pg.errors
+                ctx.close()
     assert not problems, "\n".join(problems[:12])
+
+
+def test_workforce_steps_survive_a_catalog_without_steps():
+    """Проход 29.11 (M4): каталог продукта без списка шагов (any/min/max/step, ступень витрины 3) — − / + главной ходят по шагам program.json
+    до последней ступени каталога, если все его ступени среди них; по умолчанию — 10 (program.json), default_employees каталога — только если
+    10 среди шагов нет; выбор посетителя после ответа каталога остаётся, если такой шаг есть."""
+    js, html = _calc_js(), _html()
+    for line in ("function teamOf(t, catalog, own) {",
+                 "if ((!steps || !steps.length) && own) {",
+                 "steps = own.steps.filter(function (n) { return n <= last; });",
+                 "if (own && steps.indexOf(own.def) >= 0) def = own.def;",
+                 "var OWN_TEAM = teamOf(PROGRAM && PROGRAM.team, false);",
+                 "var t = teamOf(j.team, true, OWN_TEAM);",
+                 "if (t) { TEAM = t; if (!EMP_PICKED || TEAM.steps.indexOf(EMP) < 0) EMP = TEAM.def; }"):
+        assert line in js, line
+
+
+def test_employees_number_rounds_up_to_a_step():
+    """FR-SITE173 (владелец 29.11: «можно еще ввести количество и округляется до нужного»): число над ползунком — поле ввода (крупная цифра без
+    рамки, подчёркивание только при фокусе; на телефоне — цифровая клавиатура, inputmode="numeric"); при выходе из поля или Enter — вверх до
+    ближайшего шага (15 → 20, 120 → 150, 7 → 7), ползунок встаёт на него, цена пересчитывается; больше 1000 — 1000 и выделено «больше 1000 —
+    напишите нам»; 0, пусто, не число — прежнее значение; Esc — прежнее значение."""
+    sec, js, html = _pricing(), _calc_js(), _html()
+    assert ('<input type="text" class="emp-n" id="emp-n" value="10" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" '
+            'spellcheck="false" aria-label="Число сотрудников — округлится до ближайшего шага" data-i18n-aria="empn">') in sec
+    assert "empn: 'Number of employees — rounded up to the nearest step'" in html
+    for line in ("function roundStep(v) { var st = TEAM.steps; for (var i = 0; i < st.length; i++) if (st[i] >= v) return st[i]; return null; }",
+                 "var raw = String(empN.value).replace(/[\\s\\u00a0,.]/g, ''), v = /^\\d+$/.test(raw) ? parseInt(raw, 10) : NaN;",
+                 "if (v > 0) { var s = roundStep(v); EMP = s || TEAM.steps[TEAM.steps.length - 1]; EMP_PICKED = true; overMax(!s); }",
+                 "empN.addEventListener('change', commitEmp);", "empN.addEventListener('blur', commitEmp);",
+                 "if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); commitEmp(); }",
+                 "if (n && document.activeElement !== n) { n.value = String(t.employees);"):
+        assert line in js, line
+    assert ".emp-n:focus { border-bottom-color: var(--p2); }" in html and "border-bottom: 2px solid transparent;" in html
+    assert ".emp-more:hover, .emp-more.on { color: #fff; } .emp-more.on { text-decoration: underline;" in html
+    # округление — та же функция, что у страницы: шаги program.json
+    BP, prog = _program()
+    steps = [x["employees"] for x in prog["team"]["steps"]]
+    up = lambda v: next((x for x in steps if x >= v), None)  # noqa: E731
+    assert [up(15), up(120), up(7), up(1001)] == [20, 150, 7, None]
+
+
+def test_render_employees_slider_follows_the_catalog_steps():
+    """FR-SITE169, FR-SITE173 в Chromium: главная и лендинг — каталог продукта со своими шагами (team.steps) — ползунок ходит по ним
+    (20 → 30 → 40 → 30 → 20 → 15); живой продукт отдаёт ступени без списка шагов (any/min/max/step) и ступень витрины 3 — сайт стартует с 10 и
+    ходит по шагам program.json (10 → 20 → 30 → 20 → 10 → 9), цена шага — та же функция цены, что у продукта."""
+    E, st = _stand()
+    for mode, want in (("v4_team", ["20", "30", "40", "30", "20", "15"]), ("v4_live", ["10", "20", "30", "20", "10", "9"])):
+        st.stub.reset("empty", "ok", mode)
+        for name, opener in (("главная", E.open_home), ("лендинг", E.open_landing)):
+            for lang in ("ru", "en"):
+                ctx, pg = st.page(lang=lang, api=True)
+                opener(pg, st.base, lang)
+                E.wait_catalog(pg, st.stub, True)
+                assert E.steps_walk(pg) == want, (mode, name, lang)
+                if mode == "v4_live":
+                    pg.click("#emp-n")
+                    pg.fill("#emp-n", "350")
+                    pg.press("#emp-n", "Enter")
+                    price = re.sub(r"\s", "", pg.evaluate("document.querySelector('[data-pkg=\"plan\"] [data-tv=\"price\"]').textContent"))
+                    assert price == ("$3499" if lang == "ru" else "$3,499"), (name, lang, price)   # разряды — узким промежутком
+                    href = pg.evaluate("document.querySelector('[data-pick=\"plan\"]').getAttribute('href')")
+                    assert "employees=350&" in href, href
+                ctx.close()
 
 
 def test_render_price_fit_is_deterministic_and_inside_the_card():
@@ -1057,19 +958,18 @@ def test_implementation_with_consultant_texts():
         assert gone not in html, gone
     for now in ("Позвать консультанта", "Срок — одна неделя.", "Только за принятый результат.", "The deadline is one week.",
                 "Only for the accepted result.", "Что делает консультант?", "What does the consultant do?",
-                "Внедряем <span class=\"go\">ИИ</span>", "10 процессов — около часа работы консультанта.",
-                "Платите только за принятый результат, срок — неделя."):
+                "Внедряем <span class=\"go\">ИИ</span>", "Платите только за принятый результат, срок — неделя."):
         assert now in html, now
-    assert '<span data-i18n="sv.t">ИИ-внедрение</span><span class="t-c" data-i18n="s8.c.nr">в Нейронии</span>' in _card("review")
+    assert 'data-i18n="s8.ad.h">Внедрение экспертом<' in _pricing()   # ред. 9: дополнение к цене
 
 
 def test_prices_are_whole_dollars_and_packages_have_own_buttons():
-    """FR-SITE151 (ред. 29.11, FR-SITE155, NFR-SITE114): у каждой позиции своя кнопка, называется по-разному и несёт цену;
-    целые суммы — без центов («€10», «€159», «$100»), центы — только где они есть у владельца («€4,90»)."""
+    """FR-SITE151 (ред. 9, FR-SITE155, NFR-SITE114, FR-SITE176): на блоке цен одна кнопка — «Начать бесплатно»; суммы — в долларах, целые —
+    без центов («$99», «$5», «$9 999»); евро на блоке нет."""
     sec = _pricing()
-    labels = [re.sub(r"<[^>]+>", "", t) for t in re.findall(r'<span data-i18n="s8\.go\.\w+">(.*?)</span><i', sec)]
-    assert len(set(labels)) == 4 and all(re.search(r"[€$]\d", t) for t in labels), labels
-    assert not re.search(r"[€$]\d+,00\b", re.sub(r'<table class="lv-t">.*?</table>', "", sec, flags=re.S)), "лишние центы вне таблицы уровней"
+    labels = [re.sub(r"<[^>]+>", "", t) for t in re.findall(r'<span data-i18n="s8\.go\.\w+">(.*?)</span>', sec)]
+    assert labels == ["Начать бесплатно"], labels
+    assert not re.search(r"[€$]\d+,00\b", sec) and "€" not in sec, "лишние центы или евро"
     assert "Math.floor(c / 100), r = c % 100" in _calc_js()
 
 
@@ -1082,8 +982,8 @@ def test_avatar_is_collapsed_over_pricing_on_phone():
 
 
 def test_render_phone_avatar_does_not_cover_price_cards():
-    """FR-SITE151 в Chromium (390×844, RU и EN): на слайде цен аватар прозрачен, на других слайдах виден; в карточках цен нет
-    лишних центов («€10», не «€10,00»), а у проверки — «€4,90» / «€4.90»."""
+    """FR-SITE151 в Chromium (390×844, RU и EN): на слайде цен аватар прозрачен, на других слайдах виден; в блоке цен нет лишних центов
+    и евро — у внедрения экспертом «$5» (ред. 9)."""
     E, st = _stand()
     for lang in ("ru", "en"):
         ctx, pg = st.page((390, 844), lang, touch=True)
@@ -1093,7 +993,7 @@ def test_render_phone_avatar_does_not_cover_price_cards():
         assert pg.evaluate("getComputedStyle(document.querySelector('#head')).opacity") == "0"
         assert pg.evaluate("getComputedStyle(document.querySelector('#msg-btn')).opacity") == "1"
         txt = pg.inner_text('#pkgs')
-        assert not re.search(r"[.,]00\b", txt) and ("€4,90" if lang == "ru" else "€4.90") in txt, txt
+        assert not re.search(r"[.,]00\b", txt) and "$5" in txt and "€" not in txt, txt   # ред. 9: доллары
         pg.evaluate("location.hash = '#faq'")
         pg.wait_for_function("document.querySelector('#faq').classList.contains('on')")
         pg.wait_for_timeout(600)
@@ -1109,8 +1009,8 @@ def test_implementation_not_training():
     for gone in ("ИИ-обучение", "AI Training", "team training", "Team training", "Обучение ИИ",
                  'data-i18n="nav.training">Обучение<', "3 месяца обучения команды"):
         assert gone not in html, gone
-    for now in ('data-i18n="sv.t">ИИ-внедрение', 'data-i18n="nav.training">Внедрение<', 'data-i18n="f.l5">ИИ-внедрение<',
-                "'sv.t': 'AI Implementation'", "'nav.training': 'Implementation'", "'f.l5': 'AI Implementation'",
+    for now in ('data-i18n="s8.ad.h">Внедрение экспертом', 'data-i18n="nav.training">Внедрение<', 'data-i18n="f.l5">ИИ-внедрение<',
+                "'s8.ad.h': 'Implementation by an expert'", "'nav.training': 'Implementation'", "'f.l5': 'AI Implementation'",
                 'data-i18n="fq.t4">Сколько стоит внедрение?', "ИИ-внедрение с консультантом за неделю"):
         assert now in html, now
     assert html.count('data-go="training"') >= 3            # якорь раздела прежний — ссылки не ломаются

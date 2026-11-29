@@ -6,16 +6,14 @@
 (экран) не листается внутри и не срезается; на телефоне (уже 768 px) слайд цен главной и экран тарифов лендинга листаются внутри —
 текст не мельче 12 px (координатор 29.11).
 
-Главная — цены v4 (владелец 29.11), числа — из partners/program.json:
-  * три позиции и стартовый пакет: в строке цены и на кнопке — сумма из program.json на языке страницы («€4,90» / «€4.90»),
-    без лишних центов у целых сумм; кнопка — вход в продукт по контракту (FR-SITE155, tools/entry_check.py: home_expected);
-  * «Цены по уровням» — мышью и Пробелом: таблица восьми уровней поверх карточки проверки, суммы из program.json, всё внутри
-    карточки, карточки не меняют размер, фокус — на «Свернуть», Esc и крестик сворачивают (levels_check);
-  * EN | RU переписывает суммы и адреса; «Запросить смету» открывает прежнюю заявку, FormSubmit получает
-    «Pricing: quote (bootcamp, custom work)»; на телефоне кнопки — не ниже 44px.
-
-Лендинг ИИ-стратегии (FR-SITE162) — те же позиции, суммы и адреса кнопок, что на главной; таблица уровней поверх строк (мышью,
-Пробелом, Esc и крестиком); «Запросить смету» — письмо с темой заявки; экран не срезается, строки позиций не меняют размер.
+Главная и лендинг — ред. 9–9.1 (владелец 29.11): одна цена «Andre AI + Нейроний» и дополнение «Внедрение экспертом», числа — из
+partners/program.json:
+  * карточка: цена в месяц по числу сотрудников на языке страницы, без лишних центов, три строки и «Начать бесплатно» — вход в продукт
+    по контракту (FR-SITE155, FR-SITE168, tools/entry_check.py: home_expected);
+  * ползунок — 37 шагов, по умолчанию 10; стрелки ходят по шагам, End — 1000; поле числа над ним округляет вверх до шага (15 → 20,
+    120 → 150, 7 → 7, 1001 → 1000 и выделено «больше 1000 — напишите нам»); цена пакетов и адреса — по числу (slider_check);
+  * EN | RU переписывает суммы и адреса; на телефоне ползунок, кнопки и «больше 1000» — не ниже 44px;
+  * лендинг: экран не срезается, на 1440×900 и больше — без прокрутки внутри.
 
 Внешние шрифты и значки по умолчанию закрыты, как в песочнице (JetBrains Mono обычно стоит в системе); с --net они идут через
 прокси окружения, как у посетителя, — так делаются снимки.
@@ -60,134 +58,104 @@ def table():
         print("\n%s: %s" % (lang.upper(), " · ".join("%s %s" % (k, v) for k, v in home_expected(lang).items())))
 
 
-# главная: слайд «Цены» (цены v4, FR-SITE152…156) — три позиции и стартовый пакет, «по смете»
+# главная и лендинг (ред. 9–9.1, FR-SITE173…176): одна цена «Andre AI + Нейроний» — внутри ползунок «Сотрудников в компании» и поле
+# числа; дополнение «Внедрение экспертом» (только информация)
 MAIN = r"""() => {
   const sl = document.querySelector('#pricing'), fr = sl.querySelector('.frame');
   const vis = el => el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
   const box = el => { const b = el.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; };
-  // вбок: у корня прокрутка открыта и документ шире окна — или слайд шире себя и срезает содержимое
-  // (лента позиций на телефоне листается внутри себя, это задумано и сюда не попадает)
   const side = (box) => { const de = document.documentElement, ov = getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX;
     return (!/hidden|clip/.test(ov) && de.scrollWidth > de.clientWidth + 1) || box.scrollWidth > box.clientWidth + 1; };
-  const q = sl.querySelector('[data-quote]');
+  const r = sl.querySelector('#emp-r'), n = sl.querySelector('#emp-n');
   return {
     side: side(fr), frameOver: fr.scrollHeight - fr.clientHeight, on: sl.classList.contains('on'),
     scale: ((window.__cv && window.__cv.k) || 1) * (parseFloat(sl.querySelector('.frame > .inner').style.zoom) || 1),
-    // стартовый пакет — строкой внутри «Консультант внедряет» (координатор 29.11): своя «карточка» проверки — .t-st
-    cards: [...sl.querySelectorAll('.tier, .t-st')].map(c => ({ key: c.getAttribute('data-pkg') || 'starter',
-      price: (c.querySelector('.pr-row') || c.querySelector('.t-go')).innerText.replace(/\s+/g, ' ').trim(),
+    cards: [...sl.querySelectorAll('.tier')].map(c => ({ key: c.getAttribute('data-pkg'),
+      price: c.querySelector('.pr-row').innerText.replace(/\s+/g, ' ').trim(),
       go: c.querySelector('.t-go').innerText.replace(/\s+/g, ' ').trim(), href: c.querySelector('.t-go').getAttribute('href'),
-      foot: ((c.querySelector('.t-foot') || c.querySelector('.t-st-h') || {}).textContent || '').trim(), size: box(c) })),
-    quote: [q.getAttribute('href'), q.getAttribute('aria-haspopup'), q.innerText.trim()],
+      lines: c.querySelectorAll('.t-li li').length, size: box(c) })),
+    range: [r.min, r.max, r.value, r.getAttribute('aria-valuetext')], n: n.value,
     text: sl.innerText,
-    over: [...sl.querySelectorAll('.pr-row, .t-add, .t-inc button')].filter(e => vis(e) && e.scrollWidth > e.clientWidth + 1).length,
+    over: [...sl.querySelectorAll('.pr-row, .t-li li, .emp-l, .addon-pr, .t-go')].filter(e => vis(e) && e.scrollWidth > e.clientWidth + 1).length,
     spill: [...sl.querySelectorAll('.tier')].filter(c => { const b = c.getBoundingClientRect();
-      return [...c.querySelectorAll('.pr-row, .t-add, .t-inc button, .t-go, .t-foot')].filter(vis).some(e => { const r = e.getBoundingClientRect(); return r.left < b.left - 1 || r.right > b.right + 1; }); }).length,
-    taps: [...sl.querySelectorAll('.tier .t-go, [data-quote], .lv-open')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height)),
-    // FR-SITE161: надпись кнопки позиции — внутри отступов кнопки (центрированное переполнение уходит в обе стороны)
-    goOut: [...sl.querySelectorAll('.tier .t-go')].filter(a => a.getClientRects().length).map(a => { const cs = getComputedStyle(a), r = a.getBoundingClientRect(), ks = [...a.children].map(k => k.getBoundingClientRect()); return [a.dataset.pick, Math.min(Math.min(...ks.map(k => k.left)) - r.left - parseFloat(cs.paddingLeft), r.right - parseFloat(cs.paddingRight) - Math.max(...ks.map(k => k.right)))]; }).filter(x => x[1] < -1.5),
+      return [...c.querySelectorAll('.pr-row, .t-li, .t-go, .emp, .pr-free')].filter(vis).some(e => { const q = e.getBoundingClientRect(); return q.left < b.left - 1 || q.right > b.right + 1; }); }).length,
+    taps: [...sl.querySelectorAll('.tier .t-go, #emp-r, .emp-more')].filter(vis).map(e => Math.round(e.getBoundingClientRect().height)),
+    // FR-SITE161: надпись кнопки пакета — внутри отступов кнопки (центрированное переполнение уходит в обе стороны)
+    goOut: [...sl.querySelectorAll('.tier .t-go')].filter(a => a.getClientRects().length).map(a => { const cs = getComputedStyle(a), q = a.getBoundingClientRect(), ks = [...a.children].map(k => k.getBoundingClientRect()); return [a.dataset.pick, Math.min(Math.min(...ks.map(k => k.left)) - q.left - parseFloat(cs.paddingLeft), q.right - parseFloat(cs.paddingRight) - Math.max(...ks.map(k => k.right)))]; }).filter(x => x[1] < -1.5),
   };
 }"""
 
-# таблица уровней поверх карточки проверки (FR-SITE154, NFR-SITE116/117)
-MAIN_LV = {"btn": "#pkgs .lv-open", "panel": "#lv-panel", "x": "#lv-panel .lv-x", "card": "#pkgs .tier[data-pkg=review]", "cards": "#pkgs .tier",
-           "frame": "#pricing .frame", "on": "document.querySelector('#pricing').classList.contains('on')"}
-LAND_LV = {"btn": "#calc .pk-lv", "panel": "#pk-levels", "x": "#pk-levels .pk-lv-x", "card": "#calc .pks", "cards": "#calc .pk",
-           "frame": "", "on": "document.querySelector('#pricing').classList.contains('active')"}
-LEVELS = r"""(S) => { const card = document.querySelector(S.card), p = document.querySelector(S.panel), btn = document.querySelector(S.btn);
-  const b = card.getBoundingClientRect(), pb = p.getBoundingClientRect(), fr = S.frame ? document.querySelector(S.frame) : null;
-  const wz = document.querySelector('#pricing > .wrap'), Z = S.frame ? ((window.__cv && window.__cv.k) || 1) * (parseFloat(document.querySelector('#pricing .frame > .inner').style.zoom) || 1) : ((wz && parseFloat(wz.style.zoom)) || 1);
-  return { hidden: p.hidden, expanded: btn.getAttribute('aria-expanded'), focus: (document.activeElement && document.activeElement.className) || '',
-    rows: [...p.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(x => x.textContent.trim())),
-    fits: p.scrollHeight <= p.clientHeight + 1, inside: p.hidden || (pb.top >= b.top - 1 && pb.bottom <= b.bottom + 1 && pb.left >= b.left - 1 && pb.right <= b.right + 1),
-    tableOver: [...p.querySelectorAll('.lv-t')].some(t => t.scrollWidth > p.clientWidth + 1),
-    sizes: [...document.querySelectorAll(S.cards)].map(c => { const r = c.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }),
-    // высота «Свернуть» и «Цены по уровням» — в пикселях вёрстки: на узком телефоне экран ужат целиком (zoom), это не правка цен
-    x: Math.round(document.querySelector(S.x).getBoundingClientRect().height / Z), toggle: Math.round(btn.getBoundingClientRect().height / Z),
-    frameOver: fr ? fr.scrollHeight - fr.clientHeight : 0 }; }"""
 
-
-def home_expected(lang):
-    """Что должна показать каждая позиция главной (цены v4 — из partners/program.json): сумма в строке цены и на кнопке."""
+def home_expected(lang, employees=None):
+    """Цена в месяц (ред. 9) — по числу сотрудников из program.json (ступень или шаг между ступенями)."""
     prog = BP.load_program()
-    return {k: BP.money(BP.resolve(prog, B.PRICE_PATH[k]), lang) for k in B.POSITIONS}   # Нейроний Workforce — ступень по умолчанию
+    n = employees or prog["team"]["default_employees"]
+    step = next(x for x in prog["team"]["steps"] if x["employees"] == n)
+    return {k: BP.money(step["price"], lang) for k in B.POSITIONS}
 
 
-def levels_check(pg, lang, phone, sel=MAIN_LV):
-    """«Цены по уровням»: раскрывается поверх карточки, суммы — из program.json на языке страницы, всё внутри карточки, карточки не
-    меняют размер, фокус — на «Свернуть»; Esc и крестик сворачивают и возвращают фокус на кнопку; на телефоне — не ниже 44 px."""
-    problems, prog = [], BP.load_program()
-    if phone and sel is MAIN_LV:   # лента позиций главной на телефоне листается вбок — карточка проверки должна быть на экране
-        pg.evaluate("(c => { c.parentNode.scrollLeft = c.offsetLeft - 16; })(document.querySelector('#pkgs .tier[data-pkg=review]'))")
-        pg.wait_for_timeout(250)
-    before = pg.evaluate(LEVELS, sel)
-    if not before["hidden"] or before["expanded"] != "false":
-        problems.append("таблица уровней открыта до нажатия")
-    want = [[lv["name"], BP.money(lv["client"], lang), BP.money(lv["client10"], lang, True)] for lv in prog["levels"]]
-    for how in ("click", "keyboard"):
-        if how == "click":
-            pg.click(sel["btn"])
-        else:
-            pg.focus(sel["btn"])
-            pg.keyboard.press("Space")
-        pg.wait_for_timeout(200)
-        s = pg.evaluate(LEVELS, sel)
-        if s["hidden"] or s["expanded"] != "true":
-            problems.append("«Цены по уровням» (%s) не раскрыла таблицу" % how)
-            continue
-        if "lv-x" not in s["focus"]:   # «Свернуть»: lv-x на главной, pk-lv-x на лендинге
-            problems.append("фокус после раскрытия — %r, а не «Свернуть»" % s["focus"])
-        if s["rows"] != want:
-            problems.append("таблица уровней %r, а по program.json %r" % (s["rows"][:2], want[:2]))
-        if not s["fits"] or not s["inside"] or s["tableOver"]:
-            problems.append("таблица уровней не помещается в карточку (fits=%s inside=%s over=%s)" % (s["fits"], s["inside"], s["tableOver"]))
-        if any(abs(a - c) > 1 or abs(b - d) > 1 for (a, b), (c, d) in zip(s["sizes"], before["sizes"])):
-            problems.append("карточки поменяли размер: %s → %s" % (before["sizes"], s["sizes"]))
-        if s["frameOver"] > 0 and not phone:   # координатор 29.11: на телефоне текст не мельче 12 px — слайд листается внутри, а не ужимается
-            problems.append("слайд листается внутри на %dpx" % s["frameOver"])
-        if not pg.evaluate(sel["on"]):
-            problems.append("раскрытие таблицы (%s) перелистнуло слайд" % how)
-        if phone and (s["x"] < 44 or s["toggle"] < 44):
-            problems.append("на телефоне «Свернуть» %dpx, «Цены по уровням» %dpx — меньше 44" % (s["x"], s["toggle"]))
-        if how == "click":
-            pg.keyboard.press("Escape")
-        else:
-            pg.click(sel["x"])
-        pg.wait_for_timeout(200)
-        e = pg.evaluate(LEVELS, sel)
-        if not e["hidden"] or e["expanded"] != "false" or sel["btn"].split(".")[-1] not in e["focus"].split():
-            problems.append("%s не свернул таблицу или фокус не вернулся на кнопку (%s)" % ("Esc" if how == "click" else "крестик", e["focus"]))
-    return problems
-
-
-# лендинг ИИ-стратегии: экран «Тарифы» (цены v4, FR-SITE162) — те же позиции и кнопки, что на главной
+# лендинг ИИ-стратегии: экран «Тарифы» (ред. 9) — тот же ползунок, та же цена и то же дополнение, что на главной
 STRAT = r"""() => {
   const sc = document.querySelector('#pricing'), w = sc.querySelector(':scope > .wrap');
   const s = sc.getBoundingClientRect(), wb = w.getBoundingClientRect();
   const box = el => { const b = el.getBoundingClientRect(); return [Math.round(b.width), Math.round(b.height)]; };
   const side = (box) => { const de = document.documentElement, ov = getComputedStyle(de).overflowX + getComputedStyle(document.body).overflowX;
     return (!/hidden|clip/.test(ov) && de.scrollWidth > de.clientWidth + 1) || box.scrollWidth > box.clientWidth + 1; };
-  const q = sc.querySelector('.calc-quote-go');
+  const r = sc.querySelector('#emp-r'), n = sc.querySelector('#emp-n');
   return {
     side: side(sc), scale: parseFloat(w.style.zoom) || 1, clipped: wb.top < s.top - 1 || wb.bottom > s.bottom + 1, on: sc.classList.contains('active'),
     scrolls: getComputedStyle(sc).overflowY === 'auto' && sc.scrollHeight > sc.clientHeight,
-    cards: [...sc.querySelectorAll('.pk, .pk-st')].map(c => ({ key: c.getAttribute('data-pkg') || 'starter',
-      price: (c.querySelector('.pk-price') || c.querySelector('.pk-go')).innerText.replace(/\s+/g, ' ').trim(),
+    cards: [...sc.querySelectorAll('.pk')].map(c => ({ key: c.getAttribute('data-pkg'),
+      price: c.querySelector('.pk-price').innerText.replace(/\s+/g, ' ').trim(),
       go: c.querySelector('.pk-go').innerText.replace(/\s+/g, ' ').trim(), href: c.querySelector('.pk-go').getAttribute('href'),
-      // у позиции одна строка под ценой (координатор 29.11): у проверки — условие оплаты, у интервью и Нейрония — что входит
-      foot: (c.querySelector('.pk-free') || c.querySelector('.pk-next') || c.querySelector('.pk-st-h')).textContent.trim(), size: box(c) })),
-    quote: [q.getAttribute('href'), q.getAttribute('aria-haspopup'), q.innerText.trim()],
+      lines: c.querySelectorAll('.pk-li li').length, size: box(c) })),
+    range: [r.min, r.max, r.value, r.getAttribute('aria-valuetext')], n: n.value,
     text: sc.innerText,
-    over: [...sc.querySelectorAll('.pk-price, .pk-next, .pk-name, .pk-free, .calc-gift')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
+    over: [...sc.querySelectorAll('.pk-price, .pk-name, .addon-pr, .emp-l, .pk-go')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
     spill: 0,
-    // экран ужат целиком (zoom у .wrap): прямоугольники — в ужатых пикселях, отступы из стилей — нет, их тоже ужимаем
-    goOut: [...sc.querySelectorAll('.pk-go')].filter(a => a.getClientRects().length).map(a => { const cs = getComputedStyle(a), r = a.getBoundingClientRect(),
+    goOut: [...sc.querySelectorAll('.pk-go')].filter(a => a.getClientRects().length).map(a => { const cs = getComputedStyle(a), q = a.getBoundingClientRect(),
       z = parseFloat(w.style.zoom) || 1, ks = [...a.children].map(k => k.getBoundingClientRect());
-      return [a.dataset.pick, Math.min(Math.min(...ks.map(k => k.left)) - r.left - parseFloat(cs.paddingLeft) * z,
-      r.right - parseFloat(cs.paddingRight) * z - Math.max(...ks.map(k => k.right)))]; }).filter(x => x[1] < -1.5),
-    taps: [...sc.querySelectorAll('.pk-go, .pk-lv, .calc-quote-go')].map(e => Math.round(e.getBoundingClientRect().height)),
+      return [a.dataset.pick, Math.min(Math.min(...ks.map(k => k.left)) - q.left - parseFloat(cs.paddingLeft) * z,
+      q.right - parseFloat(cs.paddingRight) * z - Math.max(...ks.map(k => k.right)))]; }).filter(x => x[1] < -1.5),
+    taps: [...sc.querySelectorAll('.pk-go, #emp-r, .emp-more')].map(e => Math.round(e.getBoundingClientRect().height)),
   };
 }"""
+
+
+def slider_check(pg, lang, probe, expected_href):
+    """Ред. 8, FR-SITE173: ползунок — 37 шагов, по умолчанию 10; стрелки ходят по шагам (10 → 20 → 10 → 9), End — 1000; поле числа над ним
+    округляет вверх до шага (15 → 20, 120 → 150, 7 → 7, 1001 → 1000 и выделено «больше 1000»); цена пакетов и адреса — по числу."""
+    problems, prog = [], BP.load_program()
+    steps = [x["employees"] for x in prog["team"]["steps"]]
+    s = pg.evaluate(probe)
+    if s["range"] != ["0", str(len(steps) - 1), str(steps.index(prog["team"]["default_employees"])), "10"] or s["n"] != "10":
+        problems.append("ползунок %s, число %s — не 37 шагов с 10" % (s["range"], s["n"]))
+    pg.focus("#emp-r")
+    path = []
+    for k in ("ArrowRight", "ArrowLeft", "ArrowLeft", "End"):
+        pg.keyboard.press(k)
+        path.append(pg.evaluate("document.querySelector('#emp-n').value"))
+    if path != ["20", "10", "9", "1000"]:
+        problems.append("ползунок стрелками идёт %s, а не 20 → 10 → 9 → 1000" % path)
+    s = pg.evaluate(probe)
+    want = home_expected(lang, 1000)
+    for c in s["cards"]:
+        if norm(want[c["key"]]) not in norm(c["price"]) or "employees=1000&" not in c["href"]:
+            problems.append("на 1000 сотрудниках %s — цена %r, адрес %r" % (c["key"], c["price"], c["href"]))
+    for typed, got in (("15", "20"), ("120", "150"), ("7", "7"), ("1001", "1000"), ("0", "1000"), ("abc", "1000")):
+        pg.click("#emp-n")
+        pg.fill("#emp-n", typed)
+        pg.press("#emp-n", "Enter")
+        n = pg.evaluate("[document.querySelector('#emp-n').value, document.querySelector('[data-more]').classList.contains('on'), "
+                        "document.querySelector('#emp-r').getAttribute('aria-valuetext')]")
+        if n[0] != got or n[2] != got:
+            problems.append("в поле числа %r → %s (ползунок %s), а не %s" % (typed, n[0], n[2], got))
+        if typed == "1001" and not n[1]:
+            problems.append("1001 — «больше 1000 — напишите нам» не выделено")
+    pg.click("#emp-n")
+    pg.fill("#emp-n", "10")
+    pg.press("#emp-n", "Enter")
+    return problems
 
 
 def same(a, b):
@@ -238,24 +206,21 @@ class Check:
             elif min(s["taps"]) < 44:
                 print("  ·· %s: окно меньше эталонного, всё ужато ×%.2f — на экране %dpx" % (tag, s["scale"], min(s["taps"])))
 
-    def compare_home(self, tag, s, lang, quote=None):
-        """Позиции против program.json: сумма в строке цены и на кнопке, вход в продукт, строка под кнопкой, «по смете»."""
+    def compare_home(self, tag, s, lang):
+        """Карточка против program.json: цена в месяц по числу сотрудников, вход в продукт, три строки, кнопка."""
         want = home_expected(lang)
-        keys = sorted(c["key"] for c in s["cards"])
-        if keys != sorted(EC.HOME_POSITIONS):
-            self.bad("%s: позиции %s, а не %s" % (tag, keys, list(EC.HOME_POSITIONS)))
+        keys = [c["key"] for c in s["cards"]]
+        if keys != list(EC.HOME_POSITIONS):
+            self.bad("%s: пакеты %s, а не %s" % (tag, keys, list(EC.HOME_POSITIONS)))
         for card in s["cards"]:
             m = want.get(card["key"])
-            if not m or norm(m) not in norm(card["price"]) or norm(m) not in norm(card["go"]):
-                self.bad("%s: %s — цена %r, кнопка %r, а по program.json %s" % (tag, card["key"], card["price"], card["go"], m))
+            if not m or norm(m) not in norm(card["price"]):
+                self.bad("%s: %s — цена %r, а по program.json %s" % (tag, card["key"], card["price"], m))
             href = EC.home_expected(card["key"], lang)
             if card["href"] != href:
                 self.bad("%s: %s ведёт на %r, а не %r" % (tag, card["key"], card["href"], href))
-            if not card["foot"]:
-                self.bad("%s: под кнопкой %s нет условия" % (tag, card["key"]))
-        quote = quote or [B.quote_href(), "dialog"]   # главная: письмо — для Ctrl-клика, нажатие открывает заявку; лендинг — письмо
-        if s["quote"][:2] != quote:
-            self.bad("%s: «Запросить смету» — %r" % (tag, s["quote"]))
+            if card["lines"] != 3 or not card["go"]:
+                self.bad("%s: у %s строк %d, кнопка %r" % (tag, card["key"], card["lines"], card["go"]))
         if "₽" in s["text"] or any(x in s["text"] for x in TXT[lang]["free"]):
             self.bad("%s: в блоке цен рубли или «Начать бесплатно — 1 процесс»" % tag)
         if re.search(r"[€$]\s?\d+[.,]00\b", s["text"]):
@@ -277,13 +242,6 @@ class Check:
             self.bad("%s: слайд цен не открылся" % tag)
         if s0["frameOver"] > 0 and w >= 768:   # телефон: слайд листается внутри (текст не мельче 12 px)
             self.bad("%s: слайд листается внутри на %dpx" % (tag, s0["frameOver"]))
-        # FR-SITE154: «Цены по уровням» — мышью и с клавиатуры, Esc и крестик
-        for p in levels_check(pg, lang, w < PHONE_W):
-            self.bad("%s: %s" % (tag, p))
-        pg.click("#pkgs .lv-open")
-        pg.wait_for_timeout(300)
-        self.shot(pg, "main-%s-%dx%d-2-levels" % (lang, w, h))
-        pg.keyboard.press("Escape")
         # язык: EN | RU переписывает суммы и адреса, карточки не меняют размер
         other = "en" if lang == "ru" else "ru"
         for to in (other, lang):
@@ -293,27 +251,17 @@ class Check:
             self.compare_home("%s → %s" % (tag, to), s1, to)
         if not same([c["size"] for c in s1["cards"]], [c["size"] for c in s0["cards"]]):
             self.bad("%s: после смены языка карточки поменяли размер" % tag)
-        # FR-SITE155: «по смете» — прежняя заявка с источником «Pricing: quote (bootcamp, custom work)»
-        pg.evaluate("document.querySelector('#pricing [data-quote]').click()")
-        pg.wait_for_timeout(300)
-        if pg.evaluate("document.querySelector('#lead').hidden"):
-            self.bad("%s: «Запросить смету» не открыла заявку" % tag)
-        else:
-            pg.fill("#lead-email", "pricing-check@example.com")
-            pg.evaluate("document.querySelector('#lead-form').requestSubmit()")
-            pg.wait_for_timeout(600)
-            got = [x.get("interested_in") for x in pg._leads]
-            if got != [EC.QUOTE_SOURCE]:
-                self.bad("%s: заявка ушла с %r" % (tag, got))
-            self.shot(pg, "main-%s-%dx%d-3-quote" % (lang, w, h))
-            pg.evaluate("document.querySelector('[data-lead-close]').click()")
+        # ред. 8, FR-SITE173: ползунок и поле числа
+        for p in slider_check(pg, lang, MAIN, EC.home_expected):
+            self.bad("%s: %s" % (tag, p))
+        self.shot(pg, "main-%s-%dx%d-2-employees" % (lang, w, h))
         self.common(tag, pg, s0, w)
         ctx.close()
         print("  ok %-28s %s" % (tag, " · ".join(c["price"] for c in s0["cards"])))
 
     # ── лендинг ИИ-стратегии ─────────────────────────────────────────────
     def strategy(self, w, h, lang):
-        """FR-SITE162: лендинг ИИ-стратегии — те же позиции, суммы и адреса, что на главной; таблица уровней; «по смете» — письмо."""
+        """FR-SITE162 (ред. 8): лендинг ИИ-стратегии — те же пакеты, ползунок, суммы и адреса, что на главной."""
         tag = "ИИ-стратегия %s %dx%d" % (lang, w, h)
         ctx, pg = self.page(w, h)
         pg.goto(self.base + ("/ai-strategy/ru/" if lang == "ru" else "/ai-strategy/"), wait_until="load")
@@ -322,20 +270,18 @@ class Check:
         pg.wait_for_timeout(1500)
         s0 = pg.evaluate(STRAT)
         self.shot(pg, "strategy-%s-%dx%d-1-positions" % (lang, w, h))
-        self.compare_home(tag, s0, lang, quote=[B.quote_href(), None])
+        self.compare_home(tag, s0, lang)
         if s0["clipped"] and not s0["scrolls"]:   # экран тарифов не ужимается — выше окна листается внутри (координатор 29.11)
             self.bad("%s: экран срезает содержимое" % tag)
         if s0["scrolls"] and w >= 1440 and h >= 900:   # владелец лендинга: «не листать, только по блокам» — на 1440×900 без прокрутки
             self.bad("%s: экран тарифов листается внутри" % tag)
-        for p in levels_check(pg, lang, w < PHONE_W, LAND_LV):
+        # ред. 8, FR-SITE173: ползунок и поле числа — те же, что на главной
+        for p in slider_check(pg, lang, STRAT, EC.home_expected):
             self.bad("%s: %s" % (tag, p))
-        pg.click(LAND_LV["btn"])
-        pg.wait_for_timeout(300)
-        self.shot(pg, "strategy-%s-%dx%d-2-levels" % (lang, w, h))
-        pg.keyboard.press("Escape")
+        self.shot(pg, "strategy-%s-%dx%d-2-employees" % (lang, w, h))
         s1 = pg.evaluate(STRAT)
         if not same([c["size"] for c in s1["cards"]], [c["size"] for c in s0["cards"]]):
-            self.bad("%s: строки позиций поменяли размер" % tag)
+            self.bad("%s: пакеты поменяли размер" % tag)
         self.common(tag, pg, s0, w)
         ctx.close()
         print("  ok %-28s %s" % (tag, " · ".join(c["price"] for c in s0["cards"])))
@@ -351,11 +297,11 @@ FIT = r"""async () => {
   const raf = () => new Promise(r => requestAnimationFrame(() => r()));
   await raf(); await raf();
   const fr = document.querySelector('#pricing .frame'), inn = fr.firstElementChild, pk = document.querySelector('#pkgs');
-  const sizes = [...pk.querySelectorAll('.num, .t-add, .t-c, .t-go > span')].map(e => e.style.fontSize || '-');
-  const over = [...pk.querySelectorAll('.pr-row, .t-add, .t-inc button')].filter(e => e.scrollWidth > e.clientWidth + 1)
+  const sizes = [...pk.querySelectorAll('.num, .t-add, .t-go > span')].map(e => e.style.fontSize || '-');
+  const over = [...pk.querySelectorAll('.pr-row, .t-add, .t-li li')].filter(e => e.scrollWidth > e.clientWidth + 1)
     .map(e => e.closest('.tier').dataset.pkg + ':' + e.className + '+' + (e.scrollWidth - e.clientWidth));
   const spill = [...pk.querySelectorAll('.tier')].filter(c => { const b = c.getBoundingClientRect();
-    return [...c.querySelectorAll('.pr-row > *, .t-add, .t-inc button > *')].some(e => { const r = e.getBoundingClientRect();
+    return [...c.querySelectorAll('.pr-row > *, .t-add, .t-li li')].some(e => { const r = e.getBoundingClientRect();
       return r.width && (r.left < b.left - 1 || r.right > b.right + 1); }); }).map(c => c.dataset.pkg);
   const go = [...pk.querySelectorAll('.tier .t-go')].filter(a => a.getClientRects().length).map(a => { const cs = getComputedStyle(a), r = a.getBoundingClientRect(), ks = [...a.children].map(k => k.getBoundingClientRect()); return [a.dataset.pick, Math.min(Math.min(...ks.map(k => k.left)) - r.left - parseFloat(cs.paddingLeft), r.right - parseFloat(cs.paddingRight) - Math.max(...ks.map(k => k.right)))]; }).filter(x => x[1] < -1.5).map(x => x[0]);
   return { state: sizes.join(' ') + ' zoom=' + (inn.style.zoom || '-'), over: over, spill: spill.concat(go), scroll: fr.scrollHeight - fr.clientHeight };
@@ -392,9 +338,10 @@ def fit_page(pg, base, lang, net=False):
         if first["scroll"] > 1 and pg.viewport_size["width"] >= 768:   # телефон: листается внутри (текст не мельче 12 px)
             problems.append("%s: слайд листается внутри на %dpx" % (tag, first["scroll"]))
     probe("%s после загрузки шрифтов" % lang)
-    pg.click("#pkgs .lv-open")            # таблица уровней поверх карточки — подгонка та же
-    probe("%s таблица уровней раскрыта" % lang)
-    pg.keyboard.press("Escape")
+    pg.focus("#emp-r")                    # ред. 8: самая длинная цена — 1000 сотрудников ($9 999): подгонка та же
+    pg.keyboard.press("End")
+    probe("%s 1000 сотрудников" % lang)
+    pg.keyboard.press("Home")
     other = "en" if lang == "ru" else "ru"
     for to in (other, lang):     # язык меняет суммы и подписи — подгонка та же
         pg.click('.lang [data-lang="%s"]' % to)

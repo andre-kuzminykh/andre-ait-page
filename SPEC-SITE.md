@@ -4734,7 +4734,7 @@ https://strategy.andre.technology/?pkg=strategy|platform|transformation&emp=<ч�
 Ред. 29.11, второй круг (FR-SITE162, FR-SITE163): на лендинге — те же кнопки позиций, что на главной; пришёл каталог продукта v4 —
 пакеты v4 (`interview`, `review`, `platform`, `starter`).
 
-Тесты: `test_site.test_each_position_has_its_own_button_into_the_product`,
+Тесты: `test_site.test_start_free_leads_into_the_product`,
 `test_site.test_render_package_buttons_lead_into_the_product`,
 `test_strategy.test_landing_buttons_lead_into_the_product`,
 `test_strategy.test_cta_targets_the_product` (ред.), `test_strategy.test_ru_page_leads_to_the_russian_product` (ред.),
@@ -4777,9 +4777,9 @@ https://strategy.andre.technology/?pkg=strategy|platform|transformation&emp=<ч�
 Ред. 29.11, второй круг (FR-SITE162): на лендинге 250+ тоже нет — «Запросить смету» ведёт письмом с темой
 `Pricing: quote (bootcamp, custom work)`, как прежде «Связаться».
 
-Тесты: `test_site.test_quote_opens_the_lead_form`,
-`test_site.test_lead_form_payload_is_unchanged`, `test_site.test_render_quote_keeps_the_lead_form`,
-`test_strategy.test_landing_levels_table_and_quote`,
+Тесты: `test_site.test_start_free_leads_into_the_product`,
+`test_site.test_lead_form_payload_is_unchanged`, `test_site.test_render_package_buttons_lead_into_the_product`,
+`test_strategy.test_landing_positions_follow_the_program_and_the_home_page`,
 `test_strategy.test_render_landing_positions_carry_language_and_promo`.
 
 ### FR-SITE143 — каталог партнёров — сначала из продукта
@@ -4988,7 +4988,9 @@ Story (владелец 29.11, перед текстом — «давай до �
 - Английский — тем же смыслом: «AI interview», «Expert review», «Neuronium», «Starter pack with a Lead», «one-time», «per process», «per
   month», «AI assessment and your first process are free».
 
-Тесты: `test_site.test_v4_has_three_positions_and_the_starter_pack`, `test_site.test_render_package_buttons_lead_into_the_product`.
+Ред. 9 (владелец 29.11): позиций на главной больше нет — одна цена «Andre AI + Нейроний» и дополнение «Внедрение экспертом» (FR-SITE174, FR-SITE175).
+
+Тесты: `test_site.test_one_price_and_the_expert_addon`, `test_site.test_render_package_buttons_lead_into_the_product`.
 
 ### FR-SITE154 — экспертная проверка: «от €4,90 за процесс» и таблица уровней
 
@@ -4999,7 +5001,9 @@ Story (владелец 29.11, перед текстом — «давай до �
   процессов. 10 процессов — около часа работы консультанта.». Крестик «Свернуть» и Esc сворачивают.
 - Карточка от раскрытия не растёт и слайд не листается (NFR-SITE116); доступность — NFR-SITE117.
 
-Тесты: `test_site.test_levels_table_opens_over_the_review_card`, `test_site.test_render_levels_table_opens_over_the_card`.
+ОТМЕНЕНО на главной и лендинге (ред. 9): таблицы уровней на блоке цен нет; уровни — в руководстве партнёров, в долларах и за ИИ-сотрудника (FR-SITE176).
+
+Тесты: `test_partners.test_guide_publishes_the_owner_text_verbatim`, `test_partners.test_render_guide_amounts_follow_the_language`.
 
 ### FR-SITE155 — у каждой позиции своя кнопка в продукт, «по смете» — заявка
 
@@ -5018,8 +5022,10 @@ Story (владелец 29.11, перед текстом — «давай до �
   те же поля) с источником `Pricing: quote (bootcamp, custom work)`, заголовок окна «Смета»; адрес ссылки — письмо с той же темой (Ctrl/Cmd-
   клик), `aria-haspopup="dialog"`.
 
-Тесты: `test_site.test_each_position_has_its_own_button_into_the_product`, `test_site.test_quote_opens_the_lead_form`,
-`test_site.test_render_partner_link_promo_reaches_the_product`, `test_site.test_render_quote_keeps_the_lead_form`,
+Ред. 9: кнопка на блоке цен одна — «Начать бесплатно» (подписка, platform); «Буткемп и сложные работы — по смете» с блока снят.
+
+Тесты: `test_site.test_start_free_leads_into_the_product`, `test_site.test_start_free_leads_into_the_product`,
+`test_site.test_render_partner_link_promo_reaches_the_product`, `test_site.test_render_package_buttons_lead_into_the_product`,
 `test_site.test_lead_form_payload_is_unchanged`.
 
 ### FR-SITE156 — тексты о ценах и внедрении на главной
@@ -5239,7 +5245,7 @@ Middle+ · 4 процесса со сложными интеграциями² |
 внутри; на телефоне кнопки позиций, «Цены по уровням», «Свернуть» и «Запросить смету» — не ниже 44 px.
 
 Тесты: `test_site.test_custom_price_does_not_grow_the_cards`, `test_site.test_pricing_slide_never_scrolls_inside`,
-`test_site.test_render_levels_table_opens_over_the_card`, `test_site.test_render_price_fit_is_deterministic_and_inside_the_card`.
+`test_partners.test_render_guide_amounts_follow_the_language`, `test_site.test_render_price_fit_is_deterministic_and_inside_the_card`.
 
 ### NFR-SITE117 — доступность раскрытия и руководства
 
@@ -5248,7 +5254,7 @@ Middle+ · 4 процесса со сложными интеграциями² |
 возвращают фокус на кнопку; Пробел и Enter на кнопке нажимают её, а не листают слайды. В руководстве таблицы — с шапкой, шаги — нумерованный
 список, оглавление — `nav` с подписью.
 
-Тесты: `test_site.test_levels_table_opens_over_the_review_card`, `test_site.test_render_levels_table_opens_over_the_card`,
+Тесты: `test_partners.test_guide_publishes_the_owner_text_verbatim`, `test_partners.test_render_guide_amounts_follow_the_language`,
 `test_partners.test_guide_is_in_english_too`.
 
 ### NFR-SITE118 — проверка в Chromium и снимки
@@ -5327,6 +5333,8 @@ program.json) → «Цены по уровням» раскрывает табл
   проходов; у надписи нет переходов (при уменьшении движения замер видел бы прежнюю раскладку).
 - Проверено на 1440×900 и 390×844, RU и EN (и 1280, 1024).
 
+Ред. 9: надписи кнопок без цены — «Начать бесплатно»; подгонка по ширине — та же.
+
 Тесты: `test_site.test_position_button_label_fits_inside_its_padding`, `test_strategy.test_pricing_keys_and_phone_targets`; в
 Chromium — `tools/pricing_check.py` (кнопки внутри отступов) и `--fit`.
 
@@ -5350,9 +5358,11 @@ Chromium — `tools/pricing_check.py` (кнопки внутри отступо�
 - Экран не листается внутри (FR-SITE41): на 1440×900 — без ужатия, на 390×844 весь экран ужимается целиком (`fitScreen`, ≈ 0,92), на
   телефоне в горизонте позиции — четырьмя колонками. Остальное на странице — прежнее.
 
+Ред. 9: лендинг — тот же блок, что на главной: ползунок с полем числа, одна цена, дополнение (FR-SITE172…175).
+
 Тесты: `test_strategy.test_pricing_is_one_block_with_strikethrough_comparison`,
 `test_strategy.test_landing_positions_follow_the_program_and_the_home_page`, `test_strategy.test_landing_buttons_lead_into_the_product`,
-`test_strategy.test_landing_levels_table_and_quote`, `test_strategy.test_pricing_buttons_all_say_start`,
+`test_strategy.test_landing_positions_follow_the_program_and_the_home_page`, `test_strategy.test_pricing_buttons_all_say_start`,
 `test_strategy.test_render_landing_positions_carry_language_and_promo`, `test_site.test_home_and_the_landing_left_the_size_grid`; в
 Chromium — `tools/pricing_check.py`, `tools/entry_check.py`.
 
@@ -5370,7 +5380,7 @@ Chromium — `tools/pricing_check.py`, `tools/entry_check.py`.
   тест.
 
 Тесты: `test_site.test_home_reads_the_product_catalog`, `test_site.test_render_home_follows_the_product_catalog`,
-`test_site.test_each_position_has_its_own_button_into_the_product`, `test_strategy.test_landing_reads_the_product_catalog`,
+`test_site.test_start_free_leads_into_the_product`, `test_strategy.test_landing_reads_the_product_catalog`,
 `test_strategy.test_render_landing_follows_the_product_catalog`.
 
 ### FR-SITE164 — каталог v4 → в заявке в партнёры нет ставки
@@ -5484,9 +5494,11 @@ Flow: посетитель на слайде «Цены» (и на экране 
 через 50) с ценами в program.json; под чипами — «−», крупное число, «+»: к соседнему шагу, на краях — неактивны. Цена шага — та же функция
 `partners/workforce.js`: 6 → $70, 8 → $85, 40 → $399, 150 → $1 499, 350 → $3 499, 1000 → $9 999 (точки владельца — `team.examples`).
 
-Тесты: `test_site.test_workforce_card_chips_and_tier_prices`, `test_site.test_render_workforce_chips_change_price_and_links`,
-`test_partners.test_workforce_tiers_follow_the_owner`, `test_strategy.test_render_landing_workforce_chips`,
-`test_site.test_workforce_steps_control`, `test_site.test_render_workforce_steps`,
+Ред. 4 (владелец 29.11, ред. 8): чипы, «−/+», значок «i» и докупка сняты — один ползунок «Сотрудников в компании» по тем же шагам (FR-SITE173).
+
+Тесты: `test_site.test_employees_slider_walks_the_steps`, `test_site.test_render_employees_slider_changes_price_and_links`,
+`test_partners.test_workforce_tiers_follow_the_owner`, `test_strategy.test_render_landing_follows_the_product_catalog`,
+`test_site.test_employees_number_rounds_up_to_a_step`, `test_site.test_render_employees_slider_follows_the_catalog_steps`,
 `test_partners.test_workforce_price_function_matches_the_owner_points`.
 
 ### FR-SITE167 — три позиции в любом сочетании, «от» и работа моделей
@@ -5512,7 +5524,9 @@ Flow: посетитель на слайде «Цены» (и на экране 
 (интервью и Нейроний — что входит, проверка — «Платите за принятый результат» и «Цены по уровням»); на компьютере «Что вам нужно? Любое
 сочетание» и подарок — одной строкой, строка рабочих сил — двумя рядами (вопрос и цена / чипы и «− N +»).
 
-Тесты: `test_site.test_v4_has_three_positions_and_the_starter_pack`, `test_site.test_faq_prices_follow_v4`,
+ОТМЕНЕНО (ред. 8–9): «три позиции в любом сочетании» и «Что вам нужно?» сняты — одна цена (FR-SITE174) и дополнение (FR-SITE175).
+
+Тесты: `test_site.test_one_price_and_the_expert_addon`, `test_site.test_faq_prices_follow_v4`,
 `test_strategy.test_landing_positions_follow_the_program_and_the_home_page`, `test_strategy.test_pricing_buttons_all_say_start`.
 
 ### FR-SITE168 — в адресе входа — рабочие силы
@@ -5521,8 +5535,8 @@ Flow: посетитель на слайде «Цены» (и на экране 
 сил>&lang=<ru|en>` (имя параметра — из контракта продукта), промокод и партнёр — как прежде (FR-SITE141); без выбора — ступень по
 умолчанию (10). Адрес собирают главная (`entryUrl`), лендинг (`calcEntry`) и сборщик лендинга (`entry_href`) одинаково.
 
-Тесты: `test_site.test_each_position_has_its_own_button_into_the_product`, `test_site.test_render_workforce_chips_change_price_and_links`,
-`test_strategy.test_landing_buttons_lead_into_the_product`, `test_strategy.test_render_landing_workforce_chips`.
+Тесты: `test_site.test_start_free_leads_into_the_product`, `test_site.test_render_employees_slider_changes_price_and_links`,
+`test_strategy.test_landing_buttons_lead_into_the_product`, `test_strategy.test_render_landing_follows_the_product_catalog`.
 
 ### FR-SITE169 — ступени — из каталога продукта, если он их отдал
 
@@ -5550,16 +5564,54 @@ EN), из каталога — только числа. Ред. 2 (andre-ai-stra
 - Пример Lead — клиенты на ступени «10 рабочих сил»: $9,90 за месяц подписки, к 12-му месяцу $2 376 комиссии с подписок при 240 клиентах.
 
 <!-- owner-redactions:begin -->
+- было: ИИ-интервью Andre AI и подготовка 10 процессов | €10 разово
+  стало: —
+- было: Экспертная проверка моделей Andre AI | Разово, по уровню консультанта и объёму
+  стало: Внедрение экспертом — по желанию | По уровню эксперта: от $5 до $19 за ИИ-сотрудника
 - было: Платформа Neuronium на 10 процессов | $100 за оплаченный месяц
-  стало: Нейроний Workforce — рабочие силы ИИ-агентов | от $19 в месяц, работа моделей включена
+  стало: ИИ-консалтинг и Нейроний | от $19 в месяц
+- было: Цены на проверку процессов
+  стало: Цены на внедрение экспертом
+- было: Для базовой проверки готовых моделей ориентир — 10 процессов за час. Выплата консультанту зависит от уровня и согласованного объёма работы. Разница между клиентской ценой и выплатой остаётся Andre AI.
+  стало: Внедрение считается за ИИ-сотрудника — агента из «как будет» выбранных процессов. Выплата эксперту зависит от уровня и принятого объёма работы. Разница между клиентской ценой и выплатой остаётся Andre AI.
+- было: Уровень | Клиент за 1 процесс¹ | Клиент за 10 процессов | Выплата за 10 процессов
+  стало: Уровень | Клиент за 1 ИИ-сотрудника¹ | Клиент за 10 ИИ-сотрудников | Выплата за 10 ИИ-сотрудников
+- было: Junior | €4,90 | €49,00 | €30,00
+  стало: Junior | $5,00 | $50,00 | $30,00
+- было: Junior+ | €6,90 | €69,00 | €40,00
+  стало: Junior+ | $7,00 | $70,00 | $40,00
+- было: Middle | €8,90 | €89,00 | €50,00
+  стало: Middle | $9,00 | $90,00 | $50,00
+- было: Middle+ | €10,90 | €109,00 | €60,00
+  стало: Middle+ | $11,00 | $110,00 | $60,00
+- было: Senior | €12,90 | €129,00 | €70,00
+  стало: Senior | $13,00 | $130,00 | $70,00
+- было: Lead | €14,90 | €149,00 | €80,00
+  стало: Lead | $15,00 | $150,00 | $80,00
+- было: Head | €16,90 | €169,00 | €90,00
+  стало: Head | $17,00 | $170,00 | $90,00
+- было: Chief | €18,90 | €189,00 | €100,00
+  стало: Chief | $19,00 | $190,00 | $100,00
+- было: ¹ Для базовой проверки цена и выплата считаются пропорционально числу выбранных процессов. Ставка в правом столбце соответствует проверке 10 процессов.
+  стало: ¹ Цена и выплата считаются пропорционально числу ИИ-сотрудников в выбранных процессах. Ставка в правом столбце — за 10 ИИ-сотрудников.
+- было: Junior+ · 6 процессов с развилками | €41,40 | €24,00
+  стало: Junior+ · 6 ИИ-сотрудников в процессах с развилками | $42,00 | $24,00
+- было: Middle+ · 4 процесса со сложными интеграциями² | €43,60 | €24,00
+  стало: Middle+ · 4 ИИ-сотрудника со сложными интеграциями² | $44,00 | $24,00
+- было: Итого за экспертную проверку | €85,00 | €48,00
+  стало: Итого за внедрение экспертом | $86,00 | $48,00
 - было: При стартовом пакете с Lead клиент платит €159 разово за интервью и базовую проверку Andre AI. Подписка на исполнение процессов в Neuronium стоит $100 в месяц. Дополнительную работу консультантов клиент заказывает отдельно.
-  стало: При стартовом пакете с Lead клиент платит €159 разово за интервью и базовую проверку Andre AI. Подписка Нейроний Workforce стоит от $19 в месяц по рабочим силам (10 рабочих сил — $99), работа моделей включена. Дополнительную работу консультантов клиент заказывает отдельно.
+  стало: Подписка «Andre AI + Нейроний» стоит от $19 в месяц по числу сотрудников компании (10 сотрудников — $99): ИИ-консалтинг и ИИ-сотрудники в Нейронии. Внедрение экспертом клиент добавляет по желанию одной галочкой.
+- было: ИИ-интервью Andre AI и подготовка моделей | €1 с оплаты €10 | —
+  стало: —
 - было: Подписка Neuronium | $10 с оплаты $100 за каждый оплаченный месяц | —
-  стало: Подписка и докупка рабочих сил Нейроний Workforce | 10 % с каждой оплаты: $9,90 с $99 в месяц на 10 рабочих силах, $1 с докупки рабочей силы за $10 | —
+  стало: ИИ-консалтинг и Нейроний: подписка и докупка рабочих сил | 10 % с каждой оплаты: $9,90 с $99 в месяц на 10 рабочих силах, $1 с докупки рабочей силы за $10 | —
+- было: Экспертная проверка | — | По уровню и принятому объёму
+  стало: Внедрение экспертом | — | По уровню и принятому объёму
 - было: Если вы привели клиента и сами проверили 10 процессов по базовой смете, вы получаете €80 за работу, €1 за интервью и $10 за первый месяц подписки. За каждое оплаченное продление поступает ещё $10. Когда заказ выполняет другой консультант, вы получаете комиссию за привлечение, а он — оплату за работу.
-  стало: Если вы привели клиента и сами проверили 10 процессов по базовой смете, вы получаете €80 за работу, €1 за интервью и $9,90 за первый месяц подписки на 10 рабочих сил. За каждое оплаченное продление поступает ещё $9,90. Когда заказ выполняет другой консультант, вы получаете комиссию за привлечение, а он — оплату за работу.
+  стало: Если вы привели клиента и сами внедрили 10 ИИ-сотрудников по базовой смете, вы получаете $80 за работу и $9,90 за первый месяц его подписки на 10 сотрудников. За каждое оплаченное продление поступает ещё $9,90. Когда заказ выполняет другой эксперт, вы получаете комиссию за привлечение, а он — оплату за работу.
 - было: При одном новом клиенте за рабочий день и 20 рабочих днях в месяц к 12-му месяцу получится €1 620 за новые заказы и $2 400 комиссии с подписок за этот месяц. Пример предполагает, что все 240 клиентов купили полный пакет и продолжают платить, а Lead выполняет базовую проверку каждого нового заказа. Суммы указаны до налогов партнёра.
-  стало: При одном новом клиенте за рабочий день и 20 рабочих днях в месяц к 12-му месяцу получится €1 620 за новые заказы и $2 376 комиссии с подписок за этот месяц. Пример предполагает, что все 240 клиентов купили полный пакет и подписку на 10 рабочих сил ($99 в месяц) и продолжают платить, а Lead выполняет базовую проверку каждого нового заказа. Суммы указаны до налогов партнёра.
+  стало: При одном новом клиенте за рабочий день и 20 рабочих днях в месяц к 12-му месяцу получится $1 600 за новые заказы и $2 376 комиссии с подписок за этот месяц. Пример предполагает, что все 240 клиентов взяли подписку на 10 сотрудников ($99 в месяц) и внедрение 10 ИИ-сотрудников и продолжают платить, а Lead выполняет каждое новое внедрение. Суммы указаны до налогов партнёра.
 <!-- owner-redactions:end -->
 
 Тесты: `test_partners.test_guide_publishes_the_owner_text_verbatim`, `test_partners.test_program_matches_the_owner_table`,
@@ -5581,8 +5633,10 @@ contact: true}`; `from`, `text` «от $19 в месяц», `name`, `hint`, `add
 вопросом, чипами, подсказкой и докупкой; «Цены по уровням» — справа в строке условия проверки; «Что вам нужно? Любое сочетание» — над
 строками. Собрано на ступени по умолчанию (`data-calc.team` — ступени для скрипта); остальное на странице — прежнее.
 
-Тесты: `test_strategy.test_landing_positions_follow_the_program_and_the_home_page`, `test_strategy.test_render_landing_workforce_chips`,
-`test_strategy.test_landing_levels_table_and_quote`.
+Ред. 2 (ред. 9): строки позиций, чипы и таблица уровней сняты — на лендинге тот же блок, что на главной (FR-SITE173…175).
+
+Тесты: `test_strategy.test_landing_positions_follow_the_program_and_the_home_page`, `test_strategy.test_render_landing_follows_the_product_catalog`,
+`test_strategy.test_landing_positions_follow_the_program_and_the_home_page`.
 
 ### NFR-SITE123 — сборка проверяет арифметику ступеней
 
@@ -5601,7 +5655,7 @@ Lead не совпадает со ступенью `lead_example.employees` (к�
 вычисляется скриптом из той же ступени («≈ около $10» — сумма докупки); слов «токен» / «token» нет на главной, в руководстве и в
 program.json; целые суммы — без центов («≈ $10 за рабочую силу»).
 
-Тесты: `test_site.test_v4_prices_come_only_from_the_program`, `test_site.test_v4_has_three_positions_and_the_starter_pack`,
+Тесты: `test_site.test_v4_prices_come_only_from_the_program`, `test_site.test_one_price_and_the_expert_addon`,
 `test_partners.test_workforce_tiers_follow_the_owner`.
 
 ### NFR-SITE125 — проверка в Chromium
@@ -5620,5 +5674,122 @@ program.json; целые суммы — без центов («≈ $10 за ра
 на телефоне — листается внутри. Слайд цен главной: 1440×900 и 1280×800 — 0,988, 16:9 — 0,874; «больше 1000» — одной строкой в чипе.
 `tools/pricing_check.py` падает, если экран тарифов лендинга на 1440×900 и выше листается.
 
-Тесты: `test_site.test_render_workforce_chips_change_price_and_links`, `test_strategy.test_render_landing_workforce_chips`; в Chromium —
+Тесты: `test_site.test_render_employees_slider_changes_price_and_links`, `test_strategy.test_render_landing_follows_the_product_catalog`; в Chromium —
 `tools/entry_check.py`, `tools/pricing_check.py`.
+
+Ред. 4 (ред. 9–9.1, владелец 29.11): ползунок «Сотрудников в компании» — 37 шагов; главная на 1440×900 и 1280×800 — без ужатия (1), на 16:9 —
+0,985; лендинг на 1440×900, 1920×1080 и 1536×864 — без прокрутки и без ужатия; текст не мельче 12 px (на главной на компьютере — 12,6);
+на телефоне блок листается внутри. Проверки: `tools/pricing_check.py` (slider_check — шаги стрелками, поле числа 15 → 20, 120 → 150, 7 → 7,
+1001 → 1000), `tools/entry_check.py` (ползунок по шагам при любом виде каталога, в том числе живом без списка шагов — `v4_live`).
+
+## Цены, ред. 8–9.1: одна цена «Andre AI + Нейроний» и внедрение экспертом (FR-SITE173…176, NFR-SITE126)
+
+Слова владельца 29.11 (дословно, по порядку): «нет, сайт ужасно, ползунком колво сотрудников - на блоке много нейррослопа фигово все не
+минималистично выглядит "что вам нужно ? любое сочетание " вообще ебала полное / у нас 1) ии внедрение полное 2) вы сами - там консалтинг
+цена за месяц и нейроний и AIT, говорим только что в AIT отдельно трансформация / а с экспертами внедрение - это второй пакет»; «можно еще
+ввести количество и округляется до нужного»; «ну там типа давай может типа будет одна цена и "+ за внедрение человеком эскептом типа как то
+красиво вылетает и там своя цена и ты уже когда выбираешь ставишь галочку там или нет но после кнопки - а это типа информативно но понятно что
+допом»; «Внедрение: $5 за ИИ-сотрудника»; по снимку (ред. 9.1): «Ты понял, мы типа в AI стратегии создаем AI сотрудников. И там, где
+ползунок, сколько сотрудников сейчас в компании, он должен быть там, где начать бесплатно, вон там, а не отдельно. Вот. Еще посмотри
+получше. И чтобы плюс типа было, что оплата за трансформацию. Ну, короче, напиши, чтобы там все правильно было. И не за 7 дней, а за неделю.»
+
+**Story.** Как владелец компании, я хочу видеть одну цену в месяц по числу сотрудников и понятное дополнение «внедрение экспертом», чтобы
+сразу понять, сколько стоит начать, и не разбираться в позициях и сочетаниях.
+
+**Flow.** Слайд «Цены» (главная) и экран «Тарифы» (`/ai-strategy/`) → «ИИ-сотрудники для вашей компании», «Начните бесплатно. Платите,
+когда процессы заработали.» → карточка «Andre AI + Нейроний»: «Сотрудников в компании», поле числа (вверх до шага), «больше 1000 — напишите
+нам», ползунок → цена в месяц → три строки → «Начать бесплатно» → вход в продукт с числом сотрудников; мелко под кнопкой — «Диагностика и
+первый процесс — бесплатно» → из-под карточки выезжает «+ оплата за трансформацию · Внедрение экспертом · от $5 за ИИ-сотрудника» (только
+информация; галочка — в продукте после кнопки).
+
+```gherkin
+Сценарий: ползунок и поле числа меняют цену и адрес
+  Дано слайд цен открыт, по умолчанию 10 сотрудников и $99 в месяц
+  Когда посетитель двигает ползунок стрелкой вправо
+  Тогда число — 20, цена — $199, адрес «Начать бесплатно» — с employees=20
+  Когда он вводит в поле 15 и жмёт Enter
+  Тогда число — 20 (вверх до шага), ползунок встаёт на этот шаг
+  Когда он вводит 1001
+  Тогда число — 1000, «больше 1000 — напишите нам» выделено
+  Когда он вводит 0, пусто или «abc»
+  Тогда остаётся прежнее число
+  # covers: FR-SITE173, FR-SITE168, NFR-SITE126
+
+Сценарий: одна цена и дополнение
+  Дано слайд цен открыт
+  Тогда видна одна карточка «Andre AI + Нейроний» с кнопкой «Начать бесплатно» и мелкой строкой «Диагностика и первый процесс — бесплатно»
+  И из-под неё выезжает дополнение «+ оплата за трансформацию · Внедрение экспертом · от $5 за ИИ-сотрудника» без кнопки
+  И при уменьшении движения дополнение сразу на месте
+  # covers: FR-SITE174, FR-SITE175, NFR-SITE126
+
+Сценарий: каталог продукта без списка шагов
+  Дано продукт отдал ступени без team.steps и ступень витрины 3
+  Когда слайд цен открыт
+  Тогда ползунок стартует с 10 и ходит по шагам program.json
+  # covers: FR-SITE169, FR-SITE173
+
+Сценарий: руководство партнёров — в долларах и за ИИ-сотрудника
+  Дано руководство партнёров открыто
+  Тогда таблица уровней — $5 … $19 за ИИ-сотрудника, выплата за 10 — $30 … $100, пример с двумя исполнителями и пример Lead пересчитаны
+  # covers: FR-SITE176, NFR-SITE119
+```
+
+### FR-SITE173 — ползунок «Сотрудников в компании» и поле числа
+
+Требование: внутри карточки цены, над ценой (ред. 9.1) — «Сотрудников в компании», поле числа, «больше 1000 — напишите нам» и ползунок
+`input type=range` по индексам шагов `team.steps` program.json (37: 1…10, 20…100 через 10, 150…1000 через 50; по умолчанию 10); каталог
+продукта со своими шагами — по ним, без списка шагов — шаги program.json (FR-SITE169, проход 29.11 M4). Поле числа (владелец: «можно еще
+ввести количество и округляется до нужного»): крупная цифра без рамки, подчёркивание при фокусе, на телефоне цифровая клавиатура
+(`inputmode="numeric"`); при выходе из поля или Enter — вверх до ближайшего шага (15 → 20, 120 → 150, 7 → 7), больше последнего шага —
+последний шаг и выделено «больше 1000 — напишите нам»; 0, пусто, не число, Esc — прежнее значение. «больше 1000 — напишите нам» — прежняя
+заявка «Связаться» (главная) или письмо (лендинг) с темой `Pricing: Neuronium Workforce over 1000`. Чипов, «−/+», значка «i» нет.
+
+Тесты: `test_site.test_employees_slider_walks_the_steps`, `test_site.test_employees_number_rounds_up_to_a_step`,
+`test_site.test_render_employees_slider_changes_price_and_links`, `test_site.test_render_employees_slider_follows_the_catalog_steps`,
+`test_site.test_workforce_steps_survive_a_catalog_without_steps`.
+
+### FR-SITE174 — одна цена «Andre AI + Нейроний»
+
+Требование: заголовок «ИИ-сотрудники для вашей компании» (EN «AI employees for your company») и «Начните бесплатно. Платите, когда процессы
+заработали.»; одна карточка «Andre AI + Нейроний»: цена в месяц по ползунку (лестница team: $19 за 1 … $99 за 10 … $9 999 за 1000), строки
+«Andre AI разбирает ваши процессы и создаёт ИИ-сотрудников», «Нейроний: ИИ-сотрудники работают в ваших процессах», «Andre AI ведёт вас по
+шагам», кнопка «Начать бесплатно» (EN «Start for free», градиент #8854F3 → #F97316) — вход в продукт с подпиской (`pkg=platform`) и
+`employees=N`; мелко под кнопкой — «Диагностика и первый процесс — бесплатно». С блока сняты «Что вам нужно? Любое сочетание», позиции,
+стартовый пакет, «≈ за рабочую силу», «работа моделей включена», докупка, буткемп и «по смете», ИИ-интервью за €10.
+
+Тесты: `test_site.test_one_price_and_the_expert_addon`, `test_site.test_start_free_leads_into_the_product`,
+`test_site.test_render_package_buttons_lead_into_the_product`, `test_strategy.test_landing_positions_follow_the_program_and_the_home_page`,
+`test_strategy.test_landing_buttons_lead_into_the_product`.
+
+### FR-SITE175 — дополнение «Внедрение экспертом» выезжает из-под карточки
+
+Требование: «+ оплата за трансформацию» (EN «+ pay for the transformation»), «Внедрение экспертом» («Implementation by an expert»), «от $5 за
+ИИ-сотрудника» (цена Junior из program.json), лица экспертов (инициалы, позже — фото сертифицированных), «Сертифицированный эксперт проверит
+схемы и запустит ИИ-сотрудников в Нейронии за неделю.», «Платите за принятый результат.», мелко «Добавите после старта — одной галочкой.» —
+только информация, без кнопки. Дополнение заходит под карточку и выезжает, когда слайд показан: компьютер главной — вправо, телефон и
+лендинг — вниз; при `prefers-reduced-motion` — сразу на месте. Везде «за неделю», не «за 7 дней».
+
+Тесты: `test_site.test_one_price_and_the_expert_addon`, `test_strategy.test_render_landing_addon_slides_out_and_respects_reduced_motion`,
+`test_strategy.test_pricing_keys_and_phone_targets`.
+
+### FR-SITE176 — одна валюта для клиента и внедрение за ИИ-сотрудника
+
+Требование: деньги клиента — в долларах: уровни program.json — `client` за одного ИИ-сотрудника (Junior $5 · Junior+ $7 · Middle $9 · Middle+ $11
+· Senior $13 · Lead $15 · Head $17 · Chief $19), `client10` и `payout10` — за 10 ($30 … $100 эксперту); пример с двумя исполнителями — $42 /
+$24 и $44 / $24, итого $86 / $48; пример Lead — $80 за 10 ИИ-сотрудников, комиссии за интервью нет, $9,90 с подписки, к 12-му месяцу $1 600
+и $2 376. Руководство партнёров — «Ред. 29.11 по слову владельца»: таблицы в долларах и за ИИ-сотрудника, строки ИИ-интервью сняты
+(«стало: —» в списке правок), карточка эксперта — «Middle+ · $11 за ИИ-сотрудника». Ответы FAQ о цене — та же одна цена и внедрение от $5.
+Сборщик проверяет: уровни — в долларах, за 10 = 10 × за одного, у Lead комиссии за интервью нет.
+
+Тесты: `test_partners.test_program_matches_the_owner_table`, `test_partners.test_guide_publishes_the_owner_text_verbatim`,
+`test_partners.test_render_guide_amounts_follow_the_language`, `test_partners.test_render_level_partner_shows_level_and_price_per_process`,
+`test_site.test_faq_prices_follow_v4`.
+
+### NFR-SITE126 — блок цен ред. 9: без ужатия, 12 px, 44 px, движение
+
+Требование: главная на 1440×900 и 1280×800 — без ужатия, лендинг на 1440×900 и 16:9 — без прокрутки; текст не мельче 12 px; на телефоне
+поле числа, ползунок, «больше 1000» и кнопка — не ниже 44 px; слова «ИИ-сотрудник…» не рвутся на дефисе (`.nw`); выезд дополнения
+соблюдает `prefers-reduced-motion`. Замер — DOM в Chromium на 1440, 1280 и 390, RU и EN.
+
+Тесты: `test_site.test_pricing_slide_never_scrolls_inside`, `test_strategy.test_pricing_keys_and_phone_targets`,
+`test_site.test_render_employees_slider_changes_price_and_links`; в Chromium — `tools/pricing_check.py`, `tools/entry_check.py`.

@@ -47,11 +47,11 @@ PRODUCT_PAGE = """<!doctype html><meta charset="utf-8"><title>strategy.andre.tec
 HOME_POSITIONS = B.POSITIONS
 HOME_PKG = B.PKG_V3
 QUOTE_SOURCE = B.QUOTE_SOURCE
-CATALOG_MODES = ("v4", "v4_team", "v4_product", "v3", "off", "error")   # v4_team — свои ступени Workforce продукта (FR-SITE169)   # каталог цен заглушки: v4 (v: 4 / version: 4), прежний, без флага, сбой
+CATALOG_MODES = ("v4", "v4_team", "v4_live", "v4_product", "v3", "off", "error")   # v4_team — свои ступени Workforce продукта (FR-SITE169)   # каталог цен заглушки: v4 (v: 4 / version: 4), прежний, без флага, сбой
 
 
 def home_expected(key, lang, ref="", v4=False, employees=None):
-    """Адрес кнопки позиции (главная и лендинг): strategy.andre.technology/?pkg=<пакет продукта>&lang=<язык>[&promo=…&partner=…]."""
+    """Адрес «Начать бесплатно» (главная и лендинг): strategy.andre.technology/?pkg=<пакет продукта>&employees=<N>&lang=<язык>[&promo=…&partner=…]."""
     return B.entry_href(key, lang, v4, employees) + ref
 
 
@@ -125,8 +125,8 @@ def home_links(pg):
 
 
 def home_cards(pg):
-    """{позиция: {price — строка цены, go — надпись кнопки}} карточек главной (пробелы — обычные)."""
-    return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#pkgs .tier, #pkgs .t-st')].map(c => [c.dataset.pkg || 'starter', "
+    """{пакет: {price — строка цены, go — надпись кнопки}} карточек главной (пробелы — обычные)."""
+    return pg.evaluate("Object.fromEntries([...document.querySelectorAll('#pkgs .tier')].map(c => [c.dataset.pkg, "
                        "{ price: (c.querySelector('.pr-row') || c.querySelector('.t-go')).innerText.replace(/\\s+/g, ' ').trim(), go: c.querySelector('.t-go').innerText.replace(/\\s+/g, ' ').trim() }]))")
 
 
@@ -155,7 +155,16 @@ def urls_table():
     print("\nпо ссылке партнёра (?%s) к каждому адресу дописывается %s" % (PROMO_QS, PROMO_REF))
 
 
-def wait_catalog(pg, st, v4, ready="/pkg=(interview|review|starter)/.test((document.querySelector('.t-go, .pk-go') || {}).getAttribute('href') || '')"):
+def steps_walk(pg):
+    """Ред. 8: ползунок сотрудников стрелками — →, →, ←, ←, ←: число над ползунком после каждого нажатия (первое — стартовое)."""
+    out = [pg.evaluate("document.querySelector('#emp-n').value")]
+    pg.focus("#emp-r")
+    for k in ("ArrowRight", "ArrowRight", "ArrowLeft", "ArrowLeft", "ArrowLeft"):
+        pg.keyboard.press(k)
+        out.append(pg.evaluate("document.querySelector('#emp-n').value"))
+    return out
+
+def wait_catalog(pg, st, v4, ready="!!document.querySelector('#pricing[data-catalog=v4], #calc[data-catalog=v4]')"):
     """Дождаться ответа каталога: v4 — пока страница не применит его; иначе — пока заглушка не получит запрос, и ещё полсекунды."""
     if v4:
         pg.wait_for_function(ready, timeout=8000)
@@ -219,25 +228,14 @@ class Check:
                 self.bad("%s: %s ведёт на %r, а не %r" % (tag, key, got.get(key), want))
         # снимок; подгонку цены по ширине карточки проверяет pricing_check.py --fit
         pg.wait_for_timeout(300)
-        self.caption(pg, '#pkgs .t-go[data-pick="%s"]' % ("starter" if size == PHONE else "interview"),
+        self.caption(pg, '#pkgs .t-go[data-pick="plan"]',
                      "кнопка ведёт:" if lang == "ru" else "button opens:")
         self.shot(pg, "home-%s-%dx%d-1-positions-promo" % (lang, size[0], size[1]))
         self.uncaption(pg)
-        # «по смете» — прежняя заявка с источником «Pricing: quote (bootcamp, custom work)»
-        pg.click("#pricing [data-quote]")
-        pg.wait_for_selector("#lead:not([hidden])")
-        self.shot(pg, "home-%s-%dx%d-2-quote-lead-form" % (lang, size[0], size[1]))
-        pg.fill("#lead-email", "entry-check@example.com")
-        pg.evaluate("document.querySelector('#lead-form').requestSubmit()")
-        pg.wait_for_selector("#lead-done:not([hidden])")
-        got = [x.get("interested_in") for x in pg.leads]
-        if got != [QUOTE_SOURCE]:
-            self.bad("%s: заявка «по смете» ушла с %r" % (tag, got))
-        pg.evaluate("document.querySelector('[data-lead-close]').click()")
         # нажатие — переход в продукт в той же вкладке
-        pg.click('#pkgs .t-go[data-pick="starter"]')
+        pg.click('#pkgs .t-go[data-pick="plan"]')
         pg.wait_for_url(PRODUCT + "**")
-        want = home_expected("starter", lang, PROMO_REF)
+        want = home_expected("plan", lang, PROMO_REF)
         if pg.url != want or len(ctx.pages) != 1:
             self.bad("%s: переход %r (вкладок %d), а не %r" % (tag, pg.url, len(ctx.pages), want))
         self.shot(pg, "home-%s-%dx%d-3-product-opened" % (lang, size[0], size[1]))
@@ -258,17 +256,14 @@ class Check:
             want = home_expected(key, lang, PROMO_REF)
             if got.get(key) != want:
                 self.bad("%s: %s ведёт на %r, а не %r" % (tag, key, got.get(key), want))
-        q = pg.evaluate("document.querySelector('#calc .calc-quote-go').getAttribute('href')")
-        if q != B.quote_href():
-            self.bad("%s: «Запросить смету» ведёт на %r" % (tag, q))
         pg.evaluate("window.dispatchEvent(new Event('resize'))")
         pg.wait_for_timeout(600)
-        self.caption(pg, '#calc .pk[data-pkg="neuronium"] .pk-go', "кнопка ведёт:" if lang == "ru" else "button opens:")
+        self.caption(pg, '#calc .pk[data-pkg="plan"] .pk-go', "кнопка ведёт:" if lang == "ru" else "button opens:")
         self.shot(pg, "landing-%s-%dx%d-1-positions-promo" % (lang, size[0], size[1]))
         self.uncaption(pg)
-        pg.click('#calc .pk[data-pkg="interview"] .pk-go')
+        pg.click('#calc .pk[data-pkg="plan"] .pk-go')
         pg.wait_for_url(PRODUCT + "**")
-        want = home_expected("interview", lang, PROMO_REF)
+        want = home_expected("plan", lang, PROMO_REF)
         if pg.url != want or len(ctx.pages) != 1:
             self.bad("%s: переход %r (вкладок %d), а не %r" % (tag, pg.url, len(ctx.pages), want))
         errs = [e for e in pg.errors if "Failed to load resource" not in e]
@@ -289,6 +284,9 @@ class Check:
                                      ("лендинг", self.s.base + ("/ai-strategy/ru/" if lang == "ru" else "/ai-strategy/"), landing_links)):
                 ctx, pg = self.s.page(size, lang, touch=size == PHONE, api=True)
                 pg.goto(url, wait_until="load")
+                if name == "лендинг":   # ползунок — на экране «Тарифы»: скрытый экран клавиш не принимает
+                    pg.evaluate("document.querySelector('[data-go=\"pricing\"]').click()")
+                    pg.wait_for_function("document.querySelector('#pricing').classList.contains('active')")
                 wait_catalog(pg, st, v4)
                 got = links(pg)
                 emp = ST.ALT_TEAM["default_employees"] if mode == "v4_team" else None    # ступени продукта — своя ступень по умолчанию
@@ -296,11 +294,16 @@ class Check:
                     href = got[key][0] if isinstance(got[key], (list, tuple)) else got[key]
                     if href != home_expected(key, lang, v4=v4, employees=emp):
                         self.bad("%s, %s: %s ведёт на %r" % (tag, name, key, href))
-                chips = pg.evaluate("[...document.querySelectorAll('#team-chips [data-emp]')].map(b => +b.dataset.emp)")
-                want = [x["employees"] for x in ST.ALT_TEAM["tiers"] if not x.get("contact")] if mode == "v4_team" else \
-                    [x["employees"] for x in BP.load_program()["team"]["tiers"]]
-                if chips != want:
-                    self.bad("%s, %s: чипы рабочих сил %s, а не %s" % (tag, name, chips, want))
+                top = pg.evaluate("[+document.querySelector('#emp-r').max, document.querySelector('[data-more] [data-tv=max]').textContent]")
+                wtop = [len(ST.ALT_TEAM["steps"]) - 1, "50"] if mode == "v4_team" else [36, "1,000" if lang == "en" else "1000"]
+                if top != wtop:
+                    self.bad("%s, %s: ползунок до %s, а не %s" % (tag, name, top, wtop))
+                # проход 29.11 (M4): ползунок ходит по шагам program.json (1…10, 20…100, 150…1000), старт — 10, и когда каталог отдал ступени
+                # без списка шагов (v4_live); у ступеней продукта со своим списком — по нему
+                path = steps_walk(pg)
+                wantp = ["20", "30", "40", "30", "20", "15"] if mode == "v4_team" else ["10", "20", "30", "20", "10", "9"]
+                if path != wantp:
+                    self.bad("%s, %s: ползунок сотрудников идёт %s, а не %s" % (tag, name, path, wantp))
                 ctx.close()
             ctx, pg = self.s.page(size, lang, touch=size == PHONE, api=True)
             pg.goto(self.s.partners_sub + "?lang=" + lang, wait_until="load")
@@ -334,7 +337,7 @@ class Check:
         if src != "api" or cards != ["nika-vetrova", "lukas-brenner"]:
             self.bad("%s: каталог %s %s, а не из продукта" % (tag, src, cards))
         kv = pg.evaluate("Object.fromEntries([...document.querySelectorAll('#grid .pc')].map(c => [c.dataset.slug, c.querySelector('.kv').innerText.replace(/\\s+/g, ' ')]))")
-        lv_price = "€10,90" if lang == "ru" else "€10.90"
+        lv_price = "$11"   # ред. 9: Middle+ — $11 за ИИ-сотрудника
         if "Middle+" not in kv.get("nika-vetrova", "") or lv_price not in kv.get("nika-vetrova", "") or "$300" not in kv.get("lukas-brenner", ""):
             self.bad("%s: уровень и цена за процесс / ставка в час в карточках — %r" % (tag, kv))
         pg.evaluate("document.querySelector('#catalog').scrollIntoView()")

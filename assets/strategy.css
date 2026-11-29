@@ -726,123 +726,79 @@ strong { color: var(--w); font-weight: 700; }
 .role i { color: var(--p-l); font-size: 11.5px; }
 .role:nth-child(even) i { color: var(--o-l); }
 
-/* ===== Тарифы — цены v4 (FR-SITE162, владелец 29.11) =====
-   Те же позиции, что на главной (FR-SITE153…155), компактными строками: название (у стартового пакета — «Рекомендуем»), цена из
-   partners/program.json и за что, строка под ценой (у проверки — «Цены по уровням»), справа — кнопка с ценой, под строкой — условие.
-   Таблица уровней раскрывается поверх строк — строки не растут, экран не листается (NFR-SITE116). Сверху — «ИИ-диагностика и первый
-   процесс — бесплатно», снизу — «Буткемп и сложные работы — по смете». */
-.calc { width: 100%; max-width: 34rem; margin: 1rem auto 0.9rem; display: flex; flex-direction: column; gap: 0.6rem; }
-.calc-gift { display: inline-flex; align-self: center; align-items: center; gap: 0.5rem; margin: 0; padding: 0.45rem 0.95rem; border: 1px solid var(--line);
-  border-radius: 999px; font-size: clamp(11px, 0.85vw, 13px); font-weight: 600; line-height: 1.3; color: var(--tx); white-space: nowrap; }
-.calc-gift i { color: var(--o-l); }
-.pks { position: relative; display: flex; flex-direction: column; gap: 0.45rem; }
-.pk { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name go" "price go" "next next" "free free";
-  align-items: center; column-gap: 0.8rem; row-gap: 0.12rem; padding: 0.6rem 0.95rem 0.55rem; border-radius: 1rem; text-align: left;
-  border: 1px solid var(--line); background: var(--card); }
-.pk.hot { border-color: rgba(136,84,243,0.55); background: linear-gradient(170deg, rgba(136,84,243,0.16), rgba(249,115,22,0.05)); }
+/* ===== Тарифы (владелец 29.11, ред. 9; FR-SITE172…176) =====
+   Как на главной, по образцу: «ИИ-сотрудники для вашей компании» и подзаголовок; «Сотрудников в компании» — поле числа (вверх до ближайшего
+   шага), ползунок по шагам program.json (team.steps) и «больше 1000 — напишите нам» одной строкой; одна цена «Andre AI + Нейроний» с кнопкой
+   «Начать бесплатно»; из-под карточки выезжает вниз дополнение «Внедрение экспертом — от $5 за ИИ-сотрудника» (только информация; при
+   уменьшении движения — без выезда); под ними — одна строка про бесплатную диагностику. Экран не ужимается (fitScreen), текст не мельче
+   12 px; на 1440×900 — без прокрутки, ниже и на телефоне экран листается внутри. */
+.calc-sub { margin: 0.2rem auto 0; font-size: 13px; line-height: 1.5; color: var(--tx-d); text-align: center; }
+/* «ИИ-сотрудников» и подобные — одним куском (дефис не точка переноса) */
+#pricing .nw { white-space: nowrap; }
+.calc { width: 100%; max-width: 36rem; margin: 0.7rem auto 0.6rem; display: flex; flex-direction: column; gap: 0.6rem; text-align: left; }
+/* ред. 9.1: «Сотрудников в компании», поле числа и «больше 1000» — строкой внутри карточки над ценой, ползунок — во всю ширину под ними */
+.emp { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.7rem; }
+.emp-l { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #cfcfd8; white-space: nowrap; }
+/* владелец 29.11: «можно еще ввести количество и округляется до нужного» — число — поле ввода: крупная цифра без рамки, подчёркивание только
+   при фокусе; ширина — по числу знаков (ставит скрипт) */
+.emp-n { flex: none; width: 2.4ch; min-width: 1.4ch; padding: 0 0 0.05rem; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; outline: none;
+  font: inherit; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: var(--w); caret-color: var(--p-l); }
+.emp-n:focus { border-bottom-color: var(--p-l); }
+/* ползунок по индексам шагов: дорожка — заливка до бегунка (--fill ставит скрипт), бегунок — белый круг */
+.emp-r { -webkit-appearance: none; appearance: none; flex: 1 1 100%; order: 4; min-width: 0; height: 30px; margin: 0; background: none; cursor: pointer; --fill: 25%; }
+.emp-r::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #8854F3, #F97316) 0 0 / var(--fill) 100% no-repeat, #24242c; }
+.emp-r::-moz-range-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #8854F3, #F97316) 0 0 / var(--fill) 100% no-repeat, #24242c; }
+.emp-r::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-top: -7.5px; border-radius: 50%; border: 0; background: #f4f0ff;
+  box-shadow: 0 0 0 6px rgba(136,84,243,0.25); }
+.emp-r::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 0; background: #f4f0ff; box-shadow: 0 0 0 6px rgba(136,84,243,0.25); }
+.emp-r:focus-visible { outline: none; } .emp-r:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(136,84,243,0.6); }
+.emp-more { flex: none; display: inline-flex; align-items: center; min-height: 28px; margin-left: auto; font-size: 12px; color: #a071ff; white-space: nowrap; text-decoration: none; }
+.emp-more:hover, .emp-more.on { color: var(--w); } .emp-more.on { text-decoration: underline; text-underline-offset: 4px; }
+/* карточка поверх, дополнение заходит под неё на 18 px и выезжает вниз, когда экран показан */
+.plan-row { display: flex; flex-direction: column; }
+.pk { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 0.4rem; padding: 0.85rem 1.3rem 0.85rem; border-radius: 22px; background: #0b0b0e; border: 1px solid #1f1f26; }
 .pk > * { min-width: 0; }
-.pk-name { grid-area: name; margin: 0; white-space: nowrap; font-size: clamp(10.5px, 0.8vw, 12px); line-height: 1.35; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-l); }
-.pk-badge { margin-left: 0.6em; padding: 0.06rem 0.45rem; border-radius: 999px; border: 1px solid rgba(249,115,22,0.55); font-style: normal;
-  font-size: 0.82em; letter-spacing: 0.1em; color: var(--o-l); }
-.pk-price { grid-area: price; margin: 0; white-space: nowrap; font-size: clamp(11px, 0.85vw, 13px); line-height: 1.3; color: var(--tx-d); }
-.pk-num { font-size: 1.75em; font-weight: 800; letter-spacing: -0.02em; color: var(--w); }
-.pk-next { grid-area: next; display: flex; align-items: center; gap: 0.8rem; margin: 0; min-height: 1.4em; white-space: nowrap;
-  font-size: clamp(10.5px, 0.8vw, 12px); line-height: 1.4; color: var(--tx-d); }
-/* FR-SITE154/162: «Цены по уровням» — у проверки консультантом, справа в строке условия (строка под ценой короче — экран ниже) */
-.pk-lv { margin-left: auto; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; color: var(--p-l); white-space: nowrap; }
-.pk-lv i { margin-left: 0.25em; font-size: 0.8em; transition: transform 0.25s; }
-.pk-lv[aria-expanded="true"] i { transform: rotate(90deg); }
-.pk .pk-go { grid-area: go; padding: 0.6rem 0.95rem; font-size: clamp(10.5px, 0.78vw, 12px); white-space: nowrap; }
-/* FR-SITE161: надпись кнопки ужимается скриптом (fitGo) — у неё нет переходов, иначе при уменьшении движения замер видел бы прежний кегль */
+.pk-name { margin: 0; font-size: 12px; line-height: 1.35; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--p-l); }
+.pk-price { margin: 0; white-space: nowrap; font-size: 13px; line-height: 1.1; color: var(--tx-d); }
+.pk-num { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; color: var(--w); margin-right: 0.35rem; }
+.pk-li { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.pk-li li { position: relative; padding-left: 1.1rem; font-size: 12.5px; line-height: 1.4; color: #dcdce3; }
+.pk-li li::before { content: ""; position: absolute; left: 0.05rem; top: 0.5em; width: 6px; height: 6px; border-radius: 50%; background: #8854F3; }
+.pk .pk-go { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin-top: 0.2rem; padding: 0.6rem 1rem; border-radius: 999px;
+  background: linear-gradient(90deg, #8854F3, #F97316); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap;
+  transition: box-shadow 0.3s ease, transform 0.3s ease; }
+@media (hover:hover) { .pk .pk-go:hover { box-shadow: 0 12px 30px -8px rgba(136,84,243,0.6); transform: translateY(-2px); } }
+/* FR-SITE149 (ред. NFR-SITE103): подгонка надписи кнопки меняет кегль и тут же меряет — у неё нет переходов */
 .pk-go > span, .pk-go > span * { transition: none !important; }
-/* FR-SITE166 (ред. 4–5): у Нейроний Workforce — «Сколько рабочих сил вам нужно?», чипы ступеней и подсказка; над строками — «Что вам нужно?» */
-/* координатор 29.11: стартовый пакет — строкой в «Консультант внедряет»; под строками — широкая строка выбора рабочих сил */
-.pk[data-pkg="review"] { grid-template-areas: "name go" "price go" "next next" "free free" "st st"; }
-.pk-st { grid-area: st; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem 0.7rem; margin-top: 0.35rem;
-  padding: 0.45rem 0.6rem 0.45rem 0.8rem; border-radius: 0.8rem; border: 1px solid rgba(136,84,243,0.55);
-  background: linear-gradient(170deg, rgba(136,84,243,0.16), rgba(249,115,22,0.05)); }
-.pk-st-h { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; margin: 0; color: var(--w); }
-#calc .pk-st .pk-badge { position: static; transform: none; margin: 0; }
-.calc-wf { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.6rem 0.9rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); text-align: left; }
-.wf-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.8rem; }
-.wf-line .wf-chips { flex: 1 1 auto; }
-  /* координатор 29.11: подсказка «1 рабочая сила — …» и докупка — в значке «i» у вопроса: по наведению, фокусу и нажатию (телефон) */
-  .wf-qbox { position: relative; display: flex; align-items: center; gap: 0.45rem; }
-  .wf-i { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border-radius: 50%;
-    border: 1px solid var(--line); background: none; color: var(--p-l); font: 700 13px inherit; cursor: pointer; flex: none; }
-  .wf-tip { display: none; position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 6; width: max-content; max-width: min(26rem, 82vw);
-    padding: 0.6rem 0.85rem; border-radius: 14px; border: 1px solid var(--line); background: #0e0b16; box-shadow: 0 18px 40px -18px rgba(0,0,0,0.9); }
-  .wf-qbox:hover .wf-tip, .wf-qbox:focus-within .wf-tip, .wf-tip.open { display: block; }
-  .wf-tip p { margin: 0; text-align: left; } .wf-tip p + p { margin-top: 0.25rem; }
-.wf-price { margin: 0 0 0 auto; white-space: nowrap; color: var(--tx-d); } .wf-price b { font-size: 1.45em; font-weight: 800; color: var(--w); }
-.wf-line2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 1rem; }
-.wf-top { margin: 0; color: var(--tx-d); }
-.wf-q { margin: 0; font-size: clamp(10.5px, 0.8vw, 12px); font-weight: 700; color: var(--w); }
-.wf-hint { margin: 0; font-size: clamp(9.5px, 0.72vw, 11px); line-height: 1.35; color: var(--tx-d); }
-.wf-chips { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.25rem; }
-.chip { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; min-height: 26px; padding: 0 0.45rem; border-radius: 999px;
-  border: 1px solid var(--line); background: none; color: var(--tx-d); font: inherit; font-size: clamp(10.5px, 0.78vw, 11.5px); font-weight: 700;
-  text-decoration: none; cursor: pointer; }
-.chip[aria-pressed="true"] { border-color: transparent; background: var(--w); color: #050505; }
-.chip-more { color: var(--p-l); }
-/* ред. 7: рабочие силы — только из списка шагов: −/+ к соседнему, число крупно */
-.wf-nav { display: flex; align-items: center; gap: 0.45rem; }
-.wf-step { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; padding: 0; border-radius: 50%;
-  border: 1px solid var(--line); background: none; color: var(--w); font: inherit; font-weight: 700; cursor: pointer; }
-.wf-step:disabled { opacity: 0.35; cursor: default; }
-#wf-n { min-width: 3.2ch; text-align: center; font-size: clamp(15px, 1.15vw, 18px); font-weight: 800; color: var(--w); }
-.calc-need { margin: 0; text-align: left; font-size: clamp(11px, 0.85vw, 13px); font-weight: 700; color: var(--w); }
-/* координатор 29.11: текст тарифов не мельче 12 px (компьютер — 12,6: запас на ужатие), чипы и −/+ — 36 px (телефон — 44) */
-#calc .pk-name, #calc .wf-q, #calc .calc-need, #calc .pk-st-h { font-size: 13px; } #calc .pk-price { font-size: 13.5px; }
-#calc .pk-next, #calc .pk-free, #calc .calc-gift, #calc .calc-quote, #calc .pk-lv, #calc .wf-hint, #calc .wf-top, #calc .wf-price,
-#calc .pk-badge, #calc .pk-lv-h, #calc .pk-lv-t, #calc .pk-lv-t thead th, #calc .pk-lv-note { font-size: 12px; }
-#calc .pk .pk-go, #calc .pk-st .pk-go { font-size: 12px; }
-/* экран тарифов не ужимается — кегль 12 px и есть на экране; на компьютере всё помещается без прокрутки: строка рабочих сил двумя рядами,
-   стартовый пакет одной строкой, отступы плотнее */
-@media (min-width:1024px) {
-  #calc { gap: 0.45rem; } #calc .pks { gap: 0.35rem; } #calc .pk { padding: 0.5rem 0.95rem 0.45rem; row-gap: 0.08rem; }
-  #calc .calc-wf .wf-line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "q price price" "chips chips nav"; gap: 0.4rem 0.6rem; }
-  /* цена над «− N +» может быть шире их (EN) — она занимает и средний столбец, чипы — его же снизу: чипы помещаются одним рядом */
-  #calc .calc-wf .wf-qbox { grid-area: q; } #calc .calc-wf .wf-chips { grid-area: chips; } #calc .calc-wf .wf-nav { grid-area: nav; }
-  #calc .calc-wf .wf-price { grid-area: price; margin: 0; } #calc .calc-wf { padding: 0.5rem 0.9rem; }
-  #calc .calc-quote-go { min-height: 36px; }
-  #calc .pk-st { flex-wrap: nowrap; padding: 0.35rem 0.5rem 0.35rem 0.7rem; margin-top: 0.25rem; } #calc .pk-st .pk-badge { letter-spacing: 0.02em; }
-} #calc .chip { min-width: 2.5rem; min-height: 36px; font-size: 13px; }
-#calc .wf-step { width: 36px; height: 36px; } #calc #wf-n { font-size: 18px; }
-/* координатор 29.11 (экран без прокрутки и на 16:9 — 1920×1080, 1536×864): на компьютере «Что вам нужно?» и подарок — одной строкой
-   (вопрос слева, подарок справа); на телефоне — как раньше, подарок над вопросом */
-.calc-top { display: contents; }
-@media (min-width:1024px) { #calc .calc-top { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 0.8rem; }
-  #calc .calc-top .calc-gift { flex: none; } #calc .calc-top .calc-need { flex: 1 1 auto; min-width: 0; } }
-/* на компьютере чипы и «− N +» — одним рядом под вопросом: чип 36 px, кегль 12,5 */
-@media (min-width:1024px) { #calc .wf-chips .chip { min-width: 36px; padding: 0 0.3rem; font-size: 12.5px; } #calc .wf-chips { gap: 0.2rem; } #calc .wf-nav { gap: 0.3rem; } #calc .wf-chips .chip-more { padding: 0 0.4rem; } }
-@media (max-width:1023px) { #calc .pk-next, #calc .pk-free, #calc .calc-gift, #calc .calc-quote, #calc .pk-lv, #calc .wf-hint, #calc .wf-top,
-  #calc .wf-price, #calc .pk-badge, #calc .pk .pk-go, #calc .pk-st .pk-go { font-size: 12px; } #calc .chip { min-width: 44px; min-height: 44px; }
-  #calc .wf-step { width: 44px; height: 44px; } #calc .wf-line .wf-qbox, #calc .wf-line .wf-chips { flex-basis: 100%; } #calc .wf-i { width: 44px; height: 44px; } }
+.addon { position: relative; z-index: 1; margin: -18px 10px 0; padding: 1.35rem 1.2rem 0.8rem; border-radius: 0 0 20px 20px; border: 1px solid transparent;
+  background: linear-gradient(#0d0a14, #0d0a14) padding-box, linear-gradient(135deg, #8854F3, #F97316) border-box;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k av" "h av" "pr av" "t1 t1" "t2 t2" "note note"; column-gap: 0.8rem; }
+.screen.active .addon { animation: addonDrop 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both; }
+@keyframes addonDrop { from { transform: translateY(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+/* уменьшение движения: дополнение сразу на месте, без выезда */
+@media (prefers-reduced-motion: reduce) { .addon, .screen.active .addon { animation: none !important; opacity: 1; transform: none; } }
+.addon > p, .addon > h3 { margin: 0; }
+.addon-k { grid-area: k; font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--o-l); }
+.addon-h { grid-area: h; margin-top: 0.3rem !important; font-size: 16px; line-height: 1.25; font-weight: 700; color: var(--w); }
+.addon-pr { grid-area: pr; display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap; white-space: nowrap; font-size: 22px; font-weight: 800; color: var(--w); }
+.addon-pr .addon-per { font-size: 12px; font-weight: 400; color: var(--tx-d); margin-left: 0.2rem; }
+.addon-av { grid-area: av; align-self: center; display: flex; }
+.addon-av span { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-left: -9px; border-radius: 50%; border: 2px solid #0d0a14;
+  font-size: 12px; font-weight: 700; color: #fff; }
+.addon-av span:first-child { margin-left: 0; background: #5b3fb0; } .addon-av span:nth-child(2) { background: #a3511f; } .addon-av span:nth-child(3) { background: #3a3a8c; }
+.addon-t { font-size: 12.5px; line-height: 1.45; color: #cfcfd8; } .addon-t:nth-of-type(4) { grid-area: t1; margin-top: 0.55rem !important; } .addon-t:nth-of-type(5) { grid-area: t2; margin-top: 0.15rem !important; }
+.addon-note { grid-area: note; margin-top: 0.45rem !important; font-size: 12px; line-height: 1.4; color: var(--tx-d); }
+.pk .calc-free { margin: -0.15rem 0 0; font-size: 12px; color: var(--tx-d); text-align: center; }
 /* экран тарифов не ужимается (fitScreen) — если выше окна, листается внутри (колесо и свайп сначала листают его, потом — экраны) */
 #pricing.screen { overflow-y: auto; overflow-x: hidden; } #pricing.screen > .wrap { margin-top: auto; margin-bottom: auto; }
 #calc .fit-wrap, #calc .fit-wrap > span { white-space: normal !important; }
-.pk-free { grid-area: free; display: flex; align-items: center; gap: 0.8rem; margin: 0; white-space: nowrap; font-size: clamp(10px, 0.75vw, 11.5px); line-height: 1.35; color: var(--tx-d); }
-/* таблица уровней — поверх строк позиций: под ней строки прозрачны и неактивны (inert ставит скрипт), строки и экран не растут */
-.pks.lv-on > :not(.pk-levels) { opacity: 0; }
-.pk-levels { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; gap: 0.4rem; padding: 0.7rem 0.95rem; border-radius: 1rem;
-  text-align: left; background: #0e0b16; border: 1px solid rgba(160,113,255,0.45); overflow-y: auto; }
-.pk-levels[hidden] { display: none; }
-.pk-lv-top { position: relative; min-height: 1.6rem; padding-right: 2.6rem; }   /* крестик не наезжает на шапку таблицы */
-.pk-lv-h { margin: 0; font-size: clamp(10.5px, 0.8vw, 12px); line-height: 1.4; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--p-l); }
-.pk-lv-x { position: absolute; top: -0.35rem; right: -0.45rem; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
-  border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--tx); cursor: pointer; }
-.pk-lv-t { width: 100%; border-collapse: collapse; font-size: clamp(11px, 0.85vw, 13px); line-height: 1.3; }
-.pk-lv-t th, .pk-lv-t td { padding: 0.2rem 0 0.2rem 0.6rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
-.pk-lv-t th:first-child { padding-left: 0; text-align: left; }
-.pk-lv-t thead th { font-size: 0.78em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx-d); }
-.pk-lv-t tbody th, .pk-lv-t td { font-weight: 700; color: var(--w); }
-.pk-lv-t td + td { font-weight: 500; color: var(--tx-d); }
-.pk-lv-note { margin: auto 0 0; font-size: clamp(10px, 0.75vw, 11.5px); line-height: 1.4; color: var(--tx-d); white-space: normal; }
-/* FR-SITE155: «по смете» — письмо с темой заявки (своей формы у лендинга нет) */
-.calc-quote { margin: 0; text-align: center; font-size: clamp(11px, 0.85vw, 13px); line-height: 1.4; color: var(--tx-d); }
-.calc-quote-go { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--p-l); }
+/* телефон и узкое окно: строка сотрудников переносится — ползунок во всю ширину; поле, ползунок и кнопка — 44 px */
+@media (max-width:767px) {
+  .emp-n { min-height: 44px; } .emp-r { height: 44px; }
+  .emp-r::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11.5px; } .emp-r::-moz-range-thumb { width: 28px; height: 28px; }
+  .emp-more { min-height: 44px; margin-left: 0; }
+  .addon { grid-template-columns: minmax(0, 1fr); grid-template-areas: "k" "h" "pr" "av" "t1" "t2" "note"; } .addon-av { margin-top: 0.6rem; }
+}
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%);
   white-space: nowrap; border: 0; }
 .compare { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 0.8rem; text-align: center;
@@ -1265,32 +1221,7 @@ html[lang="ru"] .nav-legal-link { font-size: clamp(9px, 2.7vw, 11px); letter-spa
   .role i { font-size: 12px; }
   .l-note { font-size: 13.5px; }
 
-  /* ── тарифы и сравнение (FR-SITE162, NFR-SITE116): кнопки позиций, «Цены по уровням», «Свернуть» и «Запросить смету» — не ниже 44px ── */
-  .calc { gap: 0.3rem; margin: 0.3rem auto 0.35rem; }
-  .calc-gift { padding: 0.3rem 0.8rem; font-size: 11px; }
-  .calc-quote { line-height: 1.2; }
-  .pk-lv { min-height: 44px; }
-  .pk-lv-x { width: 44px; height: 44px; top: -0.55rem; right: -0.6rem; }
-  .pk-lv-top { min-height: 2.3rem; }   /* крестик 44 px не наезжает на шапку таблицы */
-  .pk-lv-t { font-size: 11.5px; } .pk-lv-t th, .pk-lv-t td { padding-top: 0.14rem; padding-bottom: 0.14rem; }
-  .pks { gap: 0.3rem; }
-  .pk { padding: 0.32rem 0.8rem 0.28rem; column-gap: 0.6rem; row-gap: 0.04rem; }
-  .pk-name, .pk-next { font-size: 11px; line-height: 1.28; }
-  .pk-price { font-size: 12px; line-height: 1.15; }
-  .pk-free { font-size: 10.5px; line-height: 1.25; }
-  .pk .pk-go { min-height: 44px; padding: 0.55rem 0.85rem; font-size: 11.5px; }
-  /* FR-SITE161/162: кнопка позиции — не шире 52 % строки, длинная надпись — в две строки (кнопка та же, 44 px): иначе кнопка забирала
-     строку, и название с ценой слева ужимались в мелочь; название — без разрядки, бейдж «Рекомендуем» — на рамке строки, как у главной */
-  .pk { position: relative; grid-template-columns: minmax(0, 1fr) minmax(0, 52%); }
-  .pk-name { letter-spacing: 0.02em; }
-  .pk .pk-go { padding: 0.4rem 0.75rem; font-size: 10.5px; line-height: 1.2; white-space: normal; text-wrap: balance; }
-  .pk.hot { margin-top: 0.4rem; padding-top: 0.7rem; }   /* бейдж на рамке не задевает кнопку */
-  /* чипы рабочих сил — одной строкой: две строки чипов ужимали весь экран тарифов (fitScreen) до ×0,73 */
-  .wf-chips { gap: 0.2rem; } .chip { min-width: 30px; min-height: 36px; padding: 0 0.28rem; font-size: 10px; }
-  .wf-step { width: 36px; height: 36px; }
-  .wf-hint { font-size: 10px; } .calc-need { font-size: 11.5px; }
-  .pk-badge { position: absolute; top: 0; right: 1.2rem; transform: translateY(-50%); margin: 0; padding: 0.12rem 0.5rem; background: #0d0b12;
-    font-size: 9px; line-height: 1.3; }
+  /* ── сравнение ── */
   .compare { font-size: 13px; line-height: 1.55; flex-direction: column; gap: 0.3rem; }
   .compare i { display: none; }
 
@@ -1384,15 +1315,8 @@ html[lang="ru"] .nav-legal-link { font-size: clamp(9px, 2.7vw, 11px); letter-spa
   .screen > *:not(.wm) { max-width: none; }
   .nums, .outs, .biz-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .nums { margin: 0.4rem auto 0.35rem; gap: 0.36rem; }
-  /* в горизонте места мало по высоте: позиции — четырьмя колонками, кнопки на одной линии (FR-SITE162) */
-  .calc { margin: 0.35rem auto 0.3rem; gap: 0.35rem; }
-  .pks { flex-direction: row; gap: 0.4rem; }
-  .pk { flex: 1 1 0; grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "price" "next" "go" "free"; row-gap: 0.15rem; padding: 0.4rem 0.6rem; }
-  .pk-next { display: block; }
-  .pk-lv { display: block; margin: 0; }
-  .pk-name, .pk-next, .pk-free { font-size: clamp(8.5px, 2.2vh, 10.5px); }
-  .pk-price { font-size: clamp(9px, 2.4vh, 11px); }
-  .pk .pk-go { min-height: 0; padding: 0.3rem 0.5rem; font-size: clamp(8.5px, 2.2vh, 10.5px); }
+  /* в горизонте места мало по высоте: всё плотнее (ред. 9); экран тарифов листается внутри — кегль не мельче 12 px */
+  .calc { margin: 0.35rem auto 0.3rem; gap: 0.5rem; } .pk { padding: 0.6rem 0.8rem; gap: 0.35rem; }
   .outs { gap: 0.32rem; margin-top: 0.2rem; }
   /* содержимое карточек ужимается вместе с сеткой: восемь карточек в две
      строки иначе не укладывались в 360px высоты */

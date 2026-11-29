@@ -53,13 +53,15 @@ OUT_ICONS = ["fa-gauge-high", "fa-diagram-project", "fa-brain", "fa-lightbulb",
 # место правды, FR-SITE152, tools/build_partners.py); сетки по размеру компании, периода и ползунка больше нет.
 import build_partners as BP  # noqa: E402 — program.json и формат денег (NFR-SITE114)
 
-POSITIONS = ("interview", "review", "neuronium", "starter")
-PRICE_PATH = {"interview": "interview.price", "review": "review.from", "neuronium": "team.tiers.e10.price", "starter": "starter.price"}
+# ред. 9 (владелец 29.11): одна цена — «Andre AI + Нейроний» в месяц по числу сотрудников (ползунок по шагам team.steps) и кнопка
+# «Начать бесплатно»; «Внедрение экспертом — от $5 за ИИ-сотрудника» — дополнение для информации (добавляют в продукте галочкой)
+POSITIONS = ("plan",)
+PRICE_PATH = {"plan": "team.tiers.e10.price"}
 # FR-SITE155: позиция → пакет продукта в контракте входа (Andre AI, §1) — сегодня продукт понимает только strategy / platform /
 # transformation (иначе гость не попадёт во вход стратегии). FR-SITE163: продукт отдаёт каталог v4 (GET /api/pricing/catalog → v: 4) —
 # кнопки шлют его значения: interview / review / platform / starter. Те же карты — у главной (PKG, PKG4 в index.html): сверяет тест.
-PKG_V3 = {"interview": "strategy", "review": "transformation", "neuronium": "platform", "starter": "transformation"}
-PKG_V4 = {"interview": "interview", "review": "review", "neuronium": "platform", "starter": "starter"}
+PKG_V3 = {"plan": "platform"}
+PKG_V4 = {"plan": "platform"}
 QUOTE_SOURCE = "Pricing: quote (bootcamp, custom work)"   # тот же источник заявки «по смете», что на главной
 CONTACT_MAIL = "admin@andre.technology"   # тот же адрес, что у значка письма в подвале
 # FR-SITE140: вход с сайта в продукт — ?pkg=<пакет>&lang=ru|en[&promo=<код>][&partner=<slug>]. Продукт запоминает выбор и ведёт гостя во
@@ -325,7 +327,7 @@ def mail_quote(s):
 
 
 def entry_href(key, lang, v4=False, employees=None):
-    """FR-SITE140, FR-SITE155, FR-SITE168: вход в продукт — ?pkg=<пакет>&employees=<рабочих сил>&lang=<язык>; ступень по умолчанию — из
+    """FR-SITE140, FR-SITE155, FR-SITE168: вход в продукт — ?pkg=<пакет>&employees=<сотрудников>&lang=<язык>; число по умолчанию — из
     program.json (team.default_employees)."""
     n = employees if employees is not None else BP.load_program()["team"]["default_employees"]
     return "%s?pkg=%s&employees=%d&lang=%s" % (PRODUCT_ENTRY, (PKG_V4 if v4 else PKG_V3)[key], n, lang)
@@ -336,106 +338,76 @@ def quote_href():
     return "mailto:%s?subject=%s" % (CONTACT_MAIL, mail_quote(QUOTE_SOURCE))
 
 
-def position_html(t, key, prog, lang):
-    """Строка позиции (FR-SITE162, ред. FR-SITE166/167): название, цена из program.json и за что, строка под ценой, кнопка с ценой в продукт,
-    условие под ней. У проверки перед ценой «от» и кнопка «Цены по уровням»; у Нейроний Workforce — «от», цена ступени по умолчанию,
-    «≈ за рабочую силу», «работа моделей включена», чипы рабочих сил с подсказкой и докупка; стартовый пакет выделен («Рекомендуем»)."""
-    c = t["pr_v4"]
-    pos, num = c["pos"][key], BP.money(BP.resolve(prog, PRICE_PATH[key]), lang)
-    pre = '<span class="pk-pre">%s</span> ' % c["from"] if key in ("review", "neuronium") else ""
-    lv = (' <button type="button" class="pk-lv" aria-expanded="false" aria-controls="pk-levels">%s <i class="fa-solid fa-chevron-right"></i>'
-          '</button>' % c["lv"]) if key == "review" else ""
-    hot, add, wf, tv, foot = key == "starter", pos["add"], "", "", pos["foot"]
-    if key == "neuronium":
-        d = team_default(prog)
-        tv = ' data-tv="price"'
-        add = pos["add"].replace("{unit}", '<span data-pv="team.tiers.%s.per_unit" data-tv="pu">%s</span>' % (
-            d["id"], BP.money(d["per_unit"], lang)))
-    return """
-          <article class="pk{hot}" data-pkg="{key}">
-            <p class="pk-name">{name}{badge}</p>
-            <p class="pk-price">{pre}<b class="pk-num" data-pv="{path}"{tv}>{num}</b> <span class="pk-per">{per}</span></p>
-{next}
-            <a class="btn {btn} btn-sm pk-go" href="{href}" data-pick="{key}" rel="noopener"><span>{go}</span> <i class="fa-solid fa-arrow-right"></i></a>{free}{st}
-          </article>""".format(
-        hot=" hot" if hot else "", key=key, name=pos["name"], badge=(' <em class="pk-badge">%s</em>' % c["rec"]) if hot else "",
-        pre=pre, path=PRICE_PATH[key], tv=tv, num=num, per=pos["per"], add=add, lv=lv, wf=wf, btn="btn-primary" if hot else "btn-ghost",
-        href=html.escape(entry_href(key, lang), quote=True),
-        go=pos["go"].replace("{price}", '<span data-tv="price">%s</span>' % num if key == "neuronium" else num), foot=foot,
-        st=starter_html(t, prog, lang) if key == "review" else "",
-        # координатор 29.11 (минимализм, экран без прокрутки): у позиции — одна строка под ценой: у интервью и Нейрония — что входит, у
-        # проверки — «Платите за принятый результат» и «Цены по уровням»
-        next="" if key == "review" else '\n            <p class="pk-next"><span class="pk-ren">%s</span></p>' % add,
-        free='\n            <p class="pk-free"><span>%s</span>%s</p>' % (foot, lv) if key == "review" else "")
-
-
-def starter_html(t, prog, lang):
-    """Стартовый пакет с Lead — строкой внутри «Консультант внедряет» (координатор 29.11, как в продукте): «Рекомендуем», название, кнопка."""
-    c = t["pr_v4"]
-    pos, num = c["pos"]["starter"], BP.money(prog["starter"]["price"], lang)
-    return """
-            <div class="pk-st"><p class="pk-st-h"><em class="pk-badge">{rec}</em> <b>{name}</b></p><a class="btn btn-primary btn-sm pk-go" href="{href}" data-pick="starter" rel="noopener"><span>{go}</span> <i class="fa-solid fa-arrow-right"></i></a></div>""".format(
-        rec=c["rec"], name=pos["name"], href=html.escape(entry_href("starter", lang), quote=True), go=pos["go"].replace("{price}", num))
-
-
-def workforce_html(t, prog, lang):
-    """FR-SITE166 (координатор 29.11): одна широкая строка выбора рабочих сил под строками позиций — вопрос, чипы ступеней и «больше N»,
-    «− N +» по шагам, живая цена «от», подсказка и докупка."""
+def plan_html(t, prog, lang):
+    """Ред. 9–9.1: одна цена — карточка «Andre AI + Нейроний»: внутри над ценой — «Сотрудников в компании», поле числа, «больше 1000 — напишите
+    нам» и ползунок; цена в месяц по числу сотрудников (data-tv — её переписывает ползунок), три строки, «Начать бесплатно» — вход в продукт,
+    мелко под кнопкой — «Диагностика и первый процесс — бесплатно». Из-под карточки выезжает дополнение «+ оплата за трансформацию ·
+    Внедрение экспертом — от $5 за ИИ-сотрудника» (только информация)."""
     c, d = t["pr_v4"], team_default(prog)
-    chips = "".join('<button type="button" class="chip" data-emp="%d" aria-pressed="%s">%d</button>' % (
-        x["employees"], "true" if x is d else "false", x["employees"]) for x in prog["team"]["tiers"])
+    p, ad = c["plan"], c["addon"]
+    return """
+        <div class="plan-row">
+          <article class="pk" data-pkg="plan">
+            <p class="pk-name">{name}</p>{emp}
+            <p class="pk-price"><b class="pk-num" data-pv="team.tiers.{id}.price" data-tv="price">{num}</b> <span class="pk-per">{per}</span></p>
+            <ul class="pk-li">{lines}</ul>
+            <a class="pk-go" href="{href}" data-pick="plan" rel="noopener"><span>{go}</span></a>
+            <p class="calc-free">{free}</p>
+          </article>
+          <aside class="addon" aria-labelledby="addon-h">
+            <p class="addon-k">{k}</p>
+            <h3 class="addon-h" id="addon-h">{h}</h3>
+            <p class="addon-pr"><span class="addon-from">{frm}</span> <b data-pv="levels.junior.client">{price}</b> <span class="addon-per">{aper}</span></p>
+            <p class="addon-av" aria-hidden="true">{av}</p>
+            <p class="addon-t">{t1}</p>
+            <p class="addon-t">{t2}</p>
+            <p class="addon-note">{note}</p>
+          </aside>
+        </div>""".format(
+        name=p["name"], emp=employees_html(t, prog, lang), id=d["id"], num=BP.money(d["price"], lang), per=c["per_m"],
+        lines="".join("<li>%s</li>" % x for x in p["lines"]), href=html.escape(entry_href("plan", lang), quote=True), go=p["go"], free=c["free"],
+        k=ad["k"], h=ad["h"], frm=c["from"], price=BP.money(prog["levels"][0]["client"], lang), aper=ad["per"],
+        av="".join("<span>%s</span>" % x for x in ad["av"]), t1=ad["t1"], t2=ad["t2"], note=ad["note"])
+
+
+def employees_html(t, prog, lang):
+    """Ред. 8–9: «Сотрудников в компании», число — поле ввода (вверх до ближайшего шага, владелец 29.11), ползунок по индексам шагов
+    team.steps (по умолчанию 10) и «больше 1000 — напишите нам» (письмо «Связаться») — одной строкой, как в образце."""
+    c, d = t["pr_v4"], team_default(prog)
+    steps = [x["employees"] for x in prog["team"]["steps"]]
     last = prog["team"]["tiers"][-1]["employees"]
     return """
-        <div class="calc-wf" role="group" aria-labelledby="wf-q">
-          <div class="wf-line"><div class="wf-qbox"><p class="wf-q" id="wf-q">{q}</p><button type="button" class="wf-i" aria-expanded="false" aria-controls="wf-tip" aria-label="{tip_l}">i</button><div class="wf-tip" id="wf-tip" role="tooltip"><p class="wf-hint">{hint}</p><p class="wf-top">{top}</p></div></div><div class="wf-chips" id="team-chips">{chips}<a class="chip chip-more" href="{more}" data-more rel="noopener">{more_t}</a></div><div class="wf-nav"><button type="button" class="wf-step" data-step="-1" aria-label="{less}">−</button><b id="wf-n" aria-live="polite">{n}</b><button type="button" class="wf-step" data-step="1" aria-label="{more_a}">+</button></div><p class="wf-price">{frm} <b data-pv="team.tiers.{id}.price" data-tv="price">{price}</b> {per}</p></div>
+        <div class="emp">
+              <label class="emp-l" for="emp-r">{label}</label>
+              <input type="text" class="emp-n" id="emp-n" value="{n}" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" spellcheck="false" aria-label="{n_l}">
+              <a class="emp-more" href="{more}" data-more rel="noopener"><span>{more_t}</span></a>
+              <input type="range" class="emp-r" id="emp-r" min="0" max="{mx}" step="1" value="{i}" aria-valuetext="{n}">
         </div>""".format(
-        q=c["wf"]["q"], tip_l=c["wf"]["tip"], chips=chips, more=html.escape(more_href(last), quote=True), more_t=c["wf"]["more"].replace("{n}", '<span data-tv="max">%d</span>' % last),
-        less=c["wf"]["less"], more_a=c["wf"]["plus"], n=d["employees"], frm=c["from"], id=d["id"], price=BP.money(d["price"], lang),
-        per=c["pos"]["neuronium"]["per"], hint=c["wf"]["hint"],
-        top=c["wf"]["top"].replace("{topup}", '<span data-pv="team.topup.price" data-tv="topup">%s</span>' % BP.money(prog["team"]["topup"]["price"], lang)))
+        label=c["emp"], n_l=c["emp_n"], n=d["employees"], mx=len(steps) - 1,
+        i=steps.index(d["employees"]), more=html.escape(more_href(last), quote=True),
+        more_t=c["emp_more"].replace("{n}", '<span data-tv="max">%s</span>' % ("{:,}".format(last) if lang == "en" else str(last))))
 
 
 def more_href(last):
-    """FR-SITE166: «больше N» рабочих сил — письмо «Связаться» с темой заявки, как «по смете»."""
+    """«больше 1000 — напишите нам» — письмо «Связаться» с темой заявки (та же тема, что у главной)."""
     return "mailto:%s?subject=%s" % (CONTACT_MAIL, mail_quote("Pricing: Neuronium Workforce over %d" % last))
 
 
-def levels_html(t, prog, lang):
-    """FR-SITE154/162: таблица восьми уровней — поверх строк позиций (карточки от неё не растут), крестик и Esc сворачивают."""
-    c = t["pr_v4"]
-    rows = "".join('<tr><th scope="row">%s</th><td data-pv="levels.%s.client">%s</td><td data-pv="levels.%s.client10" data-c>%s</td></tr>' % (
-        lv["name"], lv["id"], BP.money(lv["client"], lang), lv["id"], BP.money(lv["client10"], lang, True)) for lv in prog["levels"])
-    return """
-          <div class="pk-levels" id="pk-levels" role="region" aria-labelledby="pk-lv-h" hidden>
-            <div class="pk-lv-top"><p class="pk-lv-h" id="pk-lv-h">{h}</p><button type="button" class="pk-lv-x" aria-label="{close}"><i class="fa-solid fa-xmark"></i></button></div>
-            <table class="pk-lv-t"><thead><tr><th scope="col">{c1}</th><th scope="col">{c2}</th><th scope="col">{c3}</th></tr></thead><tbody>{rows}</tbody></table>
-            <p class="pk-lv-note">{note}</p>
-          </div>""".format(h=c["lv_h"], close=c["lv_close"], c1=c["lv_cols"][0], c2=c["lv_cols"][1], c3=c["lv_cols"][2], rows=rows, note=c["lv_note"])
-
-
 def calc(t, lang):
-    """Тарифы (FR-SITE162, цены v4): «ИИ-диагностика и первый процесс — бесплатно» → четыре позиции строками (интервью, проверка с таблицей
-    уровней, Нейроний, стартовый пакет) → «Буткемп и сложные работы — по смете». Суммы — из partners/program.json на языке страницы;
-    кнопки — вход в продукт (адрес состояния без скрипта — карта v3); скрипт (assets/strategy.js) дописывает промокод партнёра и, если
-    продукт отдал каталог v4, ставит его пакеты (FR-SITE163). Карты пакетов и адреса — в data-calc."""
+    """Тарифы (ред. 9–9.1): подзаголовок → одна цена (внутри — «Сотрудников в компании», поле числа и ползунок; под кнопкой — «Диагностика и
+    первый процесс — бесплатно») и выезжающее дополнение «Внедрение экспертом». Суммы — из partners/program.json на языке страницы; кнопка — вход в продукт (без
+    скрипта — карта v3); скрипт (assets/strategy.js) двигает цену по ползунку, дописывает промокод партнёра и, если продукт отдал каталог v4,
+    берёт его ступени (FR-SITE163, FR-SITE169)."""
     c, prog = t["pr_v4"], BP.load_program()
     team = {"tiers": [{"employees": x["employees"], "price": x["price"]["usd"], "pu": x["per_unit"]["usd"]} for x in prog["team"]["tiers"]],
             "def": prog["team"]["default_employees"], "topup": prog["team"]["topup"]["price"]["usd"],
             "steps": [x["employees"] for x in prog["team"]["steps"]]}
     data = {"entry": PRODUCT_ENTRY, "api": PRODUCT_API, "pkg3": PKG_V3, "pkg4": PKG_V4, "team": team, "mail": CONTACT_MAIL}
     return """
-      <div class="calc" id="calc" data-calc="{data}">
-        <div class="calc-top"><p class="calc-gift"><i class="fa-solid fa-gift"></i> {gift}</p>
-        <h3 class="calc-need">{need}</h3></div>
-        <div class="pks">{pkgs}{levels}
-        </div>{wf}
-        <p class="calc-quote"><span>{quote}</span> <a class="calc-quote-go" href="{qhref}" rel="noopener">{quote_go} <i class="fa-solid fa-arrow-right"></i></a></p>
+      <p class="calc-sub">{sub}</p>
+      <div class="calc" id="calc" data-calc="{data}">{plan}
       </div>""".format(
-        data=html.escape(json.dumps(data, ensure_ascii=False, separators=(",", ":")), quote=True), gift=c["gift"], need=c["need"],
-        pkgs="".join(position_html(t, k, prog, lang) for k in POSITIONS if k != "starter"), levels=levels_html(t, prog, lang),
-        wf=workforce_html(t, prog, lang),
-        quote=c["quote"], qhref=html.escape(quote_href(), quote=True), quote_go=c["quote_go"])
-
+        sub=c["sub"], data=html.escape(json.dumps(data, ensure_ascii=False, separators=(",", ":")), quote=True), plan=plan_html(t, prog, lang))
 
 def page(t, lang):
     other_href = PATH_RU if lang == "en" else PATH_EN

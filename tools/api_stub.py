@@ -18,7 +18,9 @@
   stub.catalog_mode — каталог цен (GET /api/pricing/catalog): "v3" (прежний, без v: 4 — продукт без флага PRICING_V4; по
                     умолчанию) | "off" (404 — ручки нет) | "v4" ({v: 4, levels, interview, platform, starter, ops_per_unit, commission_bp, team —
                     ступени Workforce по program.json}) | "v4_team" (team продукта со своими ступенями и ценами — сайт берёт их) | "v4_badteam"
-                    (team с ошибкой — сайт берёт program.json) | "v4_product" (то же без team
+                    (team с ошибкой — сайт берёт program.json) | "v4_live" (team как у живого продукта на стенде прохода 29.11: ступени
+                    program.json, any/min/max/step вместо списка шагов, default_employees 3 — сайт ходит по шагам program.json и стартует
+                    с 10) | "v4_product" (то же без team
                     с version: 4 вместо v — так писал сервер продукта в 73b9ff3; с da992a3 он пишет оба) | "error" | "badjson" | "slow" |
                     "nocors";
   stub.post_mode  — заявки: "ok" | "error" (500) | "off" (404, флаг выключен) | "nocors" (предзапрос без CORS) |
@@ -234,7 +236,17 @@ def team_of(prog):
 
 
 # FR-SITE169: «свои» ступени продукта — заметно другие числа, ступень по умолчанию и цена докупки: так видно, что сайт берёт их из каталога
-ALT_TEAM = _team_block([(5, 5900), (20, 19900), (50, 49900)], 20, 1200, steps=[5, 10, 15, 20, 30, 40, 50])
+# (10 среди шагов нет — иначе сайт возьмёт свою ступень по умолчанию 10, проход 29.11 M4)
+ALT_TEAM = _team_block([(5, 5900), (20, 19900), (50, 49900)], 20, 1200, steps=[5, 15, 20, 30, 40, 50])
+
+
+def team_live(prog):
+    """Проход 29.11 (M4): `team` живого продукта (стенд прохода, pricing_team.catalog_block до ред. 7) — ступени program.json, списка шагов
+    нет, вместо него any/min/max/step: 1, ступень витрины по умолчанию — 3 (рекомендация без данных о компании)."""
+    t = team_of(prog)
+    t.pop("steps", None)
+    t.update({"default_employees": 3, "any": True, "min": 1, "max": t["tiers"][-2]["employees"], "step": 1})
+    return t
 
 
 def catalog_v4(key="v", mode="v4"):
@@ -244,18 +256,21 @@ def catalog_v4(key="v", mode="v4"):
     продукта, v4_badteam — ступени с ошибкой (сайт их не берёт), v4_product — без team (как продукт до ступеней)."""
     prog = _program()
     out = {"ok": True, key: 4,
-            "levels": [{"id": lv["id"], "rank": i + 1, "name": lv["name"], "price_cents": lv["client"]["eur"], "price10_cents": lv["client10"]["eur"],
-                        "payout10_cents": lv["payout10"]["eur"], "payout_cents": lv["payout10"]["eur"] // 10,
+            # ред. 9 (владелец 29.11): одна валюта для клиента — USD, уровни — за ИИ-сотрудника
+            "levels": [{"id": lv["id"], "rank": i + 1, "name": lv["name"], "price_cents": lv["client"]["usd"], "price10_cents": lv["client10"]["usd"],
+                        "payout10_cents": lv["payout10"]["usd"], "payout_cents": lv["payout10"]["usd"] // 10, "currency": "usd",
                         "work": {"ru": "", "en": ""}, "raises": {"ru": "", "en": ""}}
                        for i, lv in enumerate(prog["levels"])],
-            "interview": {"cents": prog["interview"]["price"]["eur"], "block": prog["interview"]["processes"]},
+            "interview": {"cents": prog["interview"]["price"]["usd"], "block": prog["interview"]["processes"]},
             "platform": {"cents": prog["neuronium"]["price"]["usd"], "block": prog["neuronium"]["processes"]},
-            "starter": {"cents": prog["starter"]["price"]["eur"], "level": prog["starter"]["level"]},
+            "starter": {"cents": prog["starter"]["price"]["usd"], "level": prog["starter"]["level"]},
             "ops_per_unit": 12, "commission_bp": prog["commission"]["percent"] * 100}
     if mode == "v4":
         out["team"] = team_of(prog)
     elif mode == "v4_team":
         out["team"] = json.loads(json.dumps(ALT_TEAM))   # свои ступени продукта
+    elif mode == "v4_live":
+        out["team"] = team_live(prog)
     elif mode == "v4_badteam":
         out["team"] = {"tiers": [{"employees": 10, "platform_cents": 9900}, {"employees": 3, "platform_cents": 4900}], "default_employees": 10}
     return out
@@ -269,14 +284,14 @@ def catalog_v3():
 
 def demo_partners(examples):
     """FR-SITE160, FR-SITE165: каталог «продукта» с обоими видами профилей — как отдаёт продукт под флагом PRICING_V4 (73b9ff3,
-    decorate_card): у Ники уровень — level (id), level_name, price_per_process_eur и номер сертификата, и промокод; у Лукаса уровня
-    нет — ставка в час, как прежде. Пометки примера у профилей продукта нет."""
+    decorate_card): у Ники уровень — level (id), level_name, цена уровня за ИИ-сотрудника в долларах (ред. 9: price_usd; сайт берёт цену
+    уровня из program.json) и номер сертификата, и промокод; у Лукаса уровня нет — ставка в час, как прежде. Пометки примера нет."""
     def one(src, slug, **extra):
         p = json.loads(json.dumps(src))
         p.update(slug=slug, example=False)
         p.update(extra)
         return p
-    return [one(examples[0], "nika-vetrova", level="middle_plus", level_name="Middle+", price_per_process_eur=10.9, certificate="AAI-2026-0001",
+    return [one(examples[0], "nika-vetrova", level="middle_plus", level_name="Middle+", price_usd=11.0, certificate="AAI-2026-0001",
                 promo_code="NIKA10"), one(examples[1], "lukas-brenner")]
 
 

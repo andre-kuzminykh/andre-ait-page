@@ -506,10 +506,11 @@
     });
   }
 
-  /* ---------- тарифы — цены v4 (FR-SITE162, FR-SITE163) ----------
-     Те же позиции и кнопки, что на главной: ИИ-интервью, экспертная проверка (таблица уровней), Нейроний, стартовый пакет с Lead, «по смете».
-     Суммы собраны из partners/program.json сборщиком (tools/build_strategy.py) на языке страницы; скрипт дописывает к адресам кнопок
-     промокод партнёра, ставит пакеты каталога v4, раскрывает таблицу уровней и ужимает длинные строки. */
+  /* ---------- тарифы (владелец 29.11, ред. 9; FR-SITE172…176) ----------
+     Как на главной: ползунок «Сотрудников в компании» по шагам team.steps, одна цена «Andre AI + Нейроний» и дополнение «Внедрение
+     экспертом» (только информация). Суммы собраны
+     из partners/program.json сборщиком (tools/build_strategy.py) на языке страницы; скрипт двигает цену по ползунку, дописывает к адресам
+     кнопки промокод партнёра, берёт ступени каталога продукта и ужимает длинные строки. */
   var calc = $('#calc'), CD = calc && JSON.parse(calc.getAttribute('data-calc')), calcV4 = false;
   /* FR-SITE140, FR-SITE141: кнопка позиции ведёт прямо в продукт — адрес контракта входа (Andre AI, §1): пакет и язык страницы; продукт
      запоминает выбор и ведёт гостя во вход стратегии, а не в тест зрелости. Промокод и партнёр из адреса страницы (ссылка партнёра) идут
@@ -523,13 +524,12 @@
     });
     return out;
   })();
-  /* FR-SITE166…169 (владелец 29.11, ред. 4–5): Нейроний Workforce — ступени рабочих сил (data-calc.team из program.json; каталог продукта со
-     ступенями их заменяет): чип — цена «от» и «≈ за рабочую силу», адрес кнопок — с employees=<рабочих сил>; «больше N» — письмо «Связаться» */
-  var calcTeam = CD && CD.team && CD.team.tiers && CD.team.tiers.length ? CD.team : { tiers: [{ employees: 10, price: 9900 }], def: 10 },
-      calcEmp = calcTeam.def, calcPicked = false;
+  /* ред. 8: число сотрудников — шаги data-calc.team.steps (1…10, 20…100, 150…1000), цена шага — функцией partners/workforce.js (её копия —
+     #workforce-fn) между ступенями; каталог продукта со ступенями их заменяет (FR-SITE169) */
+  var calcTeam = CD && CD.team && CD.team.tiers && CD.team.tiers.length ? CD.team : { tiers: [{ employees: 10, price: 9900 }], def: 10, steps: [10] },
+      calcEmp = calcTeam.def, calcPicked = false, calcOwn = calcTeam;
   function calcTier(n) { for (var i = 0; i < calcTeam.tiers.length; i++) if (calcTeam.tiers[i].employees === n) return calcTeam.tiers[i]; return null; }
   function calcSteps() { return calcTeam.steps && calcTeam.steps.length ? calcTeam.steps : calcTeam.tiers.map(function (x) { return x.employees; }); }
-  /* ступень или шаг между ступенями (ред. 7): цена — функцией partners/workforce.js (её копия — #workforce-fn), как у продукта */
   function calcCur() {
     var t = calcTier(calcEmp), W = window.AndreWorkforce;
     if (t) return t;
@@ -538,36 +538,31 @@
     }
     return calcTier(calcTeam.def) || calcTeam.tiers[0];
   }
-  /* NFR-SITE114: «$9,90», «$2 999» по-русски, «$9.90», «$2,999» по-английски; целые — без центов, always — центы всегда (как у главной) */
+  /* NFR-SITE114: «$9,90», «$2 999» по-русски, «$9.90», «$2,999» по-английски; целые — без центов */
   function usd(c, always) {
-    var d = Math.floor(c / 100), r = c % 100, sep = lang === 'en' ? ',' : '\u00a0';
+    var d = Math.floor(c / 100), r = c % 100, sep = lang === 'en' ? ',' : ' ';
     return '$' + String(d).replace(/\B(?=(\d{3})+(?!\d))/g, sep) + (r || always ? (lang === 'en' ? '.' : ',') + (r < 10 ? '0' : '') + r : '');
   }
   function calcEntry(key) { return CD.entry + '?pkg=' + (calcV4 ? CD.pkg4 : CD.pkg3)[key] + '&employees=' + calcCur().employees + '&lang=' + lang + calcRef; }
   function renderCalc() {
-    var t = calcCur(), last = calcTeam.tiers[calcTeam.tiers.length - 1].employees,
-        val = { price: usd(t.price), pu: usd(t.pu != null ? t.pu : Math.floor((2 * t.price + t.employees) / (2 * t.employees))), max: String(last) };
-    if (calcTeam.topup) val.topup = usd(calcTeam.topup);     /* докупка рабочей силы — цена каталога продукта (addon) или program.json */
+    var t = calcCur(), last = calcTeam.tiers[calcTeam.tiers.length - 1].employees, st = calcSteps(), i = st.indexOf(t.employees),
+        val = { price: usd(t.price), max: lang === 'en' ? String(last).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : String(last) };
     $$('[data-tv]', calc).forEach(function (el) { var h = val[el.getAttribute('data-tv')]; if (h != null && el.textContent !== h) el.textContent = h; });
-    $$('[data-emp]', calc).forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-emp') === t.employees ? 'true' : 'false'); });
-    var n = $('#wf-n', calc), i = calcSteps().indexOf(t.employees);
-    if (n) { n.textContent = String(t.employees); $$('.wf-step', calc).forEach(function (b) { b.disabled = +b.getAttribute('data-step') < 0 ? i <= 0 : i >= calcSteps().length - 1; }); }
+    var n = $('#emp-n', calc), r = $('#emp-r', calc);
+    if (n && document.activeElement !== n) { n.value = String(t.employees); n.style.width = Math.max(String(t.employees).length, 1) + 0.4 + 'ch'; }
+    if (r) {
+      r.max = String(st.length - 1); if (i >= 0 && +r.value !== i) r.value = String(i);
+      r.setAttribute('aria-valuetext', String(t.employees));
+      r.style.setProperty('--fill', (st.length > 1 ? Math.max(i, 0) / (st.length - 1) * 100 : 100).toFixed(2) + '%');
+    }
     var more = $('[data-more]', calc);
     if (more) more.setAttribute('href', 'mailto:' + (CD.mail || 'admin@andre.technology') + '?subject=' + encodeURIComponent('Pricing: Neuronium Workforce over ' + last));
     $$('.pk-go', calc).forEach(function (a) { a.setAttribute('href', calcEntry(a.getAttribute('data-pick'))); });
     fitCalcPrice();
   }
-  /* чипы — из ступеней (data-calc или каталог продукта); «больше N» остаётся последним */
-  function calcChips() {
-    var box = $('#team-chips', calc); if (!box) return;
-    var more = $('[data-more]', box), old = $$('[data-emp]', box);
-    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
-    calcTeam.tiers.forEach(function (t) {
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-emp', String(t.employees));
-      b.setAttribute('aria-pressed', 'false'); b.textContent = String(t.employees); box.insertBefore(b, more || null);
-    });
-  }
-  /* каталог продукта: team: {tiers: [{employees, platform_cents, currency, contact?}], default_employees} — проверяется так же, как на главной */
+  /* каталог продукта: team: {tiers: [{employees, platform_cents, currency, contact?}], default_employees, steps?} — проверяется так же, как на
+     главной; без списка шагов (any/min/max/step) — шаги program.json до последней ступени каталога, если все его ступени среди них */
+  function calcHasAll(steps, tiers) { for (var q = 0; q < tiers.length; q++) if (steps.indexOf(tiers[q].employees) < 0) return false; return true; }
   function calcTeamOf(t) {
     if (!t || typeof t !== 'object' || Object.prototype.toString.call(t.tiers) !== '[object Array]' || !t.tiers.length || t.tiers.length > 12) return null;
     var out = [], last = 0;
@@ -579,43 +574,52 @@
       last = e; out.push({ employees: e, price: c, pu: typeof pu === 'number' && pu >= 0 && pu === Math.floor(pu) ? pu : null });
     }
     if (!out.length) return null;
-    var def = out[0].employees, add = t.addon && t.addon.unit_cents;
+    var def = out[0].employees;
     for (var k = 0; k < out.length; k++) if (out[k].employees === t.default_employees) def = t.default_employees;
-    /* ред. 7: шаги каталога (team.steps — числа по возрастанию, все ступени среди них); нет или с ошибкой — только ступени */
     var steps = [], prev = 0, raw = Object.prototype.toString.call(t.steps) === '[object Array]' ? t.steps : [];
     for (var j = 0; j < raw.length && steps; j++) {
       var v = raw[j]; if (typeof v !== 'number' || v !== Math.floor(v) || v <= prev || v > last || raw.length > 200) steps = null; else { steps.push(v); prev = v; }
     }
-    for (var q = 0; q < out.length && steps; q++) if (steps.indexOf(out[q].employees) < 0) steps = null;
-    return { tiers: out, def: def, topup: typeof add === 'number' && add > 0 && add === Math.floor(add) ? add : calcTeam.topup,
-             steps: steps && steps.length ? steps : out.map(function (x) { return x.employees; }) };
+    if (steps && !calcHasAll(steps, out)) steps = null;
+    if (!steps || !steps.length) {
+      steps = (calcOwn.steps || []).filter(function (n) { return n <= last; });
+      if (!calcHasAll(steps, out)) steps = null;
+    }
+    if (!steps || !steps.length) steps = out.map(function (x) { return x.employees; });
+    /* по умолчанию — 10 (program.json), если такой шаг есть; default_employees каталога — рекомендация витрины продукта без данных (3) */
+    if (steps.indexOf(calcOwn.def) >= 0) def = calcOwn.def;
+    return { tiers: out, def: def, topup: calcTeam.topup, steps: steps };
   }
-  if (calc) calc.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('[data-emp]') : null; if (!b) return;
-    e.stopPropagation(); calcEmp = +b.getAttribute('data-emp'); calcPicked = true; renderCalc();
-  });
-  /* ред. 7: −/+ — к соседнему шагу списка (1…10, 20…100 через 10, 150…1000 через 50); на краях кнопка неактивна */
-  function calcStep(dir) {
-    var st = calcSteps(), cur = calcCur().employees, i = st.indexOf(cur);
-    if (i < 0) { i = 0; while (i < st.length - 1 && st[i] < cur) i++; }
-    calcEmp = st[Math.min(Math.max(i + dir, 0), st.length - 1)]; calcPicked = true; renderCalc();
+  /* ползунок: шаг — число сотрудников (цена и адреса кнопок — по нему); клавиши поля ввода экран не листают (общий обработчик) */
+  var empR = calc && $('#emp-r', calc);
+  if (empR) {
+    empR.addEventListener('input', function () { var v = calcSteps()[+empR.value]; if (v) { calcEmp = v; calcPicked = true; calcOver(false); renderCalc(); } });
+    empR.addEventListener('touchstart', function (e) { e.stopPropagation(); }, { passive: true });
+    empR.addEventListener('touchend', function (e) { e.stopPropagation(); }, { passive: true });
   }
-  if (calc) $$('.wf-step', calc).forEach(function (b) {
-    b.addEventListener('click', function (e) { e.stopPropagation(); calcStep(+b.getAttribute('data-step')); });
-    b.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
-  });
-  /* значок «i»: нажатие открывает и закрывает подсказку (телефон), Esc закрывает; Пробел и Enter не листают экраны */
-  var wfI = calc && $('.wf-i', calc), wfTip = calc && $('#wf-tip', calc);
-  if (wfI && wfTip) {
-    wfI.addEventListener('click', function (e) { e.stopPropagation(); var on = !wfTip.classList.contains('open'); wfTip.classList.toggle('open', on); wfI.setAttribute('aria-expanded', on ? 'true' : 'false'); });
-    wfI.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Esc') { wfTip.classList.remove('open'); wfI.setAttribute('aria-expanded', 'false'); } if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
-    document.addEventListener('click', function (e) { if (!wfI.contains(e.target)) { wfTip.classList.remove('open'); wfI.setAttribute('aria-expanded', 'false'); } });
+  /* владелец 29.11: число сотрудников вводится в поле над ползунком; при выходе из поля или Enter — вверх до ближайшего шага (15 → 20,
+     120 → 150, 7 → 7), ползунок встаёт на него, цена пересчитывается; больше последнего шага — последний шаг и выделено «больше 1000 —
+     напишите нам»; 0, пусто, не число — прежнее значение; Esc — прежнее значение */
+  function calcRound(v) { var st = calcSteps(); for (var i = 0; i < st.length; i++) if (st[i] >= v) return st[i]; return null; }
+  function calcOver(on) { var m = calc && $('[data-more]', calc); if (m) m.classList.toggle('on', !!on); }
+  var empN = calc && $('#emp-n', calc);
+  function calcCommit() {
+    var raw = String(empN.value).replace(/[\s\u00a0,.]/g, ''), v = /^\d+$/.test(raw) ? parseInt(raw, 10) : NaN;
+    if (v > 0) { var r = calcRound(v), st = calcSteps(); calcEmp = r || st[st.length - 1]; calcPicked = true; calcOver(!r); }
+    empN.value = String(calcCur().employees); renderCalc();
   }
-  var chipsBox = calc && $('#team-chips', calc);
-  if (chipsBox) chipsBox.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
-  /* FR-SITE163, NFR-SITE121: каталог продукта — GET /api/pricing/catalog без кук, не дольше 4 с; пришло v: 4 (сервер продукта писал и
-     version: 4 — понимаем оба) — кнопки шлют пакеты v4
-     (interview, review, platform, starter); нет ответа, ошибка, не JSON, не v4 — всё как сейчас. Адрес продукта — data-calc.api; подменить
+  if (empN) {
+    empN.addEventListener('change', calcCommit);
+    empN.addEventListener('blur', calcCommit);
+    empN.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); calcCommit(); }
+      else if (e.key === 'Escape' || e.key === 'Esc') { e.stopPropagation(); empN.value = String(calcCur().employees); empN.blur(); }
+    });
+    empN.addEventListener('input', function () { empN.style.width = Math.max(empN.value.length, 1) + 0.4 + 'ch'; });
+    empN.addEventListener('focus', function () { try { empN.select(); } catch (e) {} });
+  }
+  /* FR-SITE163, NFR-SITE121: каталог продукта — GET /api/pricing/catalog без кук, не дольше 4 с; пришло v: 4 (или version: 4) — кнопки шлют
+     пакеты v4 (или packages[] каталога); нет ответа, ошибка, не JSON, не v4 — всё как сейчас. Адрес продукта — data-calc.api; подменить
      его может только скрипт страницы строкой window.AIT_API (стенд и тесты), из адреса страницы он не берётся */
   var calcApi = (typeof window.AIT_API === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(window.AIT_API) ? window.AIT_API : (CD && CD.api) || '').replace(/\/+$/, '');
   function calcCatalog() {
@@ -627,31 +631,11 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (j) {
         clearTimeout(t); if (!j || !(Number(j.v) === 4 || Number(j.version) === 4)) return;
-        calcV4 = true;
-        var tm = calcTeamOf(j.team);     /* FR-SITE169: ступени продукта главнее; выбор посетителя остаётся, если такая ступень есть */
-        if (tm) { calcTeam = tm; if (!calcPicked || !calcTier(calcEmp)) calcEmp = calcTeam.def; calcChips(); }
+        calcV4 = true; calc.setAttribute('data-catalog', 'v4');   /* ред. 9: пакет в адресе тот же (platform) — каталог применён, видно по метке */
+        var tm = calcTeamOf(j.team);     /* FR-SITE169: ступени продукта главнее; выбор посетителя остаётся, если такой шаг есть */
+        if (tm) { calcTeam = tm; if (!calcPicked || calcSteps().indexOf(calcEmp) < 0) calcEmp = calcTeam.def; }
         renderCalc();
       }, function () { clearTimeout(t); });
-  }
-  /* FR-SITE154/162, NFR-SITE117: «Цены по уровням» раскрывает таблицу поверх строк позиций (aria-expanded), фокус — на «Свернуть», под
-     таблицей строки неактивны (inert); крестик и Esc сворачивают, фокус возвращается на кнопку; Пробел и Enter нажимают кнопку, а не
-     листают экраны */
-  var lvBtn = calc && $('.pk-lv', calc), lvPanel = calc && $('#pk-levels', calc);
-  function levels(open, focus) {
-    if (!lvBtn || !lvPanel) return;
-    var was = lvBtn.getAttribute('aria-expanded') === 'true';
-    lvBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    lvPanel.hidden = !open; lvPanel.parentNode.classList.toggle('lv-on', open);
-    $$(':scope > :not(.pk-levels)', lvPanel.parentNode).forEach(function (el) { if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
-    if (open && focus) { try { $('.pk-lv-x', lvPanel).focus({ preventScroll: true }); } catch (e) {} }
-    else if (!open && was && focus) { try { lvBtn.focus({ preventScroll: true }); } catch (e) {} }
-  }
-  function keepKey(e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); }
-  if (lvBtn && lvPanel) {
-    lvBtn.addEventListener('click', function (e) { e.stopPropagation(); levels(lvBtn.getAttribute('aria-expanded') !== 'true', true); });
-    lvBtn.addEventListener('keydown', keepKey);
-    $('.pk-lv-x', lvPanel).addEventListener('click', function (e) { e.stopPropagation(); levels(false, true); });
-    lvPanel.addEventListener('keydown', function (e) { if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); levels(false, true); } else keepKey(e); });
   }
   /* Длинная строка не переносится и не распирает строку позиции — ужимается по ширине (NFR-SITE103). Скрытый экран (display: none) мерить
      нечем — поэтому ещё и в paint(), когда экран показан. */
@@ -687,7 +671,7 @@
   }
   function fitCalcPrice() {
     if (!calc || !calc.clientWidth) return;
-    $$('.pk-price, .pk-next, .pk-name, .pk-free, .calc-gift', calc).forEach(fitLine);
+    $$('.pk-price, .pk-name, .addon-pr', calc).forEach(fitLine);
     $$('.pk-go', calc).forEach(fitGo);
   }
   if (calc) {

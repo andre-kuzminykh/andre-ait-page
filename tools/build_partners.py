@@ -278,8 +278,8 @@ def validate_program(prog):
         return errs
     for x in lv:
         for k in ("client", "client10", "payout10"):
-            if not _money_ok(x.get(k)) or next(iter(x[k])) != "eur":
-                errs.append("levels.%s.%s — в евро" % (x["id"], k))
+            if not _money_ok(x.get(k)) or next(iter(x[k])) != "usd":   # ред. 9 (владелец 29.11): одна валюта для клиента — USD
+                errs.append("levels.%s.%s — в долларах" % (x["id"], k))
         if not isinstance(x.get("name"), str) or not x["name"]:
             errs.append("levels.%s.name — подпись уровня" % x["id"])
     if errs:
@@ -287,12 +287,12 @@ def validate_program(prog):
     by = {x["id"]: x for x in lv}
     for x in lv:
         if cents(x["client10"]) != 10 * cents(x["client"]):
-            errs.append("levels.%s: за 10 процессов ≠ 10 × за процесс" % x["id"])
+            errs.append("levels.%s: за 10 ИИ-сотрудников ≠ 10 × за одного" % x["id"])
     pays = [cents(x["payout10"]) for x in lv]
     if pays != sorted(pays) or [cents(x["client"]) for x in lv] != sorted(cents(x["client"]) for x in lv):
         errs.append("levels: цены и выплаты растут от Junior к Chief")
     if cents(prog["review"]["from"]) != min(cents(x["client"]) for x in lv) or cents(prog["review"]["to"]) != max(cents(x["client"]) for x in lv):
-        errs.append("review.from / review.to — цена за процесс у первого и последнего уровня")
+        errs.append("review.from / review.to — цена за ИИ-сотрудника у первого и последнего уровня")
     st = prog["starter"]
     if st.get("level") not in by or cents(st["price"]) != cents(prog["interview"]["price"]) + cents(by[st["level"]]["client10"]):
         errs.append("starter.price — интервью + проверка 10 процессов уровнем пакета")
@@ -320,11 +320,12 @@ def validate_program(prog):
     x = by.get(le.get("level"))
     month_new = le.get("clients_per_day", 0) * le.get("workdays", 0)
     tier = tiers.get(le.get("employees"))      # FR-SITE170: клиенты Lead — на ступени «10 сотрудников», комиссия — с её подписки
-    if not x or not tier or cents(le["review"]) != cents(x["payout10"]) or le["interview"] != prog["commission"]["interview"] \
+    # ред. 9: ИИ-интервью отдельно не продаётся — у Lead комиссии за интервью нет (lead_example.interview — ноль)
+    if not x or not tier or cents(le["review"]) != cents(x["payout10"]) or cents(le["interview"]) != 0 \
             or le["neuronium"] != tier["commission"] or le.get("clients") != month_new * le.get("month", 0) \
             or cents(le["orders"]) != month_new * (cents(le["review"]) + cents(le["interview"])) \
             or cents(le["subscriptions"]) != le["clients"] * cents(le["neuronium"]):
-        errs.append("lead_example — выплата Lead за 10 процессов, комиссии (подписка — ступень employees) и суммы к 12-му месяцу")
+        errs.append("lead_example — выплата Lead за 10 ИИ-сотрудников, комиссия с подписки (ступень employees) и суммы к 12-му месяцу")
     return errs
 
 
