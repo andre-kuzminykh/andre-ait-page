@@ -193,12 +193,12 @@ def step(sid, k, kicker_key, kicker, h_key, h, p_key, p, vis, cta=''):
         <h2 class="h2 st" data-i18n="%s">%s</h2>
         <p class="lede st d1" data-i18n="%s">%s</p>%s
       </div>
-      <div class="vis st d2">
+      <div class="vis st d2%s">
 %s
       </div>
     </div></div>
   </section>
-''' % (sid, k, kicker_key, kicker, h_key, h, p_key, p, ('\n        <div class="actions st d2">%s</div>' % cta) if cta else '', vis)
+''' % (sid, k, kicker_key, kicker, h_key, h, p_key, p, ('\n        <div class="actions st d2">%s</div>' % cta) if cta else '', ' vis-fill' if 'class="vc"' in vis or 'class="pm"' in vis or 'class="ag"' in vis else '', vis)
 
 
 VOICE = '''        <div class="vc" aria-hidden="true">
@@ -245,7 +245,7 @@ def pb_deck(home):
   <section class="slide scene" id="hero" data-head="big" aria-label="С чего начать с ИИ" data-i18n-aria="pbhero">
     <div class="hero-txt">
       <h1 class="h1 glow st"><span class="l" data-i18n="pb.h1">С чего <span class="go">начать</span></span><span class="l" data-i18n="pb.h2">с <span class="pv">ИИ</span>?</span></h1>
-      <p class="hero-sub st d1" data-i18n="pb.sub">Расскажите, как работает бизнес, — получите ИИ-стратегию</p>
+      <p class="hero-sub pb-sub st d1" data-i18n="pb.sub">Расскажите, как работает бизнес, — получите ИИ-стратегию</p>
       <a class="btn st d2" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="hero.cta">Бесплатная <span class="pv">ИИ-диагностика</span></span><i class="fa-solid fa-arrow-right"></i></a>
       <a class="link st d3" href="#maturity" data-go="maturity" data-i18n="pb.how">Как это работает</a>
     </div>
@@ -286,6 +286,7 @@ def pb_deck(home):
 
 
 PB_CSS = r'''  /* ===== лендинг ИИ-стратегии: номер шага, интервью голосом, карта процессов, ТЗ на агентов ===== */
+  .hero-sub.pb-sub, #hero .hero-sub.pb-sub { white-space: normal; text-wrap: balance; max-width: 30rem; font-size: 15px; }
   .stepn { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.3rem; padding: 0 0.35rem; border-radius: 6px; background: linear-gradient(140deg, #8854F3, #F97316); color: #fff; font-weight: 700; letter-spacing: 0.04em; }
   .vc { position: relative; width: min(100%, 34rem); margin: 0 auto; padding: 1.5rem 1.4rem 1.3rem; border-radius: 26px; border: 1px solid var(--line); background: linear-gradient(170deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01)); }
   .vc-top { display: flex; align-items: center; gap: 1rem; }
@@ -325,7 +326,10 @@ PB_CSS = r'''  /* ===== лендинг ИИ-стратегии: номер ша�
   .ag-f { display: flex; flex-wrap: wrap; gap: 0.35rem; }
   .ag-f span { font-size: 11.5px; line-height: 1.35; padding: 0.25rem 0.5rem; border-radius: 6px; background: rgba(136,84,243,0.14); color: #ddd0ff; }
   .ag-f span.h { background: rgba(249,115,22,0.14); color: #ffcca6; }
-  @container stage (max-width:767px) { .vc-lines li, .pm-s { font-size: 12px; } .ag-t { font-size: 13.5px; padding-right: 0; } .ag-m { position: static; grid-column: 2; } .vc { padding: 1.1rem 1rem; } }'''
+  @container stage (max-width:767px) { .vc-lines li, .pm-s { font-size: 12px; } .ag-t { font-size: 13.5px; padding-right: 0; } .ag-m { position: static; grid-column: 2; }
+    .ag-f { grid-column: 1 / -1; } .ag-f span { font-size: 11px; } .ag-c { padding: 0.8rem 0.9rem; gap: 0.35rem 0.8rem; } .vc { padding: 1.1rem 1rem; } }
+  /* невысокий телефон: два агента из трёх и две строки интервью из четырёх — экран не листается внутри */
+  @container stage (max-width:767px) and (max-height:799px) { .ag-c:nth-child(3), .vc-lines li:nth-child(4) { display: none; } .pm { gap: 0.6rem; } .pm-lane { padding: 0.75rem 0.85rem 0.85rem; } }'''
 
 PB_EN = {
     'pb.nav1': 'How it works', 'pb.nav5': 'Andre AI', 'pb.h1': 'Where to <span class="go">start</span>', 'pb.h2': 'with <span class="pv">AI</span>?',
@@ -447,7 +451,7 @@ def cv_role(r):
         <h2 class="h2 st" data-i18n="cv.%s.h">%s</h2>
         <p class="lede st d1" data-i18n="cv.%s.p">%s</p>
       </div>
-      <div class="vis st d2">
+      <div class="vis st d2 vis-fill">
         <div class="cvm"><p class="cvm-n" data-i18n="cv.%s.n">%s</p><p class="cvm-l" data-i18n="cv.%s.l">%s</p><ul class="cvl">%s</ul></div>
       </div>
     </div></div>
@@ -493,7 +497,7 @@ def cv_deck(home):
 
 
 CV_CSS = r'''  /* ===== «Обо мне»: цифры в шапке, большая цифра роли и три пункта, соцсети без кружков ===== */
-  .hero-sub.cv-sub { white-space: normal; text-wrap: balance; max-width: 32rem; }
+  .hero-sub.cv-sub, #hero .hero-sub.cv-sub { white-space: normal; text-wrap: balance; max-width: 32rem; font-size: 15px; }
   .cv-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.6rem; }
   .cv-facts li { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
   .cv-facts b { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }

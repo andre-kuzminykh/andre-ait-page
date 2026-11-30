@@ -1427,7 +1427,7 @@
     'fq.t3': 'How much is implementation?', 'fa.t3': 'The platform and strategy follow the calculator above; a consultant starts at $857 a month at a junior rate (12 hours of work). Experienced consultants cost more; the exact amount is in the order before you pay.',
     'fq.t4': 'How do I choose a consultant?', 'fa.t4': 'In the Andre AI partner catalog: certified consultants with their industries, reviews and rates.',
     'fq.t5': 'Can we go without a consultant?', 'fa.t5': 'Yes: the strategy and the platform are built so that you can launch the processes yourself.',
-    's10.l1': '<span class="go">Scale</span> your business', 's10.l2': 'without growing <span class="pv">headcount</span>', 's10.p': 'Start with the free AI assessment: 30 minutes, no calls',
+    's10.l1': '<span class="go">Scale</span> your business', 's10.l2': 'not your <span class="pv">headcount</span>', 's10.p': 'Start with the free AI assessment: 30 minutes, no calls',
     'pt.k': 'Your path to an AI company', 'pt.1': 'AI Assessment', 'pt.1s': 'Free · 30 minutes', 'pt.2': 'AI Strategy', 'pt.2s': 'One-time · from $20',
     'pt.3': 'AI Platform', 'pt.3s': 'Neuronium · from $20 a month', 'pt.4': 'AI Implementation', 'pt.4s': 'With a consultant',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
@@ -1845,7 +1845,9 @@
       var road = vis.querySelector('.road'); sp.style.marginTop = ''; sp.style.left = ''; vis.style.marginTop = ''; vis.style.marginBottom = ''; vis.style.left = ''; if (road) road.style.height = '';
       if (!G) return;
       /* компьютер: видимый левый край рисунка — ровно у начала колонки, у середины экрана */
-      if (!phone) { if (SW() >= 1024) { var vb0 = visBox(vis), vl = vb0.l; if (Math.abs(vl) > 1) vis.style.left = Math.round(-vl) + 'px'; deskCenter(sp, txt, vis, vb0); } return; }
+      /* рисунок-карточки (.vis-fill: CV, интервью, процессы, ТЗ агентов) — коробки, а не линии: по видимому краю их не двигаем */
+      var fill = vis.classList.contains('vis-fill');
+      if (!phone) { if (SW() >= 1024 && !fill) { var vb0 = visBox(vis), vl = vb0.l; if (Math.abs(vl) > 1) vis.style.left = Math.round(-vl) + 'px'; deskCenter(sp, txt, vis, vb0); } return; }
       /* координаты внутри слайда без его анимационного сдвига: offsetTop от рамки слайда (рамка = весь холст) */
       var fr = sp.closest('.frame'), off = function (el) { var y = 0; while (el && el !== fr) { y += el.offsetTop; el = el.offsetParent; } return y; };
       /* рисунок сразу под текстом (видимый отступ GAP); потом пара целиком встаёт по середине свободного места (ниже) */
@@ -1862,7 +1864,7 @@
       /* округление могло дать лишний пиксель прокрутки — поднимаем рисунок на него */
       var ov = fr.scrollHeight - fr.clientHeight; if (ov > 0 && ov < 6) vis.style.marginTop = Math.round((parseFloat(vis.style.marginTop) || 0) - ov) + 'px';
       /* рисунок — по центру ширины по видимым краям */
-      var dx = (vis.offsetWidth - vb.r - vb.l) / 2; if (Math.abs(dx) > 1) vis.style.left = Math.round(dx) + 'px';
+      var dx = fill ? 0 : (vis.offsetWidth - vb.r - vb.l) / 2; if (Math.abs(dx) > 1) vis.style.left = Math.round(dx) + 'px';
       /* пара «заголовок + анимация» — по центру и ровно по середине экрана под шапкой (владелец: «по центру, по середине»;
          «тут не по середине, а к верху» — прежний потолок «не ниже кружка» прижимал высокие рисунки к шапке).
          Кружок перетаскивается, поэтому места под него не держим — как на компьютере */
