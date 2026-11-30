@@ -1245,7 +1245,7 @@
     's6.k': 'AI implementation', 's6.h': '<span class="l">We implement <span class="pv">AI</span></span><span class="l">together with your <span class="go">team</span></span>',
     's6.p': 'A certified consultant launches the processes with your team. Or implement it yourself from the ready strategy.', 's6.cta': 'Find an AI consultant',
     's7.k': 'Cases', 's7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI</span> solves it</span>',
-    'cs.ph': 'Describe your task or paste your website', 'cs.hint': 'For example: “leads go quiet after the proposal” or mysite.com',
+    'cs.ph': 'Describe your task or paste your website', 'cs.hint': 'For example: “client reports eat a whole week” or mysite.com',
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
     's8.k': 'Pricing', 's8.h': '<span class="l">Choose your <span class="go">path</span> to</span><span class="l"><span class="pv">AI transformation</span></span>', 's8.step1': 'Employees',
@@ -1295,7 +1295,7 @@
   };
   /* английские заголовки лент кейсов — пишет tools/build_cases.py */
   /* cases:mq-en:start */
-  var MQ_EN = { 'mq.1': "I can't listen to a customer and take notes at the same time", 'mq.2': "Franchisees print their own flyers and signs", 'mq.3': "Our sequence kept emailing offices through the New Year holidays", 'mq.4': "Tenants message us about meter readings and who fixes the tap", 'mq.5': "The partners have argued about a new logo for a year", 'mq.6': "The deploy log showed our database password to every contractor", 'mq.7': "Our task sheet for the client is always a week out of date", 'mq.8': "My covers come from the same templates as everyone else's", 'mq.9': "We sell instalment plans but don't know which schools need them", 'mq.10': "Tax rules change in January and our clients are already calling", 'mq.11': "We rebranded months ago and the old colours are still everywhere", 'mq.12': "Every year we argue whether trade shows pay off", 'mq.13': "We remember Valentine's Day on the 13th of February every year", 'mq.14': "Our chat bubble covered the “Order” button on phones", 'mq.15': "Our booking bot works until a patient wants to reschedule", 'mq.16': "Every time a story goes viral, the news site falls over" };
+  var MQ_EN = { 'mq.1': "I can't listen to a customer and take notes at the same time", 'mq.2': "Every new hire waits three days for a laptop and accounts", 'mq.3': "My covers come from the same templates as everyone else's", 'mq.4': "We send the same template to everyone and nobody answers", 'mq.5': "Hire a full-time accountant or keep the outsourcing firm", 'mq.6': "We rebranded months ago and the old colours are still everywhere", 'mq.7': "Our task sheet for the client is always a week out of date", 'mq.8': "Every year we argue whether trade shows pay off", 'mq.9': "We remember Valentine's Day on the 13th of February every year", 'mq.10': "Our chat bubble covered the “Order” button on phones", 'mq.11': "Patients don't turn up for appointments and doctors sit idle", 'mq.12': "Course certificates fail to generate for some students' names", 'mq.13': "We're creating a role nobody here has done before", 'mq.14': "Franchisees print their own flyers and signs", 'mq.15': "Our sequence kept emailing offices through the New Year holidays", 'mq.16': "Threats to sue get a template reply from whichever agent is free", 'mq.17': "The partners have argued about a new logo for a year", 'mq.18': "I merge freelancers' pull requests without really reading them" };
   /* cases:mq-en:end */
   Object.keys(MQ_EN).forEach(function (k) { EN[k] = MQ_EN[k]; });
   var ARIA = {
@@ -2402,7 +2402,8 @@
       .then(function (d) { cxIndex(d); CX.data[L] = d; return d; });
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9+#]+/g, ' ').trim(); }
-  var RU_END = /(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|ия|ие|ий|ый|ой|ая|яя|ое|ее|ые|ии|ов|ев|ей|ам|ям|ах|ях|ом|ем|ую|юю|а|я|о|е|ы|и|у|ю|ь)$/;
+  /* окончания существительных, прилагательных и глаголов: «отвечают», «отвечает» и «ответить» сходятся к одной основе */
+  var RU_END = /(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|ают|яют|уют|ают|ать|ять|ить|еть|уть|ешь|ет|ит|ют|ут|ат|ят|ла|ли|ло|ся|сь|ия|ие|ий|ый|ой|ая|яя|ое|ее|ые|ии|ов|ев|ей|ам|ям|ах|ях|ом|ем|ую|юю|а|я|о|е|ы|и|у|ю|ь)$/;
   function stem(w) {
     if (w.length <= 3) return w;
     var s = /[а-я]/.test(w) ? w.replace(RU_END, '') : w.replace(/(ing|ed|es|s)$/, '');
@@ -2415,15 +2416,22 @@
     d.cases.forEach(function (c) {
       c._t = ' ' + words(c[4]).join(' ') + ' '; c._g = ' ' + words((c[10] || []).join(' ')).join(' ') + ' ';
       c._p = ' ' + words(c[6]).join(' ') + ' '; c._w = ' ' + words(c[5]).join(' ') + ' '; c._r = ' ' + words(c[7].join(' ') + ' ' + c[8]).join(' ') + ' ';
+      c._a = c._t + c._g + c._p + c._w + c._r;
     });
     d.byId = {}; d.cases.forEach(function (c) { d.byId[c[0]] = c; });
   }
-  function score(c, qs) {
-    var s = 0, hit = 0;
-    qs.forEach(function (w) { var h = 0, p = ' ' + w;
+  /* вес слова — по редкости в базе: «КП» решает больше, чем «клиенты», которые есть почти в каждом кейсе */
+  function weights(d, qs) {
+    var N = d.cases.length, w = {};
+    qs.forEach(function (q) { if (w[q] != null) return; var df = 0, p = ' ' + q; d.cases.forEach(function (c) { if (c._a.indexOf(p) >= 0) df++; }); w[q] = Math.log(1 + N / (1 + df)); });
+    return w;
+  }
+  function score(c, qs, W) {
+    var s = 0, hit = 0, all = 0;
+    qs.forEach(function (w) { var h = 0, p = ' ' + w, k = W ? W[w] : 1; all += k;
       if (c._t.indexOf(p) >= 0) h += 4; if (c._g.indexOf(p) >= 0) h += 4; if (c._p.indexOf(p) >= 0) h += 2; if (c._w.indexOf(p) >= 0) h += 1.5; if (c._r.indexOf(p) >= 0) h += 0.7;
-      if (h) hit++; s += h; });
-    return hit ? s * (0.5 + hit / qs.length) : 0;
+      if (h) hit += k; s += h * k; });
+    return hit ? s * (0.4 + hit / all) : 0;
   }
   function cxCard(c, d) {
     var e = d.emp[c[1]], b = document.createElement('button');
@@ -2440,8 +2448,10 @@
     if (!qs.length && CX.site && CX.site.words.length) { qs = CX.site.words; soft = true; }
     list = d.cases.filter(function (c) { return (!CX.dept || d.emp[c[1]][3] === CX.dept) && (!CX.ind || c[2] === CX.ind); });
     if (qs.length) {
-      list = list.map(function (c, i) { return [score(c, qs), i, c]; }).filter(function (x) { return soft || x[0] > 0; })
-        .sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+      var W = weights(d, qs), sc = list.map(function (c, i) { return [score(c, qs, W), i, c]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+      /* слабые совпадения (меньше трети лучшего) не показываем — по сайту список только сортируется */
+      var top = sc.length ? sc[0][0] : 0;
+      list = sc.filter(function (x) { return soft || (x[0] > 0 && x[0] >= top * 0.34); }).map(function (x) { return x[2]; });
     } else if (!CX.dept && !CX.ind && d.top) list = d.top.map(function (id) { return d.byId[id]; }).filter(Boolean);
     $('#cx-n').textContent = qs.length || CX.dept || CX.ind ? P.found(list.length) : P.top;
     var box = $('#cx-list'); box.innerHTML = '';
