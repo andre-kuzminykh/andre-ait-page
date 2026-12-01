@@ -405,11 +405,11 @@ def test_every_stage_leads_into_the_product():
 
 def test_seat_price_formula():
     """FR-SITE157 (ред. 01.12, FR-SITE170). ИИ-плейбук — разово по прежней кривой: для одного $20, у пятерых $88, дальше к $10 за
-    сотрудника, суммы целые и круглые. ИИ ОС — в месяц по сетке тарифов владельца; от 251 — по запросу; консультант — от $50
+    сотрудника, суммы целые и круглые. ИИ ОС — в месяц по сетке тарифов владельца; от 251 — по запросу; консультант — от $59
     за воркфлоу (владелец 01.12)."""
     import math
     js = _calc_js()
-    assert "var MAXN = 251, RNG_MAX = 250, WORKFLOW = 50;" in js and "CONSULT" not in js
+    assert "var MAXN = 251, RNG_MAX = 250, WORKFLOW = 59;" in js and "CONSULT" not in js
     assert "function nice(x) { return x < 100 ? Math.round(x) : x < 1000 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10; }" in js
     assert "function seatPrice(n) { return nice(n * (20 - 10 / 3 * Math.log(n) / Math.LN10)); }" in js
 
@@ -516,7 +516,7 @@ def test_faq_topics_on_the_left_questions_on_the_right():
     faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene" id="start"')]
     assert re.findall(r'data-tab="(\w)"', faq) == list("gmsot")
     assert "Как связаны этапы?" in faq and "Зачем консультант, если есть плейбук?" in faq
-    assert "$20 за одного, $88 за пятерых" in faq and "от $50 за воркфлоу" in faq and "199–250 — $2 490" in faq
+    assert "$20 за одного, $88 за пятерых" in faq and "от $59 за воркфлоу" in faq and "199–250 — $2 490" in faq
     assert "Что такое private model?" in faq and "Как подбирается консультант?" in faq and "после собеседования" in faq
     assert re.findall(r'data-i18n="ft\.\w">([^<]+)<', faq) == ["Общее", "ИИ-диагностика", "ИИ-плейбук", "ИИ ОС", "ИИ-автоматизация"]
     assert "$100 — до 10 сотрудников" not in html and "За год — как за 10 месяцев" not in html

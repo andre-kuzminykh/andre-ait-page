@@ -1338,10 +1338,10 @@
      49–98 — $990, 99–148 — $1 490, 149–198 — $1 990, 199–250 — $2 490; от 251 — по запросу («полоска на 250 заканчивается, а написать можно
      сколько угодно — показываем нужный тариф»). ИИ-плейбук — разово S(n) по прежней кривой: n × (20 − (10/3)·log10 n), округление: до $100 —
      до доллара, до $1000 — до $5, дальше — до $10 (у 5 сотрудников — $88). ИИ-автоматизация — ИИ ОС в месяц, плейбук разово и консультант:
-     от WORKFLOW = $50 за воркфлоу (владелец 01.12: «от $50 за воркфлоу — это в прайсе консультант»); уровень консультанта — по сложности
+     от WORKFLOW = $59 за воркфлоу (владелец 01.12: «от $50 за воркфлоу — это в прайсе консультант», затем «от 59 $»); уровень консультанта — по сложности
      карты процессов (оценка сложности точек автоматизации в ИИ-плейбуке), опытнее — дороже. Без «≈ на сотрудника» (владелец 01.12).
      Та же сетка — на лендинге ИИ-стратегии (собирается из этого файла) */
-  var MAXN = 251, RNG_MAX = 250, WORKFLOW = 50;
+  var MAXN = 251, RNG_MAX = 250, WORKFLOW = 59;
   var OS_TIERS = [[1, 19], [5, 59], [9, 99], [18, 190], [28, 290], [48, 490], [98, 990], [148, 1490], [198, 1990], [250, 2490]];
   function nice(x) { return x < 100 ? Math.round(x) : x < 1000 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10; }
   function seatPrice(n) { return nice(n * (20 - 10 / 3 * Math.log(n) / Math.LN10)); }
@@ -1456,7 +1456,7 @@
     'fq.t1': "What does the AI consultant do?", 'fa.t1': "Sets up automation from the process map in your playbook: assembles AI employees in Neuronium, builds workplaces for your team and portals for your clients, trains people and checks the result.",
     'fq.t2': "Why a consultant if we have the playbook?", 'fa.t2': "Automation changes how people work. A consultant knows where a process must be simplified first and how to take the team through the change. You can do it yourself — with a consultant it’s faster and without the usual mistakes.",
     'fq.t3': "How is the consultant chosen?", 'fa.t3': "By the complexity of your map: the playbook rates every automation point. Simple processes — a junior consultant, processes across several systems — a middle one, AI agents with integrations and data — a senior one. Andre AI assigns consultant levels after an interview.",
-    'fq.t4': "How much is automation?", 'fa.t4': "AI OS and the playbook follow the calculator above; a consultant starts at $50 per workflow — one set-up process with its agents, rules and checks. The more complex the map, the more experienced the consultant and the higher the price; the exact sum is in your order before payment.",
+    'fq.t4': "How much is automation?", 'fa.t4': "AI OS and the playbook follow the calculator above; a consultant starts at $59 per workflow — one set-up process with its agents, rules and checks. The more complex the map, the more experienced the consultant and the higher the price; the exact sum is in your order before payment.",
     'fq.t5': "Can we go without a consultant?", 'fa.t5': "Yes: the playbook and AI OS are built so that you can set up the processes yourself.",
     's10.l1': '<span class="go">Scale</span> your business', 's10.l2': 'not your <span class="pv">headcount</span>', 's10.p': 'Start with the free AI assessment: 30 minutes, no calls', 's10.cta': 'Start <span class="pv">AI transformation</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
@@ -2388,7 +2388,7 @@
       row.classList.toggle('ask', !p); row.classList.toggle('from', !!(p && p.from)); row.setAttribute('data-from', P.from);
       roll($('.num', row), p ? big(p.now) : P.req, quiet);
       $('.per', row).textContent = !p ? '' : p.per === 'once' ? P.once : p.per === 'wf' ? P.wf : P.mo;
-      /* без «≈ на сотрудника» (владелец 01.12): у ИИ ОС — плейбук разово; у автоматизации (консультант от $50 за воркфлоу) — ИИ ОС в месяц
+      /* без «≈ на сотрудника» (владелец 01.12): у ИИ ОС — плейбук разово; у автоматизации (консультант от $59 за воркфлоу) — ИИ ОС в месяц
          и плейбук разово */
       var nx = !p || key === 'strategy' ? '' : key === 'transformation' ? P.addOs(money(p.p, L)) : P.addS(money(p.s, L)),
           em = p && key === 'transformation' ? P.addS(money(p.s, L)) : '';
