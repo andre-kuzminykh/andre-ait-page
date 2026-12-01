@@ -635,32 +635,51 @@ def _pbx():
 
 
 def test_playbook_turns_the_interview_into_as_is_and_to_be():
-    """FR-SITE167 (ред. 01.12, второй круг). «Tell how you work and get your personal AI Playbook» — заголовок в две строки и одна строка
-    под ним; «минималистично, без рамок»; «сначала озвучка, потом AS-IS, потом TO-BE — сначала одно, потом красиво переходит в другое и
-    потом в третье»; подпись снизу — три этапа без рамок; 10 процессов по 6 операций, которые сливаются в 3."""
+    """FR-SITE167 (ред. 01.12, третий круг). «Tell how you work and get your personal AI Playbook» — заголовок в две строки и одна строка
+    под ним («И получите персональный плейбук»); сначала озвучка, потом AS-IS, потом TO-BE; AS-IS и TO-BE «как было»: операции —
+    прямоугольники друг за другом, связи — серые кривые, потом прямоугольники складываются в три; без «‹ 01/10 ›»; подпись снизу —
+    три этапа без рамок; 10 процессов по 6 операций, которые складываются в 3; на телефоне анимация сверху, заголовок и кнопка — снизу."""
     html = _html()
     sec = html[html.index('<section class="slide" id="strategy"'):html.index('<section class="slide" id="neuronium"')]
     assert '<span class="l">Расскажите,</span><span class="l">как вы <span class="go">работаете</span></span></h2>' in sec
-    assert 'data-i18n="s4.p">и получите персональный ИИ-плейбук</p>' in sec and "Получить ИИ-плейбук" in sec
+    assert 'data-i18n="s4.p">И получите персональный плейбук</p>' in sec and "Получить ИИ-плейбук" in sec
     assert """'s4.h': '<span class="l">Tell how</span><span class="l">you <span class="go">work</span></span>'""" in html
-    assert "'s4.p': 'and get your personal AI Playbook'" in html
-    for part in ('id="pbx"', 'id="pbx-asis"', 'id="pbx-tobe"', 'class="pbx-wave"', 'class="pbx-cap"', 'id="pbx-prev"', 'id="pbx-next"'):
+    assert "'s4.p': 'And get your personal playbook'" in html
+    for part in ('id="pbx"', 'id="pbx-flow"', 'id="pbx-svg"', 'class="pbx-wave"', 'class="pbx-cap"', '<div class="inner split vis-top">'):
         assert part in sec, part
+    for gone in ('pbx-prev', 'pbx-next', 'pbx-nav', 'id="pbx-n"', 'pbx-asis', 'pbx-tobe', "prev: '", "next: '"):
+        assert gone not in html, gone
     assert re.findall(r'<li><span(?: data-i18n="pbx\.c1")?>([^<]+)</span><i></i></li>', sec) == ["Интервью", "AS-IS", "TO-BE"]
-    assert "pbx-tabs" not in html and "pbx-links" not in html and "pbx-op" not in html, "без рамок и карточек"
+    assert "pbx-tabs" not in html and "pbx-links" not in html and "pbx-op" not in html
     assert ".pbx { position: relative; width: min(100%, 32rem); margin: 0 auto; }" in html
-    assert ".pbx-asis.merge li { opacity: 0; transform: translateY(var(--dy, 0)) scale(0.96);" in html, "AS-IS сливается в TO-BE"
-    assert "function pbxPhase(k)" in html and "function pbxAim()" in html and "pbxLater(asis, 900)" in html and "pbxLater(tobe, 3200)" in html
+    # прямоугольники и связи «как было»: серый пунктир и серая линия за точкой у AS-IS, серая дорожка и цветная линия у TO-BE
+    assert ".pbx-b { position: absolute; left: 0; top: 0;" in html and "border: 1.5px solid rgba(255,255,255,0.3)" in html
+    assert "#pbx-svg .tr.as { stroke: rgba(255,255,255,0.3); stroke-width: 1.6; stroke-dasharray: 4 6; }" in html
+    assert "#pbx-svg .tr.tb { stroke: #5c5c64; stroke-width: 2.4; }" in html and "#pbx-svg .ln.as { stroke: #5c5c64; stroke-width: 2.4; }" in html
+    assert "#pbx-svg .ln.tb { stroke: url(#pbxG);" in html and ".pbx-b.wait { border-color: #ff8a33; background: #24140a; }" in html
+    assert ".pbx-b.as.fold { opacity: 0; transition: transform 0.85s" in html, "AS-IS складывается в TO-BE"
+    js = html[html.index("/* ---------- ИИ-плейбук: голос → AS-IS → TO-BE"):html.index("/* ---------- язык ---------- */")]
+    for fn in ("function pbxLayout()", "function pbxRun(ids, leg, wait, arrive)", "function pbxPhase(k)", "function pbxShow(i)", "function pbxPlay(i)"):
+        assert fn in js, fn
+    assert "pbxLater(asis, 900)" in js and "pbxLater(fold, dur)" in js and "pbxRun(['as0', 'as1', 'as2', 'as3', 'as4']" in js and "pbxRun(['tb0', 'tb1']" in js
+    assert "b.classList.add('fold'); b.style.transform = 'translate(' + q[0] + 'px,' + (q[1] + g[j].indexOf(i) * 4) + 'px)';" in js, "стопкой в свою операцию"
+    assert "$('#pbx-svg').innerHTML = ''; pbxLayout();" in js, "новый процесс не наследует связи прежнего"
+    assert "<span class=\"r\"><b>' + nn(i) + '</b>'" in js and "(a === z ? a : a + '–' + z)" in js, "номера: «01 · Ассистент» → «01–03 · ИИ-агент»"
+    # телефон: рисунок сверху, пара — по середине свободного места
+    assert ".vis-top > .vis { order: -1; margin-bottom: 1.5rem; }" in html
+    assert "if (sp.classList.contains('vis-top')) {" in html
     data = _pbx()
     assert [d["k"] for d in data] == ["admin", "hr", "sales", "support", "smm", "marketing", "analytics", "design", "dev", "eng"]
     for d in data:
         assert sorted(i for g in d["g"] for i in g) == list(range(6)), d["k"]
+        assert all(g == list(range(g[0], g[-1] + 1)) for g in d["g"]), ("группы — подряд идущие операции", d["k"])
         assert len(d["w"]) == 3 and set(d["w"]) <= {"ai", "h"} and "h" in d["w"] and "ai" in d["w"], d["k"]
         for lang in ("ru", "en"):
             L = d[lang]
             assert len(L["a"]) == 6 and all("|" in x for x in L["a"]), (d["k"], lang)
             assert len(L["t"]) == 3 and L["say"] and L["n"], (d["k"], lang)
-    assert "if ($('#pbx')) runPbx(id === 'strategy');" in html and "function pbxPlay(i)" in html
+            assert all("|" in x for x, w in zip(L["t"], d["w"]) if w == "h"), ("у операции человека — роль", d["k"], lang)
+    assert "if ($('#pbx')) runPbx(id === 'strategy');" in html
 
 
 def test_automation_replaces_implementation():
