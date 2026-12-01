@@ -404,47 +404,54 @@ def test_every_stage_leads_into_the_product():
 
 
 def test_seat_price_formula():
-    """FR-SITE157 (ред. 01.12, FR-SITE170). ИИ-плейбук — разово по прежней кривой: для одного $20, у пятерых $88, дальше к $10 за
-    сотрудника, суммы целые и круглые. ИИ ОС — в месяц по сетке тарифов владельца; от 251 — по запросу; консультант — от $59
-    за воркфлоу (владелец 01.12)."""
+    """FR-SITE157 (ред. 01.12, ответы владельца). ИИ ОС — «для Нейрония так же, как на Нейронии»: в месяц N × (20 − 10/3·log10 N), как
+    workforcePrice в nr-page (src/data/pricing.ts): для одного $20, у пятерых $88, дальше к $10 за человека, суммы целые и круглые;
+    Pro — до 10 человек, Team — до 100, больше 100 — по запросу; со своим ключом — $19. Консультант — от $59 за воркфлоу."""
     import math
     js = _calc_js()
-    assert "var MAXN = 251, RNG_MAX = 250, WORKFLOW = 59;" in js and "CONSULT" not in js
+    assert "var MAXN = 251, RNG_MAX = 250, WORKFLOW = 59, OS_MAX = 100;" in js and "CONSULT" not in js
     assert "function nice(x) { return x < 100 ? Math.round(x) : x < 1000 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10; }" in js
-    assert "function seatPrice(n) { return nice(n * (20 - 10 / 3 * Math.log(n) / Math.LN10)); }" in js
+    assert "function osPrice(n) { return n > OS_MAX ? null : nice(n * (20 - 10 / 3 * Math.log(n) / Math.LN10)); }" in js
 
     def nice(x):
         return math.floor(x + 0.5) if x < 100 else math.floor(x / 5 + 0.5) * 5 if x < 1000 else math.floor(x / 10 + 0.5) * 10
 
-    def seat(n):
+    def os_price(n):
         return nice(n * (20 - 10 / 3 * math.log10(n)))
-    assert [seat(n) for n in (1, 2, 5, 10, 50, 100, 250)] == [20, 38, 88, 165, 715, 1330, 3000]
+    # те же цифры, что в комментарии nr-page: 1 → $20 · 3 → $55 · 10 → $165 · 30 → $450 · 100 → $1,330
+    assert [os_price(n) for n in (1, 3, 5, 10, 30, 100)] == [20, 55, 88, 165, 450, 1330]
     prev = 0
-    for n in range(1, 251):
-        assert seat(n) >= prev, n
-        prev = seat(n)
+    for n in range(1, 101):
+        assert os_price(n) >= prev, n
+        prev = os_price(n)
     assert "if (n >= MAXN) return null;" in js
+    assert "if (key === 'platform') return P == null ? null : { now: P, per: 'mo', s: S, p: P };" in js
     assert "return { now: WORKFLOW, per: 'wf', s: S, p: P, from: true };" in js
+    assert "own: 'или $19/мес со своим ключом ИИ'" in js and "own: 'or $19/mo with your own AI key'" in js
+    assert "bxP: function (n) { return n <= 10 ? 'Pro — до 10 человек' : n <= OS_MAX ? 'Team — до 100 человек' : 'Enterprise — по запросу'; }" in js
 
 
 def test_ai_os_tiers():
-    """FR-SITE170. «Прайсы фиксированные»: 1 — $19, 2–5 — $59, 6–9 — $99, 10–18 — $190, 19–28 — $290, 29–48 — $490, 49–98 — $990,
-    99–148 — $1 490, 149–198 — $1 990, 199–250 — $2 490, 251+ — по запросу; полоска кончается на 250, число можно набрать любое."""
+    """FR-SITE170 (ред. 01.12). ИИ-плейбук — разово по сетке владельца: 1 — $19, 2–5 — $59, 6–9 — $99, 10–18 — $190, 19–28 — $290,
+    29–48 — $490, 49–98 — $990, 99–148 — $1 490, 149–198 — $1 990, 199–250 — $2 490, 251+ — по запросу; полоска кончается на 250,
+    число можно набрать любое."""
     js = _calc_js()
-    m = re.search(r"var OS_TIERS = (\[\[.*?\]\]);", js)
-    assert m, "сетка тарифов ИИ ОС"
+    m = re.search(r"var PB_TIERS = (\[\[.*?\]\]);", js)
+    assert m, "сетка ИИ-плейбука"
     tiers = json.loads(m.group(1))
     assert tiers == [[1, 19], [5, 59], [9, 99], [18, 190], [28, 290], [48, 490], [98, 990], [148, 1490], [198, 1990], [250, 2490]]
 
-    def os_price(n):
+    def pb_price(n):
         for top, price in tiers:
             if n <= top:
                 return price
         return None
     want = {1: 19, 2: 59, 5: 59, 6: 99, 9: 99, 10: 190, 18: 190, 19: 290, 28: 290, 29: 490, 48: 490, 49: 990, 98: 990, 99: 1490,
             148: 1490, 149: 1990, 198: 1990, 199: 2490, 250: 2490, 251: None}
-    assert {n: os_price(n) for n in want} == want
-    assert "function osPrice(n) { for (var i = 0; i < OS_TIERS.length; i++) if (n <= OS_TIERS[i][0]) return OS_TIERS[i][1]; return null; }" in js
+    assert {n: pb_price(n) for n in want} == want
+    assert "function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }" in js
+    assert "if (key === 'strategy') return { now: S, per: 'once', s: S, p: 0 };" in js and "var S = pbPrice(n), P = osPrice(n);" in js
+    assert "OS_TIERS" not in js and "seatPrice" not in js and "osTier" not in js
     assert "function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, v / 1000)))); }" in js
 
 
@@ -465,7 +472,8 @@ def test_pricing_controls_and_cards():
     for item in ("Карта текущих процессов", "Проектирование процессов с ИИ", "План ИИ-трансформации", "Файлы для сборки ИИ-агентов"):
         assert ">%s</span></li>" % item in sec, item
     assert '<p class="t-hl"><i class="fa-solid fa-gauge-high"></i><span data-i18n="i.s1">Бесплатная ИИ-диагностика</span></p>' in sec
-    assert '<p class="t-hl"><i class="fa-solid fa-shield-halved"></i><span data-i18n="safe">Private model — данные остаются вашими</span></p>' in sec
+    assert '<p class="t-hl"><i class="fa-solid fa-shield-halved"></i><span data-i18n="safe">Защищённая ИИ-модель</span></p>' in sec
+    assert "Private model" not in _html() and "'safe': 'Secure AI model'" in _html()
     assert sec.count('class="t-box"') == 3 and sec.count('data-i18n="s8.incl">Что входит:</p>') == 3
     assert sec.count('data-i18n="s8.first">Первый процесс — бесплатно</p>') == 3
     for pkg, cta in (("strategy", "Получить ИИ-плейбук"), ("platform", "Запустить ИИ ОС"), ("transformation", "Начать ИИ-автоматизацию")):
@@ -482,8 +490,9 @@ def test_every_card_has_its_own_button_and_team_box():
     (ИИ ОС включает плейбук, автоматизация — ИИ ОС и плейбук), можно взять только плейбук; плашка — команда и тариф ИИ ОС."""
     js = _calc_js()
     assert "a.setAttribute('href', p ? entryUrl(key, n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource(key)));" in js
-    assert "function osTier(n) {" in js and "bxP: function (a, b) { return 'тариф ' + (a === b ? a : a + '–' + b); }" in js
-    assert "(more ? P.onReq : key === 'strategy' ? P.bxS : key === 'platform' ? P.bxP(tr[0], tr[1]) : P.bxT)" in js
+    assert "(more ? P.onReq : key === 'strategy' ? P.bxS : key === 'platform' ? P.bxP(n) : P.bxT)" in js, "у ИИ ОС — план Нейрония"
+    assert "P.who(more ? 0 : n)" in js, "251+ — «сотрудников»"
+    assert "nx = p.p != null ? P.addOs(money(p.p, L)) : P.addOsReq;" in js, "у автоматизации больше 100 человек — ИИ ОС по запросу"
 
 
 def test_251_plus_is_on_request_and_opens_the_lead_form():
@@ -516,8 +525,9 @@ def test_faq_topics_on_the_left_questions_on_the_right():
     faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene" id="start"')]
     assert re.findall(r'data-tab="(\w)"', faq) == list("gmsot")
     assert "Как связаны этапы?" in faq and "Зачем консультант, если есть плейбук?" in faq
-    assert "$20 за одного, $88 за пятерых" in faq and "от $59 за воркфлоу" in faq and "199–250 — $2 490" in faq
-    assert "Что такое private model?" in faq and "Как подбирается консультант?" in faq and "после собеседования" in faq
+    assert "1 — $19, 2–5 — $59" in faq and "от $59 за воркфлоу" in faq and "199–250 — $2 490" in faq and "$88 за пятерых" not in faq
+    assert "как на neuronium.ai" in faq and "100 — $1 330" in faq and "со своим ключом ИИ-провайдера — $19 в месяц" in faq
+    assert "Что такое защищённая ИИ-модель?" in faq and "private model" not in faq and "Как подбирается консультант?" in faq and "после собеседования" in faq
     assert re.findall(r'data-i18n="ft\.\w">([^<]+)<', faq) == ["Общее", "ИИ-диагностика", "ИИ-плейбук", "ИИ ОС", "ИИ-автоматизация"]
     assert "$100 — до 10 сотрудников" not in html and "За год — как за 10 месяцев" not in html
 
