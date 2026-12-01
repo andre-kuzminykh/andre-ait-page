@@ -9,7 +9,7 @@
   assets/cases/ru.json, assets/cases/en.json —
     {"v": 1, "depts": [[id, название, значок]], "emp": {n: [символ, название, путь страницы на neuronium.ai, отдел]},
      "ind": {сфера: название}, "top": [id …], "cases": [[id, n, сфера, размер, заголовок, кто, проблема, [3 шага], итог, запрос, [теги]]]}
-  index.html — ленты кейсов между <!-- cases:mq:start --> и <!-- cases:mq:end -->, английские заголовки лент — между
+  index.html — карточки результатов на слайде «Кейсы» между <!-- cases:mq:start --> и <!-- cases:mq:end -->, английские заголовки лент — между
     /* cases:mq-en:start */ и /* cases:mq-en:end */.
 
 Запуск: python3 tools/build_cases.py [--src ../nr-page/src/data/content]
@@ -95,32 +95,28 @@ def top(feats, cases):
 
 
 def marquee(feats, cases):
-    """Три ленты по шесть карточек: по два кейса на отдел, у каждого свой ИИ-сотрудник; короткие заголовки — в две строки карточки."""
-    picks, seen_n = [], set()
-    for d in DEPTS:
-        got = 0
-        for c in sorted((c for c in cases if c['n'] in feats and feats[c['n']]['dept'] == d), key=lambda c: len(c['ru']['title'])):
-            if c['n'] in seen_n or len(c['ru']['title']) > 64 or len(c['en']['title']) > 64:
-                continue
-            picks.append(c); seen_n.add(c['n']); got += 1
-            if got == 2:
-                break
-    picks = picks[:18]
-    rows = [picks[0::3], picks[1::3], picks[2::3]]
-    cls = ['mq-row', 'mq-row rev', 'mq-row slow']
-    lines, en = [], []
-    k = 0
-    for r, row in enumerate(rows):
-        if not row:
+    """Карточки результатов на слайде «Кейсы» (владелец 01.12: «в карточках не проблемы, а что в итоге получилось; всё должно вмещаться»):
+    три кейса из подборки top — разные отделы, результат короткий (до 120 знаков по-русски и 130 по-английски), чтобы карточка читалась
+    целиком. В карточке — ИИ-сотрудник, результат и для кого. Английский — в MQ_EN (mq.N — результат, mq.eN — сотрудник, mq.wN — кто)."""
+    by = {c['id']: c for c in cases if c['n'] in feats}
+    picks, depts = [], set()
+    for cid in top(feats, cases):
+        c = by[cid]
+        d = feats[c['n']]['dept']
+        if d in depts or len(c['ru']['outcome']) > 120 or len(c['en']['outcome']) > 130:
             continue
-        lines.append('        <div class="%s"><div class="mq-track">' % cls[r])
-        for c in row:
-            k += 1
-            icon = DEPT_ICON[feats[c['n']]['dept']]
-            lines.append('          <a class="mc" href="#cases" data-case="%s"><span class="ic"><i class="fa-solid %s"></i></span><span data-i18n="mq.%d">%s</span></a>'
-                         % (c['id'], icon, k, html.escape(c['ru']['title'], quote=False)))
-            en.append("'mq.%d': %s" % (k, json.dumps(c['en']['title'], ensure_ascii=False)))
-        lines.append('        </div></div>')
+        picks.append(c); depts.add(d)
+        if len(picks) == 3:
+            break
+    lines, en = [], []
+    for k, c in enumerate(picks, 1):
+        f = feats[c['n']]
+        lines.append('          <a class="cs-card" href="#cases" data-case="%s"><span class="cs-tag"><i class="fa-solid %s"></i><span data-i18n="mq.e%d">%s</span></span>'
+                     '<b data-i18n="mq.%d">%s</b><span class="cs-who" data-i18n="mq.w%d">%s</span></a>'
+                     % (c['id'], DEPT_ICON[f['dept']], k, html.escape(f['ru']['name'], quote=False), k, html.escape(c['ru']['outcome'], quote=False),
+                        k, html.escape(c['ru']['who'], quote=False)))
+        en += ["'mq.e%d': %s" % (k, json.dumps(f['en']['name'], ensure_ascii=False)), "'mq.%d': %s" % (k, json.dumps(c['en']['outcome'], ensure_ascii=False)),
+               "'mq.w%d': %s" % (k, json.dumps(c['en']['who'], ensure_ascii=False))]
     return '\n' + '\n'.join(lines) + '\n', '\n  var MQ_EN = { ' + ', '.join(en) + ' };\n  '
 
 
@@ -156,7 +152,7 @@ def main():
         print('CASES OK — %d AI employees, %d cases' % (len(feats), len(cases)))
         return
     open(page, 'w', encoding='utf-8').write(new)
-    print('✓ %d AI employees, %d cases → assets/cases/{ru,en}.json, marquee in index.html' % (len(feats), len(cases)))
+    print('✓ %d AI employees, %d cases → assets/cases/{ru,en}.json, result cards in index.html' % (len(feats), len(cases)))
 
 
 if __name__ == '__main__':

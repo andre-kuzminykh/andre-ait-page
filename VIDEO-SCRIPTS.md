@@ -13,23 +13,23 @@
 
 ## 1. Главный ролик сайта — ~50 секунд
 
-Порядок фраз повторяет порядок экранов: диагностика → стратегия → платформа → внедрение → цены → начать.
+Порядок фраз повторяет порядок экранов (ред. 01.12): диагностика → ИИ-плейбук → ИИ ОС → ИИ-автоматизация → цены → начать.
 
 | # | Русский | English |
 |---|---|---|
 | 1 | Привет, я Андре AI — ИИ-консультант. | Hi, I’m Andre AI — an AI consultant. |
-| 2 | Я помогаю компаниям расти без роста штата. | I help companies grow without growing headcount. |
+| 2 | Я масштабирую бизнес без роста штата. | I scale businesses without growing headcount. |
 | 3 | Рутину забирают ИИ-агенты, а люди решают и проверяют. | AI agents take the routine; people decide and review. |
 | 4 | Начинаем с бесплатной ИИ-диагностики: тридцать минут, тридцать пять вопросов. | We start with a free AI assessment: thirty minutes, thirty-five questions. |
-| 5 | Вы видите, насколько ваш бизнес готов к ИИ. | You see how ready your business is for AI. |
+| 5 | Вы видите, готов ли ваш бизнес к ИИ-трансформации. | You see whether your business is ready for AI transformation. |
 | 6 | Потом вы просто рассказываете, как работаете, | Then you simply tell me how you work, |
-| 7 | а я собираю ИИ-стратегию: процессы «как есть» и «как будет», | and I build your AI strategy: your processes as they are and as they will be, |
-| 8 | ТЗ на каждого ИИ-агента и порядок внедрения. | a spec for every AI agent and the order to roll them out. |
-| 9 | Внедрить её можно самим — в коде или в любом инструменте. | You can implement it yourself — in code or any tool. |
-| 10 | Или запустить в Нейронии: ИИ-сотрудники ведут процессы, люди принимают решения. | Or launch it in Neuronium: AI employees run the processes, people make the decisions. |
-| 11 | Нужен человек рядом — сертифицированный консультант внедрит всё вместе с командой. | Want a person beside you? A certified consultant rolls it out with your team. |
+| 7 | и получаете персональный ИИ-плейбук: процессы «как есть» и «как будет» | and get your personal AI Playbook: your processes as they are and as they will be |
+| 8 | и файлы для сборки ИИ-агентов. | and files to build your AI agents. |
+| 9 | Собрать агентов можно самим — в ИИ ОС, как конструктор. | You can assemble the agents yourself — in AI OS, like a construction kit. |
+| 10 | Или позвать ИИ-консультанта: он настроит автоматизацию по вашей карте процессов. | Or bring in an AI consultant to set up automation from your process map. |
+| 11 | Так появляются новые рабочие места — для команды и для клиентов. | That’s how new workplaces appear — for your team and for your clients. |
 | 12 | Цены — на сайте, первый процесс — бесплатно. | Prices are on the site, and your first process is free. |
-| 13 | Начните с диагностики. Это бесплатно. | Start with the assessment. It’s free. |
+| 13 | Начните ИИ-трансформацию с бесплатной диагностики. | Start your AI transformation with the free assessment. |
 
 Что убрано по сравнению с нынешним роликом: «также известный как Датаист», личный ИИ-ассистент, обучение людей, медиа —
 на главной теперь только путь клиента. Это можно оставить для «Обо мне».
@@ -51,8 +51,8 @@
 | 7 | и покажу, какие шаги заберут ИИ-агенты, а где останется человек. | and show which steps AI agents take over and where a person stays. |
 | 8 | Дальше — план: что разрабатывать и в каком порядке. | Next comes the plan: what to build and in what order. |
 | 9 | На каждого агента — ТЗ: входы, выходы, системы и роль человека. | Every agent gets a spec: inputs, outputs, systems and the human’s role. |
-| 10 | С этим планом внедряйте сами — в Нейронии или в любом инструменте. | With that plan, implement it yourself — in Neuronium or any tool. |
-| 11 | Или позовите сертифицированного консультанта: он внедрит всё вместе с командой. | Or bring in a certified consultant to roll it out with your team. |
+| 10 | С этим планом настраивайте сами — в Нейронии или в любом инструменте. | With that plan, set it up yourself — in Neuronium or any tool. |
+| 11 | Или позовите ИИ-консультанта: он настроит автоматизацию по вашей карте. | Or bring in an AI consultant to set up automation from your map. |
 | 12 | Начните с бесплатной диагностики. | Start with the free assessment. |
 | 13 | Через тридцать минут вы будете знать, с чего начать. | In thirty minutes you’ll know where to start. |
 

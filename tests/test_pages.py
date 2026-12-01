@@ -63,17 +63,19 @@ def test_english_pages_are_in_english():
 
 def test_landing_is_an_ad_for_the_product():
     """Владелец: «реклама продукта Andre AI — как это работает»; «Рынок сегодня» и «Обучение» убрать, «обо мне не делаем»;
-    шаг 6 — ИИ-внедрение; дальше кейсы, цены — те же, что на главной, и «начать»."""
+    шаг 6 — ИИ-автоматизация (владелец 01.12: «не внедрение, а автоматизация»); дальше кейсы, цены — те же, что на главной, и «начать»;
+    последнего блока «Путь» нет."""
     for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):
         s = _read(rel)
-        assert _ids(rel) == ["hero", "maturity", "voice", "procmap", "strategy", "agents", "implementation", "cases", "pricing", "start", "path"], _ids(rel)
+        assert _ids(rel) == ["hero", "maturity", "voice", "procmap", "strategy", "agents", "automation", "cases", "pricing", "start"], _ids(rel)
         low = re.sub(r"<[^>]+>", " ", _body(rel)).lower()
-        for gone in ("ai playbook", "рынок сегодня", "the market today", "learning", "обучение команды", "about me", "обо мне"):
+        # «AI Playbook» с 01.12 — имя пакета в ценах (владелец: «по-английски будет AI Playbook»), поэтому из запретов убран
+        for gone in ("рынок сегодня", "the market today", "learning", "обучение команды", "about me", "обо мне"):
             assert not re.search(r"\b%s\b" % re.escape(gone), low), (rel, gone)
         assert re.findall(r'<span class="stepn">(\d\d)</span>', s) == ["01", "02", "03", "04", "05", "06"]
         assert "/assets/strategy_" in s, "свой ролик"
     home = _read("index.html")
-    for sid in ("cases", "pricing", "path"):
+    for sid in ("cases", "pricing"):
         a = re.search(r'<section class="slide[^"]*" id="%s".*?\n  </section>' % sid, home, re.S).group(0)
         b = re.search(r'<section class="slide[^"]*" id="%s".*?\n  </section>' % sid, _read("ai-strategy/ru/index.html"), re.S).group(0)
         assert a == b, sid + ": на лендинге — тот же блок, что на главной"
