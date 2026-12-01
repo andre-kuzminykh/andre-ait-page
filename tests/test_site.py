@@ -630,13 +630,22 @@ def _pbx():
 
 
 def test_playbook_turns_the_interview_into_as_is_and_to_be():
-    """FR-SITE167. «После диагностики — блок с интервью, совмещённый с AS-IS; AS-IS — не роли, а конкретный процесс; 10 процессов,
-    у всех по 6 операций, а потом мы их в три делаем»; голос и печатная машинка; «Tell how you work and get your personal AI Playbook»."""
+    """FR-SITE167 (ред. 01.12, второй круг). «Tell how you work and get your personal AI Playbook» — заголовок в две строки и одна строка
+    под ним; «минималистично, без рамок»; «сначала озвучка, потом AS-IS, потом TO-BE — сначала одно, потом красиво переходит в другое и
+    потом в третье»; подпись снизу — три этапа без рамок; 10 процессов по 6 операций, которые сливаются в 3."""
     html = _html()
     sec = html[html.index('<section class="slide" id="strategy"'):html.index('<section class="slide" id="neuronium"')]
-    assert 'id="pbx"' in sec and 'id="pbx-asis"' in sec and 'id="pbx-tobe"' in sec and 'id="pbx-links"' in sec and 'class="pbx-wave"' in sec
-    assert 'data-i18n="s4.k">ИИ-плейбук</span>' in sec and "персональный" in sec and "Получить ИИ-плейбук" in sec
-    assert "Tell how you <span class=\"go\">work</span>" in html and "get your personal</span><span class=\"l\"><span class=\"pv\">AI Playbook" in html
+    assert '<span class="l">Расскажите,</span><span class="l">как вы <span class="go">работаете</span></span></h2>' in sec
+    assert 'data-i18n="s4.p">и получите персональный ИИ-плейбук</p>' in sec and "Получить ИИ-плейбук" in sec
+    assert """'s4.h': '<span class="l">Tell how</span><span class="l">you <span class="go">work</span></span>'""" in html
+    assert "'s4.p': 'and get your personal AI Playbook'" in html
+    for part in ('id="pbx"', 'id="pbx-asis"', 'id="pbx-tobe"', 'class="pbx-wave"', 'class="pbx-cap"', 'id="pbx-prev"', 'id="pbx-next"'):
+        assert part in sec, part
+    assert re.findall(r'<li><span(?: data-i18n="pbx\.c1")?>([^<]+)</span><i></i></li>', sec) == ["Интервью", "AS-IS", "TO-BE"]
+    assert "pbx-tabs" not in html and "pbx-links" not in html and "pbx-op" not in html, "без рамок и карточек"
+    assert ".pbx { position: relative; width: min(100%, 32rem); margin: 0 auto; }" in html
+    assert ".pbx-asis.merge li { opacity: 0; transform: translateY(var(--dy, 0)) scale(0.96);" in html, "AS-IS сливается в TO-BE"
+    assert "function pbxPhase(k)" in html and "function pbxAim()" in html and "pbxLater(asis, 900)" in html and "pbxLater(tobe, 3200)" in html
     data = _pbx()
     assert [d["k"] for d in data] == ["admin", "hr", "sales", "support", "smm", "marketing", "analytics", "design", "dev", "eng"]
     for d in data:
