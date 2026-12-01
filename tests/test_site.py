@@ -22,10 +22,9 @@ FR-SITE149 — подгонка цены детерминированная: у 
 FR-SITE150…164 (владелец 30.11, озвучка) — главная без «Дорожной карты» и «Обучения», каждый экран ведёт в продукт
             (с вопросом «сначала …?»); размеры как на neuronium.ai; без неона; лента прогресса и конверт «Написать»
             как на neuronium.ai, сообщения — в Telegram и на почту; цены по числу сотрудников (стратегия разово,
-            платформа в месяц, внедрение — от ставки начинающего консультанта, по запросу — от 1000); финал «Масштабируйте
-            бизнес без роста штата» и путь на чёрном; поиск кейсов по задаче и по сайту; лендинг ИИ-стратегии и «Обо мне»
-            собираются из главной; лицо не обрезается на широких экранах.
-FR-SITE165 (владелец 01.12: «FAQ везде убрать») — ни экрана «Вопросы», ни пункта FAQ в меню, ни его стилей и скриптов.
+            платформа в месяц, внедрение — от ставки начинающего консультанта, по запросу — от 1000); FAQ — темы слева,
+            вопросы справа; финал «Масштабируйте бизнес без роста штата» и путь на чёрном; поиск кейсов по задаче и по
+            сайту; лендинг ИИ-стратегии и «Обо мне» собираются из главной; лицо не обрезается на широких экранах.
 """
 import os
 import re
@@ -60,7 +59,7 @@ def _attr(tag, name):
 # ── FR-SITE95: устройство главной ──────────────────────────────────────────
 
 SLIDES = ["hero", "maturity", "strategy", "neuronium", "implementation",
-          "cases", "pricing", "start", "path"]
+          "cases", "pricing", "faq", "start", "path"]
 
 
 
@@ -199,9 +198,9 @@ def test_phone_titles_and_animations_are_centred():
     пара «заголовок + анимация» — ровно по середине экрана под шапкой
     («тут не по середине, а к верху» — потолок по кружку снят)."""
     html = _html()
-    css = re.search(r"@container stage \(max-width:767px\) \{\n    \.split > :first-child, \.pr-h > div:first-child \{ text-align: center; \}(.*?)\n  \}", html, re.S)
+    css = re.search(r"@container stage \(max-width:767px\) \{\n    \.split > :first-child, \.pr-h > div:first-child, \.faq > \.st \{ text-align: center; \}(.*?)\n  \}", html, re.S)
     assert css, "правило центровки заголовков на телефоне"
-    assert ".split .kicker, .split .actions, .pr-h .kicker { justify-content: center; }" in css.group(1)
+    assert ".split .kicker, .split .actions, .pr-h .kicker, .faq .kicker { justify-content: center; }" in css.group(1)
     assert "bub = $('#bubble-probe'), bt = (bub ? rr(bub).top : lim) - 12" in html
     assert "sh = Math.floor((lim - t0 - bh) / 2)" in html, "ровно по середине экрана под шапкой"
     assert "bt - t0 - bh" not in html, "потолок «не ниже кружка» прижимал высокие рисунки к верху"
@@ -309,7 +308,7 @@ def _skip(msg):
 
 def _pricing():
     html = _html()
-    return html[html.index('<section class="slide" id="pricing"'):html.index('<section class="slide scene" id="start"')]
+    return html[html.index('<section class="slide" id="pricing"'):html.index('<section class="slide" id="faq"')]
 
 
 def _calc_js():
@@ -462,17 +461,16 @@ def test_price_fit_has_no_transitions_to_wait_for():
     assert "document.fonts.ready.then(function () { placeLang(); mobLayout(); buildPath(); fitPricing(); });" in html
 
 
-def test_no_faq_anywhere():
-    """FR-SITE165 (заменяет FR-SITE159). Владелец 01.12: «FAQ везде убрать» — ни экрана «Вопросы», ни пункта в меню, ни
-    стилей, переводов и скриптов вкладок; на страницах, собранных из главной, — тоже."""
-    for rel in ("index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html", "about/index.html", "about/ru/index.html"):
-        with open(os.path.join(_ROOT, rel), encoding="utf-8") as f:
-            s = f.read()
-        assert not re.search(r"faq|FAQ|'fq\.|'fa\.|\.qa\b|class=\"tabs", s), rel
+def test_faq_topics_on_the_left_questions_on_the_right():
+    """FR-SITE159. «Вопросы — справа, а не снизу; на мобилке — как всегда»; темы: общее, диагностика, стратегия, платформа,
+    внедрение; как этапы перетекают друг в друга; цены — по новой сетке."""
     html = _html()
-    nav = html[html.index("<!-- page:nav:start -->"):html.index("<!-- page:nav:end -->")]
-    assert re.findall(r'data-go="(\w+)"', nav) == ["maturity", "strategy", "neuronium", "implementation", "cases", "pricing"], nav
-    assert "$100 — до 10 сотрудников" not in html and "За год — как за 10 месяцев" not in html
+    assert ".frame > .inner.faq { max-width: var(--cw); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);" in html
+    assert ".faq .tabs { flex-direction: column;" in html
+    faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene" id="start"')]
+    assert re.findall(r'data-tab="(\w)"', faq) == list("gmsot")
+    assert "Как связаны этапы?" in faq and "Зачем консультант, если есть стратегия?" in faq
+    assert "$20 за одного сотрудника" in faq and "от $857 в месяц" in faq
     assert "$100 — до 10 сотрудников" not in html and "За год — как за 10 месяцев" not in html
 
 

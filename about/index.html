@@ -147,7 +147,7 @@
   body { color: var(--tx); font-family: var(--fd); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
   ::selection { background: var(--p); color: #fff; }
   /* моноширинный — только служебный слой: подписи, номера, кнопки, навигация */
-  .kicker, .meta, .btn, .link, .lang, .nav a, .menu nav a, .sizes, .t-inc, .t-badge, .t-pr small, .orbit .mlab, .orbit .ctr small,
+  .kicker, .meta, .btn, .link, .lang, .nav a, .menu nav a, .sizes, .tabs button, .t-inc, .t-badge, .t-pr small, .orbit .mlab, .orbit .ctr small,
   .speaker, .hs, .tip, .mission, .legal, .flinks, .news label, .mc b, .os-n b, .os-core b, .hint, #flow .lab { font-family: var(--fm); }
   *:focus-visible { outline: 2px solid var(--p); outline-offset: 3px; border-radius: 6px; }
   a { color: inherit; text-decoration: none; }
@@ -407,11 +407,12 @@
   /* телефон: заголовки — по центру ширины, как на первом и последнем экране (владелец: «по середине пусть тайтлы и анимации будут
      всё же на мобиле»); по высоте пару «заголовок + анимация» ставит mobLayout() — по середине свободного места */
   @container stage (max-width:767px) {
-    .split > :first-child, .pr-h > div:first-child { text-align: center; }
-    .split .kicker, .split .actions, .pr-h .kicker { justify-content: center; }
+    .split > :first-child, .pr-h > div:first-child, .faq > .st { text-align: center; }
+    .split .kicker, .split .actions, .pr-h .kicker, .faq .kicker { justify-content: center; }
     .pr-h { justify-content: center; } .pr-h > div:first-child { width: 100%; } 
     /* «Кейсы»: обёртка заголовка — flex, её блок ужимался по тексту и стоял слева («тайтл влево уехал») */
     .cases-h { justify-content: center; } .cases-h > div { width: 100%; }
+    .faq .tabs { margin-left: auto; margin-right: auto; }
   }
 
   /* телефон: у заголовка одинаковые отступы сверху (надзаголовок) и снизу (ссылка) */
@@ -685,6 +686,28 @@
 
     .tier .t-go { min-height: 44px; }
   }
+  /* ===== 9. вопросы ===== */
+  .faq { max-width: 50rem; }
+  @container stage (max-width:1023px) { .frame > .inner.faq { max-width: 40rem; } }
+  .tabs { display: flex; gap: 0.25rem; width: max-content; max-width: 100%; margin: clamp(1rem, 2.6cqh, 1.6rem) 0 clamp(0.6rem, 1.6cqh, 1rem); padding: 0.3rem; border: 1px solid var(--line2); border-radius: 999px; }
+  .tabs button { flex-shrink: 0; background: none; border: 0; border-radius: 999px; padding: 0.6rem 1.05rem; cursor: pointer; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx3); transition: color 0.25s, background 0.25s; }
+  .tabs button:hover { color: #fff; }
+  .tabs button[aria-selected="true"] { color: #fff; background: rgba(255,255,255,0.1); }
+  .tabs .tsh { display: none; }
+  /* телефон: темы — в одну строку целиком, короткие названия */
+  @container stage (max-width:599px) { .tabs { width: 100%; max-width: none; flex-wrap: nowrap; justify-content: space-between; padding: 0.22rem; gap: 0.1rem; }
+    .tabs .tl { display: none; } .tabs .tsh { display: inline; }
+    .tabs button { white-space: nowrap; padding: 0.45rem 0.42rem; font-size: 10px; letter-spacing: 0; } }
+  .qa.show { animation: qaIn 0.45s cubic-bezier(0.22,1,0.36,1); }
+  @keyframes qaIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .qa details > .link { margin: -0.4rem 0 1.1rem; }
+  .qa { border-top: 1px solid var(--line); }
+  .qa details { border-bottom: 1px solid var(--line); }
+  .qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; padding: clamp(0.9rem, 2.2cqh, 1.25rem) 0; font-size: clamp(15px, 1.25cqw, 18px); font-weight: 600; color: #fff; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary i { color: var(--tx3); font-size: 12px; transition: transform 0.3s, color 0.3s; flex-shrink: 0; }
+  .qa details[open] summary i { transform: rotate(45deg); color: var(--p2); }
+  .qa details p { margin: 0 0 1.1rem; font-size: 15px; color: var(--tx2); line-height: 1.65; max-width: 44rem; }
 
   /* подвал: миссия, соцсети, рассылка и имя — посередине, ссылки и копирайт — в самом низу */
 
@@ -799,6 +822,23 @@
   .t-inc li { display: flex; align-items: center; gap: 0.8rem; padding: 0.28rem 0; font: 600 13.5px var(--fm); color: #fff; }
   .t-inc li i { width: 1.1rem; text-align: center; color: var(--p2); font-size: 13px; }
   .hot .t-inc li i { color: var(--o2); }
+
+  /* ===== вопросы: темы слева, вопросы справа ===== */
+  @container stage (min-width:1024px) {
+    .frame > .inner.faq { max-width: var(--cw); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4cqw; align-items: start;
+      padding-right: calc(var(--bs) + var(--bm) + 14px - var(--gut)); }
+    .faq .tabs { flex-direction: column; align-items: stretch; width: 100%; max-width: 20rem; padding: 0; border: 0; border-radius: 0; gap: 0.15rem; margin-top: clamp(1.2rem, 3cqh, 2rem); }
+    .faq .tabs button { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.8rem 1rem; border-radius: 14px; text-align: left; font-size: 12px; }
+    .faq .tabs button[aria-selected="true"] { background: rgba(255,255,255,0.07); box-shadow: inset 2px 0 0 var(--o2); }
+    .faq .tabs button i { width: 1.1rem; text-align: center; color: var(--p2); }
+    .faq .fq-r { padding-top: 0.3rem; }
+  }
+  @container stage (max-width:1023px) {
+    .faq .tabs { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+    .faq .tabs::-webkit-scrollbar { display: none; }
+    .faq .tabs button { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
+    .faq .tabs button i { display: none; }
+  }
 
   /* ===== последний блок: путь на чёрном ===== */
   #path { background: #000; }
@@ -1127,7 +1167,7 @@
     hero: { label: { ru: 'Знакомство', en: 'Intro' } }, maturity: { label: { ru: 'ИИ-диагностика', en: 'AI assessment' } },
     strategy: { label: { ru: 'ИИ-стратегия', en: 'AI strategy' } }, neuronium: { label: { ru: 'ИИ-платформа', en: 'AI platform' } },
     implementation: { label: { ru: 'ИИ-внедрение', en: 'AI implementation' } }, cases: { label: { ru: 'Кейсы', en: 'Cases' } },
-    pricing: { label: { ru: 'Цены', en: 'Pricing' } }, start: { label: { ru: 'Старт', en: 'Start' } },
+    pricing: { label: { ru: 'Цены', en: 'Pricing' } }, faq: { label: { ru: 'Вопросы', en: 'FAQ' } }, start: { label: { ru: 'Старт', en: 'Start' } },
     path: { label: { ru: 'Путь', en: 'Path' } }
   };
   var CUES = {
@@ -1192,7 +1232,7 @@
   var MONTHS = { ru: ['1 месяц', '3 месяца', '3+ месяца'], en: ['1 month', '3 months', '3+ months'] };
 
   var EN = {
-    'nav.maturity': 'Assessment', 'nav.strategy': 'Strategy', 'nav.neuronium': 'Platform', 'nav.implementation': 'Implementation', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing',
+    'nav.maturity': 'Assessment', 'nav.strategy': 'Strategy', 'nav.neuronium': 'Platform', 'nav.implementation': 'Implementation', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
     'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI Consultant',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of Your <span class="go">Business</span>', 'hero.sub': 'I help companies move into the new AI economy',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.about': 'About me', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
@@ -1217,6 +1257,34 @@
     'i.t1': 'Everything in AI Platform', 'i.t2': 'A certified consultant', 'i.t3': 'Launched with your team',
     'n.t': 'Consultant at a junior rate; more experienced ones cost more.',
     's8.c.strategy': 'Get your AI strategy', 's8.c.platform': 'Launch the AI platform', 's8.c.transformation': 'Start AI implementation',
+    's9.h': '<span class="l">From <span class="pv">assessment</span></span><span class="l">to <span class="go">implementation</span></span>',
+    'ft.g': 'General', 'ft.m': 'AI Assessment', 'ft.s': 'AI Strategy', 'ft.o': 'AI Platform', 'ft.t': 'AI Implementation',
+    'fq.g1': 'What is AI transformation?', 'fa.g1': 'Rebuilding how your company works: AI agents handle the routine while people set goals, review and decide. The business grows without growing headcount.',
+    'fq.g2': 'Where do I start?', 'fa.g2': 'With the free AI assessment: 35 questions, about 30 minutes. You see your AI maturity level and first steps.',
+    'fq.g3': 'How do the steps connect?', 'fa.g3': 'The assessment shows where you are. The strategy is built on it: processes and AI agents. The strategy is deployed in Neuronium, and a consultant launches it with your team.',
+    'fq.g4': 'How long does it take?', 'fa.g4': 'The assessment takes 30 minutes, the strategy from a few days to two weeks. The first processes in Neuronium run in month one.',
+    'fq.g5': 'Will AI replace my team?', 'fa.g5': 'The goal is to scale the business without growing headcount: people move from routine to decisions, clients and quality control.',
+    'fq.g6': 'What about data security?', 'fa.g6': 'Your data stays yours: agents get access only to the systems they need and follow the rules and checks you approve.',
+    'fq.m1': 'What is the AI assessment?', 'fa.m1': 'An online test of 35 questions about how your business works: strategy, people, data, infrastructure, processes.',
+    'fq.m2': 'How much and how long?', 'fa.m2': 'Free, about 30 minutes, no calls.',
+    'fq.m3': 'What do I get at the end?', 'fa.m3': 'Your AI maturity level from Starter to AI-Native, a profile across 7 dimensions and first recommendations.',
+    'fq.m4': 'Do I need technical knowledge?', 'fa.m4': 'No: the questions are about business, not technology — any manager can answer them.',
+    'fq.m5': 'What comes after the assessment?', 'fa.m5': 'The AI strategy: your results become a process map and a rollout plan.',
+    'fq.s1': 'What’s in the AI strategy?', 'fa.s1': 'Your processes as-is and to-be: what AI agents do, where people decide, a spec for every agent and the order to roll them out.',
+    'fq.s2': 'How is it built?', 'fa.s2': 'You describe out loud how you work. The AI consultant breaks it into processes and finds what can be automated, and I review the result.',
+    'fq.s3': 'How much is the strategy?', 'fa.s3': 'A one-time payment: $20 for one employee, and the bigger the company, the closer it gets to $10 per employee. Your first process is free.',
+    'fq.s4': 'Can we implement it ourselves?', 'fa.s4': 'Yes. The strategy is a ready instruction for building AI agents: implement it in code or in any tool.',
+    'fq.s5': 'How long does it take?', 'fa.s5': 'From a few days to two weeks, depending on the number of processes.',
+    'fq.o1': 'What is Neuronium?', 'fa.o1': 'An AI operating system for business: company knowledge, skills, AI processes and agents in one place.',
+    'fq.o2': 'How does the strategy get into the platform?', 'fa.o2': 'The strategy is deployed in Neuronium: every process gets its AI employees, and people step in where a decision is needed.',
+    'fq.o3': 'How much is the platform?', 'fa.o3': 'A monthly subscription by headcount: $20 for one employee, closer to $10 per employee for large companies. The strategy is a separate one-time payment.',
+    'fq.o4': 'Do I need an IT team?', 'fa.o4': 'No: the platform is ready, and the processes are set up from your strategy.',
+    'fq.o5': 'Which tools connect?', 'fa.o5': 'Email, calendar, Google Drive, Telegram, WhatsApp, Slack and your other company systems.',
+    'fq.t1': 'What does the consultant do?', 'fa.t1': 'Launches the processes from your strategy in Neuronium together with your team: sets up the agents, teaches people to work with them and checks the result.',
+    'fq.t2': 'Why a consultant if we have the strategy?', 'fa.t2': 'Implementation changes how people work. A consultant knows where a process must be simplified first and how to take the team through the change. You can do it alone; with a consultant it is faster and avoids the usual mistakes.',
+    'fq.t3': 'How much is implementation?', 'fa.t3': 'The platform and strategy follow the calculator above; a consultant starts at $857 a month at a junior rate (12 hours of work). Experienced consultants cost more; the exact amount is in the order before you pay.',
+    'fq.t4': 'How do I choose a consultant?', 'fa.t4': 'In the Andre AI partner catalog: certified consultants with their industries, reviews and rates.',
+    'fq.t5': 'Can we go without a consultant?', 'fa.t5': 'Yes: the strategy and the platform are built so that you can launch the processes yourself.',
     's10.l1': '<span class="go">Scale</span> your business', 's10.l2': 'not your <span class="pv">headcount</span>', 's10.p': 'Start with the free AI assessment: 30 minutes, no calls',
     'pt.k': 'Your path to an AI company', 'pt.1': 'AI Assessment', 'pt.1s': 'Free · 30 minutes', 'pt.2': 'AI Strategy', 'pt.2s': 'One-time · from $20',
     'pt.3': 'AI Platform', 'pt.3s': 'Neuronium · from $20 a month', 'pt.4': 'AI Implementation', 'pt.4s': 'With a consultant',
@@ -1231,11 +1299,11 @@
   /* cases:mq-en:end */
   Object.keys(MQ_EN).forEach(function (k) { EN[k] = MQ_EN[k]; });
   var ARIA = {
-    ru: { send: 'Отправить', write: 'Написать Андрею', path: 'Ваш путь', sound: 'Включить звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть',
+    ru: { send: 'Отправить', write: 'Написать Андрею', topics: 'Темы', path: 'Ваш путь', sound: 'Включить звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть',
           hero: 'ИИ-трансформация бизнеса', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет',
           os: 'ИИ-мозг: запрос бежит по связям и превращается в план, данные, ТЗ, макет, код и релиз', start: 'Масштабируйте бизнес без роста штата',
           emp: 'Сотрудников', empn: 'Сотрудников, числом', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', depts: 'Отделы', social: 'Соцсети' },
-    en: { send: 'Send', write: 'Message Andre', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
+    en: { send: 'Send', write: 'Message Andre', topics: 'Topics', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
           hero: 'AI transformation for business', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be',
           os: 'AI brain: a request runs along the connections and turns into a plan, data, specs, a mockup, code and a release', start: 'Scale your business without growing headcount',
           emp: 'Employees', empn: 'Employees, as a number', csearch: 'Search cases', find: 'Search', cases: 'Cases', depts: 'Departments', social: 'Social media' }
@@ -2153,6 +2221,34 @@
   function done(gen) { if (gen !== state.leadGen || !state.leadOpen) return; $('#lead-form-step').hidden = true; $('#lead-done').hidden = false; }
   ov.addEventListener('click', function (e) { if (e.target === ov) closeLead(); });
 
+
+  /* ---------- вопросы: вкладки тем ---------- */
+  var tabs = $$('#faq-tabs [data-tab]');
+  function setTab(k, focus) {
+    tabs.forEach(function (b) { var on = b.getAttribute('data-tab') === k; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus();
+      /* ряд тем на телефоне листается — выбранная тема всегда в кадре */
+      if (on) { var row = b.parentNode; if (row.scrollWidth > row.clientWidth + 2) { var br = rr(b), wr = rr(row); row.scrollLeft += br.left - wr.left - (wr.width - br.width) / 2; } } });
+    $$('.qa[data-panel]').forEach(function (p) { var on = p.getAttribute('data-panel') === k; p.hidden = !on; p.classList.remove('show'); if (on) { void p.offsetWidth; p.classList.add('show'); } });
+  }
+  if ($('#faq-tabs')) $('#faq-tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) setTab(b.getAttribute('data-tab')); });
+  if ($('#faq-tabs')) $('#faq-tabs').addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); setTab(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].getAttribute('data-tab'), true); }
+  });
+
+  /* блок FAQ стоит по центру в закрытом виде; раскрытый ответ растёт только вниз — заголовок и темы не прыгают */
+  function pinFaq() {
+    var f = $('#faq .inner'), fr = f && f.parentNode; if (!f || !fr.clientHeight) return;
+    var cs = getComputedStyle(fr), av = fr.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), h = f.offsetHeight;
+    $$('details', f).forEach(function (d) { if (d.open) { var sm = d.querySelector('summary'); h -= d.offsetHeight - sm.offsetHeight - 1; } });
+    /* телефон: блок прижат к верху — внизу справа кружок, вопросы не должны уходить под него */
+    var mt = (SW() < 768 ? 0 : Math.max(0, Math.min(Math.round((av - h) / 2), Math.round(av * 0.12)))) + 'px'; if (f.style.marginTop !== mt) f.style.marginTop = mt; f.style.marginBottom = 'auto';
+  }
+  if (window.ResizeObserver && $('#faq .inner')) { var faqRO = new ResizeObserver(function () { pinFaq(); }); faqRO.observe($('#faq .inner')); faqRO.observe($('#faq .frame')); }
+  window.addEventListener('resize', pinFaq); pinFaq();
+  $$('.qa').forEach(function (qa) { qa.addEventListener('toggle', function (e) { var d = e.target; if (!d.open) return; $$('details', qa).forEach(function (o) { if (o !== d) o.open = false; }); }, true); });
+
+  $$('[data-faq]').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-faq'); go(ORDER.indexOf('faq')); setTab(k); var d = $('#faq-' + k + ' details'); if (d) d.open = true; }); });
 
   /* ---------- последний блок: путь как меню (владелец 30.11) ---------- */
   /* линия идёт через этапы — на компьютере слева направо, на телефоне сверху вниз; у этапа расходится на две дуги и обводит его круг; этап
