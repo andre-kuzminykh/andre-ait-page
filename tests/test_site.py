@@ -597,10 +597,12 @@ def test_compound_words_use_a_glyph_the_font_has():
         assert re.search(r'class="[^"]*\bnw\b[^"]*">' + word, html), word
 
 
-def test_about_link_follows_the_language():
+def test_links_follow_the_language():
+    """Ссылки переставляются вместе с языком; «Обо мне» на главной больше нет (FR-SITE174)."""
     html = _html()
-    about = _tag(html, 'data-href-en="https://andre.technology/about/"')
-    assert about and _attr(about, "data-href-ru") == "https://andre.technology/about/ru/"
+    diag = _tag(html, 'data-href-en="https://maturity.andre.technology/"')
+    assert diag and _attr(diag, "data-href-ru") == "https://maturity.andre.technology/?lang=ru"
+    assert 'data-href-en="https://andre.technology/about/"' not in html
     assert "$$('[data-href-ru]')" in html, "ссылки переставляются вместе с языком"
 
 
@@ -701,7 +703,7 @@ def test_case_cards_show_results_not_problems():
     html = _html()
     sec = html[html.index('<section class="slide" id="cases"'):html.index('<section class="slide" id="pricing"')]
     assert "mq-track" not in sec and sec.count('class="cs-card') == 4
-    assert '<a class="cs-card real" href="/about/ru/#cv-sber" data-href-ru="/about/ru/#cv-sber" data-href-en="/about/#cv-sber">' in sec
+    assert '<div class="cs-card real">' in sec and 'href="/about/' not in sec, "реальная история — без ссылки на «Обо мне» (владелец 01.12)"
     assert "Реальная история · Сбербанк" in sec and "₽3 млрд" in sec
     cards = re.findall(r'data-case="([^"]+)".*?<b data-i18n="mq\.(\d)">([^<]+)</b>', sec)
     d = json.loads(_read("assets/cases/ru.json"))
@@ -736,3 +738,17 @@ if __name__ == "__main__":
             print("ok  ", name)
             n += 1
     print("\nВсе тесты сайта пройдены:", n, "(пропущено: %d)" % skipped if skipped else "")
+
+
+def test_header_sound_icon_and_no_about_links():
+    """FR-SITE174 (владелец 01.12): «на мобиле сначала меню, а потом кнопка бесплатной оценки наверху»; «микрофон — круг на фоне убери,
+    просто иконка»; «About me и другие подобные ссылки убирай»."""
+    html = _html()
+    hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
+    assert hdr.index('class="lang"') < hdr.index('id="burger"') < hdr.index('class="btn cta"'), "меню — перед кнопкой диагностики"
+    assert "b = rr(bg && getComputedStyle(bg).display !== 'none' ? bg : cta);" in html, "EN | RU — посередине между логотипом и меню"
+    snd = html[html.index("  .snd { position: relative;"):html.index("  .speaker .role {")]
+    assert "border: 0; background: none;" in snd and "border-radius" not in snd and "sndPulse" not in html, "звук — просто значок"
+    deck = html[html.index('<main class="deck" id="deck">'):html.index('</main>')]
+    assert "hero.about" not in html and "Обо мне</a>" not in deck and "About me" not in html
+    assert "/about/" not in deck.replace("без ссылки на «Обо мне»", ""), "на главной нет ссылок на «Обо мне»"

@@ -407,14 +407,11 @@
   @container stage (max-width:1023px) and (orientation: landscape) { .speaker { left: 26cqw; top: auto; bottom: 7%; transform: translateX(-50%); } }
   .speaker { padding-right: 1.1rem !important; }
   .speaker b { font-size: 13px; } .speaker .sep { color: rgba(255,255,255,0.3); font-size: 13px; }
-  /* звук — слева в плашке (владелец 30.11: «микрофон слева — что там действительно можно громкость включить»): спокойная кнопка без
-     фиолетовой подложки; пока звук выключен — тихо пульсирует кольцо, приглашая нажать */
-  .snd { position: relative; flex: 0 0 auto; width: 2.5rem; height: 2.5rem; margin: -1px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 50%;
-    cursor: pointer; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.07); color: #fff; font-size: 13px; transition: background 0.2s, border-color 0.2s; }
-  .snd:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.36); }
-  .snd::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.55); animation: sndPulse 2.4s ease-out infinite; pointer-events: none; }
-  .snd.live::after { display: none; }
-  @keyframes sndPulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.55); opacity: 0; } }
+  /* звук — слева в плашке (владелец 30.11: «микрофон слева — что там действительно можно громкость включить»); владелец 01.12:
+     «круг на фоне убери — просто иконка»: без подложки, рамки и кольца, место для нажатия прежнее */
+  .snd { position: relative; flex: 0 0 auto; width: 2.5rem; height: 2.5rem; margin: -1px; display: inline-flex; align-items: center; justify-content: center; padding: 0;
+    cursor: pointer; border: 0; background: none; color: #fff; font-size: 14px; transition: color 0.2s; }
+  @media (hover:hover) { .snd:hover { color: var(--p2); } }
   .speaker .role { font-size: 12px; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.08em; }
 
   @keyframes soundWaveIn { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(1); opacity: 0; } }
@@ -925,6 +922,8 @@
   .cs-who { font-size: 11.5px; line-height: 1.45; color: var(--tx3); }
   .cs-card.real { border-color: rgba(249,115,22,0.5); background: linear-gradient(140deg, rgba(249,115,22,0.15), rgba(249,115,22,0.02)); }
   .cs-card.real .cs-tag { color: var(--o2); }
+  .cs-card.real { padding-right: 1.05rem; } .cs-card.real::after { display: none; }
+  @media (hover:hover) { .cs-card.real:hover { border-color: rgba(249,115,22,0.5); transform: none; } }
   @container stage (max-width:767px) {
     .cs-list { gap: 0.45rem; }
     .cs-card { padding: 0.7rem 2rem 0.75rem 0.85rem; gap: 0.3rem; border-radius: 15px; }
@@ -1151,8 +1150,9 @@
   </nav>
   <div class="hdr-r">
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" onclick="location.href='/ai-strategy/'+location.hash">EN</button><span aria-hidden="true">|</span><button type="button" data-lang="ru" onclick="location.href='/ai-strategy/ru/'+location.hash">RU</button></div>
-    <a class="btn cta" href="https://maturity.andre.technology/" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="cta.diag">Free <span class="pv">AI Assessment</span></span><i class="fa-solid fa-arrow-right cta-long"></i></a>
+    <!-- владелец 01.12: «на мобиле сначала меню, а потом кнопка бесплатной оценки» -->
     <button class="burger" type="button" id="burger" aria-label="Menu" data-i18n-aria="menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <a class="btn cta" href="https://maturity.andre.technology/" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="cta.diag">Free <span class="pv">AI Assessment</span></span><i class="fa-solid fa-arrow-right cta-long"></i></a>
   </div>
 </header>
 
@@ -1350,8 +1350,8 @@
       </div>
       <div class="vis vis-fill vis-mid cases-vis st d1">
         <div class="cs-list">
-          <!-- реальная история с именем (владелец 01.12, отзыв «это сценарии, а не результаты клиентов»): Сбербанк — из CV, /about/ -->
-          <a class="cs-card real" href="/about/#cv-sber" data-href-ru="/about/ru/#cv-sber" data-href-en="/about/#cv-sber"><span class="cs-tag"><i class="fa-solid fa-building-columns"></i><span data-i18n="cs.real">Real story · Sber</span></span><b data-i18n="cs.realt">₽3B economic impact: AI in strategic management, HR and thousands of business processes</b><span class="cs-who" data-i18n="cs.realw">Andre — Director of data and AI at Sber</span></a>
+          <!-- реальная история с именем (владелец 01.12, отзыв «это сценарии, а не результаты клиентов»): Сбербанк — из CV; без ссылки на «Обо мне» -->
+          <div class="cs-card real"><span class="cs-tag"><i class="fa-solid fa-building-columns"></i><span data-i18n="cs.real">Real story · Sber</span></span><b data-i18n="cs.realt">₽3B economic impact: AI in strategic management, HR and thousands of business processes</b><span class="cs-who" data-i18n="cs.realw">Andre — Director of data and AI at Sber</span></div>
 <!-- cases:mq:start -->
           <a class="cs-card" href="#cases" data-case="km-security-questions-on-demo-calls"><span class="cs-tag"><i class="fa-solid fa-sitemap"></i><span data-i18n="mq.e1">Knowledge Management</span></span><b data-i18n="mq.1">The manager answers the IT team on the same call, and the deal moves on to the contract instead of waiting for a follow-up email.</b><span class="cs-who" data-i18n="mq.w1">Sales manager at a 40-person B2B software company</span></a>
           <a class="cs-card" href="#cases" data-case="cg-coffee-shops-seasonal-menu-posters"><span class="cs-tag"><i class="fa-solid fa-pen-nib"></i><span data-i18n="mq.e2">Creative Generation</span></span><b data-i18n="mq.2">The owner picks a look in the morning, and every counter and the Telegram channel show the same autumn menu by the weekend.</b><span class="cs-who" data-i18n="mq.w2">Owner of a coffee chain with three locations</span></a>
@@ -1583,7 +1583,7 @@
     'nav.maturity': 'Assessment', 'nav.strategy': 'AI Playbook', 'nav.neuronium': 'AI OS', 'nav.automation': 'Automation', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
     'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI Consultant',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of Your <span class="go">Business</span>', 'hero.sub': 'I scale businesses without growing headcount',
-    'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.about': 'About me', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
+    'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     's3.k': 'AI assessment · free', 's3.h': '<span class="l">Where to <span class="go">start</span></span><span class="l">implementing <span class="pv">AI</span>?</span>',
     's3.p': '35 questions on whether your business is ready for AI transformation', 's3.cta': 'Take the AI assessment',
     's4.k': 'AI Playbook', 's4.h': '<span class="l">Tell how</span><span class="l">you <span class="go">work</span></span>',
@@ -1687,8 +1687,9 @@
   function placeLang() {
     var nav = $('.hdr .nav'), lg = $('.hdr .lang'), cta = $('.hdr .cta');
     if (!nav || !lg || !cta) return;
-    /* компьютер — посередине между меню и кнопкой; телефон (меню скрыто) — посередине между логотипом и кнопкой */
-    var a = rr(getComputedStyle(nav).display === 'none' ? $('.hdr .logo') : nav), b = rr(cta); lg.classList.add('mid'); lg.style.left = ((a.left + a.width + b.left) / 2).toFixed(1) + 'px';
+    /* компьютер — посередине между меню и кнопкой; телефон (меню скрыто) — посередине между логотипом и кнопкой меню (она теперь
+       перед кнопкой диагностики) */
+    var bg = $('.hdr .burger'), a = rr(getComputedStyle(nav).display === 'none' ? $('.hdr .logo') : nav), b = rr(bg && getComputedStyle(bg).display !== 'none' ? bg : cta); lg.classList.add('mid'); lg.style.left = ((a.left + a.width + b.left) / 2).toFixed(1) + 'px';
   }
   function rr(el) { var r = el.getBoundingClientRect(), c = CV(); return { left: (r.left - c.x) / c.k, top: (r.top - c.y) / c.k, width: r.width / c.k, height: r.height / c.k }; }
   var slides = $$('.slide'), ORDER = slides.map(function (s) { return s.id; });
