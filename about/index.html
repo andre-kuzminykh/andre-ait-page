@@ -369,6 +369,36 @@
   .h1 .l { display: block; white-space: nowrap; }
   @container stage (min-width:1024px) { .h1 { font-size: 42px; } }
   @container stage (max-width:1023px) and (orientation: landscape) { .h1 { font-size: min(9cqh, 5cqw); } }
+  /* печать качества: тёмная, серебряная гравировка, белые буквы; у края фото, с наклоном, как настоящий штамп */
+  /* печать живёт рядом с плашкой «Andre AI» (вне слайдов): иначе слайд (свой слой) прячет её под фото */
+  #seal { --sz: clamp(84px, 25cqw, 108px); position: fixed; z-index: 48; right: 3cqw; top: calc(var(--heroH) - 6.6rem - var(--sz));
+    width: var(--sz); height: var(--sz); opacity: 0; transform: rotate(-12deg); pointer-events: none; filter: drop-shadow(0 10px 22px rgba(0,0,0,0.55)); }
+  @container stage (min-width:1024px) { #seal { --sz: clamp(128px, 10.5cqw, 168px); right: auto; left: calc(min(60cqw, 95cqh) - var(--sz) * 0.72); top: calc(64cqh - var(--sz) / 2); } }
+  @container stage (max-width:1023px) and (orientation: landscape) { #seal { --sz: clamp(76px, 15cqh, 100px); right: auto; left: calc(52cqw - var(--sz) * 0.72); top: calc(60cqh - var(--sz) / 2); } }
+  .seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .seal .sl-rim { fill: url(#slF); stroke: rgba(255,255,255,0.78); stroke-width: 0.9; }
+  .seal .sl-ring { fill: none; stroke: rgba(255,255,255,0.7); stroke-width: 0.9; } .seal .sl-ring.t { stroke-width: 0.4; stroke: rgba(255,255,255,0.45); }
+  .seal .sl-gu { fill: none; stroke: rgba(255,255,255,0.17); stroke-width: 0.45; }
+  .seal .sl-arc { font: 600 9.4px var(--fm); letter-spacing: 2.6px; fill: rgba(255,255,255,0.72); text-transform: uppercase; }
+  .seal .sl-arc.b { font: 800 13px var(--fm); letter-spacing: 3.4px; fill: #fff; }
+  .seal .sl-dot { fill: #fff; }
+  .seal .sl-num { font: 800 29px var(--fd); letter-spacing: -1.2px; fill: url(#slT); }
+  .seal .sl-glint { fill: url(#slL); mix-blend-mode: screen; opacity: 0; }
+  /* штамп: с размаха, с переворотом и размытием — удар — отскок; от удара расходится кольцо */
+  .seal::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.7); opacity: 0; pointer-events: none; }
+  .seal.in { animation: slStamp 0.62s cubic-bezier(0.2,0.8,0.25,1) both; }
+  .seal.in::before { animation: slShock 0.75s cubic-bezier(0.15,0.7,0.3,1) 0.32s both; }
+  .seal.in .sl-gu { stroke-dasharray: 1; stroke-dashoffset: 1; animation: slDraw 1.5s ease 0.45s forwards; }
+  .seal.in .sl-glint { animation: slGlint 7s ease 1.3s infinite; }
+  @keyframes slStamp { 0% { opacity: 0; transform: scale(2.6) rotate(-36deg); filter: blur(8px) drop-shadow(0 40px 40px rgba(0,0,0,0)); }
+    52% { opacity: 1; transform: scale(0.9) rotate(-10deg); filter: blur(0) drop-shadow(0 4px 8px rgba(0,0,0,0.7)); }
+    74% { transform: scale(1.04) rotate(-12.6deg); } 100% { opacity: 1; transform: scale(1) rotate(-12deg); filter: drop-shadow(0 10px 22px rgba(0,0,0,0.55)); } }
+  .seal.out { animation: slOut 0.3s ease both; }
+  @keyframes slOut { from { opacity: 1; transform: rotate(-12deg); } to { opacity: 0; transform: scale(0.92) rotate(-12deg); } }
+  @keyframes slShock { 0% { opacity: 0.85; transform: scale(0.96); } 100% { opacity: 0; transform: scale(1.75); } }
+  @keyframes slDraw { to { stroke-dashoffset: 0; } }
+  @keyframes slGlint { 0% { opacity: 0; transform: translateX(-150px) rotate(24deg); } 2% { opacity: 1; } 16% { opacity: 1; transform: translateX(150px) rotate(24deg); } 17%, 100% { opacity: 0; transform: translateX(150px) rotate(24deg); } }
+  @media (prefers-reduced-motion: reduce) { .seal.in, .seal.in::before, .seal.in .sl-gu, .seal.in .sl-glint { animation: none !important; } .seal.in { opacity: 1; } .seal.in .sl-gu { stroke-dashoffset: 0; } }
   .hero-sub { margin: 0; max-width: 30rem; color: var(--tx2); font-size: clamp(14px, 3.8cqw, 16px); line-height: 1.55; }
   @container stage (min-width:1024px) { .hero-sub { font-size: 16px; max-width: none; white-space: nowrap; } }
   /* телефон: подзаголовок первого экрана — в одну строку, размер по ширине экрана */
@@ -1415,7 +1445,7 @@
   var EN = {
     'nav.maturity': 'Assessment', 'nav.strategy': 'AI Playbook', 'nav.neuronium': 'AI OS', 'nav.automation': 'Automation', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
     'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI Consultant',
-    'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of Your <span class="go">Business</span>', 'hero.sub': 'I scale businesses without growing headcount',
+    'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of Your <span class="go">Company</span>', 'hero.sub': 'I scale businesses without growing headcount',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     's3.k': 'AI assessment · free', 's3.h': '<span class="l">Where to <span class="go">start</span></span><span class="l">implementing <span class="pv">AI</span>?</span>',
     's3.p': '35 questions on whether your business is ready for AI transformation', 's3.cta': 'Take the AI assessment',
@@ -1486,12 +1516,12 @@
   Object.keys(MQ_EN).forEach(function (k) { EN[k] = MQ_EN[k]; });
   var ARIA = {
     ru: { send: 'Отправить', write: 'Написать Андрею', topics: 'Темы', path: 'Ваш путь', sound: 'Включить звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть',
-          hero: 'ИИ-трансформация бизнеса', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', aut: 'Карта процессов, ИИ-мозг и автоматизация: рабочие места для команды и клиентов; уровень консультанта — по сложности карты',
+          hero: 'ИИ-трансформация вашей компании', seal: '$100M+ сэкономлено', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', aut: 'Карта процессов, ИИ-мозг и автоматизация: рабочие места для команды и клиентов; уровень консультанта — по сложности карты',
           pbx: 'Интервью превращается в процесс «как есть» и «как будет»',
           os: 'ИИ-мозг: запрос бежит по связям и превращается в план, данные, ТЗ, макет, код и релиз', start: 'Масштабируйте бизнес без роста штата',
           emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', depts: 'Отделы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', topics: 'Topics', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
-          hero: 'AI transformation for business', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', aut: 'Process map, AI brain and automation: workplaces for the team and for clients; the consultant level follows the map complexity',
+          hero: 'AI transformation of your company', seal: '$100M+ saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', aut: 'Process map, AI brain and automation: workplaces for the team and for clients; the consultant level follows the map complexity',
           pbx: 'The interview turns into the process as-is and to-be',
           os: 'AI brain: a request runs along the connections and turns into a plan, data, specs, a mockup, code and a release', start: 'Scale your business without growing headcount',
           emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', csearch: 'Search cases', find: 'Search', cases: 'Cases', depts: 'Departments', social: 'Social media' }
@@ -1960,6 +1990,41 @@
       $$(':scope > *', tr).forEach(function (n) { var cl = n.cloneNode(true); cl.setAttribute('aria-hidden', 'true'); cl.setAttribute('tabindex', '-1'); tr.appendChild(cl); });
     });
   }
+  /* ---------- печать качества «$100M+ сэкономлено» (владелец 01.12) ---------- */
+  /* зубчатый край (волна по кругу), двойные кольца, розетка-гильош из повёрнутых эллипсов, надписи по дуге (сверху — студия, снизу —
+     «сэкономлено»), в центре — «$100M+» серебром; блик пробегает раз в 7 с. Ставится штампом при каждом входе на первый экран */
+  var SEAL_T = { ru: 'СЭКОНОМЛЕНО', en: 'SAVED' }, sealT = 0;
+  function buildSeal() {
+    var el = $('#seal'), cv = $('#cv'); if (!el) return;
+    if (cv && el.parentNode !== cv) cv.appendChild(el);
+    var rim = '', k, a, r, gu = '';
+    for (k = 0; k <= 720; k++) { a = k / 720 * Math.PI * 2; r = 96 + 2.4 * Math.cos(a * 60); rim += (k ? 'L' : 'M') + (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2); }
+    for (k = 0; k < 12; k++) gu += '<ellipse rx="58" ry="16" transform="rotate(' + k * 15 + ')" pathLength="1"/>';
+    for (k = 0; k < 9; k++) gu += '<ellipse rx="34" ry="11" transform="rotate(' + k * 20 + ')" pathLength="1"/>';
+    el.innerHTML = '<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs>' +
+      '<radialGradient id="slF" cx="0" cy="-30" r="130" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1e1e26"/><stop offset="1" stop-color="#060608"/></radialGradient>' +
+      '<linearGradient id="slT" x1="0" y1="-14" x2="0" y2="10" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9b9c4"/></linearGradient>' +
+      '<linearGradient id="slL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<clipPath id="slC"><circle r="97"/></clipPath>' +
+      '<path id="slTop" d="M -73 0 A 73 73 0 0 1 73 0"/><path id="slBot" d="M -80.5 0 A 80.5 80.5 0 0 0 80.5 0"/></defs>' +
+      '<path class="sl-rim" d="' + rim + 'Z"/>' +
+      '<circle class="sl-ring" r="89"/><circle class="sl-ring t" r="86"/><circle class="sl-ring t" r="66.5"/><circle class="sl-ring" r="63.5"/>' +
+      '<g class="sl-gu">' + gu + '</g>' +
+      '<text class="sl-arc"><textPath href="#slTop" startOffset="50%" text-anchor="middle">ANDRE AI TECHNOLOGIES</textPath></text>' +
+      '<text class="sl-arc b"><textPath href="#slBot" startOffset="50%" text-anchor="middle">' + SEAL_T[state.lang] + '</textPath></text>' +
+      '<circle class="sl-dot" cx="-76" cy="0" r="1.9"/><circle class="sl-dot" cx="76" cy="0" r="1.9"/>' +
+      '<text class="sl-num" x="0" y="10" text-anchor="middle">$100M+</text>' +
+      '<g clip-path="url(#slC)"><rect class="sl-glint" x="-22" y="-130" width="44" height="260"/></g></svg>';
+  }
+  /* штамп — при входе на первый экран (с паузой, пока проявляются заголовок и кнопка); ушли с экрана — печать снята */
+  function stampSeal(on) {
+    var el = $('#seal'); if (!el) return;
+    clearTimeout(sealT);
+    if (!on) { if (el.classList.contains('in')) { el.classList.remove('in'); el.classList.add('out'); } return; }
+    el.classList.remove('in', 'out');
+    sealT = setTimeout(function () { void el.offsetWidth; el.classList.add('in'); }, RM ? 0 : 750);
+  }
+
   /* ---------- ИИ-плейбук: голос → AS-IS → TO-BE по очереди (владелец 01.12) ---------- */
   /* Фаза 1: рассказ печатается, как в интервью голосом. Фаза 2: AS-IS — 6 операций прямоугольниками друг за другом (змейкой в две колонки),
      их связывают серые кривые; точка идёт по процессу и застревает на каждой операции — как в прежнем рисунке «как есть». Фаза 3:
@@ -2124,6 +2189,7 @@
     $$('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); el.setAttribute('aria-label', ARIA[lang][k]); });
     renderCalc(); if ($('#radar')) buildRadar(); if ($('#flow')) buildFlow(); if ($('#orbit')) buildOrbit(); showPick(); cxLang();
     if ($('#pbx')) { if (pbxOn) pbxPlay(pbxI); else pbxShow(pbxI); }
+    buildSeal();
     if (!init && G) { mobLayout(); buildPath(); }
     if (!init && $('#flow')) runFlow(ORDER[state.i] === 'strategy');
     if (init) { vid.setAttribute('src', headSrc(ORDER[state.i])); vid.muted = true; } else if (changed) applyHeadSrc();
@@ -2274,6 +2340,7 @@
     applyHeadSrc();
     if ($('#flow')) runFlow(id === 'strategy');
     if ($('#pbx')) runPbx(id === 'strategy');
+    if ($('#seal')) stampSeal(id === 'hero');
     askClose();
     var stg = $('#stage'); if (stg) { stg.scrollTop = 0; stg.scrollLeft = 0; } if (window.scrollY) window.scrollTo(0, 0);
     /* телефон: лента тарифов всегда открывается с начала — с рекомендованного (порядок карточек меняет CSS, браузер может «запомнить» другую) */

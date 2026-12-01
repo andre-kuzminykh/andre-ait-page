@@ -762,3 +762,33 @@ def test_header_sound_icon_and_no_about_links():
     deck = html[html.index('<main class="deck" id="deck">'):html.index('</main>')]
     assert "hero.about" not in html and "Обо мне</a>" not in deck and "About me" not in html
     assert "/about/" not in deck.replace("без ссылки на «Обо мне»", ""), "на главной нет ссылок на «Обо мне»"
+
+
+def test_quality_seal_is_stamped_on_the_first_screen():
+    """FR-SITE175 (владелец 01.12): «$100M+ saved» — «оригинально, как супер крутой графический дизайнер; внутри точно не
+    фиолетово-оранжевый шрифт; как печать качества, и она анимацией ставится»."""
+    html = _html()
+    hero = html[html.index('id="hero"'):html.index('id="maturity"')]
+    assert '<div class="seal" id="seal" role="img" aria-label="$100M+ сэкономлено" data-i18n-aria="seal"></div>' in hero
+    assert "seal: '$100M+ сэкономлено'" in html and "seal: '$100M+ saved'" in html
+    js = html[html.index("/* ---------- печать качества"):html.index("/* ---------- ИИ-плейбук: голос")]
+    assert "var SEAL_T = { ru: 'СЭКОНОМЛЕНО', en: 'SAVED' }" in js and ">$100M+</text>" in js and "ANDRE AI TECHNOLOGIES" in js
+    assert "r = 96 + 2.4 * Math.cos(a * 60)" in js, "зубчатый край печати"
+    assert '<ellipse rx="58" ry="16"' in js, "розетка-гильош"
+    assert "if (cv && el.parentNode !== cv) cv.appendChild(el);" in js, "печать над фото, а не под ним"
+    css = html[html.index("  #seal { --sz:"):html.index("  .hero-sub { margin: 0;")]
+    # внутри — белое и серебро, без фиолетового и оранжевого
+    for bad in ("#8854F3", "#F97316", "#a071ff", "#ff8a33", "var(--p2)", "var(--o2)", "--pv", "--go"):
+        assert bad not in css and bad not in js, bad
+    assert ".seal.in { animation: slStamp" in css and "@keyframes slStamp { 0% { opacity: 0; transform: scale(2.6) rotate(-36deg);" in css
+    assert ".seal.in::before { animation: slShock" in css and ".seal.in .sl-gu { stroke-dasharray: 1; stroke-dashoffset: 1; animation: slDraw" in css
+    assert "@media (prefers-reduced-motion: reduce) { .seal.in" in css
+    assert "if ($('#seal')) stampSeal(id === 'hero');" in html and "buildSeal();" in html
+
+
+def test_hero_title_is_your_company():
+    """FR-SITE165 (владелец 01.12): «на первом — „ИИ-трансформация вашей компании“» (EN — «AI Transformation of Your Company»)."""
+    html = _html()
+    hero = html[html.index('id="hero"'):html.index('id="maturity"')]
+    assert '<span class="l" data-i18n="hero.l2">вашей <span class="go">компании</span></span>' in hero and "бизнеса" not in hero.split("</h1>")[0]
+    assert "'hero.l2': 'of Your <span class=\"go\">Company</span>'" in html
