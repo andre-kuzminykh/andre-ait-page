@@ -1378,7 +1378,7 @@
           <details><summary><span data-i18n="fq.t1">Что делает ИИ-консультант?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t1">Настраивает автоматизацию по карте процессов из вашего плейбука: собирает ИИ-сотрудников в Нейронии, делает рабочие места для команды и кабинеты для клиентов, учит людей и проверяет результат.</p></details>
           <details><summary><span data-i18n="fq.t2">Зачем консультант, если есть плейбук?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t2">Автоматизация меняет работу людей. Консультант знает, где процесс сначала нужно упростить и как провести команду через изменения. Сами — можно, с консультантом — быстрее и без типичных ошибок.</p></details>
           <details><summary><span data-i18n="fq.t3">Как подбирается консультант?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t3">По сложности вашей карты: в плейбуке у каждой точки автоматизации есть оценка сложности. Простые процессы — начинающий консультант, процессы через несколько систем — опытный, ИИ-агенты с интеграциями и данными — эксперт. Уровни консультантам присваивает Andre AI после собеседования.</p></details>
-          <details><summary><span data-i18n="fq.t4">Сколько стоит автоматизация?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t4">ИИ ОС и плейбук — по калькулятору выше, консультант — от $857 в месяц по ставке начинающего (12 часов работы). Чем сложнее карта, тем опытнее консультант и выше ставка; точная сумма — в заказе до оплаты.</p></details>
+          <details><summary><span data-i18n="fq.t4">Сколько стоит автоматизация?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t4">ИИ ОС и плейбук — по калькулятору выше, консультант — от $50 за воркфлоу: один настроенный процесс с агентами, правилами и проверками. Чем сложнее карта, тем опытнее консультант и выше цена; точная сумма — в заказе до оплаты.</p></details>
           <details><summary><span data-i18n="fq.t5">Можно ли без консультанта?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.t5">Да: плейбук и ИИ ОС рассчитаны на то, что процессы вы настроите сами.</p></details>
         </div>
       </div>
@@ -1498,12 +1498,11 @@
   /* Цены (владелец 01.12). ИИ ОС — в месяц по сетке тарифов: 1 — $19, 2–5 — $59, 6–9 — $99, 10–18 — $190, 19–28 — $290, 29–48 — $490,
      49–98 — $990, 99–148 — $1 490, 149–198 — $1 990, 199–250 — $2 490; от 251 — по запросу («полоска на 250 заканчивается, а написать можно
      сколько угодно — показываем нужный тариф»). ИИ-плейбук — разово S(n) по прежней кривой: n × (20 − (10/3)·log10 n), округление: до $100 —
-     до доллара, до $1000 — до $5, дальше — до $10 (у 5 сотрудников — $88). ИИ-автоматизация — ИИ ОС и консультант: от CONSULT в месяц —
-     12 часов начинающего консультанта ($50/ч) ÷ 0,70 по ценовой политике = $857; уровень консультанта — по сложности карты процессов
-     (оценка сложности точек автоматизации в ИИ-плейбуке), опытнее — дороже. Без «≈ на сотрудника» (владелец 01.12). Та же сетка —
-     на лендинге ИИ-стратегии (собирается из этого файла) */
-  var MAXN = 251, RNG_MAX = 250, CONSULT_H = 12, JUNIOR_RATE = 50, PARTNER_SHARE = 0.7;
-  var CONSULT = Math.round(CONSULT_H * JUNIOR_RATE / PARTNER_SHARE);
+     до доллара, до $1000 — до $5, дальше — до $10 (у 5 сотрудников — $88). ИИ-автоматизация — ИИ ОС в месяц, плейбук разово и консультант:
+     от WORKFLOW = $50 за воркфлоу (владелец 01.12: «от $50 за воркфлоу — это в прайсе консультант»); уровень консультанта — по сложности
+     карты процессов (оценка сложности точек автоматизации в ИИ-плейбуке), опытнее — дороже. Без «≈ на сотрудника» (владелец 01.12).
+     Та же сетка — на лендинге ИИ-стратегии (собирается из этого файла) */
+  var MAXN = 251, RNG_MAX = 250, WORKFLOW = 50;
   var OS_TIERS = [[1, 19], [5, 59], [9, 99], [18, 190], [28, 290], [48, 490], [98, 990], [148, 1490], [198, 1990], [250, 2490]];
   function nice(x) { return x < 100 ? Math.round(x) : x < 1000 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10; }
   function seatPrice(n) { return nice(n * (20 - 10 / 3 * Math.log(n) / Math.LN10)); }
@@ -1513,7 +1512,7 @@
     var S = seatPrice(n), P = osPrice(n);
     if (key === 'strategy') return { now: S, per: 'once', s: S, p: 0 };
     if (key === 'platform') return { now: P, per: 'mo', s: S, p: P };
-    return { now: P + CONSULT, per: 'mo', s: S, p: P, from: true };
+    return { now: WORKFLOW, per: 'wf', s: S, p: P, from: true };
   }
   /* пакеты выбираются вместе: ИИ ОС не работает без плейбука, автоматизация — без ИИ ОС. Выбрали — добавилось то, без чего пакет не работает;
      сняли — снялось то, что без него не работает. Можно оставить только плейбук */
@@ -1532,8 +1531,8 @@
   function plural(n, f) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? f[0] : d >= 2 && d <= 4 && (h < 12 || h > 14) ? f[1] : f[2]; }
   var TXT = {
     ru: { free: 'Бесплатно', ask: 'По запросу', contact: 'Связаться', once: 'разово', mo: '/мес', from: 'от',
-          addS: function (m) { return '+ ' + m + ' разово — ИИ-плейбук'; }, consult: function (c, p) { return 'ИИ ОС ' + p + ' + консультант от ' + c; },
-          sum: function (o, m, from) { return 'Итого: <b>' + o + '</b> разово' + (m ? ' + <b>' + (from ? 'от ' : '') + m + '</b> в месяц' : ''); },
+          addS: function (m) { return '+ ' + m + ' разово — ИИ-плейбук'; }, addOs: function (m) { return '+ ИИ ОС ' + m + ' в месяц'; }, wf: 'за воркфлоу',
+          sum: function (o, m, w) { return 'Итого: <b>' + o + '</b> разово' + (m ? ' + <b>' + m + '</b> в месяц' : '') + (w ? ' + <b>от ' + w + '</b> за воркфлоу' : ''); },
           none: 'Выберите пакет', big: 'От 251 сотрудника — по запросу',
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
           ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'],
@@ -1546,8 +1545,8 @@
           path: { pick: 'ваш выбор', note: function (s, n) { return 'Вы выбрали: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'продолжить' },
           mw: { bad: 'Укажите Telegram (@username) или email' } },
     en: { free: 'Free', ask: 'On request', contact: 'Contact us', once: 'one-time', mo: '/mo', from: 'from',
-          addS: function (m) { return '+ ' + m + ' one-time — AI Playbook'; }, consult: function (c, p) { return 'AI OS ' + p + ' + consultant from ' + c; },
-          sum: function (o, m, from) { return 'Total: <b>' + o + '</b> one-time' + (m ? ' + <b>' + (from ? 'from ' : '') + m + '</b> a month' : ''); },
+          addS: function (m) { return '+ ' + m + ' one-time — AI Playbook'; }, addOs: function (m) { return '+ AI OS ' + m + ' a month'; }, wf: 'per workflow',
+          sum: function (o, m, w) { return 'Total: <b>' + o + '</b> one-time' + (m ? ' + <b>' + m + '</b> a month' : '') + (w ? ' + <b>from ' + w + '</b> per workflow' : ''); },
           none: 'Pick a package', big: 'From 251 employees — on request',
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
           ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'],
@@ -1624,7 +1623,7 @@
     'fq.t1': "What does the AI consultant do?", 'fa.t1': "Sets up automation from the process map in your playbook: assembles AI employees in Neuronium, builds workplaces for your team and portals for your clients, trains people and checks the result.",
     'fq.t2': "Why a consultant if we have the playbook?", 'fa.t2': "Automation changes how people work. A consultant knows where a process must be simplified first and how to take the team through the change. You can do it yourself — with a consultant it’s faster and without the usual mistakes.",
     'fq.t3': "How is the consultant chosen?", 'fa.t3': "By the complexity of your map: the playbook rates every automation point. Simple processes — a junior consultant, processes across several systems — a middle one, AI agents with integrations and data — a senior one. Andre AI assigns consultant levels after an interview.",
-    'fq.t4': "How much is automation?", 'fa.t4': "AI OS and the playbook follow the calculator above; a consultant starts at $857 a month at a junior rate (12 hours of work). The more complex the map, the more experienced the consultant and the higher the rate; the exact sum is in your order before payment.",
+    'fq.t4': "How much is automation?", 'fa.t4': "AI OS and the playbook follow the calculator above; a consultant starts at $50 per workflow — one set-up process with its agents, rules and checks. The more complex the map, the more experienced the consultant and the higher the price; the exact sum is in your order before payment.",
     'fq.t5': "Can we go without a consultant?", 'fa.t5': "Yes: the playbook and AI OS are built so that you can set up the processes yourself.",
     's10.l1': '<span class="go">Scale</span> your business', 's10.l2': 'not your <span class="pv">headcount</span>', 's10.p': 'Start with the free AI assessment: 30 minutes, no calls', 's10.cta': 'Start <span class="pv">AI transformation</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
@@ -2560,9 +2559,11 @@
       var key = c.getAttribute('data-pkg'), p = pkgPrice(key, n), row = $('.pr-row', c), on = state.sel.indexOf(key) >= 0;
       row.classList.toggle('ask', !p); row.classList.toggle('from', !!(p && p.from)); row.setAttribute('data-from', P.from);
       roll($('.num', row), p ? big(p.now) : P.ask, quiet);
-      $('.per', row).textContent = !p ? '' : p.per === 'once' ? P.once : P.mo;
-      /* без «≈ на сотрудника» (владелец 01.12): у ИИ ОС и автоматизации — плейбук разово, у автоматизации — из чего цена */
-      var nx = p && key !== 'strategy' ? P.addS(money(p.s, L)) : '', em = p && key === 'transformation' ? P.consult(money(CONSULT, L), money(p.p, L)) : '';
+      $('.per', row).textContent = !p ? '' : p.per === 'once' ? P.once : p.per === 'wf' ? P.wf : P.mo;
+      /* без «≈ на сотрудника» (владелец 01.12): у ИИ ОС — плейбук разово; у автоматизации (консультант от $50 за воркфлоу) — ИИ ОС в месяц
+         и плейбук разово */
+      var nx = !p || key === 'strategy' ? '' : key === 'transformation' ? P.addOs(money(p.p, L)) : P.addS(money(p.s, L)),
+          em = p && key === 'transformation' ? P.addS(money(p.s, L)) : '';
       roll($('.t-next', c), thin(nx), quiet); roll($('.t-emp', c), thin(em), quiet);
       c.classList.toggle('sel', on); $('.t-top', c).setAttribute('aria-checked', String(on));
     });
@@ -2572,7 +2573,7 @@
       var gs = go.querySelector('[data-i18n]'), pt = top && pkgPrice(top, n);
       if (more) { tot.textContent = P.big; gs.innerHTML = P.contact; go.setAttribute('href', 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource(top || 'platform'))); go.setAttribute('aria-haspopup', 'dialog'); }
       else if (!pt) { tot.textContent = P.none; gs.innerHTML = t('s8.go'); go.setAttribute('href', entryUrl('strategy', n)); go.removeAttribute('aria-haspopup'); }
-      else { tot.innerHTML = P.sum(money(pt.s, L), pt.p ? money(top === 'transformation' ? pt.now : pt.p, L) : '', !!pt.from); gs.innerHTML = t('s8.go');
+      else { tot.innerHTML = P.sum(money(pt.s, L), pt.p ? money(pt.p, L) : '', top === 'transformation' ? money(WORKFLOW, L) : ''); gs.innerHTML = t('s8.go');
         go.setAttribute('href', entryUrl(top, n)); go.removeAttribute('aria-haspopup'); }
       go.classList.toggle('off', !more && !pt);
     }
