@@ -635,9 +635,9 @@
   /* шапка, название, цена, состав и кнопка стоят на одной линии во всех трёх карточках */
   @container stage (min-width:1024px) or ((min-width:768px) and (orientation: portrait)) {
     @supports (grid-template-rows: subgrid) {
-      .tiers { grid-template-rows: repeat(4, auto); row-gap: 0; }
+      .tiers { grid-template-rows: repeat(8, auto); row-gap: 0; }
       /* колонка карточки не шире самой карточки: длинная цена ужимается скриптом, а не раздвигает содержимое за край (FR-SITE101) */
-      .tier { display: grid; grid-row: span 4; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0.8rem; }
+      .tier { display: grid; grid-row: span 8; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
       .tier .t-pr { margin-top: 0; } .tier .t-act { align-self: end; }
     }
   }
@@ -877,32 +877,41 @@
   }
 
 
-  /* ===== цены 01.12: пакеты выбираются вместе (мультивыбор), итог и одна кнопка; без значков в квадратах; эмблема private model ===== */
-  .tier { cursor: pointer; }
-  .tier .t-top { display: flex; align-items: center; gap: 0.75rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .t-chk { flex: 0 0 auto; width: 1.4rem; height: 1.4rem; border-radius: 7px; border: 1.5px solid rgba(255,255,255,0.32); display: grid; place-items: center; font-size: 10px; color: transparent;
-    transition: background 0.25s, border-color 0.25s, color 0.25s; }
-  .tier.sel { border-color: transparent; background: linear-gradient(170deg, #17112a, #0d0b12) padding-box, linear-gradient(140deg, #8854F3, #F97316) border-box; box-shadow: 0 30px 80px -34px rgba(136,84,243,0.55); }
-  .tier.sel .t-chk { border-color: transparent; background: linear-gradient(140deg, #8854F3, #F97316); color: #fff; }
-  .tier:not(.sel) .t-pr, .tier:not(.sel) .t-inc, .tier:not(.sel) .t-ft { opacity: 0.6; transition: opacity 0.25s; }
-  @media (hover:hover) { .tier:not(.sel):hover .t-chk { border-color: rgba(255,255,255,0.6); } }
-  .tier .t-top:focus-visible { outline: none; } .tier .t-top:focus-visible .t-chk { box-shadow: 0 0 0 3px rgba(160,113,255,0.6); }
-  .t-inc li i { font-size: 11px; }
-  .t-ft { display: flex; flex-direction: column; align-items: flex-start; gap: 0.55rem; }
-  .t-safe { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.38rem 0.75rem 0.38rem 0.55rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(255,255,255,0.05); font: 600 10.5px/1.2 var(--fm); letter-spacing: 0.08em; text-transform: uppercase; color: #fff; }
-  .t-safe i { font-size: 13px; background: linear-gradient(140deg, #a071ff, #ff8a33); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .pr-sum { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem 1.6rem; margin-top: clamp(1rem, 2.8cqh, 1.7rem); }
-  .pr-tot { margin: 0; font: 600 15px/1.4 var(--fm); color: var(--tx2); }
-  .pr-tot b { color: #fff; font-weight: 800; }
-  .pr-free { margin: 0.2rem 0 0; font-size: 11.5px; color: var(--tx3); }
-  #pr-go.off { opacity: 0.45; pointer-events: none; }
+  /* ===== цены 01.12 (второй круг: «в таком формате, а не горизонтально» — как цены n8n): шапка по центру одним столбцом; карточка —
+     название, описание, цена, плашка с командой, своя кнопка, «первый процесс — бесплатно», главное между тонкими линиями, «что входит» ===== */
+  .pr-n .pr-h { flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 0; text-align: center; margin-bottom: clamp(1rem, 2.8cqh, 1.7rem); }
+  .pr-n .pr-h .kicker { justify-content: center; }
+  @container stage (min-width:1024px) { .pr-n .pr-h .h2 .l { display: inline; } }
+  .pr-sub { margin: clamp(0.5rem, 1.4cqh, 0.8rem) 0 0; font-size: 14px; line-height: 1.5; color: var(--tx2); }
+  .pr-n .pr-h .pr-ctl { align-self: center; width: min(100%, 27rem); margin-top: clamp(0.8rem, 2.2cqh, 1.2rem); }
+  .pr-n .tier { gap: 0; }
+  .pr-n .t-name { margin: 0; font: 700 21px/1.2 var(--fm); letter-spacing: 0; text-transform: none; color: #fff; }
+  .t-desc { margin: 0.45rem 0 0; font-size: 13px; line-height: 1.5; color: var(--tx2); text-wrap: pretty; }
+  .pr-n .t-pr { margin-top: 1.05rem; }
+  .pr-n .t-pr .t-add { margin-top: 0.4rem; }
+  .t-box { display: flex; align-items: center; gap: 0.8rem; margin: 0.85rem 0 0; padding: 0.7rem 0.95rem; border-radius: 16px; background: rgba(255,255,255,0.06); }
+  .t-box b { flex: 0 0 auto; font: 800 25px/1 var(--fm); letter-spacing: -0.02em; color: #fff; }
+  .t-box span { font-size: 12.5px; line-height: 1.35; color: var(--tx2); }
+  .pr-n .t-go { margin-top: 0.85rem; }
+  .pr-n .t-foot { margin: 0.55rem 0 0; }
+  .t-hl { display: flex; align-items: center; gap: 0.7rem; margin: 0.9rem 0 0; padding: 0.75rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.35; color: #fff; }
+  .t-hl i { flex: 0 0 auto; width: 1.1rem; text-align: center; font-size: 14px; background: linear-gradient(140deg, #a071ff, #ff8a33); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .t-incl { margin: 0.85rem 0 0.35rem; font-size: 12.5px; color: var(--tx2); }
+  .pr-n .t-inc { align-content: start; gap: 0.05rem; }
+  .pr-n .t-inc li { padding: 0.24rem 0; font-weight: 500; font-size: 13px; }
+  .pr-n .t-inc li i { font-size: 11px; }
+  /* невысокий телефон: в карточке — главное (название, цена, команда, кнопка); описание и «что входит» — на экранах повыше */
+  @container stage (max-width:767px) and (max-height:760px) { .pr-n .t-desc, .pr-n .t-ft, .pr-n .t-hl { display: none; } .pr-sub { display: none; } }
+  /* пустые строки добавок (у плейбука их нет) места не держат — на компьютере строки карточек всё равно выровнены сеткой */
+  .pr-n .t-pr .t-add:empty { display: none; }
   @container stage (max-width:767px) {
-    .pr-sum { flex-direction: column; align-items: stretch; gap: 0.55rem; margin-top: 0.2rem; text-align: center; }
-    .pr-tot { font-size: 13px; } .pr-free { font-size: 10.5px; }
-    .pr-sum .btn { justify-content: center; }
-    .t-chk { width: 1.25rem; height: 1.25rem; }
-    .t-safe { font-size: 9.5px; padding: 0.3rem 0.6rem 0.3rem 0.45rem; }
+    .pr-sub { display: none; }
+    .pr-n .t-name { font-size: 18px; } .t-desc { font-size: 12px; }
+    .t-box { padding: 0.6rem 0.8rem; } .t-box b { font-size: 21px; } .t-box span { font-size: 11.5px; }
+    .t-hl { margin-top: 0.55rem; padding: 0.5rem 0; font-size: 12px; }
+    .t-incl { display: none; } .pr-n .t-ft { margin-top: 0.55rem; }
+    .pr-n .t-inc li { padding: 0.12rem 0; font-size: 12px; }
+    .t-desc { margin-top: 0.3rem; } .pr-n .t-pr { margin-top: 0.7rem; } .t-box { margin-top: 0.6rem; } .pr-n .t-go { margin-top: 0.6rem; } .pr-n .t-foot { margin-top: 0.4rem; }
   }
 
   /* ===== кейсы: карточки результатов (владелец 01.12: «не проблемы, а что в итоге получилось»; текст целиком, без обрезки) ===== */
@@ -1343,12 +1352,11 @@
   </section>
 
   <section class="slide" id="pricing" data-head="bubble">
-    <div class="frame"><div class="inner">
+    <div class="frame"><div class="inner pr-n">
       <div class="pr-h st">
-        <div>
-          <p class="kicker"><span data-i18n="s8.k">Pricing</span></p>
-          <h2 class="h2" data-i18n="s8.h"><span class="l">Choose your <span class="go">path</span> to</span><span class="l"><span class="pv">AI transformation</span></span></h2>
-        </div>
+        <p class="kicker"><span data-i18n="s8.k">Pricing</span></p>
+        <h2 class="h2" data-i18n="s8.h"><span class="l">Choose your <span class="go">path</span> to</span> <span class="l"><span class="pv">AI transformation</span></span></h2>
+        <p class="pr-sub" data-i18n="s8.sub">Priced by headcount; over 250 — on request</p>
         <div class="pr-ctl">
           <div class="emp">
             <label class="sz-l" for="emp-in"><i class="fa-solid fa-user-group" aria-hidden="true"></i> <span data-i18n="s8.step1">Employees</span></label>
@@ -1357,29 +1365,37 @@
           </div>
         </div>
       </div>
-      <div class="tiers st d1" id="pkgs" role="group" aria-label="Packages" data-i18n-aria="pkgs">
-          <article class="tier sel" data-pkg="strategy" style="--i:0">
-            <button class="t-top" type="button" role="checkbox" aria-checked="true"><span class="t-chk" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="t-name" data-i18n="p1">AI Playbook</span></button>
+      <div class="tiers st d1" id="pkgs">
+          <article class="tier" data-pkg="strategy" style="--i:0">
+            <p class="t-name" data-i18n="p1">AI Playbook</p>
+            <p class="t-desc" data-i18n="d.s">A map of your processes and an AI transformation plan</p>
             <div class="t-pr"><div class="pr-row"><span class="cur">$</span><span class="num"></span><span class="per"></span></div><p class="t-add t-next"></p><p class="t-add t-emp"></p></div>
-            <ul class="t-inc"><li><i class="fa-solid fa-check"></i><span data-i18n="i.s1">Free AI assessment</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.s2">Map of current processes</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.s3">Process design with AI</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.s4">AI transformation plan</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.s5">Files to build AI agents</span></li></ul>
-            <div class="t-ft"><p class="t-note" data-i18n="n.s">Build the AI agents anywhere — from the playbook files</p></div>
+            <p class="t-box"></p>
+            <a class="t-go" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-pick="strategy"><span data-i18n="s8.c.strategy">Get your AI Playbook</span><i class="fa-solid fa-arrow-right"></i></a>
+            <p class="t-foot" data-i18n="s8.first">First process free</p>
+            <p class="t-hl"><i class="fa-solid fa-gauge-high"></i><span data-i18n="i.s1">Free AI assessment</span></p>
+            <div class="t-ft"><p class="t-incl" data-i18n="s8.incl">What’s included:</p><ul class="t-inc"><li><i class="fa-solid fa-check"></i><span data-i18n="i.s2">Map of current processes</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.s3">Process design with AI</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.s4">AI transformation plan</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.s5">Files to build AI agents</span></li></ul></div>
           </article>
-          <article class="tier sel" data-pkg="platform" style="--i:1">
-            <button class="t-top" type="button" role="checkbox" aria-checked="true"><span class="t-chk" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="t-name" data-i18n="p2">AI OS</span></button>
+          <article class="tier" data-pkg="platform" style="--i:1">
+            <p class="t-name" data-i18n="p2">AI OS</p>
+            <p class="t-desc" data-i18n="n.p">You assemble the AI employees yourself, like a construction kit</p>
             <div class="t-pr"><div class="pr-row"><span class="cur">$</span><span class="num"></span><span class="per"></span></div><p class="t-add t-next"></p><p class="t-add t-emp"></p></div>
-            <ul class="t-inc"><li><i class="fa-solid fa-check"></i><span data-i18n="i.p1">Everything in AI Playbook</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.p2">Company AI brain — Neuronium</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.p3">100 AI employees</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.p4">Company knowledge and skills</span></li></ul>
-            <div class="t-ft"><p class="t-note" data-i18n="n.p">You assemble the AI employees yourself, like a construction kit</p><p class="t-safe"><i class="fa-solid fa-shield-halved"></i><span data-i18n="safe">Private model — your data stays yours</span></p></div>
+            <p class="t-box"></p>
+            <a class="t-go" href="https://strategy.andre.technology/?pkg=platform&amp;emp=5&amp;period=month&amp;lang=ru" data-pick="platform"><span data-i18n="s8.c.platform">Launch AI OS</span><i class="fa-solid fa-arrow-right"></i></a>
+            <p class="t-foot" data-i18n="s8.first">First process free</p>
+            <p class="t-hl"><i class="fa-solid fa-shield-halved"></i><span data-i18n="safe">Private model — your data stays yours</span></p>
+            <div class="t-ft"><p class="t-incl" data-i18n="s8.incl">What’s included:</p><ul class="t-inc"><li><i class="fa-solid fa-check"></i><span data-i18n="i.p1">Everything in AI Playbook</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.p2">Company AI brain — Neuronium</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.p3">100 AI employees</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.p4">Company knowledge and skills</span></li></ul></div>
           </article>
           <article class="tier" data-pkg="transformation" style="--i:2">
-            <button class="t-top" type="button" role="checkbox" aria-checked="false"><span class="t-chk" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span class="t-name" data-i18n="p3">AI Automation</span></button>
+            <p class="t-name" data-i18n="p3">AI Automation</p>
+            <p class="t-desc" data-i18n="n.t">An AI consultant helps you set everything up</p>
             <div class="t-pr"><div class="pr-row"><span class="cur">$</span><span class="num"></span><span class="per"></span></div><p class="t-add t-next"></p><p class="t-add t-emp"></p></div>
-            <ul class="t-inc"><li><i class="fa-solid fa-check"></i><span data-i18n="i.t1">Everything in AI OS</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.t2">An AI consultant sets it up from your map</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.t3">Consultant level by complexity</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.t4">Workplaces for your team and clients</span></li></ul>
-            <div class="t-ft"><p class="t-note" data-i18n="n.t">An AI consultant helps you set everything up</p></div>
+            <p class="t-box"></p>
+            <a class="t-go" href="https://strategy.andre.technology/?pkg=transformation&amp;emp=5&amp;period=month&amp;lang=ru" data-pick="transformation"><span data-i18n="s8.c.transformation">Start AI automation</span><i class="fa-solid fa-arrow-right"></i></a>
+            <p class="t-foot" data-i18n="s8.first">First process free</p>
+            <p class="t-hl"><i class="fa-solid fa-user-check"></i><span data-i18n="i.t3">Consultant matched to the map’s complexity</span></p>
+            <div class="t-ft"><p class="t-incl" data-i18n="s8.incl">What’s included:</p><ul class="t-inc"><li><i class="fa-solid fa-check"></i><span data-i18n="i.t1">Everything in AI OS</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.t2">An AI consultant sets it up from your map</span></li><li><i class="fa-solid fa-check"></i><span data-i18n="i.t4">Workplaces for your team and clients</span></li></ul></div>
           </article>
-      </div>
-      <div class="pr-sum st d2">
-        <div><p class="pr-tot" id="pr-tot" aria-live="polite"></p><p class="pr-free" data-i18n="s8.first">First process free</p></div>
-        <a class="btn btn-s" id="pr-go" href="https://strategy.andre.technology/?pkg=platform&amp;emp=5&amp;period=month&amp;lang=ru"><span data-i18n="s8.go">Continue</span><i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div></div>
   </section>
@@ -1508,15 +1524,8 @@
     if (key === 'platform') return { now: P, per: 'mo', s: S, p: P };
     return { now: WORKFLOW, per: 'wf', s: S, p: P, from: true };
   }
-  /* пакеты выбираются вместе: ИИ ОС не работает без плейбука, автоматизация — без ИИ ОС. Выбрали — добавилось то, без чего пакет не работает;
-     сняли — снялось то, что без него не работает. Можно оставить только плейбук */
-  var PKGS = ['strategy', 'platform', 'transformation'], NEEDS = { strategy: [], platform: ['strategy'], transformation: ['strategy', 'platform'] };
-  function pickPkg(key) {
-    var on = state.sel.indexOf(key) >= 0, sel = on ? state.sel.filter(function (k) { return k !== key && NEEDS[k].indexOf(key) < 0; }) : state.sel.concat([key], NEEDS[key]);
-    state.sel = PKGS.filter(function (k) { return sel.indexOf(k) >= 0; });
-    renderCalc();
-  }
-  function topPkg() { for (var i = PKGS.length - 1; i >= 0; i--) if (state.sel.indexOf(PKGS[i]) >= 0) return PKGS[i]; return ''; }
+  /* тариф ИИ ОС, в который попадает команда: [от, до] */
+  function osTier(n) { for (var i = 0; i < OS_TIERS.length; i++) if (n <= OS_TIERS[i][0]) return [i ? OS_TIERS[i - 1][0] + 1 : 1, OS_TIERS[i][0]]; return null; }
   /* ползунок: 1…250 по логарифму (1 — 16 — 250 на равных отрезках); набрать можно любое число — от 251 «по запросу» */
   function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, v / 1000)))); }
   function nToPos(n) { return n >= RNG_MAX ? 1000 : Math.round(Math.log(Math.max(1, n)) / Math.log(RNG_MAX) * 1000); }
@@ -1524,10 +1533,10 @@
   function money(d, L) { return '$' + String(Math.round(d)).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : ' '); }
   function plural(n, f) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? f[0] : d >= 2 && d <= 4 && (h < 12 || h > 14) ? f[1] : f[2]; }
   var TXT = {
-    ru: { free: 'Бесплатно', ask: 'По запросу', contact: 'Связаться', once: 'разово', mo: '/мес', from: 'от',
+    ru: { free: 'Бесплатно', req: 'По запросу', contact: 'Связаться', once: 'разово', mo: '/мес', from: 'от',
           addS: function (m) { return '+ ' + m + ' разово — ИИ-плейбук'; }, addOs: function (m) { return '+ ИИ ОС ' + m + ' в месяц'; }, wf: 'за воркфлоу',
-          sum: function (o, m, w) { return 'Итого: <b>' + o + '</b> разово' + (m ? ' + <b>' + m + '</b> в месяц' : '') + (w ? ' + <b>от ' + w + '</b> за воркфлоу' : ''); },
-          none: 'Выберите пакет', big: 'От 251 сотрудника — по запросу',
+          who: function (n) { return plural(n, ['сотрудник', 'сотрудника', 'сотрудников']); }, onReq: 'по запросу', bxS: 'разово, без подписки',
+          bxP: function (a, b) { return 'тариф ' + (a === b ? a : a + '–' + b); }, bxT: 'консультант — по сложности карты',
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
           ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'],
                  platform: ['Сначала ИИ-плейбук?', 'ИИ ОС запускает процессы из вашего плейбука.', 'Сначала плейбук', 'Сразу к ИИ ОС'],
@@ -1538,10 +1547,10 @@
                 loading: 'Загружаем кейсы…', fail: 'Кейсы не загрузились. Обновите страницу.', write: 'Написать Андрею' },
           path: { pick: 'ваш выбор', note: function (s, n) { return 'Вы выбрали: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'продолжить' },
           mw: { bad: 'Укажите Telegram (@username) или email' } },
-    en: { free: 'Free', ask: 'On request', contact: 'Contact us', once: 'one-time', mo: '/mo', from: 'from',
+    en: { free: 'Free', req: 'On request', contact: 'Contact us', once: 'one-time', mo: '/mo', from: 'from',
           addS: function (m) { return '+ ' + m + ' one-time — AI Playbook'; }, addOs: function (m) { return '+ AI OS ' + m + ' a month'; }, wf: 'per workflow',
-          sum: function (o, m, w) { return 'Total: <b>' + o + '</b> one-time' + (m ? ' + <b>' + m + '</b> a month' : '') + (w ? ' + <b>from ' + w + '</b> per workflow' : ''); },
-          none: 'Pick a package', big: 'From 251 employees — on request',
+          who: function (n) { return n === 1 ? 'employee' : 'employees'; }, onReq: 'on request', bxS: 'one-time, no subscription',
+          bxP: function (a, b) { return 'tier ' + (a === b ? a : a + '–' + b); }, bxT: 'consultant matched to the map',
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
           ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'],
                  platform: ['Start with the AI Playbook?', 'AI OS runs the processes from your playbook.', 'Playbook first', 'Straight to AI OS'],
@@ -1581,13 +1590,15 @@
     'cs.realw': 'Andre — Director of data and AI at Sber', 'cs.ph': 'Your task or website', 'cs.hint': 'For example: “client reports eat a whole week” or mysite.com',
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
-    's8.k': 'Pricing', 's8.h': '<span class="l">Choose your <span class="go">path</span> to</span><span class="l"><span class="pv">AI transformation</span></span>', 's8.step1': 'Employees',
-    'p1': 'AI Playbook', 'p2': 'AI OS', 'p3': 'AI Automation', 's8.first': 'First process free', 's8.go': 'Continue',
+    's8.k': 'Pricing', 's8.h': '<span class="l">Choose your <span class="go">path</span> to</span> <span class="l"><span class="pv">AI transformation</span></span>', 's8.step1': 'Employees',
+    'p1': 'AI Playbook', 'p2': 'AI OS', 'p3': 'AI Automation', 's8.first': 'First process free', 's8.incl': 'What’s included:',
+    's8.sub': 'Priced by headcount; over 250 — on request', 'd.s': 'A map of your processes and an AI transformation plan',
+    's8.c.strategy': 'Get your AI Playbook', 's8.c.platform': 'Launch AI OS', 's8.c.transformation': 'Start AI automation',
     'i.s1': 'Free AI assessment', 'i.s2': 'Map of current processes', 'i.s3': 'Process design with AI', 'i.s4': 'AI transformation plan', 'i.s5': 'Files to build AI agents',
     'n.s': 'Build the AI agents anywhere — from the playbook files',
     'i.p1': 'Everything in AI Playbook', 'i.p2': 'Company AI brain — Neuronium', 'i.p3': '100 AI employees', 'i.p4': 'Company knowledge and skills',
     'n.p': 'You assemble the AI employees yourself, like a construction kit', 'safe': 'Private model — your data stays yours',
-    'i.t1': 'Everything in AI OS', 'i.t2': 'An AI consultant sets it up from your map', 'i.t3': 'Consultant level by complexity', 'i.t4': 'Workplaces for your team and clients',
+    'i.t1': 'Everything in AI OS', 'i.t2': 'An AI consultant sets it up from your map', 'i.t3': 'Consultant matched to the map’s complexity', 'i.t4': 'Workplaces for your team and clients',
     'n.t': 'An AI consultant helps you set everything up',
     's9.h': '<span class="l">From <span class="pv">assessment</span></span><span class="l">to <span class="go">automation</span></span>',
     'ft.g': "General", 'ft.m': "AI Assessment", 'ft.s': "AI Playbook", 'ft.o': "AI OS", 'ft.t': "AI Automation",
@@ -1670,7 +1681,7 @@
   }
   function rr(el) { var r = el.getBoundingClientRect(), c = CV(); return { left: (r.left - c.x) / c.k, top: (r.top - c.y) / c.k, width: r.width / c.k, height: r.height / c.k }; }
   var slides = $$('.slide'), ORDER = slides.map(function (s) { return s.id; });
-  var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, emp: 5, period: 'month', pkg: 'platform', sel: ['strategy', 'platform'], mwOpen: false, cxOpen: false, lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
+  var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, emp: 5, period: 'month', pkg: 'platform', mwOpen: false, cxOpen: false, lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
   var BASE = null, BASE_PH = null, DICT = PAGE.base === 'ru' ? EN : {};
   function t(k) { return state.lang === PAGE.base ? BASE[k] : (DICT[k] != null ? DICT[k] : BASE[k]); }
 
@@ -2544,27 +2555,25 @@
     var inp = $('#emp-in'); if (document.activeElement !== inp) inp.value = more ? MAXN + '+' : String(n);
     function big(d) { return thin(money(d, L).slice(1)); }
     $$('#pkgs .tier').forEach(function (c) {
-      var key = c.getAttribute('data-pkg'), p = pkgPrice(key, n), row = $('.pr-row', c), on = state.sel.indexOf(key) >= 0;
+      var key = c.getAttribute('data-pkg'), p = pkgPrice(key, n), row = $('.pr-row', c);
       row.classList.toggle('ask', !p); row.classList.toggle('from', !!(p && p.from)); row.setAttribute('data-from', P.from);
-      roll($('.num', row), p ? big(p.now) : P.ask, quiet);
+      roll($('.num', row), p ? big(p.now) : P.req, quiet);
       $('.per', row).textContent = !p ? '' : p.per === 'once' ? P.once : p.per === 'wf' ? P.wf : P.mo;
       /* без «≈ на сотрудника» (владелец 01.12): у ИИ ОС — плейбук разово; у автоматизации (консультант от $50 за воркфлоу) — ИИ ОС в месяц
          и плейбук разово */
       var nx = !p || key === 'strategy' ? '' : key === 'transformation' ? P.addOs(money(p.p, L)) : P.addS(money(p.s, L)),
           em = p && key === 'transformation' ? P.addS(money(p.s, L)) : '';
       roll($('.t-next', c), thin(nx), quiet); roll($('.t-emp', c), thin(em), quiet);
-      c.classList.toggle('sel', on); $('.t-top', c).setAttribute('aria-checked', String(on));
+      /* плашка — как у n8n главный объём тарифа: сколько сотрудников и что это значит для пакета */
+      var tr = osTier(n), bx = $('.t-box', c);
+      if (bx) bx.innerHTML = '<b>' + (more ? MAXN + '+' : n) + '</b><span>' + P.who(more ? MAXN : n) + ' · ' +
+        (more ? P.onReq : key === 'strategy' ? P.bxS : key === 'platform' ? P.bxP(tr[0], tr[1]) : P.bxT) + '</span>';
+      /* своя кнопка: до 251 — в продукт с пакетом, размером и языком; от 251 — «Связаться» (заявка) */
+      var go = c.querySelector('.t-go [data-i18n]'); go.innerHTML = p ? t(go.getAttribute('data-i18n')) : P.contact;
+      var a = go.parentNode;
+      a.setAttribute('href', p ? entryUrl(key, n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource(key)));
+      if (p) a.removeAttribute('aria-haspopup'); else a.setAttribute('aria-haspopup', 'dialog');
     });
-    /* итог выбранного и одна кнопка: в продукт — с самым полным выбранным пакетом; от 251 — заявка */
-    var top = topPkg(), go = $('#pr-go'), tot = $('#pr-tot');
-    if (go && tot) {
-      var gs = go.querySelector('[data-i18n]'), pt = top && pkgPrice(top, n);
-      if (more) { tot.textContent = P.big; gs.innerHTML = P.contact; go.setAttribute('href', 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource(top || 'platform'))); go.setAttribute('aria-haspopup', 'dialog'); }
-      else if (!pt) { tot.textContent = P.none; gs.innerHTML = t('s8.go'); go.setAttribute('href', entryUrl('strategy', n)); go.removeAttribute('aria-haspopup'); }
-      else { tot.innerHTML = P.sum(money(pt.s, L), pt.p ? money(pt.p, L) : '', top === 'transformation' ? money(WORKFLOW, L) : ''); gs.innerHTML = t('s8.go');
-        go.setAttribute('href', entryUrl(top, n)); go.removeAttribute('aria-haspopup'); }
-      go.classList.toggle('off', !more && !pt);
-    }
     fitPricing();
   }
   /* длинная цена не переносится и не распирает карточку: цифры ужимаются по ширине карточки, высота строки цены прежняя (--nf, NFR-SITE103) */
@@ -2598,11 +2607,10 @@
     empIn.addEventListener('input', function () { var v = parseInt(empIn.value.replace(/\D/g, ''), 10); if (v >= 1) { state.emp = Math.min(v, MAXN); renderCalc(); } });
     empIn.addEventListener('blur', function () { renderCalc(); });
     empIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); empIn.blur(); } });
-    /* карточка целиком — переключатель пакета (мультивыбор); кнопка итога: до 251 — переход в продукт, от 251 — заявка */
-    $('#pkgs').addEventListener('click', function (e) { if (e.target.closest('a')) return; var c = e.target.closest('.tier'); if (c) pickPkg(c.getAttribute('data-pkg')); });
-    $('#pr-go').addEventListener('click', function (e) { state.pkg = topPkg() || 'strategy';
-      if (!state.sel.length && curN() < MAXN) { e.preventDefault(); return; }
-      if (curN() >= MAXN) { e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); } });
+    /* до 251 — обычный переход в продукт по кнопке пакета; от 251 — прежняя заявка */
+    $('#pkgs').addEventListener('click', function (e) { var b = e.target.closest('[data-pick]'); if (!b) return; state.pkg = b.getAttribute('data-pick');
+      if (curN() < MAXN) return;
+      e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); });
   }
 
   /* ---------- заявки и рассылка (FormSubmit, как на текущем сайте) ---------- */

@@ -449,43 +449,48 @@ def test_ai_os_tiers():
 
 
 def test_pricing_controls_and_cards():
-    """FR-SITE158 (ред. 01.12, FR-SITE170). ИИ-плейбук / ИИ ОС / ИИ-автоматизация; без «≈ на сотрудника», без значков в квадратах
-    и без «Рекомендуем»; у ИИ ОС и автоматизации — «+ плейбук разово»; у ИИ ОС — эмблема private model; один итог и одна кнопка."""
+    """FR-SITE158 (ред. 01.12, FR-SITE170). ИИ-плейбук / ИИ ОС / ИИ-автоматизация «в таком формате, а не горизонтально» (как цены
+    n8n): шапка — по центру столбцом (заголовок, строка, число сотрудников); у карточки — название, описание, цена, плашка с командой,
+    своя кнопка, «первый процесс — бесплатно», главное и «что входит»; без «≈ на сотрудника», значков в квадратах и «Рекомендуем»."""
     sec = _pricing()
+    html = _html()
+    assert '<div class="inner pr-n">' in sec and 'class="pr-sub" data-i18n="s8.sub"' in sec
+    assert ".pr-n .pr-h { flex-direction: column; flex-wrap: nowrap; align-items: center;" in html
     assert 'id="emp-n" type="range" min="0" max="1000" step="1" value="291"' in sec and 'id="emp-in" type="text" inputmode="numeric"' in sec
-    assert 'id="period"' not in sec and 'id="bands"' not in sec and "−17%" not in _html()
-    assert re.findall(r'<article class="tier( sel)?" data-pkg="(\w+)"', sec) == [(" sel", "strategy"), (" sel", "platform"), ("", "transformation")]
-    assert 't-ic' not in sec and 'Рекомендуем' not in sec and '≈' not in sec and 't-go' not in sec
+    assert 'id="period"' not in sec and 'id="bands"' not in sec and "−17%" not in html
+    assert re.findall(r'<article class="tier" data-pkg="(\w+)"', sec) == ["strategy", "platform", "transformation"]
+    assert 't-ic' not in sec and 'Рекомендуем' not in sec and '≈' not in sec and 'role="checkbox"' not in sec and 'pr-tot' not in sec
     for key, name in (("p1", "ИИ-плейбук"), ("p2", "ИИ ОС"), ("p3", "ИИ-автоматизация")):
-        assert '<span class="t-name" data-i18n="%s">%s</span>' % (key, name) in sec, name
-    for item in ("Бесплатная ИИ-диагностика", "Карта текущих процессов", "Проектирование процессов с ИИ", "План ИИ-трансформации", "Файлы для сборки ИИ-агентов"):
+        assert '<p class="t-name" data-i18n="%s">%s</p>' % (key, name) in sec, name
+    for item in ("Карта текущих процессов", "Проектирование процессов с ИИ", "План ИИ-трансформации", "Файлы для сборки ИИ-агентов"):
         assert ">%s</span></li>" % item in sec, item
-    assert sec.count('role="checkbox"') == 3
-    assert 'class="t-safe"><i class="fa-solid fa-shield-halved"></i><span data-i18n="safe">Private model' in sec
-    assert sec.count('data-i18n="s8.first">Первый процесс — бесплатно</p>') == 1 and 'id="pr-go"' in sec and 'id="pr-tot"' in sec
+    assert '<p class="t-hl"><i class="fa-solid fa-gauge-high"></i><span data-i18n="i.s1">Бесплатная ИИ-диагностика</span></p>' in sec
+    assert '<p class="t-hl"><i class="fa-solid fa-shield-halved"></i><span data-i18n="safe">Private model — данные остаются вашими</span></p>' in sec
+    assert sec.count('class="t-box"') == 3 and sec.count('data-i18n="s8.incl">Что входит:</p>') == 3
+    assert sec.count('data-i18n="s8.first">Первый процесс — бесплатно</p>') == 3
+    for pkg, cta in (("strategy", "Получить ИИ-плейбук"), ("platform", "Запустить ИИ ОС"), ("transformation", "Начать ИИ-автоматизацию")):
+        assert 'data-pick="%s"><span data-i18n="s8.c.%s">%s</span>' % (pkg, pkg, cta) in sec, pkg
     js = _calc_js()
     assert "addS: function (m) { return '+ ' + m + ' разово — ИИ-плейбук'; }" in js
-    assert "addOs: function (m) { return '+ ИИ ОС ' + m + ' в месяц'; }, wf: 'за воркфлоу'," in js
-    assert "(w ? ' + <b>от ' + w + '</b> за воркфлоу' : '')" in js and "консультант от $857" not in _html()
-    assert "perEmp" not in js
+    assert "addOs: function (m) { return '+ ИИ ОС ' + m + ' в месяц'; }, wf: 'за воркфлоу'," in js and "консультант от $857" not in html
+    assert "perEmp" not in js and "state.sel" not in html
     assert "empIn.addEventListener('input'" in js and "state.emp = Math.min(v, MAXN)" in js
 
 
-def test_packages_are_picked_together():
-    """FR-SITE170. «Выбирается количество сотрудников и потом как мультивыбор — но можно отдельно просто плейбук»: ИИ ОС без плейбука
-    не работает, автоматизация — без ИИ ОС; итог — сумма разово и в месяц, кнопка ведёт в продукт с самым полным пакетом."""
+def test_every_card_has_its_own_button_and_team_box():
+    """FR-SITE170 (ред. 01.12). Своя кнопка у пакета ведёт в продукт с пакетом, размером и языком (FR-SITE140/141); пакеты вложены
+    (ИИ ОС включает плейбук, автоматизация — ИИ ОС и плейбук), можно взять только плейбук; плашка — команда и тариф ИИ ОС."""
     js = _calc_js()
-    assert "NEEDS = { strategy: [], platform: ['strategy'], transformation: ['strategy', 'platform'] }" in js
-    assert "sel: ['strategy', 'platform']" in _html()
-    assert "go.setAttribute('href', entryUrl(top, n));" in js
-    assert "$('#pkgs').addEventListener('click', function (e) { if (e.target.closest('a')) return; var c = e.target.closest('.tier'); if (c) pickPkg(c.getAttribute('data-pkg')); });" in js
+    assert "a.setAttribute('href', p ? entryUrl(key, n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource(key)));" in js
+    assert "function osTier(n) {" in js and "bxP: function (a, b) { return 'тариф ' + (a === b ? a : a + '–' + b); }" in js
+    assert "(more ? P.onReq : key === 'strategy' ? P.bxS : key === 'platform' ? P.bxP(tr[0], tr[1]) : P.bxT)" in js
 
 
 def test_251_plus_is_on_request_and_opens_the_lead_form():
     """FR-SITE158 (ред. 01.12). От 251 сотрудника — «По запросу» и «Связаться»: прежняя заявка; до 251 — ссылка в продукт с пакетом,
     числом, языком и промокодом партнёра (FR-SITE140/141)."""
     js = _calc_js()
-    assert "if (curN() >= MAXN) { e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); }" in js
+    assert "if (curN() < MAXN) return;\n      e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); });" in js
     assert "return PRODUCT + '?pkg=' + pkg + '&emp=' + Math.min(n, MAXN) + '&period=' + state.period + '&lang=' + state.lang + REF;" in js
     html = _html()
     assert html.index("var REF = (function () {") < html.index("go(start, true);"), "промокод читается до перезаписи адреса"
