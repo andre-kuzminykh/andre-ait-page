@@ -203,7 +203,7 @@ def test_phone_titles_and_animations_are_centred():
     пара «заголовок + анимация» — ровно по середине экрана под шапкой
     («тут не по середине, а к верху» — потолок по кружку снят)."""
     html = _html()
-    css = re.search(r"@container stage \(max-width:767px\) \{\n    \.split > :first-child, \.pr-h > div:first-child, \.faq > \.st \{ text-align: center; \}(.*?)\n  \}", html, re.S)
+    css = re.search(r"@container stage \(max-width:1023px\) \{\n    \.split > :first-child, \.pr-h > div:first-child, \.faq > \.st \{ text-align: center; \}(.*?)\n  \}", html, re.S)
     assert css, "правило центровки заголовков на телефоне"
     assert ".split .kicker, .split .actions, .pr-h .kicker, .faq .kicker { justify-content: center; }" in css.group(1)
     assert "bub = $('#bubble-probe'), bt = (bub ? rr(bub).top : lim) - 12" in html
@@ -428,7 +428,8 @@ def test_seat_price_formula():
         assert os_price(n) >= prev, n
         prev = os_price(n)
     # 02.12 (вечер): ИИ ОС — допом на карточке цен: своя цена в месяц (больше 100 — по запросу), консультанты — от $59 за воркфлоу
-    assert "var O = more ? null : osPrice(n);" in js and "$('#ad-os-p').innerHTML = O != null ? P.osP(thin(money(O, L))) : P.onReq;" in js
+    # владелец 02.12 (ночь): «цена одна в ценах» — у Нейрония цены нет, только ссылка
+    assert "ad-os-p" not in _html() and "osP:" not in js and "/* Нейроний — ссылкой, без цены" in js
     assert "own:" not in js and "$19/мес со своим ключом" not in js and "own AI key" not in js, "владелец 02.12: «or $19/mo with your own AI key — убери»"
     assert "своим ключом ИИ-провайдера" not in _html() and "own AI provider key" not in _html(), "и в FAQ свой ключ не упоминаем"
     assert "pkgPrice" not in js and "bxP" not in js and "addOs:" not in js
@@ -482,9 +483,10 @@ def test_pricing_controls_and_cards():
     assert "fns: ['Менеджмент', 'HR', 'Маркетинг', 'SMM', 'Продажи', 'Поддержка', 'Аналитика', 'Дизайн', 'Разработка', 'Инжиниринг']," in html
     assert "fns: ['Management', 'HR', 'Marketing', 'SMM', 'Sales', 'Support', 'Analytics', 'Design', 'Development', 'Engineering']," in html
     # допом — ИИ ОС (с защищённой моделью): своя цена и ссылка; консультантов нет (владелец 02.12, вечер)
-    assert 'data-i18n="ad.h">Дополнительно</p>' in sec and "'ad.h': 'Add-ons'" in html
-    assert '<a class="ad" id="ad-os" href="https://neuronium.ai/ru/"' in sec and 'data-i18n="ad.oss">Запуск ИИ-сотрудников · защищённая ИИ-модель</small>' in sec
-    assert "'ad.oss': 'Run your AI employees · secure AI model'" in html and "Private model" not in html
+    assert 'ad.h' not in html and sec.count('class="num"') == 1, "в ценах одна цена — ИИ-плейбук"
+    assert '<a class="ad" id="ad-os" href="https://neuronium.ai/ru/"' in sec and 'data-i18n="ad.os">Запустить ИИ-сотрудников можно в Нейронии</b>' in sec
+    assert 'data-i18n="ad.oss">ИИ-операционная система · защищённая ИИ-модель</small>' in sec and "'ad.os': 'You can launch your AI employees in Neuronium'" in html
+    assert "Private model" not in html
     assert 'id="ad-cons"' not in sec and "ИИ-консультант" not in sec and "wfP" not in html and "партнёр" not in sec
     assert "Знания и навыки компании" not in sec and "Company knowledge and skills" not in html
     assert '≈' not in sec and 'Рекомендуем' not in sec and 'id="period"' not in sec and "−17%" not in html
@@ -814,11 +816,13 @@ def test_quality_seal_is_stamped_on_the_first_screen():
     html = _html()
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
     # владелец 02.12 (ночь): «давай 100+ и MILLIONS снизу подпишем, и печать будет внизу, но там же»
-    assert '<span class="seal" id="seal" role="img" aria-label="$100+ миллионов" data-i18n-aria="seal"></span>' in hero and 'h1w' not in html
-    assert "seal: '$100+ миллионов'" in html and "seal: '$100+ millions'" in html
+    assert '<span class="seal" id="seal" role="img" aria-label="$100+ миллионов сэкономлено" data-i18n-aria="seal"></span>' in hero and 'h1w' not in html
+    assert "seal: '$100+ миллионов сэкономлено'" in html and "seal: '$100+ millions saved'" in html
     assert "html.side-r #seal { left: calc(50cqw - var(--sz) - 1.4cqw); top: auto; bottom: calc(2.4rem + 3cqh + var(--safe-b, 0px)); }" in html
-    js = html[html.index("/* ---------- печать «$100+ MILLIONS»"):html.index("/* ---------- ИИ-плейбук: рассказ")]
-    assert "var SEAL_T = { ru: 'МИЛЛИОНОВ', en: 'MILLIONS' }" in js and ">$100+</text>" in js and "ANDRE AI TECHNOLOGIES" in js
+    js = html[html.index("/* ---------- печать «$100+ MILLIONS SAVED»"):html.index("/* ---------- ИИ-плейбук: рассказ")]
+    # владелец 02.12 (ночь): «millions под сотней и внизу saved»
+    assert "var SEAL_T = { ru: 'СЭКОНОМЛЕНО', en: 'SAVED' }, SEAL_M = { ru: 'МИЛЛИОНОВ', en: 'MILLIONS' }" in js and ">$100+</text>" in js
+    assert "'<text class=\"sl-sub\" x=\"0\" y=\"23\" text-anchor=\"middle\">' + SEAL_M[state.lang] + '</text>" in js and "ANDRE AI TECHNOLOGIES" in js
     assert '<feTurbulence type="fractalNoise"' in js, "фактура чернил"
     assert '<circle class="sl-dot" cx="-75.2" cy="0" r="1.9"/><circle class="sl-dot" cx="75.2" cy="0" r="1.9"/>' in js, "две точки по бокам"
     assert "<rect" not in js, "без ленты-прямоугольника по центру"
@@ -873,7 +877,15 @@ def test_adaptive_canvas_bubble_face_and_language_list():
     там внизу справа»: конверт не двигается, кружок над ним останавливается. «Справа лицо на вебе на главной и в конце». «Выбор языка
     рядом с кнопкой — из списка, минималистично, EN / RU без флагов»."""
     html = _html()
-    assert "W = Math.max(360, Math.min(600, w)); k = Math.min(1, w / 360); H = Math.round(h / k);" in html
+    # владелец 02.12 (ночь, скрин узкого окна): «что за ерунда с мобилкой» — мобильная версия во всю ширину окна (до 1023), масштаб 1;
+    # текст и карточки — колонкой по центру до 600 px; на мобиле сверху инфографика, заголовки и кнопки — под ней
+    assert "W = Math.max(360, Math.min(1023, w)); k = w / W; H = Math.round(h / k);" in html
+    assert "@container stage (min-width:601px) and (max-width:1023px) { #cv { --cw: 600px; } }" in html
+    assert "@container stage (max-width:1023px) { .vis-top > .vis { order: -1; margin-bottom: 1.5rem; } }" in html
+    for sid in ("maturity", "strategy", "neuronium", "cases"):
+        sec = html[html.index('<section class="slide" id="%s"' % sid):]
+        assert 'inner split vis-top' in sec[:sec.index('</section>')], sid
+    assert "function mobLayout() {\n    var phone = CV().m;" in html
     assert "if (W < 1180) { W = 1180; k = w / W; H = Math.round(h / k); }" in html
     assert "var x = Math.max(0, (w - W * k) / 2)" in html
     # кружок и конверт
