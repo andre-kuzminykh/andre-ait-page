@@ -101,7 +101,10 @@ def test_face_is_not_cropped_on_wide_screens():
     """«Вижу человека только по подбородку»: лицо не шире своей высоты (FR-SITE164) — на всех страницах, собранных из главной."""
     for rel in PAGES:
         s = _read(rel)
-        assert "#hero-probe { width: min(60cqw, 95cqh); height: 100cqh; }" in s, rel
+        # владелец 02.12 (ночь): «ровно по середине, и голову выровняй» — лицо на половине экрана; ролик квадратный — на широком экране
+        # кадр подрезается снизу, голова целиком
+        assert "#hero-probe { width: 50cqw; height: 100cqh; }" in s, rel
+        assert "html.head-big .head video { left: 0; width: 100%; object-position: 50% 18%; }" in s, rel
 
 
 if __name__ == "__main__":

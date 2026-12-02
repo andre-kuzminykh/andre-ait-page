@@ -213,7 +213,8 @@
   #hero-probe { left: 0; top: 0; width: 100cqw; height: var(--heroH); }
   /* ролик квадратный: лицо не шире своей высоты — на широком и сверхшироком мониторе кадр больше не увеличивается до подбородка
      (владелец 30.11: «вижу человека только по подбородку»); у узкого лица справа просто больше тёмного поля */
-  @container stage (min-width:1024px) { #hero-probe { width: min(60cqw, 95cqh); height: 100cqh; } }
+  /* компьютер: ровно половина экрана (владелец 02.12: «ровно по середине, и голову выровняй») */
+  @container stage (min-width:1024px) { #hero-probe { width: 50cqw; height: 100cqh; } }
   @container stage (max-width:1023px) and (orientation: landscape) { #hero-probe { width: 52cqw; height: 100cqh; } }
   #bubble-probe { width: var(--bs); height: var(--bs); right: var(--bm); bottom: calc(var(--bb) + var(--safe-b, env(safe-area-inset-bottom, 0px))); }
   /* телефон: на плотных экранах (ИИ-плейбук, автоматизация, кейсы) кружок меньше и без субтитров — не закрывает карточки (01.12) */
@@ -222,11 +223,13 @@
   @container stage (max-width:767px) { html.bub-s #bubble-probe { width: 72px; height: 72px; top: calc(var(--hdr, 66px) + 10px); bottom: auto; } html.bub-s #bcap { display: none; } }
   .head { position: fixed; left: 0; top: 0; z-index: 45; overflow: hidden; width: 100cqw; height: var(--heroH); will-change: transform, width, height;
     background: #0b0712 url("/andre_ai.jpg") center / cover no-repeat; cursor: pointer; }
-  @container stage (min-width:1024px) { .head { width: min(64cqw, 100cqh); height: 100cqh; } }
+  @container stage (min-width:1024px) { .head { width: 50cqw; height: 100cqh; } }
   @container stage (max-width:1023px) and (orientation: landscape) { .head { width: 52cqw; height: 100cqh; } }
   .head video { position: relative; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: opacity 0.3s ease, filter 0.25s ease, transform 0.25s ease, left 0.6s var(--ease), width 0.6s var(--ease); }
   /* большое лицо на компьютере — левее, чтобы целиком было до затухания; в финале — зеркально, правее */
-  @container stage (min-width:1024px) { html.head-big .head video { left: -16%; width: 116%; } html.head-big.side-r .head video { left: 0; } }
+  /* лицо — по центру своей половины: ролик без сдвига и без расширения, кадр по центру */
+  /* ролик квадратный (FR-SITE164): на широком экране половина шире высоты — кадр обрезается снизу (плечи), голова целиком */
+  @container stage (min-width:1024px) { html.head-big .head video { left: 0; width: 100%; object-position: 50% 18%; } }
   .head.bubble { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: 0 0 0 1px rgba(255,255,255,0.18), 0 30px 80px -20px rgba(0,0,0,0.6); }
   .head.dragging { cursor: grabbing; }
   .head.paused video { filter: blur(5px); transform: scale(1.08); }
@@ -359,9 +362,9 @@
   /* ===== 1 и 10: сцены с лицом ===== */
   .scene .hero-txt { position: absolute; z-index: 50; left: 0; right: 0; top: var(--heroH); bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: clamp(0.75rem, 2.1cqh, 1.4rem); text-align: center; padding: 0 1rem calc(1.2rem + var(--safe-b, env(safe-area-inset-bottom, 0px))); }
-  /* компьютер: текст — по середине тёмной части (владелец 02.12: «это же не середина и центр»): голова занимает min(60cqw, 95cqh), граница
-     фото чёткая (без растушёвки); по вертикали — по середине места под шапкой */
-  @container stage (min-width:1024px) { .scene .hero-txt { top: 0; left: min(60cqw, 95cqh); right: 0; padding: var(--hdr) 1cqw 0; gap: clamp(1.1rem, 2.6cqh, 1.9rem); } }
+  /* компьютер: экран пополам — текст по середине тёмной половины (владелец 02.12: «это же не середина и центр», «ровно по середине»),
+     граница фото чёткая (без растушёвки); по вертикали — по середине места под шапкой */
+  @container stage (min-width:1024px) { .scene .hero-txt { top: 0; left: 50cqw; right: 0; padding: var(--hdr) 1cqw 0; gap: clamp(1.1rem, 2.6cqh, 1.9rem); } }
   @container stage (max-width:1023px) and (orientation: landscape) { .scene .hero-txt { top: 0; left: 50cqw; padding: 3.6rem 1.2rem 1rem; gap: 0.7rem; } }
   .h1 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.12; color: #fff; font-size: 29px; }
   .h1 .l { display: block; white-space: nowrap; }
@@ -377,7 +380,7 @@
   @container stage (min-width:1024px) { #seal { --sz: clamp(150px, 12.5cqw, 220px); right: auto; left: calc(min(60cqw, 95cqh) * 0.655); top: calc(4.6rem + 2cqh); }
     /* лицо справа (владелец 02.12) — печать зеркально: у головы со стороны текста */
     /* лицо справа: печать — на тёмном фоне, правым краем у границы фото (владелец 02.12: «левее, на тёмном фоне, но рядом с границей») */
-    html.side-r #seal { left: calc(100cqw - min(60cqw, 95cqh) - var(--sz) - 1.4cqw); } }
+    html.side-r #seal { left: calc(50cqw - var(--sz) - 1.4cqw); } }
   @container stage (max-width:1023px) and (orientation: landscape) { #seal { --sz: clamp(84px, 24cqh, 120px); right: auto; left: calc(52cqw * 0.66); top: 3.6rem; } }
   .seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .seal .sl-ink { fill: none; stroke: #f2f2f2; }
@@ -437,8 +440,8 @@
   @container stage (min-width:1024px) and (min-height:700px) { .hint { display: flex; } }
 
   /* финал зеркальный: лицо справа и растёт из своего угла, текст слева */
-  @container stage (min-width:1024px) { .scene-r .hero-txt { left: 0; right: min(60cqw, 95cqh); }
-    html.side-r .speaker, html.side-r .caption { left: calc(100cqw - min(60cqw, 95cqh) * 0.42); } }
+  @container stage (min-width:1024px) { .scene-r .hero-txt { left: 0; right: 50cqw; }
+    html.side-r .speaker, html.side-r .caption { left: 75cqw; } }
   @container stage (max-width:1023px) and (orientation: landscape) { .scene-r .hero-txt { left: 0; right: 50cqw; } html.side-r .speaker, html.side-r .caption { left: 74cqw; } }
 
   /* телефон: блок «текст + анимация» у верха; рисунок сразу под текстом и по центру ширины ставит mobLayout() */
@@ -728,7 +731,7 @@
   .legal a:hover { color: #fff; }
   /* политика и условия — внизу финального экрана (блока «Путь» больше нет, владелец 01.12) */
   .scene .st-legal { position: absolute; z-index: 50; left: 0; right: 0; bottom: calc(var(--safe-b, env(safe-area-inset-bottom, 0px)) + 1.1rem); margin: 0; padding: 0 1rem; }
-  @container stage (min-width:1024px) { #start .st-legal { left: min(60cqw, 95cqh); right: 0; } html.side-r #start .st-legal { left: 0; right: min(60cqw, 95cqh); } }
+  @container stage (min-width:1024px) { #start .st-legal { left: 50cqw; right: 0; } html.side-r #start .st-legal { left: 0; right: 50cqw; } }
   @container stage (max-width:1023px) { #start .hero-txt { padding-bottom: 3.4rem; } .scene .st-legal { bottom: calc(var(--safe-b, env(safe-area-inset-bottom, 0px)) + 0.55rem); padding: 0 3.6rem 0 1rem; gap: 0.2rem 1.1rem; font-size: 9px; } }
 
   /* ===== лента прогресса ===== */
@@ -2339,8 +2342,8 @@
   function measure() {
     var hr = rr($('#hero-probe')), br = rr($('#bubble-probe'));
     G = { hw: hr.width, hh: hr.height, bx: br.left, by: br.top, bs: br.width, dir: CV().m ? 'bottom' : 'right' };
-    /* плашка и субтитры — под серединой лица: ролик сдвинут влево на 16% и шире кадра на 16% (html.head-big .head video) */
-    root.style.setProperty('--hx', (G.hw * 0.42).toFixed(1) + 'px');
+    /* плашка и субтитры — под серединой лица: на компьютере лицо по центру своей половины */
+    root.style.setProperty('--hx', (G.hw * (G.dir === 'right' ? 0.5 : 0.42)).toFixed(1) + 'px');
     if (state.pos) { var vw = SW(), vh = SH();
       G.bx = clamp(state.pos.fx * (vw - G.bs), 0, vw - G.bs); G.by = clamp(state.pos.fy * (vh - G.bs), 0, vh - G.bs); offMw(); }
   }

@@ -613,9 +613,11 @@ def test_face_is_never_wider_than_tall():
     """FR-SITE164. «В About me голова поехала — вижу человека только по подбородку»: ролик квадратный, лицо не шире своей
     высоты — на широком мониторе кадр не увеличивается; плашка — под серединой лица."""
     html = _html()
-    assert "#hero-probe { width: min(60cqw, 95cqh); height: 100cqh; }" in html
-    assert ".head { width: min(64cqw, 100cqh); height: 100cqh; }" in html
-    assert "root.style.setProperty('--hx', (G.hw * 0.42).toFixed(1) + 'px');" in html
+    # владелец 02.12 (ночь): «ровно по середине, и голову выровняй» — экран пополам, лицо по центру своей половины; ролик квадратный:
+    # на широком экране кадр подрезается снизу (плечи), голова целиком
+    assert "#hero-probe { width: 50cqw; height: 100cqh; }" in html and ".head { width: 50cqw; height: 100cqh; }" in html
+    assert "html.head-big .head video { left: 0; width: 100%; object-position: 50% 18%; }" in html
+    assert "root.style.setProperty('--hx', (G.hw * (G.dir === 'right' ? 0.5 : 0.42)).toFixed(1) + 'px');" in html
     assert ".speaker { left: var(--hx, 25cqw);" in html
 
 
@@ -878,12 +880,12 @@ def test_adaptive_canvas_bubble_face_and_language_list():
     assert '<section class="slide scene scene-r" id="hero" data-head="big" data-side="right"' in html
     assert '<section class="slide scene scene-r" id="start" data-head="big" data-side="right"' in html
     # владелец 02.12 (вечер): «100М левее, на тёмном фоне, но рядом с границей; это же не середина и центр — на других тоже выровнять»
-    assert "html.side-r #seal { left: calc(100cqw - min(60cqw, 95cqh) - var(--sz) - 1.4cqw); }" in html, "печать — на тёмном, у границы фото"
-    assert ".scene .hero-txt { top: 0; left: min(60cqw, 95cqh); right: 0; padding: var(--hdr) 1cqw 0;" in html, "текст — по середине тёмной части"
-    assert ".scene-r .hero-txt { left: 0; right: min(60cqw, 95cqh); }" in html and "#hero .hero-txt { padding-top: 16cqh" not in html
+    assert "html.side-r #seal { left: calc(50cqw - var(--sz) - 1.4cqw); }" in html, "печать — на тёмной половине, у середины"
+    assert ".scene .hero-txt { top: 0; left: 50cqw; right: 0; padding: var(--hdr) 1cqw 0;" in html, "текст — по середине своей половины"
+    assert ".scene-r .hero-txt { left: 0; right: 50cqw; }" in html and "#hero .hero-txt { padding-top: 16cqh" not in html
+    assert "html.side-r .speaker, html.side-r .caption { left: 75cqw; }" in html, "подпись — под серединой лица"
     # владелец 02.12 (поздний вечер): «переход убери плавный между левым и правым» — на компьютере граница фото чёткая
     assert "var m = G.dir === 'right' ? 'none' : maskFor(G.dir, R.m);" in html
-    assert "html.side-r .speaker, html.side-r .caption { left: calc(100cqw - min(60cqw, 95cqh) * 0.42); }" in html, "подпись — под серединой лица"
     # кейсы на компьютере — по центру: заголовок и поиск по середине, ленты во всю ширину
     assert ".frame > .inner.split.cases-split { grid-template-columns: minmax(0, 1fr); justify-items: center;" in html
     assert ".cases-split .mq { width: 100cqw; left: 50%; margin: 0 0 0 -50cqw; }" in html
