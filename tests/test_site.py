@@ -473,9 +473,9 @@ def test_pricing_controls_and_cards():
     for item in ("Карта текущих процессов", "Проектирование процессов с ИИ", "План ИИ-трансформации", "Инструкции для сборки ИИ-агентов"):
         assert ">%s</span></li>" % item in sec, item
     assert '<p class="t-hl"><i class="fa-solid fa-gauge-high"></i><span data-i18n="i.s1">Бесплатная ИИ-диагностика</span></p>' in sec
-    # владелец 02.12: «own model убери вообще», «Company knowledge and skills — убери», «не Files to build, а Instructions to build»
-    assert '<p class="t-hl"><i class="fa-solid fa-brain"></i><span data-i18n="i.p2">ИИ-мозг компании — Нейроний</span></p>' in sec
-    assert "Private model" not in _html() and "Защищённая ИИ-модель" not in _html() and "Secure AI model" not in _html() and "'safe'" not in _html()
+    # владелец 02.12: «защищённую модель не убирай, мы сделали это»; «Company knowledge and skills — убери»; «не Files to build, а Instructions to build»
+    assert '<p class="t-hl"><i class="fa-solid fa-shield-halved"></i><span data-i18n="safe">Защищённая ИИ-модель</span></p>' in sec
+    assert ">ИИ-мозг компании — Нейроний</span></li>" in sec and "'safe': 'Secure AI model'" in _html() and "Private model" not in _html()
     assert "Знания и навыки компании" not in sec and "Company knowledge and skills" not in _html() and "'i.s5': 'Instructions to build AI agents'" in _html()
     assert sec.count('class="t-box"') == 3 and sec.count('data-i18n="s8.incl">Что входит:</p>') == 3
     assert sec.count('data-i18n="s8.first">Первый процесс — бесплатно</p>') == 3
@@ -535,7 +535,8 @@ def test_faq_topics_on_the_left_questions_on_the_right():
     assert "Можно ли всё сделать самому?" in faq and "Can we do it all ourselves?" in html and "Консультант — по желанию" in faq
     assert "1 — $19, 2–5 — $59" in faq and "от $59 за воркфлоу" in faq and "199–250 — $2 490" in faq and "$88 за пятерых" not in faq
     assert "как на neuronium.ai" in faq and "100 — $1 330" in faq
-    assert "защищённ" not in faq.lower() and "private model" not in faq and "Как подбирается консультант?" in faq
+    assert "Что такое защищённая ИИ-модель?" in faq and "What is a secure AI model?" in html and "private model" not in faq
+    assert "Как подбирается консультант?" in faq
     # вопросы короткие — в одну строку и на телефоне (до 34 знаков)
     for q in re.findall(r'data-i18n="fq\.\w\d">([^<]+)<', faq) + re.findall(r"'fq\.\w\d': \"([^\"]+)\"", html):
         assert len(q) <= 34, q
