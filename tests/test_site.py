@@ -663,41 +663,59 @@ def _pbx():
 
 
 def test_playbook_turns_the_interview_into_as_is_and_to_be():
-    """FR-SITE167 (ред. 02.12). «В анимации интервью прям слова вычленяй и их в операции превращай, а потом операции объедини; 4–6 операций
-    AS-IS, 3–4 TO-BE; трансформация — плавно; полоски снизу убери; операции и иконки — как в andre-ai-strategy, вертикально; Интервью /
-    AS-IS / TO-BE — внизу, в одном месте, по тому, что сейчас; сверху — процесс»; заголовок EN «Tell me how (фиолет) your business (оранж)
-    works (белый)»."""
+    """FR-SITE167 (ред. 02.12 вечер). «Там должны быть процессы, а не просто списки — процесс это операции, как на скрине Нейрония: серая —
+    система, оранжевая — человек, фиолетовая — ИИ; когда процесс работает — градиент фиолетово-оранжевый»; «Tell me how your business
+    works // и получи инструкции для сборки ИИ-сотрудников»; в конце — «Сборка»: робот, вокруг него по кругу его операции, он
+    устанавливается и красиво исчезает, дальше — следующий процесс. Слова из рассказа по-прежнему становятся операциями «как есть»,
+    операции сливаются в «как будет»; подпись этапа — внизу, в одном месте."""
     html = _html()
     sec = html[html.index('<section class="slide" id="strategy"'):html.index('<section class="slide" id="neuronium"')]
     assert '<span class="l"><span class="pv">Расскажите, как</span></span><span class="l">работает <span class="go">ваш бизнес</span></span></h2>' in sec
     assert """'s4.h': '<span class="l"><span class="pv">Tell me how</span></span><span class="l"><span class="go">your business</span> works</span>'""" in html
-    assert 'data-i18n="s4.p">И получите персональный плейбук</p>' in sec and "'s4.p': 'And get your personal playbook'" in html
-    for part in ('id="pbx-stage"', 'id="pbx-txt"', 'id="pbx-ops"', 'id="pbx-tb"', 'id="pbx-brs"', 'id="pbx-ph"', '<div class="inner split vis-top">'):
+    assert 'data-i18n="s4.p">И получите инструкции для сборки ИИ-сотрудников</p>' in sec
+    assert "'s4.p': 'And get instructions to build your AI employees'" in html and "персональный плейбук" not in html
+    for part in ('id="pbx-stage"', 'id="pbx-txt"', 'id="pbx-grp"', 'id="pbx-brs"', 'id="pbx-ops"', 'id="pbx-tb"', 'id="pbx-bot"', 'id="pbx-ph"',
+                 '<div class="inner split vis-top">'):
         assert part in sec, part
-    for gone in ('pbx-cap', 'pbx-svg', 'pbx-flow', 'pbx-prev', 'pbx-next', 'pbxLayout', "'pbx.c1'"):
+    for gone in ('class="pbx-op', '.pbx-ic {', '.pbx-no {', '.pbx-who {', 'pbx-cap', 'pbx-svg', 'pbx-prev', 'pbxLayout'):
         assert gone not in html, gone
-    # операции — строками, как в продукте: значок в скруглённом квадрате, номер, название, исполнитель
-    assert ".pbx-op { position: absolute; left: 14px; right: 0; top: calc(var(--o) + var(--i) * var(--st)); height: var(--rh);" in html
-    assert ".pbx-ic { flex: 0 0 auto; width: calc(var(--rh) - 12px); height: calc(var(--rh) - 12px); border-radius: 0.6rem;" in html
+    # узлы, как на холсте Нейрония: серый — система, оранжевый — человек, фиолетовый — ИИ; стрелки сверху вниз; рамка процесса с подписью
+    assert ".pbx-nd.h { --c: #F97316; --ci: #ff8a33; } .pbx-nd.a { --c: #8854F3; --ci: #b08cff; } .pbx-nd.s { --c: rgba(255,255,255,0.3); --ci: #a0a8b8; }" in html
+    assert "PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' }" in html
+    assert ".pbx-ed::after { content: ''; position: absolute; left: 50%; bottom: -6px;" in html, "стрелка"
+    assert ".pbx-grp > b {" in html and ".pbx-grp.full { top: 0; height: var(--sh); width: 100%; }" in html
+    # процесс работает — фиолетово-оранжевый градиент по рамке узла и по стрелкам
+    assert "linear-gradient(90deg, #8854F3, #F97316, #8854F3) border-box" in html and "@keyframes pbxRun" in html
+    assert ".pbx-ed.run { background: linear-gradient(180deg, #a071ff, #ff8a33)" in html
+    # сборка: робот в кольце установки 0–100 %, вокруг — его операции, потом он исчезает
+    for part in ('.pbx-core {', '.pbx-core.inst .bar { stroke-dashoffset: 0; }', '.pbx-core.ok > em { transform: scale(1); }', '.pbx-sk {', '.pbx-sp {', '.pbx-burst {'):
+        assert part in html, part
     js = html[html.index("/* ---------- ИИ-плейбук: рассказ"):html.index("/* ---------- язык ---------- */")]
-    for fn in ("function pbxMarked(L)", "function pbxFly()", "function pbxMerge()", "function pbxPh(k, instant)", "function pbxPlay(i)", "function pbxShow(i)"):
+    for fn in ("function pbxMarked(L)", "function pbxFly()", "function pbxMerge()", "function pbxRunFlow()", "function pbxAssemble()",
+               "function pbxGrp(n, label, full, instant)", "function pbxPh(k, instant)", "function pbxPlay(i)", "function pbxShow(i)"):
         assert fn in js, fn
-    assert "g.animate(" in js and "r.animate(" in js, "полёт слов и слияние — Web Animations, только transform и opacity"
-    assert "ph: ['Интервью', 'AS-IS', 'TO-BE']" in js and "ph: ['Interview', 'AS-IS', 'TO-BE']" in js
+    assert "g.animate(" in js and "r.animate(" in js and "sk.animate(" in js and "core.animate(" in js, "полёт, слияние и сборка — Web Animations"
+    assert "ph: ['Интервью', 'AS-IS', 'TO-BE', 'Сборка']" in js and "ph: ['Interview', 'AS-IS', 'TO-BE', 'Build']" in js
     data = _pbx()
     assert [d["k"] for d in data] == ["admin", "hr", "sales", "support", "smm", "marketing", "analytics", "design", "dev", "eng"]
+    kinds = set()
     for d in data:
-        assert 3 <= len(d["g"]) <= 4 and all(g == list(range(g[0], g[-1] + 1)) for g in d["g"]), d["k"]
-        assert sorted(i for g in d["g"] for i in g) == list(range(len(d["ru"]["a"]))), d["k"]
+        assert 3 <= len(d["g"]) <= 4, d["k"]
+        assert sorted(i for g in d["g"] for i in g) == list(range(len(d["ru"]["a"]))), ("каждая операция «как есть» — в одной группе", d["k"])
         for lang in ("ru", "en"):
             L = d[lang]
-            assert 4 <= len(L["a"]) <= 6 and len(L["t"]) == len(d["g"]), (d["k"], lang)
+            assert L["n"] and L["p"] and L["b"], (d["k"], lang)
+            assert 4 <= len(L["a"]) <= 6 and len(L["t"]) == len(d["g"]) and len(L["a"]) == len(d["ru"]["a"]), (d["k"], lang)
             for a in L["a"]:
                 assert L["say"].count(a[0]) == 1, ("слово из рассказа", d["k"], lang, a[0])
-                assert a[3].startswith("fa-"), ("значок операции", d["k"], a)
-            assert any(t[1] for t in L["t"]) and any(not t[1] for t in L["t"]), ("и ИИ-агент, и человек", d["k"], lang)
+                assert a[2] in ("h", "s"), ("«как есть» — люди и системы", d["k"], a)
+                kinds.add(a[2])
+            assert all(t[1] in ("a", "h", "s") for t in L["t"]), (d["k"], lang)
+            assert {"a", "h"} <= {t[1] for t in L["t"]}, ("и ИИ, и человек", d["k"], lang)
+            kinds.update(t[1] for t in L["t"])
+            assert 3 <= len(L["s"]) <= 5 and all(s[1].startswith("fa-") for s in L["s"]), ("операции ИИ-сотрудника в сборке", d["k"], lang)
+    assert kinds == {"a", "h", "s"}
     assert "if ($('#pbx')) runPbx(id === 'strategy');" in html
-
 
 def test_automation_replaces_implementation():
     """FR-SITE168 (ред. 02.12). Меню «Consulting»; «An AI consultant builds AI Workplaces on the platform» — в одну строку; «Consultant
