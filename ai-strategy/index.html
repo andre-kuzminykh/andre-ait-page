@@ -403,7 +403,9 @@
   /* ===== 1 и 10: сцены с лицом ===== */
   .scene .hero-txt { position: absolute; z-index: 50; left: 0; right: 0; top: var(--heroH); bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: clamp(0.75rem, 2.1cqh, 1.4rem); text-align: center; padding: 0 1rem calc(1.2rem + var(--safe-b, env(safe-area-inset-bottom, 0px))); }
-  @container stage (min-width:1024px) { #hero .hero-txt { padding-top: 16cqh !important; } .scene .hero-txt { top: 0; left: 58cqw; right: 0; padding: 0 1cqw; gap: clamp(1.1rem, 2.6cqh, 1.9rem); } }
+  /* компьютер: текст — по середине тёмной части (владелец 02.12: «это же не середина и центр»): голова занимает min(60cqw, 95cqh),
+     видимая граница фото — около 0,85 её ширины; по вертикали — по середине места под шапкой */
+  @container stage (min-width:1024px) { .scene .hero-txt { top: 0; left: calc(min(60cqw, 95cqh) * 0.85); right: 0; padding: var(--hdr) 1cqw 0; gap: clamp(1.1rem, 2.6cqh, 1.9rem); } }
   @container stage (max-width:1023px) and (orientation: landscape) { .scene .hero-txt { top: 0; left: 50cqw; padding: 3.6rem 1.2rem 1rem; gap: 0.7rem; } }
   .h1 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.12; color: #fff; font-size: 29px; }
   .h1 .l { display: block; white-space: nowrap; }
@@ -418,7 +420,8 @@
     display: block; opacity: 0; transform: rotate(-12deg); pointer-events: none; will-change: transform, opacity; backface-visibility: hidden; }
   @container stage (min-width:1024px) { #seal { --sz: clamp(150px, 12.5cqw, 220px); right: auto; left: calc(min(60cqw, 95cqh) * 0.655); top: calc(4.6rem + 2cqh); }
     /* лицо справа (владелец 02.12) — печать зеркально: у головы со стороны текста */
-    html.side-r #seal { left: calc(100cqw - min(60cqw, 95cqh) * 0.655 - var(--sz)); } }
+    /* лицо справа: печать — на тёмном фоне, правым краем у границы фото (владелец 02.12: «левее, на тёмном фоне, но рядом с границей») */
+    html.side-r #seal { left: calc(100cqw - min(60cqw, 95cqh) * 0.9 - var(--sz)); } }
   @container stage (max-width:1023px) and (orientation: landscape) { #seal { --sz: clamp(84px, 24cqh, 120px); right: auto; left: calc(52cqw * 0.66); top: 3.6rem; } }
   .seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .seal .sl-ink { fill: none; stroke: #f2f2f2; }
@@ -478,7 +481,8 @@
   @container stage (min-width:1024px) and (min-height:700px) { .hint { display: flex; } }
 
   /* финал зеркальный: лицо справа и растёт из своего угла, текст слева */
-  @container stage (min-width:1024px) { .scene-r .hero-txt { left: 0; right: 58cqw; } html.side-r .speaker, html.side-r .caption { left: 75cqw; } }
+  @container stage (min-width:1024px) { .scene-r .hero-txt { left: 0; right: calc(min(60cqw, 95cqh) * 0.85); }
+    html.side-r .speaker, html.side-r .caption { left: calc(100cqw - min(60cqw, 95cqh) * 0.42); } }
   @container stage (max-width:1023px) and (orientation: landscape) { .scene-r .hero-txt { left: 0; right: 50cqw; } html.side-r .speaker, html.side-r .caption { left: 74cqw; } }
 
   /* телефон: блок «текст + анимация» у верха; рисунок сразу под текстом и по центру ширины ставит mobLayout() */
@@ -632,8 +636,14 @@
   .mq { position: relative; width: 100cqw; left: 50%; margin-left: -50cqw; margin-top: clamp(1.4rem, 4cqh, 3rem); display: flex; flex-direction: column; gap: 10px; }
   .mq-row { overflow: hidden; padding: 5px 0; margin: -5px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
   /* компьютер: ленты — от колонки до правого края экрана (рамка слайда обрезает), слева мягко гаснут у текста */
-  @container stage (min-width:1024px) { .cases-split .mq { width: 100cqw; left: 0; margin: 0; } .cases-split .cases-vis { width: 100%; } .cases-split .cases-h { display: block; }
-    .cases-split .mq-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%); mask-image: linear-gradient(90deg, transparent, #000 7%); } }
+  /* компьютер: всё по центру — заголовок и поиск по середине, под ними ленты во всю ширину экрана (владелец 02.12: «середина и центр») */
+  @container stage (min-width:1024px) {
+    .frame > .inner.split.cases-split { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(1.8rem, 5cqh, 3rem); min-height: 0; }
+    .split.cases-split > :first-child { justify-self: center; text-align: center; } .split.cases-split > :first-child .kicker { justify-content: center; }
+    .cases-split .cases-h { display: block; } .cases-split .cs-q { margin-left: auto; margin-right: auto; }
+    .split.cases-split > .vis { justify-self: stretch; width: 100%; }
+    .cases-split .mq { width: 100cqw; left: 50%; margin: 0 0 0 -50cqw; }
+    .cases-split .mq-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); } }
   .mq-track { display: flex; gap: 10px; padding-right: 10px; width: max-content; animation: mq 120s linear infinite; }
   .slide:not(.on) .mq-track { animation-play-state: paused; }
   .mq-row.rev .mq-track { animation-direction: reverse; animation-duration: 140s; }
@@ -762,7 +772,7 @@
   .legal a:hover { color: #fff; }
   /* политика и условия — внизу финального экрана (блока «Путь» больше нет, владелец 01.12) */
   .scene .st-legal { position: absolute; z-index: 50; left: 0; right: 0; bottom: calc(var(--safe-b, env(safe-area-inset-bottom, 0px)) + 1.1rem); margin: 0; padding: 0 1rem; }
-  @container stage (min-width:1024px) { #start .st-legal { left: 58cqw; right: 0; } html.side-r #start .st-legal { left: 0; right: 58cqw; } }
+  @container stage (min-width:1024px) { #start .st-legal { left: calc(min(60cqw, 95cqh) * 0.85); right: 0; } html.side-r #start .st-legal { left: 0; right: calc(min(60cqw, 95cqh) * 0.85); } }
   @container stage (max-width:1023px) { #start .hero-txt { padding-bottom: 3.4rem; } .scene .st-legal { bottom: calc(var(--safe-b, env(safe-area-inset-bottom, 0px)) + 0.55rem); padding: 0 3.6rem 0 1rem; gap: 0.2rem 1.1rem; font-size: 9px; } }
 
   /* ===== лента прогресса ===== */
@@ -805,7 +815,6 @@
   .cs-q input::placeholder { color: rgba(255,255,255,0.42); }
   .cs-q input::-webkit-search-cancel-button { display: none; }
   .cs-q button { width: 40px; height: 40px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #fff; color: #0d0b12; cursor: pointer; font-size: 13px; }
-  @container stage (min-width:1024px) { .cases-split .cs-q { margin-left: auto; } }
   @container stage (max-width:767px) { .cs-q { margin-left: auto; margin-right: auto; height: 48px; } .cs-q input { font-size: 16px; } }
 
   /* ===== кейсы во весь экран ===== */

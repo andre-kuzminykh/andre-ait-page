@@ -877,7 +877,14 @@ def test_adaptive_canvas_bubble_face_and_language_list():
     # лицо справа — первый экран и финал
     assert '<section class="slide scene scene-r" id="hero" data-head="big" data-side="right"' in html
     assert '<section class="slide scene scene-r" id="start" data-head="big" data-side="right"' in html
-    assert "html.side-r #seal { left: calc(100cqw - min(60cqw, 95cqh) * 0.655 - var(--sz)); }" in html
+    # владелец 02.12 (вечер): «100М левее, на тёмном фоне, но рядом с границей; это же не середина и центр — на других тоже выровнять»
+    assert "html.side-r #seal { left: calc(100cqw - min(60cqw, 95cqh) * 0.9 - var(--sz)); }" in html
+    assert ".scene .hero-txt { top: 0; left: calc(min(60cqw, 95cqh) * 0.85); right: 0; padding: var(--hdr) 1cqw 0;" in html, "текст — по середине тёмной части"
+    assert ".scene-r .hero-txt { left: 0; right: calc(min(60cqw, 95cqh) * 0.85); }" in html and "#hero .hero-txt { padding-top: 16cqh" not in html
+    assert "html.side-r .speaker, html.side-r .caption { left: calc(100cqw - min(60cqw, 95cqh) * 0.42); }" in html, "подпись — под серединой лица"
+    # кейсы на компьютере — по центру: заголовок и поиск по середине, ленты во всю ширину
+    assert ".frame > .inner.split.cases-split { grid-template-columns: minmax(0, 1fr); justify-items: center;" in html
+    assert ".cases-split .mq { width: 100cqw; left: 50%; margin: 0 0 0 -50cqw; }" in html
     # язык — список рядом с кнопкой, без флагов
     hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
     assert '<button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language">' in hdr
