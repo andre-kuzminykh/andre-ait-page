@@ -626,12 +626,10 @@
   .mc > span { min-width: 0; font-size: 13.5px; font-weight: 500; line-height: 1.42; color: #fff; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
   @container stage (max-width:767px) { .mc { width: 20rem; height: 4.4rem; gap: 0.8rem; padding: 0 2rem 0 1rem; border-radius: 15px; } .mc > i { font-size: 15px; } .mc > span { font-size: 12px; } }
 
-  /* ===== 8. пакеты ===== */
-  .pr-h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.4rem, 3.6cqh, 2.4rem); }
+  /* ===== 8. цены (владелец 02.12, вечер): слева — заголовок на чёрном; справа — «Сотрудников» и карточка ИИ-плейбука со всем, что получаете;
+     ниже — дополнительно: ИИ ОС со своей ценой и ссылкой, ИИ-консультанты. Ставка — на плейбук: программа установки ИИ-сотрудников ===== */
   .sz-l { padding: 0 0.55rem 0 0.75rem; font-family: var(--fm); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tx3); }
 
-  /* цены (30.11): справа от заголовка — «Сотрудников»: ползунок и поле для числа */
-  .pr-ctl { display: flex; flex-direction: column; align-self: flex-end; gap: 0.5rem; width: min(100%, 28rem); }
   .emp { display: flex; align-items: center; gap: 0.6rem; padding: 0 1.1rem 0 0.3rem; border: 1px solid var(--line2); border-radius: 999px; }
   .emp .sz-l { flex: 0 0 auto; white-space: nowrap; }
   .emp-v { flex: 0 0 auto; min-width: 3.4em; text-align: right; font-family: var(--fm); font-size: 12px; color: var(--tx3); white-space: nowrap; }
@@ -645,99 +643,67 @@
   .rng::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(136,84,243,0.32); }
   .rng:focus-visible { outline: none; } .rng:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(136,84,243,0.7); } .rng:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px rgba(136,84,243,0.7); }
 
-  .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.8rem, 1.4cqw, 1.2rem); align-items: stretch; }
-  .tier { --nf: 52px; position: relative; display: flex; flex-direction: column; gap: 0.8rem; padding: clamp(1.1rem, 2.6cqh, 1.7rem) clamp(1.1rem, 1.8cqw, 1.6rem); border-radius: 26px;
-    background: linear-gradient(170deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01)); border: 1px solid var(--line);
-    opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1), border-color 0.3s; }
-  .slide.on .tier { opacity: 1; transform: none; transition-delay: calc(0.35s + var(--i) * 0.12s), calc(0.35s + var(--i) * 0.12s), 0s; }
-  .tier:hover { border-color: rgba(255,255,255,0.22); }
-  .tier.hot { border-color: transparent; background: linear-gradient(170deg, #17112a, #0d0b12) padding-box, linear-gradient(140deg, #8854F3, #F97316) border-box; box-shadow: 0 30px 80px -30px rgba(136,84,243,0.55); }
-  /* шапка, название, цена, состав и кнопка стоят на одной линии во всех трёх карточках */
-  @container stage (min-width:1024px) or ((min-width:768px) and (orientation: portrait)) {
-    @supports (grid-template-rows: subgrid) {
-      .tiers { grid-template-rows: repeat(8, auto); row-gap: 0; }
-      /* колонка карточки не шире самой карточки: длинная цена ужимается скриптом, а не раздвигает содержимое за край (FR-SITE101) */
-      .tier { display: grid; grid-row: span 8; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-      .tier .t-pr { margin-top: 0; } .tier .t-act { align-self: end; }
-    }
-  }
-  .tier > * { min-width: 0; }
-  .t-top { display: flex; align-items: center; gap: 0.8rem; }
-  .t-ic { width: 2.4rem; height: 2.4rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--p2); background: rgba(136,84,243,0.12); }
-  .hot .t-ic { color: #fff; background: #8854F3; }
-  .t-badge { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); z-index: 2; white-space: nowrap; background: #0d0b12; font-style: normal; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--o2); padding: 0.3rem 0.8rem; border-radius: 999px; border: 1px solid rgba(249,115,22,0.55); white-space: nowrap; }
-  .t-name { margin: 0; font-family: var(--fm); font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #c4a6ff; }
+  .pr-split .pr-h { display: block; margin: 0; }
+  .pr-r { display: flex; flex-direction: column; gap: 0.8rem; width: min(100%, 31rem); min-width: 0; }
+  .pr-r .emp { height: 50px; }
+  /* карточка ИИ-плейбука: градиентная рамка, цена, тариф, что получаете, кнопка */
+  .pb-card { --nf: 54px; position: relative; display: flex; flex-direction: column; gap: 0.95rem; padding: 1.45rem 1.55rem 1.3rem; border-radius: 26px; border: 1px solid transparent;
+    background: linear-gradient(170deg, #15102a, #0c0b12) padding-box, linear-gradient(140deg, rgba(136,84,243,0.95), rgba(249,115,22,0.75)) border-box;
+    box-shadow: 0 30px 80px -34px rgba(136,84,243,0.55); }
+  .pb-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
+  .pb-name { margin: 0; font: 600 13px/1 var(--fm); letter-spacing: 0.22em; text-transform: uppercase; color: #c4a6ff; }
+  .pb-tier { padding: 0.38rem 0.72rem; border-radius: 999px; background: rgba(255,255,255,0.07); font: 600 10.5px/1 var(--fm); letter-spacing: 0.06em; color: var(--tx2); white-space: nowrap; }
   .t-pr { margin: 0; color: #fff; }
-  /* FR-SITE114/115, NFR-SITE103: цена — «$ число ,центы период»; над ней в «Год» зачёркнутая прежняя (помесячно × 12), под ней продление и
-     «≈ $X на сотрудника в месяц». Строки держат место и пустыми, строка цены — высоту крупного числа (--nf) и не переносится: карточки не растут
-     ни при каком размере команды и периоде; длинную цену ужимает скрипт (fitPrices) */
   .t-pr .pr-row { display: flex; align-items: flex-start; flex-wrap: nowrap; white-space: nowrap; min-height: var(--nf); }
   .t-pr .cur { font-size: 24px; color: var(--tx3); margin: 0.35rem 0.25rem 0 0; }
   .t-pr .num { font-size: var(--nf); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
-  .t-pr .num small { font-size: 0.5em; letter-spacing: -0.02em; }
   .t-pr .per { align-self: flex-end; font-size: 15px; color: var(--tx3); margin: 0 0 0.3rem 0.5rem; }
-  /* FR-SITE118: у 250+ — «По запросу» мельче числа, по середине строки цены; знака доллара и периода нет */
-  .t-pr .ask .cur, .t-pr .ask .per { display: none; }
-  /* «от $1 022 /мес» у ИИ-внедрения: консультант — от ставки начинающего */
-  .t-pr .pr-row.from::before { content: attr(data-from); align-self: flex-end; margin: 0 0.45rem 0.3rem 0; font-size: 15px; color: var(--tx3); }
-  .t-pr .ask .num { align-self: center; font-size: calc(var(--nf) * 0.48); letter-spacing: -0.01em; }
-  @container stage (min-width:1024px) { .tier { --nf: 54px; } }
-  .t-pr .t-was { margin: 0 0 0.35rem; min-height: 1.4em; font-size: 14px; line-height: 1.4; white-space: nowrap; color: var(--tx3); }
-  .t-pr .t-was s { text-decoration-thickness: 1.5px; text-decoration-color: rgba(249,115,22,0.85); }
-  .t-pr .t-add { margin: 0.7rem 0 0; min-height: 1.4em; font-size: 13px; line-height: 1.4; color: var(--tx3); white-space: nowrap; } .t-pr .t-add + .t-add { margin-top: 0.15rem; } .t-pr .t-add b { color: #fff; font-weight: 700; }
-  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
-  .t-inc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0.2rem; flex: 1 1 auto; }
-  .t-inc button { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.3rem 0; background: none; border: 0; color: #fff; font: 600 13.5px var(--fm); letter-spacing: 0.01em; text-align: left; cursor: pointer; transition: color 0.2s; }
-  .t-inc button i { width: 1.1rem; text-align: center; color: var(--p2); font-size: 13px; }
-  .t-pr .th, .t-inc .th { display: inline-block; width: 0.32em; }
-  /* FR-SITE149 (ред. NFR-SITE103): подгонка цены (fitPricing → shrink) меняет кегль и тут же меряет — у того, что она ужимает, и у рамки, которую
-     масштабирует, переходов нет. Иначе при prefers-reduced-motion общее правило (transition-duration 0.001s у всех элементов при transition-property
-     all по умолчанию) делало смену кегля переходом в 1 мс: замер в том же кадре видел прежнюю раскладку, подгонки чередовали «влезло» и
-     «вылезло», и цена «ИИ-трансформации» выходила за карточку */
-  #pkgs .t-pr, #pkgs .t-pr *, #pkgs .t-c, #pkgs .t-c *, #pricing .frame > .inner { transition: none !important; }
-  /* компьютер с холстом уже 1280 (высокое окно): строки чека и кнопка — в одну строку */
-  @container stage (min-width:1024px) and (max-width:1279px) { .t-inc button { font-size: 12px; gap: 0.6rem; } .tier .t-go { font-size: 12px; padding: 0.9rem 0.8rem; gap: 0.5rem; white-space: nowrap; } }
-  /* телефон: пакеты листаются вбок по порядку — ИИ-плейбук, ИИ ОС, ИИ-автоматизация (владелец 01.12: мультивыбор вместо «Рекомендуем») */
-  /* телефон невысокий: цены прижаты к верху, чтобы кружок внизу справа не закрывал строки чека */
-  @container stage (max-width:767px) and (max-height:760px) { #pricing .frame > .inner { margin-top: 0; } }
-  .t-inc .t-c { margin-left: auto; padding-left: 0.8rem; white-space: nowrap; font-weight: 500; color: rgba(255,255,255,0.42); }
-  /* строка чека не переносится: длинную цену ужимает скрипт (fitPrices), карточка не растёт */
-  .t-inc button > span[data-i18n] { white-space: nowrap; }
-  @container stage (min-width:1024px) { #pricing .frame > .inner { padding-right: calc(var(--bs) + var(--bm) + 14px - var(--gut)); } }
-  .t-inc button:hover { color: var(--p2); }
-  .t-act { align-self: stretch; display: flex; flex-direction: column; gap: 0.8rem; }
-  .tier .t-go { display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; padding: 1rem 1.2rem; border: 0; border-radius: 16px; background: #f3eef8; color: #0d0b12;
-    font: 600 13.5px var(--fm); letter-spacing: 0.02em; cursor: pointer; transition: all 0.3s ease; }
-  @media (hover:hover) { .tier .t-go:hover { background: linear-gradient(100deg, #8854F3 0%, #F97316 50%, #8854F3 100%); background-size: 250% 250%; color: #fff;
+  .t-pr .req .cur, .t-pr .req .per { display: none; }
+  .t-pr .req .num { align-self: center; font-size: calc(var(--nf) * 0.52); letter-spacing: -0.01em; }
+  .t-pr .th { display: inline-block; width: 0.32em; }
+  .pb-desc { margin: -0.3rem 0 0; font-size: 14px; line-height: 1.45; font-weight: 600; color: #fff; }
+  .pb-inc { list-style: none; margin: 0; padding: 0.95rem 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.6rem; }
+  .pb-inc li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 13px; line-height: 1.45; color: var(--tx2); }
+  .pb-inc li > i { flex: 0 0 auto; width: 1.1rem; margin-top: 0.16rem; text-align: center; font-size: 12px; color: var(--p2); }
+  /* функции, по которым собираются ИИ-сотрудники (наборы ИИ-навыков) */
+  .pb-fn { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.45rem 0 0; }
+  .pb-fn span { padding: 0.24rem 0.5rem; border-radius: 6px; background: rgba(136,84,243,0.15); font: 600 10px/1.2 var(--fm); letter-spacing: 0.02em; color: #ddd0ff; white-space: nowrap; }
+  .pb-go { display: flex; align-items: center; gap: 1rem; margin-top: 0.2rem; }
+  .pb-go .t-go { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; padding: 0.95rem 1.3rem; border: 0; border-radius: 16px;
+    background: #f3eef8; color: #0d0b12; font: 600 13px var(--fm); letter-spacing: 0.02em; white-space: nowrap; cursor: pointer; transition: all 0.3s ease; }
+  @media (hover:hover) { .pb-go .t-go:hover { background: linear-gradient(100deg, #8854F3 0%, #F97316 50%, #8854F3 100%); background-size: 250% 250%; color: #fff;
       box-shadow: 0 10px 25px -5px rgba(136,84,243,0.45); transform: translateY(-2px); animation: gradientShimmer 4.5s ease infinite; } }
-  /* FR-SITE117 (владелец 26.11: «эту кнопку убери, просто должно быть снизу под каждой написано First process free»): под кнопкой каждого пакета */
-  .t-foot { margin: 0; text-align: center; font-size: 11.5px; color: var(--tx3); white-space: nowrap; }
-  /* телефон: карточка компактнее, чтобы блок помещался без прокрутки */
-  @container stage (max-width:767px) { .tier { --nf: 40px; gap: 0.6rem; padding: 1rem 1rem 0.9rem; } .t-pr .cur { font-size: 18px; } .t-pr .per { font-size: 13px; } .t-pr .t-was { margin-bottom: 0.2rem; font-size: 12.5px; }
-    .t-pr .t-add { margin-top: 0.35rem; font-size: 11.5px; } .t-pr .t-add + .t-add { margin-top: 0.05rem; }
-    .t-inc button { padding: 0.18rem 0; font-size: 12px; } .tier .t-go { padding: 0.75rem 1rem; font-size: 12px; } .t-act { gap: 0.5rem; } .t-foot { font-size: 10.5px; } }
-  .hot .btn { border-color: rgba(255,255,255,0.5); }
-  /* телефон: пакеты листаются вбок, следующий виден краем */
-  @container stage (max-width:1023px) and (orientation: landscape) {
-    .tiers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 1rem 0 3rem; margin: 0 0 -2.4rem; }
-    .tiers::-webkit-scrollbar { display: none; }
-    .tier { scroll-snap-align: start; }
-  }
+  .t-foot { margin: 0; font-size: 11.5px; color: var(--tx3); }
+  /* дополнительно: ИИ ОС и ИИ-консультанты — строкой: значок, название и пояснение, цена, ссылка */
+  .ad-h { margin: 0.35rem 0 -0.25rem 0.3rem; font: 600 10.5px/1 var(--fm); letter-spacing: 0.18em; text-transform: uppercase; color: var(--tx3); }
+  .ad { display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 1.05rem; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); color: #fff;
+    text-decoration: none; transition: border-color 0.3s, background 0.3s, transform 0.3s; }
+  @media (hover:hover) { .ad:hover { border-color: rgba(160,113,255,0.55); background: rgba(136,84,243,0.07); transform: translateY(-1px); } .ad:hover .ad-go { color: #fff; } }
+  .ad > i:first-child { flex: 0 0 auto; width: 1.2rem; text-align: center; font-size: 15px; color: #fff; }
+  .ad-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+  .ad-t b { font-size: 13.5px; font-weight: 600; } .ad-t small { font-size: 11.5px; color: var(--tx3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ad-p { flex: 0 0 auto; font: 700 13px/1.2 var(--fm); color: #fff; white-space: nowrap; text-align: right; }
+  .ad-p small { font-weight: 500; font-size: 11px; color: var(--tx3); }
+  .ad-go { flex: 0 0 auto; font-size: 10.5px; color: var(--tx3); transition: color 0.25s; }
+  /* подгонка цены меняет кегль и сразу меряет — без переходов */
+  #pkgs .t-pr, #pkgs .t-pr *, #pricing .frame > .inner { transition: none !important; }
+  /* компьютер: пара по середине, справа — место под кружок */
+  @container stage (min-width:1024px) { #pricing .frame > .inner { padding-right: calc(var(--bs) + var(--bm) + 14px - var(--gut)); } .pr-split { grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); } }
   @container stage (max-width:767px) {
-    .tiers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * var(--gut)) -4rem; padding: 1rem var(--gut) 4.6rem; scrollbar-width: none; }
-    .tier.hot { box-shadow: 0 22px 56px -26px rgba(136,84,243,0.55); }
-    .tiers::-webkit-scrollbar { display: none; }
-    .tier { scroll-snap-align: center; }
-    .sz-l { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0 0.2rem 0 0.5rem; font-size: 9.5px; letter-spacing: 0.1em; white-space: nowrap; }
-    /* телефон: «Сотрудников» во всю ширину — подпись и число строкой над ползунком; ползунок и кнопки — не ниже 44 px под палец (NFR-SITE103) */
     #pricing .frame > .inner { margin-top: 0; }
-    .pr-h { margin-bottom: 0.9rem; }
-    .pr-h .pr-ctl { align-self: center; width: 100%; gap: 0.45rem; }
-    .emp { flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; padding: 0.5rem 1rem 0; border-radius: 22px; }
-    .emp .sz-l { padding: 0; } .emp-v { min-width: 0; font-size: 11.5px; } .emp .rng { order: 1; flex: 1 1 100%; }
-
-    .tier .t-go { min-height: 44px; }
+    .pr-split { gap: 1rem; } .pr-r { width: 100%; gap: 0.6rem; }
+    .sz-l { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0 0.2rem 0 0.5rem; font-size: 9.5px; letter-spacing: 0.1em; white-space: nowrap; }
+    /* телефон: «Сотрудников» и число строкой над ползунком */
+    .pr-r .emp { height: auto; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; padding: 0.5rem 1rem 0; border-radius: 22px; }
+    .emp .sz-l { padding: 0; } .emp .rng { order: 1; flex: 1 1 100%; }
+    .pb-card { --nf: 42px; gap: 0.75rem; padding: 1.1rem 1.1rem 1rem; border-radius: 22px; }
+    .t-pr .cur { font-size: 18px; } .t-pr .per { font-size: 13px; }
+    .pb-desc { font-size: 13px; } .pb-inc { padding-top: 0.75rem; gap: 0.45rem; } .pb-inc li { font-size: 12px; gap: 0.6rem; }
+    .pb-go { flex-direction: column; align-items: stretch; gap: 0.45rem; } .pb-go .t-go { min-height: 44px; padding: 0.8rem 1rem; font-size: 12px; } .t-foot { text-align: center; font-size: 10.5px; }
+    .ad { padding: 0.65rem 0.85rem; gap: 0.7rem; } .ad-t b { font-size: 12.5px; } .ad-t small { font-size: 10.5px; } .ad-p { font-size: 12px; }
   }
+  /* телефон: в карточке без повтора заголовка («Программа установки ИИ-сотрудников») и без плашек функций — крупнее и без ужатия */
+  @container stage (max-width:767px) { .pb-fn, .pb-desc { display: none; } }
   /* ===== 9. вопросы ===== */
   .faq { max-width: 50rem; }
   @container stage (max-width:1023px) { .frame > .inner.faq { max-width: 40rem; } }
@@ -975,7 +941,7 @@
   .aw-btn.done .pg { opacity: 0; }
   /* телефон: снизу справа — конверт «Написать»; содержимое кончается выше него */
   @container stage (max-width:767px) {
-    #automation .frame { padding-bottom: calc(var(--safeB) + 2.6rem + var(--safe-b, env(safe-area-inset-bottom, 0px))); }
+    #automation .frame, #pricing .frame { padding-bottom: calc(var(--safeB) + 2.6rem + var(--safe-b, env(safe-area-inset-bottom, 0px))); }
   }
   @container stage (max-width:767px) and (max-height:700px) { .aut .awp-chat { height: 206px; } }
   .aw-row { transition: background 0.3s ease, box-shadow 0.3s ease; }
@@ -1501,13 +1467,7 @@
   function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }
   /* ИИ ОС — в месяц, как на neuronium.ai; больше 100 человек — по запросу (Enterprise) */
   function osPrice(n) { return n > OS_MAX ? null : nice(n * (20 - 10 / 3 * Math.log(n) / Math.LN10)); }
-  function pkgPrice(key, n) {
-    if (n >= MAXN) return null;
-    var S = pbPrice(n), P = osPrice(n);
-    if (key === 'strategy') return { now: S, per: 'once', s: S, p: 0 };
-    if (key === 'platform') return P == null ? null : { now: P, per: 'mo', s: S, p: P };
-    return { now: WORKFLOW, per: 'wf', s: S, p: P, from: true };
-  }
+
   /* ползунок: 1…250 по логарифму (1 — 16 — 250 на равных отрезках); набрать можно любое число — от 251 «по запросу» */
   function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, v / 1000)))); }
   function nToPos(n) { return n >= RNG_MAX ? 1000 : Math.round(Math.log(Math.max(1, n)) / Math.log(RNG_MAX) * 1000); }
@@ -1516,10 +1476,11 @@
   function plural(n, f) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? f[0] : d >= 2 && d <= 4 && (h < 12 || h > 14) ? f[1] : f[2]; }
   var TXT = {
     ru: { free: 'Бесплатно', req: 'По запросу', contact: 'Связаться', once: 'разово', mo: '/мес', from: 'от',
-          addS: function (m) { return '+ ' + m + ' разово — ИИ-плейбук'; }, addOs: function (m) { return '+ ИИ ОС ' + m + ' в месяц'; }, wf: 'за воркфлоу',
-          who: function (n) { return plural(n, ['сотрудник', 'сотрудника', 'сотрудников']); }, onReq: 'по запросу', bxS: 'разово, без подписки',
-          bxP: function (n) { return n <= 10 ? 'Pro — до 10 человек' : n <= OS_MAX ? 'Team — до 100 человек' : 'Enterprise — по запросу'; }, bxT: 'консультант — по сложности карты',
-          addOsReq: '+ ИИ ОС — по запросу',
+          onReq: 'по запросу',
+          /* новая карточка цен (02.12, вечер): тариф плейбука по сетке, цена ИИ ОС в месяц, консультанты, функции ИИ-сотрудников */
+          tier: function (t, more) { return more ? MAXN + '+ сотрудников' : t === 1 ? '1 сотрудник' : 'до ' + t + ' сотрудников'; },
+          osP: function (m) { return m + ' <small>/мес</small>'; }, wfP: function (m) { return 'от ' + m + ' <small>за воркфлоу</small>'; },
+          fns: ['Менеджмент', 'HR', 'Маркетинг', 'SMM', 'Продажи', 'Поддержка', 'Аналитика', 'Дизайн', 'Разработка', 'Инжиниринг'],
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
           ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'],
                  platform: ['Сначала ИИ-плейбук?', 'ИИ ОС запускает процессы из вашего плейбука.', 'Сначала плейбук', 'Сразу к ИИ ОС'],
@@ -1531,10 +1492,10 @@
           path: { pick: 'ваш выбор', note: function (s, n) { return 'Вы выбрали: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'продолжить' },
           mw: { bad: 'Укажите Telegram (@username) или email' } },
     en: { free: 'Free', req: 'On request', contact: 'Contact us', once: 'one-time', mo: '/mo', from: 'from',
-          addS: function (m) { return '+ ' + m + ' one-time — AI Playbook'; }, addOs: function (m) { return '+ AI OS ' + m + ' a month'; }, wf: 'per workflow',
-          who: function (n) { return n === 1 ? 'employee' : 'employees'; }, onReq: 'on request', bxS: 'one-time, no subscription',
-          bxP: function (n) { return n <= 10 ? 'Pro · up to 10 people' : n <= OS_MAX ? 'Team · up to 100 people' : 'Enterprise · on request'; }, bxT: 'consultant matched to the map',
-          addOsReq: '+ AI OS — on request',
+          onReq: 'on request',
+          tier: function (t, more) { return more ? MAXN + '+ employees' : t === 1 ? '1 employee' : 'up to ' + t + ' employees'; },
+          osP: function (m) { return m + ' <small>/mo</small>'; }, wfP: function (m) { return 'from ' + m + ' <small>per workflow</small>'; },
+          fns: ['Management', 'HR', 'Marketing', 'SMM', 'Sales', 'Support', 'Analytics', 'Design', 'Development', 'Engineering'],
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
           ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'],
                  platform: ['Start with the AI Playbook?', 'AI OS runs the processes from your playbook.', 'Playbook first', 'Straight to AI OS'],
@@ -1570,16 +1531,11 @@
     'cs.ph': 'Text your task',
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
-    's8.k': 'Pricing', 's8.h': '<span class="l">Choose your <span class="go">path</span> to</span> <span class="l"><span class="pv">AI transformation</span></span>', 's8.step1': 'Employees',
-    'p1': 'AI Playbook', 'p2': 'AI OS', 'p3': 'AI Automation', 's8.first': 'First process free', 's8.incl': 'What’s included:',
-    's8.sub': 'Priced by headcount; over 250 — on request', 'd.s': 'A map of your processes and an AI transformation plan',
-    's8.c.strategy': 'Get your AI Playbook', 's8.c.platform': 'Launch AI OS', 's8.c.transformation': 'Start AI automation',
-    'i.s1': 'Free AI assessment', 'i.s2': 'Map of current processes', 'i.s3': 'Process design with AI', 'i.s4': 'AI transformation plan', 'i.s5': 'Instructions to build AI agents',
-    'n.s': 'Build the AI agents anywhere — from the playbook files',
-    'i.p1': 'Everything in AI Playbook', 'i.p2': 'Company Brain — Neuronium', 'i.p3': '100 AI employees', 'i.p4': 'AI workflows from your playbook',
-    'n.p': 'You assemble the AI employees yourself, like a construction kit', 'safe': 'Secure AI model',
-    'i.t1': 'Everything in AI OS', 'i.t2': 'An AI consultant sets it up from your map', 'i.t3': 'Consultant matched to the map’s complexity', 'i.t4': 'Workplaces for your team and clients',
-    'n.t': 'An AI consultant helps you set everything up',
+    's8.k': 'Pricing', 's8.h': '<span class="l">The <span class="go">install program</span></span><span class="l">for <span class="pv">AI employees</span></span>', 's8.step1': 'Employees',
+    's8.sub': 'One-time, priced by headcount', 's8.first': 'First process free', 's8.c.strategy': 'Get your AI Playbook',
+    'pb.n': 'AI Playbook', 'pb.d': 'An install program for your company’s AI employees', 'pb.i1': 'Process map: as-is and to-be',
+    'pb.i2': 'AI employees — sets of AI skills by function', 'pb.i3': 'Build instructions for Claude Code, Codex, n8n and Neuronium', 'pb.i4': 'Step-by-step rollout plan',
+    'ad.h': 'Add-ons', 'ad.os': 'AI OS — Neuronium', 'ad.oss': 'Run your AI employees · secure AI model', 'ad.c': 'AI consultants', 'ad.cs': 'Help you build and set it up',
     's9.h': '<span class="l">From <span class="pv">assessment</span></span><span class="l">to <span class="go">consulting</span></span>',
     'ft.g': "General", 'ft.m': "Assessment", 'ft.s': "Playbook", 'ft.o': "OS", 'ft.t': "Consulting",
     'fq.g1': "What is AI transformation?", 'fa.g1': "Rebuilding how your company works: AI agents handle the routine while people set goals, review and decide. The business grows without growing headcount.",
@@ -1601,7 +1557,7 @@
     'fq.s5': "How long does it take?", 'fa.s5': "From a few days to two weeks, depending on the number of processes.",
     'fq.o1': "What is AI OS?", 'fa.o1': "An operating system with AI — Neuronium: company knowledge, skills, AI processes and AI employees in one place. You assemble the AI employees yourself, like a construction kit.",
     'fq.o2': "How does AI OS use the playbook?", 'fa.o2': "The playbook is deployed in Neuronium: every process gets its AI employees, and people step in where a decision is needed.",
-    'fq.o3': "How much is AI OS?", 'fa.o3': "A monthly subscription — the same as on neuronium.ai: the bigger the team, the less per person. 1 — $20, 3 — $55, 10 — $165, 30 — $450, 100 — $1,330; with your own AI provider key — $19 a month; over 100 people — on request. The playbook is a separate one-time payment.",
+    'fq.o3': "How much is AI OS?", 'fa.o3': "A monthly subscription — the same as on neuronium.ai: the bigger the team, the less per person. 1 — $20, 3 — $55, 10 — $165, 30 — $450, 100 — $1,330; over 100 people — on request. The playbook is a separate one-time payment.",
     'fq.o4': "What is a secure AI model?", 'fa.o4': "AI OS runs on a secure AI model: your company’s data, documents and messages stay yours. Agents see only the systems you connect and follow the rules you approve.",
     'fq.o5': "Do I need an IT team?", 'fa.o5': "No: AI OS is ready, and the processes are set up from your playbook.",
     'fq.o6': "Which tools connect?", 'fa.o6': "Email, calendar, Google Drive, Telegram, WhatsApp, Slack and your other company systems.",
@@ -2858,28 +2814,24 @@
     rg.value = String(nToPos(n)); rg.style.setProperty('--fill', (nToPos(n) / 10).toFixed(2) + '%'); rg.setAttribute('aria-valuetext', P.emp(n, more));
     var inp = $('#emp-in'); if (document.activeElement !== inp) inp.value = more ? MAXN + '+' : String(n);
     function big(d) { return thin(money(d, L).slice(1)); }
-    $$('#pkgs .tier').forEach(function (c) {
-      var key = c.getAttribute('data-pkg'), p = pkgPrice(key, n), row = $('.pr-row', c);
-      row.classList.toggle('ask', !p); row.classList.toggle('from', !!(p && p.from)); row.setAttribute('data-from', P.from);
-      roll($('.num', row), p ? big(p.now) : P.req, quiet);
-      $('.per', row).textContent = !p ? '' : p.per === 'once' ? P.once : p.per === 'wf' ? P.wf : P.mo;
-      /* без «≈ на сотрудника» (владелец 01.12): у ИИ ОС — плейбук разово; у автоматизации
-         (консультант от $59 за воркфлоу) — ИИ ОС в месяц (больше 100 человек — по запросу) и плейбук разово */
-      var nx = '', em = '';
-      if (p && key === 'platform') nx = P.addS(money(p.s, L));
-      if (p && key === 'transformation') { nx = p.p != null ? P.addOs(money(p.p, L)) : P.addOsReq; em = P.addS(money(p.s, L)); }
-      roll($('.t-next', c), thin(nx), quiet); roll($('.t-emp', c), thin(em), quiet);
-      /* плашка — как у n8n главный объём тарифа: сколько сотрудников и что это значит для пакета (у ИИ ОС — план Нейрония) */
-      var bx = $('.t-box', c);
-      /* 251+ — «сотрудников» (who(0) — множественное число в обоих языках) */
-      if (bx) bx.innerHTML = '<b>' + (more ? MAXN + '+' : n) + '</b><span>' + P.who(more ? 0 : n) + ' · ' +
-        (more ? P.onReq : key === 'strategy' ? P.bxS : key === 'platform' ? P.bxP(n) : P.bxT) + '</span>';
-      /* своя кнопка: до 251 — в продукт с пакетом, размером и языком; от 251 — «Связаться» (заявка) */
-      var go = c.querySelector('.t-go [data-i18n]'); go.innerHTML = p ? t(go.getAttribute('data-i18n')) : P.contact;
-      var a = go.parentNode;
-      a.setAttribute('href', p ? entryUrl(key, n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource(key)));
-      if (p) a.removeAttribute('aria-haspopup'); else a.setAttribute('aria-haspopup', 'dialog');
-    });
+    /* карточка ИИ-плейбука: цена разово по сетке и тариф; больше 250 — «По запросу» и «Связаться» (заявка) */
+    var S = more ? null : pbPrice(n), tierTop = 0, i;
+    for (i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) { tierTop = PB_TIERS[i][0]; break; }
+    var row = $('#pb-row'); row.classList.toggle('req', !S);
+    roll($('#pb-num'), S ? big(S) : P.req, quiet);
+    $('#pb-per').textContent = S ? P.once : '';
+    $('#pb-tier').textContent = P.tier(tierTop, more);
+    var go = $('#pb-go'), gs = $('[data-i18n]', go); gs.innerHTML = S ? t(gs.getAttribute('data-i18n')) : P.contact;
+    go.setAttribute('href', S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource('strategy')));
+    if (S) go.removeAttribute('aria-haspopup'); else go.setAttribute('aria-haspopup', 'dialog');
+    /* функции, по которым собираются ИИ-сотрудники */
+    var fn = $('#pb-fn'); if (fn && fn.getAttribute('data-l') !== L) { fn.innerHTML = P.fns.map(function (x) { return '<span>' + x + '</span>'; }).join(''); fn.setAttribute('data-l', L); }
+    /* дополнительно: ИИ ОС — в месяц, как на neuronium.ai (больше 100 — по запросу); консультанты — от $59 за воркфлоу */
+    var O = more ? null : osPrice(n);
+    $('#ad-os-p').innerHTML = O != null ? P.osP(thin(money(O, L))) : P.onReq;
+    $('#ad-cons-p').innerHTML = P.wfP(money(WORKFLOW, L));
+    $('#ad-os').setAttribute('href', L === 'ru' ? 'https://neuronium.ai/ru/' : 'https://neuronium.ai/');
+    $('#ad-cons').setAttribute('href', partnersUrl());
     fitPricing();
   }
   /* длинная цена не переносится и не распирает карточку: цифры ужимаются по ширине карточки, высота строки цены прежняя (--nf, NFR-SITE103) */
@@ -2893,7 +2845,6 @@
   }
   function fitPrices() {
     $$('#pkgs .pr-row').forEach(function (r) { shrink(r, $('.num', r), 0.55); });
-    $$('#pkgs .t-add').forEach(function (a) { shrink(a, a, 0.7); });
   }
   /* слайд цен не листается внутри (FR-SITE95): если содержимое выше рамки — оно ужимается целиком */
   /* строки «в одну строку»: не влезают — шрифт уменьшается ровно настолько, чтобы влезли (не меньше 9 px) */
@@ -2912,11 +2863,13 @@
   function fitPricing() {
     var fr = $('#pricing .frame'), inn = fr && fr.firstElementChild; if (!inn) return;
     inn.style.zoom = ''; fitPrices();
-    var cs = getComputedStyle(fr), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    /* телефон: не мельче 0,9 (владелец 02.12: «всё мелко, ничего не видно») — если и так не влезает, экран цен листается */
+    var cs = getComputedStyle(fr), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), zmin = SW() < 768 ? 0.9 : 0.5;
     for (var i = 0; i < 3; i++) {
       var room = fr.clientHeight - pad, now = fr.scrollHeight - pad, z = parseFloat(inn.style.zoom) || 1;
       if (now <= room + 0.5) return;
-      inn.style.zoom = (z * room / now * 0.995).toFixed(4);
+      inn.style.zoom = Math.max(zmin, z * room / now * 0.995).toFixed(4);
+      if (z <= zmin) return;
     }
   }
   if ($('#emp-n')) {

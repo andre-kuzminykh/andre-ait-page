@@ -427,11 +427,12 @@ def test_seat_price_formula():
     for n in range(1, 101):
         assert os_price(n) >= prev, n
         prev = os_price(n)
-    assert "if (n >= MAXN) return null;" in js
-    assert "if (key === 'platform') return P == null ? null : { now: P, per: 'mo', s: S, p: P };" in js
-    assert "return { now: WORKFLOW, per: 'wf', s: S, p: P, from: true };" in js
+    # 02.12 (вечер): ИИ ОС — допом на карточке цен: своя цена в месяц (больше 100 — по запросу), консультанты — от $59 за воркфлоу
+    assert "var O = more ? null : osPrice(n);" in js and "$('#ad-os-p').innerHTML = O != null ? P.osP(thin(money(O, L))) : P.onReq;" in js
+    assert "$('#ad-cons-p').innerHTML = P.wfP(money(WORKFLOW, L));" in js
     assert "own:" not in js and "$19/мес со своим ключом" not in js and "own AI key" not in js, "владелец 02.12: «or $19/mo with your own AI key — убери»"
-    assert "bxP: function (n) { return n <= 10 ? 'Pro — до 10 человек' : n <= OS_MAX ? 'Team — до 100 человек' : 'Enterprise — по запросу'; }" in js
+    assert "своим ключом ИИ-провайдера" not in _html() and "own AI provider key" not in _html(), "и в FAQ свой ключ не упоминаем"
+    assert "pkgPrice" not in js and "bxP" not in js and "addOs:" not in js
 
 
 def test_ai_os_tiers():
@@ -453,51 +454,58 @@ def test_ai_os_tiers():
             148: 1490, 149: 1990, 198: 1990, 199: 2490, 250: 2490, 251: None}
     assert {n: pb_price(n) for n in want} == want
     assert "function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }" in js
-    assert "if (key === 'strategy') return { now: S, per: 'once', s: S, p: 0 };" in js and "var S = pbPrice(n), P = osPrice(n);" in js
+    assert "var S = more ? null : pbPrice(n), tierTop = 0, i;" in js and "$('#pb-tier').textContent = P.tier(tierTop, more);" in js
     assert "OS_TIERS" not in js and "seatPrice" not in js and "osTier" not in js
     assert "function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, v / 1000)))); }" in js
 
 
 def test_pricing_controls_and_cards():
-    """FR-SITE158 (ред. 01.12, FR-SITE170). ИИ-плейбук / ИИ ОС / ИИ-автоматизация «в таком формате, а не горизонтально» (как цены
-    n8n): шапка — по центру столбцом (заголовок, строка, число сотрудников); у карточки — название, описание, цена, плашка с командой,
-    своя кнопка, «первый процесс — бесплатно», главное и «что входит»; без «≈ на сотрудника», значков в квадратах и «Рекомендуем»."""
+    """FR-SITE170 (ред. 02.12 вечер). Владелец: «слева так же на чёрном тайтл и т. д., а справа ползунок и ввод количества сотрудников и
+    сразу вся инфа, что получаешь, на карточке с ценником; допом — AI OS со своими ценами и ссылкой, и консультанты допом помогут; основное —
+    ставка на плейбук: программа для установки ИИ-сотрудников; ИИ-сотрудники — наборы ИИ-навыков (процессов) по функциональным категориям;
+    минималистично». Слева — надзаголовок, заголовок «Программа установки ИИ-сотрудников», строка; справа — «Сотрудников» (ползунок и
+    число), карточка ИИ-плейбука (цена разово, тариф, что получаете — с функциями, своя кнопка, «первый процесс — бесплатно»), ниже —
+    «Дополнительно»: ИИ ОС — Нейроний (защищённая ИИ-модель, цена в месяц, ссылка) и ИИ-консультанты (от $59 за воркфлоу, ссылка)."""
     sec = _pricing()
     html = _html()
-    assert '<div class="inner pr-n">' in sec and 'class="pr-sub" data-i18n="s8.sub"' in sec
-    assert ".pr-n .pr-h { flex-direction: column; flex-wrap: nowrap; align-items: center;" in html
+    assert '<div class="inner split pr-split">' in sec and '<div class="pr-r st d1" id="pkgs">' in sec
+    assert sec.index('class="pr-h st"') < sec.index('id="pkgs"'), "слева — заголовок, справа — ползунок и карточка"
+    assert 'data-i18n="s8.h"><span class="l">Программа <span class="go">установки</span></span><span class="l"><span class="pv nw">ИИ-сотрудников</span></span></h2>' in sec
+    assert """'s8.h': '<span class="l">The <span class="go">install program</span></span><span class="l">for <span class="pv">AI employees</span></span>'""" in html
     assert 'id="emp-n" type="range" min="0" max="1000" step="1" value="291"' in sec and 'id="emp-in" type="text" inputmode="numeric"' in sec
-    assert 'id="period"' not in sec and 'id="bands"' not in sec and "−17%" not in html
-    assert re.findall(r'<article class="tier" data-pkg="(\w+)"', sec) == ["strategy", "platform", "transformation"]
-    assert 't-ic' not in sec and 'Рекомендуем' not in sec and '≈' not in sec and 'role="checkbox"' not in sec and 'pr-tot' not in sec
-    for key, name in (("p1", "ИИ-плейбук"), ("p2", "ИИ ОС"), ("p3", "ИИ-автоматизация")):
-        assert '<p class="t-name" data-i18n="%s">%s</p>' % (key, name) in sec, name
-    for item in ("Карта текущих процессов", "Проектирование процессов с ИИ", "План ИИ-трансформации", "Инструкции для сборки ИИ-агентов"):
-        assert ">%s</span></li>" % item in sec, item
-    assert '<p class="t-hl"><i class="fa-solid fa-gauge-high"></i><span data-i18n="i.s1">Бесплатная ИИ-диагностика</span></p>' in sec
-    # владелец 02.12: «защищённую модель не убирай, мы сделали это»; «Company knowledge and skills — убери»; «не Files to build, а Instructions to build»
-    assert '<p class="t-hl"><i class="fa-solid fa-shield-halved"></i><span data-i18n="safe">Защищённая ИИ-модель</span></p>' in sec
-    assert ">ИИ-мозг компании — Нейроний</span></li>" in sec and "'safe': 'Secure AI model'" in _html() and "Private model" not in _html()
-    assert "Знания и навыки компании" not in sec and "Company knowledge and skills" not in _html() and "'i.s5': 'Instructions to build AI agents'" in _html()
-    assert sec.count('class="t-box"') == 3 and sec.count('data-i18n="s8.incl">Что входит:</p>') == 3
-    assert sec.count('data-i18n="s8.first">Первый процесс — бесплатно</p>') == 3
-    for pkg, cta in (("strategy", "Получить ИИ-плейбук"), ("platform", "Запустить ИИ ОС"), ("transformation", "Начать ИИ-автоматизацию")):
-        assert 'data-pick="%s"><span data-i18n="s8.c.%s">%s</span>' % (pkg, pkg, cta) in sec, pkg
+    assert sec.index('id="emp-n"') < sec.index('class="pb-card"'), "ползунок — над карточкой"
+    assert sec.count('<article class="pb-card"') == 1 and 'class="tier"' not in sec and 'class="tiers"' not in html
+    assert 'id="pb-num"' in sec and 'id="pb-tier"' in sec and 'data-pick="strategy"><span data-i18n="s8.c.strategy">Получить ИИ-плейбук</span>' in sec
+    assert 'data-i18n="s8.first">Первый процесс — бесплатно</p>' in sec
+    for item in ("Карта процессов: как есть и как будет", "ИИ-сотрудники — наборы ИИ-навыков по функциям",
+                 "Инструкции сборки для Claude Code, Codex, n8n и Нейрония", "План внедрения по шагам"):
+        assert ">%s</span>" % item in sec, item
+    assert "fns: ['Менеджмент', 'HR', 'Маркетинг', 'SMM', 'Продажи', 'Поддержка', 'Аналитика', 'Дизайн', 'Разработка', 'Инжиниринг']," in html
+    assert "fns: ['Management', 'HR', 'Marketing', 'SMM', 'Sales', 'Support', 'Analytics', 'Design', 'Development', 'Engineering']," in html
+    # допом — ИИ ОС (с защищённой моделью) и консультанты, у каждого своя цена и ссылка
+    assert 'data-i18n="ad.h">Дополнительно</p>' in sec and "'ad.h': 'Add-ons'" in html
+    assert '<a class="ad" id="ad-os" href="https://neuronium.ai/ru/"' in sec and 'data-i18n="ad.oss">Запуск ИИ-сотрудников · защищённая ИИ-модель</small>' in sec
+    assert "'ad.oss': 'Run your AI employees · secure AI model'" in html and "Private model" not in html
+    assert '<a class="ad" id="ad-cons" href="https://partners.andre.technology/?lang=ru"' in sec and 'data-i18n="ad.c">ИИ-консультанты</b>' in sec
+    assert "wfP: function (m) { return 'от ' + m + ' <small>за воркфлоу</small>'; }" in html
+    assert "Знания и навыки компании" not in sec and "Company knowledge and skills" not in html
+    assert '≈' not in sec and 'Рекомендуем' not in sec and 'id="period"' not in sec and "−17%" not in html
     js = _calc_js()
-    assert "addS: function (m) { return '+ ' + m + ' разово — ИИ-плейбук'; }" in js
-    assert "addOs: function (m) { return '+ ИИ ОС ' + m + ' в месяц'; }, wf: 'за воркфлоу'," in js and "консультант от $857" not in html
-    assert "perEmp" not in js and "state.sel" not in html
     assert "empIn.addEventListener('input'" in js and "state.emp = Math.min(v, MAXN)" in js
+    # «По запросу» — свой класс: .ask — это всплывающая подсказка
+    assert "row.classList.toggle('req', !S);" in js and ".t-pr .req .num {" in html and ".t-pr .ask" not in html
+    # телефон: крупно — без повтора заголовка в карточке и без плашек функций, ужатие не мельче 0,9
+    assert "@container stage (max-width:767px) { .pb-fn, .pb-desc { display: none; } }" in html
+    assert "zmin = SW() < 768 ? 0.9 : 0.5" in js
 
 
 def test_every_card_has_its_own_button_and_team_box():
-    """FR-SITE170 (ред. 01.12). Своя кнопка у пакета ведёт в продукт с пакетом, размером и языком (FR-SITE140/141); пакеты вложены
-    (ИИ ОС включает плейбук, автоматизация — ИИ ОС и плейбук), можно взять только плейбук; плашка — команда и тариф ИИ ОС."""
+    """FR-SITE170 (ред. 02.12 вечер). Кнопка карточки ведёт в продукт с пакетом, размером и языком (FR-SITE140/141); от 251 — «Связаться»
+    (заявка); тариф — по сетке плейбука: «до 5 сотрудников», «1 сотрудник», «251+ сотрудников»."""
     js = _calc_js()
-    assert "a.setAttribute('href', p ? entryUrl(key, n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource(key)));" in js
-    assert "(more ? P.onReq : key === 'strategy' ? P.bxS : key === 'platform' ? P.bxP(n) : P.bxT)" in js, "у ИИ ОС — план Нейрония"
-    assert "P.who(more ? 0 : n)" in js, "251+ — «сотрудников»"
-    assert "nx = p.p != null ? P.addOs(money(p.p, L)) : P.addOsReq;" in js, "у автоматизации больше 100 человек — ИИ ОС по запросу"
+    assert "go.setAttribute('href', S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource('strategy')));" in js
+    assert "tier: function (t, more) { return more ? MAXN + '+ сотрудников' : t === 1 ? '1 сотрудник' : 'до ' + t + ' сотрудников'; }," in _html()
+    assert "tier: function (t, more) { return more ? MAXN + '+ employees' : t === 1 ? '1 employee' : 'up to ' + t + ' employees'; }," in _html()
 
 
 def test_251_plus_is_on_request_and_opens_the_lead_form():
@@ -513,7 +521,7 @@ def test_251_plus_is_on_request_and_opens_the_lead_form():
 def test_price_fit_has_no_transitions_to_wait_for():
     """FR-SITE149 (ред. 30.11): подгонка цены меряет в том же кадре — у ужимаемого переходов нет."""
     html = _html()
-    assert "#pkgs .t-pr, #pkgs .t-pr *, #pkgs .t-c, #pkgs .t-c *, #pricing .frame > .inner { transition: none !important; }" in html
+    assert "#pkgs .t-pr, #pkgs .t-pr *, #pricing .frame > .inner { transition: none !important; }" in html
     js = _calc_js()
     assert "$$('#pkgs .pr-row').forEach(function (r) { shrink(r, $('.num', r), 0.55); });" in js
     assert "inn.style.zoom = ''; fitPrices();" in js
@@ -618,7 +626,7 @@ def test_compound_words_use_a_glyph_the_font_has():
     html = _read("index.html")
     assert "&#8209;" not in html and "‑" not in html
     assert ".nw { white-space: nowrap; }" in html
-    for word in ("ИИ-операционная", "ИИ-трансформации"):
+    for word in ("ИИ-операционная", "ИИ-сотрудников", "ИИ-трансформацию"):
         assert re.search(r'class="[^"]*\bnw\b[^"]*">' + word, html), word
 
 
@@ -647,7 +655,7 @@ def test_maturity_starts_with_where_to_begin_and_a_continuous_bar():
     html = _html()
     mat = html[html.index('id="maturity"'):html.index('id="strategy"')]
     # владелец 02.12 (вечер): «"Where to start AI Transformation" — не вопрос», «business is AI-ready», «free убери с того блока»
-    assert 'С чего <span class="go">начать</span></span><span class="l"><span class="pv">ИИ-трансформацию</span></span></h2>' in mat
+    assert 'С чего <span class="go">начать</span></span><span class="l"><span class="pv nw">ИИ-трансформацию</span></span></h2>' in mat
     assert """'s3.h': '<span class="l">Where to <span class="go">start</span></span><span class="l"><span class="pv">AI Transformation</span></span>'""" in html
     assert '<p class="lede one st d1" data-i18n="s3.p">Готов ли ваш бизнес к ИИ?</p>' in mat and "35 вопросов о том" not in mat
     assert "'s3.p': 'Is your business AI-ready?'" in html and "'s3.p': '35 questions on" not in html
