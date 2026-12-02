@@ -333,17 +333,43 @@ def test_canvas_matches_neuronium_sizes():
     """FR-SITE151. «Как на лендинге Нейрония по размеру кнопок»: до 1440 px окна — один к одному, шире — плавно и умеренно
     (1920 → 1,15; 2560 → 1,35), не в полтора раза; меню в рамке 40 px, пункты 14 px, кнопка шапки 40 px."""
     html = _html()
-    assert "var s = Math.min(1.35, Math.max(1, 1 + (w - 1440) / 3200));" in html
-    # владелец 02.12: «как в Нейронии — объекты не меняются, только пропорционально меньше» — но «всё мелко, ничего не видно»:
-    # компьютер ужимается не мельче 0,8, уже — мобильная версия в натуральную величину (FR-SITE176 ред. 2)
-    assert "W = Math.round(Math.max(1440, w / s)); k = w / W;" in html
-    assert "if (k < 0.8) { k = 0.8; W = Math.round(w / k); }" in html
-    assert "m = h >= 500 && (w / h < 0.9 || w < 944)" in html, "портретное или узкое окно — мобильная версия"
+    # владелец 02.12 (ночь, скрин окна ~950): «так мелко ничего не должно быть, минимально мелко — как скрин 1» — компьютер больше
+    # не уменьшается: окно 1024…1440 — масштаб 1, шире — плавно растёт; уже 1024 — мобильная версия в натуральную величину (FR-SITE176 ред. 4)
+    assert "k = Math.min(1.35, Math.max(1, 1 + (w - 1440) / 3200)); W = Math.round(w / k); H = Math.round(h / k);" in html
+    assert "if (H < 640) { H = 640; k = h / 640; W = Math.round(w / k); }" in html, "уменьшается только невысокое окно"
+    assert "if (W < 1024) { W = 1024; k = w / W; H = Math.round(h / k); }" in html, "телефон лёжа — компьютерный холст не уже 1024"
+    assert "m = h >= 500 && (w < 1024 || w / h < 0.9)" in html, "окно уже 1024 или портретное — мобильная версия"
+    assert "k < 0.8" not in html and "Math.max(1440, w / s)" not in html
     assert "transform: translate(-50%, -50%); height: 40px;" in html and ".nav a { font-size: 14px;" in html
     assert ".cta { height: clamp(2.2rem, 9cqw, 40px);" in html
     for w, k in ((1440, 1), (1920, 1.15), (2560, 1.35), (3440, 1.35), (1280, 1)):
         s = min(1.35, max(1, 1 + (w - 1440) / 3200))
         assert abs(s - k) < 0.001, (w, s)
+
+    def fit(w, h):
+        """Тот же расчёт, что fit() на странице: (мобильная?, ширина холста, масштаб)."""
+        if h >= 500 and (w < 1024 or w / h < 0.9):
+            W = max(360, min(1023, w))
+            return True, W, w / W
+        k = min(1.35, max(1, 1 + (w - 1440) / 3200))
+        W, H = round(w / k), round(h / k)
+        if H < 640:
+            k = h / 640
+            W = round(w / k)
+        if W < 1024:
+            W = 1024
+            k = w / W
+        return False, W, k
+    # оба скрина владельца — мобильная версия в натуральную величину; ноутбук 1024…1440 — компьютер в натуральную величину
+    for w, h in ((920, 827), (950, 827), (390, 844), (768, 1024)):
+        m, W, k = fit(w, h)
+        assert m and abs(k - 1) < 0.001 and W == w, (w, h, m, W, k)
+    for w, h in ((1024, 768), (1100, 800), (1280, 800), (1440, 900)):
+        m, W, k = fit(w, h)
+        assert not m and k == 1 and W == w, (w, h, m, W, k)
+    assert not fit(1280, 600)[0] and 0.93 < fit(1280, 600)[2] < 0.94, "невысокое окно — холст 640 по высоте"
+    m, W, k = fit(844, 390)
+    assert not m and W >= 1024 and abs(k - 390 / 640) < 0.001, "телефон лёжа — компьютерная версия целиком"
 
 
 def test_letters_have_no_neon():
@@ -412,9 +438,10 @@ def test_seat_price_formula():
     Pro — до 10 человек, Team — до 100, больше 100 — по запросу; со своим ключом — $19. Консультант — от $59 за воркфлоу."""
     import math
     js = _calc_js()
-    assert "var MAXN = 251, RNG_MAX = 250, OS_MAX = 100;" in js and "CONSULT" not in js and "WORKFLOW" not in js
-    assert "function nice(x) { return x < 100 ? Math.round(x) : x < 1000 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10; }" in js
-    assert "function osPrice(n) { return n > OS_MAX ? null : nice(n * (20 - 10 / 3 * Math.log(n) / Math.LN10)); }" in js
+    # владелец 02.12 (ночь): «цена одна в ценах», «из FAQ тоже убери цены ИИ ОС» — формулы ИИ ОС на сайте нет; сама формула —
+    # на neuronium.ai (nr-page, src/data/pricing.ts), здесь — проверка, что она не разошлась с прежней (если цены вернут)
+    assert "var MAXN = 251, RNG_MAX = 250;" in js and "CONSULT" not in js and "WORKFLOW" not in js
+    assert "osPrice" not in _html() and "OS_MAX" not in _html() and "function nice(" not in _html()
 
     def nice(x):
         return math.floor(x + 0.5) if x < 100 else math.floor(x / 5 + 0.5) * 5 if x < 1000 else math.floor(x / 10 + 0.5) * 10
@@ -545,7 +572,8 @@ def test_faq_topics_on_the_left_questions_on_the_right():
     assert """'ft.g': "General", 'ft.m': "Assessment", 'ft.s': "Playbook", 'ft.o': "OS",""" in html and "'ft.t'" not in html
     assert "Можно ли всё сделать самому?" in faq and "Can we do it all ourselves?" in html and "онсультант" not in faq
     assert "1 — $19, 2–5 — $59" in faq and "воркфлоу" not in faq and "199–250 — $2 490" in faq and "$88 за пятерых" not in faq
-    assert "как на neuronium.ai" in faq and "100 — $1 330" in faq
+    # владелец 02.12 (ночь): «из FAQ тоже убери цены ИИ ОС»
+    assert "Сколько стоит ИИ ОС?" not in faq and "How much is AI OS?" not in html and "$1 330" not in faq and "'fa.o3'" not in html
     assert "Что такое защищённая ИИ-модель?" in faq and "What is a secure AI model?" in html and "private model" not in faq
     # вопросы короткие — в одну строку и на телефоне (до 34 знаков)
     for q in re.findall(r'data-i18n="fq\.\w\d">([^<]+)<', faq) + re.findall(r"'fq\.\w\d': \"([^\"]+)\"", html):
@@ -860,7 +888,7 @@ def test_menu_and_scale_like_neuronium():
     # владелец 02.12 (вечер): консалтинга нет — меню без «Консалтинг»
     assert re.findall(r'data-i18n="nav\.\w+">([^<]+)</a>', nav) == ["Диагностика", "Плейбук", "ОС", "Кейсы", "Цены", "FAQ"]
     assert "'nav.maturity': 'Assessment', 'nav.strategy': 'Playbook', 'nav.neuronium': 'OS', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ'," in html
-    assert "W = Math.round(Math.max(1440, w / s));" in html
+    assert "W = Math.round(w / k); H = Math.round(h / k);" in html
     assert 'data-i18n="s5.k">ИИ-мозг компании</span>' in html and "'s5.k': 'Company Brain'" in html
     assert "'s5.p': 'Run AI workflows from your AI Playbook'" in html and "People review and decide" not in html and "Люди проверяют и принимают решения" not in html
     for k, v in (("0", "Request"), ("1", "Plan"), ("2", "Data"), ("3", "Spec"), ("4", "Mockup"), ("5", "Code"), ("6", "Release")):
@@ -886,7 +914,12 @@ def test_adaptive_canvas_bubble_face_and_language_list():
         sec = html[html.index('<section class="slide" id="%s"' % sid):]
         assert 'inner split vis-top' in sec[:sec.index('</section>')], sid
     assert "function mobLayout() {\n    var phone = CV().m;" in html
-    assert "if (W < 1180) { W = 1180; k = w / W; H = Math.round(h / k); }" in html
+    # владелец 02.12 (ночь, скрин окна ~920): к мобильной версии в невысоком окне примешивались правила «телефона лёжа» (фото слева,
+    # текст справа поверх) — их нет: мобильная версия в любом окне как на телефоне — фото сверху, переход в тёмное, текст снизу
+    assert "orientation: landscape" not in html and "W = 1180" not in html
+    # компьютер в окне 1024…1179 в натуральную величину: карточка цен уже, заголовок пары — кеглем по своей колонке
+    assert "@container stage (min-width:1024px) and (max-width:1179px) { .pr-split { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 3cqw; } }" in html
+    assert "$$('.split > :first-child .h2').forEach(function (el) {" in html
     assert "var x = Math.max(0, (w - W * k) / 2)" in html
     # кружок и конверт
     assert "function offMw() {" in html and "G.by = clamp(drag.by + dy, 0, vh - G.bs); offMw();" in html
