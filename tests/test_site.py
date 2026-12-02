@@ -780,10 +780,13 @@ def test_quality_seal_is_stamped_on_the_first_screen():
     assert "function placeSeal() { var el = $('#seal'), cv = $('#cv'); if (el && cv && el.parentNode !== cv) cv.appendChild(el); }" in js, "печать поверх фото"
     css = html[html.index("  /* печать «$100M+» — оттиск штампа"):html.index("  .hero-sub { margin: 0;")]
     # «на мобиле ок — также сделай и на компе»: штамп на фото, в правом верхнем углу рядом с головой
-    assert "#seal { --sz: clamp(80px, 22cqw, 104px); position: fixed; z-index: 48; right: 4cqw; top: calc(4.5rem + var(--safe-t, 0px));" in css
-    assert "@container stage (min-width:1024px) { #seal { --sz: clamp(100px, 8cqw, 132px); right: auto; left: calc(min(60cqw, 95cqh) * 0.7); top: calc(5.2rem + 3cqh); } }" in css
-    assert ".seal.in { animation: slPress" in css and "@keyframes slPress { 0% { opacity: 0; transform: translate(14%, -22%) scale(1.75) rotate(-27deg);" in css
-    assert ".seal.in::after { animation: slInk" in css
+    # «печать мелкая» (02.12) — крупнее: телефон 104–144 px, компьютер 150–220 px
+    assert "#seal { --sz: clamp(104px, 29cqw, 144px); position: fixed; z-index: 48;" in css
+    assert "@container stage (min-width:1024px) { #seal { --sz: clamp(150px, 12.5cqw, 220px); right: auto; left: calc(min(60cqw, 95cqh) * 0.655);" in css
+    # «анимация дёрганная» (02.12) — только transform и opacity на своём слое, без blur и drop-shadow в кадрах
+    assert "will-change: transform, opacity" in css and "blur(" not in css and "drop-shadow" not in css
+    assert ".seal.in { animation: slPress 0.9s linear both; }" in css and "0% { opacity: 0; transform: translate3d(5%, -12%, 0) scale(1.45) rotate(-21deg);" in css
+    assert ".seal.in::before { animation: slShadow" in css and ".seal.in::after { animation: slInk" in css
     for bad in ("glint", "Glint", "slShock", "#8854F3", "#F97316", "#a071ff", "#ff8a33", "var(--p2)", "var(--o2)"):
         assert bad not in css and bad not in js, bad
     assert "@media (prefers-reduced-motion: reduce) { .seal.in" in css
