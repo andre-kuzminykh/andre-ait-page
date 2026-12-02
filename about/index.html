@@ -865,17 +865,17 @@
   .pbx { position: relative; width: min(100%, 32rem); margin: 0 auto; --rh: 40px; --st: 58px; --sh: 330px; --nw: 252px; --pk: 52px;
     --aw: 320px; --ah: 46px; --kw: 168px; --kh: 36px; }
   .pbx-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-  /* шаги: полоса хода и подпись; идущий — белый, пройденные — светлые, следующие — серые */
-  .pbx-steps { list-style: none; margin: 0 0 clamp(0.9rem, 2.6cqh, 1.5rem); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .pbx-steps button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.42rem; width: 100%; padding: 0 0 2px; border: 0; background: none;
-    color: var(--tx3); font: inherit; text-align: left; cursor: pointer; transition: color 0.3s ease; }
-  .pbx-tr { position: relative; display: block; width: 100%; height: 2px; margin-bottom: 0.35rem; border-radius: 2px; background: rgba(255,255,255,0.12); overflow: hidden; }
-  .pbx-tr > span { position: absolute; inset: 0; border-radius: inherit; background: #fff; transform: scaleX(0); transform-origin: 0 50%; }
-  .pbx-steps b { font: 600 11px/1 var(--fm); letter-spacing: 0.14em; text-transform: uppercase; }
-  .pbx-steps small { font: 500 11px/1.35 var(--fd); opacity: 0.85; }
+  /* шаги — меню наверху блока, как меню в шапке: пилюля, пункты строкой; идущий — белый, черта снизу цвета пункта заполняется за время
+     шага; пройденные — светлые, следующие — серые */
+  .pbx-steps { list-style: none; display: flex; align-items: center; gap: 0.1rem; width: max-content; max-width: 100%; height: 40px; margin: 0 auto clamp(0.9rem, 2.6cqh, 1.5rem);
+    padding: 0 0.55rem; background: rgba(10,10,16,0.5); border: 1px solid var(--line2); border-radius: 999px; }
+  .pbx-steps li { display: flex; min-width: 0; }
+  .pbx-steps button { position: relative; padding: 0.3rem 0.62rem; border: 0; background: none; color: var(--tx3); font: 400 14px var(--fm); white-space: nowrap; cursor: pointer;
+    transition: color 0.25s; }
+  .pbx-tr { position: absolute; left: 20%; right: 20%; bottom: 0; height: 2px; background: var(--ul, #8854F3); transform: scaleX(0); transform-origin: 0 50%; }
   .pbx-steps .done button { color: var(--tx2); }
   .pbx-steps .on button, .pbx-steps button:hover { color: #fff; }
-  .pbx-steps button:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 4px; border-radius: 4px; }
+  .pbx-steps button:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 2px; border-radius: 999px; }
   .pbx-stage { position: relative; height: var(--sh); }
   .pbx.swap .pbx-stage > * { opacity: 0 !important; transition: opacity 0.4s ease; }
   /* Интервью: волна голоса и рассказ печатной машинкой; слова-действия подчёркиваются цветом того, кто их делает */
@@ -961,7 +961,7 @@
   }
   @container stage (max-width:767px) {
     .pbx { --rh: 32px; --st: 45px; --sh: 252px; --nw: 214px; --pk: 44px; --aw: 272px; --ah: 38px; --kw: 140px; --kh: 30px; }
-    .pbx-steps { gap: 8px; } .pbx-steps button { gap: 0.32rem; } .pbx-steps b { font-size: 10px; letter-spacing: 0.1em; } .pbx-steps small { font-size: 10px; }
+    .pbx-steps { height: 36px; padding: 0 0.4rem; } .pbx-steps button { padding: 0.28rem 0.55rem; font-size: 12.5px; }
     .pbx-say { gap: 0.9rem; } .pbx-wave { height: 24px; gap: 3px; } .pbx-wave i { flex-basis: 2.5px; } .pbx-txt { font-size: 14px; line-height: 1.55; }
     .pbx-nd { gap: 0.5rem; padding: 0 0.6rem; } .pbx-nd > i { width: 12px; font-size: 10.5px; } .pbx-nd .nm { font-size: 10.5px; line-height: 1.2; }
     .pbx-ag { gap: 0.55rem; padding: 0 0.75rem; } .pbx-ag > i { width: 14px; font-size: 11.5px; } .pbx-ag .nm { font-size: 11px; } .pbx-ag .pc { font-size: 10px; }
@@ -974,11 +974,10 @@
   @container stage (max-width:767px) and (max-height:820px) { .pbx { --rh: 30px; --st: 42px; --sh: 228px; --nw: 210px; --pk: 40px; } }
   @container stage (max-width:767px) and (max-height:760px) {
     .pbx { --rh: 28px; --st: 39px; --sh: 200px; --nw: 204px; --pk: 36px; --ah: 34px; --kh: 28px; } .pbx-nd .nm { font-size: 10px; }
-    .pbx-steps { margin-bottom: 0.7rem; } .pbx-steps button { gap: 0.26rem; } .pbx-steps small { line-height: 1.25; } #strategy .vis-top > .vis { margin-bottom: 0.5rem; }
+    .pbx-steps { margin-bottom: 0.7rem; } #strategy .vis-top > .vis { margin-bottom: 0.5rem; }
   }
-  /* узкий телефон: подписи шагов мельче; совсем узкий — только названия шагов */
-  @container stage (max-width:380px) { .pbx-steps { gap: 6px; } .pbx-steps small { font-size: 9px; } }
-  @container stage (max-width:345px) { .pbx-steps small { display: none; } }
+  /* узкий телефон: пункты меню плотнее */
+  @container stage (max-width:380px) { .pbx-steps { padding: 0 0.25rem; gap: 0; } .pbx-steps button { padding: 0.28rem 0.45rem; font-size: 12px; } }
   /* мобильная версия шире телефона (окно 768…1023) в невысоком окне: сцена ниже — пара «рисунок + текст» влезает (920×827) */
   @container stage (min-width:768px) and (max-width:1023px) and (max-height:900px) { .pbx { --rh: 36px; --st: 52px; --sh: 296px; } }
   @container stage (min-width:768px) and (max-width:1023px) and (max-height:760px) {
@@ -1344,7 +1343,7 @@
     's3.p': 'Is your business AI-ready?', 's3.cta': 'Take the AI assessment',
     's4.k': 'AI Playbook', 's4.h': '<span class="l"><span class="pv">Tell me how</span></span><span class="l"><span class="go">your business</span> works</span>',
     's4.p': 'And get instructions to build your AI employees', 's4.cta': 'Get your AI Playbook',
-    'pbx.k0': 'Interview', 'pbx.d0': 'your story, by voice', 'pbx.d1': 'systematizing the business', 'pbx.d2': 'the target process', 'pbx.d3': 'AI employees',
+    'pbx.k0': 'Interview',
     's7.k': 'Cases', 's7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI</span> solves it</span>',
     'cs.ph': 'Text your task',
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
@@ -1726,14 +1725,14 @@
   function pbxVar(n) { return parseFloat(getComputedStyle($('#pbx')).getPropertyValue(n)) || 0; }
   /* штрих по рамке: SVG по периметру узла, длина пути — 100 */
   function pbxRing(rx) { return '<svg class="pbx-rn" aria-hidden="true" focusable="false"><rect width="100%" height="100%" rx="' + rx + '" pathLength="100"/></svg>'; }
-  /* шаги: идущий — белый, его полоса — за время шага; пройденные — полные; на «Интервью» — выбор процесса */
+  /* шаги — меню: идущий пункт белый, его черта заполняется за время шага; у остальных черты нет; на «Интервью» — выбор процесса */
   function pbxSteps(k, dur) {
     $('#pbx').classList.toggle('k0', k === 0);
     $$('#pbx-steps li').forEach(function (li, j) {
-      var f = $('.pbx-tr > span', li), b = $('button', li);
+      var f = $('.pbx-tr', li), b = $('button', li);
       li.classList.toggle('on', j === k); li.classList.toggle('done', j < k);
       if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-      f.style.transition = 'none'; f.style.transform = j < k || (j === k && dur === 0) ? 'scaleX(1)' : 'scaleX(0)';
+      f.style.transition = 'none'; f.style.transform = j === k && dur === 0 ? 'scaleX(1)' : 'scaleX(0)';
       if (j === k && dur > 0) { void f.offsetWidth; f.style.transition = 'transform ' + dur + 'ms linear'; f.style.transform = 'scaleX(1)'; }
     });
   }

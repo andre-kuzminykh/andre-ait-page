@@ -616,7 +616,7 @@ def test_compound_words_use_a_glyph_the_font_has():
     html = _read("index.html")
     assert "&#8209;" not in html and "‑" not in html
     assert ".nw { white-space: nowrap; }" in html
-    for word in ("ИИ-сотрудников", "ИИ-трансформацию", "бизнес-процесс"):
+    for word in ("ИИ-сотрудников", "ИИ-трансформацию"):
         assert re.search(r'class="[^"]*\bnw\b[^"]*">' + word, html), word
 
 
@@ -665,7 +665,7 @@ def _pbx():
 
 def test_playbook_turns_the_interview_into_as_is_and_to_be():
     """FR-SITE167 (ред. 02.12 ночь). «Оставим плейбук, но по шагам: интервью, AS-IS — систематизация бизнеса, TO-BE — целевой
-    бизнес-процесс, Playbook»; «анимации оставь — и друг за другом автоматом все»; «убери Support вверху, убери Интервью, AS-IS внизу,
+    бизнес-процесс, Playbook» — шаги меню наверху блока, без подписей; «анимации оставь — и друг за другом автоматом все»; «убери Support вверху, убери Интервью, AS-IS внизу,
     убери все рамки»; «можно выбрать один из 10 процессов на этапе интервью минималистично»; «слева градиентной палки нет»; граф навыков
     — «как стрелки и рамки операций, по рамкам только всё проходит, стрелки того цвета, что и блок предыдущий»; «пока установка агента —
     появляется новый навык в зависимости от процентов»."""
@@ -675,13 +675,16 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
     assert """'s4.h': '<span class="l"><span class="pv">Tell me how</span></span><span class="l"><span class="go">your business</span> works</span>'""" in html
     assert 'data-i18n="s4.p">И получите инструкции для сборки ИИ-сотрудников</p>' in sec
     assert "'s4.p': 'And get instructions to build your AI employees'" in html and "персональный плейбук" not in html
-    # шаги сверху: Интервью · AS-IS — систематизация бизнеса · TO-BE — целевой бизнес-процесс · Playbook
-    steps = re.findall(r'<li[^>]*><button type="button" data-k="(\d)"[^>]*><span class="pbx-tr" aria-hidden="true"><span></span></span>'
-                       r'<b[^>]*>([^<]+)</b><small[^>]*>(.*?)</small></button></li>', sec)
-    assert [(k, b) for k, b, _ in steps] == [("0", "Интервью"), ("1", "AS-IS"), ("2", "TO-BE"), ("3", "Playbook")], steps
-    assert [re.sub(r"<[^>]+>", "", d) for _, _, d in steps] == ["рассказ голосом", "систематизация бизнеса", "целевой бизнес-процесс", "ИИ-сотрудники"]
-    assert ("'pbx.k0': 'Interview', 'pbx.d0': 'your story, by voice', 'pbx.d1': 'systematizing the business', 'pbx.d2': 'the target process', "
-            "'pbx.d3': 'AI employees',") in html
+    # шаги — меню наверху блока, как меню в шапке (владелец 02.12, ночь: «1. Interview your story, by voice 2. AS-IS … — убери эту
+    # хуйню, это всё вверху в меню должно быть!»): пилюля, пункты строкой без номеров, полос и подписей; у идущего — черта цвета пункта
+    steps = re.findall(r'<li[^>]*><button type="button" data-k="(\d)"[^>]* style="--ul:(#[0-9A-F]{6})">(.*?)<i class="pbx-tr" aria-hidden="true"></i></button></li>', sec)
+    assert [(k, re.sub(r"<[^>]+>", "", n)) for k, _, n in steps] == [("0", "Интервью"), ("1", "AS-IS"), ("2", "TO-BE"), ("3", "Playbook")], steps
+    assert [c for _, c, _ in steps] == ["#F97316", "#8854F3", "#F97316", "#8854F3"], "цвета черты — как в меню шапки"
+    assert "<small" not in sec and "'pbx.d" not in html and "'pbx.k0': 'Interview'," in html
+    assert (".pbx-steps { list-style: none; display: flex; align-items: center; gap: 0.1rem; width: max-content; max-width: 100%; height: 40px; "
+            "margin: 0 auto clamp(0.9rem, 2.6cqh, 1.5rem);\n    padding: 0 0.55rem; background: rgba(10,10,16,0.5); border: 1px solid var(--line2); border-radius: 999px; }") in html
+    assert ".pbx-tr { position: absolute; left: 20%; right: 20%; bottom: 0; height: 2px; background: var(--ul, #8854F3); transform: scaleX(0); transform-origin: 0 50%; }" in html
+    assert "f.style.transform = j === k && dur === 0 ? 'scaleX(1)' : 'scaleX(0)';" in html, "черта — только у идущего пункта"
     for part in ('id="pbx-steps"', 'id="pbx-stage"', 'id="pbx-txt"', 'id="pbx-ops"', 'id="pbx-tb"', 'id="pbx-bot"', 'id="pbx-pick" role="radiogroup"',
                  '<div class="inner split vis-top">', '<linearGradient id="pbx-g"'):
         assert part in sec, part
