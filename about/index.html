@@ -627,7 +627,7 @@
   @container stage (max-width:767px) { .mc { width: 20rem; height: 4.4rem; gap: 0.8rem; padding: 0 2rem 0 1rem; border-radius: 15px; } .mc > i { font-size: 15px; } .mc > span { font-size: 12px; } }
 
   /* ===== 8. цены (владелец 02.12, вечер): слева — заголовок на чёрном; справа — «Сотрудников» и карточка ИИ-плейбука со всем, что получаете;
-     ниже — дополнительно: ИИ ОС со своей ценой и ссылкой, ИИ-консультанты. Ставка — на плейбук: программа установки ИИ-сотрудников ===== */
+     ниже — дополнительно: ИИ ОС со своей ценой и ссылкой. Ставка — на плейбук: программа установки ИИ-сотрудников ===== */
   .sz-l { padding: 0 0.55rem 0 0.75rem; font-family: var(--fm); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tx3); }
 
   .emp { display: flex; align-items: center; gap: 0.6rem; padding: 0 1.1rem 0 0.3rem; border: 1px solid var(--line2); border-radius: 999px; }
@@ -674,7 +674,7 @@
   @media (hover:hover) { .pb-go .t-go:hover { background: linear-gradient(100deg, #8854F3 0%, #F97316 50%, #8854F3 100%); background-size: 250% 250%; color: #fff;
       box-shadow: 0 10px 25px -5px rgba(136,84,243,0.45); transform: translateY(-2px); animation: gradientShimmer 4.5s ease infinite; } }
   .t-foot { margin: 0; font-size: 11.5px; color: var(--tx3); }
-  /* дополнительно: ИИ ОС и ИИ-консультанты — строкой: значок, название и пояснение, цена, ссылка */
+  /* дополнительно: ИИ ОС — строкой: значок, название и пояснение, цена, ссылка */
   .ad-h { margin: 0.35rem 0 -0.25rem 0.3rem; font: 600 10.5px/1 var(--fm); letter-spacing: 0.18em; text-transform: uppercase; color: var(--tx3); }
   .ad { display: flex; align-items: center; gap: 0.9rem; padding: 0.8rem 1.05rem; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,0.02); color: #fff;
     text-decoration: none; transition: border-color 0.3s, background 0.3s, transform 0.3s; }
@@ -854,7 +854,7 @@
   .faq .tabs button[aria-selected="true"] { background: rgba(255,255,255,0.1); box-shadow: none; }
   .qa summary > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @container stage (max-width:767px) {
-    .faq .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; padding: 0.25rem; gap: 0.15rem; border-radius: 16px; }
+    .faq .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; padding: 0.25rem; gap: 0.15rem; border-radius: 16px; }
     .faq .tabs button { flex-direction: column; justify-content: center; gap: 0.32rem; padding: 0.55rem 0.1rem 0.5rem; border-radius: 12px; font-size: 8.5px; letter-spacing: 0.04em; min-width: 0; }
     .faq .tabs button i { font-size: 13px; }
     .faq .tabs button span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
@@ -901,136 +901,10 @@
 
   /* невысокий телефон: у ИИ-плейбука сцена ниже — всё влезает без прокрутки */
   @container stage (max-width:767px) and (max-height:700px) { .vis-top > .vis { margin-bottom: 1rem; } }
-  /* ===== ИИ-консалтинг: чат ИИ-рабочего места (владелец 02.12) — без рамок: роль и метка сверху, запрос роли справа, ответ ИИ слева с
-     интерфейсом под задачу; 10 ролей по кругу; только прозрачность и сдвиг — плавно ===== */
-  .aut { position: relative; width: min(100%, 32rem); margin: 0 auto; }
-  .awp-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: clamp(0.7rem, 2cqh, 1.2rem);
-    font: 600 11px/1.2 var(--fm); letter-spacing: 0.14em; text-transform: uppercase; }
-  .awp-role { display: inline-flex; align-items: center; gap: 0.55rem; min-width: 0; color: #fff; transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1); }
-  .awp-role i { color: var(--o2); font-size: 12px; }
-  .awp-role.swap { opacity: 0; transform: translateY(-4px); }
-  /* чат: старые сообщения уходят вверх под край, как в настоящем чате */
-  .awp-chat { position: relative; height: 300px; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.7rem; overflow: hidden;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 26px); mask-image: linear-gradient(to bottom, transparent 0, #000 26px); }
-  /* строка ввода: задача печатается, курсор жмёт «отправить» */
-  .aw-in { position: relative; display: flex; align-items: center; gap: 0.6rem; height: 2.6rem; margin-top: 0.8rem; padding: 0 0.35rem 0 1rem; border-radius: 999px;
-    border: 1px solid var(--line2); background: rgba(255,255,255,0.03); font-size: 13px; color: #fff; }
-  .aw-tx { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .aw-tx:not(:empty)::after { content: ''; display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.16em; background: var(--o2); animation: pbxBlink 1s steps(2, start) infinite; }
-  .aw-ph { flex: 1; min-width: 0; color: var(--tx3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .aw-tx:not(:empty) + .aw-ph { visibility: hidden; }
-  .aw-send { flex: 0 0 auto; margin-left: auto; width: 1.95rem; height: 1.95rem; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #0b0b10;
-    background: #fff; transition: transform 0.15s ease, background 0.3s ease; }
-  .aw-send.press { transform: scale(0.86); }
-  /* курсор человека: стрелка; на телефоне — касание пальцем */
-  .aw-cur { position: absolute; left: 0; top: 0; z-index: 6; width: 0; height: 0; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; will-change: transform; }
-  .aw-cur.on { opacity: 1; }
-  .aw-cur > i { position: absolute; left: -4px; top: -2.5px; width: 20px; height: 20px; transform-origin: 4px 2.5px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.65)); }
-  .aw-cur svg { display: block; width: 100%; height: 100%; } .aw-cur path { fill: #fff; stroke: #0b0b10; stroke-width: 1.3; stroke-linejoin: round; }
-  .aw-rip { position: absolute; z-index: 5; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; pointer-events: none;
-    border: 1.5px solid rgba(176,140,255,0.95); background: rgba(136,84,243,0.2); }
-  /* что нажимает человек */
-  .aw-btn { align-self: flex-start; position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 0.45rem; height: 2.15rem; padding: 0 1rem;
-    border-radius: 999px; background: #fff; color: #0b0b10; font: 700 10.5px/1 var(--fm); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
-    transition: background 0.35s ease, color 0.35s ease, transform 0.15s ease; }
-  .aw-btn > span, .aw-btn > i { position: relative; }
-  .aw-btn.press { transform: scale(0.95); }
-  .aw-btn.done { background: rgba(136,84,243,0.22); color: #ece4ff; }
-  .aw-btn .pg { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #a071ff, #ff8a33); opacity: 0.55; transition: width 1.1s cubic-bezier(0.45,0,0.25,1); }
-  .aw-btn.load .pg { width: 100%; }
-  .aw-btn.done .pg { opacity: 0; }
-  /* телефон: снизу справа — конверт «Написать»; содержимое кончается выше него */
+  /* телефон: снизу справа — конверт «Написать»; цены кончаются выше него */
   @container stage (max-width:767px) {
-    #automation .frame, #pricing .frame { padding-bottom: calc(var(--safeB) + 2.6rem + var(--safe-b, env(safe-area-inset-bottom, 0px))); }
+    #pricing .frame { padding-bottom: calc(var(--safeB) + 2.6rem + var(--safe-b, env(safe-area-inset-bottom, 0px))); }
   }
-  @container stage (max-width:767px) and (max-height:700px) { .aut .awp-chat { height: 206px; } }
-  .aw-row { transition: background 0.3s ease, box-shadow 0.3s ease; }
-  .aw-row.sel { background: rgba(136,84,243,0.16); box-shadow: inset 0 0 0 1.5px rgba(160,113,255,0.75); }
-  .aw-c { transition: color 0.3s ease, background 0.3s ease; }
-  .aw-kpi > div { transition: background 0.3s ease, box-shadow 0.3s ease; }
-  .aw-kpi > div.sel { background: rgba(249,115,22,0.09); box-shadow: inset 0 0 0 1.5px rgba(255,138,51,0.8); }
-  .aw-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.22,1,0.36,1); }
-  .aw-more.on { grid-template-rows: 1fr; }
-  .aw-more > div { min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 0.4rem; }
-  .aw-sl { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.55rem 0.7rem; padding: 0.6rem 0.75rem 0.75rem; border-radius: 12px; background: rgba(255,255,255,0.04); }
-  .aw-sl > span { font-size: 12px; color: var(--tx2); } .aw-sl > b { font: 700 13px/1 var(--fm); color: #fff; }
-  .aw-tr { grid-column: 1 / -1; position: relative; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.12); }
-  .aw-tr > i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p); border-radius: 2px; background: linear-gradient(90deg, #8854F3, #F97316); }
-  .aw-tr > b { position: absolute; top: 50%; left: var(--p); width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(136,84,243,0.28); }
-  .aw-tip { position: absolute; left: 50%; bottom: calc(var(--h) + 1.5rem); z-index: 2; padding: 0.38rem 0.6rem; border-radius: 8px; background: #fff; color: #0b0b10; font: 600 10px/1.2 var(--fm);
-    font-style: normal; white-space: nowrap; opacity: 0; transform: translate(-50%, 6px); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22,1,0.36,1); }
-  .aw-tip.on { opacity: 1; transform: translate(-50%, 0); }
-  .aw-swr { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.5rem 0.65rem; border-radius: 12px; background: rgba(255,255,255,0.04);
-    font-size: 12.5px; color: #fff; }
-  .aw-sw { position: relative; flex: 0 0 auto; width: 36px; height: 21px; border-radius: 999px; background: rgba(255,255,255,0.16); transition: background 0.3s ease; }
-  .aw-sw::after { content: ''; position: absolute; left: 3px; top: 3px; width: 15px; height: 15px; border-radius: 50%; background: #fff; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
-  .aw-sw.on { background: linear-gradient(90deg, #8854F3, #F97316); } .aw-sw.on::after { transform: translateX(15px); }
-  .aw-tl > .aw-more { display: grid; padding: 0; background: none; }
-  .aw-tl .aw-more > div > div { display: flex; align-items: center; gap: 0.7rem; padding: 0.42rem 0.6rem; border-radius: 10px; background: rgba(136,84,243,0.12); }
-  .aw-code .a { transition: background 0.3s ease; } .aw-code .a.ok { background: rgba(136,84,243,0.3); } .aw-code .a.ok::after { content: '  ✓'; color: #fff; }
-  .aw-m { opacity: 0; transform: translateY(12px); transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1); will-change: transform, opacity; }
-  .aw-m.on { opacity: 1; transform: none; }
-  .awp-chat.out .aw-m { opacity: 0; transform: translateY(-8px); transition: opacity 0.35s ease, transform 0.4s ease; }
-  .aw-me { align-self: flex-end; max-width: 82%; padding: 0.62rem 0.9rem; border-radius: 16px 16px 5px 16px; background: rgba(255,255,255,0.085); font-size: 13px; line-height: 1.45; color: #fff; }
-  .aw-ai { display: flex; gap: 0.65rem; align-items: flex-start; }
-  .aw-av { flex: 0 0 auto; width: 1.95rem; height: 1.95rem; border-radius: 0.65rem; display: grid; place-items: center; font-size: 12px; color: #d9c9ff; background: rgba(136,84,243,0.24); }
-  .aw-b { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-  .aw-t { margin: 0; padding-top: 0.32rem; font-size: 13px; line-height: 1.45; color: var(--tx2); }
-  .aw-dots { display: inline-flex; gap: 4px; padding-top: 0.62rem; } .aw-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--tx3); animation: awDot 1s ease-in-out infinite; }
-  .aw-dots i:nth-child(2) { animation-delay: 0.15s; } .aw-dots i:nth-child(3) { animation-delay: 0.3s; }
-  @keyframes awDot { 0%, 60%, 100% { opacity: 0.3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
-  .aw-w > * { opacity: 0; transform: translateY(8px); transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1); transition-delay: calc(var(--k, 0) * 110ms); }
-  .aw-w.on > * { opacity: 1; transform: none; }
-  .aw-w { display: flex; flex-direction: column; gap: 0.4rem; }
-  .aw-row { display: flex; align-items: center; gap: 0.65rem; padding: 0.5rem 0.6rem; border-radius: 12px; background: rgba(255,255,255,0.04); }
-  .aw-row > i, .aw-row > u { flex: 0 0 auto; width: 1.75rem; height: 1.75rem; border-radius: 0.55rem; display: grid; place-items: center; font-size: 11px; font-style: normal;
-    text-decoration: none; color: #fff; background: rgba(255,255,255,0.07); }
-  .aw-row > u { font: 700 9.5px/1 var(--fm); letter-spacing: 0.02em; color: #d9c9ff; background: rgba(136,84,243,0.22); }
-  .aw-row b { flex: 1; min-width: 0; font-weight: 500; font-size: 12.5px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .aw-c { flex: 0 0 auto; padding: 0.28rem 0.55rem; border-radius: 999px; font: 600 9.5px/1 var(--fm); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
-    color: #d9c9ff; background: rgba(136,84,243,0.2); }
-  .aw-c.h { color: #ffd0ad; background: rgba(249,115,22,0.2); }
-  .aw-kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
-  .aw-kpi > div { padding: 0.65rem 0.7rem; border-radius: 12px; background: rgba(255,255,255,0.04); }
-  .aw-kpi b { display: block; font-size: 20px; font-weight: 800; color: #fff; } .aw-kpi span { display: block; margin-top: 0.25rem; font: 500 9.5px/1.2 var(--fm); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tx3); }
-  .aw-kpi > div:nth-child(2) b { color: var(--o2); }
-  .aw-bars { display: flex; align-items: flex-end; gap: 0.5rem; height: 108px; padding: 0.7rem 0.75rem 0.55rem; border-radius: 12px; background: rgba(255,255,255,0.04); }
-  .aw-bars > div { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0.35rem; }
-  .aw-bars i { width: 100%; height: var(--h); border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, #a071ff, rgba(136,84,243,0.55)); transform: scaleY(0); transform-origin: bottom;
-    transition: transform 0.7s cubic-bezier(0.22,1,0.36,1); transition-delay: calc(var(--k, 0) * 90ms + 150ms); }
-  .aw-bars > div.hi i { background: linear-gradient(180deg, #ff8a33, rgba(249,115,22,0.55)); }
-  .aw-w.on .aw-bars i { transform: none; }
-  .aw-bars span { font: 500 9px/1 var(--fm); letter-spacing: 0.04em; color: var(--tx3); white-space: nowrap; }
-  .aw-img { display: flex; gap: 0.45rem; align-items: flex-end; --ih: 112px; }
-  .aw-img > div { position: relative; flex: 0 0 auto; height: var(--ih); border-radius: 12px; overflow: hidden; aspect-ratio: var(--ar, 1); background: var(--g); }
-  .aw-img em { position: absolute; right: 0.4rem; top: 0.4rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; display: grid; place-items: center; font-size: 9px; font-style: normal;
-    color: #0b0b10; background: #fff; transform: scale(0); transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
-  .aw-img > div.ok em { transform: scale(1); }
-  .aw-img span { position: absolute; left: 0.45rem; bottom: 0.4rem; font: 600 9.5px/1 var(--fm); letter-spacing: 0.04em; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
-  .aw-doc { padding: 0.75rem 0.85rem; border-radius: 12px; background: rgba(255,255,255,0.04); display: flex; flex-direction: column; gap: 0.45rem; }
-  .aw-doc b { font-size: 12.5px; color: #fff; font-weight: 600; } .aw-doc i { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); width: var(--w); }
-  .aw-doc p { margin: 0.2rem 0 0; display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 15px; color: #fff; }
-  .aw-code { margin: 0; padding: 0.6rem 0.75rem; border-radius: 12px; background: rgba(255,255,255,0.04); font: 500 11.5px/1.75 var(--fm); color: var(--tx2); white-space: pre; overflow: hidden; }
-  .aw-code .a { display: block; color: #d9c9ff; background: rgba(136,84,243,0.14); margin: 0 -0.75rem; padding: 0 0.75rem; }
-  .aw-code .d { display: block; color: #ffc49b; background: rgba(249,115,22,0.12); margin: 0 -0.75rem; padding: 0 0.75rem; }
-  .aw-tl { display: flex; flex-direction: column; gap: 0.15rem; }
-  .aw-tl > div { display: flex; align-items: center; gap: 0.7rem; padding: 0.42rem 0.6rem; border-radius: 10px; background: rgba(255,255,255,0.04); }
-  .aw-tl em { flex: 0 0 auto; font: 600 10.5px/1 var(--fm); font-style: normal; color: var(--tx3); } .aw-tl b { flex: 1; font-weight: 500; font-size: 12.5px; color: #fff; }
-  .aw-tl i { width: 8px; height: 8px; border-radius: 50%; background: var(--p2); flex: 0 0 auto; } .aw-tl > div:first-child i { background: var(--o2); }
-  @media (prefers-reduced-motion: reduce) { .aw-m, .aw-w > *, .aw-bars i, .awp-role, .aw-more, .aw-btn .pg { transition: none !important; } .aw-dots i, .aw-tx::after { animation: none; } }
-  @container stage (max-width:767px) {
-    .awp-top { font-size: 10px; letter-spacing: 0.1em; }
-    .awp-chat { height: 236px; gap: 0.55rem; }
-    .aw-in { height: 2.35rem; margin-top: 0.6rem; font-size: 12px; } .aw-send { width: 1.75rem; height: 1.75rem; font-size: 10px; }
-    .aw-btn { height: 1.95rem; padding: 0 0.85rem; font-size: 9.5px; } .aw-img { --ih: 84px; } .aw-sl > span { font-size: 11px; } .aw-swr { font-size: 11.5px; }
-    /* касание пальцем вместо стрелки */
-    .aw-cur > i { left: -13px; top: -13px; width: 26px; height: 26px; transform-origin: 50% 50%; border-radius: 50%; background: rgba(255,255,255,0.28);
-      box-shadow: 0 0 0 1.5px rgba(255,255,255,0.85), 0 4px 14px rgba(0,0,0,0.5); filter: none; } .aw-cur svg { display: none; }
-    .aw-me, .aw-t { font-size: 12px; } .aw-row { padding: 0.42rem 0.5rem; gap: 0.5rem; } .aw-row b { font-size: 11.5px; }
-    .aw-row > i, .aw-row > u { width: 1.55rem; height: 1.55rem; } .aw-c { font-size: 8.5px; padding: 0.25rem 0.45rem; }
-    .aw-kpi b { font-size: 17px; } .aw-kpi span { font-size: 8.5px; } .aw-bars { height: 92px; } .aw-code { font-size: 10.5px; }
-  }
-
   /* ===== ИИ-плейбук (владелец 02.12, вечер): «там должны быть процессы, а не списки — как в Нейронии: серая — система, оранжевая — человек,
      фиолетовая — ИИ; когда процесс работает — градиент фиолетово-оранжевый»; в конце — «Сборка»: робот собирает свои операции по кругу,
      устанавливается и исчезает. Рассказ → слова → схема «как есть» → слияние в «как будет» → прогон → сборка ИИ-сотрудника.
@@ -1210,9 +1084,9 @@
 <div class="tip" id="tip" aria-live="polite"></div>
 <div class="bcap" id="bcap" aria-hidden="true"><span></span></div>
 <div class="caption" aria-hidden="true"><span></span></div>
-<!-- плашка «Andre AI | ИИ-консультант»: слева — звук (владелец 30.11); писать — конвертом справа внизу -->
+<!-- плашка «Andre AI | ИИ-ассистент» (владелец 02.12: «убери всё, что касается консультантов»): слева — звук; писать — конвертом справа внизу -->
 <div class="speaker">
-  <button class="snd" type="button" aria-label="Turn on sound" data-i18n-aria="sound"><i class="fa-solid fa-volume-xmark"></i></button><b>Andre AI</b><span class="sep">|</span><span class="role" data-i18n="speaker.role">AI Consultant</span>
+  <button class="snd" type="button" aria-label="Turn on sound" data-i18n-aria="sound"><i class="fa-solid fa-volume-xmark"></i></button><b>Andre AI</b><span class="sep">|</span><span class="role" data-i18n="speaker.role">AI assistant</span>
 </div>
 
 <!-- ===== Шапка ===== -->
@@ -1281,7 +1155,7 @@
         <p class="lede st d1" data-i18n="cv.now.p">Building an AI operating system for business and a method that takes a company from assessment to implementation.</p>
       </div>
       <div class="vis st d2 vis-fill">
-        <div class="cvm"><p class="cvm-n" data-i18n="cv.now.n">100</p><p class="cvm-l" data-i18n="cv.now.l">AI employees in Neuronium</p><ul class="cvl"><li style="--k:0"><i class="fa-solid fa-brain"></i><span data-i18n="cv.now.i1">Neuronium — an AI operating system: company knowledge, skills and AI employees</span></li><li style="--k:1"><i class="fa-solid fa-chess-knight"></i><span data-i18n="cv.now.i2">AI assessment and AI strategy — a method for companies of any size</span></li><li style="--k:2"><i class="fa-solid fa-people-group"></i><span data-i18n="cv.now.i3">A network of certified AI consultants and free education</span></li></ul></div>
+        <div class="cvm"><p class="cvm-n" data-i18n="cv.now.n">100</p><p class="cvm-l" data-i18n="cv.now.l">AI employees in Neuronium</p><ul class="cvl"><li style="--k:0"><i class="fa-solid fa-brain"></i><span data-i18n="cv.now.i1">Neuronium — an AI operating system: company knowledge, skills and AI employees</span></li><li style="--k:1"><i class="fa-solid fa-chess-knight"></i><span data-i18n="cv.now.i2">AI assessment and AI strategy — a method for companies of any size</span></li><li style="--k:2"><i class="fa-solid fa-graduation-cap"></i><span data-i18n="cv.now.i3">Free AI transformation education</span></li></ul></div>
       </div>
     </div></div>
   </section>
@@ -1444,7 +1318,7 @@
   var HEADS = {
     hero: { label: { ru: 'Знакомство', en: 'Intro' } }, maturity: { label: { ru: 'ИИ-диагностика', en: 'AI assessment' } },
     strategy: { label: { ru: 'ИИ-плейбук', en: 'AI Playbook' } }, neuronium: { label: { ru: 'ИИ ОС', en: 'AI OS' } },
-    automation: { label: { ru: 'ИИ-автоматизация', en: 'AI Automation' } }, cases: { label: { ru: 'Кейсы', en: 'Cases' } },
+    cases: { label: { ru: 'Кейсы', en: 'Cases' } },
     pricing: { label: { ru: 'Цены', en: 'Pricing' } }, faq: { label: { ru: 'Вопросы', en: 'FAQ' } }, start: { label: { ru: 'Старт', en: 'Start' } }
   };
   var CUES = {
@@ -1456,11 +1330,9 @@
      сколько угодно — показываем нужный тариф»; ответ владельца: «плейбук — по сетке, разово»). ИИ ОС — «для Нейрония так же, как на Нейронии»
      (neuronium.ai, src/data/pricing.ts): в месяц N × (20 − (10/3)·log10 N), округление: до $100 — до доллара, до $1000 — до $5, дальше — до $10
      (1 — $20, 3 — $55, 10 — $165, 30 — $450, 100 — $1 330); Pro — до 10 человек, Team — до 100, больше 100 — Enterprise, по запросу; со своим
-     ключом ИИ-провайдера — $19 в месяц. ИИ-автоматизация — ИИ ОС в месяц, плейбук разово и консультант:
-     от WORKFLOW = $59 за воркфлоу (владелец 01.12: «от $50 за воркфлоу — это в прайсе консультант», затем «от 59 $»); уровень консультанта — по сложности
-     карты процессов (оценка сложности точек автоматизации в ИИ-плейбуке), опытнее — дороже. Без «≈ на сотрудника» (владелец 01.12).
+     ключом ИИ-провайдера мы не пишем (владелец 02.12). Консультантов на сайте нет (владелец 02.12: «убери всё, что касается консультантов»).
      Та же сетка — на лендинге ИИ-стратегии (собирается из этого файла) */
-  var MAXN = 251, RNG_MAX = 250, WORKFLOW = 59, OS_MAX = 100;
+  var MAXN = 251, RNG_MAX = 250, OS_MAX = 100;
   var PB_TIERS = [[1, 19], [5, 59], [9, 99], [18, 190], [28, 290], [48, 490], [98, 990], [148, 1490], [198, 1990], [250, 2490]];
   function nice(x) { return x < 100 ? Math.round(x) : x < 1000 ? Math.round(x / 5) * 5 : Math.round(x / 10) * 10; }
   /* ИИ-плейбук — разово по сетке */
@@ -1477,14 +1349,13 @@
   var TXT = {
     ru: { free: 'Бесплатно', req: 'По запросу', contact: 'Связаться', once: 'разово', mo: '/мес', from: 'от',
           onReq: 'по запросу',
-          /* новая карточка цен (02.12, вечер): тариф плейбука по сетке, цена ИИ ОС в месяц, консультанты, функции ИИ-сотрудников */
+          /* новая карточка цен (02.12, вечер): тариф плейбука по сетке, цена ИИ ОС в месяц, функции ИИ-сотрудников */
           tier: function (t, more) { return more ? MAXN + '+ сотрудников' : t === 1 ? '1 сотрудник' : 'до ' + t + ' сотрудников'; },
-          osP: function (m) { return m + ' <small>/мес</small>'; }, wfP: function (m) { return 'от ' + m + ' <small>за воркфлоу</small>'; },
+          osP: function (m) { return m + ' <small>/мес</small>'; },
           fns: ['Менеджмент', 'HR', 'Маркетинг', 'SMM', 'Продажи', 'Поддержка', 'Аналитика', 'Дизайн', 'Разработка', 'Инжиниринг'],
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
           ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'],
-                 platform: ['Сначала ИИ-плейбук?', 'ИИ ОС запускает процессы из вашего плейбука.', 'Сначала плейбук', 'Сразу к ИИ ОС'],
-                 automation: ['Сначала ИИ-плейбук?', 'Консультант настраивает автоматизацию по карте процессов из плейбука.', 'Сначала плейбук', 'Выбрать консультанта'] },
+                 platform: ['Сначала ИИ-плейбук?', 'ИИ ОС запускает процессы из вашего плейбука.', 'Сначала плейбук', 'Сразу к ИИ ОС'] },
           cs: { all: 'Все', found: function (n) { return n + ' ' + plural(n, ['кейс', 'кейса', 'кейсов']); }, top: 'Популярные задачи', none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.',
                 more: 'Показать ещё', back: 'Все кейсы', how: 'Как решает ИИ', out: 'Что получилось', was: 'Что было', emp: 'ИИ-сотрудник', cta: 'Начать с бесплатной диагностики', open: 'Попробовать в Нейронии',
                 rel: 'Похожие задачи', reading: 'Читаем ваш сайт…', seen: function (t) { return 'Ваш сайт: «' + t + '»'; }, looks: 'Похоже, ваша сфера:', pick: 'Выберите вашу сферу — покажем подходящие кейсы:',
@@ -1494,12 +1365,11 @@
     en: { free: 'Free', req: 'On request', contact: 'Contact us', once: 'one-time', mo: '/mo', from: 'from',
           onReq: 'on request',
           tier: function (t, more) { return more ? MAXN + '+ employees' : t === 1 ? '1 employee' : 'up to ' + t + ' employees'; },
-          osP: function (m) { return m + ' <small>/mo</small>'; }, wfP: function (m) { return 'from ' + m + ' <small>per workflow</small>'; },
+          osP: function (m) { return m + ' <small>/mo</small>'; },
           fns: ['Management', 'HR', 'Marketing', 'SMM', 'Sales', 'Support', 'Analytics', 'Design', 'Development', 'Engineering'],
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
           ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'],
-                 platform: ['Start with the AI Playbook?', 'AI OS runs the processes from your playbook.', 'Playbook first', 'Straight to AI OS'],
-                 automation: ['Start with the AI Playbook?', 'A consultant sets up automation from the process map in your playbook.', 'Playbook first', 'Choose a consultant'] },
+                 platform: ['Start with the AI Playbook?', 'AI OS runs the processes from your playbook.', 'Playbook first', 'Straight to AI OS'] },
           cs: { all: 'All', found: function (n) { return n + (n === 1 ? ' case' : ' cases'); }, top: 'Popular tasks', none: 'No such case yet — message Andre and we’ll work through your task.',
                 more: 'Show more', back: 'All cases', how: 'How AI solves it', out: 'The result', was: 'Before', emp: 'AI employee', cta: 'Start with the free assessment', open: 'Try it in Neuronium',
                 rel: 'Similar tasks', reading: 'Reading your website…', seen: function (t) { return 'Your site: “' + t + '”'; }, looks: 'Looks like your field:', pick: 'Pick your field — we’ll show the cases that fit:',
@@ -1514,8 +1384,8 @@
   var MONTHS = { ru: ['1 месяц', '3 месяца', '3+ месяца'], en: ['1 month', '3 months', '3+ months'] };
 
   var EN = {
-    'nav.maturity': 'Assessment', 'nav.strategy': 'Playbook', 'nav.neuronium': 'OS', 'nav.automation': 'Consulting', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
-    'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI Consultant',
+    'nav.maturity': 'Assessment', 'nav.strategy': 'Playbook', 'nav.neuronium': 'OS', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
+    'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI assistant',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of Your <span class="go">Company</span>', 'hero.sub': 'I scale businesses without growing headcount',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     's3.k': 'AI assessment', 's3.h': '<span class="l">Where to <span class="go">start</span></span><span class="l"><span class="pv">AI Transformation</span></span>',
@@ -1524,8 +1394,6 @@
     's4.p': 'And get instructions to build your AI employees', 's4.cta': 'Get your AI Playbook',
     's5.k': 'Company Brain', 's5.h': '<span class="l"><span class="pv">AI operating system</span></span><span class="l">for your <span class="go">business</span></span>',
     's5.p': 'Run AI workflows from your AI Playbook', 's5.cta': 'Launch AI OS',
-    's6.k': 'Built with AI consultants', 's6.h': '<span class="l">New <span class="pv">AI Workplaces</span></span><span class="l">for <span class="go">Your Team</span></span>',
-    's6.p': 'AI consultants bring teams and AI together', 's6.cta': 'Ask AI Consultant',
     's7.k': 'Cases', 's7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI</span> solves it</span>',
     'os.n0': 'Request', 'os.n1': 'Plan', 'os.n2': 'Data', 'os.n3': 'Spec', 'os.n4': 'Mockup', 'os.n5': 'Code', 'os.n6': 'Release',
     'cs.ph': 'Text your task',
@@ -1535,23 +1403,23 @@
     's8.sub': 'One-time, priced by headcount', 's8.first': 'First process free', 's8.c.strategy': 'Get your AI Playbook',
     'pb.n': 'AI Playbook', 'pb.d': 'An install program for your company’s AI employees', 'pb.i1': 'Process map: as-is and to-be',
     'pb.i2': 'AI employees — sets of AI skills by function', 'pb.i3': 'Build instructions for Claude Code, Codex, n8n and Neuronium', 'pb.i4': 'Step-by-step rollout plan',
-    'ad.h': 'Add-ons', 'ad.os': 'AI OS — Neuronium', 'ad.oss': 'Run your AI employees · secure AI model', 'ad.c': 'AI consultants', 'ad.cs': 'Help you build and set it up',
-    's9.h': '<span class="l">From <span class="pv">assessment</span></span><span class="l">to <span class="go">consulting</span></span>',
-    'ft.g': "General", 'ft.m': "Assessment", 'ft.s': "Playbook", 'ft.o': "OS", 'ft.t': "Consulting",
+    'ad.h': 'Add-ons', 'ad.os': 'AI OS — Neuronium', 'ad.oss': 'Run your AI employees · secure AI model',
+    's9.h': '<span class="l">From <span class="pv">assessment</span></span><span class="l">to <span class="go">AI OS</span></span>',
+    'ft.g': "General", 'ft.m': "Assessment", 'ft.s': "Playbook", 'ft.o': "OS",
     'fq.g1': "What is AI transformation?", 'fa.g1': "Rebuilding how your company works: AI agents handle the routine while people set goals, review and decide. The business grows without growing headcount.",
     'fq.g2': "Where do I start?", 'fa.g2': "With the free AI assessment: 35 questions, about 30 minutes. You see your AI maturity level and first steps.",
-    'fq.g3': "How do the steps connect?", 'fa.g3': "The assessment shows where you are. The AI Playbook is built on it: a process map as-is → to-be and AI agents. The playbook is deployed in AI OS, and an AI consultant sets up automation from the map — or you do it yourself.",
+    'fq.g3': "How do the steps connect?", 'fa.g3': "The assessment shows where you are. The AI Playbook is built on it: a process map as-is → to-be and AI agents. The playbook is deployed in AI OS, and the processes start running.",
     'fq.g4': "How long does it take?", 'fa.g4': "The assessment takes 30 minutes, the playbook from a few days to two weeks. The first processes in AI OS run in month one.",
     'fq.g5': "Will AI replace my team?", 'fa.g5': "The goal is to scale the business without growing headcount: people move from routine to decisions, clients and quality control.",
     'fq.g6': "Is it secure?", 'fa.g6': "AI OS runs on a secure AI model: your company data stays yours. Agents get access only to the systems they need and follow the rules and checks you approve.",
-    'fq.g7': "Can we do it all ourselves?", 'fa.g7': "Yes. The assessment, the playbook and AI OS are built for you to do it all yourself: the playbook gives you the process map and instructions to build AI agents, AI OS gives you the platform for them. A consultant is optional — for when you want it faster and done for you.",
+    'fq.g7': "Can we do it all ourselves?", 'fa.g7': "Yes. The assessment, the playbook and AI OS are built for you to do it all yourself: the playbook gives you the process map and instructions to build AI agents, AI OS gives you the platform for them.",
     'fq.m1': "What is the AI assessment?", 'fa.m1': "An online test of 35 questions on whether your business is ready for AI transformation: strategy, people, data, infrastructure, processes.",
     'fq.m2': "How much and how long?", 'fa.m2': "Free, about 30 minutes, no calls.",
     'fq.m3': "What do I get at the end?", 'fa.m3': "Your AI maturity level from Starter to AI-Native, a profile across 7 dimensions and first recommendations.",
     'fq.m4': "Do I need technical knowledge?", 'fa.m4': "No: the questions are about business, not technology — any manager can answer them.",
     'fq.m5': "What comes next?", 'fa.m5': "The AI Playbook: your results become a process map and an AI transformation plan.",
     'fq.s1': "What’s in the AI Playbook?", 'fa.s1': "A free AI assessment, a map of your current processes, process design with AI, an AI transformation plan and instructions to build your AI agents.",
-    'fq.s2': "How is it built?", 'fa.s2': "You describe out loud how you work. The AI consultant breaks it into processes as-is → to-be and finds what can be automated, and I review the result.",
+    'fq.s2': "How is it built?", 'fa.s2': "You describe out loud how you work. The AI breaks it into processes as-is → to-be and finds what can be automated, and I review the result.",
     'fq.s3': "How much is the playbook?", 'fa.s3': "A one-time payment by headcount: 1 — $19, 2–5 — $59, 6–9 — $99, 10–18 — $190, 19–28 — $290, 29–48 — $490, 49–98 — $990, 99–148 — $1,490, 149–198 — $1,990, 199–250 — $2,490; over 250 — on request. Your first process is free.",
     'fq.s4': "Can we implement it ourselves?", 'fa.s4': "Yes. The playbook gives you ready instructions to build the AI agents: build them yourself in AI OS, in code or in any tool.",
     'fq.s5': "How long does it take?", 'fa.s5': "From a few days to two weeks, depending on the number of processes.",
@@ -1561,11 +1429,6 @@
     'fq.o4': "What is a secure AI model?", 'fa.o4': "AI OS runs on a secure AI model: your company’s data, documents and messages stay yours. Agents see only the systems you connect and follow the rules you approve.",
     'fq.o5': "Do I need an IT team?", 'fa.o5': "No: AI OS is ready, and the processes are set up from your playbook.",
     'fq.o6': "Which tools connect?", 'fa.o6': "Email, calendar, Google Drive, Telegram, WhatsApp, Slack and your other company systems.",
-    'fq.t1': "What does the AI consultant do?", 'fa.t1': "Sets up automation from the process map in your playbook: assembles AI employees in Neuronium, builds workplaces for your team and portals for your clients, trains people and checks the result.",
-    'fq.t2': "Why hire a consultant?", 'fa.t2': "Automation changes how people work. A consultant knows where a process must be simplified first and how to take the team through the change. You can do it yourself — with a consultant it’s faster and without the usual mistakes.",
-    'fq.t3': "How is the consultant chosen?", 'fa.t3': "By the complexity of your map: the playbook rates every automation point. Simple processes — a junior consultant, processes across several systems — a middle one, AI agents with integrations and data — a senior one. Andre AI assigns consultant levels after an interview.",
-    'fq.t4': "How much is consulting?", 'fa.t4': "AI OS and the playbook follow the calculator above; a consultant starts at $59 per workflow — one set-up process with its agents, rules and checks. The more complex the map, the more experienced the consultant and the higher the price; the exact sum is in your order before payment.",
-    'fq.t5': "Can we go without a consultant?", 'fa.t5': "Yes. You can do it all yourself: the playbook gives you the process map and instructions to build AI agents, AI OS gives you the platform. A consultant is for when you want it faster and done for you.",
     's10.l1': '<span class="go">Scale</span> your business', 's10.l2': 'not your <span class="pv">headcount</span>', 's10.p': 'Free AI assessment: 30 minutes, no calls', 's10.cta': 'Start <span class="pv">AI transformation</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
     'ph.name': 'Your name', 'ph.email': 'Your email *', 'lead.err': 'Please enter a valid email.', 'lead.btn': 'Contact me', 'lead.thx': 'Thank you!', 'lead.thxs': 'We’ll contact you soon.',
@@ -1579,12 +1442,12 @@
   Object.keys(MQ_EN).forEach(function (k) { EN[k] = MQ_EN[k]; });
   var ARIA = {
     ru: { send: 'Отправить', write: 'Написать Андрею', topics: 'Темы', path: 'Ваш путь', sound: 'Включить звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть',
-          hero: 'ИИ-трансформация вашей компании', seal: '$100M+ сэкономлено', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', aut: 'ИИ-рабочие места: человек ставит задачу, ИИ отвечает интерфейсом, человек нажимает и утверждает', mq: 'Задачи, которые решают ИИ-сотрудники',
+          hero: 'ИИ-трансформация вашей компании', seal: '$100M+ сэкономлено', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', mq: 'Задачи, которые решают ИИ-сотрудники',
           pbx: 'Интервью превращается в схему процесса «как есть», «как будет» и в ИИ-сотрудника',
           os: 'ИИ-мозг: запрос бежит по связям и превращается в план, данные, ТЗ, макет, код и релиз', start: 'Масштабируйте бизнес без роста штата',
           emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', depts: 'Отделы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', topics: 'Topics', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
-          hero: 'AI transformation of your company', seal: '$100M+ saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', aut: 'AI Workplaces: a person sets a task, the AI answers with an interface, the person clicks and approves', mq: 'Tasks AI employees solve',
+          hero: 'AI transformation of your company', seal: '$100M+ saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
           pbx: 'The interview turns into an as-is and to-be process map and an AI employee',
           os: 'AI brain: a request runs along the connections and turns into a plan, data, specs, a mockup, code and a release', start: 'Scale your business without growing headcount',
           emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', csearch: 'Search cases', find: 'Search', cases: 'Cases', depts: 'Departments', social: 'Social media' }
@@ -1778,6 +1641,12 @@
              [3, 5, [28, 29, 35, 34]], [4, 5, [42, 25, 17, 34]], [5, 6, [34, 33, 12]]];
   var BRT = { 'os.n0': 'Запрос', 'os.n1': 'План', 'os.n2': 'Данные', 'os.n3': 'ТЗ', 'os.n4': 'Макет', 'os.n5': 'Код', 'os.n6': 'Релиз' };
   var BR = null, brRaf = 0, brT0 = 0;
+  /* псевдо-3D (эксперимент владельца 02.12): глубина точки 0 — дальняя … 1 — ближняя; контур мозга — посередине, внутренние точки — ближе
+     или дальше; покачивание — поворот вокруг вертикальной оси на ±BR_TH радиан за BR_TP мс, глубина BR_DZ единиц рисунка.
+     Выключить — ?brain=flat в адресе или BR3D = false */
+  var BR3D = !/[?&]brain=flat\b/.test(location.search), BR_TH = 0.2, BR_TP = 12000, BR_DZ = 220, BR_CX = 307.5;
+  var BZ = BRV.map(function (q, n) { var r = brRnd(n + 311); return n < 25 ? 0.5 + (r - 0.5) * 0.24 : r < 0.5 ? 0.05 + r * 0.6 : 0.65 + (r - 0.5) * 0.6; });
+  function brZ(n) { return BR3D ? BZ[n] : 0.75; }
   /* до первого setLang словаря ещё нет — тексты по-русски, setLang их переведёт (data-i18n) */
   function brTx(k) { var v = BASE ? t(k) : null; return v != null ? v : state.lang === 'en' && EN[k] ? EN[k] : BRT[k]; }
   function brRnd(i) { var x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
@@ -1804,11 +1673,15 @@
     g += '<g class="bb">';
     for (i = 0; i < BRE.length; i += 2) {
       a = BRV[BRE[i]]; b = BRV[BRE[i + 1]]; d = 0.2 + (Math.min(a[0], b[0]) - 40) / 535 * 0.9 + brRnd(i) * 0.15;
-      g += '<line class="be" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="url(#brL)" stroke-opacity="0.42" stroke-width="1" style="--d:' + d.toFixed(2) + 's"/>';
+      var za = (brZ(BRE[i]) + brZ(BRE[i + 1])) / 2;
+      g += '<line class="be" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="url(#brL)" stroke-opacity="' + (0.42 * (0.3 + 0.7 * za) / 0.825).toFixed(3) +
+           '" stroke-width="' + (0.6 + 0.65 * za).toFixed(2) + '" style="--d:' + d.toFixed(2) + 's"/>';
     }
     BRV.forEach(function (p, n) {
       d = 0.28 + (p[0] - 40) / 535 * 0.9 + brRnd(n + 99) * 0.15;
-      g += '<circle class="bv" cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="' + (p[3] ? '#ff8a33' : '#a071ff') + '" style="--d:' + d.toFixed(2) + 's;--tw:' + (2.6 + brRnd(n + 7) * 1.6).toFixed(2) + 's"/>';
+      var zn = brZ(n);
+      g += '<circle class="bv" cx="' + p[0] + '" cy="' + p[1] + '" r="' + brF(p[2] * (0.5 + 0.95 * zn) / 1.21) + '" fill="' + (p[3] ? '#ff8a33' : '#a071ff') + '" fill-opacity="' + (BR3D ? 0.4 + 0.6 * zn : 1).toFixed(2) +
+           '" style="--d:' + d.toFixed(2) + 's;--tw:' + (2.6 + brRnd(n + 7) * 1.6).toFixed(2) + 's"/>';
     });
     g += '</g>';
     /* расписание: ноги идут друг за другом; ветки стартуют вместе, а в общий узел приходят одновременно */
@@ -1826,8 +1699,8 @@
       var acc = 0;
       for (k = 1; k < L.pts.length; k++) {
         a = BRV[L.pts[k - 1]]; b = BRV[L.pts[k]]; v = Math.hypot(b[0] - a[0], b[1] - a[1]);
-        E.push({ a: a, b: b, l0: acc, len: v, leg: li }); acc += v;
-        if (k < L.pts.length - 1) RV.push({ p: b, l: acc, leg: li });
+        E.push({ a: a, b: b, ia: L.pts[k - 1], ib: L.pts[k], l0: acc, len: v, leg: li }); acc += v;
+        if (k < L.pts.length - 1) RV.push({ p: b, i: L.pts[k], l: acc, leg: li });
       }
     });
     g += '<g class="br-r" fill="none" stroke-linecap="round" stroke="url(#brP)">';
@@ -1840,7 +1713,7 @@
     var NP = BRN.map(function (q) { return BRV[q[0]]; });
     NP.forEach(function (p, n) {
       var an = p[0] > 540 ? 'end' : p[0] < 80 ? 'start' : 'middle', lx = an === 'end' ? R + 2 : an === 'start' ? -R - 2 : 0, ai = BRN[n][1];
-      g += '<g class="pn" transform="translate(' + p[0] + ' ' + p[1] + ')">' +
+      g += '<g class="pn" transform="translate(' + p[0] + ' ' + p[1] + ') scale(' + (BR3D ? (0.74 + 0.5 * brZ(BRN[n][0])).toFixed(3) : '1') + ')">' +
         '<circle class="nm" r="0" fill="none" stroke="' + brCol(p[0]) + '" stroke-width="1.4"/>' +
         '<circle class="nm" r="0" fill="' + brCol(p[0]) + '"/>' +
         '<circle class="nm" r="0" fill="#130d1f" stroke="' + brCol(p[0], 1) + '" stroke-width="1.6"/>' +
@@ -1856,6 +1729,8 @@
     RV.forEach(function (q) { q.t = brLegT(legs[q.leg], q.l); });
     var lines = $$('.br-r line', svg), vc = $$('.br-v circle', svg), pn = $$('.pn', svg);
     BR = { svg: svg, ph: ph, R: R, E: E, legs: legs, RV: RV, NP: NP, arr: arr, W0: W0, D0: D0, CL: CL,
+      be: $$('.bb .be', svg), bv: $$('.bb .bv', svg), X: BRV.map(function (q) { return q[0]; }), Y: BRV.map(function (q) { return q[1]; }),
+      ns: BRN.map(function (q) { return BR3D ? (0.74 + 0.5 * brZ(q[0])).toFixed(3) : '1'; }),
       rg: lines.slice(0, E.length), rc: lines.slice(E.length), vh: vc.filter(function (c, n) { return n % 2 === 0; }), vd: vc.filter(function (c, n) { return n % 2 === 1; }),
       pn: pn, nc: pn.map(function (n) { return $$('circle', n); }), ni: pn.map(function (n) { return $('.oi', n); }), heads: $$('.br-h', svg) };
     if (RM) brDraw(W0 - 1, true);
@@ -1865,11 +1740,18 @@
     for (q = 0; q < 24; q++) { m = (lo + hi) / 2; if (brEase(m) < f) lo = m; else hi = m; } return L.st + (lo + hi) / 2 * L.du; }
   /* сколько ноги пройдено к моменту c (0…длина) */
   function brLegD(L, c) { return L.len * brEase(clamp((c - L.st) / L.du, 0, 1)); }
-  function brLegPt(L, l) { var pts = L.pts, k, a, b, s; for (k = 1; k < pts.length; k++) { a = BRV[pts[k - 1]]; b = BRV[pts[k]]; s = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      if (l <= s || k === pts.length - 1) { var f = clamp(l / s, 0, 1); return [lerp(a[0], b[0], f), lerp(a[1], b[1], f)]; } l -= s; } return [BRV[pts[0]][0], BRV[pts[0]][1]]; }
+  function brLegPt(L, l) { var pts = L.pts, X = BR.X, Y = BR.Y, k, a, b, s; for (k = 1; k < pts.length; k++) { a = BRV[pts[k - 1]]; b = BRV[pts[k]]; s = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (l <= s || k === pts.length - 1) { var f = clamp(l / s, 0, 1); return [lerp(X[pts[k - 1]], X[pts[k]], f), lerp(Y[pts[k - 1]], Y[pts[k]], f)]; } l -= s; } return [X[pts[0]], Y[pts[0]]]; }
   /* T — время от входа на слайд; still — без движения (итоговый вид) */
   function brDraw(T, still) {
-    var B = BR, c, wc, dc, i, e, p, q, heat, w, cw, n, k, s, L;
+    var B = BR, c, wc, dc, i, e, p, q, heat, w, cw, n, k, s, L, X = B.X, Y = B.Y;
+    /* псевдо-3D: поворот вокруг вертикальной оси — ближние точки уходят в одну сторону, дальние в другую; y не меняется */
+    if (BR3D) {
+      var th = still ? 0 : BR_TH * Math.sin(T / BR_TP * 2 * Math.PI), co = Math.cos(th), sn = Math.sin(th);
+      for (n = 0; n < BRV.length; n++) X[n] = BR_CX + (BRV[n][0] - BR_CX) * co + (BZ[n] - 0.5) * BR_DZ * sn;
+      for (i = 0; i < B.be.length; i++) { brSet(B.be[i], 'x1', brF(X[BRE[2 * i]])); brSet(B.be[i], 'x2', brF(X[BRE[2 * i + 1]])); }
+      for (n = 0; n < B.bv.length; n++) brSet(B.bv[n], 'cx', brF(X[n]));
+    }
     c = still ? T : T - 1050;
     if (c < 0) c = -1; else if (!still) c = c % B.CL;
     /* часы волны и угасания — тот же ход работы, только быстрее */
@@ -1882,7 +1764,9 @@
       if (p - q < 0.004) { brSet(B.rg[i], 'display', 'none'); brSet(B.rc[i], 'display', 'none'); continue; }
       heat = c < e.t1 ? 1 : Math.exp(-(c - e.t1) / 700); w = Math.exp(-Math.pow((wc - e.tm) / 380, 2));
       cw = 1.6 + 2 * heat + 1.5 * w;
-      var da = brF(e.len * (p - q)) + ' 9999', dof = brF(-e.len * q);
+      var ln = e.len;
+      if (BR3D) { ln = Math.hypot(X[e.ib] - X[e.ia], Y[e.ib] - Y[e.ia]); brSet(B.rc[i], 'x1', brF(X[e.ia])); brSet(B.rc[i], 'x2', brF(X[e.ib])); brSet(B.rg[i], 'x1', brF(X[e.ia])); brSet(B.rg[i], 'x2', brF(X[e.ib])); }
+      var da = brF(ln * (p - q)) + ' 9999', dof = brF(-ln * q);
       brSet(B.rc[i], 'display', 'inline'); brSet(B.rg[i], 'display', 'inline');
       brSet(B.rc[i], 'stroke-dasharray', da); brSet(B.rg[i], 'stroke-dasharray', da); brSet(B.rc[i], 'stroke-dashoffset', dof); brSet(B.rg[i], 'stroke-dashoffset', dof);
       brSet(B.rc[i], 'stroke-width', brF(cw)); brSet(B.rg[i], 'stroke-width', brF(cw * 3.6));
@@ -1892,6 +1776,7 @@
     for (i = 0; i < B.RV.length; i++) {
       k = c - B.RV[i].t;
       if (k < 0 || dc >= B.RV[i].t) { brSet(B.vh[i], 'r', '0'); brSet(B.vd[i], 'r', '0'); continue; }
+      if (BR3D) { brSet(B.vh[i], 'cx', brF(X[B.RV[i].i])); brSet(B.vd[i], 'cx', brF(X[B.RV[i].i])); }
       s = k < 140 ? k / 140 : Math.exp(-(k - 140) / 420); w = Math.exp(-Math.pow((wc - B.RV[i].t) / 380, 2));
       brSet(B.vd[i], 'r', brF(B.RV[i].p[2] * 1.25 + 3 * s + 1.4 * w)); brSet(B.vh[i], 'r', brF(6 + 9 * s + 6 * w));
       brSet(B.vh[i], 'opacity', (0.22 + 0.55 * s + 0.4 * w).toFixed(2));
@@ -1900,6 +1785,7 @@
        На угасании узел сдувается обратно в точку мозга */
     for (n = 0; n < B.pn.length; n++) {
       var cc = B.nc[n], ic = B.ni[n], p0 = B.NP[n], R = B.R, z;
+      if (BR3D) brSet(B.pn[n], 'transform', 'translate(' + brF(X[BRN[n][0]]) + ' ' + brF(Y[BRN[n][0]]) + ') scale(' + B.ns[n] + ')');
       k = c - B.arr[n]; z = dc > -1e8 ? clamp((dc - B.arr[n]) / (420 * BR_DX), 0, 1) : 0;
       if (k < 0 || z >= 1) { brSet(cc[0], 'r', '0'); brSet(cc[1], 'r', '0'); brSet(cc[2], 'r', '0'); brSet(ic, 'opacity', '0'); B.pn[n].classList.remove('art'); continue; }
       w = Math.exp(-Math.pow((wc - B.arr[n]) / 420, 2)); z = z * z;
@@ -2078,141 +1964,6 @@
     sealT = setTimeout(function () { void el.offsetWidth; el.classList.add('in'); }, RM ? 0 : 1500);
   }
 
-  /* ---------- ИИ-консалтинг: ИИ-рабочие места под 10 ролей (владелец 02.12, вечер) ---------- */
-  /* человек печатает задачу и жмёт «отправить» — ИИ печатает — ответ и интерфейс под задачу — человек что-то делает в нём: жмёт кнопку,
-     выбирает кандидата, открывает плитку, утверждает все посты, тянет ползунок бюджета, жмёт на столбец графика, скачивает файлы,
-     принимает правку кода, включает переключатель; потом следующая роль. Курсор — стрелка, на телефоне — касание. Вне экрана стоит;
-     при reduced motion — итог первой роли без курсора */
-  var AW = [{"ic":"fa-calendar-check","ru":{"r":"Ассистент руководителя","me":"Собери итоги встречи и раздай задачи","ai":"Готово: протокол и 5 задач с дедлайнами"},"en":{"r":"Executive assistant","me":"Sum up the meeting and assign the tasks","ai":"Done: minutes and 5 tasks with deadlines"},"w":{"t":"rows","ru":[["fa-file-lines","Протокол встречи","готов"],["fa-list-check","5 задач в трекере","назначены"],["fa-paper-plane","Итоги участникам","черновик","h"]],"en":[["fa-file-lines","Meeting minutes","ready"],["fa-list-check","5 tasks in the tracker","assigned"],["fa-paper-plane","Summary to attendees","draft","h"]],"btn":{"ru":["Отправить итоги","Итоги отправлены"],"en":["Send the summary","Summary sent"]},"flip":{"i":2,"ru":"отправлено","en":"sent"}},"act":"btn"},{"ic":"fa-user-plus","ru":{"r":"HR-менеджер","me":"Найди кандидатов на менеджера по продажам","ai":"Отобрал 3 из 148 откликов"},"en":{"r":"HR manager","me":"Find candidates for a sales manager role","ai":"Shortlisted 3 of 148 applicants"},"w":{"t":"rows","ini":true,"ru":[["АК","Анна Ковалёва","92%"],["ИП","Игорь Петров","88%"],["МС","Мария Соколова","85%"]],"en":[["AK","Anna Kovaleva","92%"],["IP","Igor Petrov","88%"],["MS","Maria Sokolova","85%"]],"btn":{"ru":["Пригласить на интервью","Приглашение отправлено"],"en":["Invite to interview","Invitation sent"]},"flip":{"i":0,"ru":"интервью","en":"interview"}},"act":"pick"},{"ic":"fa-handshake","ru":{"r":"Менеджер по продажам","me":"Подготовь КП для «Вектора»","ai":"Черновик готов — цену утверждаете вы"},"en":{"r":"Sales manager","me":"Draft a proposal for Vector Ltd","ai":"Draft ready — you approve the price"},"w":{"t":"doc","ru":["КП · ООО «Вектор»","$12 400","на согласовании"],"en":["Proposal · Vector Ltd","$12,400","in approval"],"btn":{"ru":["Утвердить и отправить","Отправлено клиенту"],"en":["Approve and send","Sent to the client"]},"flip":{"ru":"утверждено","en":"approved"}},"act":"btn"},{"ic":"fa-headset","ru":{"r":"Поддержка","me":"Что с обращениями за ночь?","ai":"Закрыл 37, три сложных — у старшего смены"},"en":{"r":"Support","me":"How did the night shift go?","ai":"Closed 37, three hard ones are with the shift lead"},"w":{"t":"kpi","ru":[["37","закрыто"],["3","у старшего"],["4 мин","ответ"]],"en":[["37","closed"],["3","escalated"],["4 min","reply"]],"pick":1,"more":{"ru":[["fa-rotate-left","Возврат по заказу 4821","у Ольги"],["fa-truck","Задержка доставки","у Ольги"],["fa-file-invoice","Ошибка в счёте","у Ольги"]],"en":[["fa-rotate-left","Refund for order 4821","Olga"],["fa-truck","Late delivery","Olga"],["fa-file-invoice","Invoice error","Olga"]]}},"act":"tile"},{"ic":"fa-hashtag","ru":{"r":"SMM-менеджер","me":"Сделай посты на неделю","ai":"3 поста с картинками ждут вашего «да»"},"en":{"r":"SMM manager","me":"Make this week’s posts","ai":"3 posts with images are waiting for your OK"},"w":{"t":"img","ru":["Пн","Ср","Пт"],"en":["Mon","Wed","Fri"],"ar":[1,1,1],"btn":{"ru":["Утвердить все","В графике публикаций"],"en":["Approve all","Scheduled"]}},"act":"all"},{"ic":"fa-bullhorn","ru":{"r":"Маркетолог","me":"Как сработала реклама за неделю?","ai":"Лучше всех окупается Telegram: +18%. Добавим бюджет?"},"en":{"r":"Marketer","me":"How did the ads do this week?","ai":"Telegram pays off best: +18% ROI. Add budget?"},"w":{"t":"bars","hi":2,"h":[46,62,70,38,30],"h2":94,"ru":["Поиск","Соцсети","Telegram","Видео","Почта"],"en":["Search","Social","Telegram","Video","Email"],"sl":{"ru":["Бюджет Telegram",1200,1800," "],"en":["Telegram budget",1200,1800,","]}},"act":"drag"},{"ic":"fa-chart-line","ru":{"r":"Аналитик","me":"Почему в среду упала выручка?","ai":"Два часа не работала оплата на сайте"},"en":{"r":"Analyst","me":"Why did revenue drop on Wednesday?","ai":"Checkout was down for two hours"},"w":{"t":"bars","hi":2,"h":[78,82,34,80,86,70,66],"ru":["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],"en":["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],"tip":{"ru":"14:00–16:00 · −$8 400","en":"2–4 pm · −$8,400"}},"act":"bar"},{"ic":"fa-pen-nib","ru":{"r":"Дизайнер","me":"Нарежь баннер под все размеры","ai":"Готово: 12 размеров"},"en":{"r":"Designer","me":"Resize the banner for every format","ai":"Done: 12 formats"},"w":{"t":"img","ru":["1080×1080","1200×628","1080×1920"],"en":["1080×1080","1200×628","1080×1920"],"ar":[1,1.91,0.5625],"btn":{"ru":["Скачать все · 12","Скачано · 12 файлов"],"en":["Download all · 12","Downloaded · 12 files"]}},"act":"dl"},{"ic":"fa-code","ru":{"r":"Разработчик","me":"Проверь пулл-реквест #482","ai":"Предлагаю правку, тесты зелёные"},"en":{"r":"Developer","me":"Review pull request #482","ai":"One suggested fix, the tests are green"},"w":{"t":"code","lines":[["a","+ retry(3, backoff)"],["d","- sleep(5000)"],["","  return result"]],"ru":"тесты ✓ 214","en":"tests ✓ 214","btn":{"ru":["Одобрить и слить","Слито в main"],"en":["Approve and merge","Merged into main"]}},"act":"line"},{"ic":"fa-server","ru":{"r":"Инженер","me":"Что случилось ночью?","ai":"Откатил релиз за 4 минуты. Сообщить клиентам?"},"en":{"r":"Engineer","me":"What happened overnight?","ai":"Rolled back in 4 minutes. Notify customers?"},"w":{"t":"tl","ru":[["02:14","Ошибки 5xx"],["02:16","Причина — релиз 3.8"],["02:18","Откат выполнен"]],"en":[["02:14","5xx errors"],["02:16","Cause: release 3.8"],["02:18","Rolled back"]],"sw":{"ru":["Сообщить клиентам",["02:19","Статус — 1 240 клиентам"]],"en":["Notify customers",["02:19","Status sent to 1,240 customers"]]}},"act":"toggle"}];
-  var awI = 0, awT = [], awOn = false, awPos = null, AWT = { ru: { ph: 'Напишите задачу' }, en: { ph: 'Type a task' } },
-      AW_C = ['linear-gradient(150deg,#8854F3,#3b1f7a)', 'linear-gradient(150deg,#F97316,#7a2f0b)', 'linear-gradient(150deg,#c06bc9,#3b1f7a)'];
-  function awClear() { awT.forEach(clearTimeout); awT = []; }
-  function awLater(fn, ms) { awT.push(setTimeout(fn, ms)); }
-  function awMoney(v, sep) { return '$' + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
-  function awBtn(w, L) { return w.btn ? '<button type="button" class="aw-btn" tabindex="-1" style="--k:4"><i class="pg"></i><span>' + pbxEsc(w.btn[L][0]) + '</span></button>' : ''; }
-  function awRows(x, ini, chipH) {
-    return x.map(function (r, k) { return '<div class="aw-row" style="--k:' + k + '">' + (ini ? '<u>' + pbxEsc(r[0]) + '</u>' : '<i class="fa-solid ' + r[0] + '"></i>') +
-      '<b>' + pbxEsc(r[1]) + '</b><span class="aw-c' + (r[3] === 'h' || chipH ? ' h' : '') + '">' + pbxEsc(r[2]) + '</span></div>'; }).join('');
-  }
-  function awWidget(w, L) {
-    var x = w[L], h = '';
-    if (w.t === 'rows') h = awRows(x, w.ini);
-    if (w.t === 'kpi') h = '<div class="aw-kpi">' + x.map(function (q, k) { return '<div' + (k === w.pick ? ' class="pick"' : '') + '><b>' + pbxEsc(q[0]) + '</b><span>' + pbxEsc(q[1]) + '</span></div>'; }).join('') +
-      '</div><div class="aw-more"><div>' + awRows(w.more[L], false, true) + '</div></div>';
-    if (w.t === 'bars') h = '<div class="aw-bars">' + x.map(function (q, k) { return '<div' + (k === w.hi ? ' class="hi"' : '') + ' style="--k:' + k + ';--h:' + w.h[k] + '%"><i></i><span>' + pbxEsc(q) + '</span>' +
-      (k === w.hi && w.tip ? '<em class="aw-tip">' + pbxEsc(w.tip[L]) + '</em>' : '') + '</div>'; }).join('') + '</div>' +
-      (w.sl ? '<div class="aw-sl" style="--p:34%"><span>' + pbxEsc(w.sl[L][0]) + '</span><b>' + awMoney(w.sl[L][1], w.sl[L][3]) + '</b><div class="aw-tr"><i></i><b></b></div></div>' : '');
-    if (w.t === 'img') h = '<div class="aw-img">' + x.map(function (q, k) { return '<div style="--k:' + k + ';--ar:' + w.ar[k] + ';--g:' + AW_C[k % 3] + '"><span>' + pbxEsc(q) + '</span><em><i class="fa-solid fa-check"></i></em></div>'; }).join('') + '</div>';
-    if (w.t === 'doc') h = '<div class="aw-doc"><b>' + pbxEsc(x[0]) + '</b><i style="--w:92%"></i><i style="--w:78%"></i><i style="--w:64%"></i><p>' + pbxEsc(x[1]) +
-      '<span class="aw-c h">' + pbxEsc(x[2]) + '</span></p></div>';
-    if (w.t === 'code') h = '<pre class="aw-code">' + w.lines.map(function (q) { return '<span' + (q[0] ? ' class="' + q[0] + '"' : '') + '>' + pbxEsc(q[1]) + '</span>'; }).join('') +
-      '</pre><div class="aw-row" style="--k:1"><i class="fa-solid fa-circle-check"></i><b>CI</b><span class="aw-c">' + pbxEsc(x) + '</span></div>';
-    if (w.t === 'tl') h = '<div class="aw-tl">' + x.map(function (q, k) { return '<div style="--k:' + k + '"><i></i><em>' + pbxEsc(q[0]) + '</em><b>' + pbxEsc(q[1]) + '</b></div>'; }).join('') +
-      '<div class="aw-more"><div><div><i></i><em>' + pbxEsc(w.sw[L][1][0]) + '</em><b>' + pbxEsc(w.sw[L][1][1]) + '</b></div></div></div></div>' +
-      '<div class="aw-swr"><span>' + pbxEsc(w.sw[L][0]) + '</span><i class="aw-sw"></i></div>';
-    return h + awBtn(w, L);
-  }
-  function awBuild(i) {
-    var d = AW[i], L = d[state.lang], ch = $('#awp-chat'), role = $('#awp-role');
-    role.innerHTML = '<i class="fa-solid ' + d.ic + '"></i><span>' + pbxEsc(L.r) + '</span>';
-    ch.classList.remove('out');
-    ch.innerHTML = '<p class="aw-m aw-me">' + pbxEsc(L.me) + '</p><div class="aw-m aw-ai"><span class="aw-av"><i class="fa-solid fa-robot"></i></span><div class="aw-b">' +
-      '<span class="aw-dots"><i></i><i></i><i></i></span><p class="aw-t" hidden>' + pbxEsc(L.ai) + '</p><div class="aw-w">' + awWidget(d.w, state.lang) + '</div></div></div>';
-    $('#aw-tx').textContent = ''; $('#aw-ph').textContent = AWT[state.lang].ph;
-  }
-  function awDone() { var ch = $('#awp-chat'); $('.aw-dots', ch).hidden = true; $('.aw-t', ch).hidden = false; $('.aw-w', ch).classList.add('on'); }
-  /* курсор: координаты цели внутри блока (холст масштабирован — делим на масштаб) */
-  function awXY(el, fx, fy) {
-    var a = $('#aut'), ar = a.getBoundingClientRect(), k = ar.width / a.offsetWidth || 1, r = el.getBoundingClientRect();
-    return { x: (r.left - ar.left + r.width * (fx == null ? 0.5 : fx)) / k, y: (r.top - ar.top + r.height * (fy == null ? 0.5 : fy)) / k };
-  }
-  function awTo(p, ms) {
-    var c = $('#aw-cur'), to = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)', from = awPos ? 'translate(' + awPos.x.toFixed(1) + 'px,' + awPos.y.toFixed(1) + 'px)' : to;
-    c.style.transform = to; c.classList.add('on');
-    if (c.animate && awPos && ms) c.animate([{ transform: from }, { transform: to }], { duration: ms, easing: 'cubic-bezier(0.45, 0, 0.2, 1)' });
-    awPos = { x: p.x, y: p.y };
-  }
-  function awTap(el) {
-    var c = $('#aw-cur'), r = document.createElement('i'); r.className = 'aw-rip'; r.style.left = awPos.x + 'px'; r.style.top = awPos.y + 'px'; $('#aut').appendChild(r);
-    if (r.animate) r.animate([{ transform: 'scale(0.3)', opacity: 1 }, { transform: 'scale(1.5)', opacity: 0 }], { duration: 520, easing: 'ease-out', fill: 'forwards' });
-    if ($('i', c).animate) $('i', c).animate([{ transform: 'scale(1)' }, { transform: 'scale(0.82)' }, { transform: 'scale(1)' }], { duration: 260, easing: 'ease-out' });
-    if (el) { el.classList.add('press'); awLater(function () { el.classList.remove('press'); }, 160); }
-    awLater(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 560);
-  }
-  /* подвести курсор к элементу и нажать; fn — что происходит после нажатия */
-  function awClick(t, el, fn, fx, fy) {
-    awLater(function () { if (el) awTo(awXY(el, fx, fy), 700); }, t);
-    awLater(function () { awTap(el); if (fn) fn(); }, t + 760);
-    return t + 760;
-  }
-  /* что делает человек в ответе ИИ */
-  function awAct(d, L, t0) {
-    var w = d.w, wg = $('#awp-chat .aw-w'), btn = $('.aw-btn', wg), t = t0;
-    function done(b) { b.classList.add('done'); $('span', b).textContent = w.btn[L][1]; $('span', b).insertAdjacentHTML('beforebegin', '<i class="fa-solid fa-check"></i>'); }
-    function flip(chip, txt) { chip.textContent = txt; chip.classList.remove('h'); }
-    if (d.act === 'btn') t = awClick(t, btn, function () {
-      done(btn);
-      if (w.flip) flip(w.t === 'doc' ? $('.aw-doc .aw-c', wg) : $$('.aw-row', wg)[w.flip.i].querySelector('.aw-c'), w.flip[L]);
-    });
-    if (d.act === 'pick') {
-      var row = $$('.aw-row', wg)[w.flip.i];
-      t = awClick(t, row, function () { row.classList.add('sel'); }, 0.35);
-      t = awClick(t + 500, btn, function () { done(btn); flip($('.aw-c', row), w.flip[L]); });
-    }
-    if (d.act === 'tile') { var tile = $('.aw-kpi .pick', wg); t = awClick(t, tile, function () { tile.classList.add('sel'); $('.aw-more', wg).classList.add('on'); }); }
-    if (d.act === 'all') t = awClick(t, btn, function () {
-      $$('.aw-img > div', wg).forEach(function (im, k) { awLater(function () { im.classList.add('ok'); }, 120 + k * 160); });
-      awLater(function () { done(btn); }, 600);
-    });
-    if (d.act === 'bar') { var bar = $('.aw-bars .hi', wg); t = awClick(t, bar, function () { $('.aw-tip', bar).classList.add('on'); }, 0.5, 0.75); }
-    if (d.act === 'dl') t = awClick(t, btn, function () { btn.classList.add('load'); awLater(function () { done(btn); btn.classList.remove('load'); }, 1150); });
-    if (d.act === 'line') {
-      var ln = $('.aw-code .a', wg);
-      t = awClick(t, ln, function () { ln.classList.add('ok'); }, 0.3);
-      t = awClick(t + 500, btn, function () { done(btn); });
-    }
-    if (d.act === 'toggle') { var sw = $('.aw-sw', wg); t = awClick(t, sw, function () { sw.classList.add('on'); $('.aw-more', wg).classList.add('on'); }); }
-    if (d.act === 'drag') {
-      var sl = $('.aw-sl', wg), knob = $('.aw-tr > b', sl), val = $('b', sl), hi = $('.aw-bars .hi', wg), S = w.sl[L], N = 22, p0 = 34, p1 = 74;
-      awLater(function () { awTo(awXY(knob), 700); }, t);
-      awLater(function () { awTap(); }, t + 760);
-      for (var q = 1; q <= N; q++) (function (q) {
-        awLater(function () {
-          var e = q / N, k = e < 0.5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2, pc = p0 + (p1 - p0) * k;
-          sl.style.setProperty('--p', pc.toFixed(1) + '%'); val.textContent = awMoney(S[1] + (S[2] - S[1]) * k, S[3]);
-          hi.style.setProperty('--h', (w.h[w.hi] + (w.h2 - w.h[w.hi]) * k).toFixed(1) + '%'); awTo(awXY(knob));
-        }, t + 900 + q * 34);
-      })(q);
-      t += 900 + N * 34;
-    }
-    return t;
-  }
-  /* итог без анимации: запрос, ответ и интерфейс */
-  function awShow(i) {
-    awClear(); awI = i; awBuild(i); $$('#awp-chat .aw-m').forEach(function (m) { m.classList.add('on'); }); awDone();
-    $('#aw-cur').classList.remove('on'); awPos = null;
-  }
-  function awPlay(i) {
-    awClear(); awI = (i + AW.length) % AW.length;
-    if (!awOn || RM) { awShow(awI); return; }
-    var ch = $('#awp-chat'), role = $('#awp-role'), first = !ch.children.length;
-    ch.classList.add('out'); role.classList.add('swap'); $('#aw-cur').classList.remove('on');
-    awLater(function () {
-      var d = AW[awI], L = state.lang, me = d[L].me, tx = $('#aw-tx'), k = 0, send = $('#aw-in .aw-send');
-      awBuild(awI); role.classList.remove('swap'); awPos = null;
-      var ms = $$('#awp-chat .aw-m'), tt = me.length * 26 + 200;
-      /* задача печатается в строке ввода */
-      (function type() { tx.textContent = me.slice(0, ++k); if (k < me.length) awLater(type, 26); })();
-      /* курсор появляется у строки и жмёт «отправить» */
-      awLater(function () { var p = awXY(send); awTo({ x: p.x - 70, y: p.y + 46 }); }, Math.max(0, tt - 900));
-      var t = awClick(tt - 600, send, function () { tx.textContent = ''; ms[0].classList.add('on'); });
-      awLater(function () { ms[1].classList.add('on'); }, t + 380);
-      awLater(awDone, t + 1250);
-      t = awAct(d, L, t + 1250 + 650);
-      awLater(function () { if (awOn) awPlay(awI + 1); }, t + 2300);
-    }, first ? 0 : 420);
-  }
-  function runAw(on) { var was = awOn; awOn = !!on; if (awOn && !was) awPlay(awI); else if (!awOn) awShow(awI); }
 
   /* ---------- ИИ-плейбук: рассказ → схема «как есть» → «как будет» → прогон → сборка ИИ-сотрудника (владелец 02.12, вечер) ---------- */
   /* 1) рассказ печатается, в нём подсвечиваются слова про действия; 2) слова слетают в узлы схемы «как есть» — как на холсте Нейрония:
@@ -2440,7 +2191,6 @@
     $$('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); el.setAttribute('aria-label', ARIA[lang][k]); });
     renderCalc(); if ($('#radar')) buildRadar(); if ($('#flow')) buildFlow(); if ($('#orbit')) buildOrbit(); showPick(); cxLang();
     if ($('#pbx')) { if (pbxOn) pbxPlay(pbxI); else pbxShow(pbxI); }
-    if ($('#awp-chat')) { if (awOn) awPlay(awI); else awShow(awI); }
     buildSeal(); fitOne();
     if (!init && G) { mobLayout(); buildPath(); }
     if (!init && $('#flow')) runFlow(ORDER[state.i] === 'strategy');
@@ -2580,7 +2330,7 @@
     state.i = idx;
     /* телефон: на плотных экранах кружок меньше (CSS html.bub-s) — перемеряем и перерисовываем его сразу */
     /* + диагностика и ИИ ОС (02.12): большой кружок закрывал на телефоне низ шкалы и мозга */
-    var dense = /^(maturity|strategy|neuronium|automation)$/.test(ORDER[idx]);
+    var dense = /^(maturity|strategy|neuronium)$/.test(ORDER[idx]);
     /* на ценах (во всю высоту) и на плотных экранах невысокого телефона кружок прячется — места под него нет */
     /* FAQ (владелец 02.12: «всё должно влезать») — на телефоне без кружка, как цены: он закрывал нижние вопросы и заголовок */
     root.classList.toggle('bub-off', ORDER[idx] === 'pricing' || ORDER[idx] === 'faq' || ((dense || ORDER[idx] === 'cases') && SH() < 700));
@@ -2601,7 +2351,6 @@
     applyHeadSrc();
     if ($('#flow')) runFlow(id === 'strategy');
     if ($('#pbx')) runPbx(id === 'strategy');
-    if ($('#awp-chat')) runAw(id === 'automation');
     if ($('#seal')) stampSeal(id === 'hero');
     askClose();
     var stg = $('#stage'); if (stg) { stg.scrollTop = 0; stg.scrollLeft = 0; } if (window.scrollY) window.scrollTo(0, 0);
@@ -2806,7 +2555,6 @@
     $$('[data-ask="strategy"], #pth [data-step="strategy"]').forEach(function (a) { a.setAttribute('href', entryUrl('strategy', n)); });
     $$('[data-ask="platform"], #pth [data-step="platform"]').forEach(function (a) { a.setAttribute('href', entryUrl('platform', n)); });
     $$('#pth [data-step="transformation"]').forEach(function (a) { a.setAttribute('href', entryUrl('transformation', n)); });
-    $$('[data-ask="automation"]').forEach(function (a) { a.setAttribute('href', partnersUrl()); });
     $$('#pth [data-step="diag"]').forEach(function (a) { a.setAttribute('href', diagUrl()); });
     if (!rg) return;
     var P = TXT[L], more = n >= MAXN, quiet = calcLang !== L;
@@ -2826,12 +2574,10 @@
     if (S) go.removeAttribute('aria-haspopup'); else go.setAttribute('aria-haspopup', 'dialog');
     /* функции, по которым собираются ИИ-сотрудники */
     var fn = $('#pb-fn'); if (fn && fn.getAttribute('data-l') !== L) { fn.innerHTML = P.fns.map(function (x) { return '<span>' + x + '</span>'; }).join(''); fn.setAttribute('data-l', L); }
-    /* дополнительно: ИИ ОС — в месяц, как на neuronium.ai (больше 100 — по запросу); консультанты — от $59 за воркфлоу */
+    /* дополнительно: ИИ ОС — в месяц, как на neuronium.ai (больше 100 — по запросу) */
     var O = more ? null : osPrice(n);
     $('#ad-os-p').innerHTML = O != null ? P.osP(thin(money(O, L))) : P.onReq;
-    $('#ad-cons-p').innerHTML = P.wfP(money(WORKFLOW, L));
     $('#ad-os').setAttribute('href', L === 'ru' ? 'https://neuronium.ai/ru/' : 'https://neuronium.ai/');
-    $('#ad-cons').setAttribute('href', partnersUrl());
     fitPricing();
   }
   /* длинная цена не переносится и не распирает карточку: цифры ужимаются по ширине карточки, высота строки цены прежняя (--nf, NFR-SITE103) */
@@ -3028,7 +2774,7 @@
     f.innerHTML = '<span></span><i class="fa-solid fa-arrow-right"></i>'; f.firstChild.textContent = T[2];
     var fh = k === 'strategy' ? diagUrl() : entryUrl('strategy', curN());
     f.setAttribute('href', fh); f.setAttribute('data-href-en', fh); f.setAttribute('data-href-ru', fh); f.setAttribute('data-step', k === 'strategy' ? 'diag' : 'strategy');
-    s.textContent = T[3]; s.setAttribute('href', btn.getAttribute('href')); s.setAttribute('data-step', k === 'automation' ? '' : k);
+    s.textContent = T[3]; s.setAttribute('href', btn.getAttribute('href')); s.setAttribute('data-step', k);
     askEl.hidden = false; askFor = btn;
     var b = rr(btn), w = askEl.offsetWidth, h = askEl.offsetHeight, x = SW() < 768 ? (SW() - w) / 2 : clamp(b.left + b.width - w, 12, SW() - w - 12), y = b.top - h - 12;
     if (y < 80) y = b.top + b.height + 12;

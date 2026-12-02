@@ -43,7 +43,7 @@ def test_same_shell_as_the_home_page():
         sp = s[s.index('<div class="speaker">'):]
         sp = sp[:sp.index("</div>")]
         assert sp.index('class="snd"') < sp.index("<b>Andre AI</b>"), rel
-        assert ("AI Consultant" if lang == "en" else "ИИ-консультант") in sp, rel
+        assert ("AI assistant" if lang == "en" else "ИИ-ассистент") in sp, rel
         assert '<div class="mw" id="mw">' in s and '<div class="progress" id="progress"' in s, rel
         assert "window.AIT_PAGE_LANG = \"%s\";" % lang in s and '<html lang="%s">' % lang in s, rel
         assert "tgWebAppData" in s, rel + ": Telegram Mini App (FR-SITE87)"
@@ -67,12 +67,13 @@ def test_landing_is_an_ad_for_the_product():
     последнего блока «Путь» нет."""
     for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):
         s = _read(rel)
-        assert _ids(rel) == ["hero", "maturity", "voice", "procmap", "strategy", "agents", "automation", "cases", "pricing", "start"], _ids(rel)
+        # владелец 02.12 (вечер): «убери всё, что касается консультантов» — шага 06 «ИИ-автоматизация — или с консультантом» нет
+        assert _ids(rel) == ["hero", "maturity", "voice", "procmap", "strategy", "agents", "cases", "pricing", "start"], _ids(rel)
         low = re.sub(r"<[^>]+>", " ", _body(rel)).lower()
         # «AI Playbook» с 01.12 — имя пакета в ценах (владелец: «по-английски будет AI Playbook»), поэтому из запретов убран
         for gone in ("рынок сегодня", "the market today", "learning", "обучение команды", "about me", "обо мне"):
             assert not re.search(r"\b%s\b" % re.escape(gone), low), (rel, gone)
-        assert re.findall(r'<span class="stepn">(\d\d)</span>', s) == ["01", "02", "03", "04", "05", "06"]
+        assert re.findall(r'<span class="stepn">(\d\d)</span>', s) == ["01", "02", "03", "04", "05"]
         assert "/assets/strategy_" in s, "свой ролик"
     home = _read("index.html")
     for sid in ("cases", "pricing"):

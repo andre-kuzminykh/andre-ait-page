@@ -2,11 +2,11 @@
 """Лендинг ИИ-стратегии (/ai-strategy/) и «Обо мне» (/about/) — из главной, одним движком (владелец 30.11).
 
 «Where should you start with AI — тоже прибери, чтобы начиналось так же, как везде: шрифт, стили одни и те же… там написано AI Playbook,
-а должно быть как на главном — Andre AI и ИИ-консультант… когда листаю, Andre AI должен свернуться в кружочек». «Обо мне — как CV,
+а должно быть как на главном — Andre AI и ИИ-ассистент… когда листаю, Andre AI должен свернуться в кружочек». «Обо мне — как CV,
 одностраничное, полистать красиво; только главное, по странице на каждую роль».
 
 Поэтому обе страницы — это index.html с другими слайдами: та же шапка (меню в рамке, EN | RU, кнопка), та же голова «лицо → кружок»,
-плашка «Andre AI | ИИ-консультант» со звуком слева, конверт «Написать» справа внизу, лента прогресса, цены и кейсы. Сборка берёт
+плашка «Andre AI | ИИ-ассистент» со звуком слева, конверт «Написать» справа внизу, лента прогресса, цены и кейсы. Сборка берёт
 index.html и подменяет участки между метками:
   <!-- page:meta:start/end -->   заголовок, описание, канонический адрес и языковые версии;
   <!-- page:nav:start/end -->    пункты меню шапки;  <!-- page:menu:start/end --> — пункты меню телефона;
@@ -172,13 +172,11 @@ def build(page, home, lang):
 
 # ================================================================ лендинг ИИ-стратегии
 PB_NAV = '''    <a href="#maturity" data-go="maturity" style="--ul:#F97316" data-i18n="pb.nav1">Как это работает</a>
-    <a href="#automation" data-go="automation" style="--ul:#8854F3" data-i18n="nav.automation">Консалтинг</a>
     <a href="#cases" data-go="cases" style="--ul:#F97316" data-i18n="nav.cases">Кейсы</a>
     <a href="#pricing" data-go="pricing" style="--ul:#8854F3" data-i18n="nav.pricing">Цены</a>
     <a href="/" data-i18n="pb.nav5" data-href-en="/?lang=en" data-href-ru="/?lang=ru">Andre AI</a>
 '''
 PB_MENU = '''    <a href="#maturity" data-go="maturity" style="--ic:#F97316"><i class="fa-solid fa-gauge-high"></i><span data-i18n="pb.nav1">Как это работает</span><i class="fa-solid fa-arrow-right"></i></a>
-    <a href="#automation" data-go="automation" style="--ic:#8854F3"><i class="fa-solid fa-gears"></i><span data-i18n="nav.automation">Консалтинг</span><i class="fa-solid fa-arrow-right"></i></a>
     <a href="#cases" data-go="cases" style="--ic:#F97316"><i class="fa-solid fa-magnifying-glass"></i><span data-i18n="nav.cases">Кейсы</span><i class="fa-solid fa-arrow-right"></i></a>
     <a href="#pricing" data-go="pricing" style="--ic:#8854F3"><i class="fa-solid fa-calculator"></i><span data-i18n="nav.pricing">Цены</span><i class="fa-solid fa-arrow-right"></i></a>
 '''
@@ -254,12 +252,9 @@ def pb_deck(home):
 '''
     radar = re.search(r'        <div class="radar">.*?\n        </div>\n', section(home, 'maturity'), re.S).group(0).rstrip('\n')
     flow = '        <svg id="flow" viewBox="0 0 600 390" aria-label="Процесс как есть и как будет" data-i18n-aria="flow"></svg>'
-    # шаг 06 — рисунок ИИ-автоматизации с главной: карта → ИИ-мозг → рабочие места, консультант по сложности карты (владелец 01.12)
-    aut = re.search(r'        <div class="aut" id="aut".*?\n        </div>\n', section(home, 'automation'), re.S).group(0).rstrip('\n')
     diag_btn = '<a class="btn btn-s" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="pb.s1.cta">Пройти бесплатно</span><i class="fa-solid fa-arrow-right"></i></a>'
     strat_link = '<a class="link" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-ask="strategy"><span data-i18n="pb.go">Начать</span><i class="fa-solid fa-arrow-right"></i></a>'
     strat_btn = '<a class="btn btn-s" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-ask="strategy"><span data-i18n="s4.cta">Построить ИИ-стратегию</span><i class="fa-solid fa-arrow-right"></i></a>'
-    cons_btn = '<a class="btn btn-s" href="https://partners.andre.technology/" data-ask="automation"><span data-i18n="s6.cta">Спросить ИИ-консультанта</span><i class="fa-solid fa-arrow-right"></i></a>'
     steps = (
         step('maturity', '01', 'pb.s1.k', 'Где вы сейчас', 'pb.s1.h', '<span class="l">Посмотрите,</span><span class="l">где вы <span class="go">сейчас</span></span>',
              'pb.s1.p', '35 вопросов о бизнесе — уровень ИИ-зрелости по 7 измерениям за 30 минут.', radar, diag_btn) +
@@ -270,9 +265,7 @@ def pb_deck(home):
         step('strategy', '04', 'pb.s4.k', 'Где будет ИИ', 'pb.s4.h', '<span class="l">Что заберут</span><span class="l"><span class="pv">ИИ-агенты</span></span>',
              'pb.s4.p', 'Видно, какие шаги автоматизировать, где решает человек и каким станет процесс.', flow, strat_link) +
         step('agents', '05', 'pb.s5.k', 'План', 'pb.s5.h', '<span class="l">Что разрабатывать</span><span class="l">и в каком <span class="go">порядке</span></span>',
-             'pb.s5.p', 'ТЗ на каждого ИИ-агента — входы, выходы, системы, роль человека — и очередь внедрения.', AGENTS, strat_btn) +
-        step('automation', '06', 'pb.s6.k', 'ИИ-автоматизация', 'pb.s6.h', '<span class="l">Настройте сами —</span><span class="l">или с <span class="go">консультантом</span></span>',
-             'pb.s6.p', 'Собирайте ИИ-сотрудников в Нейронии сами или позовите ИИ-консультанта: он настроит автоматизацию по карте процессов — рабочие места для команды и клиентов.', aut, cons_btn)
+             'pb.s5.p', 'ТЗ на каждого ИИ-агента — входы, выходы, системы, роль человека — и очередь внедрения.', AGENTS, strat_btn)
     )
     start = '''
   <section class="slide scene" id="start" data-head="big" data-side="left" aria-label="Начните с диагностики" data-i18n-aria="pbstart">
@@ -352,8 +345,6 @@ PB_EN = {
     'pb.a1': 'Lead qualification AI agent', 'pb.am1': 'Month 1', 'pb.a1a': 'In: leads from the website and Telegram', 'pb.a1b': 'Out: client class and next step', 'pb.a1c': 'Human: calls the hot ones',
     'pb.a2': 'Proposal AI agent', 'pb.am2': 'Month 1–2', 'pb.a2a': 'In: notes from the call', 'pb.a2b': 'Out: a proposal in Google Docs', 'pb.a2c': 'Human: approves the price',
     'pb.a3': 'Payment matching AI agent', 'pb.am3': 'Month 2', 'pb.a3a': 'In: the bank statement', 'pb.a3b': 'Out: marks in the sheet', 'pb.a3c': 'Human: sorts out mismatches',
-    'pb.s6.k': 'AI Automation', 'pb.s6.h': '<span class="l">Set it up yourself —</span><span class="l">or with a <span class="go">consultant</span></span>',
-    'pb.s6.p': 'Assemble AI employees in Neuronium yourself or bring in an AI consultant who sets up automation from your process map — workplaces for your team and clients.',
     'pb.go': 'Start', 'pb.f1': '<span class="go">Start</span>', 'pb.f2': 'with the <span class="pv">assessment</span>', 'pb.fp': '30 minutes, no calls — and you know where to start',
 }
 PLAYBOOK = {
@@ -387,7 +378,7 @@ ROLES = [
      '100', 'ИИ-сотрудников в Нейронии',
      [('fa-brain', 'Нейроний — ИИ-операционная система: знания, навыки и ИИ-сотрудники компании'),
       ('fa-chess-knight', 'ИИ-диагностика и ИИ-стратегия — методология для компаний любого размера'),
-      ('fa-people-group', 'Сеть сертифицированных ИИ-консультантов и бесплатное обучение')]),
+      ('fa-graduation-cap', 'Бесплатное обучение ИИ-трансформации')]),
     ('cv-consult', 'consult', 'Консалтинг', '<span class="l"><span class="pv">ИИ-стратегии</span></span><span class="l">для стартапов и корпораций</span>',
      'Консультирую по ИИ-стратегии, ИИ-продуктам и ИИ-трансформации — и тех, кому не хватает скорости, и тех, кому не хватает ресурсов.',
      '$20M+', 'совокупный финансовый эффект решений',
@@ -419,7 +410,7 @@ ROLES_EN = {
             '100', 'AI employees in Neuronium',
             ['Neuronium — an AI operating system: company knowledge, skills and AI employees',
              'AI assessment and AI strategy — a method for companies of any size',
-             'A network of certified AI consultants and free education']),
+             'Free AI transformation education']),
     'consult': ('Consulting', '<span class="l"><span class="pv">AI strategy</span></span><span class="l">for startups and corporates</span>',
                 'I advise on AI strategy, AI products and AI transformation — companies short on speed and companies short on resources.',
                 '$20M+', 'combined financial impact of the solutions',
