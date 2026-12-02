@@ -765,23 +765,27 @@ def test_header_sound_icon_and_no_about_links():
 
 
 def test_quality_seal_is_stamped_on_the_first_screen():
-    """FR-SITE175 (владелец 01.12): «$100M+ saved» — «оригинально, как супер крутой графический дизайнер; внутри точно не
-    фиолетово-оранжевый шрифт; как печать качества, и она анимацией ставится»."""
+    """FR-SITE175 (ред. 2, владелец 01.12): вариант 4 — оттиск штампа белыми «чернилами»; «не прямоугольник по центру, а как в других —
+    две точки по бокам»; не по центру — штамп на фото рядом с головой («на мобиле ок, также сделай и на компе»); «прям печать ставится красиво анимацией»; «минимализм, не сверкать»;
+    заголовок и кнопка — по центру, как были."""
     html = _html()
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
-    assert '<div class="seal" id="seal" role="img" aria-label="$100M+ сэкономлено" data-i18n-aria="seal"></div>' in hero
+    assert '<span class="seal" id="seal" role="img" aria-label="$100M+ сэкономлено" data-i18n-aria="seal"></span>' in hero and 'h1w' not in html
     assert "seal: '$100M+ сэкономлено'" in html and "seal: '$100M+ saved'" in html
-    js = html[html.index("/* ---------- печать качества"):html.index("/* ---------- ИИ-плейбук: голос")]
+    js = html[html.index("/* ---------- печать «$100M+ сэкономлено»"):html.index("/* ---------- ИИ-плейбук: голос")]
     assert "var SEAL_T = { ru: 'СЭКОНОМЛЕНО', en: 'SAVED' }" in js and ">$100M+</text>" in js and "ANDRE AI TECHNOLOGIES" in js
-    assert "r = 96 + 2.4 * Math.cos(a * 60)" in js, "зубчатый край печати"
-    assert '<ellipse rx="58" ry="16"' in js, "розетка-гильош"
-    assert "if (cv && el.parentNode !== cv) cv.appendChild(el);" in js, "печать над фото, а не под ним"
-    css = html[html.index("  #seal { --sz:"):html.index("  .hero-sub { margin: 0;")]
-    # внутри — белое и серебро, без фиолетового и оранжевого
-    for bad in ("#8854F3", "#F97316", "#a071ff", "#ff8a33", "var(--p2)", "var(--o2)", "--pv", "--go"):
+    assert '<feTurbulence type="fractalNoise"' in js, "фактура чернил"
+    assert '<circle class="sl-dot" cx="-75.2" cy="0" r="1.9"/><circle class="sl-dot" cx="75.2" cy="0" r="1.9"/>' in js, "две точки по бокам"
+    assert "<rect" not in js, "без ленты-прямоугольника по центру"
+    assert "function placeSeal() { var el = $('#seal'), cv = $('#cv'); if (el && cv && el.parentNode !== cv) cv.appendChild(el); }" in js, "печать поверх фото"
+    css = html[html.index("  /* печать «$100M+» — оттиск штампа"):html.index("  .hero-sub { margin: 0;")]
+    # «на мобиле ок — также сделай и на компе»: штамп на фото, в правом верхнем углу рядом с головой
+    assert "#seal { --sz: clamp(80px, 22cqw, 104px); position: fixed; z-index: 48; right: 4cqw; top: calc(4.5rem + var(--safe-t, 0px));" in css
+    assert "@container stage (min-width:1024px) { #seal { --sz: clamp(100px, 8cqw, 132px); right: auto; left: calc(min(60cqw, 95cqh) * 0.7); top: calc(5.2rem + 3cqh); } }" in css
+    assert ".seal.in { animation: slPress" in css and "@keyframes slPress { 0% { opacity: 0; transform: translate(14%, -22%) scale(1.75) rotate(-27deg);" in css
+    assert ".seal.in::after { animation: slInk" in css
+    for bad in ("glint", "Glint", "slShock", "#8854F3", "#F97316", "#a071ff", "#ff8a33", "var(--p2)", "var(--o2)"):
         assert bad not in css and bad not in js, bad
-    assert ".seal.in { animation: slStamp" in css and "@keyframes slStamp { 0% { opacity: 0; transform: scale(2.6) rotate(-36deg);" in css
-    assert ".seal.in::before { animation: slShock" in css and ".seal.in .sl-gu { stroke-dasharray: 1; stroke-dashoffset: 1; animation: slDraw" in css
     assert "@media (prefers-reduced-motion: reduce) { .seal.in" in css
     assert "if ($('#seal')) stampSeal(id === 'hero');" in html and "buildSeal();" in html
 
