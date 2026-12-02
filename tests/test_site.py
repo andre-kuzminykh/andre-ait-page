@@ -564,7 +564,10 @@ def test_cases_search_by_task_or_website():
     html = _html()
     assert '<form class="cs-q" id="cs-q" role="search"' in html and '<div class="cx" id="cx" hidden' in html
     assert "fetch('/assets/cases/' + L + '.json')" in html
-    assert "var URLRE = " in html and "RELAY.replace(/\\/$/, '') + '/site?url='" in html
+    # владелец 02.12 (вечер): «website мы не спрашиваем, просто по задаче — Text your task»; подсказки «например… или mysite.com» нет
+    assert "var URLRE = " not in html and "/site?url=" not in html and "cxSite" not in html and 'id="cx-site"' not in html
+    assert 'placeholder="Опишите задачу" data-i18n-ph="cs.ph"' in html and "'cs.ph': 'Text your task'," in html
+    assert "cs-hint" not in html and "cs.hint" not in html and "mysite" not in html
     assert "function classify(text)" in html and "function stem(w)" in html
     import json
     for lang in ("ru", "en"):
@@ -755,22 +758,26 @@ def test_automation_replaces_implementation():
     assert "'nav.automation': 'Consulting'" in html and 'data-i18n="nav.automation">Консалтинг</a>' in html
 
 def test_case_cards_show_results_not_problems():
-    """FR-SITE169. «Тут просто поиск, и показываем самые релевантные»; «в карточках не проблемы, а что в итоге получилось; всё должно
-    вмещаться»; на телефоне карточки не режутся лентой; «хоть одна реальная история с именем» — Сбербанк из CV."""
+    """FR-SITE169 (ред. 02.12 вечер). «Где Find a task — сделай как было до этого: в 2 ряда, по 2 строки, карточка с иконкой белой без фона,
+    их можно тыкать, нажимать, и они идут — куча таких, и нет тайтла никакого». Две бегущие ленты задач (заголовки кейсов — как сказал бы
+    человек), значок отдела белый без подложки, без подписи отдела; нажатие открывает кейс — решение и итог."""
     html = _html()
     sec = html[html.index('<section class="slide" id="cases"'):html.index('<section class="slide" id="pricing"')]
-    assert "mq-track" not in sec and sec.count('class="cs-card') == 4
-    assert '<div class="cs-card real">' in sec and 'href="/about/' not in sec, "реальная история — без ссылки на «Обо мне» (владелец 01.12)"
-    assert "Реальная история · Сбербанк" in sec and "₽3 млрд" in sec
-    cards = re.findall(r'data-case="([^"]+)".*?<b data-i18n="mq\.(\d)">([^<]+)</b>', sec)
+    assert "cs-card" not in html and "cs-tag" not in html and "Реальная история" not in sec and "cs.real" not in html
+    assert sec.count('<div class="mq-row') == 2 and sec.count('<div class="mq-row rev">') == 1 and sec.count('<div class="mq-track">') == 2
+    cards = re.findall(r'<a class="mc" href="#cases" data-case="([^"]+)"><i class="fa-solid (fa-[a-z-]+)" aria-hidden="true"></i><span data-i18n="mq\.(\d+)">([^<]+)</span></a>', sec)
+    assert 20 <= len(cards) <= 30 and len(cards) == sec.count('class="mc"'), len(cards)
     d = json.loads(_read("assets/cases/ru.json"))
     by = {c[0]: c for c in d["cases"]}
-    assert len(cards) == 3
-    for cid, _, text in cards:
-        assert text == by[cid][8], "в карточке — результат кейса (outcome), а не проблема"
+    for cid, _, n, text in cards:
+        assert text == by[cid][4], "в карточке — задача (заголовок кейса)"
+        assert "'mq.%s': " % n in html, n
+    assert ".mc > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }" in html, "значок белый, без подложки"
+    assert "-webkit-line-clamp: 2" in html[html.index(".mc > span {"):html.index(".mc > span {") + 300], "две строки"
+    assert "$$('.mc > span').forEach(function (el) {" in html, "не влезает в две строки — шрифт карточки меньше"
+    assert "e.target.closest('.mc[data-case]')" in html, "нажатие открывает кейс"
+    assert ".mq-row:hover .mq-track { animation-play-state: paused; }" in html
     assert "b.children[1].textContent = c[8]; b.children[2].textContent = c[5];" in html
-    assert "-webkit-line-clamp" not in html[html.index(".cx-it {"):html.index(".cx-it {") + 1200], "текст карточки поиска — целиком"
-
 
 def test_phone_bubble_steps_aside_on_dense_slides():
     """FR-SITE173. Телефон: на плотных экранах (ИИ-плейбук, автоматизация, кейсы) кружок с видео меньше и вверху справа под шапкой —
@@ -778,9 +785,10 @@ def test_phone_bubble_steps_aside_on_dense_slides():
     html = _html()
     assert "html.bub-s #bubble-probe { width: 72px; height: 72px; top: calc(var(--hdr, 66px) + 10px); bottom: auto; }" in html
     assert "html.bub-off .head, html.bub-off .ring, html.bub-off .tip, html.bub-off #bcap { opacity: 0; visibility: hidden;" in html
-    assert "var dense = /^(maturity|strategy|neuronium|automation|cases)$/.test(ORDER[idx]);" in html
-    # FAQ (владелец 02.12: «всё должно влезать») — на телефоне без кружка, как цены
-    assert "root.classList.toggle('bub-off', ORDER[idx] === 'pricing' || ORDER[idx] === 'faq' || (dense && SH() < 700));" in html
+    assert "var dense = /^(maturity|strategy|neuronium|automation)$/.test(ORDER[idx]);" in html
+    # FAQ (владелец 02.12: «всё должно влезать») — на телефоне без кружка, как цены; кейсы (ленты, 02.12 вечер) — кружок внизу, на
+    # невысоком телефоне его нет
+    assert "root.classList.toggle('bub-off', ORDER[idx] === 'pricing' || ORDER[idx] === 'faq' || ((dense || ORDER[idx] === 'cases') && SH() < 700));" in html
 
 
 if __name__ == "__main__":

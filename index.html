@@ -585,30 +585,29 @@
   /* ===== 7. кейсы: наклонные ленты ===== */
   .cases-h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
   .cases-h .actions { margin-top: clamp(0.8rem, 2cqh, 1.2rem); }
-  .mq { position: relative; width: 100cqw; left: 50%; margin-left: -50cqw; margin-top: clamp(1.8rem, 5cqh, 3.4rem); display: flex; flex-direction: column; gap: 8px; }
+  .mq { position: relative; width: 100cqw; left: 50%; margin-left: -50cqw; margin-top: clamp(1.4rem, 4cqh, 3rem); display: flex; flex-direction: column; gap: 10px; }
   .mq-row { overflow: hidden; padding: 5px 0; margin: -5px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
-  @container stage (min-width:1024px) { .cases-split .mq { width: 100%; left: 0; margin: 0; } .cases-split .cases-vis { width: 100%; } .cases-split .cases-h { display: block; } }
-  .mq-track { display: flex; gap: 8px; padding-right: 8px; width: max-content; animation: mq 110s linear infinite; }
-  .mq-row.rev .mq-track { animation-direction: reverse; animation-duration: 130s; }
+  /* компьютер: ленты — от колонки до правого края экрана (рамка слайда обрезает), слева мягко гаснут у текста */
+  @container stage (min-width:1024px) { .cases-split .mq { width: 100cqw; left: 0; margin: 0; } .cases-split .cases-vis { width: 100%; } .cases-split .cases-h { display: block; }
+    .cases-split .mq-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%); mask-image: linear-gradient(90deg, transparent, #000 7%); } }
+  .mq-track { display: flex; gap: 10px; padding-right: 10px; width: max-content; animation: mq 120s linear infinite; }
+  .slide:not(.on) .mq-track { animation-play-state: paused; }
+  .mq-row.rev .mq-track { animation-direction: reverse; animation-duration: 140s; }
   .mq-row.slow .mq-track { animation-duration: 150s; }
   .mq-row:hover .mq-track { animation-play-state: paused; }
   @keyframes mq { to { transform: translateX(-50%); } }
 
-  .mc { flex: 0 0 auto; width: clamp(15rem, 21cqw, 19rem); padding: clamp(0.9rem, 1.8cqh, 1.2rem) 1.1rem; display: flex; align-items: center; gap: 0.9rem; border-radius: 18px;
-    background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015)); border: 1px solid rgba(255,255,255,0.1); transition: border-color 0.3s, transform 0.3s; }
-  .mc:hover { border-color: rgba(160,113,255,0.6); transform: translateY(-2px); }
-  .mc { position: relative; padding-right: 2rem; }
-  .mc::after { content: '\f061'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 0.85rem; bottom: 0.7rem; font-size: 10px; color: rgba(255,255,255,0.35);
+  /* карточка ленты: белый значок отдела без подложки и задача в две строки; без подписи отдела (владелец 02.12, вечер) */
+  .mc { flex: 0 0 auto; position: relative; display: flex; align-items: center; gap: 0.95rem; width: 22.5rem; height: 4.9rem; padding: 0 2.3rem 0 1.15rem; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015)); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: border-color 0.3s, transform 0.3s, background 0.3s; }
+  @media (hover:hover) { .mc:hover { border-color: rgba(160,113,255,0.6); transform: translateY(-2px); background: linear-gradient(160deg, rgba(136,84,243,0.14), rgba(255,255,255,0.02)); } }
+  .mc:active { transform: scale(0.98); }
+  .mc::after { content: '\f061'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 0.95rem; bottom: 0.8rem; font-size: 10px; color: rgba(255,255,255,0.35);
     transform: rotate(-45deg); transition: color 0.25s, transform 0.25s; }
-  .mc:hover::after { color: #fff; transform: rotate(-45deg) translateX(2px); }
-  .mc .ic { width: 2.6rem; height: 2.6rem; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--p2); background: rgba(136,84,243,0.14); }
-  /* кейсы: без подписей отдела (Продажи, Поддержка…) — только суть: «Агент отвечает на заявки» */
-  .mc b { display: none; }
-  .mc span { font-size: 14.5px; font-weight: 500; color: #fff; line-height: 1.4; }
-  /* все карточки одного размера: высота — значок и поля; текст «ИИ-агент делает…» — не больше двух строк */
-  .mc { width: clamp(18.5rem, 23.5cqw, 20rem); height: calc(2.6rem + 2 * clamp(0.9rem, 1.8cqh, 1.2rem) + 2px); }
-  @container stage (max-width:767px) { .mc { width: 17.5rem; } }
-  .mc > span:last-child { min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  @media (hover:hover) { .mc:hover::after { color: #fff; transform: rotate(-45deg) translateX(2px); } }
+  .mc > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }
+  .mc > span { min-width: 0; font-size: 13.5px; font-weight: 500; line-height: 1.42; color: #fff; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  @container stage (max-width:767px) { .mc { width: 20rem; height: 4.4rem; gap: 0.8rem; padding: 0 2rem 0 1rem; border-radius: 15px; } .mc > i { font-size: 15px; } .mc > span { font-size: 12px; } }
 
   /* ===== 8. пакеты ===== */
   .pr-h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: clamp(1.4rem, 3.6cqh, 2.4rem); }
@@ -796,10 +795,8 @@
   .cs-q input::placeholder { color: rgba(255,255,255,0.42); }
   .cs-q input::-webkit-search-cancel-button { display: none; }
   .cs-q button { width: 40px; height: 40px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #fff; color: #0d0b12; cursor: pointer; font-size: 13px; }
-  .cs-hint { margin: 0.7rem 0 0; font-size: 12px; color: var(--tx3); }
   @container stage (min-width:1024px) { .cases-split .cs-q { margin-left: auto; } }
   @container stage (max-width:767px) { .cs-q { margin-left: auto; margin-right: auto; height: 48px; } .cs-q input { font-size: 16px; } }
-  .mc { cursor: pointer; }
 
   /* ===== кейсы во весь экран ===== */
   .cx { position: fixed; inset: 0; z-index: 95; overflow-y: auto; overscroll-behavior: contain; background: rgba(5,5,7,0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -821,10 +818,6 @@
   .cx-f button:hover { color: #fff; }
   .cx-f button[aria-pressed="true"] { color: #fff; border-color: rgba(160,113,255,0.7); background: rgba(136,84,243,0.16); }
   .cx-n { margin: 0.4rem 0 0.9rem; font-size: 12px; letter-spacing: 0.08em; color: var(--tx3); }
-  .cx-site { margin: 0.4rem 0 0.6rem; padding: 1rem 1.15rem; border-radius: 18px; border: 1px solid rgba(160,113,255,0.35); background: rgba(136,84,243,0.08); font-size: 13.5px; line-height: 1.55; color: var(--tx2); }
-  .cx-site b { color: #fff; } .cx-site .cx-ind { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
-  .cx-site .cx-ind button { height: 30px; padding: 0 0.75rem; border-radius: 999px; border: 1px solid var(--line2); background: none; color: var(--tx2); cursor: pointer; font: 11px var(--fm); }
-  .cx-site .cx-ind button[aria-pressed="true"] { color: #fff; border-color: var(--o2); background: rgba(249,115,22,0.14); }
   .cx-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
   @container stage (max-width:700px) { .cx-list { grid-template-columns: minmax(0, 1fr); } .cx-q { height: 52px; } .cx-q input { font-size: 16px; } }
   .cx-it { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem 1.1rem; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.012));
@@ -922,28 +915,6 @@
     .t-desc { margin-top: 0.3rem; } .pr-n .t-pr { margin-top: 0.7rem; } .t-box { margin-top: 0.6rem; } .pr-n .t-go { margin-top: 0.6rem; } .pr-n .t-foot { margin-top: 0.4rem; }
   }
 
-  /* ===== кейсы: карточки результатов (владелец 01.12: «не проблемы, а что в итоге получилось»; текст целиком, без обрезки) ===== */
-  .cs-list { display: flex; flex-direction: column; gap: 0.6rem; width: min(100%, 34rem); margin: 0 auto; }
-  .cs-card { position: relative; display: flex; flex-direction: column; gap: 0.42rem; padding: 0.9rem 2.4rem 0.95rem 1.05rem; border-radius: 18px; border: 1px solid var(--line);
-    background: linear-gradient(165deg, rgba(255,255,255,0.05), rgba(255,255,255,0.012)); color: #fff; text-decoration: none; transition: border-color 0.25s, transform 0.25s; }
-  .cs-card::after { content: '\f061'; position: absolute; right: 1rem; top: 1rem; font: 900 10px 'Font Awesome 6 Free'; color: rgba(255,255,255,0.35); transition: transform 0.25s, color 0.25s; }
-  @media (hover:hover) { .cs-card:hover { border-color: rgba(160,113,255,0.6); transform: translateY(-2px); } .cs-card:hover::after { color: #fff; transform: rotate(-45deg); } }
-  .cs-tag { display: inline-flex; align-items: center; gap: 0.45rem; font: 600 10px/1.3 var(--fm); letter-spacing: 0.12em; text-transform: uppercase; color: var(--p2); }
-  .cs-card b { font-size: 14px; line-height: 1.5; font-weight: 600; text-wrap: pretty; }
-  .cs-who { font-size: 11.5px; line-height: 1.45; color: var(--tx3); }
-  .cs-card.real { border-color: rgba(249,115,22,0.5); background: linear-gradient(140deg, rgba(249,115,22,0.15), rgba(249,115,22,0.02)); }
-  .cs-card.real .cs-tag { color: var(--o2); }
-  .cs-card.real { padding-right: 1.05rem; } .cs-card.real::after { display: none; }
-  @media (hover:hover) { .cs-card.real:hover { border-color: rgba(249,115,22,0.5); transform: none; } }
-  @container stage (max-width:767px) {
-    .cs-list { gap: 0.45rem; }
-    .cs-card { padding: 0.7rem 2rem 0.75rem 0.85rem; gap: 0.3rem; border-radius: 15px; }
-    .cs-card::after { right: 0.8rem; top: 0.8rem; }
-    .cs-card b { font-size: 12.5px; line-height: 1.45; } .cs-who { font-size: 10.5px; }
-  }
-  /* телефон: реальная история и два кейса — целиком, без подписи «для кого» у кейсов; невысокий телефон — один кейс */
-  @container stage (max-width:767px) { .cs-list .cs-card:nth-child(4), .cs-list .cs-card:not(.real) .cs-who { display: none; } }
-  @container stage (max-width:767px) and (max-height:700px) { .cs-list .cs-card:nth-child(3) { display: none; } }
 
   /* невысокий телефон: у ИИ-плейбука сцена ниже — всё влезает без прокрутки */
   @container stage (max-width:767px) and (max-height:700px) { .vis-top > .vis { margin-bottom: 1rem; } }
@@ -1424,22 +1395,48 @@
           <h2 class="h2" data-i18n="s7.h"><span class="l">Найдите <span class="go">свою задачу</span></span><span class="l">и как её решает <span class="pv">ИИ</span></span></h2>
           <form class="cs-q" id="cs-q" role="search" novalidate>
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input id="cs-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ваша задача или сайт" data-i18n-ph="cs.ph" aria-label="Поиск кейсов" data-i18n-aria="csearch">
+            <input id="cs-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="Опишите задачу" data-i18n-ph="cs.ph" aria-label="Поиск кейсов" data-i18n-aria="csearch">
             <button type="submit" aria-label="Найти" data-i18n-aria="find"><i class="fa-solid fa-arrow-right"></i></button>
           </form>
-          <p class="cs-hint" data-i18n="cs.hint">Например: «отчёты клиентам съедают неделю» или mysite.ru</p>
         </div>
       </div>
-      <div class="vis vis-fill vis-mid cases-vis st d1">
-        <div class="cs-list">
-          <!-- реальная история с именем (владелец 01.12, отзыв «это сценарии, а не результаты клиентов»): Сбербанк — из CV; без ссылки на «Обо мне» -->
-          <div class="cs-card real"><span class="cs-tag"><i class="fa-solid fa-building-columns"></i><span data-i18n="cs.real">Реальная история · Сбербанк</span></span><b data-i18n="cs.realt">₽3 млрд экономического эффекта: ИИ в стратегическом управлении, HR и тысячах бизнес-процессов</b><span class="cs-who" data-i18n="cs.realw">Андре — директор по данным и ИИ в Сбербанке</span></div>
+      <div class="vis cases-vis st d1">
+        <!-- ленты задач (владелец 02.12, вечер: «как было до этого — 2 ряда, по 2 строки, иконка белая без фона, их можно нажимать, идут —
+             куча таких, без тайтла»); нажатие открывает кейс -->
+        <div class="mq" role="list" aria-label="Задачи, которые решают ИИ-сотрудники" data-i18n-aria="mq">
 <!-- cases:mq:start -->
-          <a class="cs-card" href="#cases" data-case="km-security-questions-on-demo-calls"><span class="cs-tag"><i class="fa-solid fa-sitemap"></i><span data-i18n="mq.e1">Управление знаниями</span></span><b data-i18n="mq.1">Менеджер отвечает IT-отделу клиента на том же созвоне, и сделка переходит к договору, а не ждёт письма с ответами.</b><span class="cs-who" data-i18n="mq.w1">Менеджер по продажам B2B-сервиса, компания на 40 человек</span></a>
-          <a class="cs-card" href="#cases" data-case="cg-coffee-shops-seasonal-menu-posters"><span class="cs-tag"><i class="fa-solid fa-pen-nib"></i><span data-i18n="mq.e2">Креативы</span></span><b data-i18n="mq.2">Утром владелец выбирает вариант, а к выходным на всех стойках и в Telegram-канале одно и то же осеннее меню.</b><span class="cs-who" data-i18n="mq.w2">Владелец сети из трёх кофеен</span></a>
-          <a class="cs-card" href="#cases" data-case="ac-freelancer-left-keys-on-client-servers"><span class="cs-tag"><i class="fa-solid fa-server"></i><span data-i18n="mq.e3">Управление доступом</span></span><b data-i18n="mq.3">Основатель видит список всех закрытых дверей и знает, что фрилансер больше не попадёт ни на один сайт клиента.</b><span class="cs-who" data-i18n="mq.w3">Основатель веб-студии на 9 человек, которая хостит сайты клиентов</span></a>
+        <div class="mq-row"><div class="mq-track">
+          <a class="mc" href="#cases" data-case="nt-customer-interview-quotes"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.1">Не могу одновременно слушать клиента и записывать</span></a>
+          <a class="mc" href="#cases" data-case="jd-new-customer-success-role"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.2">Открываем роль, которой у нас раньше не было</span></a>
+          <a class="mc" href="#cases" data-case="ca-packaging-lead-time-comparison"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.3">Закупщики сравнивают нас с другими заводами только по цене</span></a>
+          <a class="mc" href="#cases" data-case="ig-consultant-recognisable-covers"><i class="fa-solid fa-hashtag" aria-hidden="true"></i><span data-i18n="mq.4">Мои обложки из тех же шаблонов, что и у всех</span></a>
+          <a class="mc" href="#cases" data-case="sq-one-template-no-replies"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.5">Мы шлём всем один и тот же шаблон, и никто не отвечает</span></a>
+          <a class="mc" href="#cases" data-case="ws-flower-shop-widget-covers-button"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.6">Кнопка чата на телефоне закрывала кнопку «Заказать»</span></a>
+          <a class="mc" href="#cases" data-case="da-clinic-no-show-pattern"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span data-i18n="mq.7">Пациенты не приходят на приём, а врачи сидят без дела</span></a>
+          <a class="mc" href="#cases" data-case="cg-law-firm-logo-refresh-options"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span data-i18n="mq.8">Партнёры уже год спорят о новом логотипе</span></a>
+          <a class="mc" href="#cases" data-case="be-yoga-studio-last-spot-double-booking"><i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="mq.9">Двое клиентов записались на последнее место в одну группу</span></a>
+          <a class="mc" href="#cases" data-case="se-passport-numbers-in-order-logs"><i class="fa-solid fa-server" aria-hidden="true"></i><span data-i18n="mq.10">Паспортные данные получателей оседают в логах приложения</span></a>
+          <a class="mc" href="#cases" data-case="tm-client-task-sheet-out-of-date"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.11">Таблица задач для клиента всегда отстаёт на неделю</span></a>
+          <a class="mc" href="#cases" data-case="cs-cnc-programmer-no-applicants"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.12">На вакансию программиста ЧПУ никто не откликается</span></a>
+          <a class="mc" href="#cases" data-case="cd-news-site-paid-subscription"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.13">Читатели могли бы платить, но за что — мы не знаем</span></a>
+        </div></div>
+        <div class="mq-row rev"><div class="mq-track">
+          <a class="mc" href="#cases" data-case="vg-jewelry-photos-to-short-video"><i class="fa-solid fa-hashtag" aria-hidden="true"></i><span data-i18n="mq.14">Охваты дают видео, а у меня есть только фото колец</span></a>
+          <a class="mc" href="#cases" data-case="sc-freight-rate-requests-missing-details"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.15">Запросы на ставку приходят на почту, а половины данных нет</span></a>
+          <a class="mc" href="#cases" data-case="di-inhouse-accountant-or-outsourcing"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span data-i18n="mq.16">Брать бухгалтера в штат или оставаться на аутсорсе</span></a>
+          <a class="mc" href="#cases" data-case="ds-pet-store-app-and-site-mismatch"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span data-i18n="mq.17">Наше приложение и сайт выглядят как два разных магазина</span></a>
+          <a class="mc" href="#cases" data-case="at-lab-network-hanging-test-run"><i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="mq.18">Прогон тестов зависает на час и держит правки всей команды</span></a>
+          <a class="mc" href="#cases" data-case="pe-viral-story-takes-news-site-down"><i class="fa-solid fa-server" aria-hidden="true"></i><span data-i18n="mq.19">Каждый раз, когда новость разлетается, сайт падает</span></a>
+          <a class="mc" href="#cases" data-case="ps-repair-shop-status-calls"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.20">Звонят каждый день и спрашивают, готов ли уже телефон</span></a>
+          <a class="mc" href="#cases" data-case="cv-rescreen-after-criteria-change"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.21">Требования поменяли на полпути, а 40 резюме уже разобраны</span></a>
+          <a class="mc" href="#cases" data-case="pp-homepage-sounds-like-rivals"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.22">На главной у нас написано то же, что у всех конкурентов</span></a>
+          <a class="mc" href="#cases" data-case="lq-insurance-broker-fleet-requests"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.23">Владельцы одной машины и автопарки попадают в одну очередь</span></a>
+          <a class="mc" href="#cases" data-case="pt-commercial-broker-listing-presentations"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span data-i18n="mq.24">Презентации объектов у нас каждый раз выглядят по-разному</span></a>
+          <a class="mc" href="#cases" data-case="sm-shop-outages-learned-from-customers"><i class="fa-solid fa-server" aria-hidden="true"></i><span data-i18n="mq.25">О том, что магазин лежит, мы узнаём от покупателей</span></a>
+        </div></div>
 <!-- cases:mq:end -->
         </div>
+      </div>
       </div>
     </div></div>
   </section>
@@ -1610,12 +1607,11 @@
     <div class="cx-top">
       <form class="cx-q" id="cx-q" role="search" novalidate>
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input id="cx-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ваша задача или сайт" data-i18n-ph="cs.ph" aria-label="Поиск кейсов" data-i18n-aria="csearch">
+        <input id="cx-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="Опишите задачу" data-i18n-ph="cs.ph" aria-label="Поиск кейсов" data-i18n-aria="csearch">
         <button type="button" class="cx-x" id="cx-x" aria-label="Закрыть" data-i18n-aria="close"><i class="fa-solid fa-xmark"></i></button>
       </form>
       <div class="cx-f" id="cx-f" role="group" aria-label="Отделы" data-i18n-aria="depts"></div>
     </div>
-    <div class="cx-site" id="cx-site" hidden></div>
     <p class="cx-n" id="cx-n" aria-live="polite"></p>
     <div class="cx-list" id="cx-list"></div>
     <article class="cx-case" id="cx-case" hidden></article>
@@ -1748,8 +1744,7 @@
     's6.p': 'AI consultants bring teams and AI together', 's6.cta': 'Ask AI Consultant',
     's7.k': 'Cases', 's7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI</span> solves it</span>',
     'os.n0': 'Request', 'os.n1': 'Plan', 'os.n2': 'Data', 'os.n3': 'Spec', 'os.n4': 'Mockup', 'os.n5': 'Code', 'os.n6': 'Release',
-    'cs.real': 'Real story · Sber', 'cs.realt': '₽3B economic impact: AI in strategic management, HR and thousands of business processes',
-    'cs.realw': 'Andre — Director of data and AI at Sber', 'cs.ph': 'Your task or website', 'cs.hint': 'For example: “client reports eat a whole week” or mysite.com',
+    'cs.ph': 'Text your task',
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
     's8.k': 'Pricing', 's8.h': '<span class="l">Choose your <span class="go">path</span> to</span> <span class="l"><span class="pv">AI transformation</span></span>', 's8.step1': 'Employees',
@@ -1800,17 +1795,17 @@
   };
   /* английские заголовки лент кейсов — пишет tools/build_cases.py */
   /* cases:mq-en:start */
-  var MQ_EN = { 'mq.e1': "Knowledge Management", 'mq.1': "The manager answers the IT team on the same call, and the deal moves on to the contract instead of waiting for a follow-up email.", 'mq.w1': "Sales manager at a 40-person B2B software company", 'mq.e2': "Creative Generation", 'mq.2': "The owner picks a look in the morning, and every counter and the Telegram channel show the same autumn menu by the weekend.", 'mq.w2': "Owner of a coffee chain with three locations", 'mq.e3': "Access Management", 'mq.3': "The founder sees a list of every door that was closed and knows the freelancer can no longer reach any client site.", 'mq.w3': "Founder of a 9-person web agency that hosts client sites" };
+  var MQ_EN = { 'mq.1': "I can't listen to a customer and take notes at the same time", 'mq.2': "We're creating a role nobody here has done before", 'mq.3': "Procurement compares us with other plants on price alone", 'mq.4': "My covers come from the same templates as everyone else's", 'mq.5': "We send the same template to everyone and nobody answers", 'mq.6': "Our chat bubble covered the “Order” button on phones", 'mq.7': "Patients don't turn up for appointments and doctors sit idle", 'mq.8': "The partners have argued about a new logo for a year", 'mq.9': "Two clients booked the last spot in the same class", 'mq.10': "Recipients' passport numbers end up in our application logs", 'mq.11': "Our task sheet for the client is always a week out of date", 'mq.12': "Nobody applies for our CNC programmer vacancy", 'mq.13': "Readers could pay for the news, but we don't know for what", 'mq.14': "Video gets the reach, and all I have are photos of my rings", 'mq.15': "Rate requests come in by email with half the details missing", 'mq.16': "Hire a full-time accountant or keep the outsourcing firm", 'mq.17': "Our app and our website look like two different stores", 'mq.18': "Test runs hang for an hour and block everyone's changes", 'mq.19': "Every time a story goes viral, the news site falls over", 'mq.20': "Customers call every day asking if their phone is fixed yet", 'mq.21': "Requirements changed halfway, after we had screened 40 CVs", 'mq.22': "Our homepage says the same thing as every competitor's", 'mq.23': "Car owners and fleet managers end up in the same queue", 'mq.24': "Every listing presentation we send looks different", 'mq.25': "We find out the shop is down when customers write to us" };
   /* cases:mq-en:end */
   Object.keys(MQ_EN).forEach(function (k) { EN[k] = MQ_EN[k]; });
   var ARIA = {
     ru: { send: 'Отправить', write: 'Написать Андрею', topics: 'Темы', path: 'Ваш путь', sound: 'Включить звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть',
-          hero: 'ИИ-трансформация вашей компании', seal: '$100M+ сэкономлено', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', aut: 'ИИ-рабочие места: человек ставит задачу, ИИ отвечает интерфейсом, человек нажимает и утверждает',
+          hero: 'ИИ-трансформация вашей компании', seal: '$100M+ сэкономлено', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', aut: 'ИИ-рабочие места: человек ставит задачу, ИИ отвечает интерфейсом, человек нажимает и утверждает', mq: 'Задачи, которые решают ИИ-сотрудники',
           pbx: 'Интервью превращается в схему процесса «как есть», «как будет» и в ИИ-сотрудника',
           os: 'ИИ-мозг: запрос бежит по связям и превращается в план, данные, ТЗ, макет, код и релиз', start: 'Масштабируйте бизнес без роста штата',
           emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', depts: 'Отделы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', topics: 'Topics', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
-          hero: 'AI transformation of your company', seal: '$100M+ saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', aut: 'AI Workplaces: a person sets a task, the AI answers with an interface, the person clicks and approves',
+          hero: 'AI transformation of your company', seal: '$100M+ saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', aut: 'AI Workplaces: a person sets a task, the AI answers with an interface, the person clicks and approves', mq: 'Tasks AI employees solve',
           pbx: 'The interview turns into an as-is and to-be process map and an AI employee',
           os: 'AI brain: a request runs along the connections and turns into a plan, data, specs, a mockup, code and a release', start: 'Scale your business without growing headcount',
           emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', csearch: 'Search cases', find: 'Search', cases: 'Cases', depts: 'Departments', social: 'Social media' }
@@ -2205,7 +2200,7 @@
       var vis = null, i; for (i = 0; i < sp.children.length; i++) if (sp.children[i].classList.contains('vis')) vis = sp.children[i];
       var txt = vis && vis.previousElementSibling; if (!vis || !txt) return;
       var road = vis.querySelector('.road'); sp.style.marginTop = ''; sp.style.left = ''; vis.style.marginTop = ''; vis.style.marginBottom = ''; vis.style.left = ''; if (road) road.style.height = '';
-      if (!G) return;
+      if (!G || (vis.classList.contains('cases-vis') && !phone)) return;
       /* компьютер: видимый левый край рисунка — ровно у начала колонки, у середины экрана */
       /* рисунок-карточки (.vis-fill: CV, интервью, процессы, ТЗ агентов) — коробки, а не линии: по видимому краю их не двигаем */
       var fill = vis.classList.contains('vis-fill');
@@ -2806,10 +2801,10 @@
     state.i = idx;
     /* телефон: на плотных экранах кружок меньше (CSS html.bub-s) — перемеряем и перерисовываем его сразу */
     /* + диагностика и ИИ ОС (02.12): большой кружок закрывал на телефоне низ шкалы и мозга */
-    var dense = /^(maturity|strategy|neuronium|automation|cases)$/.test(ORDER[idx]);
+    var dense = /^(maturity|strategy|neuronium|automation)$/.test(ORDER[idx]);
     /* на ценах (во всю высоту) и на плотных экранах невысокого телефона кружок прячется — места под него нет */
     /* FAQ (владелец 02.12: «всё должно влезать») — на телефоне без кружка, как цены: он закрывал нижние вопросы и заголовок */
-    root.classList.toggle('bub-off', ORDER[idx] === 'pricing' || ORDER[idx] === 'faq' || (dense && SH() < 700));
+    root.classList.toggle('bub-off', ORDER[idx] === 'pricing' || ORDER[idx] === 'faq' || ((dense || ORDER[idx] === 'cases') && SH() < 700));
     if (root.classList.contains('bub-s') !== dense) { root.classList.toggle('bub-s', dense);
       if (G) { measure(); if (kind === 'bubble' && state.headKind === 'bubble' && !instant) { cancelAnimationFrame(anim); paint(rectOf('bubble')); settle('bubble'); } } }
     if (!RM) $$('.h1, .h2', slides[idx]).forEach(function (el) { typewrite(el, moving ? 750 : 300); });
@@ -3080,6 +3075,11 @@
   /* слайд цен не листается внутри (FR-SITE95): если содержимое выше рамки — оно ужимается целиком */
   /* строки «в одну строку»: не влезают — шрифт уменьшается ровно настолько, чтобы влезли (не меньше 9 px) */
   function fitOne() {
+    /* карточки ленты кейсов: задача — ровно в две строки; не влезает — шрифт карточки чуть меньше */
+    $$('.mc > span').forEach(function (el) {
+      el.style.fontSize = ''; var fs = parseFloat(getComputedStyle(el).fontSize), g = 0;
+      while (el.scrollHeight > el.clientHeight + 1 && fs > 10.5 && g++ < 8) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
+    });
     $$('.one').forEach(function (el) {
       el.style.fontSize = '';
       var w = el.clientWidth, sw = el.scrollWidth;
@@ -3396,7 +3396,7 @@
     if (list.length > CX.shown) { var m = document.createElement('button'); m.type = 'button'; m.className = 'cx-more'; m.textContent = P.more;
       m.addEventListener('click', function () { CX.shown += 24; cxRender(); }); box.appendChild(m); }
   }
-  function cxList() { if (!cxEl) return; $('#cx-case').hidden = true; $('#cx-list').hidden = false; $('#cx-n').hidden = false; $('#cx-site').hidden = !CX.site; }
+  function cxList() { if (!cxEl) return; $('#cx-case').hidden = true; $('#cx-list').hidden = false; $('#cx-n').hidden = false; }
   function cxShow(id) {
     var d = CX.data[state.lang], c = d && d.byId[id]; if (!c) return;
     var P = TXT[state.lang].cs, e = d.emp[c[1]], el = $('#cx-case'), nr = 'https://neuronium.ai' + (state.lang === 'ru' ? '/ru' : '');
@@ -3413,7 +3413,7 @@
     a2.href = nr + '/cases/' + c[0] + '/'; a2.target = '_blank'; a2.rel = 'noopener'; add('span', '', P.open, a2); a2.insertAdjacentHTML('beforeend', '<i class="fa-solid fa-arrow-up-right-from-square"></i>');
     var rel = d.cases.filter(function (x) { return x[1] === c[1] && x[0] !== c[0]; }).slice(0, 3);
     if (rel.length) { add('p', 'cx-h', P.rel); var rg = add('div', 'cx-rel'); rel.forEach(function (x) { rg.appendChild(cxCard(x, d)); }); }
-    $('#cx-list').hidden = true; $('#cx-n').hidden = true; $('#cx-site').hidden = true; el.hidden = false; cxEl.scrollTop = 0;
+    $('#cx-list').hidden = true; $('#cx-n').hidden = true; el.hidden = false; cxEl.scrollTop = 0;
   }
   function cxFilters(d) {
     var box = $('#cx-f'), P = TXT[state.lang].cs; if (box.getAttribute('data-l') === state.lang) return;
@@ -3447,31 +3447,8 @@
     best.sort(function (a, b) { return b[0] - a[0]; });
     return best.slice(0, 3).map(function (x) { return x[1]; });
   }
-  var URLRE = /^(https?:\/\/)?(www\.)?([a-z0-9а-я-]+\.)+[a-zа-я]{2,}(\/\S*)?$/i;
-  function cxSite(url) {
-    var P = TXT[state.lang].cs, box = $('#cx-site');
-    box.hidden = false; box.textContent = P.reading;
-    var host = url.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[\/?#]/)[0], fromHost = host.split('.').slice(0, -1).join(' ');
-    var got = RELAY && window.fetch ? fetch(RELAY.replace(/\/$/, '') + '/site?url=' + encodeURIComponent(/^https?:/i.test(url) ? url : 'https://' + url))
-      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }) : Promise.reject(new Error('no relay'));
-    got.catch(function () { return { title: host }; }).then(function (s) {
-      var text = [s.title, s.description, s.text, fromHost].filter(Boolean).join(' '), inds = classify(text);
-      CX.site = { title: s.title || host, words: words(text).filter(function (w) { return w.length > 3; }).slice(0, 40), inds: inds };
-      CX.ind = inds[0] || ''; CX.shown = 24;
-      siteBox(); cxList(); cxRender();
-    });
-  }
-  function siteBox() {
-    var P = TXT[state.lang].cs, box = $('#cx-site'), d = CX.data[state.lang]; if (!CX.site || !d) { box.hidden = true; return; }
-    box.hidden = false; box.innerHTML = '<p><b></b></p><p></p><div class="cx-ind"></div>';
-    box.firstChild.firstChild.textContent = P.seen(CX.site.title); box.children[1].textContent = CX.site.inds.length ? P.looks : P.pick;
-    var keys = CX.site.inds.concat(Object.keys(d.ind).filter(function (k) { return CX.site.inds.indexOf(k) < 0; }));
-    keys.forEach(function (k) { var bt = document.createElement('button'); bt.type = 'button'; bt.textContent = d.ind[k]; bt.setAttribute('aria-pressed', String(CX.ind === k));
-      bt.addEventListener('click', function () { CX.ind = CX.ind === k ? '' : k; CX.shown = 24; siteBox(); cxRender(); }); box.children[2].appendChild(bt); });
-  }
   function cxQuery(q) {
     q = (q || '').trim(); CX.shown = 24;
-    if (q && q.indexOf(' ') < 0 && URLRE.test(q)) { CX.q = ''; cxSite(q); return; }
     CX.q = q; if (q) { CX.site = null; CX.ind = ''; }
     cxList(); cxRender();
   }
@@ -3486,10 +3463,10 @@
   }
   function cxClose() { if (!cxEl || cxEl.hidden) return; cxEl.hidden = true; state.cxOpen = false; lock = Date.now() + 500; }
   function cxLang() { if (!state.cxOpen) return; var open = !$('#cx-case').hidden && $('#cx-case').getAttribute('data-id');
-    cxLoad().then(function (d) { cxFilters(d); siteBox(); cxRender(); }); }
+    cxLoad().then(function (d) { cxFilters(d); cxRender(); }); }
   if (cxEl) {
     var cxT = 0;
-    cxIn.addEventListener('input', function () { clearTimeout(cxT); var v = cxIn.value; cxT = setTimeout(function () { if (!(v.trim().indexOf(' ') < 0 && URLRE.test(v.trim()))) cxQuery(v); }, 90); });
+    cxIn.addEventListener('input', function () { clearTimeout(cxT); var v = cxIn.value; cxT = setTimeout(function () { cxQuery(v); }, 90); });
     $('#cx-q').addEventListener('submit', function (e) { e.preventDefault(); cxQuery(cxIn.value); });
     $('#cx-x').addEventListener('click', cxClose);
     $('#cx-f').addEventListener('click', function (e) { var b = e.target.closest('[data-dept]'); if (!b) return; CX.dept = b.getAttribute('data-dept');
@@ -3501,7 +3478,7 @@
     $('#cs-in').addEventListener('focus', function () { var v = this.value; this.blur(); cxOpen(v); });
   }
   /* карточки на слайде открывают свой кейс */
-  document.addEventListener('click', function (e) { var m = e.target.closest && e.target.closest('.cs-card[data-case], .mc[data-case]'); if (!m) return; e.preventDefault();
+  document.addEventListener('click', function (e) { var m = e.target.closest && e.target.closest('.mc[data-case]'); if (!m) return; e.preventDefault();
     var id = m.getAttribute('data-case'), p = cxOpen(''); if (id && p) p.then(function () { cxShow(id); }); });
 
   /* ---------- меню и ссылки ---------- */

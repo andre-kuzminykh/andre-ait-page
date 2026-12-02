@@ -9,7 +9,7 @@
   assets/cases/ru.json, assets/cases/en.json —
     {"v": 1, "depts": [[id, название, значок]], "emp": {n: [символ, название, путь страницы на neuronium.ai, отдел]},
      "ind": {сфера: название}, "top": [id …], "cases": [[id, n, сфера, размер, заголовок, кто, проблема, [3 шага], итог, запрос, [теги]]]}
-  index.html — карточки результатов на слайде «Кейсы» между <!-- cases:mq:start --> и <!-- cases:mq:end -->, английские заголовки лент — между
+  index.html — ленты задач на слайде «Кейсы» между <!-- cases:mq:start --> и <!-- cases:mq:end -->, английские тексты лент — между
     /* cases:mq-en:start */ и /* cases:mq-en:end */.
 
 Запуск: python3 tools/build_cases.py [--src ../nr-page/src/data/content]
@@ -95,29 +95,31 @@ def top(feats, cases):
 
 
 def marquee(feats, cases):
-    """Карточки результатов на слайде «Кейсы» (владелец 01.12: «в карточках не проблемы, а что в итоге получилось; всё должно вмещаться»):
-    три кейса из подборки top — разные отделы, результат короткий (до 120 знаков по-русски и 130 по-английски), чтобы карточка читалась
-    целиком. В карточке — ИИ-сотрудник, результат и для кого. Английский — в MQ_EN (mq.N — результат, mq.eN — сотрудник, mq.wN — кто)."""
-    by = {c['id']: c for c in cases if c['n'] in feats}
-    picks, depts = [], set()
-    for cid in top(feats, cases):
-        c = by[cid]
-        d = feats[c['n']]['dept']
-        if d in depts or len(c['ru']['outcome']) > 120 or len(c['en']['outcome']) > 130:
+    """Ленты задач на слайде «Кейсы» (владелец 02.12, вечер: «как было до этого — в 2 ряда, по 2 строки, карточка с иконкой белой без
+    фона, их можно нажимать, и они идут — куча таких, и нет тайтла никакого»): две бегущие строки по 15 карточек — задача так, как её
+    сказал бы человек (заголовок кейса, до 58 знаков по-русски и 60 по-английски; не влезает — шрифт карточки чуть меньше, fitOne, чтобы влезла в две строки), значок отдела; без подписи
+    отдела. По три задачи на отдел — разные ИИ-сотрудники и сферы, вперемешку. Нажатие открывает кейс (решение и итог).
+    Английский — в MQ_EN (mq.N)."""
+    per = {}
+    for c in cases:
+        if c['n'] not in feats or len(c['ru']['title']) > 58 or len(c['en']['title']) > 60:
             continue
-        picks.append(c); depts.add(d)
-        if len(picks) == 3:
-            break
-    lines, en = [], []
-    for k, c in enumerate(picks, 1):
-        f = feats[c['n']]
-        lines.append('          <a class="cs-card" href="#cases" data-case="%s"><span class="cs-tag"><i class="fa-solid %s"></i><span data-i18n="mq.e%d">%s</span></span>'
-                     '<b data-i18n="mq.%d">%s</b><span class="cs-who" data-i18n="mq.w%d">%s</span></a>'
-                     % (c['id'], DEPT_ICON[f['dept']], k, html.escape(f['ru']['name'], quote=False), k, html.escape(c['ru']['outcome'], quote=False),
-                        k, html.escape(c['ru']['who'], quote=False)))
-        en += ["'mq.e%d': %s" % (k, json.dumps(f['en']['name'], ensure_ascii=False)), "'mq.%d': %s" % (k, json.dumps(c['en']['outcome'], ensure_ascii=False)),
-               "'mq.w%d': %s" % (k, json.dumps(c['en']['who'], ensure_ascii=False))]
-    return '\n' + '\n'.join(lines) + '\n', '\n  var MQ_EN = { ' + ', '.join(en) + ' };\n  '
+        d = feats[c['n']]['dept']
+        got = per.setdefault(d, [])
+        if len(got) < 3 and c['n'] not in {x['n'] for x in got} and c['industry'] not in {x['industry'] for x in got}:
+            got.append(c)
+    picks = [per[d][k] for k in range(3) for d in DEPTS if d in per and len(per[d]) > k]
+    half = (len(picks) + 1) // 2
+    rows, en = [], []
+    for r, part in enumerate((picks[:half], picks[half:])):
+        cards = []
+        for c in part:
+            k = picks.index(c) + 1
+            cards.append('          <a class="mc" href="#cases" data-case="%s"><i class="fa-solid %s" aria-hidden="true"></i><span data-i18n="mq.%d">%s</span></a>'
+                         % (c['id'], DEPT_ICON[feats[c['n']]['dept']], k, html.escape(c['ru']['title'], quote=False)))
+            en.append("'mq.%d': %s" % (k, json.dumps(c['en']['title'], ensure_ascii=False)))
+        rows.append('        <div class="mq-row%s"><div class="mq-track">\n%s\n        </div></div>' % (' rev' if r else '', '\n'.join(cards)))
+    return '\n' + '\n'.join(rows) + '\n', '\n  var MQ_EN = { ' + ', '.join(en) + ' };\n  '
 
 
 def main():
@@ -152,7 +154,7 @@ def main():
         print('CASES OK — %d AI employees, %d cases' % (len(feats), len(cases)))
         return
     open(page, 'w', encoding='utf-8').write(new)
-    print('✓ %d AI employees, %d cases → assets/cases/{ru,en}.json, result cards in index.html' % (len(feats), len(cases)))
+    print('✓ %d AI employees, %d cases → assets/cases/{ru,en}.json, task marquee in index.html' % (len(feats), len(cases)))
 
 
 if __name__ == '__main__':
