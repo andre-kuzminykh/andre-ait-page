@@ -742,7 +742,7 @@ def test_phone_bubble_steps_aside_on_dense_slides():
     html = _html()
     assert "html.bub-s #bubble-probe { width: 72px; height: 72px; top: calc(var(--hdr, 66px) + 10px); bottom: auto; }" in html
     assert "html.bub-off .head, html.bub-off .ring, html.bub-off .tip, html.bub-off #bcap { opacity: 0; visibility: hidden;" in html
-    assert "var dense = /^(strategy|automation|cases)$/.test(ORDER[idx]);" in html
+    assert "var dense = /^(maturity|strategy|neuronium|automation|cases)$/.test(ORDER[idx]);" in html
     # FAQ (владелец 02.12: «всё должно влезать») — на телефоне без кружка, как цены
     assert "root.classList.toggle('bub-off', ORDER[idx] === 'pricing' || ORDER[idx] === 'faq' || (dense && SH() < 700));" in html
 
