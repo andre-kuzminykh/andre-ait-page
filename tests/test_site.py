@@ -718,28 +718,41 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
     assert "if ($('#pbx')) runPbx(id === 'strategy');" in html
 
 def test_automation_replaces_implementation():
-    """FR-SITE168 (ред. 02.12). Меню «Consulting»; «An AI consultant builds AI Workplaces on the platform» — в одну строку; «Consultant
-    level — by map complexity — убери»; «в воркплейсах оставь только чат, который с каким-нибудь интерфейсом под каждую из 10 ролей,
-    рамки не надо». Рисунок — чат ИИ-рабочего места: роль, её запрос, ответ ИИ и интерфейс под задачу; 10 ролей по кругу."""
+    """FR-SITE168 (ред. 02.12 вечер). «"AI Workplace" убери; в демках воркплейс — не просто ответ, а показывается, как юзер куда-то тыкает,
+    что-то жмёт и т. д., разнообразие»; «Built with AI consultants»; «New AI Workplaces for Your Team» (AI Workplaces — фиолетовый, Your
+    Team — оранжевый); «AI consultants bring teams and AI together» — в одну строку; «Ask AI Consultant». 10 ролей по кругу: человек печатает
+    задачу и жмёт «отправить», ИИ отвечает интерфейсом, человек в нём что-то делает — у ролей разные действия."""
     html = _html()
     assert 'id="implementation"' not in html and 'data-ask="implementation"' not in html and "nav.implementation" not in html
     sec = html[html.index('<section class="slide" id="automation"'):html.index('<section class="slide" id="cases"')]
-    assert 'data-i18n="s6.k">ИИ-консалтинг</span>' in sec and 'data-ask="automation"' in sec and 'id="aut"' in sec
-    assert '<p class="lede one st d1" data-i18n="s6.p">ИИ-консультант собирает ИИ-рабочие места на платформе</p>' in sec
-    assert "'s6.p': 'An AI consultant builds AI Workplaces on the platform'" in html and "'s6.k': 'AI Consulting'" in html
+    assert 'data-i18n="s6.k">Создано с ИИ-консультантами</span>' in sec and "'s6.k': 'Built with AI consultants'" in html
+    assert 'data-i18n="s6.h"><span class="l">Новые <span class="pv">ИИ-рабочие места</span></span><span class="l">для <span class="go">вашей команды</span></span></h2>' in sec
+    assert """'s6.h': '<span class="l">New <span class="pv">AI Workplaces</span></span><span class="l">for <span class="go">Your Team</span></span>'""" in html
+    assert '<p class="lede one st d1" data-i18n="s6.p">ИИ-консультанты объединяют команды и ИИ</p>' in sec
+    assert "'s6.p': 'AI consultants bring teams and AI together'" in html
+    assert '<span data-i18n="s6.cta">Спросить ИИ-консультанта</span>' in sec and "'s6.cta': 'Ask AI Consultant'" in html
+    assert 'data-ask="automation"' in sec and 'id="aut"' in sec
+    assert "au.tag" not in html and "awp-tag" not in html and "AI Workplace'" not in html, "метки «ИИ-рабочее место» нет"
     assert "aut-lvl" not in html and ">Начинающий<" not in sec and "au.lv" not in html and "aut-flow" not in html
-    assert 'id="awp-chat"' in sec and 'id="awp-role"' in sec
-    js = html[html.index("/* ---------- ИИ-консалтинг: чат"):html.index("/* ---------- ИИ-плейбук")]
+    for part in ('id="awp-chat"', 'id="awp-role"', 'id="aw-in"', 'id="aw-cur"'):
+        assert part in sec, part
+    js = html[html.index("/* ---------- ИИ-консалтинг: ИИ-рабочие места"):html.index("/* ---------- ИИ-плейбук")]
     aw = json.loads(re.search(r"var AW = (\[.*?\]);\n", js).group(1))
     assert len(aw) == 10 and len({a["w"]["t"] for a in aw}) >= 6, "у каждой роли — свой интерфейс"
+    acts = [a["act"] for a in aw]
+    assert len(set(acts)) >= 8 and {"btn", "pick", "tile", "all", "drag", "bar", "dl", "line", "toggle"} >= set(acts), "разные действия человека"
     for a in aw:
         for L in ("ru", "en"):
             assert a[L]["r"] and a[L]["me"] and a[L]["ai"], (a, L)
+    for fn in ("function awClick(t, el, fn, fx, fy)", "function awAct(d, L, t0)", "function awTap(el)", "function awXY(el, fx, fy)"):
+        assert fn in js, fn
     css = html[html.index("/* ===== ИИ-консалтинг: чат"):html.index("/* ===== ИИ-плейбук")]
-    assert "border:" not in css.replace("border-radius", ""), "рамок нет"
+    for rule in (".aut {", ".awp-chat {", ".awp-top {"):
+        r = css[css.index(rule):css.index("}", css.index(rule))]
+        assert "border:" not in r.replace("border-radius", ""), ("рамок нет", rule)
+    assert ".aw-cur svg { display: none; }" in css, "на телефоне — касание пальцем, а не стрелка"
     assert "if ($('#awp-chat')) runAw(id === 'automation');" in html
     assert "'nav.automation': 'Consulting'" in html and 'data-i18n="nav.automation">Консалтинг</a>' in html
-
 
 def test_case_cards_show_results_not_problems():
     """FR-SITE169. «Тут просто поиск, и показываем самые релевантные»; «в карточках не проблемы, а что в итоге получилось; всё должно
@@ -808,7 +821,7 @@ def test_quality_seal_is_stamped_on_the_first_screen():
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
     assert '<span class="seal" id="seal" role="img" aria-label="$100M+ сэкономлено" data-i18n-aria="seal"></span>' in hero and 'h1w' not in html
     assert "seal: '$100M+ сэкономлено'" in html and "seal: '$100M+ saved'" in html
-    js = html[html.index("/* ---------- печать «$100M+ сэкономлено»"):html.index("/* ---------- ИИ-консалтинг: чат")]
+    js = html[html.index("/* ---------- печать «$100M+ сэкономлено»"):html.index("/* ---------- ИИ-консалтинг: ИИ-рабочие места")]
     assert "var SEAL_T = { ru: 'СЭКОНОМЛЕНО', en: 'SAVED' }" in js and ">$100M+</text>" in js and "ANDRE AI TECHNOLOGIES" in js
     assert '<feTurbulence type="fractalNoise"' in js, "фактура чернил"
     assert '<circle class="sl-dot" cx="-75.2" cy="0" r="1.9"/><circle class="sl-dot" cx="75.2" cy="0" r="1.9"/>' in js, "две точки по бокам"

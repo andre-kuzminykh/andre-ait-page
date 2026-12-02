@@ -259,7 +259,7 @@ def pb_deck(home):
     diag_btn = '<a class="btn btn-s" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="pb.s1.cta">Пройти бесплатно</span><i class="fa-solid fa-arrow-right"></i></a>'
     strat_link = '<a class="link" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-ask="strategy"><span data-i18n="pb.go">Начать</span><i class="fa-solid fa-arrow-right"></i></a>'
     strat_btn = '<a class="btn btn-s" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-ask="strategy"><span data-i18n="s4.cta">Построить ИИ-стратегию</span><i class="fa-solid fa-arrow-right"></i></a>'
-    cons_btn = '<a class="btn btn-s" href="https://partners.andre.technology/" data-ask="automation"><span data-i18n="s6.cta">Подобрать ИИ-консультанта</span><i class="fa-solid fa-arrow-right"></i></a>'
+    cons_btn = '<a class="btn btn-s" href="https://partners.andre.technology/" data-ask="automation"><span data-i18n="s6.cta">Спросить ИИ-консультанта</span><i class="fa-solid fa-arrow-right"></i></a>'
     steps = (
         step('maturity', '01', 'pb.s1.k', 'Где вы сейчас', 'pb.s1.h', '<span class="l">Посмотрите,</span><span class="l">где вы <span class="go">сейчас</span></span>',
              'pb.s1.p', '35 вопросов о бизнесе — уровень ИИ-зрелости по 7 измерениям за 30 минут.', radar, diag_btn) +
