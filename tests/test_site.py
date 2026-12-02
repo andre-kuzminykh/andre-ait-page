@@ -878,9 +878,11 @@ def test_adaptive_canvas_bubble_face_and_language_list():
     assert '<section class="slide scene scene-r" id="hero" data-head="big" data-side="right"' in html
     assert '<section class="slide scene scene-r" id="start" data-head="big" data-side="right"' in html
     # владелец 02.12 (вечер): «100М левее, на тёмном фоне, но рядом с границей; это же не середина и центр — на других тоже выровнять»
-    assert "html.side-r #seal { left: calc(100cqw - min(60cqw, 95cqh) * 0.9 - var(--sz)); }" in html
-    assert ".scene .hero-txt { top: 0; left: calc(min(60cqw, 95cqh) * 0.85); right: 0; padding: var(--hdr) 1cqw 0;" in html, "текст — по середине тёмной части"
-    assert ".scene-r .hero-txt { left: 0; right: calc(min(60cqw, 95cqh) * 0.85); }" in html and "#hero .hero-txt { padding-top: 16cqh" not in html
+    assert "html.side-r #seal { left: calc(100cqw - min(60cqw, 95cqh) - var(--sz) - 1.4cqw); }" in html, "печать — на тёмном, у границы фото"
+    assert ".scene .hero-txt { top: 0; left: min(60cqw, 95cqh); right: 0; padding: var(--hdr) 1cqw 0;" in html, "текст — по середине тёмной части"
+    assert ".scene-r .hero-txt { left: 0; right: min(60cqw, 95cqh); }" in html and "#hero .hero-txt { padding-top: 16cqh" not in html
+    # владелец 02.12 (поздний вечер): «переход убери плавный между левым и правым» — на компьютере граница фото чёткая
+    assert "var m = G.dir === 'right' ? 'none' : maskFor(G.dir, R.m);" in html
     assert "html.side-r .speaker, html.side-r .caption { left: calc(100cqw - min(60cqw, 95cqh) * 0.42); }" in html, "подпись — под серединой лица"
     # кейсы на компьютере — по центру: заголовок и поиск по середине, ленты во всю ширину
     assert ".frame > .inner.split.cases-split { grid-template-columns: minmax(0, 1fr); justify-items: center;" in html
