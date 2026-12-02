@@ -813,10 +813,12 @@ def test_quality_seal_is_stamped_on_the_first_screen():
     заголовок и кнопка — по центру, как были."""
     html = _html()
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
-    assert '<span class="seal" id="seal" role="img" aria-label="$100M+ сэкономлено" data-i18n-aria="seal"></span>' in hero and 'h1w' not in html
-    assert "seal: '$100M+ сэкономлено'" in html and "seal: '$100M+ saved'" in html
-    js = html[html.index("/* ---------- печать «$100M+ сэкономлено»"):html.index("/* ---------- ИИ-плейбук: рассказ")]
-    assert "var SEAL_T = { ru: 'СЭКОНОМЛЕНО', en: 'SAVED' }" in js and ">$100M+</text>" in js and "ANDRE AI TECHNOLOGIES" in js
+    # владелец 02.12 (ночь): «давай 100+ и MILLIONS снизу подпишем, и печать будет внизу, но там же»
+    assert '<span class="seal" id="seal" role="img" aria-label="$100+ миллионов" data-i18n-aria="seal"></span>' in hero and 'h1w' not in html
+    assert "seal: '$100+ миллионов'" in html and "seal: '$100+ millions'" in html
+    assert "html.side-r #seal { left: calc(50cqw - var(--sz) - 1.4cqw); top: auto; bottom: calc(2.4rem + 3cqh + var(--safe-b, 0px)); }" in html
+    js = html[html.index("/* ---------- печать «$100+ MILLIONS»"):html.index("/* ---------- ИИ-плейбук: рассказ")]
+    assert "var SEAL_T = { ru: 'МИЛЛИОНОВ', en: 'MILLIONS' }" in js and ">$100+</text>" in js and "ANDRE AI TECHNOLOGIES" in js
     assert '<feTurbulence type="fractalNoise"' in js, "фактура чернил"
     assert '<circle class="sl-dot" cx="-75.2" cy="0" r="1.9"/><circle class="sl-dot" cx="75.2" cy="0" r="1.9"/>' in js, "две точки по бокам"
     assert "<rect" not in js, "без ленты-прямоугольника по центру"
@@ -880,7 +882,7 @@ def test_adaptive_canvas_bubble_face_and_language_list():
     assert '<section class="slide scene scene-r" id="hero" data-head="big" data-side="right"' in html
     assert '<section class="slide scene scene-r" id="start" data-head="big" data-side="right"' in html
     # владелец 02.12 (вечер): «100М левее, на тёмном фоне, но рядом с границей; это же не середина и центр — на других тоже выровнять»
-    assert "html.side-r #seal { left: calc(50cqw - var(--sz) - 1.4cqw); }" in html, "печать — на тёмной половине, у середины"
+    assert "html.side-r #seal { left: calc(50cqw - var(--sz) - 1.4cqw); top: auto;" in html, "печать — на тёмной половине, у середины"
     assert ".scene .hero-txt { top: 0; left: 50cqw; right: 0; padding: var(--hdr) 1cqw 0;" in html, "текст — по середине своей половины"
     assert ".scene-r .hero-txt { left: 0; right: 50cqw; }" in html and "#hero .hero-txt { padding-top: 16cqh" not in html
     assert "html.side-r .speaker, html.side-r .caption { left: 75cqw; }" in html, "подпись — под серединой лица"

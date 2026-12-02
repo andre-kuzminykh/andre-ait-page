@@ -424,14 +424,15 @@
   @container stage (min-width:1024px) { #seal { --sz: clamp(150px, 12.5cqw, 220px); right: auto; left: calc(min(60cqw, 95cqh) * 0.655); top: calc(4.6rem + 2cqh); }
     /* лицо справа (владелец 02.12) — печать зеркально: у головы со стороны текста */
     /* лицо справа: печать — на тёмном фоне, правым краем у границы фото (владелец 02.12: «левее, на тёмном фоне, но рядом с границей») */
-    html.side-r #seal { left: calc(50cqw - var(--sz) - 1.4cqw); } }
+    /* владелец 02.12 (ночь): «печать будет внизу, но там же» — внизу тёмной половины, правым краем у середины */
+    html.side-r #seal { left: calc(50cqw - var(--sz) - 1.4cqw); top: auto; bottom: calc(2.4rem + 3cqh + var(--safe-b, 0px)); } }
   @container stage (max-width:1023px) and (orientation: landscape) { #seal { --sz: clamp(84px, 24cqh, 120px); right: auto; left: calc(52cqw * 0.66); top: 3.6rem; } }
   .seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .seal .sl-ink { fill: none; stroke: #f2f2f2; }
   .seal .sl-arc { font: 600 9.2px var(--fm); letter-spacing: 2.5px; fill: #f2f2f2; text-transform: uppercase; }
   .seal .sl-arc.b { font: 800 12.5px var(--fm); letter-spacing: 3.4px; }
   .seal .sl-dot { fill: #f2f2f2; }
-  .seal .sl-num { font: 800 31px var(--fd); letter-spacing: -1.2px; fill: #f2f2f2; }
+  .seal .sl-num { font: 800 36px var(--fd); letter-spacing: -1.2px; fill: #f2f2f2; }
   /* штамп: падает сверху с разгоном (крупнее и повёрнут, под ним — тень) — прижим (чуть сжимается) — мягкий отскок; от прижима чернила
      чуть расходятся кольцом. Только transform и opacity — плавно на любом экране */
   .seal::before { content: ''; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,0.6), rgba(0,0,0,0)); opacity: 0; z-index: -1; pointer-events: none; will-change: transform, opacity; }
@@ -1595,12 +1596,12 @@
   Object.keys(MQ_EN).forEach(function (k) { EN[k] = MQ_EN[k]; });
   var ARIA = {
     ru: { send: 'Отправить', write: 'Написать Андрею', topics: 'Темы', path: 'Ваш путь', sound: 'Включить звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть',
-          hero: 'ИИ-трансформация вашей компании', seal: '$100M+ сэкономлено', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', mq: 'Задачи, которые решают ИИ-сотрудники',
+          hero: 'ИИ-трансформация вашей компании', seal: '$100+ миллионов', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', mq: 'Задачи, которые решают ИИ-сотрудники',
           pbx: 'Интервью превращается в схему процесса «как есть», «как будет» и в ИИ-сотрудника',
           os: 'ИИ-мозг: запрос бежит по связям и превращается в план, данные, ТЗ, макет, код и релиз', start: 'Масштабируйте бизнес без роста штата',
           emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', depts: 'Отделы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', topics: 'Topics', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
-          hero: 'AI transformation of your company', seal: '$100M+ saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
+          hero: 'AI transformation of your company', seal: '$100+ millions', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
           pbx: 'The interview turns into an as-is and to-be process map and an AI employee',
           os: 'AI brain: a request runs along the connections and turns into a plan, data, specs, a mockup, code and a release', start: 'Scale your business without growing headcount',
           emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', csearch: 'Search cases', find: 'Search', cases: 'Cases', depts: 'Departments', social: 'Social media' }
@@ -2088,11 +2089,11 @@
       $$(':scope > *', tr).forEach(function (n) { var cl = n.cloneNode(true); cl.setAttribute('aria-hidden', 'true'); cl.setAttribute('tabindex', '-1'); tr.appendChild(cl); });
     });
   }
-  /* ---------- печать «$100M+ сэкономлено» (владелец 01.12, вариант 4) ---------- */
+  /* ---------- печать «$100+ MILLIONS» (владелец 01.12, вариант 4; 02.12 ночь — «100+ и MILLIONS снизу») ---------- */
   /* оттиск штампа: толстое и тонкое кольца, внутреннее кольцо, по дуге сверху — студия, снизу — «сэкономлено», по бокам — две точки,
-     в центре — «$100M+»; фактура чернил — шум (feTurbulence) в прозрачности. Ставится штампом при каждом входе на первый экран —
+     в центре — «$100+», снизу — «MILLIONS»; фактура чернил — шум (feTurbulence) в прозрачности. Ставится штампом при каждом входе на первый экран —
      когда заголовок уже напечатан */
-  var SEAL_T = { ru: 'СЭКОНОМЛЕНО', en: 'SAVED' }, sealT = 0;
+  var SEAL_T = { ru: 'МИЛЛИОНОВ', en: 'MILLIONS' }, sealT = 0;
   /* печать — на фото, поверх него: переносим из слайда (свой слой под фото) к плашке «Andre AI» */
   function placeSeal() { var el = $('#seal'), cv = $('#cv'); if (el && cv && el.parentNode !== cv) cv.appendChild(el); }
   function buildSeal() {
@@ -2106,7 +2107,7 @@
       '<text class="sl-arc"><textPath href="#slTop" startOffset="50%" text-anchor="middle">ANDRE AI TECHNOLOGIES</textPath></text>' +
       '<text class="sl-arc b"><textPath href="#slBot" startOffset="50%" text-anchor="middle">' + SEAL_T[state.lang] + '</textPath></text>' +
       '<circle class="sl-dot" cx="-75.2" cy="0" r="1.9"/><circle class="sl-dot" cx="75.2" cy="0" r="1.9"/>' +
-      '<text class="sl-num" x="0" y="11" text-anchor="middle">$100M+</text></g></svg>';
+      '<text class="sl-num" x="0" y="12.5" text-anchor="middle">$100+</text></g></svg>';
   }
   /* штамп — при входе на первый экран, когда заголовок уже напечатан; ушли с экрана — печать гаснет */
   function stampSeal(on) {
