@@ -334,7 +334,8 @@ def test_canvas_matches_neuronium_sizes():
     (1920 → 1,15; 2560 → 1,35), не в полтора раза; меню в рамке 40 px, пункты 14 px, кнопка шапки 40 px."""
     html = _html()
     assert "var s = Math.min(1.35, Math.max(1, 1 + (w - 1440) / 3200));" in html
-    assert "W = Math.round(Math.max(1180, w / s)); k = w / W; H = Math.round(h / k);" in html
+    # владелец 02.12: «как в Нейронии — объекты не меняются, только пропорционально меньше»: уже 1440 — та же раскладка, ужатая целиком
+    assert "W = Math.round(Math.max(1440, w / s)); k = w / W; H = Math.round(h / k);" in html
     assert "m = w / h < 0.9 || (w / h <= 1 && w < 900)" in html, "небольшое почти квадратное окно — одна колонка"
     assert "transform: translate(-50%, -50%); height: 40px;" in html and ".nav a { font-size: 14px;" in html
     assert ".cta { height: clamp(2.2rem, 9cqw, 40px);" in html
@@ -427,7 +428,7 @@ def test_seat_price_formula():
     assert "if (n >= MAXN) return null;" in js
     assert "if (key === 'platform') return P == null ? null : { now: P, per: 'mo', s: S, p: P };" in js
     assert "return { now: WORKFLOW, per: 'wf', s: S, p: P, from: true };" in js
-    assert "own: 'или $19/мес со своим ключом ИИ'" in js and "own: 'or $19/mo with your own AI key'" in js
+    assert "own:" not in js and "$19/мес со своим ключом" not in js and "own AI key" not in js, "владелец 02.12: «or $19/mo with your own AI key — убери»"
     assert "bxP: function (n) { return n <= 10 ? 'Pro — до 10 человек' : n <= OS_MAX ? 'Team — до 100 человек' : 'Enterprise — по запросу'; }" in js
 
 
@@ -469,11 +470,13 @@ def test_pricing_controls_and_cards():
     assert 't-ic' not in sec and 'Рекомендуем' not in sec and '≈' not in sec and 'role="checkbox"' not in sec and 'pr-tot' not in sec
     for key, name in (("p1", "ИИ-плейбук"), ("p2", "ИИ ОС"), ("p3", "ИИ-автоматизация")):
         assert '<p class="t-name" data-i18n="%s">%s</p>' % (key, name) in sec, name
-    for item in ("Карта текущих процессов", "Проектирование процессов с ИИ", "План ИИ-трансформации", "Файлы для сборки ИИ-агентов"):
+    for item in ("Карта текущих процессов", "Проектирование процессов с ИИ", "План ИИ-трансформации", "Инструкции для сборки ИИ-агентов"):
         assert ">%s</span></li>" % item in sec, item
     assert '<p class="t-hl"><i class="fa-solid fa-gauge-high"></i><span data-i18n="i.s1">Бесплатная ИИ-диагностика</span></p>' in sec
-    assert '<p class="t-hl"><i class="fa-solid fa-shield-halved"></i><span data-i18n="safe">Защищённая ИИ-модель</span></p>' in sec
-    assert "Private model" not in _html() and "'safe': 'Secure AI model'" in _html()
+    # владелец 02.12: «own model убери вообще», «Company knowledge and skills — убери», «не Files to build, а Instructions to build»
+    assert '<p class="t-hl"><i class="fa-solid fa-brain"></i><span data-i18n="i.p2">ИИ-мозг компании — Нейроний</span></p>' in sec
+    assert "Private model" not in _html() and "Защищённая ИИ-модель" not in _html() and "Secure AI model" not in _html() and "'safe'" not in _html()
+    assert "Знания и навыки компании" not in sec and "Company knowledge and skills" not in _html() and "'i.s5': 'Instructions to build AI agents'" in _html()
     assert sec.count('class="t-box"') == 3 and sec.count('data-i18n="s8.incl">Что входит:</p>') == 3
     assert sec.count('data-i18n="s8.first">Первый процесс — бесплатно</p>') == 3
     for pkg, cta in (("strategy", "Получить ИИ-плейбук"), ("platform", "Запустить ИИ ОС"), ("transformation", "Начать ИИ-автоматизацию")):
@@ -512,24 +515,30 @@ def test_price_fit_has_no_transitions_to_wait_for():
     js = _calc_js()
     assert "$$('#pkgs .pr-row').forEach(function (r) { shrink(r, $('.num', r), 0.55); });" in js
     assert "inn.style.zoom = ''; fitPrices();" in js
-    assert "document.fonts.ready.then(function () { placeLang(); mobLayout(); buildPath(); fitPricing(); });" in html
+    assert "document.fonts.ready.then(function () { placeLang(); mobLayout(); buildPath(); fitPricing(); fitOne(); });" in html
 
 
 def test_faq_topics_on_the_left_questions_on_the_right():
-    """FR-SITE159 (ред. 01.12, FR-SITE171). «Вопросы — справа, а не снизу; на мобилке — как всегда»; темы: общее, диагностика,
-    ИИ-плейбук, ИИ ОС, ИИ-автоматизация; как этапы перетекают друг в друга; цены — по новой сетке; private model; как подбирается
-    консультант."""
+    """FR-SITE159 (ред. 02.12, FR-SITE171). Владелец 02.12: «FAQ не посередине — плохо», «не влезает», «вопросы не могут быть в две строки»,
+    «не надо этого оранжевого»; «в FAQ учти, что можно всё самому сделать без консультантов». FAQ — одной колонкой по центру: темы строкой
+    (на телефоне — пять равных клеток: значок и короткая подпись), без оранжевой полосы; вопросы — в одну строку."""
     html = _html()
-    assert ".frame > .inner.faq { max-width: var(--cw); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);" in html
-    assert ".faq .tabs { flex-direction: column;" in html
+    assert ".frame > .inner.faq { max-width: 46rem; margin-left: auto; margin-right: auto; }" in html
+    assert "grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr)" not in html and "inset 2px 0 0 var(--o2)" not in html
+    assert ".faq .tabs button[aria-selected=\"true\"] { background: rgba(255,255,255,0.1); box-shadow: none; }" in html
+    assert ".qa summary > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }" in html
+    assert ".faq .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%;" in html
     faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene" id="start"')]
     assert re.findall(r'data-tab="(\w)"', faq) == list("gmsot")
-    assert "Как связаны этапы?" in faq and "Зачем консультант, если есть плейбук?" in faq
+    assert re.findall(r'data-i18n="ft\.\w">([^<]+)<', faq) == ["Общее", "Диагностика", "Плейбук", "ОС", "Консалтинг"]
+    assert """'ft.g': "General", 'ft.m': "Assessment", 'ft.s': "Playbook", 'ft.o': "OS", 'ft.t': "Consulting",""" in html
+    assert "Можно ли всё сделать самому?" in faq and "Can we do it all ourselves?" in html and "Консультант — по желанию" in faq
     assert "1 — $19, 2–5 — $59" in faq and "от $59 за воркфлоу" in faq and "199–250 — $2 490" in faq and "$88 за пятерых" not in faq
-    assert "как на neuronium.ai" in faq and "100 — $1 330" in faq and "со своим ключом ИИ-провайдера — $19 в месяц" in faq
-    assert "Что такое защищённая ИИ-модель?" in faq and "private model" not in faq and "Как подбирается консультант?" in faq and "после собеседования" in faq
-    assert re.findall(r'data-i18n="ft\.\w">([^<]+)<', faq) == ["Общее", "ИИ-диагностика", "ИИ-плейбук", "ИИ ОС", "ИИ-автоматизация"]
-    assert "$100 — до 10 сотрудников" not in html and "За год — как за 10 месяцев" not in html
+    assert "как на neuronium.ai" in faq and "100 — $1 330" in faq
+    assert "защищённ" not in faq.lower() and "private model" not in faq and "Как подбирается консультант?" in faq
+    # вопросы короткие — в одну строку и на телефоне (до 34 знаков)
+    for q in re.findall(r'data-i18n="fq\.\w\d">([^<]+)<', faq) + re.findall(r"'fq\.\w\d': \"([^\"]+)\"", html):
+        assert len(q) <= 34, q
 
 
 def test_final_slide_without_path_block():
@@ -632,7 +641,9 @@ def test_maturity_starts_with_where_to_begin_and_a_continuous_bar():
     html = _html()
     mat = html[html.index('id="maturity"'):html.index('id="strategy"')]
     assert 'С чего <span class="go">начать</span></span><span class="l">внедрять <span class="pv">ИИ</span>?</span>' in mat
-    assert 'data-i18n="s3.p">35 вопросов о том, готов ли ваш бизнес к ИИ-трансформации</p>' in mat
+    # владелец 02.12: «"35 questions on" убери — только в одну строку оставь»
+    assert '<p class="lede one st d1" data-i18n="s3.p">Готов ли ваш бизнес к ИИ-трансформации?</p>' in mat and "35 вопросов о том" not in mat
+    assert "'s3.p': 'Is your business ready for AI transformation?'" in html and "'s3.p': '35 questions on" not in html
     assert "как работает компания" not in mat
     assert '<b></b><i></i></div>' not in mat and ".lvbar i {" not in html and "@keyframes lvm" not in html
     assert ".slide.on .lvbar span::after { animation: lvFill 2s linear forwards; animation-delay: calc(var(--k) * 2s); }" in html
@@ -647,64 +658,64 @@ def _pbx():
 
 
 def test_playbook_turns_the_interview_into_as_is_and_to_be():
-    """FR-SITE167 (ред. 01.12, третий круг). «Tell how you work and get your personal AI Playbook» — заголовок в две строки и одна строка
-    под ним («И получите персональный плейбук»); сначала озвучка, потом AS-IS, потом TO-BE; AS-IS и TO-BE «как было»: операции —
-    прямоугольники друг за другом, связи — серые кривые, потом прямоугольники складываются в три; без «‹ 01/10 ›»; подпись снизу —
-    три этапа без рамок; 10 процессов по 6 операций, которые складываются в 3; на телефоне анимация сверху, заголовок и кнопка — снизу."""
+    """FR-SITE167 (ред. 02.12). «В анимации интервью прям слова вычленяй и их в операции превращай, а потом операции объедини; 4–6 операций
+    AS-IS, 3–4 TO-BE; трансформация — плавно; полоски снизу убери; операции и иконки — как в andre-ai-strategy, вертикально; Интервью /
+    AS-IS / TO-BE — внизу, в одном месте, по тому, что сейчас; сверху — процесс»; заголовок EN «Tell me how (фиолет) your business (оранж)
+    works (белый)»."""
     html = _html()
     sec = html[html.index('<section class="slide" id="strategy"'):html.index('<section class="slide" id="neuronium"')]
-    assert '<span class="l">Расскажите,</span><span class="l">как вы <span class="go">работаете</span></span></h2>' in sec
-    assert 'data-i18n="s4.p">И получите персональный плейбук</p>' in sec and "Получить ИИ-плейбук" in sec
-    assert """'s4.h': '<span class="l">Tell how</span><span class="l">you <span class="go">work</span></span>'""" in html
-    assert "'s4.p': 'And get your personal playbook'" in html
-    for part in ('id="pbx"', 'id="pbx-flow"', 'id="pbx-svg"', 'class="pbx-wave"', 'class="pbx-cap"', '<div class="inner split vis-top">'):
+    assert '<span class="l"><span class="pv">Расскажите, как</span></span><span class="l">работает <span class="go">ваш бизнес</span></span></h2>' in sec
+    assert """'s4.h': '<span class="l"><span class="pv">Tell me how</span></span><span class="l"><span class="go">your business</span> works</span>'""" in html
+    assert 'data-i18n="s4.p">И получите персональный плейбук</p>' in sec and "'s4.p': 'And get your personal playbook'" in html
+    for part in ('id="pbx-stage"', 'id="pbx-txt"', 'id="pbx-ops"', 'id="pbx-tb"', 'id="pbx-brs"', 'id="pbx-ph"', '<div class="inner split vis-top">'):
         assert part in sec, part
-    for gone in ('pbx-prev', 'pbx-next', 'pbx-nav', 'id="pbx-n"', 'pbx-asis', 'pbx-tobe', "prev: '", "next: '"):
+    for gone in ('pbx-cap', 'pbx-svg', 'pbx-flow', 'pbx-prev', 'pbx-next', 'pbxLayout', "'pbx.c1'"):
         assert gone not in html, gone
-    assert re.findall(r'<li><span(?: data-i18n="pbx\.c1")?>([^<]+)</span><i></i></li>', sec) == ["Интервью", "AS-IS", "TO-BE"]
-    assert "pbx-tabs" not in html and "pbx-links" not in html and "pbx-op" not in html
-    assert ".pbx { position: relative; width: min(100%, 32rem); margin: 0 auto; }" in html
-    # прямоугольники и связи «как было»: серый пунктир и серая линия за точкой у AS-IS, серая дорожка и цветная линия у TO-BE
-    assert ".pbx-b { position: absolute; left: 0; top: 0;" in html and "border: 1.5px solid rgba(255,255,255,0.3)" in html
-    assert "#pbx-svg .tr.as { stroke: rgba(255,255,255,0.3); stroke-width: 1.6; stroke-dasharray: 4 6; }" in html
-    assert "#pbx-svg .tr.tb { stroke: #5c5c64; stroke-width: 2.4; }" in html and "#pbx-svg .ln.as { stroke: #5c5c64; stroke-width: 2.4; }" in html
-    assert "#pbx-svg .ln.tb { stroke: url(#pbxG);" in html and ".pbx-b.wait { border-color: #ff8a33; background: #24140a; }" in html
-    assert ".pbx-b.as.fold { opacity: 0; transition: transform 0.85s" in html, "AS-IS складывается в TO-BE"
-    js = html[html.index("/* ---------- ИИ-плейбук: голос → AS-IS → TO-BE"):html.index("/* ---------- язык ---------- */")]
-    for fn in ("function pbxLayout()", "function pbxRun(ids, leg, wait, arrive)", "function pbxPhase(k)", "function pbxShow(i)", "function pbxPlay(i)"):
+    # операции — строками, как в продукте: значок в скруглённом квадрате, номер, название, исполнитель
+    assert ".pbx-op { position: absolute; left: 14px; right: 0; top: calc(var(--o) + var(--i) * var(--st)); height: var(--rh);" in html
+    assert ".pbx-ic { flex: 0 0 auto; width: calc(var(--rh) - 12px); height: calc(var(--rh) - 12px); border-radius: 0.6rem;" in html
+    js = html[html.index("/* ---------- ИИ-плейбук: рассказ"):html.index("/* ---------- язык ---------- */")]
+    for fn in ("function pbxMarked(L)", "function pbxFly()", "function pbxMerge()", "function pbxPh(k, instant)", "function pbxPlay(i)", "function pbxShow(i)"):
         assert fn in js, fn
-    assert "pbxLater(asis, 900)" in js and "pbxLater(fold, dur)" in js and "pbxRun(['as0', 'as1', 'as2', 'as3', 'as4']" in js and "pbxRun(['tb0', 'tb1']" in js
-    assert "b.classList.add('fold'); b.style.transform = 'translate(' + q[0] + 'px,' + (q[1] + g[j].indexOf(i) * 4) + 'px)';" in js, "стопкой в свою операцию"
-    assert "$('#pbx-svg').innerHTML = ''; pbxLayout();" in js, "новый процесс не наследует связи прежнего"
-    assert "<span class=\"r\"><b>' + nn(i) + '</b>'" in js and "(a === z ? a : a + '–' + z)" in js, "номера: «01 · Ассистент» → «01–03 · ИИ-агент»"
-    # телефон: рисунок сверху, пара — по середине свободного места
-    assert ".vis-top > .vis { order: -1; margin-bottom: 1.5rem; }" in html
-    assert "if (sp.classList.contains('vis-top')) {" in html
+    assert "g.animate(" in js and "r.animate(" in js, "полёт слов и слияние — Web Animations, только transform и opacity"
+    assert "ph: ['Интервью', 'AS-IS', 'TO-BE']" in js and "ph: ['Interview', 'AS-IS', 'TO-BE']" in js
     data = _pbx()
     assert [d["k"] for d in data] == ["admin", "hr", "sales", "support", "smm", "marketing", "analytics", "design", "dev", "eng"]
     for d in data:
-        assert sorted(i for g in d["g"] for i in g) == list(range(6)), d["k"]
-        assert all(g == list(range(g[0], g[-1] + 1)) for g in d["g"]), ("группы — подряд идущие операции", d["k"])
-        assert len(d["w"]) == 3 and set(d["w"]) <= {"ai", "h"} and "h" in d["w"] and "ai" in d["w"], d["k"]
+        assert 3 <= len(d["g"]) <= 4 and all(g == list(range(g[0], g[-1] + 1)) for g in d["g"]), d["k"]
+        assert sorted(i for g in d["g"] for i in g) == list(range(len(d["ru"]["a"]))), d["k"]
         for lang in ("ru", "en"):
             L = d[lang]
-            assert len(L["a"]) == 6 and all("|" in x for x in L["a"]), (d["k"], lang)
-            assert len(L["t"]) == 3 and L["say"] and L["n"], (d["k"], lang)
-            assert all("|" in x for x, w in zip(L["t"], d["w"]) if w == "h"), ("у операции человека — роль", d["k"], lang)
+            assert 4 <= len(L["a"]) <= 6 and len(L["t"]) == len(d["g"]), (d["k"], lang)
+            for a in L["a"]:
+                assert L["say"].count(a[0]) == 1, ("слово из рассказа", d["k"], lang, a[0])
+                assert a[3].startswith("fa-"), ("значок операции", d["k"], a)
+            assert any(t[1] for t in L["t"]) and any(not t[1] for t in L["t"]), ("и ИИ-агент, и человек", d["k"], lang)
     assert "if ($('#pbx')) runPbx(id === 'strategy');" in html
 
 
 def test_automation_replaces_implementation():
-    """FR-SITE168. «Не внедрение, а автоматизация — AI Automation»: карта процессов → ИИ-мозг → консультант настраивает (или сами) →
-    новые рабочие места для команды и клиентов; уровень консультанта — по сложности карты (оценка сложности точек автоматизации
-    в ИИ-плейбуке), уровни присваивает Andre AI после собеседования (FAQ)."""
+    """FR-SITE168 (ред. 02.12). Меню «Consulting»; «An AI consultant builds AI Workplaces on the platform» — в одну строку; «Consultant
+    level — by map complexity — убери»; «в воркплейсах оставь только чат, который с каким-нибудь интерфейсом под каждую из 10 ролей,
+    рамки не надо». Рисунок — чат ИИ-рабочего места: роль, её запрос, ответ ИИ и интерфейс под задачу; 10 ролей по кругу."""
     html = _html()
     assert 'id="implementation"' not in html and 'data-ask="implementation"' not in html and "nav.implementation" not in html
     sec = html[html.index('<section class="slide" id="automation"'):html.index('<section class="slide" id="cases"')]
-    assert 'data-i18n="s6.k">ИИ-автоматизация</span>' in sec and 'data-ask="automation"' in sec and 'id="aut"' in sec
-    assert "рабочие места" in sec and "для команды и для клиентов" in sec
-    assert "по сложности карты" in sec and ">Начинающий<" in sec and ">Опытный<" in sec and ">Эксперт<" in sec
-    assert "'s6.k': 'AI Automation'" in html and "'nav.automation': 'Automation'" in html
+    assert 'data-i18n="s6.k">ИИ-консалтинг</span>' in sec and 'data-ask="automation"' in sec and 'id="aut"' in sec
+    assert '<p class="lede one st d1" data-i18n="s6.p">ИИ-консультант собирает ИИ-рабочие места на платформе</p>' in sec
+    assert "'s6.p': 'An AI consultant builds AI Workplaces on the platform'" in html and "'s6.k': 'AI Consulting'" in html
+    assert "aut-lvl" not in html and ">Начинающий<" not in sec and "au.lv" not in html and "aut-flow" not in html
+    assert 'id="awp-chat"' in sec and 'id="awp-role"' in sec
+    js = html[html.index("/* ---------- ИИ-консалтинг: чат"):html.index("/* ---------- ИИ-плейбук")]
+    aw = json.loads(re.search(r"var AW = (\[.*?\]);\n", js).group(1))
+    assert len(aw) == 10 and len({a["w"]["t"] for a in aw}) >= 6, "у каждой роли — свой интерфейс"
+    for a in aw:
+        for L in ("ru", "en"):
+            assert a[L]["r"] and a[L]["me"] and a[L]["ai"], (a, L)
+    css = html[html.index("/* ===== ИИ-консалтинг: чат"):html.index("/* ===== ИИ-плейбук")]
+    assert "border:" not in css.replace("border-radius", ""), "рамок нет"
+    assert "if ($('#awp-chat')) runAw(id === 'automation');" in html
+    assert "'nav.automation': 'Consulting'" in html and 'data-i18n="nav.automation">Консалтинг</a>' in html
 
 
 def test_case_cards_show_results_not_problems():
@@ -732,7 +743,8 @@ def test_phone_bubble_steps_aside_on_dense_slides():
     assert "html.bub-s #bubble-probe { width: 72px; height: 72px; top: calc(var(--hdr, 66px) + 10px); bottom: auto; }" in html
     assert "html.bub-off .head, html.bub-off .ring, html.bub-off .tip, html.bub-off #bcap { opacity: 0; visibility: hidden;" in html
     assert "var dense = /^(strategy|automation|cases)$/.test(ORDER[idx]);" in html
-    assert "root.classList.toggle('bub-off', ORDER[idx] === 'pricing' || (dense && SH() < 700));" in html
+    # FAQ (владелец 02.12: «всё должно влезать») — на телефоне без кружка, как цены
+    assert "root.classList.toggle('bub-off', ORDER[idx] === 'pricing' || ORDER[idx] === 'faq' || (dense && SH() < 700));" in html
 
 
 if __name__ == "__main__":
@@ -772,7 +784,7 @@ def test_quality_seal_is_stamped_on_the_first_screen():
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
     assert '<span class="seal" id="seal" role="img" aria-label="$100M+ сэкономлено" data-i18n-aria="seal"></span>' in hero and 'h1w' not in html
     assert "seal: '$100M+ сэкономлено'" in html and "seal: '$100M+ saved'" in html
-    js = html[html.index("/* ---------- печать «$100M+ сэкономлено»"):html.index("/* ---------- ИИ-плейбук: голос")]
+    js = html[html.index("/* ---------- печать «$100M+ сэкономлено»"):html.index("/* ---------- ИИ-консалтинг: чат")]
     assert "var SEAL_T = { ru: 'СЭКОНОМЛЕНО', en: 'SAVED' }" in js and ">$100M+</text>" in js and "ANDRE AI TECHNOLOGIES" in js
     assert '<feTurbulence type="fractalNoise"' in js, "фактура чернил"
     assert '<circle class="sl-dot" cx="-75.2" cy="0" r="1.9"/><circle class="sl-dot" cx="75.2" cy="0" r="1.9"/>' in js, "две точки по бокам"
@@ -799,3 +811,22 @@ def test_hero_title_is_your_company():
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
     assert '<span class="l" data-i18n="hero.l2">вашей <span class="go">компании</span></span>' in hero and "бизнеса" not in hero.split("</h1>")[0]
     assert "'hero.l2': 'of Your <span class=\"go\">Company</span>'" in html
+
+
+def test_menu_and_scale_like_neuronium():
+    """Владелец 02.12: «вверху Assessment / Playbook / OS / Consulting / Cases / Pricing / FAQ»; «как в Нейронии — при уменьшении окна
+    объекты не меняются, только пропорционально меньше»; «ИИ ОС: сверху только Company Brain, Run AI workflows from your AI Playbook,
+    без People review and decide»; «в англ версии, где мозг, — русские буквы»; финал — «Free AI assessment: 30 minutes, no calls» в одну
+    строку."""
+    html = _html()
+    nav = html[html.index('<!-- page:nav:start -->'):html.index('<!-- page:nav:end -->')]
+    assert re.findall(r'data-i18n="nav\.\w+">([^<]+)</a>', nav) == ["Диагностика", "Плейбук", "ОС", "Консалтинг", "Кейсы", "Цены", "FAQ"]
+    assert "'nav.maturity': 'Assessment', 'nav.strategy': 'Playbook', 'nav.neuronium': 'OS', 'nav.automation': 'Consulting', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ'," in html
+    assert "W = Math.round(Math.max(1440, w / s));" in html
+    assert 'data-i18n="s5.k">ИИ-мозг компании</span>' in html and "'s5.k': 'Company Brain'" in html
+    assert "'s5.p': 'Run AI workflows from your AI Playbook'" in html and "People review and decide" not in html and "Люди проверяют и принимают решения" not in html
+    for k, v in (("0", "Request"), ("1", "Plan"), ("2", "Data"), ("3", "Spec"), ("4", "Mockup"), ("5", "Code"), ("6", "Release")):
+        assert "'os.n%s': '%s'" % (k, v) in html, v
+    assert '<p class="hero-sub one st d1" data-i18n="s10.p">Бесплатная ИИ-диагностика: 30 минут, без звонков</p>' in html
+    assert "'s10.p': 'Free AI assessment: 30 minutes, no calls'" in html
+    assert "function fitOne() {" in html and ".one { white-space: nowrap;" in html and ".split > * { min-width: 0; }" in html

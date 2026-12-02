@@ -172,13 +172,13 @@ def build(page, home, lang):
 
 # ================================================================ лендинг ИИ-стратегии
 PB_NAV = '''    <a href="#maturity" data-go="maturity" style="--ul:#F97316" data-i18n="pb.nav1">Как это работает</a>
-    <a href="#automation" data-go="automation" style="--ul:#8854F3" data-i18n="nav.automation">Автоматизация</a>
+    <a href="#automation" data-go="automation" style="--ul:#8854F3" data-i18n="nav.automation">Консалтинг</a>
     <a href="#cases" data-go="cases" style="--ul:#F97316" data-i18n="nav.cases">Кейсы</a>
     <a href="#pricing" data-go="pricing" style="--ul:#8854F3" data-i18n="nav.pricing">Цены</a>
     <a href="/" data-i18n="pb.nav5" data-href-en="/?lang=en" data-href-ru="/?lang=ru">Andre AI</a>
 '''
 PB_MENU = '''    <a href="#maturity" data-go="maturity" style="--ic:#F97316"><i class="fa-solid fa-gauge-high"></i><span data-i18n="pb.nav1">Как это работает</span><i class="fa-solid fa-arrow-right"></i></a>
-    <a href="#automation" data-go="automation" style="--ic:#8854F3"><i class="fa-solid fa-gears"></i><span data-i18n="nav.automation">Автоматизация</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#automation" data-go="automation" style="--ic:#8854F3"><i class="fa-solid fa-gears"></i><span data-i18n="nav.automation">Консалтинг</span><i class="fa-solid fa-arrow-right"></i></a>
     <a href="#cases" data-go="cases" style="--ic:#F97316"><i class="fa-solid fa-magnifying-glass"></i><span data-i18n="nav.cases">Кейсы</span><i class="fa-solid fa-arrow-right"></i></a>
     <a href="#pricing" data-go="pricing" style="--ic:#8854F3"><i class="fa-solid fa-calculator"></i><span data-i18n="nav.pricing">Цены</span><i class="fa-solid fa-arrow-right"></i></a>
 '''
