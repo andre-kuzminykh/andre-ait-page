@@ -77,23 +77,25 @@
     /* холст: телефон — 390 по ширине, компьютер — 1280; холст всегда во всё окно: ширина — масштаб, высота подстраивается — шапка и полоса прогресса у краёв */
     var dE = document.documentElement;
     function fit() {
-      /* одна колонка (как на телефоне): портретное окно, а также небольшое почти квадратное — например, браузер на половину экрана ноутбука;
-         иначе компьютерный холст 1180+ ужался бы в таком окне до ~0,6 и всё стало бы мелким */
-      var w = window.innerWidth || dE.clientWidth, h = window.innerHeight || dE.clientHeight, m = w / h < 0.9 || (w / h <= 1 && w < 900), W, H, k;
+      /* владелец 02.12: «мобильная верстка растягивается», «всё мелко, ничего не видно — надо адаптивно». Две версии:
+         · мобильная — в натуральную величину: холст = ширина окна (360…600), без растяжения; шире 600 — колонка 600 по центру;
+           уже 360 — чуть уменьшается целиком. Включается в портретном окне и в любом окне уже 944 (кроме невысокого, ниже 500, —
+           телефона лёжа);
+         · компьютерная — макет 1440: в окне уже 1440 уменьшается пропорционально, но не мельче 0,8 (окно 944…1152 — холст 1180…1440
+           в масштабе 0,8); шире 1440 — растёт плавно, s = 1 + (ширина − 1440) / 3200, не больше 1,35. Невысокое окно — холст не ниже
+           640; уже 1180 компьютерный холст не бывает (телефон лёжа — уменьшается целиком) */
+      var w = window.innerWidth || dE.clientWidth, h = window.innerHeight || dE.clientHeight, m = h >= 500 && (w / h < 0.9 || w < 944), W, H, k;
       if (m) {
-        /* телефон: холст 390 по ширине, высота — по окну; очень широкое окно — высота 640, холст шире */
-        if (w / h > 390 / 640) { H = 640; W = Math.round(640 * w / h); k = h / 640; } else { W = 390; H = Math.round(390 * h / w); k = w / 390; }
+        W = Math.max(360, Math.min(600, w)); k = Math.min(1, w / 360); H = Math.round(h / k);
       } else {
-        /* компьютер (владелец 30.11: «по размеру кнопок — как на лендинге Нейрония»): окно до 1440 — один к одному, как neuronium.ai на ноутбуке;
-           шире — всё растёт плавно и умеренно, s = 1 + (ширина − 1440) / 3200, не больше 1,35 (1920 → 1,15; 2560 → 1,35), а не в полтора раза,
-           как раньше («слишком большое всё»). Уже 1440 холст не бывает (владелец 02.12: «как в Нейронии — при уменьшении окна объекты не
-           меняются, есть только мобильная и веб-версия, просто сами объекты пропорционально меньше»): в окне уже 1440 та же раскладка
-           ужимается целиком, ничего не переносится и не наезжает; невысокое окно — холст не ниже 640 */
         var s = Math.min(1.35, Math.max(1, 1 + (w - 1440) / 3200));
-        W = Math.round(Math.max(1440, w / s)); k = w / W; H = Math.round(h / k);
+        W = Math.round(Math.max(1440, w / s)); k = w / W;
+        if (k < 0.8) { k = 0.8; W = Math.round(w / k); }
+        H = Math.round(h / k);
         if (H < 640) { H = 640; k = h / 640; W = Math.round(w / k); }
+        if (W < 1180) { W = 1180; k = w / W; H = Math.round(h / k); }
       }
-      var x = (w - W * k) / 2, y = (h - H * k) / 2, st = dE.style;
+      var x = Math.max(0, (w - W * k) / 2), y = (h - H * k) / 2, st = dE.style;
       window.__cv = { m: m, W: W, H: H, k: k, x: x, y: y };
       dE.className = dE.className.replace(/\s*cv-[dm]\b/g, '') + (m ? ' cv-m' : ' cv-d');
       st.setProperty('--sw', W + 'px'); st.setProperty('--sh', H + 'px'); st.setProperty('--sk', String(k)); st.setProperty('--sx', x + 'px'); st.setProperty('--sy', y + 'px');
@@ -173,12 +175,21 @@
     .nav a:hover { color: #fff; }
   }
   .hdr-r { display: flex; align-items: center; gap: clamp(0.4rem, 1.6cqw, 0.9rem); }
-  .lang { display: flex; align-items: center; gap: 0.3rem; }
+  .lang { position: relative; display: flex; align-items: center; }
+  .lang-b { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.4rem; padding: 0 0.7rem; border: 0; border-radius: 999px; background: none; cursor: pointer;
+    font: 600 12px/1 var(--fm); letter-spacing: 0.1em; color: #fff; transition: background 0.2s; }
+  .lang-b i { font-size: 9px; color: var(--tx3); transition: transform 0.25s ease; }
+  .lang-b[aria-expanded="true"] i { transform: rotate(180deg); }
+  @media (hover:hover) { .lang-b:hover { background: rgba(255,255,255,0.07); } }
+  .lang-m { position: absolute; top: calc(100% + 0.4rem); left: 50%; min-width: 4.6rem; padding: 0.3rem; border-radius: 14px; border: 1px solid var(--line2);
+    background: rgba(12,12,17,0.96); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; gap: 0.15rem; transform: translateX(-50%); animation: langIn 0.18s ease; z-index: 5; }
+  .lang-m[hidden] { display: none; }
+  @keyframes langIn { from { opacity: 0; transform: translate(-50%, -4px); } to { opacity: 1; transform: translateX(-50%); } }
   .btn .pv { color: inherit; } /* в кнопках — без выделения цветом */
-  .hdr .lang.mid { position: absolute; top: 50%; transform: translate(-50%, -50%); }
-  .lang button { background: none; border: 0; padding: 0.6rem 0.2rem; min-height: 2.4rem; cursor: pointer; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: rgba(255,255,255,0.45); }
-  .lang button.on { color: #fff; font-weight: 700; }
-  .lang span { color: rgba(255,255,255,0.25); font-size: 10px; }
+  .lang-m button { background: none; border: 0; padding: 0.55rem 0.8rem; border-radius: 10px; cursor: pointer; text-align: center; font: 600 12px/1 var(--fm); letter-spacing: 0.1em; color: var(--tx3); }
+  .lang-m button.on { color: #fff; background: rgba(255,255,255,0.08); }
+  @media (hover:hover) { .lang-m button:hover { color: #fff; } }
   .cta { height: clamp(2.2rem, 9cqw, 40px); padding: 0 clamp(0.8rem, 3cqw, 1.15rem); font-size: clamp(9.5px, 2.6cqw, 11.5px); letter-spacing: 0.1em; gap: 0.45rem; }
   .burger { display: flex; align-items: center; justify-content: center; width: clamp(2.3rem, 10cqw, 40px); height: clamp(2.3rem, 10cqw, 40px); border-radius: 999px;
     background: rgba(10,10,16,0.55); border: 1px solid var(--line2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); cursor: pointer; padding: 0; color: #fff; }
@@ -361,7 +372,9 @@
      без перерисовки */
   #seal { --sz: clamp(104px, 29cqw, 144px); position: fixed; z-index: 48; right: calc(1.5cqw + 0.08 * var(--sz)); top: calc(4rem + var(--safe-t, 0px)); width: var(--sz); height: var(--sz);
     display: block; opacity: 0; transform: rotate(-12deg); pointer-events: none; will-change: transform, opacity; backface-visibility: hidden; }
-  @container stage (min-width:1024px) { #seal { --sz: clamp(150px, 12.5cqw, 220px); right: auto; left: calc(min(60cqw, 95cqh) * 0.655); top: calc(4.6rem + 2cqh); } }
+  @container stage (min-width:1024px) { #seal { --sz: clamp(150px, 12.5cqw, 220px); right: auto; left: calc(min(60cqw, 95cqh) * 0.655); top: calc(4.6rem + 2cqh); }
+    /* лицо справа (владелец 02.12) — печать зеркально: у головы со стороны текста */
+    html.side-r #seal { left: calc(100cqw - min(60cqw, 95cqh) * 0.655 - var(--sz)); } }
   @container stage (max-width:1023px) and (orientation: landscape) { #seal { --sz: clamp(84px, 24cqh, 120px); right: auto; left: calc(52cqw * 0.66); top: 3.6rem; } }
   .seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .seal .sl-ink { fill: none; stroke: #f2f2f2; }
@@ -758,7 +771,7 @@
   @container stage (min-width:1024px) { .split > :first-child .lede { margin-left: auto; } }
   @container stage (max-width:767px) { .lede { font-size: 13.5px; margin-left: auto; margin-right: auto; } }
   /* «в одну строку» (владелец 02.12): такие строки не переносятся; не влезают (телефон, длинный перевод) — fitOne() чуть уменьшает шрифт */
-  .one { white-space: nowrap; text-wrap: nowrap; overflow: hidden; text-overflow: ellipsis; } .lede.one { max-width: 100%; }
+  .one { white-space: nowrap; text-wrap: nowrap; overflow: hidden; text-overflow: ellipsis; } .one, .lede.one { max-width: 100%; }
   /* колонки пары «текст + рисунок» не растягиваются под строку без переноса — её ужимает fitOne() */
   .split > * { min-width: 0; }
   .btn-s { height: 40px; padding: 0 1.15rem; font-size: 11.5px; letter-spacing: 0.1em; gap: 0.55rem; }
@@ -1153,7 +1166,8 @@
 <!-- page:nav:end -->
   </nav>
   <div class="hdr-r">
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><span aria-hidden="true">|</span><button type="button" data-lang="ru">RU</button></div>
+    <!-- язык — список рядом с кнопкой (владелец 02.12: «из списка, минималистично, EN / RU без флагов») -->
+    <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="lang-v">RU</span><i class="fa-solid fa-chevron-down"></i></button><div class="lang-m" id="lang-m" hidden><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></div></div>
     <!-- владелец 01.12: «на мобиле сначала меню, а потом кнопка бесплатной оценки» -->
     <button class="burger" type="button" id="burger" aria-label="Меню" data-i18n-aria="menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     <a class="btn cta" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="cta.diag"><span class="pv">ИИ-диагностика</span></span><i class="fa-solid fa-arrow-right cta-long"></i></a>
@@ -1188,7 +1202,7 @@
 <!-- page:deck:start -->
 
   <!-- 1. Первый экран -->
-  <section class="slide scene" id="hero" data-head="big" aria-label="ИИ-трансформация вашей компании" data-i18n-aria="hero">
+  <section class="slide scene scene-r" id="hero" data-head="big" data-side="right" aria-label="ИИ-трансформация вашей компании" data-i18n-aria="hero">
     <div class="hero-txt">
       <h1 class="h1 glow st"><span class="l" data-i18n="hero.l1"><span class="pv">ИИ-трансформация</span></span><span class="l" data-i18n="hero.l2">вашей <span class="go">компании</span></span></h1>
       <!-- печать «$100M+» (владелец 01.12, вариант 4): штамп на фото, в правом верхнем углу рядом с головой — и на телефоне, и на
@@ -1204,9 +1218,9 @@
   <section class="slide" id="maturity" data-head="bubble">
     <div class="frame"><div class="inner split">
       <div>
-        <p class="kicker st"><span data-i18n="s3.k">ИИ-диагностика · бесплатно</span></p>
-        <h2 class="h2 st" data-i18n="s3.h"><span class="l">С чего <span class="go">начать</span></span><span class="l">внедрять <span class="pv">ИИ</span>?</span></h2>
-        <p class="lede one st d1" data-i18n="s3.p">Готов ли ваш бизнес к ИИ-трансформации?</p>
+        <p class="kicker st"><span data-i18n="s3.k">ИИ-диагностика</span></p>
+        <h2 class="h2 st" data-i18n="s3.h"><span class="l">С чего <span class="go">начать</span></span><span class="l"><span class="pv">ИИ-трансформацию</span></span></h2>
+        <p class="lede one st d1" data-i18n="s3.p">Готов ли ваш бизнес к ИИ?</p>
         <div class="actions st d2"><a class="btn btn-s" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="s3.cta">Пройти ИИ-диагностику</span><i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
       <div class="vis st d2">
@@ -1430,7 +1444,7 @@
 
   <!-- 9. Финал с лицом (владелец 30.11: заголовок «Масштабируйте бизнес без роста штата»; 01.12: кнопка «Начать ИИ-трансформацию»,
        последнего блока «Путь» больше нет — политика и условия (FR-SITE96) переехали сюда) -->
-  <section class="slide scene" id="start" data-head="big" data-side="left" aria-label="Масштабируйте бизнес без роста штата" data-i18n-aria="start">
+  <section class="slide scene scene-r" id="start" data-head="big" data-side="right" aria-label="Масштабируйте бизнес без роста штата" data-i18n-aria="start">
     <div class="hero-txt">
       <h2 class="h1 glow st"><span class="l" data-i18n="s10.l1"><span class="go">Масштабируйте</span> бизнес</span><span class="l" data-i18n="s10.l2">без роста <span class="pv">штата</span></span></h2>
       <p class="hero-sub one st d1" data-i18n="s10.p">Бесплатная ИИ-диагностика: 30 минут, без звонков</p>
@@ -1610,8 +1624,8 @@
     'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI Consultant',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of Your <span class="go">Company</span>', 'hero.sub': 'I scale businesses without growing headcount',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
-    's3.k': 'AI assessment · free', 's3.h': '<span class="l">Where to <span class="go">start</span></span><span class="l">implementing <span class="pv">AI</span>?</span>',
-    's3.p': 'Is your business ready for AI transformation?', 's3.cta': 'Take the AI assessment',
+    's3.k': 'AI assessment', 's3.h': '<span class="l">Where to <span class="go">start</span></span><span class="l"><span class="pv">AI Transformation</span></span>',
+    's3.p': 'Is your business AI-ready?', 's3.cta': 'Take the AI assessment',
     's4.k': 'AI Playbook', 's4.h': '<span class="l"><span class="pv">Tell me how</span></span><span class="l"><span class="go">your business</span> works</span>',
     's4.p': 'And get your personal playbook', 's4.cta': 'Get your AI Playbook',
     's5.k': 'Company Brain', 's5.h': '<span class="l"><span class="pv">AI operating system</span></span><span class="l">for your <span class="go">business</span></span>',
@@ -1709,13 +1723,9 @@
   /* холст: размеры и перевод экранных координат в координаты холста */
   function CV() { return window.__cv || { m: false, W: root.clientWidth, H: window.innerHeight, k: 1, x: 0, y: 0 }; }
   function SW() { return CV().W; } function SH() { return CV().H; }
-  function placeLang() {
-    var nav = $('.hdr .nav'), lg = $('.hdr .lang'), cta = $('.hdr .cta');
-    if (!nav || !lg || !cta) return;
-    /* компьютер — посередине между меню и кнопкой; телефон (меню скрыто) — посередине между логотипом и кнопкой меню (она теперь
-       перед кнопкой диагностики) */
-    var bg = $('.hdr .burger'), a = rr(getComputedStyle(nav).display === 'none' ? $('.hdr .logo') : nav), b = rr(bg && getComputedStyle(bg).display !== 'none' ? bg : cta); lg.classList.add('mid'); lg.style.left = ((a.left + a.width + b.left) / 2).toFixed(1) + 'px';
-  }
+  /* язык — в ряду с кнопкой (список), двигать его не нужно; функция оставлена для прежних вызовов */
+  function placeLang() {}
+
   function rr(el) { var r = el.getBoundingClientRect(), c = CV(); return { left: (r.left - c.x) / c.k, top: (r.top - c.y) / c.k, width: r.width / c.k, height: r.height / c.k }; }
   var slides = $$('.slide'), ORDER = slides.map(function (s) { return s.id; });
   var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, emp: 5, period: 'month', pkg: 'platform', mwOpen: false, cxOpen: false, lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
@@ -2360,7 +2370,8 @@
     $$('[data-i18n]').forEach(function (el) { var v = t(el.getAttribute('data-i18n')); if (v != null && el.innerHTML !== v) el.innerHTML = v; });
     $$('[data-i18n-ph]').forEach(function (el) { var k = el.getAttribute('data-i18n-ph'); el.setAttribute('placeholder', lang === PAGE.base ? BASE_PH[k] : (DICT[k] || BASE_PH[k])); });
     $$('[data-href-ru]').forEach(function (el) { el.setAttribute('href', el.getAttribute(lang === 'en' ? 'data-href-en' : 'data-href-ru')); });
-    $$('.lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
+    $$('.lang-m button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
+    if ($('#lang-v')) $('#lang-v').textContent = lang.toUpperCase();
     document.title = UI[lang].title; sset('ait_lang', lang); if (!init) syncUrl();
     $$('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); el.setAttribute('aria-label', ARIA[lang][k]); });
     renderCalc(); if ($('#radar')) buildRadar(); if ($('#flow')) buildFlow(); if ($('#orbit')) buildOrbit(); showPick(); cxLang();
@@ -2382,7 +2393,14 @@
     /* плашка и субтитры — под серединой лица: ролик сдвинут влево на 16% и шире кадра на 16% (html.head-big .head video) */
     root.style.setProperty('--hx', (G.hw * 0.42).toFixed(1) + 'px');
     if (state.pos) { var vw = SW(), vh = SH();
-      G.bx = clamp(state.pos.fx * (vw - G.bs), 0, vw - G.bs); G.by = clamp(state.pos.fy * (vh - G.bs), 0, vh - G.bs); }
+      G.bx = clamp(state.pos.fx * (vw - G.bs), 0, vw - G.bs); G.by = clamp(state.pos.fy * (vh - G.bs), 0, vh - G.bs); offMw(); }
+  }
+  /* владелец 02.12: «снизу справа кружок, его можно перетащить без сообщения, сообщения всегда там внизу справа» — конверт стоит на месте,
+     а кружок, если его опустили на конверт, останавливается над ним */
+  function offMw() {
+    var b = $('#mw-l'); if (!b || !b.getBoundingClientRect().height) return;
+    var e = rr(b), gap = 10;
+    if (G.bx + G.bs > e.left - gap && G.bx < e.left + e.width + gap && G.by + G.bs > e.top - gap) G.by = Math.max(0, e.top - gap - G.bs);
   }
   var STOPS = { right: [[0, 1], [74, 1], [83, 0.62], [90, 0.26], [97, 0], [100, 0]],
     bottom: [[0, 1], [45, 1], [55, 0.97], [61, 0.9], [66, 0.83], [70, 0.75], [73, 0.67], [76, 0.6], [79, 0.51], [82, 0.42], [85, 0.31], [88, 0.22], [91, 0.14], [94, 0.08], [97, 0.03], [100, 0]] };
@@ -2647,7 +2665,7 @@
     if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
     drag.moved = true; head.classList.add('dragging');
     var vw = SW(), vh = SH();
-    G.bx = clamp(drag.bx + dx, 0, vw - G.bs); G.by = clamp(drag.by + dy, 0, vh - G.bs);
+    G.bx = clamp(drag.bx + dx, 0, vw - G.bs); G.by = clamp(drag.by + dy, 0, vh - G.bs); offMw();
     state.pos = { fx: G.bx / Math.max(1, vw - G.bs), fy: G.by / Math.max(1, vh - G.bs) };
     paint(rectOf('bubble')); placeAux();
   });
@@ -2972,6 +2990,17 @@
     return new Promise(function (res, rej) { var left = jobs.length, ok = false;
       jobs.forEach(function (j) { j.then(function () { ok = true; }, function () {}).then(function () { if (--left === 0) { if (ok) res(); else rej(new Error('not sent')); } }); }); });
   }
+  /* список языков: открыть / закрыть; клик мимо и Esc — закрыть */
+  function langMenu(on) {
+    var b = $('#lang-b'), m = $('#lang-m'); if (!b || !m) return;
+    if (on == null) on = m.hidden;
+    m.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  if ($('#lang-b')) {
+    $('#lang-b').addEventListener('click', function (e) { e.stopPropagation(); langMenu(); });
+    document.addEventListener('pointerdown', function (e) { if (!e.target.closest || !e.target.closest('#lang')) langMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') langMenu(false); });
+  }
   var openMsg = function () {};
   (function () {
     var mw = $('#mw'); if (!mw) return;
@@ -3197,7 +3226,7 @@
     var el = e.target.closest('[data-go],[data-lang],[data-lead],[data-lead-close],[data-close-menu],[data-todo]');
     if (!el) return;
     if (el.hasAttribute('data-go')) { e.preventDefault(); closeMenu(); go(ORDER.indexOf(el.getAttribute('data-go'))); }
-    else if (el.hasAttribute('data-lang')) setLang(el.getAttribute('data-lang'));
+    else if (el.hasAttribute('data-lang')) { setLang(el.getAttribute('data-lang')); langMenu(false); }
     else if (el.hasAttribute('data-lead')) openLead(el.getAttribute('data-lead'), el.getAttribute('data-lead-kind') || 'base');
     else if (el.hasAttribute('data-lead-close')) closeLead();
     else if (el.hasAttribute('data-close-menu')) closeMenu();

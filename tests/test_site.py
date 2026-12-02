@@ -334,9 +334,11 @@ def test_canvas_matches_neuronium_sizes():
     (1920 → 1,15; 2560 → 1,35), не в полтора раза; меню в рамке 40 px, пункты 14 px, кнопка шапки 40 px."""
     html = _html()
     assert "var s = Math.min(1.35, Math.max(1, 1 + (w - 1440) / 3200));" in html
-    # владелец 02.12: «как в Нейронии — объекты не меняются, только пропорционально меньше»: уже 1440 — та же раскладка, ужатая целиком
-    assert "W = Math.round(Math.max(1440, w / s)); k = w / W; H = Math.round(h / k);" in html
-    assert "m = w / h < 0.9 || (w / h <= 1 && w < 900)" in html, "небольшое почти квадратное окно — одна колонка"
+    # владелец 02.12: «как в Нейронии — объекты не меняются, только пропорционально меньше» — но «всё мелко, ничего не видно»:
+    # компьютер ужимается не мельче 0,8, уже — мобильная версия в натуральную величину (FR-SITE176 ред. 2)
+    assert "W = Math.round(Math.max(1440, w / s)); k = w / W;" in html
+    assert "if (k < 0.8) { k = 0.8; W = Math.round(w / k); }" in html
+    assert "m = h >= 500 && (w / h < 0.9 || w < 944)" in html, "портретное или узкое окно — мобильная версия"
     assert "transform: translate(-50%, -50%); height: 40px;" in html and ".nav a { font-size: 14px;" in html
     assert ".cta { height: clamp(2.2rem, 9cqw, 40px);" in html
     for w, k in ((1440, 1), (1920, 1.15), (2560, 1.35), (3440, 1.35), (1280, 1)):
@@ -528,7 +530,7 @@ def test_faq_topics_on_the_left_questions_on_the_right():
     assert ".faq .tabs button[aria-selected=\"true\"] { background: rgba(255,255,255,0.1); box-shadow: none; }" in html
     assert ".qa summary > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }" in html
     assert ".faq .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%;" in html
-    faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene" id="start"')]
+    faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene scene-r" id="start"')]
     assert re.findall(r'data-tab="(\w)"', faq) == list("gmsot")
     assert re.findall(r'data-i18n="ft\.\w">([^<]+)<', faq) == ["Общее", "Диагностика", "Плейбук", "ОС", "Консалтинг"]
     assert """'ft.g': "General", 'ft.m': "Assessment", 'ft.s': "Playbook", 'ft.o': "OS", 'ft.t': "Consulting",""" in html
@@ -641,10 +643,12 @@ def test_maturity_starts_with_where_to_begin_and_a_continuous_bar():
     точки); шкала уровней — без белого кружка: светящиеся отрезки заливаются по времени непрерывно, как лента прогресса внизу."""
     html = _html()
     mat = html[html.index('id="maturity"'):html.index('id="strategy"')]
-    assert 'С чего <span class="go">начать</span></span><span class="l">внедрять <span class="pv">ИИ</span>?</span>' in mat
-    # владелец 02.12: «"35 questions on" убери — только в одну строку оставь»
-    assert '<p class="lede one st d1" data-i18n="s3.p">Готов ли ваш бизнес к ИИ-трансформации?</p>' in mat and "35 вопросов о том" not in mat
-    assert "'s3.p': 'Is your business ready for AI transformation?'" in html and "'s3.p': '35 questions on" not in html
+    # владелец 02.12 (вечер): «"Where to start AI Transformation" — не вопрос», «business is AI-ready», «free убери с того блока»
+    assert 'С чего <span class="go">начать</span></span><span class="l"><span class="pv">ИИ-трансформацию</span></span></h2>' in mat
+    assert """'s3.h': '<span class="l">Where to <span class="go">start</span></span><span class="l"><span class="pv">AI Transformation</span></span>'""" in html
+    assert '<p class="lede one st d1" data-i18n="s3.p">Готов ли ваш бизнес к ИИ?</p>' in mat and "35 вопросов о том" not in mat
+    assert "'s3.p': 'Is your business AI-ready?'" in html and "'s3.p': '35 questions on" not in html
+    assert '<span data-i18n="s3.k">ИИ-диагностика</span>' in mat and "'s3.k': 'AI assessment'," in html and "бесплатно" not in mat
     assert "как работает компания" not in mat
     assert '<b></b><i></i></div>' not in mat and ".lvbar i {" not in html and "@keyframes lvm" not in html
     assert ".slide.on .lvbar span::after { animation: lvFill 2s linear forwards; animation-delay: calc(var(--k) * 2s); }" in html
@@ -769,7 +773,8 @@ def test_header_sound_icon_and_no_about_links():
     html = _html()
     hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
     assert hdr.index('class="lang"') < hdr.index('id="burger"') < hdr.index('class="btn cta"'), "меню — перед кнопкой диагностики"
-    assert "b = rr(bg && getComputedStyle(bg).display !== 'none' ? bg : cta);" in html, "EN | RU — посередине между логотипом и меню"
+    # владелец 02.12 (вечер): «выбор языка рядом с кнопкой — из списка» — язык в ряду с кнопками, его больше не двигают в середину
+    assert "function placeLang() {}" in html and ".hdr .lang.mid" not in html, "язык — список рядом с кнопкой"
     snd = html[html.index("  .snd { position: relative;"):html.index("  .speaker .role {")]
     assert "border: 0; background: none;" in snd and "border-radius" not in snd and "sndPulse" not in html, "звук — просто значок"
     deck = html[html.index('<main class="deck" id="deck">'):html.index('</main>')]
@@ -831,3 +836,29 @@ def test_menu_and_scale_like_neuronium():
     assert '<p class="hero-sub one st d1" data-i18n="s10.p">Бесплатная ИИ-диагностика: 30 минут, без звонков</p>' in html
     assert "'s10.p': 'Free AI assessment: 30 minutes, no calls'" in html
     assert "function fitOne() {" in html and ".one { white-space: nowrap;" in html and ".split > * { min-width: 0; }" in html
+
+
+def test_adaptive_canvas_bubble_face_and_language_list():
+    """FR-SITE176 ред. 2, FR-SITE178. Владелец 02.12 (вечер): «мобильная вёрстка растягивается», «всё мелко, ничего не видно — надо
+    нормально адаптивно»: мобильная версия — в натуральную величину (холст = ширина окна 360…600, шире — колонка 600 по центру), без
+    растяжения; компьютерная — не мельче 0,8 и не уже 1180. «Снизу справа кружок, его можно перетащить без сообщения, сообщения всегда
+    там внизу справа»: конверт не двигается, кружок над ним останавливается. «Справа лицо на вебе на главной и в конце». «Выбор языка
+    рядом с кнопкой — из списка, минималистично, EN / RU без флагов»."""
+    html = _html()
+    assert "W = Math.max(360, Math.min(600, w)); k = Math.min(1, w / 360); H = Math.round(h / k);" in html
+    assert "if (W < 1180) { W = 1180; k = w / W; H = Math.round(h / k); }" in html
+    assert "var x = Math.max(0, (w - W * k) / 2)" in html
+    # кружок и конверт
+    assert "function offMw() {" in html and "G.by = clamp(drag.by + dy, 0, vh - G.bs); offMw();" in html
+    # лицо справа — первый экран и финал
+    assert '<section class="slide scene scene-r" id="hero" data-head="big" data-side="right"' in html
+    assert '<section class="slide scene scene-r" id="start" data-head="big" data-side="right"' in html
+    assert "html.side-r #seal { left: calc(100cqw - min(60cqw, 95cqh) * 0.655 - var(--sz)); }" in html
+    # язык — список рядом с кнопкой, без флагов
+    hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
+    assert '<button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language">' in hdr
+    assert '<div class="lang-m" id="lang-m" hidden><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></div>' in hdr
+    assert hdr.index('id="lang-b"') < hdr.index('class="btn cta"'), "язык — рядом с кнопкой"
+    assert "🇷🇺" not in hdr and "🇬🇧" not in hdr and "flag" not in hdr
+    assert "function langMenu(on) {" in html and "if ($('#lang-v')) $('#lang-v').textContent = lang.toUpperCase();" in html
+    assert ".one, .lede.one { max-width: 100%; }" in html, "строка «в одну строку» не шире своей колонки"
