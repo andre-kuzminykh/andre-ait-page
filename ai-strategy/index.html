@@ -1294,7 +1294,7 @@
              «шаг …… что даёт» (ИИ-зрелость — бесплатно, AS-IS, TO-BE, плейбук), кнопка, под ней «первый процесс — бесплатно» и Нейроний
              ссылкой («и там можно открыть, как в Claude и Codex»). Без плашек функций и без «100 сотрудников» («щас прайсинг нейрослоп»).
              Сетка 03.12 (вечер): цена со скидкой 10 % (прежняя — зачёркнута), ИИ-навыков по ступени — первой строкой чека, слева на ползунке —
-             «Бесплатно» (1 сотрудник, до 10 ИИ-навыков) -->
+             «Бесплатно» — только первый процесс (владелец 03.12: «бесплатно только первый процесс») -->
         <article class="pb-card" data-pkg="strategy">
           <div class="pb-top"><p class="pb-name" data-i18n="pb.n">AI Playbook</p><p class="pb-lock"><i class="fa-solid fa-lock" aria-hidden="true"></i><span data-i18n="pb.lock">Closed AI model</span></p></div>
           <div class="t-pr"><div class="pr-row" id="pb-row"><span class="cur">$</span><span class="num" id="pb-num"></span><span class="pb-sub"><span class="pb-was" id="pb-was"><s id="pb-old"></s> <b class="pb-off">−10%</b></span><span class="per" id="pb-per"></span><span class="pb-tier" id="pb-tier"></span></span></div></div>
@@ -1425,8 +1425,8 @@
   /* Цены (владелец 03.12, вечер — таблица «сотрудников · цена со скидкой 10 % · ИИ-навыков»). ИИ-плейбук — разово по сетке, цена без
      скидки → со скидкой 10 %: 1 — $19 → $17,10; 2–3 — $49 → $44,10; 4–7 — $99 → $89,10; 8–14 — $190 → $171; 15–29 — $390 → $351;
      30–45 — $590 → $531; 46–76 — $990 → $891; 77–115 — $1 490 → $1 341; 116–155 — $1 990 → $1 791; 156–198 — $2 490 → $2 241;
-     199–250 — $2 990 → $2 691; ИИ-навыков — по 10 на сотрудника верхней границы ступени (до 10 … до 2 500); бесплатно — 1 сотрудник и до 10
-     ИИ-навыков (крайнее левое положение ползунка); от 251 — по запросу («полоска на 250 заканчивается, а написать можно сколько угодно —
+     199–250 — $2 990 → $2 691; ИИ-навыков — по 10 на сотрудника верхней границы ступени (до 10 … до 2 500); бесплатно — только первый процесс
+     (крайнее левое положение ползунка; владелец 03.12: «бесплатно только первый процесс»); от 251 — по запросу («полоска на 250 заканчивается, а написать можно сколько угодно —
      показываем нужный тариф»; владелец 01.12: «плейбук — по сетке, разово»). Цен ИИ ОС на сайте нет — ни в ценах, ни
      в FAQ (владелец 02.12, ночь: «цена одна в ценах», «из FAQ тоже убери цены ИИ ОС»): Нейроний — ссылкой. Консультантов на сайте нет
      (владелец 02.12: «убери всё, что касается консультантов»).
@@ -1449,6 +1449,7 @@
   function plural(n, f) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? f[0] : d >= 2 && d <= 4 && (h < 12 || h > 14) ? f[1] : f[2]; }
   var TXT = {
     ru: { free: 'Бесплатно', req: 'По запросу', contact: 'Связаться', once: 'разово', from: 'от', start: 'Начать бесплатно',
+          first: 'первый процесс', skFirst: 'из первого процесса',
           sk: function (n) { return 'до ' + grp(n, 'ru'); },
           /* рамка цен: тариф плейбука по сетке */
           tier: function (t, more) { return more ? MAXN + '+ сотрудников' : t === 1 ? '1 сотрудник' : 'до ' + t + ' сотрудников'; },
@@ -1461,6 +1462,7 @@
           path: { pick: 'ваш выбор', note: function (s, n) { return 'Вы выбрали: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'продолжить' },
           mw: { bad: 'Укажите Telegram (@username) или email' } },
     en: { free: 'Free', req: 'On request', contact: 'Contact us', once: 'one-time', from: 'from', start: 'Start free',
+          first: 'first process', skFirst: 'from the first process',
           sk: function (n) { return 'up to ' + grp(n, 'en'); },
           tier: function (t, more) { return more ? MAXN + '+ employees' : t === 1 ? '1 employee' : 'up to ' + t + ' employees'; },
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
@@ -1503,7 +1505,7 @@
     'fq.q3': "What is TO-BE?", 'fa.q3': "Your target business, redesigned for AI: which operations AI agents take over, and where people review and decide.",
     'fq.q4': "What is the AI Playbook?", 'fa.q4': "Instructions to build the AI agents for your TO-BE processes. Drop the playbook into Claude or Codex — the agent is ready. It also opens in Neuronium.",
     'fq.q5': "What do I end up with?", 'fa.q5': "A ready plan: AS-IS and TO-BE processes, a playbook for every AI agent and a step-by-step rollout order.",
-    'fq.q6': "How much does it cost?", 'fa.q6': "The assessment is free. The playbook is a one-time payment by headcount, now 10% off: 1 — $17.10, 2–3 — $44.10, 4–7 — $89.10, 8–14 — $171, 15–29 — $351, 30–45 — $531, 46–76 — $891, 77–115 — $1,341, 116–155 — $1,791, 156–198 — $2,241, 199–250 — $2,691; over 250 — on request. Up to 10 AI skills per employee. Free — 1 employee and up to 10 AI skills.",
+    'fq.q6': "How much does it cost?", 'fa.q6': "The assessment is free. The playbook is a one-time payment by headcount, now 10% off: 1 — $17.10, 2–3 — $44.10, 4–7 — $89.10, 8–14 — $171, 15–29 — $351, 30–45 — $531, 46–76 — $891, 77–115 — $1,341, 116–155 — $1,791, 156–198 — $2,241, 199–250 — $2,691; over 250 — on request. Up to 10 AI skills per employee. Free — the first process only.",
     'fq.q7': "How long does it take?", 'fa.q7': "The assessment takes 30 minutes, the playbook from a few days to two weeks, depending on the number of processes.",
     'fq.q8': "Can we do it all ourselves?", 'fa.q8': "Yes. Every step is built for you to take it yourself: the assessment, the interview, AS-IS and TO-BE — and you build the agents from the playbook in Claude, Codex or Neuronium.",
     'fq.q9': "Is it secure?", 'fa.q9': "The playbook is built on a closed AI model: your company data doesn’t go to public models and stays yours. AI agents get access only to the systems they need and follow the rules you approve.",
@@ -2513,7 +2515,7 @@
     var P = TXT[L], more = n >= MAXN, free = state.free && !more, quiet = calcLang !== L, pos = free ? 0 : nToPos(n);
     calcLang = L;
     rg.value = String(pos); rg.style.setProperty('--fill', (pos / 10).toFixed(2) + '%');
-    rg.setAttribute('aria-valuetext', (free ? P.free + ', ' : '') + P.emp(n, more));
+    rg.setAttribute('aria-valuetext', free ? P.free + ', ' + P.first : P.emp(n, more));
     var inp = $('#emp-in'); if (document.activeElement !== inp) inp.value = more ? MAXN + '+' : String(n);
     /* крупно: доллары — разряды узким промежутком, копейки — мельче (.ct) */
     function big(c) { var m = money(c, L).slice(1), k = m.search(/[.,]\d\d$/); return k < 0 ? thin(m) : thin(m.slice(0, k)) + '<span class="ct">' + m.slice(k) + '</span>'; }
@@ -2525,8 +2527,9 @@
     roll($('#pb-num'), free ? P.free : S ? big(pbDeal(S)) : P.req, quiet);
     $('#pb-old').textContent = S ? money(S * 100, L) : '';
     $('#pb-per').textContent = S && !free ? P.once : '';
-    $('#pb-tier').textContent = free ? P.tier(1, false) : P.tier(tierTop, more);
-    $('#pb-skills').textContent = more ? P.req : P.sk((free ? 1 : tierTop) * PB_SKILLS);
+    /* бесплатно — только первый процесс (владелец 03.12) */
+    $('#pb-tier').textContent = free ? P.first : P.tier(tierTop, more);
+    $('#pb-skills').textContent = free ? P.skFirst : more ? P.req : P.sk(tierTop * PB_SKILLS);
     var go = $('#pb-go'), gs = $('[data-i18n]', go); gs.innerHTML = free ? P.start : S ? t(gs.getAttribute('data-i18n')) : P.contact;
     go.setAttribute('href', S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource('strategy')));
     if (S) go.removeAttribute('aria-haspopup'); else go.setAttribute('aria-haspopup', 'dialog');

@@ -453,8 +453,11 @@ def test_ai_os_tiers():
     assert "function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }" in js
     assert "function pbDeal(d) { return Math.round(d * (100 - PB_OFF)); }" in js
     assert "var S = more ? null : pbPrice(n), tierTop = 0, i;" in js
-    assert "$('#pb-tier').textContent = free ? P.tier(1, false) : P.tier(tierTop, more);" in js
-    assert "$('#pb-skills').textContent = more ? P.req : P.sk((free ? 1 : tierTop) * PB_SKILLS);" in js
+    # бесплатно — только первый процесс (владелец 03.12: «бесплатно только первый процесс»)
+    assert "$('#pb-tier').textContent = free ? P.first : P.tier(tierTop, more);" in js
+    assert "$('#pb-skills').textContent = free ? P.skFirst : more ? P.req : P.sk(tierTop * PB_SKILLS);" in js
+    assert "first: 'первый процесс', skFirst: 'из первого процесса'," in js and "first: 'first process', skFirst: 'from the first process'," in js
+    assert "rg.setAttribute('aria-valuetext', free ? P.free + ', ' + P.first : P.emp(n, more));" in js
     # прежняя цена зачёркнута, цена — со скидкой; копейки — мельче
     assert "roll($('#pb-num'), free ? P.free : S ? big(pbDeal(S)) : P.req, quiet);" in js
     assert "$('#pb-old').textContent = S ? money(S * 100, L) : '';" in js
@@ -621,7 +624,8 @@ def test_faq_is_one_list_of_questions():
     assert "Can we do it all ourselves?" in html and "онсультант" not in faq
     # сетка 03.12 (вечер): со скидкой 10 %, ИИ-навыков на сотрудника, бесплатно — 1 сотрудник
     assert "сейчас со скидкой 10 %: 1 — $17,10, 2–3 — $44,10, 4–7 — $89,10, 8–14 — $171" in faq and "199–250 — $2\xa0691" in faq
-    assert "На каждого сотрудника — до 10 ИИ-навыков. Бесплатно — 1 сотрудник и до 10 ИИ-навыков." in faq
+    assert "На каждого сотрудника — до 10 ИИ-навыков. Бесплатно — только первый процесс." in faq
+    assert "Up to 10 AI skills per employee. Free — the first process only." in html and "1 сотрудник и до 10" not in html
     assert "now 10% off: 1 — $17.10, 2–3 — $44.10" in html and "199–250 — $2,691; over 250 — on request." in html
     assert "$19, 2–5 — $59" not in html and "$2 490" not in faq
     for q in [q for _, q in qs] + [q for _, q in en]:
