@@ -164,9 +164,10 @@ def test_phone_titles_and_animations_are_centred():
     пара «заголовок + анимация» — ровно по середине экрана под шапкой
     («тут не по середине, а к верху» — потолок по кружку снят)."""
     html = _html()
-    css = re.search(r"@container stage \(max-width:1023px\) \{\n    \.split > :first-child, \.pr-h > div:first-child, \.faq > \.st \{ text-align: center; \}(.*?)\n  \}", html, re.S)
+    # FAQ с 03.12 — тоже пара «заголовок слева, вопросы справа» (.split): на телефоне его заголовок центрует общее правило .split
+    css = re.search(r"@container stage \(max-width:1023px\) \{\n    \.split > :first-child, \.pr-h > div:first-child \{ text-align: center; \}(.*?)\n  \}", html, re.S)
     assert css, "правило центровки заголовков на телефоне"
-    assert ".split .kicker, .split .actions, .pr-h .kicker, .faq .kicker { justify-content: center; }" in css.group(1)
+    assert ".split .kicker, .split .actions, .pr-h .kicker { justify-content: center; }" in css.group(1)
     assert "bub = $('#bubble-probe'), bt = (bub ? rr(bub).top : lim) - 12" in html
     assert "sh = Math.floor((lim - t0 - bh) / 2)" in html, "ровно по середине экрана под шапкой"
     assert "bt - t0 - bh" not in html, "потолок «не ниже кружка» прижимал высокие рисунки к верху"
@@ -514,24 +515,37 @@ def test_price_fit_has_no_transitions_to_wait_for():
 
 
 def test_faq_is_one_list_of_questions():
-    """FR-SITE159 (ред. 02.12, FR-SITE171 ред. 02.12 ночь). Владелец 02.12: «FAQ не посередине — плохо», «вопросы не могут быть в две
-    строки»; ночь: «в FAQ убери остальные плашки» — тем нет: под заголовком «От диагностики до ИИ-плейбука» один список вопросов по центру,
-    вопросов про ИИ ОС нет; вопросы — в одну строку; открыт один ответ за раз."""
+    """FR-SITE159 (ред. 02.12, FR-SITE171 ред. 03.12). Владелец 02.12: «вопросы не могут быть в две строки», «в FAQ убери остальные
+    плашки» — тем нет, один список вопросов; 03.12: «FAQ тоже слева и справа как везде и чтобы все вопросы было отвечено по шагам всем от
+    матюрити до готового плана» — на компьютере заголовок «От ИИ-зрелости до готового плана» слева, вопросы справа (пара .split, как
+    кейсы и цены); вопросы по шагам: ИИ-зрелость → AS-IS → TO-BE → плейбук → готовый план, потом цена, сроки, «сам ли», безопасность
+    (закрытая ИИ-модель); вопросы — в одну строку; открыт один ответ за раз."""
     html = _html()
-    assert ".frame > .inner.faq { max-width: 46rem; margin-left: auto; margin-right: auto; }" in html
+    assert '<div class="frame"><div class="inner split faq-split">' in html
+    assert "@container stage (min-width:1024px) { .faq-split > .fq-r { justify-self: start; width: min(100%, 36rem); } }" in html
+    assert ".frame > .inner.faq {" not in html, "одной колонки по центру больше нет"
     assert ".qa summary > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }" in html
     faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene scene-r" id="start"')]
+    assert faq.index('class="fq-l st"') < faq.index('class="fq-r st d1"'), "заголовок слева, вопросы справа"
     assert "data-tab" not in html and ".faq .tabs" not in html and "'ft." not in html and 'class="tabs' not in faq
-    assert '<span class="l">От <span class="pv">диагностики</span></span><span class="l">до <span class="go">ИИ-плейбука</span></span>' in faq
-    qs = re.findall(r'data-i18n="fq\.(\w\d)">([^<]+)<', faq)
-    assert [q for q, _ in qs] == ["g1", "g2", "s1", "s2", "s3", "g4", "g7", "g6"], qs
-    assert [q for _, q in qs] == ["Что такое ИИ-трансформация?", "С чего начать?", "Что входит в ИИ-плейбук?", "Как строится плейбук?",
-                                  "Сколько стоит плейбук?", "Сколько это длится?", "Можно ли всё сделать самому?", "Это безопасно?"]
-    assert faq.count("<details") == 8 and "'fq.o" not in html and "'fa.o" not in html
+    assert '<span class="l">От <span class="pv">ИИ-зрелости</span></span><span class="l">до <span class="go">готового плана</span></span>' in faq
+    assert """'s9.h': '<span class="l">From <span class="pv">AI maturity</span></span><span class="l">to <span class="go">a ready plan</span></span>'""" in html
+    qs = re.findall(r'data-i18n="fq\.(q\d)">([^<]+)<', faq)
+    assert [q for q, _ in qs] == ["q%d" % i for i in range(1, 10)], qs
+    assert [q for _, q in qs] == ["С чего начать?", "Что такое AS-IS?", "Что такое TO-BE?", "Что такое ИИ-плейбук?", "Что я получу в итоге?",
+                                  "Сколько это стоит?", "Сколько это длится?", "Можно ли всё сделать самому?", "Это безопасно?"]
+    assert faq.count("<details") == 9 and "'fq.g1'" not in html and "'fq.s1'" not in html
+    en = re.findall(r"'fq\.(q\d)': \"([^\"]+)\"", html)
+    assert [q for q, _ in en] == ["q%d" % i for i in range(1, 10)] and all(("'fa.%s': \"" % q) in html for q, _ in en)
+    # по шагам: зрелость — бесплатно, AS-IS — систематизация, TO-BE — под ИИ, плейбук — в Claude или Codex (и в Нейронии), итог — план
+    assert "бесплатной ИИ-диагностики" in faq and "Систематизация бизнеса." in faq and "Целевой бизнес, перестроенный под ИИ" in faq
+    assert "Закиньте плейбук в Claude или Codex — и агент готов. Открыть его можно и в Нейронии." in faq
+    assert "Готовый план: процессы AS-IS и TO-BE, плейбук на каждого ИИ-агента и порядок внедрения по шагам." in faq
+    assert "закрытой ИИ-модели" in faq and "closed AI model" in html
     assert "ИИ ОС" not in re.sub(r"<!--.*?-->", " ", faq, flags=re.S) and "How much is AI OS?" not in html and "$1 330" not in faq
     assert "Can we do it all ourselves?" in html and "онсультант" not in faq
-    assert "1 — $19, 2–5 — $59" in faq and "199–250 — $2 490" in faq
-    for q in [q for _, q in qs] + re.findall(r"'fq\.\w\d': \"([^\"]+)\"", html):
+    assert "1 — $19, 2–5 — $59" in faq and "199–250 — $2 490" in faq and "Первый процесс — бесплатно." in faq
+    for q in [q for _, q in qs] + [q for _, q in en]:
         assert len(q) <= 34, q
     assert ("$$('.qa').forEach(function (qa) { qa.addEventListener('toggle', function (e) { var d = e.target; if (!d.open) return; "
             "$$('details', qa).forEach(function (o) { if (o !== d) o.open = false; }); }, true); });") in html, "открыт один ответ"
@@ -545,12 +559,32 @@ def test_final_slide_without_path_block():
     последнего блока «Путь» нет («последний блок убери»), политика и условия (FR-SITE96) — на финале."""
     html = _html()
     start = html[html.index('id="start"'):html.index('<!-- page:deck:end -->')]
-    assert "Масштабируйте</span> бизнес" in start and "без роста <span class=\"pv\">штата</span>" in start
+    # владелец 03.12: «Scale your business (скейл белые, остальное оранж,) your headcount — фиолетов»
+    assert 'data-i18n="s10.l1">Масштабируйте <span class="go">бизнес</span></span>' in start and "без роста <span class=\"pv\">штата</span>" in start
+    assert "'s10.l1': 'Scale <span class=\"go\">your business</span>', 's10.l2': 'not <span class=\"pv\">your headcount</span>'" in html
     assert 'data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span>' in start
     assert "'s10.cta': 'Start <span class=\"pv\">AI transformation</span>'" in html
     assert 'id="path"' not in html and 'id="pth"' not in html
     assert 'href="/privacy/ru/"' in start and 'href="/terms/ru/"' in start and 'class="legal st-legal"' in start
     assert "Антрополит" not in html
+
+
+def test_final_slide_social_icons():
+    """FR-SITE181 (владелец 03.12): «соцсети внизу на последнем слайде поставь только иконки: на русском: ютуб, инст, тикток, телеграм,
+    линкдин и почта; англ: ютуб, инст, тикток, х, линкдин и почта — значки однотонные». Строка значков — над копирайтом финала, без
+    подписей; Telegram — только по-русски, X — только по-английски, на том же месте; почта — последней; цвет один, без брендовых цветов."""
+    html = _html()
+    start = html[html.index('id="start"'):html.index('<!-- page:deck:end -->')]
+    soc = start[start.index('<div class="soc"'):start.index('</div>', start.index('<div class="soc"'))]
+    labels = re.findall(r'aria-label="([^"]+)"', soc)
+    assert labels == ["Соцсети", "YouTube", "Instagram", "TikTok", "Telegram", "X", "LinkedIn", "admin@andre.technology"], labels
+    assert 'aria-label="Telegram" data-only="ru"' in soc and 'aria-label="X" data-only="en"' in soc
+    assert 'href="mailto:admin@andre.technology"' in soc and "fa-envelope" in soc
+    assert 'data-href-en="https://www.youtube.com/@andre.dataist"' in soc and 'data-href-ru="https://www.youtube.com/@andre_dataist"' in soc
+    assert soc.count("<span") == 0, "только значки, без подписей"
+    assert start.index('<div class="soc"') < start.index("2026 &copy;"), "значки — над копирайтом"
+    css = html[html.index("  .soc { "):html.index("  .soc a:focus-visible")]
+    assert "color: rgba(255,255,255,0.58)" in css and "linear-gradient" not in css and "#8854F3" not in css and "#F97316" not in css
 
 
 def test_cases_search_by_task_or_website():
@@ -671,10 +705,12 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
     появляется новый навык в зависимости от процентов»."""
     html = _html()
     sec = html[html.index('<section class="slide" id="strategy"'):html.index('<section class="slide" id="cases"')]
-    assert '<span class="l"><span class="pv">Расскажите, как</span></span><span class="l">работает <span class="go">ваш бизнес</span></span></h2>' in sec
-    assert """'s4.h': '<span class="l"><span class="pv">Tell me how</span></span><span class="l"><span class="go">your business</span> works</span>'""" in html
-    assert 'data-i18n="s4.p">И получите инструкции для сборки ИИ-сотрудников</p>' in sec
-    assert "'s4.p': 'And get instructions to build your AI employees'" in html and "персональный плейбук" not in html
+    # владелец 03.12: «"Tell me how your business works" — how белое»; лид — «закидываешь в Claude или в Codex — и готов будет агент,
+    # коротко, минималистично, как везде»
+    assert '<span class="l"><span class="pv">Расскажите</span>, как</span><span class="l">работает <span class="go">ваш бизнес</span></span></h2>' in sec
+    assert """'s4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">your business</span> works</span>'""" in html
+    assert 'data-i18n="s4.p">Закиньте плейбук в Claude или Codex — и агент готов</p>' in sec
+    assert "'s4.p': 'Drop the playbook into Claude or Codex — the agent is ready'" in html and "персональный плейбук" not in html
     # шаги — меню наверху блока, как меню в шапке (владелец 02.12, ночь: «1. Interview your story, by voice 2. AS-IS … — убери эту
     # хуйню, это всё вверху в меню должно быть!»): пилюля, пункты строкой без номеров, полос и подписей; у идущего — черта цвета пункта
     steps = re.findall(r'<li[^>]*><button type="button" data-k="(\d)"[^>]* style="--ul:(#[0-9A-F]{6})">(.*?)<i class="pbx-tr" aria-hidden="true"></i></button></li>', sec)
@@ -742,15 +778,18 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
 def test_automation_replaces_implementation():
     """FR-SITE180 (заменяет FR-SITE168). Владелец 02.12 (вечер): «убери всё, что касается консультантов, и блок этот». Слайда консалтинга
     нет, пункта меню «Консалтинг» нет, в ценах нет допа «ИИ-консультанты», в FAQ нет темы «Консалтинг» и ответов про консультанта,
-    вопроса-подсказки «выбрать консультанта» нет, у плашки ведущего роль — «ИИ-ассистент»."""
+    вопроса-подсказки «выбрать консультанта» нет. Ред. 03.12 (владелец: «Andre AI | AI Consultant»): роль ведущего на плашке —
+    «ИИ-консультант» / «AI Consultant»; кроме плашки, слов о консультантах и консалтинге на странице нет."""
     html = _html()
     assert 'id="automation"' not in html and 'data-ask="automation"' not in html and "nav.automation" not in html
     assert 'id="implementation"' not in html and "awp-chat" not in html and "var AW = " not in html and "runAw" not in html
     low = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
     low = re.sub(r"/\*.*?\*/", " ", low, flags=re.S)
+    role_ru, role_en = '<span class="role" data-i18n="speaker.role">ИИ-консультант</span>', "'speaker.role': 'AI Consultant',"
+    assert role_ru in html and role_en in html and 'speaker.role">ИИ-ассистент' not in html and "'speaker.role': 'AI assistant'" not in html
+    low = low.replace(role_ru, " ").replace(role_en, " ")
     for gone in ("ИИ-консультант", "AI consultant", "AI Consultant", "Консалтинг", "Consulting", "консультанта", "Ask AI Consultant"):
         assert gone not in low, gone
-    assert '<span class="role" data-i18n="speaker.role">ИИ-ассистент</span>' in html and "'speaker.role': 'AI assistant'," in html
     assert "automation: ['" not in html, "вопроса перед консультантом нет"
     assert "'nav.maturity': 'Assessment', 'nav.strategy': 'Playbook', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ'," in html
 
@@ -775,6 +814,24 @@ def test_case_cards_show_results_not_problems():
     assert "e.target.closest('.mc[data-case]')" in html, "нажатие открывает кейс"
     assert ".mq-row:hover .mq-track { animation-play-state: paused; }" in html
     assert "b.children[1].textContent = c[8]; b.children[2].textContent = c[5];" in html
+
+def test_headline_accents_0312():
+    """FR-SITE182 (владелец 03.12): «Tell me how — how белое», «AI Transformation of Your Company — Your оранж», «"AI solves" —
+    фиолетов», «Scale your business (скейл белые, остальное оранж) your headcount — фиолетов»; лид ИИ-плейбука — «закидываешь в Claude
+    или в Codex — и готов будет агент»."""
+    html = _html()
+    hero = html[html.index('<section class="slide'):html.index("</h1>")]
+    assert '<span class="l" data-i18n="hero.l2"><span class="go">вашей компании</span></span>' in hero
+    assert "'hero.l2': 'of <span class=\"go\">Your Company</span>'" in html
+    assert '<span class="l"><span class="pv">Расскажите</span>, как</span><span class="l">работает <span class="go">ваш бизнес</span></span>' in html
+    assert """'s4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">your business</span> works</span>'""" in html
+    assert '<span class="l">Найдите <span class="go">свою задачу</span></span><span class="l">и как её <span class="pv">решает ИИ</span></span></h2>' in html
+    assert """'s7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI solves</span> it</span>'""" in html
+    assert 'data-i18n="s10.l1">Масштабируйте <span class="go">бизнес</span></span>' in html
+    assert "'s10.l1': 'Scale <span class=\"go\">your business</span>', 's10.l2': 'not <span class=\"pv\">your headcount</span>'" in html
+    assert 'data-i18n="s4.p">Закиньте плейбук в Claude или Codex — и агент готов</p>' in html
+    assert "'s4.p': 'Drop the playbook into Claude or Codex — the agent is ready'" in html
+
 
 def test_phone_bubble_steps_aside_on_dense_slides():
     """FR-SITE173. Телефон: на плотных экранах (ИИ-плейбук, автоматизация, кейсы) кружок с видео меньше и вверху справа под шапкой —
@@ -842,8 +899,9 @@ def test_hero_title_is_your_company():
     """FR-SITE165 (владелец 01.12): «на первом — „ИИ-трансформация вашей компании“» (EN — «AI Transformation of Your Company»)."""
     html = _html()
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
-    assert '<span class="l" data-i18n="hero.l2">вашей <span class="go">компании</span></span>' in hero and "бизнеса" not in hero.split("</h1>")[0]
-    assert "'hero.l2': 'of Your <span class=\"go\">Company</span>'" in html
+    # владелец 03.12: «AI Transformation of Your Company — Your оранж»: «Your Company» — оранжевым целиком
+    assert '<span class="l" data-i18n="hero.l2"><span class="go">вашей компании</span></span>' in hero and "бизнеса" not in hero.split("</h1>")[0]
+    assert "'hero.l2': 'of <span class=\"go\">Your Company</span>'" in html
 
 
 def test_menu_and_scale_like_neuronium():

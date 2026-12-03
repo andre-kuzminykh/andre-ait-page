@@ -43,7 +43,7 @@ def test_same_shell_as_the_home_page():
         sp = s[s.index('<div class="speaker">'):]
         sp = sp[:sp.index("</div>")]
         assert sp.index('class="snd"') < sp.index("<b>Andre AI</b>"), rel
-        assert ("AI assistant" if lang == "en" else "ИИ-ассистент") in sp, rel
+        assert ("AI Consultant" if lang == "en" else "ИИ-консультант") in sp, rel
         assert '<div class="mw" id="mw">' in s and '<div class="progress" id="progress"' in s, rel
         assert "window.AIT_PAGE_LANG = \"%s\";" % lang in s and '<html lang="%s">' % lang in s, rel
         assert "tgWebAppData" in s, rel + ": Telegram Mini App (FR-SITE87)"
