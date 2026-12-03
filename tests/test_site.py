@@ -788,7 +788,8 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
     — «как стрелки и рамки операций, по рамкам только всё проходит, стрелки того цвета, что и блок предыдущий»; «пока установка агента —
     появляется новый навык в зависимости от процентов». Владелец 03.12: «робот в плейбук в квадрат не засовывается»; «загрузка как была —
     сделай там до 100 процентов»; «стрелки появляются в процессе, пока блоки операций ставятся»; «мердж плавно трансформируется красиво»;
-    «фиолетово-оранжевые переходы не надо»."""
+    «фиолетово-оранжевые переходы не надо». Владелец 03.12, вечер: «робот в круге, и фиолетово-оранжевая рамка заполняется и становится
+    полностью фиолетовой, красивой, и в том месте, где заполняется, идут уже стрелки — в момент заполнения, в том месте»."""
     html = _html()
     sec = html[html.index('<section class="slide" id="strategy"'):html.index('<section class="slide" id="cases"')]
     # владелец 03.12: «"Tell me how your business works" — how белое»; лид — «закидываешь в Claude или в Codex — и готов будет агент,
@@ -823,26 +824,44 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
     assert ".pbx-ed.h { --ec: #F97316; --eb: rgba(249,115,22,0.5); } .pbx-ed.a { --ec: #a071ff; --eb: rgba(136,84,243,0.6); }" in css
     assert ".pbx-ed::after { content: ''; position: absolute; left: 50%; bottom: -6px;" in css and "border-top: 6px solid var(--ec); }" in css, "стрелка"
     assert "if (i) h += '<i class=\"pbx-ed ' + list[i - 1][1] + '\"" in html, "у стрелки — исполнитель узла, из которого она выходит"
-    # по рамке — штрих SVG по периметру одного цвета (светлый цвет узла); рамка операции ИИ заполняется; установка ИИ-сотрудника — по его
-    # рамке. Владелец 03.12: «фиолетово-оранжевые — давай не делаем переходы все эти» — градиента «фиолетовый → оранжевый» в блоке нет
+    # по рамке — штрих SVG по периметру одного цвета (светлый цвет узла); рамка операции ИИ заполняется. Владелец 03.12: «фиолетово-
+    # оранжевые — давай не делаем переходы все эти» — у узлов и стрелок градиента «фиолетовый → оранжевый» нет; он — только у кольца
+    # установки ИИ-сотрудника (владелец 03.12, вечер)
     assert ".pbx-rn rect { fill: none; stroke: var(--rc, #fff); stroke-width: 1.5; stroke-dasharray: 0 100; }" in css and 'pathLength="100"' in html
     assert 'id="pbx-g"' not in html and "url(#pbx-g)" not in html and "pbx-defs" not in html and "<linearGradient" not in sec and "url(#" not in css
     for a, b in re.findall(r"linear-gradient\(([^,()]+(?:\([^()]*\))?)\s*,\s*([^,()]+(?:\([^()]*\))?)\)", css):
         assert a.strip() == b.strip(), ("в блоке — только одноцветные заливки", a, b)
     assert "@keyframes pbxLap {" in css and "@keyframes pbxFill { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 100 0; } }" in css
-    assert ".pbx-nd.a.done .pbx-rn rect, .pbx-ag.ok .pbx-rn rect { animation: none; stroke-dasharray: 100 0; }" in css
-    assert ".pbx-ag.inst .pbx-rn rect { animation: pbxFill 2.6s linear both; }" in css
-    # граф навыков: узлы-рамки и стрелки цвета ИИ — без градиентных палок; на каждой доле процентов установки — новый навык
-    assert ".pbx-ar { --ec: #a071ff;" in css and ".pbx-sk {" in css and "border: 1.5px solid #8854F3;" in css
-    assert "var at = t0 + dur * (q + 1) / m - 260;" in html, "навык — по процентам установки"
+    assert ".pbx-nd.a.done .pbx-rn rect { animation: none; stroke-dasharray: 100 0; }" in css
+    # ИИ-сотрудник — круг с роботом (владелец 03.12, вечер: «робот в круге»): операции ИИ съезжаются в центр, и из них встаёт круг; на
+    # каждой следующей он вздрагивает; в конце навыки уходят в круг, и он исчезает
+    assert (".pbx-ag { --p: 0deg; position: absolute; left: 50%; top: 50%; width: var(--tw); height: var(--tw); "
+            "margin: calc(var(--tw) / -2) 0 0 calc(var(--tw) / -2);") in css and "padding: 0.6rem; border-radius: 50%;" in css
+    assert "--tw: 132px;" in css and "--tw: 104px;" in css and "--tw: 92px;" in css and "--tw: 108px;" in css and "--aw" not in css and "--ah" not in css
+    assert "<div class=\"pbx-ag\"><i class=\"fa-solid fa-robot\"></i><span class=\"nm\">' + pbxEsc(L.b) + '</span><span class=\"pc\">0%</span></div>'" in html
+    assert "pbxRing(21.25)" not in html and ".pbx-ag.inst" not in css
+    # кольцо установки: «фиолетово-оранжевая рамка заполняется» — по часовой стрелке от верха, фиолетовый в начале, оранжевый у головы
+    # (--p — угол головы), дальше — приглушённая дорожка; «и становится полностью фиолетовой, красивой» — в 100 % фиолетовое кольцо
+    # проявляется поверх (::after). Фиолетово-оранжевый переход в блоке — только этот
+    assert ("background: linear-gradient(#0b0b10, #0b0b10) padding-box, conic-gradient(#8854F3 0deg, #F97316 var(--p), rgba(136,84,243,0.28) 0) "
+            "border-box;") in css and css.count("conic-gradient(") == 1
+    assert ".pbx-ag::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #8854F3; opacity: 0;" in css
+    assert ".pbx-ag.ok::after { opacity: 1; }" in css
+    assert "ag.style.setProperty('--p', deg.toFixed(2) + 'deg'); pc.textContent = Math.floor(f * 100) + '%';" in html
+    assert "pbxR = requestAnimationFrame(tick);" in html and "if (pbxR) cancelAnimationFrame(pbxR); pbxR = 0;" in html, "кадр установки гасится с таймерами"
+    # «в том месте, где заполняется, идут уже стрелки — в момент заполнения»: стрелка — от кольца (не от рамки) по линии центров; угол её
+    # точки на кольце — по часовой стрелке от верха; стрелка встаёт, когда голова кольца проходит этот угол, навык — через 0,16 с
+    assert "x1 = cx + ux * (tw / 2 + 3), y1 = cy + uy * (tw / 2 + 3)" in html
+    assert "ths.push((Math.atan2(vx, -vy) * 180 / Math.PI + 360) % 360);" in html
+    assert "if (ths[q] > deg) return;" in html and "pbxLater(function () { sk.classList.add('on'); }, 160);" in html
+    assert "var at = t0 + dur * (q + 1) / m - 260;" not in html
+    # цвет стрелки — цвет кольца в её точке (у головы оранжевый, дальше к фиолетовому); в 100 % — плавно фиолетовая
+    assert "ars[q].style.color = pbxMix(ths[q] / Math.max(deg, 1e-3));" in html
+    assert ("color: #8854F3; background: currentColor;" in css and "border-left: 6px solid currentColor; }" in css
+            and ".pbx-bot.ok .pbx-ar { transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), color 0.8s ease; }" in css)
+    assert ".pbx-sk {" in css and "border: 1.5px solid #8854F3;" in css
     # загрузка — до 100 %, и «100 %» остаётся: слова «готов» нет (владелец 03.12: «загрузка как была — сделай там до 100 процентов»)
-    assert "pc.textContent = Math.round(q * 100 / 40) + '%';" in html and "PBXT" not in html and "pc.textContent = '100%';" in html
-    # ИИ-сотрудник — квадрат с роботом (владелец 03.12: «робот в плейбук в квадрат не засовывается»): операции ИИ съезжаются в центр, и из
-    # них встаёт квадрат; на каждой следующей он вздрагивает; в конце навыки уходят в квадрат, и он исчезает
-    assert (".pbx-ag { --rc: #a071ff; position: absolute; left: 50%; top: 50%; width: var(--tw); height: var(--tw); "
-            "margin: calc(var(--tw) / -2) 0 0 calc(var(--tw) / -2);") in css
-    assert "--tw: 120px;" in css and "--tw: 96px;" in css and "--tw: 84px;" in css and "--aw" not in css and "--ah" not in css
-    assert "<div class=\"pbx-ag\">' + pbxRing(21.25) + '<i class=\"fa-solid fa-robot\"></i><span class=\"nm\">' + pbxEsc(L.b) + '</span><span class=\"pc\">0%</span></div>'" in html
+    assert "PBXT" not in html and "pc.textContent = '100%';" in html
     assert "{ transform: 'translateY(' + dy.toFixed(1) + 'px) scale(0.42)', opacity: 0 }" in html, "операция ИИ уходит в квадрат"
     assert ".pbx-bot.bye .pbx-sk { opacity: 0; transform: translate(var(--bx), var(--by)) scale(0.4);" in css
     assert "bot.classList.add('bye');" in html and "ag.classList.add('out');" in html

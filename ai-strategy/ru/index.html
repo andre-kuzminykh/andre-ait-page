@@ -855,10 +855,14 @@
      Ред. 03.12 (владелец: «робот в плейбук в квадрат не засовывается», «загрузка — до 100 процентов», «стрелки появляются в процессе, пока
      ставятся блоки операций», «мердж плавно трансформируется красиво», «фиолетово-оранжевые переходы не надо»): ИИ-сотрудник — квадрат с
      роботом, операции ИИ входят в него; установка — до 100 %; стрелка AS-IS — как только встали оба её узла; узлы группы перетекают в узел
-     «как будет»; штрих по рамке — одного цвета (светлый цвет узла), без фиолетово-оранжевого градиента ===== */
+     «как будет»; штрих по рамке — одного цвета (светлый цвет узла), без фиолетово-оранжевого градиента.
+     Ред. 03.12, вечер (владелец: «робот в круге, и фиолетово-оранжевая рамка заполняется и становится полностью фиолетовой, красивой, и в
+     том месте, где заполняется, идут уже стрелки — в момент заполнения, в том месте»): ИИ-сотрудник — круг с роботом; кольцо установки
+     заполняется по часовой стрелке от фиолетового к оранжевому у головы, в 100 % плавно становится фиолетовым; стрелка к навыку выходит из
+     точки кольца ровно тогда, когда заполнение её проходит, и она цвета кольца в этой точке. Фиолетово-оранжевое — только здесь ===== */
   #strategy .split > .vis, .pbx { min-width: 0; }
   .pbx { position: relative; width: min(100%, 32rem); margin: 0 auto; --rh: 40px; --st: 58px; --sh: 330px; --nw: 252px; --pk: 52px;
-    --tw: 120px; --kw: 168px; --kh: 36px; }
+    --tw: 132px; --kw: 168px; --kh: 36px; }
   /* шаги — меню наверху блока, как меню в шапке: пилюля, пункты строкой; идущий — белый, черта снизу цвета пункта заполняется за время
      шага; пройденные — светлые, следующие — серые */
   .pbx-steps { list-style: none; display: flex; align-items: center; gap: 0.1rem; width: max-content; max-width: 100%; height: 40px; margin: 0 auto clamp(0.9rem, 2.6cqh, 1.5rem);
@@ -911,7 +915,7 @@
   .pbx-rn rect { fill: none; stroke: var(--rc, #fff); stroke-width: 1.5; stroke-dasharray: 0 100; }
   .pbx-nd.run .pbx-rn rect { animation: pbxLap 1.1s cubic-bezier(0.45, 0, 0.55, 1) both; }
   .pbx-nd.a.run .pbx-rn rect { animation: pbxFill 1.1s cubic-bezier(0.45, 0, 0.55, 1) both; }
-  .pbx-nd.a.done .pbx-rn rect, .pbx-ag.ok .pbx-rn rect { animation: none; stroke-dasharray: 100 0; }
+  .pbx-nd.a.done .pbx-rn rect { animation: none; stroke-dasharray: 100 0; }
   @keyframes pbxLap { 0% { stroke-dasharray: 0 100; stroke-dashoffset: 0; } 35% { stroke-dasharray: 26 74; } 100% { stroke-dasharray: 0 100; stroke-dashoffset: -100; } }
   @keyframes pbxFill { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 100 0; } }
   .pbx-ed { --ec: rgba(255,255,255,0.55); --eb: rgba(255,255,255,0.22); position: absolute; left: calc(50% - 0.75px); width: 1.5px;
@@ -922,25 +926,31 @@
   .pbx-ed::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -4px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid var(--ec); }
   .pbx-ed.run { background: linear-gradient(var(--ec), var(--ec)) 0 0 / 100% 0% no-repeat, var(--eb); animation: pbxFlow 0.42s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
   @keyframes pbxFlow { to { background-size: 100% 100%; } }
-  /* Playbook (владелец 03.12: «робот в квадрат не засовывается»; «загрузка — до 100 процентов»): ИИ-сотрудник — квадрат с роботом в центре;
-     операции ИИ входят в него по одной (квадрат вздрагивает на каждой); установка — по его рамке 0–100 %, на каждой доле — навык со стрелкой
-     по углам; 100 % держится, потом навыки уходят в квадрат, и он исчезает — ИИ-сотрудник готов, дальше — следующий процесс */
+  /* Playbook (владелец 03.12, вечер: «робот в круге, фиолетово-оранжевая рамка заполняется и становится полностью фиолетовой»): ИИ-сотрудник —
+     круг с роботом в центре; операции ИИ входят в него по одной (круг вздрагивает на каждой); установка — кольцо заполняется по часовой
+     стрелке 0–100 % (--p — угол головы: от фиолетового в начале к оранжевому у головы, дальше — приглушённая дорожка); где голова проходит
+     навык — из этой точки кольца выходит стрелка к нему; в 100 % кольцо плавно становится фиолетовым (::after), стрелки — тоже; потом
+     навыки уходят в круг, и он исчезает — ИИ-сотрудник готов, дальше — следующий процесс */
   .pbx-bot { position: absolute; inset: 0; pointer-events: none; }
-  .pbx-ag { --rc: #a071ff; position: absolute; left: 50%; top: 50%; width: var(--tw); height: var(--tw); margin: calc(var(--tw) / -2) 0 0 calc(var(--tw) / -2);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem; border-radius: 22px;
-    border: 1.5px solid rgba(136,84,243,0.4); background: #0b0b10; text-align: center;
+  .pbx-ag { --p: 0deg; position: absolute; left: 50%; top: 50%; width: var(--tw); height: var(--tw); margin: calc(var(--tw) / -2) 0 0 calc(var(--tw) / -2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem; border-radius: 50%;
+    border: 2px solid transparent; text-align: center;
+    background: linear-gradient(#0b0b10, #0b0b10) padding-box, conic-gradient(#8854F3 0deg, #F97316 var(--p), rgba(136,84,243,0.28) 0) border-box;
     opacity: 0; transform: scale(0.7); transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+  .pbx-ag::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #8854F3; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+  .pbx-ag.ok::after { opacity: 1; }
   .pbx-ag.on { opacity: 1; transform: none; }
   .pbx-ag.out { opacity: 0; transform: scale(0.55); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.65,0,0.35,1); }
   .pbx-ag > i { font-size: 22px; color: #b08cff; }
-  .pbx-ag .nm { max-width: 100%; font: 700 11px/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pbx-ag .nm { max-width: 86%; font: 700 11px/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .pbx-ag .pc { font: 600 11px/1 var(--fm); letter-spacing: 0.04em; color: var(--tx3); font-variant-numeric: tabular-nums; transition: color 0.3s ease; }
   .pbx-ag.ok .pc { color: #fff; }
-  .pbx-ag.inst .pbx-rn rect { animation: pbxFill 2.6s linear both; }
-  .pbx-ar { --ec: #a071ff; position: absolute; left: var(--x); top: var(--y); width: var(--d); height: 1.5px; margin-top: -0.75px; transform-origin: 0 50%;
-    background: rgba(136,84,243,0.6); transform: rotate(var(--a)) scaleX(0); transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+  /* стрелка — от кольца к навыку; цвет (color) — цвет кольца в точке, откуда она выходит: ставит установка, в 100 % — фиолетовый */
+  .pbx-ar { position: absolute; left: var(--x); top: var(--y); width: var(--d); height: 1.5px; margin-top: -0.75px; transform-origin: 0 50%;
+    color: #8854F3; background: currentColor; transform: rotate(var(--a)) scaleX(0); transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
   .pbx-ar.on { transform: rotate(var(--a)) scaleX(1); }
-  .pbx-ar::after { content: ''; position: absolute; right: -2px; top: 50%; margin-top: -4px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid var(--ec); }
+  .pbx-bot.ok .pbx-ar { transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), color 0.8s ease; }
+  .pbx-ar::after { content: ''; position: absolute; right: -2px; top: 50%; margin-top: -4px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid currentColor; }
   .pbx-sk { position: absolute; left: calc(var(--x) - var(--kw) / 2); top: calc(var(--y) - var(--kh) / 2); width: var(--kw); height: var(--kh); display: flex; align-items: center;
     gap: 0.5rem; padding: 0 0.7rem; border-radius: 9px; border: 1.5px solid #8854F3; background: #0b0b10; font: 600 11px/1.2 var(--fd); color: #fff; white-space: nowrap;
     opacity: 0; transform: scale(0.85); transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
@@ -963,15 +973,15 @@
   .pbx-pick button[aria-checked="true"]::after { transform: none; }
   .pbx-pick button:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: -2px; }
   @media (prefers-reduced-motion: reduce) {
-    .pbx-say, .pbx-nd, .pbx-ed, .pbx-ag, .pbx-ar, .pbx-sk, .pbx-txt mark, .pbx-pick, .pbx-steps button { transition: none !important; }
+    .pbx-say, .pbx-nd, .pbx-ed, .pbx-ag, .pbx-ag::after, .pbx-ar, .pbx-sk, .pbx-txt mark, .pbx-pick, .pbx-steps button { transition: none !important; }
     .pbx-wave i, .pbx-cur, .pbx-rn rect, .pbx-ed.run { animation: none !important; }
   }
   @container stage (max-width:767px) {
-    .pbx { --rh: 32px; --st: 45px; --sh: 252px; --nw: 214px; --pk: 44px; --tw: 96px; --kw: 140px; --kh: 30px; }
+    .pbx { --rh: 32px; --st: 45px; --sh: 252px; --nw: 214px; --pk: 44px; --tw: 104px; --kw: 140px; --kh: 30px; }
     .pbx-steps { height: 36px; padding: 0 0.4rem; } .pbx-steps button { padding: 0.28rem 0.55rem; font-size: 12.5px; }
     .pbx-say { gap: 0.9rem; } .pbx-wave { height: 24px; gap: 3px; } .pbx-wave i { flex-basis: 2.5px; } .pbx-txt { font-size: 14px; line-height: 1.55; }
     .pbx-nd { gap: 0.5rem; padding: 0 0.6rem; } .pbx-nd > i { width: 12px; font-size: 10.5px; } .pbx-nd .nm { font-size: 10.5px; line-height: 1.2; }
-    .pbx-ag { gap: 0.3rem; padding: 0.45rem; border-radius: 18px; } .pbx-ag > i { font-size: 17px; } .pbx-ag .nm { font-size: 9.5px; } .pbx-ag .pc { font-size: 10px; }
+    .pbx-ag { gap: 0.3rem; padding: 0.45rem; } .pbx-ag > i { font-size: 17px; } .pbx-ag .nm { font-size: 9.5px; } .pbx-ag .pc { font-size: 10px; }
     .pbx-sk { gap: 0.36rem; padding: 0 0.5rem; font-size: 9.5px; } .pbx-sk > i { width: 11px; font-size: 9px; }
     .pbx-pick { gap: 0; } .pbx-pick button { width: auto; flex: 0 1 32px; min-width: 0; height: 32px; font-size: 12px; }
     /* телефон: сначала анимация, под ней заголовок и кнопка (владелец 01.12) */
@@ -980,8 +990,8 @@
   /* невысокий телефон: сцена ниже, шаги плотнее — пара «рисунок + текст» влезает без прокрутки, в том числе под кружком вверху (360×740) */
   @container stage (max-width:767px) and (max-height:820px) { .pbx { --rh: 30px; --st: 42px; --sh: 228px; --nw: 210px; --pk: 40px; } }
   @container stage (max-width:767px) and (max-height:760px) {
-    .pbx { --rh: 28px; --st: 39px; --sh: 200px; --nw: 204px; --pk: 36px; --tw: 84px; --kh: 28px; } .pbx-nd .nm { font-size: 10px; }
-    .pbx-ag { gap: 0.22rem; padding: 0.4rem; border-radius: 16px; } .pbx-ag > i { font-size: 15px; } .pbx-ag .nm { font-size: 9px; }
+    .pbx { --rh: 28px; --st: 39px; --sh: 200px; --nw: 204px; --pk: 36px; --tw: 92px; --kh: 28px; } .pbx-nd .nm { font-size: 10px; }
+    .pbx-ag { gap: 0.22rem; padding: 0.3rem; } .pbx-ag > i { font-size: 15px; } .pbx-ag .nm { max-width: 94%; font-size: 9px; }
     .pbx-steps { margin-bottom: 0.7rem; } #strategy .vis-top > .vis { margin-bottom: 0.5rem; }
   }
   /* узкий телефон: пункты меню плотнее */
@@ -989,8 +999,8 @@
   /* мобильная версия шире телефона (окно 768…1023) в невысоком окне: сцена ниже — пара «рисунок + текст» влезает (920×827) */
   @container stage (min-width:768px) and (max-width:1023px) and (max-height:900px) { .pbx { --rh: 36px; --st: 52px; --sh: 296px; } }
   @container stage (min-width:768px) and (max-width:1023px) and (max-height:760px) {
-    .pbx { --rh: 30px; --st: 42px; --sh: 228px; --pk: 40px; --tw: 100px; --kh: 32px; }
-    .pbx-ag { gap: 0.3rem; padding: 0.45rem; border-radius: 18px; } .pbx-ag > i { font-size: 18px; } .pbx-ag .nm { font-size: 10px; }
+    .pbx { --rh: 30px; --st: 42px; --sh: 228px; --pk: 40px; --tw: 108px; --kh: 32px; }
+    .pbx-ag { gap: 0.3rem; padding: 0.45rem; } .pbx-ag > i { font-size: 18px; } .pbx-ag .nm { font-size: 10px; }
     .pbx-steps { margin-bottom: 0.7rem; } #strategy .vis-top > .vis { margin-bottom: 0.75rem; }
   }
 
@@ -1854,8 +1864,9 @@
      Шаги идут сами, после Playbook — следующий процесс; нажатие на шаг — с него; процесс выбирается на шаге «Интервью» значком.
      Вне экрана таймеры стоят; при reduced motion — сразу итог шага */
   var PBX = [{"k":"admin","ic":"fa-clipboard-list","g":[[0],[1,2],[],[3,4]],"ru":{"n":"Администрирование","p":"Итоги встреч","say":"«После каждой встречи я беру запись из Zoom, расшифровываю её, выписываю задачи, рассылаю итоги и напоминаю о сроках»","a":[["запись из Zoom","Запись в Zoom","s"],["расшифровываю её","Расшифровать запись","h"],["выписываю задачи","Выписать задачи","h"],["рассылаю итоги","Разослать итоги","h"],["напоминаю о сроках","Напоминать о сроках","h"]],"t":[["Запись в Zoom","s"],["Протокол и задачи","a"],["Утвердить итоги","h"],["Рассылка и напоминания","a"]],"b":"ИИ-ассистент руководителя","s":[["Протокол встречи","fa-file-lines"],["Задачи из встречи","fa-list-check"],["Рассылка итогов","fa-paper-plane"],["Напоминания","fa-bell"]]},"en":{"n":"Admin","p":"Meeting follow-ups","say":"“After every meeting I grab the recording from Zoom, transcribe it, pull out the tasks, send the summary and chase the deadlines”","a":[["the recording from Zoom","Zoom recording","s"],["transcribe it","Transcribe the recording","h"],["pull out the tasks","Pull out the tasks","h"],["send the summary","Send the summary","h"],["chase the deadlines","Chase the deadlines","h"]],"t":[["Zoom recording","s"],["Minutes and tasks","a"],["Approve the summary","h"],["Summary and reminders","a"]],"b":"AI Executive Assistant","s":[["Meeting minutes","fa-file-lines"],["Action items","fa-list-check"],["Summary emails","fa-paper-plane"],["Reminders","fa-bell"]]}},{"k":"hr","ic":"fa-user-plus","g":[[0],[1],[2,3],[4]],"ru":{"n":"HR","p":"Найм","say":"«Мы пишем вакансию, отклики падают на hh.ru, разбираем сотни резюме, обзваниваем кандидатов, а решение принимает руководитель»","a":[["пишем вакансию","Написать вакансию","h"],["отклики падают на hh.ru","Отклики на hh.ru","s"],["разбираем сотни резюме","Разобрать резюме","h"],["обзваниваем кандидатов","Обзвонить кандидатов","h"],["решение принимает руководитель","Принять решение","h"]],"t":[["Вакансия на площадках","a"],["Отклики на hh.ru","s"],["Отбор и звонки","a"],["Интервью и решение","h"]],"b":"ИИ-рекрутер","s":[["Текст вакансии","fa-pen-to-square"],["Разбор резюме","fa-file-lines"],["Звонки кандидатам","fa-phone"],["Запись на интервью","fa-calendar-check"]]},"en":{"n":"HR","p":"Hiring","say":"“We write the job post, applications land on LinkedIn, we sift through hundreds of CVs, call the candidates, and the manager makes the decision”","a":[["write the job post","Write the job post","h"],["applications land on LinkedIn","LinkedIn applications","s"],["sift through hundreds of CVs","Screen the CVs","h"],["call the candidates","Call the candidates","h"],["the manager makes the decision","Make the decision","h"]],"t":[["Job post everywhere","a"],["LinkedIn applications","s"],["Screening and calls","a"],["Interview and decision","h"]],"b":"AI Recruiter","s":[["Job post","fa-pen-to-square"],["CV screening","fa-file-lines"],["Candidate calls","fa-phone"],["Interview booking","fa-calendar-check"]]}},{"k":"sales","ic":"fa-handshake","g":[[0],[1,2],[3],[4]],"ru":{"n":"Продажи","p":"Обработка заявки","say":"«Заявки приходят с сайта в CRM, менеджер перезванивает, собирает КП вручную, согласует цену с руководителем и отправляет КП клиенту»","a":[["приходят с сайта в CRM","Заявка в CRM","s"],["перезванивает","Перезвонить клиенту","h"],["собирает КП вручную","Собрать КП","h"],["согласует цену","Согласовать цену","h"],["отправляет КП клиенту","Отправить КП","h"]],"t":[["Заявка в CRM","s"],["Квалификация и КП","a"],["Утвердить цену","h"],["Отправка и дожим","a"]],"b":"ИИ-менеджер продаж","s":[["Квалификация","fa-filter"],["Звонок клиенту","fa-phone"],["Черновик КП","fa-file-invoice"],["Отправка КП","fa-paper-plane"]]},"en":{"n":"Sales","p":"Lead handling","say":"“Leads land in the CRM from the website, a manager calls back, builds the proposal by hand, agrees the price with the boss and sends it to the client”","a":[["land in the CRM","Lead in the CRM","s"],["calls back","Call the client back","h"],["builds the proposal by hand","Build the proposal","h"],["agrees the price","Approve the price","h"],["sends it to the client","Send the proposal","h"]],"t":[["Lead in the CRM","s"],["Qualify and draft","a"],["Approve the price","h"],["Send and follow up","a"]],"b":"AI Sales Rep","s":[["Qualification","fa-filter"],["Client calls","fa-phone"],["Proposal draft","fa-file-invoice"],["Follow-ups","fa-paper-plane"]]}},{"k":"support","ic":"fa-headset","g":[[0],[1,2,3],[4]],"ru":{"n":"Поддержка","p":"Обращения клиентов","say":"«Вопросы идут в чат, почту и WhatsApp: мы собираем обращения, ищем ответ в старых переписках, отвечаем клиенту и передаём сложное старшему»","a":[["идут в чат, почту и WhatsApp","Чат, почта, WhatsApp","s"],["собираем обращения","Собрать обращения","h"],["ищем ответ","Найти ответ","h"],["отвечаем клиенту","Ответить клиенту","h"],["передаём сложное старшему","Передать сложное","h"]],"t":[["Чат, почта, WhatsApp","s"],["Ответ по базе знаний","a"],["Сложные случаи","h"]],"b":"ИИ-оператор поддержки","s":[["Единая очередь","fa-inbox"],["Поиск ответа","fa-magnifying-glass"],["Ответ клиенту","fa-reply"],["Передача сложного","fa-share"]]},"en":{"n":"Support","p":"Customer requests","say":"“Questions come into chat, email and WhatsApp: we collect the requests, dig through old threads for answers, reply to the client and pass hard cases to a senior”","a":[["come into chat, email and WhatsApp","Chat, email, WhatsApp","s"],["collect the requests","Collect the requests","h"],["dig through old threads","Find the answer","h"],["reply to the client","Reply to the client","h"],["pass hard cases to a senior","Escalate hard cases","h"]],"t":[["Chat, email, WhatsApp","s"],["Knowledge-base answers","a"],["Hard cases","h"]],"b":"AI Support Agent","s":[["One queue","fa-inbox"],["Answer search","fa-magnifying-glass"],["Client replies","fa-reply"],["Escalation","fa-share"]]}},{"k":"smm","ic":"fa-hashtag","g":[[0,1,2],[3],[4]],"ru":{"n":"SMM","p":"Посты на неделю","say":"«Каждую неделю мы придумываем темы, пишем посты, ждём картинки от дизайнера, согласуем с руководителем и публикуем»","a":[["придумываем темы","Придумать темы","h"],["пишем посты","Написать посты","h"],["ждём картинки","Заказать картинки","h"],["согласуем с руководителем","Согласовать посты","h"],["публикуем","Опубликовать","h"]],"t":[["Темы, тексты, картинки","a"],["Согласовать неделю","h"],["Публикация по графику","s"]],"b":"ИИ-SMM-менеджер","s":[["Контент-план","fa-lightbulb"],["Тексты постов","fa-pen"],["Картинки","fa-image"],["Публикация","fa-calendar-check"]]},"en":{"n":"SMM","p":"Weekly posts","say":"“Every week we come up with topics, write the posts, wait for the designer’s images, get the manager’s approval and publish”","a":[["come up with topics","Pick the topics","h"],["write the posts","Write the posts","h"],["wait for the designer’s images","Order the images","h"],["get the manager’s approval","Approve the posts","h"],["publish","Publish","h"]],"t":[["Topics, copy, images","a"],["Approve the week","h"],["Scheduled publishing","s"]],"b":"AI SMM Manager","s":[["Content plan","fa-lightbulb"],["Post copy","fa-pen"],["Images","fa-image"],["Publishing","fa-calendar-check"]]}},{"k":"marketing","ic":"fa-bullhorn","g":[[0],[1,2],[3],[4]],"ru":{"n":"Маркетинг","p":"Отчёт по рекламе","say":"«Мы выгружаем данные из пяти рекламных кабинетов, сводим их в Excel, считаем окупаемость и раз в месяц двигаем бюджет»","a":[["пяти рекламных кабинетов","Рекламные кабинеты","s"],["выгружаем данные","Выгрузить данные","h"],["сводим их в Excel","Свести в таблицу","h"],["считаем окупаемость","Посчитать окупаемость","h"],["двигаем бюджет","Решить по бюджету","h"]],"t":[["Рекламные кабинеты","s"],["Отчёт каждое утро","a"],["Окупаемость каналов","a"],["Решение по бюджету","h"]],"b":"ИИ-маркетолог","s":[["Выгрузка данных","fa-download"],["Сводный отчёт","fa-table"],["Окупаемость","fa-calculator"],["Идеи по бюджету","fa-sack-dollar"]]},"en":{"n":"Marketing","p":"Ad reporting","say":"“We export data from five ad accounts, merge it in Excel, calculate the ROI and move the budget once a month”","a":[["five ad accounts","Ad accounts","s"],["export data","Export the data","h"],["merge it in Excel","Merge into a sheet","h"],["calculate the ROI","Calculate the ROI","h"],["move the budget","Decide on the budget","h"]],"t":[["Ad accounts","s"],["Daily report","a"],["ROI by channel","a"],["Budget decision","h"]],"b":"AI Marketer","s":[["Data export","fa-download"],["Summary report","fa-table"],["ROI","fa-calculator"],["Budget ideas","fa-sack-dollar"]]}},{"k":"analytics","ic":"fa-chart-line","g":[[0],[1,2],[3],[4]],"ru":{"n":"Аналитика","p":"Отчёт к планёрке","say":"«К планёрке мы собираем выгрузки из 1С и CRM, чистим данные, ищем причину падения и пишем выводы»","a":[["из 1С и CRM","1С и CRM","s"],["собираем выгрузки","Собрать выгрузки","h"],["чистим данные","Почистить данные","h"],["ищем причину падения","Найти причину","h"],["пишем выводы","Написать выводы","h"]],"t":[["1С и CRM","s"],["Данные и дашборд","a"],["Причины отклонений","a"],["Выводы и решение","h"]],"b":"ИИ-аналитик","s":[["Сбор выгрузок","fa-download"],["Чистка данных","fa-broom"],["Дашборд","fa-chart-pie"],["Причины","fa-magnifying-glass-chart"]]},"en":{"n":"Analytics","p":"Stand-up report","say":"“Before the stand-up we gather exports from the ERP and CRM, clean the data, look for why numbers dropped and write conclusions”","a":[["the ERP and CRM","ERP and CRM","s"],["gather exports","Gather the exports","h"],["clean the data","Clean the data","h"],["look for why numbers dropped","Find the cause","h"],["write conclusions","Write conclusions","h"]],"t":[["ERP and CRM","s"],["Data and dashboard","a"],["Causes of dips","a"],["Conclusions","h"]],"b":"AI Analyst","s":[["Exports","fa-download"],["Data cleaning","fa-broom"],["Dashboard","fa-chart-pie"],["Root causes","fa-magnifying-glass-chart"]]}},{"k":"design","ic":"fa-pen-nib","g":[[0],[1],[2,3],[4]],"ru":{"n":"Дизайн","p":"Баннеры по брифу","say":"«Бриф приходит в чат, мы ищем референсы, делаем макет, собираем правки из пяти писем и режем баннеры под каждый размер»","a":[["приходит в чат","Бриф в чате","s"],["ищем референсы","Найти референсы","h"],["делаем макет","Сделать макет","h"],["собираем правки","Собрать правки","h"],["режем баннеры","Нарезать размеры","h"]],"t":[["Бриф в чате","s"],["Референсы по брифу","a"],["Макет и правки","h"],["Все размеры","a"]],"b":"ИИ-дизайнер","s":[["Референсы","fa-images"],["Сбор правок","fa-comments"],["Нарезка размеров","fa-crop-simple"],["Экспорт","fa-file-export"]]},"en":{"n":"Design","p":"Banners from a brief","say":"“The brief arrives in chat, we hunt for references, make the layout, collect feedback from five emails and resize banners for every format”","a":[["arrives in chat","Brief in chat","s"],["hunt for references","Find references","h"],["make the layout","Make the layout","h"],["collect feedback","Gather feedback","h"],["resize banners","Resize for formats","h"]],"t":[["Brief in chat","s"],["References from the brief","a"],["Layout and feedback","h"],["Every format","a"]],"b":"AI Designer","s":[["References","fa-images"],["Feedback","fa-comments"],["Resizing","fa-crop-simple"],["Export","fa-file-export"]]}},{"k":"dev","ic":"fa-code","g":[[0],[1,2],[3],[4]],"ru":{"n":"Разработка","p":"Задача → релиз","say":"«Задачи приходят в чат: мы пишем код, в последний момент пишем тесты, ждём ревью и выпускаем релиз»","a":[["приходят в чат","Задача в чате","s"],["пишем код","Написать код","h"],["пишем тесты","Написать тесты","h"],["ждём ревью","Провести ревью","h"],["выпускаем релиз","Выпустить релиз","h"]],"t":[["Задача в чате","s"],["Код и тесты","a"],["Ревью","h"],["Релиз по кнопке","s"]],"b":"ИИ-разработчик","s":[["ТЗ из чата","fa-file-pen"],["Код","fa-code"],["Тесты","fa-vial"],["Правки по ревью","fa-code-pull-request"]]},"en":{"n":"Development","p":"Task to release","say":"“Tasks come into chat: we write the code, write tests at the last minute, wait for review and ship the release”","a":[["come into chat","Task in chat","s"],["write the code","Write the code","h"],["write tests","Write the tests","h"],["wait for review","Review the code","h"],["ship the release","Ship the release","h"]],"t":[["Task in chat","s"],["Code and tests","a"],["Review","h"],["One-click release","s"]],"b":"AI Developer","s":[["Spec from chat","fa-file-pen"],["Code","fa-code"],["Tests","fa-vial"],["Review fixes","fa-code-pull-request"]]}},{"k":"eng","ic":"fa-server","g":[[0],[1,2],[3],[4]],"ru":{"n":"Инжиниринг","p":"Инциденты","say":"«О сбоях мы узнаём от клиентов, потом собираем логи, ищем причину, откатываем релиз и пишем отчёт»","a":[["узнаём от клиентов","Заметить сбой","h"],["собираем логи","Собрать логи","h"],["ищем причину","Найти причину","h"],["откатываем релиз","Откатить релиз","h"],["пишем отчёт","Написать отчёт","h"]],"t":[["Мониторинг","s"],["Логи и причина","a"],["Решение об откате","h"],["Статус и отчёт","a"]],"b":"ИИ-инженер дежурства","s":[["Сбор логов","fa-file-lines"],["Поиск причины","fa-magnifying-glass"],["Статус клиентам","fa-bullhorn"],["Отчёт","fa-pen"]]},"en":{"n":"Engineering","p":"Incidents","say":"“We learn about outages from clients, then collect logs, look for the cause, roll back the release and write the report”","a":[["learn about outages","Spot the outage","h"],["collect logs","Collect the logs","h"],["look for the cause","Find the cause","h"],["roll back the release","Roll back the release","h"],["write the report","Write the report","h"]],"t":[["Monitoring","s"],["Logs and cause","a"],["Rollback decision","h"],["Status and report","a"]],"b":"AI On-call Engineer","s":[["Log collection","fa-file-lines"],["Root cause","fa-magnifying-glass"],["Status updates","fa-bullhorn"],["Incident report","fa-pen"]]}}];
-  var pbxI = 0, pbxT = [], pbxOn = false, pbxLang = '', PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
-  function pbxClear() { pbxT.forEach(clearTimeout); pbxT = []; $$('#pbx .pbx-ghost').forEach(function (g) { g.parentNode.removeChild(g); }); }
+  var pbxI = 0, pbxT = [], pbxR = 0, pbxOn = false, pbxLang = '', PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
+  /* pbxR — кадр установки (кольцо ИИ-сотрудника идёт по requestAnimationFrame) */
+  function pbxClear() { pbxT.forEach(clearTimeout); pbxT = []; if (pbxR) cancelAnimationFrame(pbxR); pbxR = 0; $$('#pbx .pbx-ghost').forEach(function (g) { g.parentNode.removeChild(g); }); }
   function pbxLater(fn, ms) { pbxT.push(setTimeout(fn, ms)); }
   function pbxEsc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   function pbxVar(n) { return parseFloat(getComputedStyle($('#pbx')).getPropertyValue(n)) || 0; }
@@ -2008,36 +2019,39 @@
     });
     return t + 1400;
   }
-  /* Playbook (владелец 03.12: «робот в квадрат не засовывается», «загрузка — до 100 процентов»; замысел 02.12: «робот объединяет операции,
-     которые делает, устанавливается, навыки появляются вокруг по кругу, потом красиво исчезает — работа сделана»): узлы людей и систем
-     гаснут, в центре встаёт квадрат ИИ-сотрудника с роботом, операции ИИ входят в него по одной — квадрат вздрагивает; установка — по его
-     рамке 0–100 %, на каждой доле — навык со стрелкой по углам; 100 % держится, потом навыки уходят в квадрат, и он исчезает */
+  /* Playbook (владелец 03.12, вечер: «робот в круге, и фиолетово-оранжевая рамка заполняется и становится полностью фиолетовой, красивой, и
+     в том месте, где заполняется, идут уже стрелки — в момент заполнения»; «загрузка — до 100 процентов»; замысел 02.12: «робот объединяет
+     операции, которые делает, устанавливается, навыки появляются вокруг по кругу, потом красиво исчезает — работа сделана»): узлы людей и
+     систем гаснут, в центре встаёт круг ИИ-сотрудника с роботом, операции ИИ входят в него по одной — круг вздрагивает; установка — кольцо
+     0–100 % по часовой стрелке; когда голова кольца проходит направление на навык, из этой точки кольца выходит стрелка к нему; 100 % —
+     кольцо и стрелки фиолетовые, держится, потом навыки уходят в круг, и он исчезает */
   function pbxS3() { return pbxGraph(false); }
   function pbxGraph(now) {
     var L = PBX[pbxI][state.lang], st = $('#pbx-stage'), W = st.offsetWidth, H = st.offsetHeight, nds = $$('#pbx-tb .pbx-nd'),
         stp = pbxVar('--st'), rh = pbxVar('--rh'), tw = pbxVar('--tw'), kw = pbxVar('--kw'), kh = pbxVar('--kh'),
         o = (H - (nds.length - 1) * stp - rh) / 2, S = L.s, m = S.length, cx = W / 2, cy = H / 2, mx = W / 2 - kw / 2 - 2, my = H / 2 - kh / 2 - 8,
-        h = '', ai = [], t0, dur = 2600, q;
+        h = '', ai = [], ths = [], t0, dur = 2600, q;
     $$('#pbx-tb .pbx-ed').forEach(function (e) { e.style.opacity = '0'; });
-    /* навыки — по углам вокруг квадрата; стрелка — от рамки квадрата до рамки навыка, по линии центров */
+    /* навыки — по углам вокруг круга; стрелка — от кольца до рамки навыка, по линии центров; th — угол точки кольца, откуда она выходит
+       (по часовой стрелке от верха — как идёт заполнение) */
     S.forEach(function (sk, q) {
       var an = (-45 + q * 360 / m) * Math.PI / 180, x = cx + mx * Math.max(-1, Math.min(1, Math.cos(an) * Math.SQRT2)), y = cy + my * Math.max(-1, Math.min(1, Math.sin(an) * Math.SQRT2)),
           vx = x - cx, vy = y - cy, ln = Math.sqrt(vx * vx + vy * vy) || 1, ux = vx / ln, uy = vy / ln,
-          t1 = Math.min(tw / 2 / (Math.abs(vx) || 1e-6), tw / 2 / (Math.abs(vy) || 1e-6)), t2 = Math.min(kw / 2 / (Math.abs(vx) || 1e-6), kh / 2 / (Math.abs(vy) || 1e-6)),
-          x1 = cx + vx * t1 + ux * 4, y1 = cy + vy * t1 + uy * 4, x2 = x - vx * t2 - ux * 4, y2 = y - vy * t2 - uy * 4,
+          t2 = Math.min(kw / 2 / (Math.abs(vx) || 1e-6), kh / 2 / (Math.abs(vy) || 1e-6)),
+          x1 = cx + ux * (tw / 2 + 3), y1 = cy + uy * (tw / 2 + 3), x2 = x - vx * t2 - ux * 4, y2 = y - vy * t2 - uy * 4,
           d = Math.sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1)), a = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+      ths.push((Math.atan2(vx, -vy) * 180 / Math.PI + 360) % 360);
       h += '<i class="pbx-ar" style="--x:' + x1.toFixed(1) + 'px;--y:' + y1.toFixed(1) + 'px;--d:' + d.toFixed(1) + 'px;--a:' + a.toFixed(1) + 'deg"></i>' +
            '<span class="pbx-sk" style="--x:' + x.toFixed(1) + 'px;--y:' + y.toFixed(1) + 'px;--bx:' + (cx - x).toFixed(1) + 'px;--by:' + (cy - y).toFixed(1) + 'px">' +
            '<i class="fa-solid ' + sk[1] + '"></i><span>' + pbxEsc(sk[0]) + '</span></span>';
     });
-    h += '<div class="pbx-ag">' + pbxRing(21.25) + '<i class="fa-solid fa-robot"></i><span class="nm">' + pbxEsc(L.b) + '</span><span class="pc">0%</span></div>';
-    var bot = $('#pbx-bot'); bot.classList.remove('bye'); bot.innerHTML = h;
+    h += '<div class="pbx-ag"><i class="fa-solid fa-robot"></i><span class="nm">' + pbxEsc(L.b) + '</span><span class="pc">0%</span></div>';
+    var bot = $('#pbx-bot'); bot.classList.remove('bye'); bot.classList.remove('ok'); bot.innerHTML = h;
     var ag = $('.pbx-ag', bot), pc = $('.pc', ag), ars = $$('.pbx-ar', bot), sks = $$('.pbx-sk', bot);
-    /* штрих установки — по скруглению квадрата (на телефоне квадрат меньше и скругление другое) */
-    $('.pbx-rn rect', ag).setAttribute('rx', Math.max(0, parseFloat(getComputedStyle(ag).borderTopLeftRadius) - 0.75).toFixed(2));
     if (now) {
       nds.forEach(function (nd) { nd.classList.remove('on'); });
-      ag.classList.add('on'); ag.classList.add('ok'); pc.textContent = '100%'; ars.concat(sks).forEach(function (e) { e.classList.add('on'); }); return 0;
+      ag.style.setProperty('--p', '360deg'); ag.classList.add('on'); ag.classList.add('ok'); pc.textContent = '100%';
+      ars.concat(sks).forEach(function (e) { e.classList.add('on'); }); return 0;
     }
     /* люди и системы остаются у людей — их узлы гаснут; операции ИИ съезжаются в центр, и из них встаёт квадрат ИИ-сотрудника —
        «робот объединяет операции, которые делает»; на каждой следующей операции квадрат вздрагивает */
@@ -2055,17 +2069,30 @@
       if (q) pbxLater(function () { if (ag.animate) ag.animate([{ transform: 'none' }, { transform: 'scale(1.06)', offset: 0.35 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); }, at + 600);
     });
     pbxLater(function () { ag.classList.add('on'); }, 300 + 470);
-    /* установка — по рамке квадрата 0–100 %; на каждой доле — навык со стрелкой */
+    /* установка — кольцо 0–100 % по часовой стрелке, проценты — с ним в одном кадре; голова кольца прошла направление на навык — из этой
+       точки выходит стрелка, через 0,16 с встаёт навык; цвет стрелки — цвет кольца в её точке (у головы оранжевый, дальше к фиолетовому) */
     t0 = 300 + Math.max(0, ai.length - 1) * 260 + 760 + 220;
-    pbxLater(function () { ag.classList.add('inst'); }, t0);
-    for (q = 1; q <= 40; q++) (function (q) { pbxLater(function () { pc.textContent = Math.round(q * 100 / 40) + '%'; }, t0 + q * dur / 40); })(q);
-    sks.forEach(function (sk, q) {
-      var at = t0 + dur * (q + 1) / m - 260;
-      pbxLater(function () { ars[q].classList.add('on'); }, at);
-      pbxLater(function () { sk.classList.add('on'); }, at + 160);
-    });
-    /* 100 % держится; потом навыки уходят в квадрат, и он исчезает — ИИ-сотрудник готов */
-    pbxLater(function () { ag.classList.remove('inst'); ag.classList.add('ok'); }, t0 + dur + 60);
+    function pbxMix(r) { return 'rgb(' + [[136, 249], [84, 115], [243, 22]].map(function (c) { return Math.round(c[0] + (c[1] - c[0]) * r); }).join(',') + ')'; }
+    function dial(f) {
+      var deg = f * 360;
+      ag.style.setProperty('--p', deg.toFixed(2) + 'deg'); pc.textContent = Math.floor(f * 100) + '%';
+      sks.forEach(function (sk, q) {
+        if (ths[q] > deg) return;
+        if (!ars[q].classList.contains('on')) { ars[q].classList.add('on'); pbxLater(function () { sk.classList.add('on'); }, 160); }
+        ars[q].style.color = pbxMix(ths[q] / Math.max(deg, 1e-3));
+      });
+    }
+    /* 100 %: кольцо и стрелки плавно становятся фиолетовыми (владелец: «и становится полностью фиолетовой, красивой») */
+    function fin() {
+      if (ag.classList.contains('ok')) return;
+      dial(1); bot.classList.add('ok'); ag.classList.add('ok'); ars.forEach(function (e) { e.style.color = ''; });
+    }
+    pbxLater(function () {
+      var s0 = performance.now();
+      (function tick() { var f = Math.min(1, (performance.now() - s0) / dur); dial(f); if (f < 1) pbxR = requestAnimationFrame(tick); else { pbxR = 0; fin(); } })();
+    }, t0);
+    /* 100 % держится; потом навыки уходят в круг, и он исчезает — ИИ-сотрудник готов (fin — и если кадры не шли: вкладка в фоне) */
+    pbxLater(fin, t0 + dur + 120);
     pbxLater(function () { bot.classList.add('bye'); }, t0 + dur + 1800);
     pbxLater(function () { if (ag.animate) ag.animate([{ transform: 'none' }, { transform: 'scale(1.06)', offset: 0.35 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); }, t0 + dur + 2280);
     pbxLater(function () { ag.classList.add('out'); }, t0 + dur + 2650);
