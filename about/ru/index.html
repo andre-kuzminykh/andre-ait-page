@@ -870,6 +870,7 @@
   .pbx-nd.mg { transform: none; transition: opacity 0.45s ease; }
   .pbx-nd.mg > i, .pbx-nd.mg .nm { opacity: 0; transition: opacity 0.4s ease 0.12s; }
   .pbx-nd.mg.on > i, .pbx-nd.mg.on .nm { opacity: 1; }
+  .pbx-nd.mg.same, .pbx-nd.mg.same > i, .pbx-nd.mg.same .nm { transition: none; }
   /* процесс работает: по рамке узла бежит светлый штрих цвета узла; рамка операции ИИ (до работы — приглушённая) заполняется фиолетовым и
      остаётся; установка ИИ-сотрудника — так же по рамке квадрата. Один цвет на штрих — без фиолетово-оранжевого градиента (владелец 03.12) */
   .pbx-rn { position: absolute; left: -0.75px; top: -0.75px; width: calc(100% + 1.5px); height: calc(100% + 1.5px); overflow: visible; pointer-events: none; }
@@ -1808,10 +1809,20 @@
      будет» и там перетекают в него — гаснут, пока он проявляется на том же месте; новый узел (без группы) вырастает после; потом стрелки
      «как будет» — сверху вниз, и процесс работает: узел за узлом штрих по рамке, стрелка заливается */
   function pbxS2() {
-    var d = PBX[pbxI], rows = $$('#pbx-ops .pbx-nd'), tbs = $$('#pbx-tb .pbx-nd'), tes = $$('#pbx-tb .pbx-ed'), stp = pbxVar('--st') || 58, last = 900, t;
+    var d = PBX[pbxI], L = d[state.lang], rows = $$('#pbx-ops .pbx-nd'), tbs = $$('#pbx-tb .pbx-nd'), tes = $$('#pbx-tb .pbx-ed'), stp = pbxVar('--st') || 58, last = 900, t;
     $$('#pbx-ops .pbx-ed').forEach(function (e) { e.style.opacity = '0'; });
     d.g.forEach(function (g, j) {
-      var arrive = 0;
+      var arrive = 0, r0 = rows[g[0]], tn = tbs[j];
+      /* узел не меняется (то же имя, тот же исполнитель) — он просто переезжает на своё место и там подменяется таким же узлом «как
+         будет», без мигания */
+      if (g.length === 1 && L.a[g[0]][1] === L.t[j][0] && L.a[g[0]][2] === L.t[j][1] && r0.animate) {
+        r0.animate([{ transform: 'none' }, { transform: 'translateY(' + ((j - g[0]) * stp + (rows.length - tbs.length) * stp / 2) + 'px)' }],
+          { duration: 820, delay: 250, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
+        tn.classList.add('mg'); tn.classList.add('same');
+        pbxLater(function () { tn.classList.add('on'); r0.style.visibility = 'hidden'; }, 1070);
+        last = Math.max(last, 1070);
+        return;
+      }
       g.forEach(function (i, q) {
         var r = rows[i], to = 'translateY(' + ((j - i) * stp + (rows.length - tbs.length) * stp / 2) + 'px)', dl = 250 + q * 70;
         arrive = Math.max(arrive, dl + 820);

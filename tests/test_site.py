@@ -800,6 +800,9 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
     assert "$$('i, .nm', r).forEach(function (x) { x.animate([{ opacity: 1 }, { opacity: 0 }]" in html
     assert "tbs[j].classList.add('mg');" in html and ".pbx-nd.mg { transform: none; transition: opacity 0.45s ease; }" in css
     assert ".pbx-nd.mg > i, .pbx-nd.mg .nm { opacity: 0; transition: opacity 0.4s ease 0.12s; }" in css
+    # узел, который не меняется (то же имя, тот же исполнитель), просто переезжает — без мигания
+    assert "if (g.length === 1 && L.a[g[0]][1] === L.t[j][0] && L.a[g[0]][2] === L.t[j][1] && r0.animate) {" in html
+    assert ".pbx-nd.mg.same, .pbx-nd.mg.same > i, .pbx-nd.mg.same .nm { transition: none; }" in css
     # выбор процесса — 10 значков, только на шаге «Интервью»
     assert ".pbx.k0 .pbx-pick { opacity: 1; visibility: visible;" in css
     assert "return '<button type=\"button\" role=\"radio\" data-i=\"' + i + '\"" in html
