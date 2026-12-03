@@ -446,43 +446,70 @@ def test_ai_os_tiers():
 
 
 def test_pricing_controls_and_cards():
-    """FR-SITE170 (ред. 02.12 вечер). Владелец: «слева так же на чёрном тайтл и т. д., а справа ползунок и ввод количества сотрудников и
-    сразу вся инфа, что получаешь, на карточке с ценником; допом — AI OS со своими ценами и ссылкой, и консультанты допом помогут; основное —
-    ставка на плейбук: программа для установки ИИ-сотрудников; ИИ-сотрудники — наборы ИИ-навыков (процессов) по функциональным категориям;
-    минималистично». Слева — надзаголовок, заголовок «Программа установки ИИ-сотрудников», строка; справа — «Сотрудников» (ползунок и
-    число), карточка ИИ-плейбука (цена разово, тариф, что получаете — с функциями, своя кнопка, «первый процесс — бесплатно»), ниже —
-    «Дополнительно»: ИИ ОС — Нейроний (защищённая ИИ-модель, цена в месяц, ссылка) и ИИ-консультанты (от $59 за воркфлоу, ссылка)."""
+    """FR-SITE170 (ред. 03.12). Владелец 03.12: «в стратегии где прайс двигаю — это один виджет, будет одна рамка, сделай очень красиво…
+    сделай 5 разных и выбери самую топовую минималистичную»; «что входит — ИИ-зрелость бесплатно, систематизация бизнеса AS-IS,
+    проектирование целевого бизнеса — редизайн под ИИ (TO-BE), плейбук для разработки»; «first process free — снизу под кнопкой, и про
+    Нейроний там же гиперссылкой — и там можно открыть, как в Claude и Codex»; «щас прайсинг нейрослоп, нет никаких 100 сотрудников»;
+    «закрытая модель есть для плейбука — укажи»; «фиолетово-оранжевые переходы не надо». Слева — надзаголовок, заголовок, строка; справа —
+    одна рамка «чек»: название и закрытая ИИ-модель, цена разово и тариф, ползунок с числом, четыре шага строками, кнопка, «первый процесс —
+    бесплатно», Нейроний ссылкой."""
     sec = _pricing()
     html = _html()
     assert '<div class="inner split pr-split">' in sec and '<div class="pr-r st d1" id="pkgs">' in sec
-    assert sec.index('class="pr-h st"') < sec.index('id="pkgs"'), "слева — заголовок, справа — ползунок и карточка"
+    assert sec.index('class="pr-h st"') < sec.index('id="pkgs"'), "слева — заголовок, справа — рамка цен"
     assert 'data-i18n="s8.h"><span class="l">Программа <span class="go">установки</span></span><span class="l"><span class="pv nw">ИИ-сотрудников</span></span></h2>' in sec
     assert """'s8.h': '<span class="l">The <span class="go">install program</span></span><span class="l">for <span class="pv">AI employees</span></span>'""" in html
-    assert 'id="emp-n" type="range" min="0" max="1000" step="1" value="291"' in sec and 'id="emp-in" type="text" inputmode="numeric"' in sec
-    assert sec.index('id="emp-n"') < sec.index('class="pb-card"'), "ползунок — над карточкой"
+    # одна рамка: всё — внутри одной карточки, в порядке «название → цена → ползунок → шаги → кнопка → бесплатно → Нейроний»
     assert sec.count('<article class="pb-card"') == 1 and 'class="tier"' not in sec and 'class="tiers"' not in html
-    assert 'id="pb-num"' in sec and 'id="pb-tier"' in sec and 'data-pick="strategy"><span data-i18n="s8.c.strategy">Получить ИИ-плейбук</span>' in sec
-    assert 'data-i18n="s8.first">Первый процесс — бесплатно</p>' in sec
-    for item in ("Карта процессов: как есть и как будет", "ИИ-сотрудники — наборы ИИ-навыков по функциям",
-                 "Инструкции сборки для Claude Code, Codex, n8n и Нейрония", "План внедрения по шагам"):
-        assert ">%s</span>" % item in sec, item
-    assert "fns: ['Менеджмент', 'HR', 'Маркетинг', 'SMM', 'Продажи', 'Поддержка', 'Аналитика', 'Дизайн', 'Разработка', 'Инжиниринг']," in html
-    assert "fns: ['Management', 'HR', 'Marketing', 'SMM', 'Sales', 'Support', 'Analytics', 'Design', 'Development', 'Engineering']," in html
-    # допом — ИИ ОС (с защищённой моделью): своя цена и ссылка; консультантов нет (владелец 02.12, вечер)
+    card = sec[sec.index('<article class="pb-card"'):sec.index('</article>')]
+    order = ['data-i18n="pb.n">ИИ-плейбук</p>', 'data-i18n="pb.lock">Закрытая ИИ-модель</span>', 'id="pb-num"', 'id="pb-tier"',
+             'id="emp-n" type="range" min="0" max="1000" step="1" value="291"', 'id="emp-in" type="text" inputmode="numeric"', '<ul class="pb-inc">',
+             'data-pick="strategy"><span data-i18n="s8.c.strategy">Получить ИИ-плейбук</span>', 'data-i18n="s8.first">Первый процесс — бесплатно</p>',
+             '<a id="ad-os" href="https://neuronium.ai/ru/"']
+    at = [card.index(k) for k in order]
+    assert at == sorted(at), "порядок в рамке"
+    assert sec.count('id="emp-n"') == 1 and sec.count('id="ad-os"') == 1 and '<a class="ad"' not in html and "'ad.os'" not in html
+    # что входит — четыре шага строками «шаг …… что даёт»
+    steps = re.findall(r'<li><span(?: data-i18n="pb\.s\d")?>([^<]+)</span><i aria-hidden="true"></i><b(?: class="fr")? data-i18n="pb\.v\d">([^<]+)</b></li>', card)
+    assert steps == [("ИИ-зрелость", "бесплатно"), ("AS-IS", "систематизация бизнеса"), ("TO-BE", "редизайн бизнеса под ИИ"),
+                     ("Плейбук", "для разработки ИИ-агентов")], steps
+    assert '<b class="fr" data-i18n="pb.v1">бесплатно</b>' in card, "ИИ-зрелость — бесплатно, оранжевым"
+    for k, v in (("pb.lock", "Closed AI model"), ("pb.s1", "AI maturity"), ("pb.v1", "free"), ("pb.v2", "your business, systematized"),
+                 ("pb.v3", "redesigned for AI"), ("pb.s4", "Playbook"), ("pb.v4", "to build your AI agents")):
+        assert "'%s': '%s'" % (k, v) in html, k
+    # Нейроний — ссылкой под кнопкой: «и там можно открыть, как в Claude и Codex»
+    assert ('<p class="pb-nr" data-i18n="pb.nr">Открывается и в <a id="ad-os" href="https://neuronium.ai/ru/" data-href-ru="https://neuronium.ai/ru/" '
+            'data-href-en="https://neuronium.ai/" target="_blank" rel="noopener">Нейронии</a> — как в Claude и Codex</p>') in card
+    assert ("'pb.nr': 'Also opens in <a id=\"ad-os\" href=\"https://neuronium.ai/\" data-href-ru=\"https://neuronium.ai/ru/\" "
+            "data-href-en=\"https://neuronium.ai/\" target=\"_blank\" rel=\"noopener\">Neuronium</a> — like Claude and Codex'") in html
+    # без нейрослопа: ни плашек функций, ни «ИИ-сотрудников — наборов навыков», ни «100 сотрудников», ни описания-повтора заголовка
+    seen = re.sub(r"/\*.*?\*/", " ", re.sub(r"<!--.*?-->", " ", html, flags=re.S), flags=re.S)
+    for gone in ("pb-fn", "fns:", "pb.i2", "pb.d'", "pb-desc", "наборы ИИ-навыков", "sets of AI skills", "100 ИИ-сотрудников", "100 AI employees",
+                 "Инструкции сборки для", "Build instructions for", "ad.oss"):
+        assert gone not in seen, gone
     assert 'ad.h' not in html and sec.count('class="num"') == 1, "в ценах одна цена — ИИ-плейбук"
-    assert '<a class="ad" id="ad-os" href="https://neuronium.ai/ru/"' in sec and 'data-i18n="ad.os">Запустить ИИ-сотрудников можно в Нейронии</b>' in sec
-    assert 'data-i18n="ad.oss">ИИ-операционная система · защищённая ИИ-модель</small>' in sec and "'ad.os': 'You can launch your AI employees in Neuronium'" in html
-    assert "Private model" not in html
-    assert 'id="ad-cons"' not in sec and "ИИ-консультант" not in sec and "wfP" not in html and "партнёр" not in sec
-    assert "Знания и навыки компании" not in sec and "Company knowledge and skills" not in html
+    assert "Private model" not in html and 'id="ad-cons"' not in sec and "ИИ-консультант" not in sec and "wfP" not in html and "партнёр" not in sec
     assert '≈' not in sec and 'Рекомендуем' not in sec and 'id="period"' not in sec and "−17%" not in html
+    # без фиолетово-оранжевых переходов: рамка, дорожка ползунка, поле числа и кнопка — одним цветом
+    css = html[html.index("  /* ===== 8. цены (владелец 03.12"):html.index("  /* ===== 9. вопросы ===== */")]
+    for gone in ("#8854F3", "#F97316", "rgba(136,84,243", "rgba(249,115,22", "gradientShimmer", "#a071ff, #ff8a33", "border-box"):
+        assert gone not in css, gone
+    assert css.count("linear-gradient(") == 1 and "background: linear-gradient(#fff, #fff) 0 0 / var(--fill) 100% no-repeat, rgba(255,255,255,0.14);" in css
+    assert ".pb-card { --nf: 60px; position: relative; display: flex; flex-direction: column; padding: 1.55rem 1.6rem 1.3rem; border-radius: 26px;" in css
+    assert "border: 1px solid rgba(255,255,255,0.11); background: #0a0a0e; }" in css
+    assert ".emp-in:focus { border-color: rgba(255,255,255,0.6); box-shadow: 0 0 0 3px rgba(255,255,255,0.08); }" in html
     js = _calc_js()
     assert "empIn.addEventListener('input'" in js and "state.emp = Math.min(v, MAXN)" in js
     # «По запросу» — свой класс: .ask — это всплывающая подсказка
     assert "row.classList.toggle('req', !S);" in js and ".t-pr .req .num {" in html and ".t-pr .ask" not in html
-    # телефон: крупно — без повтора заголовка в карточке и без плашек функций, ужатие не мельче 0,9
-    assert "@container stage (max-width:767px) { .pb-fn, .pb-desc { display: none; } }" in html
+    # телефон: «Сотрудников» и число строкой, ползунок под ними во всю ширину; ужатие не мельче 0,9; на невысоком — без строки-повтора
+    assert ".emp { flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.5rem; margin-top: 0.9rem; }" in css
+    assert ".emp .rng { order: 1; flex: 1 1 100%; height: 40px; }" in css
+    assert "@container stage (max-width:767px) and (max-height:700px) { #pricing .pr-h .lede { display: none; } }" in html
     assert "zmin = SW() < 768 ? 0.9 : 0.5" in js
+    # прежних цен (01.12, 30.11) в стилях нет
+    for gone in (".pr-n ", ".t-box", ".t-hl", ".t-incl", ".t-note", ".pr-sub"):
+        assert gone not in html, gone
 
 
 def test_every_card_has_its_own_button_and_team_box():
@@ -986,7 +1013,7 @@ def test_no_ai_os_block():
     low = re.sub(r"/\*.*?\*/", " ", low, flags=re.S)
     for gone in ("Company Brain", "ИИ-мозг", "ИИ ОС", "AI OS"):
         assert gone not in low, gone
-    assert '<a class="ad" id="ad-os" href="https://neuronium.ai/ru/"' in html, "Нейроний — ссылкой в ценах"
+    assert '<a id="ad-os" href="https://neuronium.ai/ru/"' in html, "Нейроний — ссылкой в ценах (под кнопкой, 03.12)"
 
 
 def _nesting_errors(rel):
