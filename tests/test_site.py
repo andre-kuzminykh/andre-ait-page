@@ -615,11 +615,16 @@ def test_final_slide_social_icons():
 
 
 def test_cases_search_by_task_or_website():
-    """FR-SITE161. «В кейсах нужен поиск — вбить свой кейс и найти, как его решить; можно вбить свой сайт — подкинуть кейсы»:
+    """FR-SITE161 (ред. 03.12). «В кейсах нужен поиск — вбить свой кейс и найти, как его решить; можно вбить свой сайт — подкинуть кейсы»:
     строка поиска открывает кейсы во весь экран; база — сценарии Нейрония (assets/cases/<язык>.json); адрес сайта читает
     ретранслятор (без него — слова адреса и выбор сферы)."""
     html = _html()
     assert '<form class="cs-q" id="cs-q" role="search"' in html and '<div class="cx" id="cx" hidden' in html
+    # владелец 03.12: «фиолетово-оранжевые — давай не делаем переходы все эти»: поиск и карточка кейса — без переходов цвета
+    cx_css = html[html.index("  /* ===== кейсы: строка поиска на экране"):html.index("  .cx-act {")]
+    for gone in ("linear-gradient(120deg, rgba(160,113,255", "rgba(255,138,51", "#8854F3, #F97316", "rgba(249,115,22,0.35)", "border-box"):
+        assert gone not in cx_css, gone
+    assert ".cs-q:focus-within, .cx-q:focus-within { border-color: rgba(255,255,255,0.5); }" in cx_css
     assert "fetch('/assets/cases/' + L + '.json')" in html
     # владелец 02.12 (вечер): «website мы не спрашиваем, просто по задаче — Text your task»; подсказки «например… или mysite.com» нет
     assert "var URLRE = " not in html and "/site?url=" not in html and "cxSite" not in html and 'id="cx-site"' not in html
@@ -725,11 +730,13 @@ def _pbx():
 
 
 def test_playbook_turns_the_interview_into_as_is_and_to_be():
-    """FR-SITE167 (ред. 02.12 ночь). «Оставим плейбук, но по шагам: интервью, AS-IS — систематизация бизнеса, TO-BE — целевой
+    """FR-SITE167 (ред. 03.12). «Оставим плейбук, но по шагам: интервью, AS-IS — систематизация бизнеса, TO-BE — целевой
     бизнес-процесс, Playbook» — шаги меню наверху блока, без подписей; «анимации оставь — и друг за другом автоматом все»; «убери Support вверху, убери Интервью, AS-IS внизу,
     убери все рамки»; «можно выбрать один из 10 процессов на этапе интервью минималистично»; «слева градиентной палки нет»; граф навыков
     — «как стрелки и рамки операций, по рамкам только всё проходит, стрелки того цвета, что и блок предыдущий»; «пока установка агента —
-    появляется новый навык в зависимости от процентов»."""
+    появляется новый навык в зависимости от процентов». Владелец 03.12: «робот в плейбук в квадрат не засовывается»; «загрузка как была —
+    сделай там до 100 процентов»; «стрелки появляются в процессе, пока блоки операций ставятся»; «мердж плавно трансформируется красиво»;
+    «фиолетово-оранжевые переходы не надо»."""
     html = _html()
     sec = html[html.index('<section class="slide" id="strategy"'):html.index('<section class="slide" id="cases"')]
     # владелец 03.12: «"Tell me how your business works" — how белое»; лид — «закидываешь в Claude или в Codex — и готов будет агент,
@@ -749,7 +756,7 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
     assert ".pbx-tr { position: absolute; left: 20%; right: 20%; bottom: 0; height: 2px; background: var(--ul, #8854F3); transform: scaleX(0); transform-origin: 0 50%; }" in html
     assert "f.style.transform = j === k && dur === 0 ? 'scaleX(1)' : 'scaleX(0)';" in html, "черта — только у идущего пункта"
     for part in ('id="pbx-steps"', 'id="pbx-stage"', 'id="pbx-txt"', 'id="pbx-ops"', 'id="pbx-tb"', 'id="pbx-bot"', 'id="pbx-pick" role="radiogroup"',
-                 '<div class="inner split vis-top">', '<linearGradient id="pbx-g"'):
+                 '<div class="inner split vis-top">'):
         assert part in sec, part
     # сверху подписи процесса нет, внизу подписи этапа нет, рамки процесса и скобки слева нет
     for gone in ('pbx-name', 'pbx-top', 'pbx-ph', 'pbx-grp', 'pbx-br', 'pbxPh', 'pbxGrp', 'pbx-core', 'pbx-burst', 'pbx-sp', '@keyframes pbxRun',
@@ -758,20 +765,41 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
     css = html[html.index("  /* ===== ИИ-плейбук по шагам"):html.index("  /* меню (телефон): соцсети")]
     assert "box-shadow" not in css and "radial-gradient" not in css and "drop-shadow" not in css, "без свечений и подложек"
     # узлы, как на холсте Нейрония: серый — система, оранжевый — человек, фиолетовый — ИИ; стрелка — цвета узла, из которого выходит
-    assert ".pbx-nd.h { --c: #F97316; --ci: #ff8a33; } .pbx-nd.a { --c: #8854F3; --ci: #b08cff; } .pbx-nd.s { --c: rgba(255,255,255,0.3); --ci: #a0a8b8; }" in css
+    assert (".pbx-nd.h { --c: #F97316; --ci: #ff8a33; --rc: #ffd3b0; } .pbx-nd.a { --c: rgba(136,84,243,0.5); --ci: #b08cff; --rc: #a071ff; } "
+            ".pbx-nd.s { --c: rgba(255,255,255,0.3); --ci: #a0a8b8; --rc: #fff; }") in css, "рамка ИИ до работы — приглушённая: её заполнение видно"
     assert "PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' }" in html
     assert ".pbx-ed.h { --ec: #F97316; --eb: rgba(249,115,22,0.5); } .pbx-ed.a { --ec: #a071ff; --eb: rgba(136,84,243,0.6); }" in css
     assert ".pbx-ed::after { content: ''; position: absolute; left: 50%; bottom: -6px;" in css and "border-top: 6px solid var(--ec); }" in css, "стрелка"
     assert "if (i) h += '<i class=\"pbx-ed ' + list[i - 1][1] + '\"" in html, "у стрелки — исполнитель узла, из которого она выходит"
-    # градиент — только по рамке: штрих SVG по периметру; рамка операции ИИ заполняется; установка ИИ-сотрудника — по его рамке
-    assert ".pbx-rn rect { fill: none; stroke: url(#pbx-g); stroke-width: 1.5; stroke-dasharray: 0 100; }" in css and 'pathLength="100"' in html
+    # по рамке — штрих SVG по периметру одного цвета (светлый цвет узла); рамка операции ИИ заполняется; установка ИИ-сотрудника — по его
+    # рамке. Владелец 03.12: «фиолетово-оранжевые — давай не делаем переходы все эти» — градиента «фиолетовый → оранжевый» в блоке нет
+    assert ".pbx-rn rect { fill: none; stroke: var(--rc, #fff); stroke-width: 1.5; stroke-dasharray: 0 100; }" in css and 'pathLength="100"' in html
+    assert 'id="pbx-g"' not in html and "url(#pbx-g)" not in html and "pbx-defs" not in html and "<linearGradient" not in sec and "url(#" not in css
+    for a, b in re.findall(r"linear-gradient\(([^,()]+(?:\([^()]*\))?)\s*,\s*([^,()]+(?:\([^()]*\))?)\)", css):
+        assert a.strip() == b.strip(), ("в блоке — только одноцветные заливки", a, b)
     assert "@keyframes pbxLap {" in css and "@keyframes pbxFill { from { stroke-dasharray: 0 100; } to { stroke-dasharray: 100 0; } }" in css
     assert ".pbx-nd.a.done .pbx-rn rect, .pbx-ag.ok .pbx-rn rect { animation: none; stroke-dasharray: 100 0; }" in css
     assert ".pbx-ag.inst .pbx-rn rect { animation: pbxFill 2.6s linear both; }" in css
     # граф навыков: узлы-рамки и стрелки цвета ИИ — без градиентных палок; на каждой доле процентов установки — новый навык
     assert ".pbx-ar { --ec: #a071ff;" in css and ".pbx-sk {" in css and "border: 1.5px solid #8854F3;" in css
     assert "var at = t0 + dur * (q + 1) / m - 260;" in html, "навык — по процентам установки"
-    assert "pc.textContent = Math.round(q * 100 / 40) + '%';" in html and "PBXT = { ru: { ok: 'готов' }, en: { ok: 'ready' } }" in html
+    # загрузка — до 100 %, и «100 %» остаётся: слова «готов» нет (владелец 03.12: «загрузка как была — сделай там до 100 процентов»)
+    assert "pc.textContent = Math.round(q * 100 / 40) + '%';" in html and "PBXT" not in html and "pc.textContent = '100%';" in html
+    # ИИ-сотрудник — квадрат с роботом (владелец 03.12: «робот в плейбук в квадрат не засовывается»): операции ИИ съезжаются в центр, и из
+    # них встаёт квадрат; на каждой следующей он вздрагивает; в конце навыки уходят в квадрат, и он исчезает
+    assert (".pbx-ag { --rc: #a071ff; position: absolute; left: 50%; top: 50%; width: var(--tw); height: var(--tw); "
+            "margin: calc(var(--tw) / -2) 0 0 calc(var(--tw) / -2);") in css
+    assert "--tw: 120px;" in css and "--tw: 96px;" in css and "--tw: 84px;" in css and "--aw" not in css and "--ah" not in css
+    assert "<div class=\"pbx-ag\">' + pbxRing(21.25) + '<i class=\"fa-solid fa-robot\"></i><span class=\"nm\">' + pbxEsc(L.b) + '</span><span class=\"pc\">0%</span></div>'" in html
+    assert "{ transform: 'translateY(' + dy.toFixed(1) + 'px) scale(0.42)', opacity: 0 }" in html, "операция ИИ уходит в квадрат"
+    assert ".pbx-bot.bye .pbx-sk { opacity: 0; transform: translate(var(--bx), var(--by)) scale(0.4);" in css
+    assert "bot.classList.add('bye');" in html and "ag.classList.add('out');" in html
+    # AS-IS: стрелка — как только встали оба её узла (владелец 03.12: «стрелки появляются в процессе, пока блоки операций ставятся»)
+    assert "return land;" in html and "var at = Math.max(land[j] || 0, land[j + 1] || 0) + 200;" in html
+    # TO-BE: подписи «как есть» гаснут по пути, к месту приезжают рамки, в них проявляется узел «как будет» — сначала рамка, потом подпись
+    assert "$$('i, .nm', r).forEach(function (x) { x.animate([{ opacity: 1 }, { opacity: 0 }]" in html
+    assert "tbs[j].classList.add('mg');" in html and ".pbx-nd.mg { transform: none; transition: opacity 0.45s ease; }" in css
+    assert ".pbx-nd.mg > i, .pbx-nd.mg .nm { opacity: 0; transition: opacity 0.4s ease 0.12s; }" in css
     # выбор процесса — 10 значков, только на шаге «Интервью»
     assert ".pbx.k0 .pbx-pick { opacity: 1; visibility: visible;" in css
     assert "return '<button type=\"button\" role=\"radio\" data-i=\"' + i + '\"" in html
