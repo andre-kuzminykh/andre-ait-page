@@ -790,21 +790,6 @@ def test_phone_bubble_steps_aside_on_dense_slides():
     assert "root.classList.toggle('bub-off', ORDER[idx] === 'pricing' || ORDER[idx] === 'faq' || ((dense || ORDER[idx] === 'cases') && SH() < 700));" in html
 
 
-if __name__ == "__main__":
-    n = skipped = 0
-    for name, fn in sorted(globals().items(), key=lambda kv: (kv[0].startswith("test_render"), kv[0])):
-        if name.startswith("test_") and callable(fn):
-            try:
-                fn()
-            except Skip as e:
-                skipped += 1
-                print("skip", name + ":", e)
-                continue
-            print("ok  ", name)
-            n += 1
-    print("\nВсе тесты сайта пройдены:", n, "(пропущено: %d)" % skipped if skipped else "")
-
-
 def test_header_sound_icon_and_no_about_links():
     """FR-SITE174 (владелец 01.12): «на мобиле сначала меню, а потом кнопка бесплатной оценки наверху»; «микрофон — круг на фоне убери,
     просто иконка»; «About me и другие подобные ссылки убирай»."""
@@ -945,3 +930,67 @@ def test_no_ai_os_block():
         assert gone not in low, gone
     assert '<a class="ad" id="ad-os" href="https://neuronium.ai/ru/"' in html, "Нейроний — ссылкой в ценах"
 
+
+def _nesting_errors(rel):
+    """Лишние и перепутанные закрывающие теги: браузер на них закрывает предков (лишний </div> внутри слайда закрывает колоду
+    и #cv), и следующие экраны оказываются вне колоды — под её пустым слоем, где ничего не нажимается."""
+    from html.parser import HTMLParser
+    void = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr",
+            "path", "circle", "rect", "line", "stop", "use", "polyline", "polygon", "ellipse"}
+
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.stack, self.bad, self.slides = [], [], []
+
+        def handle_starttag(self, tag, attrs):
+            if tag in void:
+                return
+            a = dict(attrs)
+            if tag == "section" and "slide" in (a.get("class") or "").split():
+                self.slides.append((a.get("id"), [t for t, _ in self.stack][-1:], [i for _, i in self.stack]))
+            self.stack.append((tag, a.get("id")))
+
+        def handle_endtag(self, tag):
+            if tag in void:
+                return
+            if self.stack and self.stack[-1][0] == tag:
+                self.stack.pop()
+                return
+            self.bad.append((self.getpos()[0], tag))
+            for i in range(len(self.stack) - 1, -1, -1):
+                if self.stack[i][0] == tag:
+                    del self.stack[i:]
+                    break
+
+    p = P()
+    p.feed(_read(rel))
+    return p
+
+
+def test_every_slide_sits_inside_the_deck():
+    """NFR-SITE114 (владелец 03.12: «прайсинг ничего двинуть не могу»). Лишний </div> в разметке кейсов закрывал колоду раньше времени:
+    «Цены», «FAQ» и финал вставали вне <main class="deck"> — под её пустой слой (fixed, z-index 10), ползунок, кнопки и вопросы не
+    нажимались. Каждый экран — прямой потомок колоды, закрывающие теги без лишних, — на главной и на собранных из неё страницах."""
+    for rel in ("index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html", "about/index.html", "about/ru/index.html"):
+        p = _nesting_errors(rel)
+        assert not p.bad, (rel, p.bad[:5])
+        assert not p.stack, (rel, p.stack[-5:])
+        assert p.slides, rel
+        for sid, parent, ids in p.slides:
+            assert parent == ["main"] and "deck" in ids, (rel, sid, parent, ids[-3:])
+
+
+if __name__ == "__main__":
+    n = skipped = 0
+    for name, fn in sorted(globals().items(), key=lambda kv: (kv[0].startswith("test_render"), kv[0])):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+            except Skip as e:
+                skipped += 1
+                print("skip", name + ":", e)
+                continue
+            print("ok  ", name)
+            n += 1
+    print("\nВсе тесты сайта пройдены:", n, "(пропущено: %d)" % skipped if skipped else "")
