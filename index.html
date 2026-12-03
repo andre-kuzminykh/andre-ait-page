@@ -813,9 +813,10 @@
      роботом, операции ИИ входят в него; установка — до 100 %; стрелка AS-IS — как только встали оба её узла; узлы группы перетекают в узел
      «как будет»; штрих по рамке — одного цвета (светлый цвет узла), без фиолетово-оранжевого градиента.
      Ред. 03.12, вечер (владелец: «робот в круге, и фиолетово-оранжевая рамка заполняется и становится полностью фиолетовой, красивой, и в
-     том месте, где заполняется, идут уже стрелки — в момент заполнения, в том месте»): ИИ-сотрудник — круг с роботом; кольцо установки
-     заполняется по часовой стрелке от фиолетового к оранжевому у головы, в 100 % плавно становится фиолетовым; стрелка к навыку выходит из
-     точки кольца ровно тогда, когда заполнение её проходит, и она цвета кольца в этой точке. Фиолетово-оранжевое — только здесь ===== */
+     том месте, где заполняется, идут уже стрелки — в момент заполнения, в том месте»; «у робота стрелочки всегда фиолетовые, соответственно
+     фиолетовый должен успевать пробежать по кругу»): ИИ-сотрудник — круг с роботом; по кольцу по часовой стрелке впереди бежит оранжевая
+     голова, за ней — фиолетовый; стрелка к навыку (всегда фиолетовая) выходит из точки кольца ровно тогда, когда фиолетовый её проходит; в
+     100 % фиолетовый замыкает круг. Фиолетово-оранжевое — только здесь ===== */
   #strategy .split > .vis, .pbx { min-width: 0; }
   .pbx { position: relative; width: min(100%, 32rem); margin: 0 auto; --rh: 40px; --st: 58px; --sh: 330px; --nw: 252px; --pk: 52px;
     --tw: 132px; --kw: 168px; --kh: 36px; }
@@ -882,30 +883,28 @@
   .pbx-ed::after { content: ''; position: absolute; left: 50%; bottom: -6px; margin-left: -4px; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid var(--ec); }
   .pbx-ed.run { background: linear-gradient(var(--ec), var(--ec)) 0 0 / 100% 0% no-repeat, var(--eb); animation: pbxFlow 0.42s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
   @keyframes pbxFlow { to { background-size: 100% 100%; } }
-  /* Playbook (владелец 03.12, вечер: «робот в круге, фиолетово-оранжевая рамка заполняется и становится полностью фиолетовой»): ИИ-сотрудник —
-     круг с роботом в центре; операции ИИ входят в него по одной (круг вздрагивает на каждой); установка — кольцо заполняется по часовой
-     стрелке 0–100 % (--p — угол головы: от фиолетового в начале к оранжевому у головы, дальше — приглушённая дорожка); где голова проходит
-     навык — из этой точки кольца выходит стрелка к нему; в 100 % кольцо плавно становится фиолетовым (::after), стрелки — тоже; потом
-     навыки уходят в круг, и он исчезает — ИИ-сотрудник готов, дальше — следующий процесс */
+  /* Playbook (владелец 03.12, вечер: «робот в круге, фиолетово-оранжевая рамка заполняется и становится полностью фиолетовой»; «стрелочки
+     всегда фиолетовые — фиолетовый должен успевать пробежать по кругу»): ИИ-сотрудник — круг с роботом в центре; операции ИИ входят в него
+     по одной (круг вздрагивает на каждой); установка — по кольцу по часовой стрелке бегут два края: впереди оранжевая голова (--p), за ней
+     фиолетовый (--v); до --v кольцо фиолетовое, между ними — переход к оранжевому, дальше — приглушённая дорожка; где фиолетовый проходит
+     навык — из этой точки кольца выходит стрелка к нему; в 100 % фиолетовый замыкает круг; потом навыки уходят в круг, и он исчезает —
+     ИИ-сотрудник готов, дальше — следующий процесс */
   .pbx-bot { position: absolute; inset: 0; pointer-events: none; }
-  .pbx-ag { --p: 0deg; position: absolute; left: 50%; top: 50%; width: var(--tw); height: var(--tw); margin: calc(var(--tw) / -2) 0 0 calc(var(--tw) / -2);
+  .pbx-ag { --p: 0deg; --v: 0deg; position: absolute; left: 50%; top: 50%; width: var(--tw); height: var(--tw); margin: calc(var(--tw) / -2) 0 0 calc(var(--tw) / -2);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.6rem; border-radius: 50%;
     border: 2px solid transparent; text-align: center;
-    background: linear-gradient(#0b0b10, #0b0b10) padding-box, conic-gradient(#8854F3 0deg, #F97316 var(--p), rgba(136,84,243,0.28) 0) border-box;
+    background: linear-gradient(#0b0b10, #0b0b10) padding-box, conic-gradient(#8854F3 var(--v), #F97316 var(--p), rgba(136,84,243,0.28) 0) border-box;
     opacity: 0; transform: scale(0.7); transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1); }
-  .pbx-ag::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid #8854F3; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
-  .pbx-ag.ok::after { opacity: 1; }
   .pbx-ag.on { opacity: 1; transform: none; }
   .pbx-ag.out { opacity: 0; transform: scale(0.55); transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.65,0,0.35,1); }
   .pbx-ag > i { font-size: 22px; color: #b08cff; }
   .pbx-ag .nm { max-width: 86%; font: 700 11px/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .pbx-ag .pc { font: 600 11px/1 var(--fm); letter-spacing: 0.04em; color: var(--tx3); font-variant-numeric: tabular-nums; transition: color 0.3s ease; }
   .pbx-ag.ok .pc { color: #fff; }
-  /* стрелка — от кольца к навыку; цвет (color) — цвет кольца в точке, откуда она выходит: ставит установка, в 100 % — фиолетовый */
+  /* стрелка — от кольца к навыку, всегда фиолетовая (владелец 03.12: «у робота стрелочки всегда фиолетовые») */
   .pbx-ar { position: absolute; left: var(--x); top: var(--y); width: var(--d); height: 1.5px; margin-top: -0.75px; transform-origin: 0 50%;
     color: #8854F3; background: currentColor; transform: rotate(var(--a)) scaleX(0); transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
   .pbx-ar.on { transform: rotate(var(--a)) scaleX(1); }
-  .pbx-bot.ok .pbx-ar { transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), color 0.8s ease; }
   .pbx-ar::after { content: ''; position: absolute; right: -2px; top: 50%; margin-top: -4px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid currentColor; }
   .pbx-sk { position: absolute; left: calc(var(--x) - var(--kw) / 2); top: calc(var(--y) - var(--kh) / 2); width: var(--kw); height: var(--kh); display: flex; align-items: center;
     gap: 0.5rem; padding: 0 0.7rem; border-radius: 9px; border: 1.5px solid #8854F3; background: #0b0b10; font: 600 11px/1.2 var(--fd); color: #fff; white-space: nowrap;
@@ -929,7 +928,7 @@
   .pbx-pick button[aria-checked="true"]::after { transform: none; }
   .pbx-pick button:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: -2px; }
   @media (prefers-reduced-motion: reduce) {
-    .pbx-say, .pbx-nd, .pbx-ed, .pbx-ag, .pbx-ag::after, .pbx-ar, .pbx-sk, .pbx-txt mark, .pbx-pick, .pbx-steps button { transition: none !important; }
+    .pbx-say, .pbx-nd, .pbx-ed, .pbx-ag, .pbx-ar, .pbx-sk, .pbx-txt mark, .pbx-pick, .pbx-steps button { transition: none !important; }
     .pbx-wave i, .pbx-cur, .pbx-rn rect, .pbx-ed.run { animation: none !important; }
   }
   @container stage (max-width:767px) {
@@ -1977,11 +1976,12 @@
     return t + 1400;
   }
   /* Playbook (владелец 03.12, вечер: «робот в круге, и фиолетово-оранжевая рамка заполняется и становится полностью фиолетовой, красивой, и
-     в том месте, где заполняется, идут уже стрелки — в момент заполнения»; «загрузка — до 100 процентов»; замысел 02.12: «робот объединяет
-     операции, которые делает, устанавливается, навыки появляются вокруг по кругу, потом красиво исчезает — работа сделана»): узлы людей и
-     систем гаснут, в центре встаёт круг ИИ-сотрудника с роботом, операции ИИ входят в него по одной — круг вздрагивает; установка — кольцо
-     0–100 % по часовой стрелке; когда голова кольца проходит направление на навык, из этой точки кольца выходит стрелка к нему; 100 % —
-     кольцо и стрелки фиолетовые, держится, потом навыки уходят в круг, и он исчезает */
+     в том месте, где заполняется, идут уже стрелки — в момент заполнения»; «у робота стрелочки всегда фиолетовые, соответственно фиолетовый
+     должен успевать пробежать по кругу»; «загрузка — до 100 процентов»; замысел 02.12: «робот объединяет операции, которые делает,
+     устанавливается, навыки появляются вокруг по кругу, потом красиво исчезает — работа сделана»): узлы людей и систем гаснут, в центре
+     встаёт круг ИИ-сотрудника с роботом, операции ИИ входят в него по одной — круг вздрагивает; установка — по кольцу по часовой стрелке
+     впереди бежит оранжевая голова, за ней фиолетовый; когда фиолетовый проходит направление на навык, из этой точки кольца выходит
+     фиолетовая стрелка к нему; 100 % — фиолетовый замкнул круг, держится, потом навыки уходят в круг, и он исчезает */
   function pbxS3() { return pbxGraph(false); }
   function pbxGraph(now) {
     var L = PBX[pbxI][state.lang], st = $('#pbx-stage'), W = st.offsetWidth, H = st.offsetHeight, nds = $$('#pbx-tb .pbx-nd'),
@@ -2003,11 +2003,11 @@
            '<i class="fa-solid ' + sk[1] + '"></i><span>' + pbxEsc(sk[0]) + '</span></span>';
     });
     h += '<div class="pbx-ag"><i class="fa-solid fa-robot"></i><span class="nm">' + pbxEsc(L.b) + '</span><span class="pc">0%</span></div>';
-    var bot = $('#pbx-bot'); bot.classList.remove('bye'); bot.classList.remove('ok'); bot.innerHTML = h;
+    var bot = $('#pbx-bot'); bot.classList.remove('bye'); bot.innerHTML = h;
     var ag = $('.pbx-ag', bot), pc = $('.pc', ag), ars = $$('.pbx-ar', bot), sks = $$('.pbx-sk', bot);
     if (now) {
       nds.forEach(function (nd) { nd.classList.remove('on'); });
-      ag.style.setProperty('--p', '360deg'); ag.classList.add('on'); ag.classList.add('ok'); pc.textContent = '100%';
+      ag.style.setProperty('--p', '360deg'); ag.style.setProperty('--v', '360deg'); ag.classList.add('on'); ag.classList.add('ok'); pc.textContent = '100%';
       ars.concat(sks).forEach(function (e) { e.classList.add('on'); }); return 0;
     }
     /* люди и системы остаются у людей — их узлы гаснут; операции ИИ съезжаются в центр, и из них встаёт квадрат ИИ-сотрудника —
@@ -2026,24 +2026,20 @@
       if (q) pbxLater(function () { if (ag.animate) ag.animate([{ transform: 'none' }, { transform: 'scale(1.06)', offset: 0.35 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); }, at + 600);
     });
     pbxLater(function () { ag.classList.add('on'); }, 300 + 470);
-    /* установка — кольцо 0–100 % по часовой стрелке, проценты — с ним в одном кадре; голова кольца прошла направление на навык — из этой
-       точки выходит стрелка, через 0,16 с встаёт навык; цвет стрелки — цвет кольца в её точке (у головы оранжевый, дальше к фиолетовому) */
+    /* установка — по кольцу по часовой стрелке бегут оранжевая голова и за ней, на четверть круга позади, фиолетовый (одна скорость;
+       голова встаёт на 360°, фиолетовый догоняет); проценты — по фиолетовому, в одном кадре с ним; фиолетовый прошёл направление на
+       навык — из этой точки выходит фиолетовая стрелка, через 0,16 с встаёт навык */
     t0 = 300 + Math.max(0, ai.length - 1) * 260 + 760 + 220;
-    function pbxMix(r) { return 'rgb(' + [[136, 249], [84, 115], [243, 22]].map(function (c) { return Math.round(c[0] + (c[1] - c[0]) * r); }).join(',') + ')'; }
     function dial(f) {
-      var deg = f * 360;
-      ag.style.setProperty('--p', deg.toFixed(2) + 'deg'); pc.textContent = Math.floor(f * 100) + '%';
+      var a = Math.min(1, f * 1.25) * 360, v = Math.max(0, f * 1.25 - 0.25) * 360;
+      ag.style.setProperty('--p', a.toFixed(2) + 'deg'); ag.style.setProperty('--v', v.toFixed(2) + 'deg'); pc.textContent = Math.floor(v / 3.6) + '%';
       sks.forEach(function (sk, q) {
-        if (ths[q] > deg) return;
-        if (!ars[q].classList.contains('on')) { ars[q].classList.add('on'); pbxLater(function () { sk.classList.add('on'); }, 160); }
-        ars[q].style.color = pbxMix(ths[q] / Math.max(deg, 1e-3));
+        if (ths[q] > v || ars[q].classList.contains('on')) return;
+        ars[q].classList.add('on'); pbxLater(function () { sk.classList.add('on'); }, 160);
       });
     }
-    /* 100 %: кольцо и стрелки плавно становятся фиолетовыми (владелец: «и становится полностью фиолетовой, красивой») */
-    function fin() {
-      if (ag.classList.contains('ok')) return;
-      dial(1); bot.classList.add('ok'); ag.classList.add('ok'); ars.forEach(function (e) { e.style.color = ''; });
-    }
+    /* 100 %: фиолетовый замкнул круг (владелец: «и становится полностью фиолетовой, красивой») */
+    function fin() { if (ag.classList.contains('ok')) return; dial(1); ag.classList.add('ok'); }
     pbxLater(function () {
       var s0 = performance.now();
       (function tick() { var f = Math.min(1, (performance.now() - s0) / dur); dial(f); if (f < 1) pbxR = requestAnimationFrame(tick); else { pbxR = 0; fin(); } })();
