@@ -647,11 +647,6 @@
   .t-pr .cur { font-size: 22px; color: var(--tx3); margin: 0.4rem 0.2rem 0 0; }
   .t-pr .num { font-size: var(--nf); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
   .pb-sub { align-self: flex-end; display: flex; flex-direction: column; margin: 0 0 0.3rem 0.75rem; font-size: 12.5px; line-height: 1.45; color: var(--tx3); }
-  /* скидка (владелец 03.12, вечер — «цена со скидкой 10 %»): прежняя цена зачёркнута, «−10%» — оранжевым; копейки — мельче, сверху */
-  .pb-was s { text-decoration-thickness: 1px; }
-  .pb-was .pb-off { font-weight: 600; color: var(--o2); }
-  .t-pr .ct { display: inline-block; margin-left: 0.04em; font-size: 0.42em; letter-spacing: -0.01em; vertical-align: top; transform: translateY(0.16em); }
-  .t-pr .req .pb-was, .t-pr .free .pb-was { display: none; }
   .t-pr .req .cur, .t-pr .req .per { display: none; }
   .t-pr .req .num { align-self: center; font-size: calc(var(--nf) * 0.52); letter-spacing: -0.01em; }
   .t-pr .req .pb-sub { align-self: center; margin-bottom: 0; }
@@ -1292,11 +1287,12 @@
              Из пяти вариантов выбран «чек»: название и закрытая ИИ-модель, цена разово и тариф, ползунок с числом, четыре шага строками
              «шаг …… что даёт» (ИИ-зрелость — бесплатно, AS-IS, TO-BE, плейбук), кнопка, под ней «первый процесс — бесплатно» и Нейроний
              ссылкой («и там можно открыть, как в Claude и Codex»). Без плашек функций и без «100 сотрудников» («щас прайсинг нейрослоп»).
-             Сетка 03.12 (вечер): цена со скидкой 10 % (прежняя — зачёркнута), ИИ-навыков по ступени — первой строкой чека, слева на ползунке —
+             Сетка 03.12 (вечер): цена — прайс владельца, без скидки (владелец: «прайс надо перетащить, без „цена со скидкой“»), ИИ-навыков
+             по ступени — первой строкой чека, слева на ползунке —
              «Бесплатно» — только первый процесс (владелец 03.12: «бесплатно только первый процесс») -->
         <article class="pb-card" data-pkg="strategy">
           <div class="pb-top"><p class="pb-name" data-i18n="pb.n">ИИ-плейбук</p><p class="pb-lock"><i class="fa-solid fa-lock" aria-hidden="true"></i><span data-i18n="pb.lock">Закрытая ИИ-модель</span></p></div>
-          <div class="t-pr"><div class="pr-row" id="pb-row"><span class="cur">$</span><span class="num" id="pb-num"></span><span class="pb-sub"><span class="pb-was" id="pb-was"><s id="pb-old"></s> <b class="pb-off">−10%</b></span><span class="per" id="pb-per"></span><span class="pb-tier" id="pb-tier"></span></span></div></div>
+          <div class="t-pr"><div class="pr-row" id="pb-row"><span class="cur">$</span><span class="num" id="pb-num"></span><span class="pb-sub"><span class="per" id="pb-per"></span><span class="pb-tier" id="pb-tier"></span></span></div></div>
           <div class="emp">
             <label class="sz-l" for="emp-in" data-i18n="s8.step1">Сотрудников</label>
             <input class="rng" id="emp-n" type="range" min="0" max="1000" step="1" value="334" aria-label="Сотрудников" data-i18n-aria="emp">
@@ -1421,30 +1417,27 @@
     en: [[0.69,"Hi, I'm Andre AI"],[2.11,"also known as Dataist"],[3.93,"I help companies adapt"],[5.31,"to the new AI economy"],[7.53,"and scale without growing headcount"],[9.71,"I start by assessing"],[10.89,"where your business is today"],[12.93,"then build a clear"],[14.11,"AI transformation strategy"],[15.45,"and redesign how your company operates"],[18.05,"with AI employees working"],[20.01,"alongside your team"],[21.71,"Beyond business"],[22.91,"I'm building a personal AI assistant"],[24.81,"for a more mindful life"],[26.85,"And I teach people how to build"],[28.07,"AI agents, AI products"],[30.69,"and even AI companies"],[31.89,"on their own, without a team"],[34.27,"Because I believe the new economy"],[36.23,"will be built by people"],[37.17,"who create real value"],[38.83,"and take responsibility"],[39.67,"for what they build"],[41.47,"Through my media"],[42.77,"I share the news, technologies"],[44.41,"and insights shaping what comes next"],[46.95,"Everything I do"],[47.91,"is connected by one mission"],[49.77,"AI for Human Good"],[51.77,"The new AI economy is coming"],[53.97,"Let's build it together"]],
     ru: [[0.49,"Привет, я Андре AI"],[1.65,"также известный как Датаист"],[3.13,"Я помогаю компаниям адаптироваться"],[4.81,"к новой AI-экономике"],[6.15,"и масштабироваться без роста штата"],[8.09,"Сначала я оцениваю"],[9.51,"текущее состояние бизнеса"],[10.79,"затем выстраиваю"],[11.61,"понятную стратегию AI-трансформации"],[13.81,"и перестраиваю работу компании"],[15.49,"так, чтобы AI-сотрудники"],[17.29,"работали вместе с вашей командой"],[19.23,"Помимо бизнеса"],[20.15,"я создаю персонального AI-ассистента"],[22.59,"для более осознанной жизни"],[24.13,"А ещё я учу людей самостоятельно"],[25.87,"создавать AI-агентов, AI-продукты"],[28.53,"и даже AI-компании — без команды"],[30.85,"Я верю, что новую экономику"],[32.59,"будут строить люди"],[33.43,"которые создают реальную ценность"],[35.11,"и берут ответственность"],[36.29,"за то, что они делают"],[37.55,"В своих медиа я рассказываю"],[39.19,"о новостях, технологиях и идеях"],[41.19,"которые формируют наше будущее"],[43.01,"Всё, что я делаю"],[43.99,"объединяет одна миссия"],[45.43,"AI во благо людей"],[46.81,"Новая AI-экономика уже зарождается"],[49.65,"давайте строить её вместе"]]
   };
-  /* Цены (владелец 03.12, вечер — таблица «сотрудников · цена со скидкой 10 % · ИИ-навыков»). ИИ-плейбук — разово по сетке, цена без
-     скидки → со скидкой 10 %: 1 — $19 → $17,10; 2–3 — $49 → $44,10; 4–7 — $99 → $89,10; 8–14 — $190 → $171; 15–29 — $390 → $351;
-     30–45 — $590 → $531; 46–76 — $990 → $891; 77–115 — $1 490 → $1 341; 116–155 — $1 990 → $1 791; 156–198 — $2 490 → $2 241;
-     199–250 — $2 990 → $2 691; ИИ-навыков — по 10 на сотрудника верхней границы ступени (до 10 … до 2 500); бесплатно — только первый процесс
+  /* Цены (владелец 03.12, вечер — таблица «сотрудников · прайс · цена для клиента»: «мне прайс надо перетащить, без „цена со скидкой“»;
+     на сайте — «только прайс»). ИИ-плейбук — разово по сетке: 1 — $19; 2–3 — $49; 4–7 — $99; 8–14 — $190; 15–29 — $390; 30–45 — $590;
+     46–76 — $990; 77–115 — $1 490; 116–155 — $1 990; 156–198 — $2 490; 199–250 — $2 990; без зачёркнутой цены и без «−10%»; ИИ-навыков — по 10 на сотрудника верхней границы ступени (до 10 … до 2 500); бесплатно — только первый процесс
      (крайнее левое положение ползунка; владелец 03.12: «бесплатно только первый процесс»); от 251 — по запросу («полоска на 250 заканчивается, а написать можно сколько угодно —
      показываем нужный тариф»; владелец 01.12: «плейбук — по сетке, разово»). Цен ИИ ОС на сайте нет — ни в ценах, ни
      в FAQ (владелец 02.12, ночь: «цена одна в ценах», «из FAQ тоже убери цены ИИ ОС»): Нейроний — ссылкой. Консультантов на сайте нет
      (владелец 02.12: «убери всё, что касается консультантов»).
      Та же сетка — на лендинге ИИ-стратегии (собирается из этого файла) */
-  var MAXN = 251, RNG_MAX = 250, RNG_FREE = 60, PB_OFF = 10, PB_SKILLS = 10;
+  var MAXN = 251, RNG_MAX = 250, RNG_FREE = 60, PB_SKILLS = 10;
   var PB_TIERS = [[1, 19], [3, 49], [7, 99], [14, 190], [29, 390], [45, 590], [76, 990], [115, 1490], [155, 1990], [198, 2490], [250, 2990]];
-  /* ИИ-плейбук — разово по сетке: цена без скидки, в долларах */
+  /* ИИ-плейбук — разово по сетке, в долларах */
   function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }
-  /* цена со скидкой — в центах, без ошибок округления: $19 → 1710 */
-  function pbDeal(d) { return Math.round(d * (100 - PB_OFF)); }
 
   /* ползунок: слева — «Бесплатно» (0…RNG_FREE), дальше 1…250 по логарифму (1 — 16 — 250 на равных отрезках); набрать можно любое число —
      от 251 «по запросу» */
   function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, Math.max(0, v - RNG_FREE) / (1000 - RNG_FREE))))); }
   function nToPos(n) { return n >= RNG_MAX ? 1000 : RNG_FREE + Math.round(Math.log(Math.max(1, n)) / Math.log(RNG_MAX) * (1000 - RNG_FREE)); }
-  /* разряды: по-русски — неразрывным пробелом («1 341»), по-английски — запятой («1,341») */
+  /* разряды: по-русски — неразрывным пробелом («1 490»), по-английски — запятой («1,490») */
   function grp(d, L) { return String(d).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : ' '); }
-  /* деньги — в центах: «$1 341», «$17,10» (по-английски «$1,341», «$17.10»); целые — без копеек */
-  function money(c, L) { var d = Math.floor(c / 100), r = c % 100; return '$' + grp(d, L) + (r ? (L === 'en' ? '.' : ',') + (r < 10 ? '0' : '') + r : ''); }
+  /* деньги — целые доллары: по-русски «$1 490», по-английски «$1,490» */
+  function money(d, L) { return '$' + grp(Math.round(d), L); }
   function plural(n, f) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? f[0] : d >= 2 && d <= 4 && (h < 12 || h > 14) ? f[1] : f[2]; }
   var TXT = {
     ru: { free: 'Бесплатно', req: 'По запросу', contact: 'Связаться', once: 'разово', from: 'от', start: 'Начать бесплатно',
@@ -1504,7 +1497,7 @@
     'fq.q3': "What is TO-BE?", 'fa.q3': "Your target business, redesigned for AI: which operations AI agents take over, and where people review and decide.",
     'fq.q4': "What is the AI Playbook?", 'fa.q4': "Instructions to build the AI agents for your TO-BE processes. Drop the playbook into Claude or Codex — the agent is ready. It also opens in Neuronium.",
     'fq.q5': "What do I end up with?", 'fa.q5': "A ready plan: AS-IS and TO-BE processes, a playbook for every AI agent and a step-by-step rollout order.",
-    'fq.q6': "How much does it cost?", 'fa.q6': "The assessment is free. The playbook is a one-time payment by headcount, now 10% off: 1 — $17.10, 2–3 — $44.10, 4–7 — $89.10, 8–14 — $171, 15–29 — $351, 30–45 — $531, 46–76 — $891, 77–115 — $1,341, 116–155 — $1,791, 156–198 — $2,241, 199–250 — $2,691; over 250 — on request. Up to 10 AI skills per employee. Free — the first process only.",
+    'fq.q6': "How much does it cost?", 'fa.q6': "The assessment is free. The playbook is a one-time payment by headcount: 1 — $19, 2–3 — $49, 4–7 — $99, 8–14 — $190, 15–29 — $390, 30–45 — $590, 46–76 — $990, 77–115 — $1,490, 116–155 — $1,990, 156–198 — $2,490, 199–250 — $2,990; over 250 — on request. Up to 10 AI skills per employee. Free — the first process only.",
     'fq.q7': "How long does it take?", 'fa.q7': "The assessment takes 30 minutes, the playbook from a few days to two weeks, depending on the number of processes.",
     'fq.q8': "Can we do it all ourselves?", 'fa.q8': "Yes. Every step is built for you to take it yourself: the assessment, the interview, AS-IS and TO-BE — and you build the agents from the playbook in Claude, Codex or Neuronium.",
     'fq.q9': "Is it secure?", 'fa.q9': "The playbook is built on a closed AI model: your company data doesn’t go to public models and stays yours. AI agents get access only to the systems they need and follow the rules you approve.",
@@ -2513,15 +2506,14 @@
     rg.value = String(pos); rg.style.setProperty('--fill', (pos / 10).toFixed(2) + '%');
     rg.setAttribute('aria-valuetext', free ? P.free + ', ' + P.first : P.emp(n, more));
     var inp = $('#emp-in'); if (document.activeElement !== inp) inp.value = more ? MAXN + '+' : String(n);
-    /* крупно: доллары — разряды узким промежутком, копейки — мельче (.ct) */
-    function big(c) { var m = money(c, L).slice(1), k = m.search(/[.,]\d\d$/); return k < 0 ? thin(m) : thin(m.slice(0, k)) + '<span class="ct">' + m.slice(k) + '</span>'; }
-    /* карточка ИИ-плейбука: цена со скидкой по сетке, прежняя — зачёркнута, тариф, ИИ-навыков; слева на ползунке — «Бесплатно»;
+    /* крупно: разряды — узким промежутком */
+    function big(d) { return thin(money(d, L).slice(1)); }
+    /* карточка ИИ-плейбука: цена по сетке (прайс, без скидки), тариф, ИИ-навыков; слева на ползунке — «Бесплатно» (первый процесс);
        больше 250 — «По запросу» и «Связаться» (заявка) */
     var S = more ? null : pbPrice(n), tierTop = 0, i;
     for (i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) { tierTop = PB_TIERS[i][0]; break; }
     var row = $('#pb-row'); row.classList.toggle('req', !S || free); row.classList.toggle('free', free);
-    roll($('#pb-num'), free ? P.free : S ? big(pbDeal(S)) : P.req, quiet);
-    $('#pb-old').textContent = S ? money(S * 100, L) : '';
+    roll($('#pb-num'), free ? P.free : S ? big(S) : P.req, quiet);
     $('#pb-per').textContent = S && !free ? P.once : '';
     /* бесплатно — только первый процесс (владелец 03.12) */
     $('#pb-tier').textContent = free ? P.first : P.tier(tierTop, more);

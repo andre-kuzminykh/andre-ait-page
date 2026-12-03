@@ -399,7 +399,7 @@ def test_seat_price_formula():
     js = _calc_js()
     # владелец 02.12 (ночь): «цена одна в ценах», «из FAQ тоже убери цены ИИ ОС» — формулы ИИ ОС на сайте нет; сама формула —
     # на neuronium.ai (nr-page, src/data/pricing.ts), здесь — проверка, что она не разошлась с прежней (если цены вернут)
-    assert "var MAXN = 251, RNG_MAX = 250, RNG_FREE = 60, PB_OFF = 10, PB_SKILLS = 10;" in js and "CONSULT" not in js and "WORKFLOW" not in js
+    assert "var MAXN = 251, RNG_MAX = 250, RNG_FREE = 60, PB_SKILLS = 10;" in js and "CONSULT" not in js and "WORKFLOW" not in js
     assert "osPrice" not in _html() and "OS_MAX" not in _html() and "function nice(" not in _html()
 
     def nice(x):
@@ -422,56 +422,52 @@ def test_seat_price_formula():
 
 
 def test_ai_os_tiers():
-    """FR-SITE170 (ред. 03.12, вечер). Сетка владельца «сотрудников · цена со скидкой 10 % · ИИ-навыков»: бесплатно — 1 сотрудник, до 10
-    ИИ-навыков; 1 — $17,10 (до 10); 2–3 — $44,10 (до 30); 4–7 — $89,10 (до 70); 8–14 — $171 (до 140); 15–29 — $351 (до 290); 30–45 — $531
-    (до 450); 46–76 — $891 (до 760); 77–115 — $1 341 (до 1 150); 116–155 — $1 791 (до 1 550); 156–198 — $2 241 (до 1 980); 199–250 —
-    $2 691 (до 2 500); 251+ — по запросу; полоска кончается на 250, число можно набрать любое."""
+    """FR-SITE170 (ред. 03.12, вечер, третий круг). Таблица владельца «Сотрудников · Прайс · Цена для клиента» — «мне прайс надо
+    перетащить, без „цена со скидкой“»; на сайте — только прайс: 1 — $19 (до 10 ИИ-навыков); 2–3 — $49 (до 30); 4–7 — $99 (до 70);
+    8–14 — $190 (до 140); 15–29 — $390 (до 290); 30–45 — $590 (до 450); 46–76 — $990 (до 760); 77–115 — $1 490 (до 1 150); 116–155 —
+    $1 990 (до 1 550); 156–198 — $2 490 (до 1 980); 199–250 — $2 990 (до 2 500); 251+ — по запросу; бесплатно — только первый процесс;
+    полоска кончается на 250, число можно набрать любое."""
     import math
     js = _calc_js()
+    html = _html()
     m = re.search(r"var PB_TIERS = (\[\[.*?\]\]);", js)
     assert m, "сетка ИИ-плейбука"
     tiers = json.loads(m.group(1))
     assert tiers == [[1, 19], [3, 49], [7, 99], [14, 190], [29, 390], [45, 590], [76, 990], [115, 1490], [155, 1990], [198, 2490], [250, 2990]]
-    assert "var MAXN = 251, RNG_MAX = 250, RNG_FREE = 60, PB_OFF = 10, PB_SKILLS = 10;" in js
+    assert "var MAXN = 251, RNG_MAX = 250, RNG_FREE = 60, PB_SKILLS = 10;" in js
 
     def pb_price(n):
         for top, price in tiers:
             if n <= top:
                 return price, top
         return None, None
-    # таблица владельца: цена со скидкой 10 % (в центах) и ИИ-навыков — по 10 на сотрудника верхней границы ступени
-    owner = {1: (1710, 10), 2: (4410, 30), 3: (4410, 30), 4: (8910, 70), 7: (8910, 70), 8: (17100, 140), 14: (17100, 140),
-             15: (35100, 290), 29: (35100, 290), 30: (53100, 450), 45: (53100, 450), 46: (89100, 760), 76: (89100, 760),
-             77: (134100, 1150), 115: (134100, 1150), 116: (179100, 1550), 155: (179100, 1550), 156: (224100, 1980),
-             198: (224100, 1980), 199: (269100, 2500), 250: (269100, 2500)}
+    # таблица владельца: прайс и ИИ-навыков — по 10 на сотрудника верхней границы ступени
+    owner = {1: (19, 10), 2: (49, 30), 3: (49, 30), 4: (99, 70), 7: (99, 70), 8: (190, 140), 14: (190, 140), 15: (390, 290), 29: (390, 290),
+             30: (590, 450), 45: (590, 450), 46: (990, 760), 76: (990, 760), 77: (1490, 1150), 115: (1490, 1150), 116: (1990, 1550),
+             155: (1990, 1550), 156: (2490, 1980), 198: (2490, 1980), 199: (2990, 2500), 250: (2990, 2500)}
     got = {}
     for n in owner:
         p, top = pb_price(n)
-        got[n] = (round(p * (100 - 10)), top * 10)
+        got[n] = (p, top * 10)
     assert got == owner
     assert pb_price(251) == (None, None)
     assert "function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }" in js
-    assert "function pbDeal(d) { return Math.round(d * (100 - PB_OFF)); }" in js
     assert "var S = more ? null : pbPrice(n), tierTop = 0, i;" in js
     # бесплатно — только первый процесс (владелец 03.12: «бесплатно только первый процесс»)
     assert "$('#pb-tier').textContent = free ? P.first : P.tier(tierTop, more);" in js
     assert "$('#pb-skills').textContent = free ? P.skFirst : more ? P.req : P.sk(tierTop * PB_SKILLS);" in js
     assert "first: 'первый процесс', skFirst: 'из первого процесса'," in js and "first: 'first process', skFirst: 'from the first process'," in js
     assert "rg.setAttribute('aria-valuetext', free ? P.free + ', ' + P.first : P.emp(n, more));" in js
-    # прежняя цена зачёркнута, цена — со скидкой; копейки — мельче
-    assert "roll($('#pb-num'), free ? P.free : S ? big(pbDeal(S)) : P.req, quiet);" in js
-    assert "$('#pb-old').textContent = S ? money(S * 100, L) : '';" in js
-    assert '<span class="pb-was" id="pb-was"><s id="pb-old"></s> <b class="pb-off">−10%</b></span>' in _html()
-    # деньги — в центах: «$17,10», «$1 341»; по-английски «$17.10», «$1,341»
-    assert ("function money(c, L) { var d = Math.floor(c / 100), r = c % 100; return '$' + grp(d, L) + (r ? (L === 'en' ? '.' : ',') + "
-            "(r < 10 ? '0' : '') + r : ''); }") in js
-
-    def money(c, en):
-        d, r = divmod(c, 100)
-        g = format(d, ',').replace(',', ',' if en else '\xa0')
-        return '$' + g + (('.' if en else ',') + '%02d' % r if r else '')
-    assert [money(c, False) for c in (1710, 17100, 134100, 269100)] == ['$17,10', '$171', '$1\xa0341', '$2\xa0691']
-    assert [money(c, True) for c in (1710, 17100, 134100, 269100)] == ['$17.10', '$171', '$1,341', '$2,691']
+    # только прайс: без зачёркнутой цены, без «−10%», без копеек и без слова «скидка» на странице
+    assert "roll($('#pb-num'), free ? P.free : S ? big(S) : P.req, quiet);" in js
+    assert "function big(d) { return thin(money(d, L).slice(1)); }" in js
+    seen = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S)
+    for gone in ("pb-was", "pb-old", "pb-off", "pbDeal", "PB_OFF", 'class="ct"', ".t-pr .ct", "−10%", "10% off", "17,10", "17.10", "2 691", "2,691"):
+        assert gone not in seen, gone
+    assert "скидк" not in seen and "discount" not in seen.lower()
+    # деньги — целые доллары: «$1 490» (разряды неразрывным пробелом), по-английски «$1,490»
+    assert "function money(d, L) { return '$' + grp(Math.round(d), L); }" in js
+    assert "function grp(d, L) { return String(d).replace(/\\B(?=(\\d{3})+(?!\\d))/g, L === 'en' ? ',' : '\xa0'); }" in js
     # ползунок: слева — «Бесплатно» (0…60), дальше 1…250 по логарифму; 5 сотрудников — 334
     assert ("function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, Math.max(0, v - RNG_FREE) / (1000 - RNG_FREE))))); }"
             in js)
@@ -622,12 +618,12 @@ def test_faq_is_one_list_of_questions():
     assert "закрытой ИИ-модели" in faq and "closed AI model" in html
     assert "ИИ ОС" not in re.sub(r"<!--.*?-->", " ", faq, flags=re.S) and "How much is AI OS?" not in html and "$1 330" not in faq
     assert "Can we do it all ourselves?" in html and "онсультант" not in faq
-    # сетка 03.12 (вечер): со скидкой 10 %, ИИ-навыков на сотрудника, бесплатно — 1 сотрудник
-    assert "сейчас со скидкой 10 %: 1 — $17,10, 2–3 — $44,10, 4–7 — $89,10, 8–14 — $171" in faq and "199–250 — $2\xa0691" in faq
+    # сетка 03.12 (вечер): прайс без скидки, ИИ-навыков на сотрудника, бесплатно — только первый процесс
+    assert "Плейбук — разово, по числу сотрудников: 1 — $19, 2–3 — $49, 4–7 — $99, 8–14 — $190" in faq and "199–250 — $2\xa0990" in faq
     assert "На каждого сотрудника — до 10 ИИ-навыков. Бесплатно — только первый процесс." in faq
     assert "Up to 10 AI skills per employee. Free — the first process only." in html and "1 сотрудник и до 10" not in html
-    assert "now 10% off: 1 — $17.10, 2–3 — $44.10" in html and "199–250 — $2,691; over 250 — on request." in html
-    assert "$19, 2–5 — $59" not in html and "$2 490" not in faq
+    assert "one-time payment by headcount: 1 — $19, 2–3 — $49" in html and "199–250 — $2,990; over 250 — on request." in html
+    assert "$19, 2–5 — $59" not in html and "10% off" not in html
     for q in [q for _, q in qs] + [q for _, q in en]:
         assert len(q) <= 34, q
     assert ("$$('.qa').forEach(function (qa) { qa.addEventListener('toggle', function (e) { var d = e.target; if (!d.open) return; "
