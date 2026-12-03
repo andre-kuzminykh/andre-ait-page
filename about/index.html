@@ -620,6 +620,11 @@
   .t-pr .cur { font-size: 22px; color: var(--tx3); margin: 0.4rem 0.2rem 0 0; }
   .t-pr .num { font-size: var(--nf); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
   .pb-sub { align-self: flex-end; display: flex; flex-direction: column; margin: 0 0 0.3rem 0.75rem; font-size: 12.5px; line-height: 1.45; color: var(--tx3); }
+  /* скидка (владелец 03.12, вечер — «цена со скидкой 10 %»): прежняя цена зачёркнута, «−10%» — оранжевым; копейки — мельче, сверху */
+  .pb-was s { text-decoration-thickness: 1px; }
+  .pb-was .pb-off { font-weight: 600; color: var(--o2); }
+  .t-pr .ct { display: inline-block; margin-left: 0.04em; font-size: 0.42em; letter-spacing: -0.01em; vertical-align: top; transform: translateY(0.16em); }
+  .t-pr .req .pb-was, .t-pr .free .pb-was { display: none; }
   .t-pr .req .cur, .t-pr .req .per { display: none; }
   .t-pr .req .num { align-self: center; font-size: calc(var(--nf) * 0.52); letter-spacing: -0.01em; }
   .t-pr .req .pb-sub { align-self: center; margin-bottom: 0; }
@@ -633,6 +638,8 @@
   .pb-inc li > i { flex: 1 1 auto; min-width: 1rem; border-bottom: 1px dotted rgba(255,255,255,0.22); transform: translateY(-0.28em); }
   .pb-inc li > b { flex: 0 1 auto; min-width: 0; font-weight: 400; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pb-inc li > b.fr { font-weight: 600; color: var(--o2); }
+  /* ИИ-навыков — первой строкой чека, число меняется с ползунком */
+  .pb-inc li > b#pb-skills { font-weight: 600; color: #fff; }
   /* кнопка во всю ширину рамки: светлая, при наведении — белая, стрелка сдвигается (без перелива цветом) */
   .pb-card .t-go { display: flex; align-items: center; justify-content: center; gap: 0.65rem; height: 52px; padding: 0 1.3rem; border: 0; border-radius: 15px;
     background: #f3eef8; color: #0b0a10; font: 600 13px var(--fm); letter-spacing: 0.02em; white-space: nowrap; text-decoration: none; cursor: pointer;
@@ -655,7 +662,7 @@
     #pricing .frame > .inner { margin-top: 0; }
     .pr-split { gap: 1rem; } .pr-r { width: 100%; }
     .pb-card { --nf: 46px; padding: 1.15rem 1.1rem 1rem; border-radius: 22px; }
-    .t-pr { margin-top: 0.85rem; } .t-pr .cur { font-size: 17px; } .pb-sub { font-size: 11.5px; margin-left: 0.6rem; }
+    .t-pr { margin-top: 0.85rem; } .t-pr .cur { font-size: 17px; } .pb-sub { font-size: 11.5px; line-height: 1.3; margin-left: 0.6rem; }
     /* телефон: «Сотрудников» и число строкой, ползунок под ними во всю ширину — под палец */
     .emp { flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.5rem; margin-top: 0.9rem; }
     .emp .rng { order: 1; flex: 1 1 100%; height: 40px; }
@@ -1262,25 +1269,34 @@
     en: [[0.69,"Hi, I'm Andre AI"],[2.11,"also known as Dataist"],[3.93,"I help companies adapt"],[5.31,"to the new AI economy"],[7.53,"and scale without growing headcount"],[9.71,"I start by assessing"],[10.89,"where your business is today"],[12.93,"then build a clear"],[14.11,"AI transformation strategy"],[15.45,"and redesign how your company operates"],[18.05,"with AI employees working"],[20.01,"alongside your team"],[21.71,"Beyond business"],[22.91,"I'm building a personal AI assistant"],[24.81,"for a more mindful life"],[26.85,"And I teach people how to build"],[28.07,"AI agents, AI products"],[30.69,"and even AI companies"],[31.89,"on their own, without a team"],[34.27,"Because I believe the new economy"],[36.23,"will be built by people"],[37.17,"who create real value"],[38.83,"and take responsibility"],[39.67,"for what they build"],[41.47,"Through my media"],[42.77,"I share the news, technologies"],[44.41,"and insights shaping what comes next"],[46.95,"Everything I do"],[47.91,"is connected by one mission"],[49.77,"AI for Human Good"],[51.77,"The new AI economy is coming"],[53.97,"Let's build it together"]],
     ru: [[0.49,"Привет, я Андре AI"],[1.65,"также известный как Датаист"],[3.13,"Я помогаю компаниям адаптироваться"],[4.81,"к новой AI-экономике"],[6.15,"и масштабироваться без роста штата"],[8.09,"Сначала я оцениваю"],[9.51,"текущее состояние бизнеса"],[10.79,"затем выстраиваю"],[11.61,"понятную стратегию AI-трансформации"],[13.81,"и перестраиваю работу компании"],[15.49,"так, чтобы AI-сотрудники"],[17.29,"работали вместе с вашей командой"],[19.23,"Помимо бизнеса"],[20.15,"я создаю персонального AI-ассистента"],[22.59,"для более осознанной жизни"],[24.13,"А ещё я учу людей самостоятельно"],[25.87,"создавать AI-агентов, AI-продукты"],[28.53,"и даже AI-компании — без команды"],[30.85,"Я верю, что новую экономику"],[32.59,"будут строить люди"],[33.43,"которые создают реальную ценность"],[35.11,"и берут ответственность"],[36.29,"за то, что они делают"],[37.55,"В своих медиа я рассказываю"],[39.19,"о новостях, технологиях и идеях"],[41.19,"которые формируют наше будущее"],[43.01,"Всё, что я делаю"],[43.99,"объединяет одна миссия"],[45.43,"AI во благо людей"],[46.81,"Новая AI-экономика уже зарождается"],[49.65,"давайте строить её вместе"]]
   };
-  /* Цены (владелец 01.12). ИИ-плейбук — разово по сетке: 1 — $19, 2–5 — $59, 6–9 — $99, 10–18 — $190, 19–28 — $290, 29–48 — $490,
-     49–98 — $990, 99–148 — $1 490, 149–198 — $1 990, 199–250 — $2 490; от 251 — по запросу («полоска на 250 заканчивается, а написать можно
-     сколько угодно — показываем нужный тариф»; ответ владельца: «плейбук — по сетке, разово»). Цен ИИ ОС на сайте нет — ни в ценах, ни
+  /* Цены (владелец 03.12, вечер — таблица «сотрудников · цена со скидкой 10 % · ИИ-навыков»). ИИ-плейбук — разово по сетке, цена без
+     скидки → со скидкой 10 %: 1 — $19 → $17,10; 2–3 — $49 → $44,10; 4–7 — $99 → $89,10; 8–14 — $190 → $171; 15–29 — $390 → $351;
+     30–45 — $590 → $531; 46–76 — $990 → $891; 77–115 — $1 490 → $1 341; 116–155 — $1 990 → $1 791; 156–198 — $2 490 → $2 241;
+     199–250 — $2 990 → $2 691; ИИ-навыков — по 10 на сотрудника верхней границы ступени (до 10 … до 2 500); бесплатно — 1 сотрудник и до 10
+     ИИ-навыков (крайнее левое положение ползунка); от 251 — по запросу («полоска на 250 заканчивается, а написать можно сколько угодно —
+     показываем нужный тариф»; владелец 01.12: «плейбук — по сетке, разово»). Цен ИИ ОС на сайте нет — ни в ценах, ни
      в FAQ (владелец 02.12, ночь: «цена одна в ценах», «из FAQ тоже убери цены ИИ ОС»): Нейроний — ссылкой. Консультантов на сайте нет
      (владелец 02.12: «убери всё, что касается консультантов»).
      Та же сетка — на лендинге ИИ-стратегии (собирается из этого файла) */
-  var MAXN = 251, RNG_MAX = 250;
-  var PB_TIERS = [[1, 19], [5, 59], [9, 99], [18, 190], [28, 290], [48, 490], [98, 990], [148, 1490], [198, 1990], [250, 2490]];
-  /* ИИ-плейбук — разово по сетке */
+  var MAXN = 251, RNG_MAX = 250, RNG_FREE = 60, PB_OFF = 10, PB_SKILLS = 10;
+  var PB_TIERS = [[1, 19], [3, 49], [7, 99], [14, 190], [29, 390], [45, 590], [76, 990], [115, 1490], [155, 1990], [198, 2490], [250, 2990]];
+  /* ИИ-плейбук — разово по сетке: цена без скидки, в долларах */
   function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }
+  /* цена со скидкой — в центах, без ошибок округления: $19 → 1710 */
+  function pbDeal(d) { return Math.round(d * (100 - PB_OFF)); }
 
-  /* ползунок: 1…250 по логарифму (1 — 16 — 250 на равных отрезках); набрать можно любое число — от 251 «по запросу» */
-  function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, v / 1000)))); }
-  function nToPos(n) { return n >= RNG_MAX ? 1000 : Math.round(Math.log(Math.max(1, n)) / Math.log(RNG_MAX) * 1000); }
-  /* деньги — целые доллары: по-русски «$1 330» (разряды — неразрывным пробелом), по-английски «$1,330» */
-  function money(d, L) { return '$' + String(Math.round(d)).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : ' '); }
+  /* ползунок: слева — «Бесплатно» (0…RNG_FREE), дальше 1…250 по логарифму (1 — 16 — 250 на равных отрезках); набрать можно любое число —
+     от 251 «по запросу» */
+  function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, Math.max(0, v - RNG_FREE) / (1000 - RNG_FREE))))); }
+  function nToPos(n) { return n >= RNG_MAX ? 1000 : RNG_FREE + Math.round(Math.log(Math.max(1, n)) / Math.log(RNG_MAX) * (1000 - RNG_FREE)); }
+  /* разряды: по-русски — неразрывным пробелом («1 341»), по-английски — запятой («1,341») */
+  function grp(d, L) { return String(d).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : ' '); }
+  /* деньги — в центах: «$1 341», «$17,10» (по-английски «$1,341», «$17.10»); целые — без копеек */
+  function money(c, L) { var d = Math.floor(c / 100), r = c % 100; return '$' + grp(d, L) + (r ? (L === 'en' ? '.' : ',') + (r < 10 ? '0' : '') + r : ''); }
   function plural(n, f) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? f[0] : d >= 2 && d <= 4 && (h < 12 || h > 14) ? f[1] : f[2]; }
   var TXT = {
-    ru: { free: 'Бесплатно', req: 'По запросу', contact: 'Связаться', once: 'разово', from: 'от',
+    ru: { free: 'Бесплатно', req: 'По запросу', contact: 'Связаться', once: 'разово', from: 'от', start: 'Начать бесплатно',
+          sk: function (n) { return 'до ' + grp(n, 'ru'); },
           /* рамка цен: тариф плейбука по сетке */
           tier: function (t, more) { return more ? MAXN + '+ сотрудников' : t === 1 ? '1 сотрудник' : 'до ' + t + ' сотрудников'; },
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
@@ -1291,7 +1307,8 @@
                 loading: 'Загружаем кейсы…', fail: 'Кейсы не загрузились. Обновите страницу.', write: 'Написать Андрею' },
           path: { pick: 'ваш выбор', note: function (s, n) { return 'Вы выбрали: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'продолжить' },
           mw: { bad: 'Укажите Telegram (@username) или email' } },
-    en: { free: 'Free', req: 'On request', contact: 'Contact us', once: 'one-time', from: 'from',
+    en: { free: 'Free', req: 'On request', contact: 'Contact us', once: 'one-time', from: 'from', start: 'Start free',
+          sk: function (n) { return 'up to ' + grp(n, 'en'); },
           tier: function (t, more) { return more ? MAXN + '+ employees' : t === 1 ? '1 employee' : 'up to ' + t + ' employees'; },
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
           ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'] },
@@ -1324,7 +1341,7 @@
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
     's8.k': 'Pricing', 's8.h': '<span class="l">The <span class="go">install program</span></span><span class="l">for <span class="pv">AI employees</span></span>', 's8.step1': 'Employees',
     's8.sub': 'One-time, priced by headcount', 's8.first': 'First process free', 's8.c.strategy': 'Get your AI Playbook',
-    'pb.n': 'AI Playbook', 'pb.lock': 'Closed AI model', 'pb.s1': 'AI maturity', 'pb.v1': 'free', 'pb.v2': 'your business, systematized',
+    'pb.n': 'AI Playbook', 'pb.lock': 'Closed AI model', 'pb.sk': 'AI skills', 'pb.s1': 'AI maturity', 'pb.v1': 'free', 'pb.v2': 'your business, systematized',
     'pb.v3': 'redesigned for AI', 'pb.s4': 'Playbook', 'pb.v4': 'to build your AI agents',
     'pb.nr': 'Also opens in <a id="ad-os" href="https://neuronium.ai/" data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" target="_blank" rel="noopener">Neuronium</a> — like Claude and Codex',
     's9.h': '<span class="l">From <span class="pv">AI maturity</span></span><span class="l">to <span class="go">a ready plan</span></span>',
@@ -1333,7 +1350,7 @@
     'fq.q3': "What is TO-BE?", 'fa.q3': "Your target business, redesigned for AI: which operations AI agents take over, and where people review and decide.",
     'fq.q4': "What is the AI Playbook?", 'fa.q4': "Instructions to build the AI agents for your TO-BE processes. Drop the playbook into Claude or Codex — the agent is ready. It also opens in Neuronium.",
     'fq.q5': "What do I end up with?", 'fa.q5': "A ready plan: AS-IS and TO-BE processes, a playbook for every AI agent and a step-by-step rollout order.",
-    'fq.q6': "How much does it cost?", 'fa.q6': "The assessment is free. The playbook is a one-time payment by headcount: 1 — $19, 2–5 — $59, 6–9 — $99, 10–18 — $190, 19–28 — $290, 29–48 — $490, 49–98 — $990, 99–148 — $1,490, 149–198 — $1,990, 199–250 — $2,490; over 250 — on request. The first process is free.",
+    'fq.q6': "How much does it cost?", 'fa.q6': "The assessment is free. The playbook is a one-time payment by headcount, now 10% off: 1 — $17.10, 2–3 — $44.10, 4–7 — $89.10, 8–14 — $171, 15–29 — $351, 30–45 — $531, 46–76 — $891, 77–115 — $1,341, 116–155 — $1,791, 156–198 — $2,241, 199–250 — $2,691; over 250 — on request. Up to 10 AI skills per employee. Free — 1 employee and up to 10 AI skills.",
     'fq.q7': "How long does it take?", 'fa.q7': "The assessment takes 30 minutes, the playbook from a few days to two weeks, depending on the number of processes.",
     'fq.q8': "Can we do it all ourselves?", 'fa.q8': "Yes. Every step is built for you to take it yourself: the assessment, the interview, AS-IS and TO-BE — and you build the agents from the playbook in Claude, Codex or Neuronium.",
     'fq.q9': "Is it secure?", 'fa.q9': "The playbook is built on a closed AI model: your company data doesn’t go to public models and stays yours. AI agents get access only to the systems they need and follow the rules you approve.",
@@ -1386,7 +1403,7 @@
 
   function rr(el) { var r = el.getBoundingClientRect(), c = CV(); return { left: (r.left - c.x) / c.k, top: (r.top - c.y) / c.k, width: r.width / c.k, height: r.height / c.k }; }
   var slides = $$('.slide'), ORDER = slides.map(function (s) { return s.id; });
-  var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, emp: 5, period: 'month', pkg: 'platform', mwOpen: false, cxOpen: false, lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
+  var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, emp: 5, free: false, period: 'month', pkg: 'platform', mwOpen: false, cxOpen: false, lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
   var BASE = null, BASE_PH = null, DICT = PAGE.base === 'ru' ? EN : {};
   function t(k) { return state.lang === PAGE.base ? BASE[k] : (DICT[k] != null ? DICT[k] : BASE[k]); }
 
@@ -2323,19 +2340,24 @@
     $$('#pth [data-step="transformation"]').forEach(function (a) { a.setAttribute('href', entryUrl('transformation', n)); });
     $$('#pth [data-step="diag"]').forEach(function (a) { a.setAttribute('href', diagUrl()); });
     if (!rg) return;
-    var P = TXT[L], more = n >= MAXN, quiet = calcLang !== L;
+    var P = TXT[L], more = n >= MAXN, free = state.free && !more, quiet = calcLang !== L, pos = free ? 0 : nToPos(n);
     calcLang = L;
-    rg.value = String(nToPos(n)); rg.style.setProperty('--fill', (nToPos(n) / 10).toFixed(2) + '%'); rg.setAttribute('aria-valuetext', P.emp(n, more));
+    rg.value = String(pos); rg.style.setProperty('--fill', (pos / 10).toFixed(2) + '%');
+    rg.setAttribute('aria-valuetext', (free ? P.free + ', ' : '') + P.emp(n, more));
     var inp = $('#emp-in'); if (document.activeElement !== inp) inp.value = more ? MAXN + '+' : String(n);
-    function big(d) { return thin(money(d, L).slice(1)); }
-    /* карточка ИИ-плейбука: цена разово по сетке и тариф; больше 250 — «По запросу» и «Связаться» (заявка) */
+    /* крупно: доллары — разряды узким промежутком, копейки — мельче (.ct) */
+    function big(c) { var m = money(c, L).slice(1), k = m.search(/[.,]\d\d$/); return k < 0 ? thin(m) : thin(m.slice(0, k)) + '<span class="ct">' + m.slice(k) + '</span>'; }
+    /* карточка ИИ-плейбука: цена со скидкой по сетке, прежняя — зачёркнута, тариф, ИИ-навыков; слева на ползунке — «Бесплатно»;
+       больше 250 — «По запросу» и «Связаться» (заявка) */
     var S = more ? null : pbPrice(n), tierTop = 0, i;
     for (i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) { tierTop = PB_TIERS[i][0]; break; }
-    var row = $('#pb-row'); row.classList.toggle('req', !S);
-    roll($('#pb-num'), S ? big(S) : P.req, quiet);
-    $('#pb-per').textContent = S ? P.once : '';
-    $('#pb-tier').textContent = P.tier(tierTop, more);
-    var go = $('#pb-go'), gs = $('[data-i18n]', go); gs.innerHTML = S ? t(gs.getAttribute('data-i18n')) : P.contact;
+    var row = $('#pb-row'); row.classList.toggle('req', !S || free); row.classList.toggle('free', free);
+    roll($('#pb-num'), free ? P.free : S ? big(pbDeal(S)) : P.req, quiet);
+    $('#pb-old').textContent = S ? money(S * 100, L) : '';
+    $('#pb-per').textContent = S && !free ? P.once : '';
+    $('#pb-tier').textContent = free ? P.tier(1, false) : P.tier(tierTop, more);
+    $('#pb-skills').textContent = more ? P.req : P.sk((free ? 1 : tierTop) * PB_SKILLS);
+    var go = $('#pb-go'), gs = $('[data-i18n]', go); gs.innerHTML = free ? P.start : S ? t(gs.getAttribute('data-i18n')) : P.contact;
     go.setAttribute('href', S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource('strategy')));
     if (S) go.removeAttribute('aria-haspopup'); else go.setAttribute('aria-haspopup', 'dialog');
     /* Нейроний — ссылкой, без цены (владелец 02.12: «цена одна в ценах»; 03.12 — строкой под кнопкой: «и там можно открыть, как в Claude и Codex») */
@@ -2389,9 +2411,10 @@
   }
   if ($('#emp-n')) {
     /* цена меняется во время перетаскивания — событие input; число можно набрать: 1…999, 1000 и больше — «1000+» и «По запросу» */
-    $('#emp-n').addEventListener('input', function (e) { state.emp = posToN(+e.target.value); renderCalc(); });
+    /* крайнее левое положение — «Бесплатно» (1 сотрудник); набранное число — всегда платная ступень */
+    $('#emp-n').addEventListener('input', function (e) { var v = +e.target.value; state.free = v < RNG_FREE; state.emp = state.free ? 1 : posToN(v); renderCalc(); });
     var empIn = $('#emp-in');
-    empIn.addEventListener('input', function () { var v = parseInt(empIn.value.replace(/\D/g, ''), 10); if (v >= 1) { state.emp = Math.min(v, MAXN); renderCalc(); } });
+    empIn.addEventListener('input', function () { var v = parseInt(empIn.value.replace(/\D/g, ''), 10); if (v >= 1) { state.free = false; state.emp = Math.min(v, MAXN); renderCalc(); } });
     empIn.addEventListener('blur', function () { renderCalc(); });
     empIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); empIn.blur(); } });
     /* до 251 — обычный переход в продукт по кнопке пакета; от 251 — прежняя заявка */
