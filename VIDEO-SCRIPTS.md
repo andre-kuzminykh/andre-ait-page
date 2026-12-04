@@ -3,6 +3,8 @@
 Два ролика: главный (andre.technology, играет на всех экранах и сворачивается в кружок) и «С чего начать с ИИ»
 (andre.technology/ai-strategy/). Оба квадратные (1:1), говорящая голова, как сейчас.
 
+С 04.12 на главной у каждого экрана свой ролик — части нового сценария (раздел 4); главный ролик (раздел 1) остаётся на «Обо мне».
+
 Как читать: спокойно, в камеру, как коллеге. Одна строка таблицы — одна фраза субтитра. После записи пришлите файлы —
 субтитры (`CUES` в `index.html`, `cues` в `tools/build_pages.py`) нарезаются по звуку, тексты ниже — их основа.
 
@@ -60,6 +62,8 @@
 
 ## 3. По желанию — короткие ролики на каждый экран (8–12 секунд)
 
+Записаны 04.12 по новому сценарию — см. раздел 4 (этот раздел — прежний набросок).
+
 Движок уже умеет играть свой ролик на каждом экране (в `index.html` — `HEADS[id].src` и `cues`). Если захотите записать:
 
 | Экран | Русский | English |
@@ -71,3 +75,39 @@
 | Кейсы | Напишите свою задачу или вставьте адрес сайта — покажу, как её решают ИИ-агенты. | Type your task or paste your website — I’ll show how AI agents solve it. |
 | Цены | Укажите, сколько у вас сотрудников, — цена посчитается сразу. Первый процесс — бесплатно. | Enter your headcount and the price updates right away. Your first process is free. |
 | Финал | Масштабируйте бизнес без роста штата. Начните с бесплатной диагностики. | Scale your business without growing headcount. Start with the free assessment. |
+
+---
+
+## 4. Ролики по экранам главной — записаны 04.12, нарезаны (FR-SITE190, NFR-SITE115)
+
+Владелец 04.12: «добавил новые видосы — en1, en2 и en3 + ru; мне надо нарезать эти видосы на каждый блок; я скинул тайминги, чтобы
+нарезать на блоки». Сценарий — 10 частей, по одной на экран главной (FR-SITE184). Записи: `assets/ru.mp4` (весь сценарий),
+`assets/en1.mp4` (части 1–4), `assets/en2.mp4` (5–8), `assets/en3.mp4` (9–10); расшифровки по словам — `assets/heads/ru.srt`,
+`assets/heads/en.srt` (английская — со склейки трёх файлов). Ролики экранов — `assets/heads/<ru|en>/NN-<экран>.mp4`.
+
+Текст ниже — как записано (по расшифровке; субтитры на сайте идут по нему же, а не по сценарию). Разрез — середина паузы между частями,
+в секундах файла записи.
+
+| # | Экран | Русский (как записано) | English (as recorded) | Разрез RU · EN |
+|---|---|---|---|---|
+| 1 | Знакомство (`hero`) | Привет, я Андрей. Я помогаю компаниям расти без найма сотрудников. Сегодня часть работы можно делегировать AI-сотрудникам. Они берут на себя рутину, а люди становятся их менеджерами. Расскажу, как это сделать. | Hi, I'm Andre. I help companies grow without hiring more employees. Today, you can delegate part of your team's workload to AI employees. They handle the routine work and your team manages them. Let me show you how. | `ru.mp4` 0,00–13,72 · `en1.mp4` 0,00–12,52 |
+| 2 | Диагностика (`maturity`) | Начните с бесплатной AI-диагностики бизнеса. Ответьте на 35 вопросов, чтобы понять, насколько ваша компания готова к AI-трансформации. Я подскажу, что может помешать внедрению и с чего стоит начать. | Start with a free AI maturity assessment for your business. Answer 35 questions to find out how ready your company is for AI transformation. I'll show you what might stand in the way and where to start. | `ru.mp4` 13,72–26,69 · `en1.mp4` 12,52–23,83 |
+| 3 | Систематизация (`mapping`) | Систематизация бизнеса начинается с интервью. Вы делитесь ссылкой с коллегами, и каждый из вас своими словами рассказывает, как устроена его работа. Я задаю уточняющие вопросы, и в итоге вы получаете карту бизнес-процессов, своего рода рентген вашего бизнеса. | To organize your business processes, I start by interviewing your team. You share a link with your colleagues and each of you describes in your own words how you work. I ask follow-up questions and use your answers to create a process map, a kind of x-ray of your business. | `ru.mp4` 26,69–43,20 · `en1.mp4` 23,83–38,23 |
+| 4 | Автоматизация (`playbook`) | По карте процессов я определяю, какие задачи можно передать AI-сотрудникам, а где решение остаётся за человеком. Вы получаете пошаговый план автоматизации, в котором указано, каких AI-сотрудников подключить. | That process map helps me identify which tasks you can delegate to AI employees and which decisions should stay with your team. You get a step-by-step automation plan that shows you which AI employees to bring on board. | `ru.mp4` 43,20–56,10 · `en1.mp4` 38,23–конец |
+| 5 | Внедрение (`deploy`) | Вы выбираете платформу и по инструкции подключаете AI-сотрудников к своим рабочим системам. Если понадобится помощь, вы можете обратиться к моим коллегам. | You choose a platform and follow the instructions to connect your AI employees to the systems you already use. If you need help, you can reach out to my colleagues. | `ru.mp4` 56,10–65,40 · `en2.mp4` 0,15–8,67 |
+| 6 | Сопровождение (`support`) | После запуска я помогаю вашей команде адаптироваться к работе с AI-сотрудниками и подсказываю, как обучать агентов на ваших данных, чтобы они лучше справлялись с задачами. | After launch, I help your team get comfortable working with AI employees. I also show you how to train the agents on your own data so they get better at the tasks you give them. | `ru.mp4` 65,40–75,50 · `en2.mp4` 8,67–17,72 |
+| 7 | Результаты (`cases`) | Не знаете, с чего начать? Я больше 12 лет помогаю компаниям внедрять AI. За это время я собрал сотни кейсов о том, как AI решает конкретные бизнес-задачи. Возможно, вашу задачу я уже решал. | Not sure where to start? I've spent more than 12 years helping companies put AI to work. Along the way, I've collected hundreds of case studies showing how AI solves specific business problems. I may have already solved yours. | `ru.mp4` 75,50–88,85 · `en2.mp4` 17,72–30,35 |
+| 8 | Стоимость (`pricing`) | Диагностика и разбор первого процесса бесплатна. В подписку входят систематизация вашего бизнеса, разработка инструкций по подключению AI-сотрудников и моя поддержка после запуска. Стоимость зависит от числа сотрудников в вашей компании. | The assessment and the review of your first business process are both free. Your subscription includes a map of your processes, a setup guide for connecting AI employees to your systems, and my support after launch. Pricing depends on the number of employees in your company. | `ru.mp4` 88,85–103,99 · `en2.mp4` 30,35–45,00 |
+| 9 | Вопросы (`faq`) | Можете ли вы сами составить план автоматизации? Для этого вам понадобятся специалисты, которые опросят сотрудников, соберут их ответы в единую картину и на её основе составят план AI-трансформации. Я профессионально веду весь процесс — от интервью до готового плана и поддержки. | Can you put together an automation plan yourself? You'll need specialists to interview your employees, piece together how the company works, and use what they learn to build your AI transformation plan. I manage that entire process, from the first interview through planning and ongoing support. | `ru.mp4` 103,99–121,45 · `en3.mp4` 0,00–15,82 |
+| 10 | Финал (`start`) | Ваш бизнес может расти без роста штата. Начните с бесплатной AI-диагностики и разбора одного процесса. Добро пожаловать в новую экономику. Экономику, в которой люди и AI работают вместе. | Your business can grow without hiring more employees. Start with a free AI maturity assessment and a review of your first business process. Welcome to the new economy, an economy where people and AI work together. | `ru.mp4` 121,45–конец · `en3.mp4` 15,82–конец |
+
+Отличия записи от сайта, которые решает владелец:
+- «Стоимость»: в записи «в подписку входят…» / “your subscription includes…”, а на сайте цена плейбука — разово, по числу сотрудников
+  (FR-SITE170). Либо перезаписать часть 8, либо поменять модель цен на сайте.
+- Речь местами отличается от сценария (например, «Привет, я Андрей», «AI-сотрудники»): субтитры — по записи, тексты экранов — по сайту.
+
+Как перерезать (нужен ffmpeg): поправить таблицу разрезов `CUTS` в `tools/cut_heads.py` и запустить `python3 tools/cut_heads.py` — режет
+20 роликов и пишет субтитры в `index.html` (участок `/* heads:start */ … /* heads:end */`). Новая запись того же текста — заменить файл в
+`assets/`, пересчитать паузы (`ffmpeg -i assets/ru.mp4 -af silencedetect=n=-38dB:d=0.12 -f null -`) и поправить `CUTS`; новая
+расшифровка — заменить `assets/heads/*.srt` и запустить `python3 tools/cut_heads.py --cues`. Проверка без ffmpeg (её же делает
+`tests/test_site.py`): `python3 tools/cut_heads.py --check`.

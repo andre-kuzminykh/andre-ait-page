@@ -8,8 +8,8 @@
 Прод = ветка **`main`**: всё, что попадает в `main`, сразу уходит на сайт.
 
 - `index.html` — главная одним файлом: инлайновые CSS и vanilla-JS, без
-  сборки, без зависимостей. С 01.12 (FR-SITE150…173) — девять экранов, без блока «Путь»
-  (`<section class="slide" id=…>`, порядок = `ORDER`) на холсте (`#stage`, масштаб ставит скрипт в
+  сборки, без зависимостей. С 04.12 (FR-SITE184…190) — десять экранов по сценарию озвучки, без блока «Путь»
+  (`<section class="slide" id=…>`, порядок = `ORDER`; сцены «Маппинг · Плейбук · Внедрение · Поддержка» — таблица `SC`) на холсте (`#stage`, масштаб ставит скрипт в
   `<head>`: до 1440 px — один к одному, как neuronium.ai, шире — плавно до ×1,35); ИИ-мозг — граф
   `BRV`/`BRE`, путь работы — `BRL`. Это и движок лендинга ИИ-стратегии и «Обо мне»: участки между метками
   `page:meta`, `page:nav`, `page:menu`, `page:deck`, `page:css`, `page:config` подменяет сборка.
@@ -20,6 +20,10 @@
 - `tools/contact-relay/` — ретранслятор сообщений «Написать» в Telegram (и почту): Cloudflare Worker, развёртывание —
   его README; адрес — `RELAY` в `index.html`.
 - `VIDEO-SCRIPTS.md` — тексты роликов главной и лендинга ИИ-стратегии.
+- `assets/heads/<ru|en>/NN-<экран>.mp4` — ролик-кружок каждого экрана главной; режет из записей владельца
+  (`assets/ru.mp4`, `en1–en3.mp4`) и пишет субтитры (`HEADS` между `/* heads:start */ … /* heads:end */` в `index.html`)
+  `python3 tools/cut_heads.py` (нужен ffmpeg; таблица разрезов — в скрипте, расшифровки — `assets/heads/*.srt`,
+  FR-SITE190, NFR-SITE115); участок `HEADS` руками не правится.
 - `privacy/`, `terms/` (+ `ru/`) — юридические страницы, собирает
   `tools/build_legal.py` (FR-SITE96); руками не правятся.
 - `automation/` — страницы курса по автоматизации:
@@ -64,6 +68,7 @@
    python3 tests/test_partners.py   # сайт партнёров; проверки в Chromium — если есть Playwright
    python3 tests/test_pages.py      # лендинг ИИ-стратегии и «Обо мне» (собраны из главной)
    python3 tools/build_pages.py --check && python3 tools/build_cases.py --check
+   python3 tools/cut_heads.py --check   # ролики экранов на месте, субтитры совпадают с расшифровкой
    ```
 5. **Вёрстку проверяй в реальном браузере** (Playwright/Chromium): десктоп
    1440×900 и 1024×768, мобилка 390×844; для automation-страниц — обе темы

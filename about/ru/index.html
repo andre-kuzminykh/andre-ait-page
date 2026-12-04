@@ -183,16 +183,16 @@
     padding: 0 var(--gut); padding-top: calc(env(safe-area-inset-top, 0px) + var(--safe-t, 0px) / var(--sk, 1)); height: calc(var(--hdr) + var(--safe-t, 0px) / var(--sk, 1)); }
   .logo img { width: clamp(2.4rem, 10cqw, 2.75rem); height: clamp(2.4rem, 10cqw, 2.75rem); object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
   .nav { display: none; }
-  @container stage (min-width:1180px) {
+  @container stage (min-width:1280px) {
     .nav { display: flex; align-items: center; gap: 0.1rem; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: 40px;
       background: rgba(10,10,16,0.5); border: 1px solid var(--line2); border-radius: 999px; padding: 0 0.55rem; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
     .nav a { font-size: 14px; color: var(--tx3); padding: 0.3rem 0.62rem; white-space: nowrap; transition: color 0.25s; }
     .nav a.on { color: #fff; background: linear-gradient(var(--ul, #8854F3), var(--ul, #8854F3)) no-repeat bottom center / 60% 2px; }
     .nav a:hover { color: #fff; }
   }
-  /* окно 1180…1339: пунктов пять, и они длиннее («Систематизация», «Pricing & FAQ», владелец 04.12) — меню плотнее, на язык и кнопку
-     справа не наезжает */
-  @container stage (min-width:1180px) and (max-width:1339px) { .nav { padding: 0 0.4rem; } .nav a { padding: 0.3rem 0.42rem; font-size: 13px; } }
+  /* восемь пунктов (владелец 04.12: «это получается 8 элементов меню»): меню в шапке — с окна 1280, в окне 1280…1439 оно плотнее и на
+     язык и кнопку справа не наезжает; уже 1280 — бургер */
+  @container stage (min-width:1280px) and (max-width:1439px) { .nav { padding: 0 0.4rem; } .nav a { padding: 0.3rem 0.42rem; font-size: 13px; } }
   .hdr-r { display: flex; align-items: center; gap: clamp(0.4rem, 1.6cqw, 0.9rem); }
   .lang { position: relative; display: flex; align-items: center; }
   .lang-b { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.4rem; padding: 0 0.7rem; border: 0; border-radius: 999px; background: none; cursor: pointer;
@@ -212,7 +212,7 @@
   .cta { height: clamp(2.2rem, 9cqw, 40px); padding: 0 clamp(0.8rem, 3cqw, 1.15rem); font-size: clamp(9.5px, 2.6cqw, 11.5px); letter-spacing: 0.1em; gap: 0.45rem; }
   .burger { display: flex; align-items: center; justify-content: center; width: clamp(2.3rem, 10cqw, 40px); height: clamp(2.3rem, 10cqw, 40px); border-radius: 999px;
     background: rgba(10,10,16,0.55); border: 1px solid var(--line2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); cursor: pointer; padding: 0; color: #fff; }
-  @container stage (min-width:1180px) { .burger { display: none; } }
+  @container stage (min-width:1280px) { .burger { display: none; } }
   @container stage (max-width:380px) { .cta .cta-long { display: none; } .cta { padding: 0 0.75rem; } }
 
   .menu { position: fixed; inset: 0; z-index: 80; background: var(--bg); display: none; flex-direction: column; justify-content: center; align-items: center;
@@ -362,8 +362,9 @@
   .h2 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.16; color: #fff; font-size: 22px; text-wrap: balance; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
   /* компьютер: 36px; на более узком холсте (высокое окно) — чуть меньше, чтобы строка заголовка помещалась в свою колонку */
   @container stage (min-width:768px) { .h2 { font-size: min(36px, 2.9cqw); letter-spacing: 0; } }
+  /* заголовок — всегда ровно две строки (владелец 04.12: «всегда title 2 строки, под title 1 строка — всегда, как хочешь, должно
+     вмещаться»): строки не переносятся ни на одном экране; не влезает строка — кегль по колонке уменьшает fitOne() */
   .h2 .l { display: block; white-space: nowrap; }
-  @container stage (max-width:767px) { .h2 .l { white-space: normal; } }
   .meta { margin: clamp(0.8rem, 2cqh, 1.2rem) 0 0; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tx3); }
   .meta b { color: var(--o2); font-weight: 700; }
   .gp { color: var(--p2); } .go { color: var(--o2); }
@@ -483,6 +484,9 @@
   /* ===== 3. радар ===== */
   .radar { position: relative; max-width: 720px; margin: 0 auto; }
   #radar { width: 100%; height: auto; overflow: visible; max-height: 60cqh; }
+  /* мобильная вёрстка в широком невысоком окне (планшет лёжа, окно ~920×700): радар по ширине выходил выше места — кнопка уходила за низ
+     экрана; над текстом (≈ 400 px с шапкой и уровнями) — не выше остатка высоты */
+  @container stage (max-width:1023px) { #radar { max-height: min(60cqh, calc(100cqh - 400px)); } }
   #radar .rg { fill: none; stroke: rgba(255,255,255,0.07); }
   #radar .ra { stroke: rgba(255,255,255,0.06); }
   #radar .rp { stroke-width: 2.4; filter: drop-shadow(0 0 14px rgba(160,113,255,0.45)); }
@@ -832,11 +836,13 @@
      фиолетовый должен успевать пробежать по кругу»): ИИ-сотрудник — круг с роботом; по кольцу по часовой стрелке впереди бежит оранжевая
      голова, за ней — фиолетовый; стрелка к навыку (всегда фиолетовая) выходит из точки кольца ровно тогда, когда фиолетовый её проходит; в
      100 % фиолетовый замыкает круг. Фиолетово-оранжевое — только здесь ===== */
-  #strategy .split > .vis, .pbx { min-width: 0; }
+  .sc-s .split > .vis, .pbx { min-width: 0; }
   .pbx { position: relative; width: min(100%, 32rem); margin: 0 auto; --rh: 40px; --st: 58px; --sh: 330px; --nw: 252px; --pk: 52px;
     --tw: 132px; --kw: 168px; --kh: 36px; }
-  /* шагов в блоке нет — они в шапке: «Систематизация» (интервью, AS-IS) и «Автоматизация» (TO-BE, плейбук), владелец 04.12 */
-  .pbx-stage { position: relative; height: var(--sh); }
+  /* сцены пути — отдельные экраны (владелец 04.12: «это разные блоки»), высота у всех одна (--H): у «Маппинга» под сценой — выбор
+     процесса (--pk), у остальных сцена занимает и это место — пара «текст + сцена» на четырёх экранах стоит одинаково */
+  .sc { --H: calc(var(--sh) + var(--pk)); } .sc.pick { --H: var(--sh); }
+  .pbx-stage { position: relative; height: var(--H); }
   .pbx.swap .pbx-stage > * { opacity: 0 !important; transition: opacity 0.4s ease; }
   /* Интервью: волна голоса и рассказ печатной машинкой; слова-действия подчёркиваются цветом того, кто их делает */
   .pbx-say { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
@@ -858,7 +864,7 @@
   /* слово в полёте: из рассказа — в название операции */
   .pbx-ghost { position: absolute; z-index: 3; margin: 0; white-space: nowrap; transform-origin: 0 0; font-weight: 600; color: #fff; pointer-events: none; will-change: transform, opacity; }
   /* узлы — операции, как на холсте Нейрония: рамка цвета исполнителя и его значок; стрелки сверху вниз — цвета узла, из которого выходят */
-  .pbx-flow { position: absolute; inset: 0; --o: calc((var(--sh) - (var(--n, 1) - 1) * var(--st) - var(--rh)) / 2); }
+  .pbx-flow { position: absolute; inset: 0; --o: calc((var(--H) - (var(--n, 1) - 1) * var(--st) - var(--rh)) / 2); }
   .pbx-nd { --c: rgba(255,255,255,0.3); --ci: #a0a8b8; position: absolute; left: calc(50% - var(--nw) / 2); width: var(--nw); top: calc(var(--o) + var(--i) * var(--st)); height: var(--rh);
     display: flex; align-items: center; gap: 0.62rem; padding: 0 0.8rem; border-radius: 10px; border: 1.5px solid var(--c); background: #0b0b10;
     opacity: 0; transform: scale(0.92); will-change: transform, opacity; transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
@@ -872,7 +878,7 @@
   .pbx-nd.mg.on > i, .pbx-nd.mg.on .nm { opacity: 1; }
   .pbx-nd.mg.same, .pbx-nd.mg.same > i, .pbx-nd.mg.same .nm { transition: none; }
   /* процесс работает: по рамке узла бежит светлый штрих цвета узла; рамка операции ИИ (до работы — приглушённая) заполняется фиолетовым и
-     остаётся; установка ИИ-сотрудника — так же по рамке квадрата. Один цвет на штрих — без фиолетово-оранжевого градиента (владелец 03.12) */
+     остаётся; установка ИИ-сотрудника — по кольцу его круга. Один цвет на штрих — без фиолетово-оранжевого градиента (владелец 03.12) */
   .pbx-rn { position: absolute; left: -0.75px; top: -0.75px; width: calc(100% + 1.5px); height: calc(100% + 1.5px); overflow: visible; pointer-events: none; }
   .pbx-rn rect { fill: none; stroke: var(--rc, #fff); stroke-width: 1.5; stroke-dasharray: 0 100; }
   .pbx-nd.run .pbx-rn rect { animation: pbxLap 1.1s cubic-bezier(0.45, 0, 0.55, 1) both; }
@@ -917,13 +923,11 @@
   .pbx-sk.on { opacity: 1; transform: none; }
   .pbx-sk > i { flex: 0 0 auto; width: 13px; text-align: center; font-size: 11px; color: #b08cff; }
   .pbx-sk > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  /* конец установки: стрелки втягиваются в квадрат, навыки уходят в него (--bx, --by — путь до центра) */
+  /* конец установки: стрелки втягиваются в круг ИИ-сотрудника, навыки уходят в него (--bx, --by — путь до центра) */
   .pbx-bot.bye .pbx-ar { transform: rotate(var(--a)) scaleX(0); transition: transform 0.4s cubic-bezier(0.65,0,0.35,1); }
   .pbx-bot.bye .pbx-sk { opacity: 0; transform: translate(var(--bx), var(--by)) scale(0.4); transition: opacity 0.3s ease 0.22s, transform 0.55s cubic-bezier(0.65,0,0.35,1); }
-  /* выбор процесса — значки, только на шаге «Интервью»; выбранный — белый, с короткой чертой */
-  .pbx-pick { height: var(--pk); display: flex; align-items: flex-end; justify-content: center; gap: 4px; opacity: 0; visibility: hidden;
-    transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
-  .pbx.k0 .pbx-pick { opacity: 1; visibility: visible; transition: opacity 0.35s ease; }
+  /* выбор процесса — значки под сценой «Маппинга» (с интервью начинается путь); выбранный — белый, с короткой чертой */
+  .pbx-pick { height: var(--pk); display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
   .pbx-pick button { position: relative; flex: 0 0 auto; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 8px;
     background: none; color: rgba(255,255,255,0.32); font-size: 13px; cursor: pointer; transition: color 0.25s ease; }
   .pbx-pick button:hover { color: rgba(255,255,255,0.75); }
@@ -951,14 +955,84 @@
   @container stage (max-width:767px) and (max-height:760px) {
     .pbx { --rh: 28px; --st: 39px; --sh: 200px; --nw: 204px; --pk: 36px; --tw: 92px; --kh: 28px; } .pbx-nd .nm { font-size: 10px; }
     .pbx-ag { gap: 0.22rem; padding: 0.3rem; } .pbx-ag > i { font-size: 15px; } .pbx-ag .nm { max-width: 94%; font-size: 9px; }
-    #strategy .vis-top > .vis { margin-bottom: 0.5rem; }
+    .sc-s .vis-top > .vis { margin-bottom: 0.5rem; }
   }
   /* мобильная версия шире телефона (окно 768…1023) в невысоком окне: сцена ниже — пара «рисунок + текст» влезает (920×827) */
   @container stage (min-width:768px) and (max-width:1023px) and (max-height:900px) { .pbx { --rh: 36px; --st: 52px; --sh: 296px; } }
   @container stage (min-width:768px) and (max-width:1023px) and (max-height:760px) {
     .pbx { --rh: 30px; --st: 42px; --sh: 228px; --pk: 40px; --tw: 108px; --kh: 32px; }
     .pbx-ag { gap: 0.3rem; padding: 0.45rem; } .pbx-ag > i { font-size: 18px; } .pbx-ag .nm { font-size: 10px; }
-    #strategy .vis-top > .vis { margin-bottom: 0.75rem; }
+    .sc-s .vis-top > .vis { margin-bottom: 0.75rem; }
+  }
+
+  /* ===== сцены пути (владелец 04.12, сценарий озвучки): «Маппинг» — луч «рентгена» по готовой карте; «Внедрение» — плейбук уходит в
+     платформу, из неё — ИИ-сотрудник, от него — связи к системам компании; «Поддержка» — один ИИ-сотрудник и его показатели («покажи на
+     одном агенте: у него есть метрики, мы его дообучаем — и показатели начинают расти»). Язык тот же, что у плейбука: без рамок вокруг
+     сцены, без свечений и подложек (владелец: «без каких-то рамок, минималистично»), узлы — как на холсте Нейрония (серый — система,
+     оранжевый — человек, фиолетовый — ИИ), анимации — transform, opacity и штрих SVG ===== */
+  /* рентген (сценарий: «карта процессов — своего рода рентген вашего бизнеса»): сверху вниз проходит тонкий луч, узел, который он прошёл,
+     обводится штрихом по рамке */
+  .pbx-scan { position: absolute; left: calc(50% - var(--nw) / 2 - 22px); top: 0; width: calc(var(--nw) + 44px); height: 1.5px; border-radius: 1px; opacity: 0;
+    pointer-events: none; will-change: transform, opacity;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.8) 22%, rgba(255,255,255,0.8) 78%, rgba(255,255,255,0)); }
+  /* плашка сцены (плейбук; данные для дообучения): рамка — цвета того, что в ней (фиолетовая у ИИ, оранжевая у правок людей, серая у
+     данных); стоит центром в своей точке (left/top), входит и уходит transform */
+  .sc-ch { position: absolute; display: inline-flex; align-items: center; gap: 0.5rem; height: var(--kh); padding: 0 0.85rem; border-radius: 9px;
+    border: 1.5px solid rgba(255,255,255,0.3); background: #0b0b10; font: 600 11px/1 var(--fd); color: #fff; white-space: nowrap; pointer-events: none;
+    opacity: 0; transform: translate(-50%, -50%) scale(0.85); will-change: transform, opacity; transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+  .sc-ch.on { opacity: 1; transform: translate(-50%, -50%); }
+  .sc-ch > i { font-size: 11px; color: #a0a8b8; }
+  .sc-ch.a { border-color: #8854F3; } .sc-ch.a > i { color: #b08cff; }
+  .sc-ch.h { border-color: #F97316; } .sc-ch.h > i { color: #ff8a33; }
+  /* Внедрение (сценарий: «вы выбираете платформу и по инструкции подключаете AI-сотрудников к системам, которыми уже пользуетесь»):
+     сверху — платформы словами, выбранная загорается белым с короткой фиолетовой чертой (как выбранный процесс); от неё — линия к
+     ИИ-сотруднику (кольцо заполняется, как установка в плейбуке), от него — связи к четырём системам процесса: система загорается, когда до
+     неё дошла линия; потом по связям бегут данные — к системам и обратно */
+  .dpx-pf { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; gap: 0.25rem; }
+  .dpx-pf span { position: relative; padding: 0.55rem 0.75rem 0.85rem; font: 600 11px/1 var(--fm); letter-spacing: 0.14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.32); transition: color 0.35s ease; }
+  .dpx-pf span::after { content: ''; position: absolute; left: 50%; bottom: 0.3rem; width: 14px; height: 1.5px; margin-left: -7px; border-radius: 1px; background: #8854F3;
+    transform: scaleX(0); transition: transform 0.35s ease; }
+  .dpx-pf span.on { color: #fff; } .dpx-pf span.on::after { transform: none; }
+  .dpx-ln { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .dpx-ln path { fill: none; stroke-width: 1.5; stroke-linecap: round; }
+  .dpx-ln .tr { stroke: rgba(136,84,243,0.65); stroke-dasharray: 100 100; stroke-dashoffset: 100; opacity: 0;
+    transition: stroke-dashoffset 0.7s cubic-bezier(0.65,0,0.35,1), opacity 0.15s ease; }
+  .dpx-ln .tr.on { stroke-dashoffset: 0; opacity: 1; }
+  .dpx-ln .pu { stroke: #fff; stroke-dasharray: 5 95; stroke-dashoffset: 5; opacity: 0; transition: opacity 0.3s ease; }
+  .dpx.live .dpx-ln .pu { opacity: 0.9; animation: dpxRun 1.8s linear infinite; animation-delay: calc(var(--k) * -0.45s); }
+  .dpx.live .dpx-ln .pu.rv { animation-direction: reverse; }
+  @keyframes dpxRun { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -100; } }
+  .dpx-sy { position: absolute; left: var(--x); top: var(--y); width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); display: grid; place-items: center;
+    border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.3); background: #0b0b10; color: #a0a8b8; font-size: 15px; opacity: 0; transform: scale(0.8);
+    transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1), border-color 0.45s ease, color 0.45s ease; }
+  .dpx-sy.on { opacity: 1; transform: none; }
+  .dpx-sy.ok { border-color: #8854F3; color: #fff; }
+  .dpx-sy b { position: absolute; left: 50%; top: calc(100% + 7px); transform: translateX(-50%); font: 600 10.5px/1.2 var(--fm); letter-spacing: 0.04em; color: var(--tx3);
+    white-space: nowrap; transition: color 0.45s ease; }
+  .dpx-sy.ok b { color: #fff; }
+  /* Поддержка: слева — ИИ-сотрудник (под именем — версия), над ним — данные для дообучения; справа — три показателя: подпись, число, тонкая
+     полоса. Дообучение: данные уходят в него, кольцо заполняется заново, версия растёт, показатели — тоже (у числа — прирост) */
+  .spx-m { position: absolute; transform: translateY(-50%); display: grid; gap: 1.15rem; }
+  .spx-r { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; row-gap: 0.6rem; opacity: 0; transform: translateY(8px);
+    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+  .spx-r.on { opacity: 1; transform: none; }
+  .spx-r .k { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 11px/1.2 var(--fm); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx3); }
+  .spx-r .v { position: relative; font: 700 16px/1 var(--fm); color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .spx-r .d { position: absolute; right: calc(100% + 0.5rem); bottom: 1px; font: 600 11px/1 var(--fm); font-style: normal; color: #b08cff; opacity: 0; transform: translateY(4px);
+    transition: opacity 0.3s ease, transform 0.4s ease; }
+  .spx-r .d.on { opacity: 1; transform: none; }
+  .spx-r .bar { grid-column: 1 / -1; position: relative; height: 2px; border-radius: 1px; overflow: hidden; background: rgba(255,255,255,0.1); }
+  .spx-r .bar i { position: absolute; inset: 0; transform-origin: 0 50%; background: #8854F3; transition: transform 0.9s cubic-bezier(0.22,1,0.36,1); }
+  @media (prefers-reduced-motion: reduce) {
+    .sc-ch, .dpx-pf span, .dpx-pf span::after, .dpx-ln .tr, .dpx-sy, .spx-r, .spx-r .d, .spx-r .bar i { transition: none !important; }
+    .dpx-ln .pu { animation: none !important; opacity: 0 !important; }
+  }
+  @container stage (max-width:767px) {
+    .sc-ch { gap: 0.36rem; padding: 0 0.6rem; font-size: 9.5px; } .sc-ch > i { font-size: 9.5px; }
+    .dpx-pf span { padding: 0.45rem 0.55rem 0.75rem; font-size: 10px; letter-spacing: 0.1em; }
+    .dpx-sy { font-size: 12.5px; } .dpx-sy b { top: calc(100% + 5px); font-size: 9.5px; letter-spacing: 0.02em; }
+    .spx-m { gap: 0.85rem; } .spx-r { row-gap: 0.45rem; } .spx-r .k { font-size: 9.5px; letter-spacing: 0.05em; } .spx-r .v { font-size: 14px; } .spx-r .d { font-size: 10px; }
   }
 
   /* меню (телефон): соцсети — здесь, а не в последнем блоке */
@@ -1030,9 +1104,9 @@
 <!-- ===== Шапка ===== -->
 <header class="hdr">
   <a class="logo" href="#hero" data-go="hero" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT"></a>
-  <!-- меню (владелец 04.12): «оценка — систематизация — автоматизация — кейсы — прайс и вопросы»; шаги ИИ-плейбука — «только в меню
-       вверху»: «Систематизация» — интервью и AS-IS, «Автоматизация» — TO-BE и плейбук («TO-BE и есть плейбук»). Оба ведут на экран
-       плейбука и горят по шагу анимации (data-k — первый шаг пункта); «Прайс и вопросы» горит и на ценах, и на вопросах (data-on) -->
+  <!-- меню (владелец 04.12, по сценарию озвучки): восемь пунктов — путь клиента «Оценка → Маппинг → Плейбук → Внедрение → Поддержка»,
+       потом «Кейсы · Цены · FAQ»; у каждого пункта свой экран («убери то, что мы делали, — это разные блоки»; «не настройка, а внедрение»,
+       по-английски — Deployment). Пункт горит на своём экране -->
   <nav class="nav" aria-label="Разделы" data-i18n-aria="sections">
 <!-- page:nav:start -->
     <a href="#cv-now" data-go="cv-now" style="--ul:#F97316" data-i18n="cv.n1">Сейчас</a>
@@ -1255,13 +1329,44 @@
     en: '/assets/Andre_AIT_video_compressed.mp4',
     ru: '/assets/Andre_AIT_video_compressed_ru.mp4'
   };
-  /* Голова на каждом слайде: когда ролик слайда записан, добавьте src: { ru: '…', en: '…' } (и cues) */
+  /* Голова на каждом экране главной — своя часть сценария озвучки (владелец 04.12: «нарезать эти видосы на каждый блок»; тексты и
+     нарезка — VIDEO-SCRIPTS.md, раздел 4, и tools/cut_heads.py): ролик экрана и субтитры кружка. Лендинг ИИ-стратегии и «Обо мне» играют
+     свой ролик (PAGE.video) или главный (VIDEO) — кружки главной там не нужны: экраны с теми же id говорят о другом */
+  /* heads:start */
+  /* Собрано tools/cut_heads.py из assets/heads/*.srt и таблицы разрезов — правьте их, не этот участок */
   var HEADS = {
-    hero: { label: { ru: 'Знакомство', en: 'Intro' } }, maturity: { label: { ru: 'ИИ-диагностика', en: 'AI assessment' } },
-    strategy: { label: { ru: 'ИИ-плейбук', en: 'AI Playbook' } },
-    cases: { label: { ru: 'Кейсы', en: 'Cases' } },
-    pricing: { label: { ru: 'Цены', en: 'Pricing' } }, faq: { label: { ru: 'Вопросы', en: 'FAQ' } }, start: { label: { ru: 'Старт', en: 'Start' } }
+    hero: { label: { ru: "Знакомство", en: "Intro" }, src: { ru: "/assets/heads/ru/01-hero.mp4", en: "/assets/heads/en/01-hero.mp4" },
+      cues: { ru: [[0.59,"Привет, я Андрей."],[1.63,"Я помогаю компаниям расти"],[2.99,"без найма сотрудников."],[4.83,"Сегодня часть работы можно"],[6.23,"делегировать AI-сотрудникам."],[8.45,"Они берут на себя рутину, а"],[10.01,"люди становятся их менеджерами."],[12.13,"Расскажу, как это сделать."]],
+              en: [[0.56,"Hi, I'm Andre."],[1.34,"I help companies grow"],[2.5,"without hiring more employees."],[4.62,"Today, you can delegate"],[5.62,"part of your team's"],[6.54,"workload to AI employees."],[8.58,"They handle the routine"],[9.52,"work and your team manages them."],[11.56,"Let me show you how."]] } },
+    maturity: { label: { ru: "Диагностика", en: "Assessment" }, src: { ru: "/assets/heads/ru/02-maturity.mp4", en: "/assets/heads/en/02-maturity.mp4" },
+      cues: { ru: [[0.33,"Начните с"],[0.85,"бесплатной AI-диагностики бизнеса."],[3.47,"Ответьте на 35 вопросов,"],[5.13,"чтобы понять, насколько ваша"],[6.69,"компания готова"],[7.55,"к AI-трансформации."],[9.21,"Я подскажу, что может"],[10.33,"помешать внедрению"],[11.33,"и с чего стоит начать."]],
+              en: [[0.22,"Start with a free AI maturity"],[1.92,"assessment for your business."],[3.6,"Answer 35 questions to"],[5.08,"find out how ready your company"],[6.48,"is for AI transformation."],[8.48,"I'll show you what might stand"],[9.66,"in the way and where to start."]] } },
+    mapping: { label: { ru: "Систематизация", en: "Mapping" }, src: { ru: "/assets/heads/ru/03-mapping.mp4", en: "/assets/heads/en/03-mapping.mp4" },
+      cues: { ru: [[0.42,"Систематизация бизнеса"],[1.66,"начинается с интервью."],[3.5,"Вы делитесь ссылкой с"],[4.5,"коллегами, и каждый из"],[5.82,"вас своими словами рассказывает,"],[7.78,"как устроена его работа."],[9.62,"Я задаю уточняющие вопросы,"],[11.36,"и в итоге вы получаете карту"],[12.96,"бизнес-процессов, своего рода"],[14.88,"рентген вашего бизнеса."]],
+              en: [[0.15,"To organize your business"],[1.23,"processes, I start by"],[2.61,"interviewing your team."],[3.63,"You share a link with your"],[4.95,"colleagues and each of"],[5.97,"you describes in your"],[6.95,"own words how you work."],[8.73,"I ask follow-up questions and"],[10.21,"use your answers to"],[11.13,"create a process map,"],[12.55,"a kind of x-ray of your business."]] } },
+    playbook: { label: { ru: "Автоматизация", en: "Playbook" }, src: { ru: "/assets/heads/ru/04-playbook.mp4", en: "/assets/heads/en/04-playbook.mp4" },
+      cues: { ru: [[0.21,"По карте процессов я"],[1.33,"определяю, какие задачи можно"],[3.09,"передать AI-сотрудникам, а"],[4.93,"где решение остаётся за человеком."],[7.27,"Вы получаете пошаговый план"],[8.75,"автоматизации, в котором указано,"],[10.63,"каких AI-сотрудников подключить."]],
+              en: [[0.19,"That process map helps"],[1.39,"me identify which tasks you can"],[3.15,"delegate to AI employees"],[4.43,"and which decisions should"],[6.01,"stay with your team."],[7.21,"You get a step-by-step"],[8.31,"automation plan that shows"],[9.67,"you which AI employees"],[10.91,"to bring on board."]] } },
+    deploy: { label: { ru: "Внедрение", en: "Deployment" }, src: { ru: "/assets/heads/ru/05-deploy.mp4", en: "/assets/heads/en/05-deploy.mp4" },
+      cues: { ru: [[0.23,"Вы выбираете платформу и"],[1.71,"по инструкции"],[2.37,"подключаете AI-сотрудников к"],[4.21,"своим рабочим системам."],[6.01,"Если понадобится помощь, вы"],[7.45,"можете обратиться к моим коллегам."]],
+              en: [[0.28,"You choose a platform"],[1.12,"and follow the instructions"],[2.32,"to connect your AI employees to"],[4.16,"the systems you already use."],[5.66,"If you need help, you can"],[7.2,"reach out to my colleagues."]] } },
+    support: { label: { ru: "Сопровождение", en: "Support" }, src: { ru: "/assets/heads/ru/06-support.mp4", en: "/assets/heads/en/06-support.mp4" },
+      cues: { ru: [[0.21,"После запуска я помогаю"],[1.61,"вашей команде адаптироваться к"],[3.25,"работе с AI-сотрудниками"],[4.65,"и подсказываю, как обучать"],[6.35,"агентов на ваших данных, чтобы они"],[8.35,"лучше справлялись с задачами."]],
+              en: [[0.24,"After launch, I help"],[1.32,"your team get comfortable"],[2.32,"working with AI employees."],[4.28,"I also show you how to"],[5.26,"train the agents on your own"],[6.56,"data so they get better at"],[7.88,"the tasks you give them."]] } },
+    cases: { label: { ru: "Результаты", en: "Cases" }, src: { ru: "/assets/heads/ru/07-cases.mp4", en: "/assets/heads/en/07-cases.mp4" },
+      cues: { ru: [[0.27,"Не знаете, с чего начать?"],[1.85,"Я больше 12 лет"],[3.19,"помогаю компаниям внедрять AI."],[5.01,"За это время я собрал сотни"],[7.09,"кейсов о том, как AI решает"],[9.01,"конкретные бизнес-задачи."],[11.03,"Возможно, вашу задачу я уже решал."]],
+              en: [[0.21,"Not sure where to start?"],[1.51,"I've spent more than 12 years"],[3.09,"helping companies put AI to work."],[5.27,"Along the way, I've"],[6.21,"collected hundreds of case"],[7.47,"studies showing how AI"],[8.73,"solves specific business problems."],[11.03,"I may have already solved yours."]] } },
+    pricing: { label: { ru: "Стоимость", en: "Pricing" }, src: { ru: "/assets/heads/ru/08-pricing.mp4", en: "/assets/heads/en/08-pricing.mp4" },
+      cues: { ru: [[0.28,"Диагностика и разбор первого"],[1.88,"процесса бесплатна."],[3.8,"В подписку входят систематизация"],[5.5,"вашего бизнеса,"],[6.76,"разработка инструкций"],[7.74,"по подключению AI-сотрудников"],[9.54,"и моя поддержка после запуска."],[12.0,"Стоимость зависит от числа"],[13.38,"сотрудников в вашей компании."]],
+              en: [[0.16,"The assessment and the"],[1.14,"review of your first"],[2.0,"business process are both free."],[3.74,"Your subscription includes a"],[5.4,"map of your processes,"],[6.8,"a setup guide for connecting AI"],[8.4,"employees to your systems,"],[9.86,"and my support after launch."],[11.88,"Pricing depends on the number of"],[13.24,"employees in your company."]] } },
+    faq: { label: { ru: "Вопросы", en: "FAQ" }, src: { ru: "/assets/heads/ru/09-faq.mp4", en: "/assets/heads/en/09-faq.mp4" },
+      cues: { ru: [[0.28,"Можете ли вы сами"],[1.14,"составить план автоматизации?"],[2.66,"Для этого вам понадобятся"],[4.36,"специалисты, которые"],[5.6,"опросят сотрудников,"],[6.98,"соберут их ответы в"],[7.94,"единую картину и на её основе"],[9.98,"составят план AI-трансформации."],[12.46,"Я профессионально веду весь"],[13.88,"процесс — от интервью"],[15.28,"до готового плана и поддержки."]],
+              en: [[0.15,"Can you put together"],[0.89,"an automation plan yourself?"],[2.69,"You'll need specialists to"],[3.87,"interview your employees, piece"],[5.51,"together how the company"],[6.49,"works, and use what"],[7.75,"they learn to build your AI"],[9.11,"transformation plan."],[10.63,"I manage that entire process, from"],[12.83,"the first interview through"],[13.93,"planning and ongoing support."]] } },
+    start: { label: { ru: "Финал", en: "Final" }, src: { ru: "/assets/heads/ru/10-start.mp4", en: "/assets/heads/en/10-start.mp4" },
+      cues: { ru: [[0.26,"Ваш бизнес может расти"],[1.54,"без роста штата."],[3.26,"Начните с"],[3.74,"бесплатной AI-диагностики и"],[5.6,"разбора одного процесса."],[7.54,"Добро пожаловать"],[8.26,"в новую экономику."],[9.84,"Экономику, в которой люди"],[11.28,"и AI работают вместе."]],
+              en: [[0.17,"Your business can grow"],[1.19,"without hiring more employees."],[2.67,"Start with a free AI maturity"],[4.93,"assessment and a review"],[6.13,"of your first business process."],[8.15,"Welcome to the new"],[9.01,"economy, an economy where"],[10.65,"people and AI work together."]] } }
   };
+  /* heads:end */
   var CUES = {
     en: [[0.69,"Hi, I'm Andre AI"],[2.11,"also known as Dataist"],[3.93,"I help companies adapt"],[5.31,"to the new AI economy"],[7.53,"and scale without growing headcount"],[9.71,"I start by assessing"],[10.89,"where your business is today"],[12.93,"then build a clear"],[14.11,"AI transformation strategy"],[15.45,"and redesign how your company operates"],[18.05,"with AI employees working"],[20.01,"alongside your team"],[21.71,"Beyond business"],[22.91,"I'm building a personal AI assistant"],[24.81,"for a more mindful life"],[26.85,"And I teach people how to build"],[28.07,"AI agents, AI products"],[30.69,"and even AI companies"],[31.89,"on their own, without a team"],[34.27,"Because I believe the new economy"],[36.23,"will be built by people"],[37.17,"who create real value"],[38.83,"and take responsibility"],[39.67,"for what they build"],[41.47,"Through my media"],[42.77,"I share the news, technologies"],[44.41,"and insights shaping what comes next"],[46.95,"Everything I do"],[47.91,"is connected by one mission"],[49.77,"AI for Human Good"],[51.77,"The new AI economy is coming"],[53.97,"Let's build it together"]],
     ru: [[0.49,"Привет, я Андре AI"],[1.65,"также известный как Датаист"],[3.13,"Я помогаю компаниям адаптироваться"],[4.81,"к новой AI-экономике"],[6.15,"и масштабироваться без роста штата"],[8.09,"Сначала я оцениваю"],[9.51,"текущее состояние бизнеса"],[10.79,"затем выстраиваю"],[11.61,"понятную стратегию AI-трансформации"],[13.81,"и перестраиваю работу компании"],[15.49,"так, чтобы AI-сотрудники"],[17.29,"работали вместе с вашей командой"],[19.23,"Помимо бизнеса"],[20.15,"я создаю персонального AI-ассистента"],[22.59,"для более осознанной жизни"],[24.13,"А ещё я учу людей самостоятельно"],[25.87,"создавать AI-агентов, AI-продукты"],[28.53,"и даже AI-компании — без команды"],[30.85,"Я верю, что новую экономику"],[32.59,"будут строить люди"],[33.43,"которые создают реальную ценность"],[35.11,"и берут ответственность"],[36.29,"за то, что они делают"],[37.55,"В своих медиа я рассказываю"],[39.19,"о новостях, технологиях и идеях"],[41.19,"которые формируют наше будущее"],[43.01,"Всё, что я делаю"],[43.99,"объединяет одна миссия"],[45.43,"AI во благо людей"],[46.81,"Новая AI-экономика уже зарождается"],[49.65,"давайте строить её вместе"]]
@@ -1295,7 +1400,8 @@
           /* рамка цен: тариф плейбука по сетке */
           tier: function (t, more) { return more ? MAXN + '+ сотрудников' : t === 1 ? '1 сотрудник' : 'до ' + t + ' сотрудников'; },
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
-          ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'] },
+          ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'],
+                 map: ['Сначала бесплатная ИИ-диагностика?', 'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью'] },
           cs: { all: 'Все', found: function (n) { return n + ' ' + plural(n, ['кейс', 'кейса', 'кейсов']); }, top: 'Популярные задачи', none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.',
                 more: 'Показать ещё', back: 'Все кейсы', how: 'Как решает ИИ', out: 'Что получилось', was: 'Что было', emp: 'ИИ-сотрудник', cta: 'Начать с бесплатной диагностики', open: 'Попробовать в Нейронии',
                 rel: 'Похожие задачи', reading: 'Читаем ваш сайт…', seen: function (t) { return 'Ваш сайт: «' + t + '»'; }, looks: 'Похоже, ваша сфера:', pick: 'Выберите вашу сферу — покажем подходящие кейсы:',
@@ -1307,7 +1413,8 @@
           sk: function (n) { return 'up to ' + grp(n, 'en'); },
           tier: function (t, more) { return more ? MAXN + '+ employees' : t === 1 ? '1 employee' : 'up to ' + t + ' employees'; },
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
-          ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'] },
+          ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'],
+                 map: ['Start with the free AI assessment?', 'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview'] },
           cs: { all: 'All', found: function (n) { return n + (n === 1 ? ' case' : ' cases'); }, top: 'Popular tasks', none: 'No such case yet — message Andre and we’ll work through your task.',
                 more: 'Show more', back: 'All cases', how: 'How AI solves it', out: 'The result', was: 'Before', emp: 'AI employee', cta: 'Start with the free assessment', open: 'Try it in Neuronium',
                 rel: 'Similar tasks', reading: 'Reading your website…', seen: function (t) { return 'Your site: “' + t + '”'; }, looks: 'Looks like your field:', pick: 'Pick your field — we’ll show the cases that fit:',
@@ -1322,14 +1429,20 @@
   var MONTHS = { ru: ['1 месяц', '3 месяца', '3+ месяца'], en: ['1 month', '3 months', '3+ months'] };
 
   var EN = {
-    'nav.maturity': 'Assessment', 'nav.asis': 'Systematization', 'nav.tobe': 'Automation', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.prq': 'Pricing & FAQ',
+    'nav.maturity': 'Assessment', 'nav.mapping': 'Mapping', 'nav.playbook': 'Playbook', 'nav.deploy': 'Deployment', 'nav.support': 'Support', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
     'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI Consultant',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of <span class="go">Your Company</span>', 'hero.sub': 'I scale businesses without growing headcount',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     's3.k': 'AI assessment', 's3.h': '<span class="l">Where to <span class="go">start</span></span><span class="l"><span class="pv">AI Transformation</span></span>',
     's3.p': 'Is your business AI-ready?', 's3.cta': 'Take the AI assessment',
-    's4.k': 'AI Playbook', 's4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">your business</span> works</span>',
-    's4.p': 'Drop the playbook into Claude or Codex — agent ready', 's4.cta': 'Get your AI Playbook',
+    's4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">your business</span> works</span>', 's4.cta': 'Get your AI Playbook',
+    'mp.k': 'Process mapping', 'mp.p': 'A process map: an X-ray of your business', 'mp.cta': 'Start the interview',
+    'pl.k': 'Automation', 'pl.h': '<span class="l"><span class="pv">AI</span> takes the tasks,</span><span class="l"><span class="go">your team</span> decides</span>',
+    'pl.p': 'A plan of the AI employees you need',
+    'dp.k': 'Deployment', 'dp.h': '<span class="l"><span class="pv">Connect</span> AI</span><span class="l">to <span class="go">your systems</span></span>',
+    'dp.p': 'Playbook into Claude or Codex — agent ready', 'dp.cta': 'Get deployment help',
+    'su.k': 'Ongoing support', 'su.h': '<span class="l"><span class="pv">Agents</span> learn</span><span class="l">from <span class="go">your data</span></span>',
+    'su.p': 'I help your team settle in after launch', 'su.cta': 'Talk about support',
     's7.k': 'Cases', 's7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI solves</span> it</span>',
     'cs.ph': 'Text your task',
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
@@ -1339,17 +1452,17 @@
     'pb.n': 'AI Playbook', 'pb.lock': 'Closed AI model', 'pb.sk': 'AI skills', 'pb.s1': 'AI maturity', 'pb.v1': 'free', 'pb.v2': 'your business, systematized',
     'pb.v3': 'redesigned for AI', 'pb.s4': 'Playbook', 'pb.v4': 'to build your AI agents',
     'pb.nr': 'Also opens in <a id="ad-os" href="https://neuronium.ai/" data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" target="_blank" rel="noopener">Neuronium</a> — like Claude and Codex',
-    's9.h': '<span class="l">From <span class="pv">AI maturity</span></span><span class="l">to <span class="go">a ready plan</span></span>',
+    's9.h': '<span class="l">From <span class="pv">AI maturity</span></span><span class="l">to <span class="go">a ready plan</span></span>', 's9.p': 'I lead the way — from interviews to support',
     'fq.q1': "Where do I start?", 'fa.q1': "With the free AI assessment: 35 questions, about 30 minutes. You see your company’s AI maturity level and the first steps.",
-    'fq.q2': "What is AS-IS?", 'fa.q2': "Your business, systematized. You describe out loud how you work, and AI lays it out as as-is processes: the operations, who does them and in which systems.",
-    'fq.q3': "What is TO-BE?", 'fa.q3': "Your target business, redesigned for AI: which operations AI agents take over, and where people review and decide.",
-    'fq.q4': "What is the AI Playbook?", 'fa.q4': "Instructions to build the AI agents for your TO-BE processes. Drop the playbook into Claude or Codex — the agent is ready. It also opens in Neuronium.",
-    'fq.q5': "What do I end up with?", 'fa.q5': "A ready plan: AS-IS and TO-BE processes, a playbook for every AI agent and a step-by-step rollout order.",
+    'fq.q2': "What is mapping?", 'fa.q2': "Your business, systematized. You and your colleagues describe out loud how you work, I ask follow-up questions and build an as-is (AS-IS) process map: the operations, who does them and in which systems.",
+    'fq.q3': "What is the AI Playbook?", 'fa.q3': "A step-by-step automation plan. The process map shows which tasks AI employees take over and which decisions stay with your team — the to-be (TO-BE) process — and which AI employees to add.",
+    'fq.q4': "How do I connect AI employees?", 'fa.q4': "Pick a platform — Claude, Codex or Neuronium — and follow the playbook to connect AI employees to the systems you already use. Need help? My colleagues will connect them.",
+    'fq.q5': "What does support include?", 'fa.q5': "After launch I help your team settle in with the AI employees and show how to train the agents on your data so they handle your tasks better.",
     'fq.q6': "How much does it cost?", 'fa.q6': "The assessment is free. The playbook is a one-time payment by headcount: 1 — $19, 2–3 — $49, 4–7 — $99, 8–14 — $190, 15–29 — $390, 30–45 — $590, 46–76 — $990, 77–115 — $1,490, 116–155 — $1,990, 156–198 — $2,490, 199–250 — $2,990; over 250 — on request. Up to 10 AI skills per employee. Free — the first process only.",
     'fq.q7': "How long does it take?", 'fa.q7': "The assessment takes 30 minutes, the playbook from a few days to two weeks, depending on the number of processes.",
-    'fq.q8': "Can we do it all ourselves?", 'fa.q8': "Yes. Every step is built for you to take it yourself: the assessment, the interview, AS-IS and TO-BE — and you build the agents from the playbook in Claude, Codex or Neuronium.",
+    'fq.q8': "Can we build the plan ourselves?", 'fa.q8': "You can, but you’ll need specialists to interview your people, pull the answers into one picture and build an AI transformation plan from it. I lead the whole way — from the first interviews to support after launch.",
     'fq.q9': "Is it secure?", 'fa.q9': "The playbook is built on a closed AI model: your company data doesn’t go to public models and stays yours. AI agents get access only to the systems they need and follow the rules you approve.",
-    's10.l1': 'Scale <span class="go">your business</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.p': 'Free AI assessment: 30 minutes, no calls', 's10.cta': 'Start <span class="pv">AI transformation</span>',
+    's10.l1': 'Scale <span class="go">your business</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.p': 'Free: AI assessment and your first process', 's10.cta': 'Start <span class="pv">AI transformation</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
     'ph.name': 'Your name', 'ph.email': 'Your email *', 'lead.err': 'Please enter a valid email.', 'lead.btn': 'Contact me', 'lead.thx': 'Thank you!', 'lead.thxs': 'We’ll contact you soon.',
     'mw.t': 'Message Andre', 'mw.s': 'I reply personally — on Telegram or by email.', 'mw.c': 'Telegram or email', 'mw.cph': '@username or you@company.com',
@@ -1363,18 +1476,22 @@
   var ARIA = {
     ru: { send: 'Отправить', write: 'Написать Андрею', path: 'Ваш путь', sound: 'Включить звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть',
           hero: 'ИИ-трансформация вашей компании', seal: '$100+ миллионов сэкономлено', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', mq: 'Задачи, которые решают ИИ-сотрудники',
-          pbx: 'ИИ-плейбук по шагам: интервью, AS-IS, TO-BE, Playbook', pbxpick: 'Процесс',
+          scmap: 'Интервью становится картой процессов «как есть»', scpb: 'Карта «как есть» становится процессом «как будет»: задачи забирают ИИ-сотрудники, решения остаются за командой',
+          scdp: 'Плейбук — в Claude, Codex или Нейроний; ИИ-сотрудник подключается к вашим системам', scsp: 'ИИ-сотрудник дообучается на ваших данных, и его показатели растут', pbxpick: 'Процесс',
           start: 'Масштабируйте бизнес без роста штата',
           emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', depts: 'Отделы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
           hero: 'AI transformation of your company', seal: '$100+ millions saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
-          pbx: 'AI Playbook step by step: interview, AS-IS, TO-BE, Playbook', pbxpick: 'Process',
+          scmap: 'An interview becomes an as-is process map', scpb: 'The as-is map becomes the to-be process: AI employees take the tasks, your team keeps the decisions',
+          scdp: 'The playbook goes into Claude, Codex or Neuronium; the AI employee connects to your systems', scsp: 'The AI employee learns from your data and its metrics grow', pbxpick: 'Process',
           start: 'Scale your business without growing headcount',
           emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', csearch: 'Search cases', find: 'Search', cases: 'Cases', depts: 'Departments', social: 'Social media' }
   };
   var LEAD_TXT = {
-    ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Расчёт пакета', 'Оставьте контакт — пришлю расчёт для вашей компании.'], sending: 'Отправка…' },
-    en: { early: ['Coming soon', 'Leave your email to get early access.'], base: ['Leave your contact', 'I’ll get back to you with the details.'], quote: ['Package quote', 'Leave your contact and I’ll send a quote for your company.'], sending: 'Sending…' }
+    ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Расчёт пакета', 'Оставьте контакт — пришлю расчёт для вашей компании.'],
+          deploy: ['Помощь с внедрением', 'Оставьте контакт — мои коллеги помогут подключить ИИ-сотрудников к вашим системам.'], support: ['Поддержка после запуска', 'Оставьте контакт — расскажу, как помогу команде и как дообучать агентов.'], sending: 'Отправка…' },
+    en: { early: ['Coming soon', 'Leave your email to get early access.'], base: ['Leave your contact', 'I’ll get back to you with the details.'], quote: ['Package quote', 'Leave your contact and I’ll send a quote for your company.'],
+          deploy: ['Deployment help', 'Leave your contact — my colleagues will help connect AI employees to your systems.'], support: ['Support after launch', 'Leave your contact — I’ll show how I help your team and train your agents.'], sending: 'Sending…' }
   };
   var UI = { ru: { listen: 'Послушать', title: 'Andre AI Technologies | ИИ-трансформация бизнеса' }, en: { listen: 'Listen', title: 'Andre AI Technologies | AI Transformation for Business' } };
   if (PAGE.title) { UI.ru.title = PAGE.title.ru; UI.en.title = PAGE.title.en; }
@@ -1562,6 +1679,10 @@
       var l = (L - vr.left) / ks, t = (r.top - vr.top) / ks, rr2 = (R - vr.left) / ks, b = (r.bottom - vr.top) / ks;
       if (!o) o = { l: l, t: t, r: rr2, b: b }; else { o.l = Math.min(o.l, l); o.t = Math.min(o.t, t); o.r = Math.max(o.r, rr2); o.b = Math.max(o.b, b); } }
     $$('*', vis).forEach(function (el) {
+      /* сцена пути (Маппинг, Плейбук, Внедрение, Поддержка) — одним прямоугольником: что в ней видно, меняется по шагам, а пара «текст +
+         сцена» должна стоять на месте */
+      if (el.classList.contains('sc')) { add(el.getBoundingClientRect()); return; }
+      if (el.parentElement.closest('.sc')) return;
       /* бегущая лента кейсов — одним прямоугольником (карточки за краем не видны) */
       if (el.classList.contains('mq')) { var mr = el.getBoundingClientRect(), my = 0, me = el; while (me && me !== vis) { my += me.offsetTop; me = me.offsetParent; }
         /* по вертикали — по раскладке: у ленты свой въезд снизу (.st), он не должен сдвигать расчёт */
@@ -1607,7 +1728,7 @@
         var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot0 = Math.max(off(vis) + vis.offsetHeight, off(txt) + txt.offsetHeight),
             sh0 = Math.floor((lim0 - bot0) / 2);
         /* плотный экран телефона: кружок — вверху справа под шапкой (html.bub-s, 72 px) — шаги плейбука встают ниже него, если хватает места */
-        if (phone && /^(maturity|strategy)$/.test(sp.closest('.slide').id) && SH() >= 700)
+        if (phone && /^(maturity|strategy|mapping|playbook|deploy|support)$/.test(sp.closest('.slide').id) && SH() >= 700)
           sh0 = Math.max(sh0, Math.ceil((parseFloat(getComputedStyle($('#cv')).getPropertyValue('--hdr')) || 66) + 92 - off(vis)));
         if (sh0 > 0) { sp.style.marginTop = sh0 + 'px'; var ov0 = fr.scrollHeight - fr.clientHeight; if (ov0 > 0) sp.style.marginTop = Math.max(0, sh0 - ov0) + 'px'; }
         return;
@@ -1697,29 +1818,53 @@
   }
 
 
-  /* ---------- ИИ-плейбук по шагам: Интервью → AS-IS → TO-BE → Playbook (владелец 02.12, ночь) ---------- */
-  /* Интервью: рассказ печатается, слова-действия подчёркиваются цветом исполнителя; AS-IS: слова слетают в узлы схемы «как есть» — как на
-     холсте Нейрония: серый — система, оранжевый — человек; TO-BE: узлы одной операции съезжаются в узел «как будет», ИИ — фиолетовым;
-     процесс работает — по рамкам бежит штрих, стрелки заливаются цветом узла, из которого выходят, рамки операций ИИ заполняются;
-     Playbook: операции ИИ входят в квадрат ИИ-сотрудника, он устанавливается по своей рамке 0–100 %, на каждой доле — новый навык со
-     стрелкой; 100 % держится, навыки уходят в квадрат, и он исчезает (ред. 03.12).
-     Шаги идут сами, после Playbook — следующий процесс; нажатие на шаг — с него; процесс выбирается на шаге «Интервью» значком.
-     Вне экрана таймеры стоят; при reduced motion — сразу итог шага */
+  /* ---------- сцены пути: Маппинг → Плейбук → Внедрение → Поддержка (владелец 04.12, сценарий озвучки) ---------- */
+  /* Раньше — один экран с шагами «Интервью → AS-IS → TO-BE → Playbook» (02.12); владелец 04.12: «убери то, что мы делали, — это разные
+     блоки». Теперь четыре экрана, у каждого своя сцена, история одна («интервью от слов, слова переносятся в операции; операции меняются,
+     трансформируются; из них вытекают навыки в агентов; потом на одном агенте — метрики, мы его дообучаем, показатели растут»):
+     · Маппинг — рассказ печатается, слова-действия подчёркиваются цветом исполнителя и слетают в узлы «как есть» (серый — система,
+       оранжевый — человек), по готовой карте проходит луч «рентгена»; внизу — выбор одного из 10 процессов;
+     · Плейбук — карта «как есть» перестраивается в «как будет»: узлы одной операции перетекают в один, ИИ — фиолетовым, процесс работает
+       (штрих по рамкам, стрелки заливаются); операции ИИ входят в круг ИИ-сотрудника, он устанавливается — навыки по кольцу;
+     · Внедрение — плейбук уходит в платформу (Claude, Codex или Нейроний), из неё — ИИ-сотрудник, от него — связи к системам процесса;
+     · Поддержка — один ИИ-сотрудник и три показателя: дообучение на ваших данных — кольцо заполняется заново, показатели растут.
+     Процесс общий: выбранный на «Маппинге» — он же на следующих экранах; сцена прошла — следующий процесс. Вне экрана таймеры стоят; при
+     reduced motion — сразу итог сцены */
   var PBX = [{"k":"admin","ic":"fa-clipboard-list","g":[[0],[1,2],[],[3,4]],"ru":{"n":"Администрирование","p":"Итоги встреч","say":"«После каждой встречи я беру запись из Zoom, расшифровываю её, выписываю задачи, рассылаю итоги и напоминаю о сроках»","a":[["запись из Zoom","Запись в Zoom","s"],["расшифровываю её","Расшифровать запись","h"],["выписываю задачи","Выписать задачи","h"],["рассылаю итоги","Разослать итоги","h"],["напоминаю о сроках","Напоминать о сроках","h"]],"t":[["Запись в Zoom","s"],["Протокол и задачи","a"],["Утвердить итоги","h"],["Рассылка и напоминания","a"]],"b":"ИИ-ассистент руководителя","s":[["Протокол встречи","fa-file-lines"],["Задачи из встречи","fa-list-check"],["Рассылка итогов","fa-paper-plane"],["Напоминания","fa-bell"]]},"en":{"n":"Admin","p":"Meeting follow-ups","say":"“After every meeting I grab the recording from Zoom, transcribe it, pull out the tasks, send the summary and chase the deadlines”","a":[["the recording from Zoom","Zoom recording","s"],["transcribe it","Transcribe the recording","h"],["pull out the tasks","Pull out the tasks","h"],["send the summary","Send the summary","h"],["chase the deadlines","Chase the deadlines","h"]],"t":[["Zoom recording","s"],["Minutes and tasks","a"],["Approve the summary","h"],["Summary and reminders","a"]],"b":"AI Executive Assistant","s":[["Meeting minutes","fa-file-lines"],["Action items","fa-list-check"],["Summary emails","fa-paper-plane"],["Reminders","fa-bell"]]}},{"k":"hr","ic":"fa-user-plus","g":[[0],[1],[2,3],[4]],"ru":{"n":"HR","p":"Найм","say":"«Мы пишем вакансию, отклики падают на hh.ru, разбираем сотни резюме, обзваниваем кандидатов, а решение принимает руководитель»","a":[["пишем вакансию","Написать вакансию","h"],["отклики падают на hh.ru","Отклики на hh.ru","s"],["разбираем сотни резюме","Разобрать резюме","h"],["обзваниваем кандидатов","Обзвонить кандидатов","h"],["решение принимает руководитель","Принять решение","h"]],"t":[["Вакансия на площадках","a"],["Отклики на hh.ru","s"],["Отбор и звонки","a"],["Интервью и решение","h"]],"b":"ИИ-рекрутер","s":[["Текст вакансии","fa-pen-to-square"],["Разбор резюме","fa-file-lines"],["Звонки кандидатам","fa-phone"],["Запись на интервью","fa-calendar-check"]]},"en":{"n":"HR","p":"Hiring","say":"“We write the job post, applications land on LinkedIn, we sift through hundreds of CVs, call the candidates, and the manager makes the decision”","a":[["write the job post","Write the job post","h"],["applications land on LinkedIn","LinkedIn applications","s"],["sift through hundreds of CVs","Screen the CVs","h"],["call the candidates","Call the candidates","h"],["the manager makes the decision","Make the decision","h"]],"t":[["Job post everywhere","a"],["LinkedIn applications","s"],["Screening and calls","a"],["Interview and decision","h"]],"b":"AI Recruiter","s":[["Job post","fa-pen-to-square"],["CV screening","fa-file-lines"],["Candidate calls","fa-phone"],["Interview booking","fa-calendar-check"]]}},{"k":"sales","ic":"fa-handshake","g":[[0],[1,2],[3],[4]],"ru":{"n":"Продажи","p":"Обработка заявки","say":"«Заявки приходят с сайта в CRM, менеджер перезванивает, собирает КП вручную, согласует цену с руководителем и отправляет КП клиенту»","a":[["приходят с сайта в CRM","Заявка в CRM","s"],["перезванивает","Перезвонить клиенту","h"],["собирает КП вручную","Собрать КП","h"],["согласует цену","Согласовать цену","h"],["отправляет КП клиенту","Отправить КП","h"]],"t":[["Заявка в CRM","s"],["Квалификация и КП","a"],["Утвердить цену","h"],["Отправка и дожим","a"]],"b":"ИИ-менеджер продаж","s":[["Квалификация","fa-filter"],["Звонок клиенту","fa-phone"],["Черновик КП","fa-file-invoice"],["Отправка КП","fa-paper-plane"]]},"en":{"n":"Sales","p":"Lead handling","say":"“Leads land in the CRM from the website, a manager calls back, builds the proposal by hand, agrees the price with the boss and sends it to the client”","a":[["land in the CRM","Lead in the CRM","s"],["calls back","Call the client back","h"],["builds the proposal by hand","Build the proposal","h"],["agrees the price","Approve the price","h"],["sends it to the client","Send the proposal","h"]],"t":[["Lead in the CRM","s"],["Qualify and draft","a"],["Approve the price","h"],["Send and follow up","a"]],"b":"AI Sales Rep","s":[["Qualification","fa-filter"],["Client calls","fa-phone"],["Proposal draft","fa-file-invoice"],["Follow-ups","fa-paper-plane"]]}},{"k":"support","ic":"fa-headset","g":[[0],[1,2,3],[4]],"ru":{"n":"Поддержка","p":"Обращения клиентов","say":"«Вопросы идут в чат, почту и WhatsApp: мы собираем обращения, ищем ответ в старых переписках, отвечаем клиенту и передаём сложное старшему»","a":[["идут в чат, почту и WhatsApp","Чат, почта, WhatsApp","s"],["собираем обращения","Собрать обращения","h"],["ищем ответ","Найти ответ","h"],["отвечаем клиенту","Ответить клиенту","h"],["передаём сложное старшему","Передать сложное","h"]],"t":[["Чат, почта, WhatsApp","s"],["Ответ по базе знаний","a"],["Сложные случаи","h"]],"b":"ИИ-оператор поддержки","s":[["Единая очередь","fa-inbox"],["Поиск ответа","fa-magnifying-glass"],["Ответ клиенту","fa-reply"],["Передача сложного","fa-share"]]},"en":{"n":"Support","p":"Customer requests","say":"“Questions come into chat, email and WhatsApp: we collect the requests, dig through old threads for answers, reply to the client and pass hard cases to a senior”","a":[["come into chat, email and WhatsApp","Chat, email, WhatsApp","s"],["collect the requests","Collect the requests","h"],["dig through old threads","Find the answer","h"],["reply to the client","Reply to the client","h"],["pass hard cases to a senior","Escalate hard cases","h"]],"t":[["Chat, email, WhatsApp","s"],["Knowledge-base answers","a"],["Hard cases","h"]],"b":"AI Support Agent","s":[["One queue","fa-inbox"],["Answer search","fa-magnifying-glass"],["Client replies","fa-reply"],["Escalation","fa-share"]]}},{"k":"smm","ic":"fa-hashtag","g":[[0,1,2],[3],[4]],"ru":{"n":"SMM","p":"Посты на неделю","say":"«Каждую неделю мы придумываем темы, пишем посты, ждём картинки от дизайнера, согласуем с руководителем и публикуем»","a":[["придумываем темы","Придумать темы","h"],["пишем посты","Написать посты","h"],["ждём картинки","Заказать картинки","h"],["согласуем с руководителем","Согласовать посты","h"],["публикуем","Опубликовать","h"]],"t":[["Темы, тексты, картинки","a"],["Согласовать неделю","h"],["Публикация по графику","s"]],"b":"ИИ-SMM-менеджер","s":[["Контент-план","fa-lightbulb"],["Тексты постов","fa-pen"],["Картинки","fa-image"],["Публикация","fa-calendar-check"]]},"en":{"n":"SMM","p":"Weekly posts","say":"“Every week we come up with topics, write the posts, wait for the designer’s images, get the manager’s approval and publish”","a":[["come up with topics","Pick the topics","h"],["write the posts","Write the posts","h"],["wait for the designer’s images","Order the images","h"],["get the manager’s approval","Approve the posts","h"],["publish","Publish","h"]],"t":[["Topics, copy, images","a"],["Approve the week","h"],["Scheduled publishing","s"]],"b":"AI SMM Manager","s":[["Content plan","fa-lightbulb"],["Post copy","fa-pen"],["Images","fa-image"],["Publishing","fa-calendar-check"]]}},{"k":"marketing","ic":"fa-bullhorn","g":[[0],[1,2],[3],[4]],"ru":{"n":"Маркетинг","p":"Отчёт по рекламе","say":"«Мы выгружаем данные из пяти рекламных кабинетов, сводим их в Excel, считаем окупаемость и раз в месяц двигаем бюджет»","a":[["пяти рекламных кабинетов","Рекламные кабинеты","s"],["выгружаем данные","Выгрузить данные","h"],["сводим их в Excel","Свести в таблицу","h"],["считаем окупаемость","Посчитать окупаемость","h"],["двигаем бюджет","Решить по бюджету","h"]],"t":[["Рекламные кабинеты","s"],["Отчёт каждое утро","a"],["Окупаемость каналов","a"],["Решение по бюджету","h"]],"b":"ИИ-маркетолог","s":[["Выгрузка данных","fa-download"],["Сводный отчёт","fa-table"],["Окупаемость","fa-calculator"],["Идеи по бюджету","fa-sack-dollar"]]},"en":{"n":"Marketing","p":"Ad reporting","say":"“We export data from five ad accounts, merge it in Excel, calculate the ROI and move the budget once a month”","a":[["five ad accounts","Ad accounts","s"],["export data","Export the data","h"],["merge it in Excel","Merge into a sheet","h"],["calculate the ROI","Calculate the ROI","h"],["move the budget","Decide on the budget","h"]],"t":[["Ad accounts","s"],["Daily report","a"],["ROI by channel","a"],["Budget decision","h"]],"b":"AI Marketer","s":[["Data export","fa-download"],["Summary report","fa-table"],["ROI","fa-calculator"],["Budget ideas","fa-sack-dollar"]]}},{"k":"analytics","ic":"fa-chart-line","g":[[0],[1,2],[3],[4]],"ru":{"n":"Аналитика","p":"Отчёт к планёрке","say":"«К планёрке мы собираем выгрузки из 1С и CRM, чистим данные, ищем причину падения и пишем выводы»","a":[["из 1С и CRM","1С и CRM","s"],["собираем выгрузки","Собрать выгрузки","h"],["чистим данные","Почистить данные","h"],["ищем причину падения","Найти причину","h"],["пишем выводы","Написать выводы","h"]],"t":[["1С и CRM","s"],["Данные и дашборд","a"],["Причины отклонений","a"],["Выводы и решение","h"]],"b":"ИИ-аналитик","s":[["Сбор выгрузок","fa-download"],["Чистка данных","fa-broom"],["Дашборд","fa-chart-pie"],["Причины","fa-magnifying-glass-chart"]]},"en":{"n":"Analytics","p":"Stand-up report","say":"“Before the stand-up we gather exports from the ERP and CRM, clean the data, look for why numbers dropped and write conclusions”","a":[["the ERP and CRM","ERP and CRM","s"],["gather exports","Gather the exports","h"],["clean the data","Clean the data","h"],["look for why numbers dropped","Find the cause","h"],["write conclusions","Write conclusions","h"]],"t":[["ERP and CRM","s"],["Data and dashboard","a"],["Causes of dips","a"],["Conclusions","h"]],"b":"AI Analyst","s":[["Exports","fa-download"],["Data cleaning","fa-broom"],["Dashboard","fa-chart-pie"],["Root causes","fa-magnifying-glass-chart"]]}},{"k":"design","ic":"fa-pen-nib","g":[[0],[1],[2,3],[4]],"ru":{"n":"Дизайн","p":"Баннеры по брифу","say":"«Бриф приходит в чат, мы ищем референсы, делаем макет, собираем правки из пяти писем и режем баннеры под каждый размер»","a":[["приходит в чат","Бриф в чате","s"],["ищем референсы","Найти референсы","h"],["делаем макет","Сделать макет","h"],["собираем правки","Собрать правки","h"],["режем баннеры","Нарезать размеры","h"]],"t":[["Бриф в чате","s"],["Референсы по брифу","a"],["Макет и правки","h"],["Все размеры","a"]],"b":"ИИ-дизайнер","s":[["Референсы","fa-images"],["Сбор правок","fa-comments"],["Нарезка размеров","fa-crop-simple"],["Экспорт","fa-file-export"]]},"en":{"n":"Design","p":"Banners from a brief","say":"“The brief arrives in chat, we hunt for references, make the layout, collect feedback from five emails and resize banners for every format”","a":[["arrives in chat","Brief in chat","s"],["hunt for references","Find references","h"],["make the layout","Make the layout","h"],["collect feedback","Gather feedback","h"],["resize banners","Resize for formats","h"]],"t":[["Brief in chat","s"],["References from the brief","a"],["Layout and feedback","h"],["Every format","a"]],"b":"AI Designer","s":[["References","fa-images"],["Feedback","fa-comments"],["Resizing","fa-crop-simple"],["Export","fa-file-export"]]}},{"k":"dev","ic":"fa-code","g":[[0],[1,2],[3],[4]],"ru":{"n":"Разработка","p":"Задача → релиз","say":"«Задачи приходят в чат: мы пишем код, в последний момент пишем тесты, ждём ревью и выпускаем релиз»","a":[["приходят в чат","Задача в чате","s"],["пишем код","Написать код","h"],["пишем тесты","Написать тесты","h"],["ждём ревью","Провести ревью","h"],["выпускаем релиз","Выпустить релиз","h"]],"t":[["Задача в чате","s"],["Код и тесты","a"],["Ревью","h"],["Релиз по кнопке","s"]],"b":"ИИ-разработчик","s":[["ТЗ из чата","fa-file-pen"],["Код","fa-code"],["Тесты","fa-vial"],["Правки по ревью","fa-code-pull-request"]]},"en":{"n":"Development","p":"Task to release","say":"“Tasks come into chat: we write the code, write tests at the last minute, wait for review and ship the release”","a":[["come into chat","Task in chat","s"],["write the code","Write the code","h"],["write tests","Write the tests","h"],["wait for review","Review the code","h"],["ship the release","Ship the release","h"]],"t":[["Task in chat","s"],["Code and tests","a"],["Review","h"],["One-click release","s"]],"b":"AI Developer","s":[["Spec from chat","fa-file-pen"],["Code","fa-code"],["Tests","fa-vial"],["Review fixes","fa-code-pull-request"]]}},{"k":"eng","ic":"fa-server","g":[[0],[1,2],[3],[4]],"ru":{"n":"Инжиниринг","p":"Инциденты","say":"«О сбоях мы узнаём от клиентов, потом собираем логи, ищем причину, откатываем релиз и пишем отчёт»","a":[["узнаём от клиентов","Заметить сбой","h"],["собираем логи","Собрать логи","h"],["ищем причину","Найти причину","h"],["откатываем релиз","Откатить релиз","h"],["пишем отчёт","Написать отчёт","h"]],"t":[["Мониторинг","s"],["Логи и причина","a"],["Решение об откате","h"],["Статус и отчёт","a"]],"b":"ИИ-инженер дежурства","s":[["Сбор логов","fa-file-lines"],["Поиск причины","fa-magnifying-glass"],["Статус клиентам","fa-bullhorn"],["Отчёт","fa-pen"]]},"en":{"n":"Engineering","p":"Incidents","say":"“We learn about outages from clients, then collect logs, look for the cause, roll back the release and write the report”","a":[["learn about outages","Spot the outage","h"],["collect logs","Collect the logs","h"],["look for the cause","Find the cause","h"],["roll back the release","Roll back the release","h"],["write the report","Write the report","h"]],"t":[["Monitoring","s"],["Logs and cause","a"],["Rollback decision","h"],["Status and report","a"]],"b":"AI On-call Engineer","s":[["Log collection","fa-file-lines"],["Root cause","fa-magnifying-glass"],["Status updates","fa-bullhorn"],["Incident report","fa-pen"]]}}];
-  var pbxI = 0, pbxK = 0, pbxT = [], pbxR = 0, pbxOn = false, pbxLang = '', PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
-  /* pbxR — кадр установки (кольцо ИИ-сотрудника идёт по requestAnimationFrame) */
-  function pbxClear() { pbxT.forEach(clearTimeout); pbxT = []; if (pbxR) cancelAnimationFrame(pbxR); pbxR = 0; $$('#pbx .pbx-ghost').forEach(function (g) { g.parentNode.removeChild(g); }); }
+  /* Внедрение: системы, к которым подключается ИИ-сотрудник процесса, — [значок, подпись RU, подпись EN] */
+  var DPS = {
+    admin: [['fa-video', 'Zoom', 'Zoom'], ['fa-envelope', 'Почта', 'Email'], ['fa-calendar-days', 'Календарь', 'Calendar'], ['fa-list-check', 'Задачи', 'Tasks']],
+    hr: [['fa-briefcase', 'hh.ru', 'Job boards'], ['fa-envelope', 'Почта', 'Email'], ['fa-phone', 'Телефон', 'Phone'], ['fa-calendar-days', 'Календарь', 'Calendar']],
+    sales: [['fa-address-book', 'CRM', 'CRM'], ['fa-phone', 'Телефон', 'Phone'], ['fa-envelope', 'Почта', 'Email'], ['fa-table', 'Прайс', 'Price list']],
+    support: [['fa-comments', 'Чат', 'Chat'], ['fa-envelope', 'Почта', 'Email'], ['fa-brands fa-whatsapp', 'WhatsApp', 'WhatsApp'], ['fa-book', 'База знаний', 'Knowledge']],
+    smm: [['fa-brands fa-telegram', 'Telegram', 'Telegram'], ['fa-hashtag', 'Соцсети', 'Social'], ['fa-images', 'Фотобанк', 'Images'], ['fa-calendar-days', 'Календарь', 'Calendar']],
+    marketing: [['fa-bullhorn', 'Реклама', 'Ads'], ['fa-table', 'Таблицы', 'Sheets'], ['fa-chart-simple', 'Аналитика', 'Analytics'], ['fa-address-book', 'CRM', 'CRM']],
+    analytics: [['fa-database', '1С', 'ERP'], ['fa-address-book', 'CRM', 'CRM'], ['fa-chart-pie', 'Дашборды', 'Dashboards'], ['fa-comments', 'Чат', 'Chat']],
+    design: [['fa-comments', 'Чат', 'Chat'], ['fa-brands fa-figma', 'Figma', 'Figma'], ['fa-envelope', 'Почта', 'Email'], ['fa-folder-open', 'Диск', 'Drive']],
+    dev: [['fa-comments', 'Чат', 'Chat'], ['fa-brands fa-git-alt', 'Git', 'Git'], ['fa-gears', 'CI', 'CI'], ['fa-list-check', 'Трекер', 'Tracker']],
+    eng: [['fa-heart-pulse', 'Мониторинг', 'Monitoring'], ['fa-file-lines', 'Логи', 'Logs'], ['fa-signal', 'Статус', 'Status'], ['fa-comments', 'Чат', 'Chat']]
+  };
+  /* платформы (сценарий: «вы выбираете платформу») — по кругу, у каждого процесса своя; плашка плейбука */
+  var DPF = { ru: ['Claude', 'Codex', 'Нейроний'], en: ['Claude', 'Codex', 'Neuronium'] }, DPB = { ru: 'ИИ-плейбук', en: 'AI Playbook' };
+  /* Поддержка: показатели ИИ-сотрудника и данные, на которых он дообучается (серый — данные, оранжевый — правки людей) */
+  var SPX = { ru: { m: ['Точность', 'Без правок', 'Решает сам'], d: [['Ваши примеры', 'fa-folder-open', 's'], ['Правки команды', 'fa-pen', 'h'], ['Новые случаи', 'fa-inbox', 's']] },
+              en: { m: ['Accuracy', 'No edits', 'Autonomy'], d: [['Your examples', 'fa-folder-open', 's'], ['Team edits', 'fa-pen', 'h'], ['New cases', 'fa-inbox', 's']] } };
+  var pbxI = 0, pbxT = [], pbxR = 0, pbxLang = '', PB = null, PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
+  /* PB — сцена на экране; pq / pqa — поиск внутри неё (части у сцен одинаковые, без id). pbxR — кадр кольца ИИ-сотрудника */
+  function pq(q) { return PB.querySelector(q); }
+  function pqa(q) { return Array.prototype.slice.call(PB.querySelectorAll(q)); }
+  function pbxClear() { pbxT.forEach(clearTimeout); pbxT = []; if (pbxR) cancelAnimationFrame(pbxR); pbxR = 0; $$('.pbx-ghost').forEach(function (g) { g.parentNode.removeChild(g); }); }
   function pbxLater(fn, ms) { pbxT.push(setTimeout(fn, ms)); }
   function pbxEsc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
-  function pbxVar(n) { return parseFloat(getComputedStyle($('#pbx')).getPropertyValue(n)) || 0; }
+  function pbxVar(n) { return parseFloat(getComputedStyle(PB).getPropertyValue(n)) || 0; }
+  function fx(v) { return (+v).toFixed(1); }
+  /* значок: сплошной (fa-solid) или знак бренда, если класс задан целиком */
+  function faI(c) { return c.indexOf(' ') > 0 ? c : 'fa-solid ' + c; }
   /* штрих по рамке: SVG по периметру узла, длина пути — 100 */
   function pbxRing(rx) { return '<svg class="pbx-rn" aria-hidden="true" focusable="false"><rect width="100%" height="100%" rx="' + rx + '" pathLength="100"/></svg>'; }
-  /* шаг k (0 — интервью, 1 — AS-IS, 2 — TO-BE, 3 — плейбук) — в шапке, не в блоке (владелец 04.12: «1. Interview 2. AS-IS 3. TO-BE
-     4. Playbook — убери, только в меню вверху»): на 0–1 горит «Систематизация», на 2–3 — «Автоматизация»; на «Интервью» — выбор процесса */
-  function pbxSteps(k) { pbxK = k; $('#pbx').classList.toggle('k0', k === 0); navOn(); }
-  /* выбор процесса: 10 значков, подпись — название и процесс на языке страницы */
+  /* выбор процесса — под сценой «Маппинга»: 10 значков, подпись — название и процесс на языке страницы */
   function pbxPick() {
-    var el = $('#pbx-pick');
+    var el = $('#pbx-pick'); if (!el) return;
     if (pbxLang !== state.lang) {
       pbxLang = state.lang;
       el.innerHTML = PBX.map(function (d, i) {
@@ -1746,29 +1891,26 @@
     });
     return h;
   }
+  /* Маппинг и Плейбук: рассказ, узлы «как есть» и «как будет», место под ИИ-сотрудника — заново для процесса pbxI */
   function pbxBuild() {
-    var L = PBX[pbxI][state.lang], box = $('#pbx'), tx = $('#pbx-txt');
-    $('#pbx-ops').innerHTML = pbxFlow(L.a.map(function (a) { return [a[1], a[2]]; })); $('#pbx-ops').style.setProperty('--n', L.a.length);
-    $('#pbx-tb').innerHTML = pbxFlow(L.t); $('#pbx-tb').style.setProperty('--n', L.t.length);
-    $('#pbx-bot').innerHTML = ''; $('#pbx-bot').classList.remove('bye');
+    var L = PBX[pbxI][state.lang], tx = pq('.pbx-txt'), ops = pq('.pbx-ops'), tb = pq('.pbx-tb'), bot = pq('.pbx-bot');
+    ops.innerHTML = pbxFlow(L.a.map(function (a) { return [a[1], a[2]]; })); ops.style.setProperty('--n', L.a.length);
+    if (tb) { tb.innerHTML = pbxFlow(L.t); tb.style.setProperty('--n', L.t.length); }
+    if (bot) { bot.innerHTML = ''; bot.classList.remove('bye'); }
+    PB.classList.remove('heard');
     /* место под весь рассказ — сразу, чтобы строки не прыгали, пока он печатается */
-    tx.style.minHeight = ''; tx.innerHTML = pbxMarked(L); tx.style.minHeight = tx.offsetHeight + 'px'; tx.textContent = '';
-    $('.pbx-say', box).classList.remove('out'); box.classList.remove('heard');
+    if (tx) { tx.style.minHeight = ''; tx.innerHTML = pbxMarked(L); tx.style.minHeight = tx.offsetHeight + 'px'; tx.textContent = ''; pq('.pbx-say').classList.remove('out'); }
   }
-  /* состояние на начале шага k — без анимации */
-  function pbxAt(k) {
-    var box = $('#pbx');
-    if (k === 1) { $('#pbx-txt').innerHTML = pbxMarked(PBX[pbxI][state.lang]); box.classList.add('heard'); $$('#pbx-txt mark').forEach(function (m) { m.classList.add('on'); }); }
-    if (k >= 2) $('.pbx-say', box).classList.add('out');
-    if (k === 2) $$('#pbx-ops .pbx-nd, #pbx-ops .pbx-ed').forEach(function (r) { r.classList.add('on'); });
-    if (k === 3) $$('#pbx-tb .pbx-nd, #pbx-tb .pbx-ed').forEach(function (r) { r.classList.add('on'); if (r.classList.contains('pbx-nd') && r.classList.contains('a')) r.classList.add('done'); });
+  /* итог без анимации: Маппинг — карта «как есть»; Плейбук — «как будет» и ИИ-сотрудник с навыками */
+  function mapEnd() { pq('.pbx-say').classList.add('out'); pqa('.pbx-ops .pbx-nd, .pbx-ops .pbx-ed').forEach(function (r) { r.classList.add('on'); }); }
+  function pbEnd() {
+    pqa('.pbx-tb .pbx-nd, .pbx-tb .pbx-ed').forEach(function (r) { r.classList.add('on'); if (r.classList.contains('pbx-nd') && r.classList.contains('a')) r.classList.add('done'); });
+    pbxGraph(true);
   }
-  /* итог шага k — без анимации */
-  function pbxEnd(k) { if (k < 3) pbxAt(k + 1); else { pbxAt(3); pbxGraph(true); } }
   /* слова слетают из рассказа в названия узлов «как есть»; возвращает, когда встаёт каждый узел, — по этим временам рисуются стрелки */
   function pbxFly() {
-    var st = $('#pbx-stage'), sr = st.getBoundingClientRect(), k = sr.width / st.offsetWidth || 1, rows = $$('#pbx-ops .pbx-nd'), n = 0, land = [];
-    $$('#pbx-txt mark').forEach(function (m) {
+    var st = pq('.pbx-stage'), sr = st.getBoundingClientRect(), k = sr.width / st.offsetWidth || 1, rows = pqa('.pbx-ops .pbx-nd'), n = 0, land = [];
+    pqa('.pbx-txt mark').forEach(function (m) {
       var r = rows[+m.getAttribute('data-i')], nm = $('.nm', r), mr = m.getBoundingClientRect(), nr = nm.getBoundingClientRect(),
           x0 = (mr.left - sr.left) / k, y0 = (mr.top - sr.top) / k, dx = (nr.left - sr.left) / k - x0, dy = (nr.top - sr.top) / k - y0,
           f0 = parseFloat(getComputedStyle(m).fontSize), sc = parseFloat(getComputedStyle(nm).fontSize) / f0, d = n++ * 170;
@@ -1788,21 +1930,21 @@
   }
   /* Интервью: рассказ печатной машинкой, потом слова-действия подчёркиваются одно за другим */
   function pbxS0() {
-    var L = PBX[pbxI][state.lang], say = L.say, out = $('#pbx-txt'), box = $('#pbx'), t = 0, j, q;
+    var L = PBX[pbxI][state.lang], say = L.say, out = pq('.pbx-txt'), box = PB, t = 0, j, q;
     for (j = 1; j <= say.length; j++) {
       (function (j) { pbxLater(function () { out.innerHTML = pbxEsc(say.slice(0, j)) + '<i class="pbx-cur"></i>'; }, t); })(j);
       t += 22 + (/[,.;:—]/.test(say.charAt(j - 1)) ? 110 : 0);
     }
     t += 380;
     pbxLater(function () { out.innerHTML = pbxMarked(L); box.classList.add('heard'); }, t);
-    for (q = 0; q < L.a.length; q++) (function (q) { pbxLater(function () { var m = $$('#pbx-txt mark')[q]; if (m) m.classList.add('on'); }, t + 120 + q * 260); })(q);
+    for (q = 0; q < L.a.length; q++) (function (q) { pbxLater(function () { var m = pqa('.pbx-txt mark')[q]; if (m) m.classList.add('on'); }, t + 120 + q * 260); })(q);
     return t + 120 + L.a.length * 260 + 700;
   }
   /* AS-IS: слова — в узлы; стрелка рисуется, как только встали оба её узла (владелец 03.12: «стрелки появляются в процессе, пока ставятся
      блоки операций») */
   function pbxS1() {
-    var land = pbxFly(), eds = $$('#pbx-ops .pbx-ed'), end = 0;
-    pbxLater(function () { $('#pbx .pbx-say').classList.add('out'); }, 260);
+    var land = pbxFly(), eds = pqa('.pbx-ops .pbx-ed'), end = 0;
+    pbxLater(function () { pq('.pbx-say').classList.add('out'); }, 260);
     land.forEach(function (x) { end = Math.max(end, x || 0); });
     eds.forEach(function (e, j) {
       var at = Math.max(land[j] || 0, land[j + 1] || 0) + 200;
@@ -1814,8 +1956,8 @@
      будет» и там перетекают в него — гаснут, пока он проявляется на том же месте; новый узел (без группы) вырастает после; потом стрелки
      «как будет» — сверху вниз, и процесс работает: узел за узлом штрих по рамке, стрелка заливается */
   function pbxS2() {
-    var d = PBX[pbxI], L = d[state.lang], rows = $$('#pbx-ops .pbx-nd'), tbs = $$('#pbx-tb .pbx-nd'), tes = $$('#pbx-tb .pbx-ed'), stp = pbxVar('--st') || 58, last = 900, t;
-    $$('#pbx-ops .pbx-ed').forEach(function (e) { e.style.opacity = '0'; });
+    var d = PBX[pbxI], L = d[state.lang], rows = pqa('.pbx-ops .pbx-nd'), tbs = pqa('.pbx-tb .pbx-nd'), tes = pqa('.pbx-tb .pbx-ed'), stp = pbxVar('--st') || 58, last = 900, t;
+    pqa('.pbx-ops .pbx-ed').forEach(function (e) { e.style.opacity = '0'; });
     d.g.forEach(function (g, j) {
       var arrive = 0, r0 = rows[g[0]], tn = tbs[j];
       /* узел не меняется (то же имя, тот же исполнитель) — он просто переезжает на своё место и там подменяется таким же узлом «как
@@ -1862,11 +2004,11 @@
      фиолетовая стрелка к нему; 100 % — фиолетовый замкнул круг, держится, потом навыки уходят в круг, и он исчезает */
   function pbxS3() { return pbxGraph(false); }
   function pbxGraph(now) {
-    var L = PBX[pbxI][state.lang], st = $('#pbx-stage'), W = st.offsetWidth, H = st.offsetHeight, nds = $$('#pbx-tb .pbx-nd'),
+    var L = PBX[pbxI][state.lang], st = pq('.pbx-stage'), W = st.offsetWidth, H = st.offsetHeight, nds = pqa('.pbx-tb .pbx-nd'),
         stp = pbxVar('--st'), rh = pbxVar('--rh'), tw = pbxVar('--tw'), kw = pbxVar('--kw'), kh = pbxVar('--kh'),
         o = (H - (nds.length - 1) * stp - rh) / 2, S = L.s, m = S.length, cx = W / 2, cy = H / 2, mx = W / 2 - kw / 2 - 2, my = H / 2 - kh / 2 - 8,
         h = '', ai = [], ths = [], t0, dur = 2600, q;
-    $$('#pbx-tb .pbx-ed').forEach(function (e) { e.style.opacity = '0'; });
+    pqa('.pbx-tb .pbx-ed').forEach(function (e) { e.style.opacity = '0'; });
     /* навыки — по углам вокруг круга; стрелка — от кольца до рамки навыка, по линии центров; th — угол точки кольца, откуда она выходит
        (по часовой стрелке от верха — как идёт заполнение) */
     S.forEach(function (sk, q) {
@@ -1881,15 +2023,15 @@
            '<i class="fa-solid ' + sk[1] + '"></i><span>' + pbxEsc(sk[0]) + '</span></span>';
     });
     h += '<div class="pbx-ag"><i class="fa-solid fa-robot"></i><span class="nm">' + pbxEsc(L.b) + '</span><span class="pc">0%</span></div>';
-    var bot = $('#pbx-bot'); bot.classList.remove('bye'); bot.innerHTML = h;
+    var bot = pq('.pbx-bot'); bot.classList.remove('bye'); bot.innerHTML = h;
     var ag = $('.pbx-ag', bot), pc = $('.pc', ag), ars = $$('.pbx-ar', bot), sks = $$('.pbx-sk', bot);
     if (now) {
       nds.forEach(function (nd) { nd.classList.remove('on'); });
       ag.style.setProperty('--p', '360deg'); ag.style.setProperty('--v', '360deg'); ag.classList.add('on'); ag.classList.add('ok'); pc.textContent = '100%';
       ars.concat(sks).forEach(function (e) { e.classList.add('on'); }); return 0;
     }
-    /* люди и системы остаются у людей — их узлы гаснут; операции ИИ съезжаются в центр, и из них встаёт квадрат ИИ-сотрудника —
-       «робот объединяет операции, которые делает»; на каждой следующей операции квадрат вздрагивает */
+    /* люди и системы остаются у людей — их узлы гаснут; операции ИИ съезжаются в центр, и из них встаёт круг ИИ-сотрудника —
+       «робот объединяет операции, которые делает»; на каждой следующей операции круг вздрагивает (ред. 03.12, вечер: «робот в круге») */
     nds.forEach(function (nd, j) {
       if (nd.classList.contains('a')) { ai.push([nd, j]); return; }
       if (!nd.animate) { nd.classList.remove('on'); return; }
@@ -1929,34 +2071,183 @@
     pbxLater(function () { ag.classList.add('out'); }, t0 + dur + 2650);
     return t0 + dur + 3200;
   }
-  /* шаг k: с нуля (нажатие на шаг, новый процесс) — схема до начала шага; дальше шаги идут сами, после Playbook — следующий процесс */
-  function pbxStep(k, fresh) {
-    if (!pbxOn || RM) { pbxClear(); pbxBuild(); pbxEnd(k); pbxSteps(k); return; }
-    if (fresh) { pbxClear(); pbxBuild(); pbxAt(k); }
-    var run = function () {
-      var t = [pbxS0, pbxS1, pbxS2, pbxS3][k]();
-      pbxSteps(k);
-      pbxLater(function () { if (k < 3) pbxStep(k + 1, false); else pbxPlay(pbxI + 1); }, t);
-    };
-    if (fresh && k > 0) { pbxSteps(k); pbxLater(run, 500); } else run();
+  /* Маппинг, рентген (сценарий: «карта процессов — своего рода рентген вашего бизнеса»): по готовой карте сверху вниз ровно проходит луч;
+     узел, который он прошёл, обводится штрихом по рамке */
+  function mapScan() {
+    var rows = pqa('.pbx-ops .pbx-nd'), sc = pq('.pbx-scan'), dur = 2000;
+    if (!rows.length || !sc) return 0;
+    var y0 = rows[0].offsetTop - 16, z = rows[rows.length - 1], y1 = z.offsetTop + z.offsetHeight + 16;
+    if (sc.animate) sc.animate([{ transform: 'translateY(' + fx(y0) + 'px)', opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.9 }, { transform: 'translateY(' + fx(y1) + 'px)', opacity: 0 }],
+      { duration: dur, easing: 'linear' });
+    rows.forEach(function (r) {
+      var at = Math.round((r.offsetTop + r.offsetHeight / 2 - y0) / (y1 - y0) * dur);
+      pbxLater(function () { r.classList.add('run'); }, at);
+      pbxLater(function () { r.classList.remove('run'); }, at + 1150);
+    });
+    return dur + 1600;
   }
+  /* Плейбук начинается с карты «Маппинга»: узлы «как есть» встают один за другим, стрелки — за ними */
+  function pbxA() {
+    var rows = pqa('.pbx-ops .pbx-nd'), eds = pqa('.pbx-ops .pbx-ed');
+    rows.forEach(function (r, i) { pbxLater(function () { r.classList.add('on'); }, 120 + i * 110); });
+    eds.forEach(function (e, i) { pbxLater(function () { e.classList.add('on'); }, 240 + (i + 1) * 110); });
+    return 120 + rows.length * 110 + 1100;
+  }
+  /* кольцо ИИ-сотрудника (как установка в плейбуке): по часовой стрелке бегут оранжевая голова и за ней фиолетовый; f — доля 0…1 */
+  function agSet(ag, f) {
+    var a = Math.min(1, f * 1.25) * 360, v = Math.max(0, f * 1.25 - 0.25) * 360;
+    ag.style.setProperty('--p', a.toFixed(2) + 'deg'); ag.style.setProperty('--v', v.toFixed(2) + 'deg'); ag.classList.toggle('ok', f >= 1);
+  }
+  function agFill(ag, dur) {
+    var s0 = performance.now(); if (pbxR) cancelAnimationFrame(pbxR);
+    (function tick() { var f = Math.min(1, (performance.now() - s0) / dur); agSet(ag, f); pbxR = f < 1 ? requestAnimationFrame(tick) : 0; })();
+    /* кадры не идут (вкладка в фоне) — кольцо всё равно замыкается */
+    pbxLater(function () { agSet(ag, 1); }, dur + 150);
+  }
+  /* узел вздрагивает — в него что-то вошло */
+  function pbxPulse(el) { if (el.animate) el.animate([{ transform: 'none' }, { transform: 'scale(1.06)', offset: 0.35 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' }); }
+  /* Внедрение: платформы сверху, ИИ-сотрудник, четыре системы процесса внизу; связи — кривые от него к системам. Размеры — от высоты сцены */
+  function dpBuild() {
+    var d = PBX[pbxI], L = d[state.lang], st = pq('.pbx-stage'), W = st.offsetWidth, H = st.offsetHeight, sel = pbxI % 3;
+    PB.classList.remove('live');
+    st.innerHTML = '<div class="dpx-pf">' + DPF[state.lang].map(function (p, j) { return '<span' + (j === sel ? ' class="sel"' : '') + '>' + pbxEsc(p) + '</span>'; }).join('') + '</div>';
+    var tab = pq('.dpx-pf .sel'), pfH = pq('.dpx-pf').offsetHeight, tx = tab.offsetLeft + tab.offsetWidth / 2,
+        aw = Math.round(Math.max(84, Math.min(pbxVar('--tw'), H * 0.36))), sd = Math.round(Math.max(34, Math.min(46, H * 0.13))), lb = 24,
+        fr = Math.max(48, H - pfH - aw - sd - lb), g1 = Math.round(fr / 3), ax = W / 2, ay = pfH + g1 + aw / 2, sy = H - lb - sd / 2, sp = Math.min(W / 4, 128),
+        cv = function (x1, y1, x2, y2) { var m = (y1 + y2) / 2; return 'M' + fx(x1) + ' ' + fx(y1) + ' C' + fx(x1) + ' ' + fx(m) + ' ' + fx(x2) + ' ' + fx(m) + ' ' + fx(x2) + ' ' + fx(y2); },
+        ps = [cv(tx, pfH - 2, ax, ay - aw / 2 - 4)], h = '';
+    DPS[d.k].forEach(function (y, k) {
+      var sx = W / 2 + (k - 1.5) * sp;
+      ps.push(cv(ax, ay + aw / 2 + 4, sx, sy - sd / 2 - 4));
+      h += '<span class="dpx-sy" style="--x:' + fx(sx) + 'px;--y:' + fx(sy) + 'px;--d:' + sd + 'px"><i class="' + faI(y[0]) + '"></i><b>' + pbxEsc(y[state.lang === 'en' ? 2 : 1]) + '</b></span>';
+    });
+    st.insertAdjacentHTML('beforeend', '<svg class="dpx-ln" viewBox="0 0 ' + W + ' ' + H + '" focusable="false">' +
+      ps.map(function (p) { return '<path class="tr" d="' + p + '" pathLength="100"/>'; }).join('') +
+      ps.map(function (p, k) { return '<path class="pu' + (k % 2 ? ' rv' : '') + '" d="' + p + '" pathLength="100" style="--k:' + k + '"/>'; }).join('') + '</svg>' + h +
+      '<div class="pbx-ag dpx-ag" style="--tw:' + aw + 'px;left:' + fx(ax) + 'px;top:' + fx(ay) + 'px"><i class="fa-solid fa-robot"></i><span class="nm">' + pbxEsc(L.b) + '</span></div>' +
+      '<span class="sc-ch a dpx-pb" style="left:' + fx(ax) + 'px;top:' + fx(ay) + 'px"><i class="fa-solid fa-book-open"></i>' + pbxEsc(DPB[state.lang]) + '</span>');
+    PB._dp = [tx - ax, pfH / 2 - ay];
+  }
+  /* плейбук появляется на месте будущего ИИ-сотрудника и уходит в выбранную платформу — она загорается */
+  function dpS0() {
+    var c = pq('.dpx-pb'), tab = pq('.dpx-pf .sel'), v = PB._dp, to = 'translate(-50%, -50%) translate(' + fx(v[0]) + 'px, ' + fx(v[1]) + 'px) scale(0.3)';
+    pbxLater(function () { c.classList.add('on'); }, 150);
+    pbxLater(function () {
+      if (!c.animate) { c.classList.remove('on'); return; }
+      c.animate([{ transform: 'translate(-50%, -50%)', opacity: 1 }, { transform: to, opacity: 1, offset: 0.75 }, { transform: to, opacity: 0 }], { duration: 950, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
+    }, 1300);
+    pbxLater(function () { tab.classList.add('on'); }, 2000);
+    return 2300;
+  }
+  /* от платформы — линия вниз; встаёт ИИ-сотрудник, кольцо заполняется — он готов */
+  function dpS1() {
+    var ag = pq('.dpx-ag');
+    pq('.dpx-ln .tr').classList.add('on');
+    pbxLater(function () { ag.classList.add('on'); }, 500);
+    pbxLater(function () { agFill(ag, 1300); }, 850);
+    return 2500;
+  }
+  /* связи — к системам одна за другой: система загорается, когда до неё дошла линия; потом по связям бегут данные — и обратно */
+  function dpS2() {
+    var tr = pqa('.dpx-ln .tr'), sy = pqa('.dpx-sy'), t = 0;
+    sy.forEach(function (y, k) {
+      pbxLater(function () { tr[k + 1].classList.add('on'); }, t);
+      pbxLater(function () { y.classList.add('on'); }, t + 380);
+      pbxLater(function () { y.classList.add('ok'); }, t + 700);
+      t += 300;
+    });
+    pbxLater(function () { PB.classList.add('live'); }, t + 600);
+    return t + 600 + 3600;
+  }
+  function dpEnd() {
+    var ag = pq('.dpx-ag');
+    pq('.dpx-pf .sel').classList.add('on');
+    pqa('.dpx-ln .tr, .dpx-sy').forEach(function (e) { e.classList.add('on'); });
+    pqa('.dpx-sy').forEach(function (e) { e.classList.add('ok'); });
+    ag.classList.add('on'); agSet(ag, 1);
+  }
+  /* Поддержка: показатели процесса i — старт и после каждого из трёх дообучений (растут всё медленнее; числа свои у каждого процесса) */
+  function spVals(i) {
+    var b = [68 + i * 7 % 9, 44 + i * 5 % 11, 31 + i * 3 % 10], g = [[9, 7, 5], [15, 11, 8], [16, 13, 10]];
+    return b.map(function (v, m) { var o = [v]; g[m].forEach(function (d) { o.push(Math.min(98, o[o.length - 1] + d)); }); return o; });
+  }
+  function spBuild() {
+    var L = PBX[pbxI][state.lang], S = SPX[state.lang], st = pq('.pbx-stage'), W = st.offsetWidth, H = st.offsetHeight, V = spVals(pbxI),
+        kh = pbxVar('--kh'), aw = Math.round(Math.min(pbxVar('--tw'), H * 0.44)), gp = Math.round(kh * 0.6),
+        top = (H - kh - gp - aw) / 2, ky = top + kh / 2, cy = top + kh + gp + aw / 2, ax = Math.round(W * 0.27), mx = Math.round(W * 0.56), h = '';
+    S.d.forEach(function (c) { h += '<span class="sc-ch ' + c[2] + '" style="left:' + ax + 'px;top:' + fx(ky) + 'px"><i class="fa-solid ' + c[1] + '"></i>' + pbxEsc(c[0]) + '</span>'; });
+    h += '<div class="pbx-ag spx-ag ok" style="--tw:' + aw + 'px;--p:360deg;--v:360deg;left:' + ax + 'px;top:' + fx(cy) + 'px"><i class="fa-solid fa-robot"></i><span class="nm">' +
+         pbxEsc(L.b) + '</span><span class="pc">v1.0</span></div><div class="spx-m" style="left:' + mx + 'px;width:' + (W - mx) + 'px;top:' + fx(cy) + 'px">' +
+         S.m.map(function (m, k) {
+           return '<div class="spx-r"><span class="k">' + pbxEsc(m) + '</span><b class="v"><i class="d"></i><span>' + V[k][0] + '</span>%</b><span class="bar"><i style="transform:scaleX(' + (V[k][0] / 100) + ')"></i></span></div>';
+         }).join('') + '</div>';
+    st.innerHTML = h;
+  }
+  /* показатели после дообучения r: полосы растут, числа досчитывают, у числа на миг — прирост */
+  function spGrow(r, V) {
+    pqa('.spx-r').forEach(function (row, k) {
+      var a = V[k][r - 1], b = V[k][r], n = $('.v span', row), d = $('.d', row), j;
+      $('.bar i', row).style.transform = 'scaleX(' + (b / 100) + ')';
+      d.textContent = '+' + (b - a); d.classList.add('on');
+      for (j = 1; j <= 12; j++) (function (j) { pbxLater(function () { n.textContent = Math.round(a + (b - a) * j / 12); }, j * 70); })(j);
+      pbxLater(function () { d.classList.remove('on'); }, 1700);
+    });
+  }
+  /* ИИ-сотрудник и показатели встают; три дообучения: над ним — данные (ваши примеры, правки команды, новые случаи), они уходят в него, он
+     вздрагивает, кольцо заполняется заново, версия растёт (v1.0 → v1.3), показатели — тоже */
+  function spS0() {
+    var ag = pq('.spx-ag'), rows = pqa('.spx-r'), ch = pqa('.sc-ch'), V = spVals(pbxI), dy = parseFloat(ag.style.top) - parseFloat(ch[0].style.top), t = 1500;
+    pbxLater(function () { ag.classList.add('on'); }, 80);
+    rows.forEach(function (r, k) { pbxLater(function () { r.classList.add('on'); }, 450 + k * 150); });
+    ch.forEach(function (c, r) {
+      pbxLater(function () { c.classList.add('on'); }, t);
+      pbxLater(function () {
+        if (!c.animate) { c.classList.remove('on'); return; }
+        c.animate([{ transform: 'translate(-50%, -50%)', opacity: 1 }, { transform: 'translate(-50%, -50%) translateY(' + fx(dy * 0.85) + 'px) scale(0.4)', opacity: 0 }],
+          { duration: 650, easing: 'cubic-bezier(0.55, 0, 0.75, 0.4)', fill: 'forwards' });
+      }, t + 950);
+      pbxLater(function () { pbxPulse(ag); $('.pc', ag).textContent = 'v1.' + (r + 1); agFill(ag, 1200); }, t + 1550);
+      pbxLater(function () { spGrow(r + 1, V); }, t + 1750);
+      t += 3000;
+    });
+    return t + 1500;
+  }
+  function spEnd() {
+    var V = spVals(pbxI), ag = pq('.spx-ag');
+    ag.classList.add('on'); $('.pc', ag).textContent = 'v1.3';
+    pqa('.spx-r').forEach(function (row, k) { row.classList.add('on'); $('.v span', row).textContent = V[k][3]; $('.bar i', row).style.transform = 'scaleX(' + (V[k][3] / 100) + ')'; });
+  }
+  /* сцены: собрать, шаги по очереди (каждый возвращает, сколько он идёт), итог без анимации */
+  var SC = {
+    map: { build: pbxBuild, steps: [pbxS0, pbxS1, mapScan], end: mapEnd },
+    pb: { build: pbxBuild, steps: [pbxA, pbxS2, pbxS3], end: pbEnd },
+    dp: { build: dpBuild, steps: [dpS0, dpS1, dpS2], end: dpEnd },
+    sp: { build: spBuild, steps: [spS0], end: spEnd }
+  };
+  function scOf() { return SC[PB.getAttribute('data-sc')]; }
+  function scStep(k) { var S = scOf(); if (k >= S.steps.length) { pbxPlay(pbxI + 1); return; } pbxLater(function () { scStep(k + 1); }, S.steps[k]()); }
+  /* процесс i на сцене экрана: прежний гаснет (0,45 с), новый — с первого шага; при reduced motion — сразу итог */
   function pbxPlay(i) {
     pbxClear(); pbxI = (i + PBX.length) % PBX.length; pbxPick();
-    if (!pbxOn || RM) { pbxStep(0, true); return; }
-    var box = $('#pbx'); box.classList.add('swap'); pbxSteps(0);
-    pbxLater(function () { box.classList.remove('swap'); pbxStep(0, true); }, 450);
+    if (!PB) return;
+    var S = scOf();
+    if (RM) { PB.classList.remove('swap'); S.build(); S.end(); return; }
+    PB.classList.add('swap');
+    pbxLater(function () { PB.classList.remove('swap'); S.build(); scStep(0); }, 450);
   }
-  /* без анимации: итог шага k процесса i */
-  function pbxShow(i, k) { pbxClear(); pbxI = (i + PBX.length) % PBX.length; pbxPick(); k = k || 0; pbxBuild(); pbxEnd(k); pbxSteps(k); }
-  function runPbx(on) { var was = pbxOn; pbxOn = !!on; if (pbxOn && !was) pbxPlay(pbxI); else if (!pbxOn) pbxShow(pbxI); }
-  /* пункт шапки «Систематизация» / «Автоматизация»: тот же процесс — с его первого шага (интервью или TO-BE); смена процесса не ждёт */
-  function pbxJump(k) { if (!$('#pbx')) return; pbxClear(); $('#pbx').classList.remove('swap'); pbxStep(k, true); }
-  if ($('#pbx')) {
+  /* экран id: ушли со сцены — её таймеры стоят; пришли — тот же процесс с начала */
+  function runScene(id) {
+    var el = $('#' + id + ' .sc');
+    if (el === PB) return;
+    pbxClear(); if (PB) PB.classList.remove('swap');
+    PB = el; if (PB) pbxPlay(pbxI);
+  }
+  if ($('#pbx-pick')) {
     $('#pbx-pick').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b && +b.getAttribute('data-i') !== pbxI) pbxPlay(+b.getAttribute('data-i')); });
     /* значки процессов — группа переключателей: стрелки выбирают соседний; пробел и Enter на кнопках не листают слайды */
-    $('#pbx').addEventListener('keydown', function (e) {
+    $('#pbx-pick').addEventListener('keydown', function (e) {
       var dk = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (dk && e.target.closest('#pbx-pick')) { e.preventDefault(); e.stopPropagation(); pbxPlay(pbxI + dk); var b = $$('#pbx-pick button')[pbxI]; if (b) b.focus(); }
+      if (dk) { e.preventDefault(); e.stopPropagation(); pbxPlay(pbxI + dk); var b = $$('#pbx-pick button')[pbxI]; if (b) b.focus(); }
       else if ((e.key === ' ' || e.key === 'Enter') && e.target.tagName === 'BUTTON') e.stopPropagation();
     });
   }
@@ -1980,7 +2271,7 @@
     document.title = UI[lang].title; sset('ait_lang', lang); if (!init) syncUrl();
     $$('[data-i18n-aria]').forEach(function (el) { var k = el.getAttribute('data-i18n-aria'); el.setAttribute('aria-label', ARIA[lang][k]); });
     renderCalc(); if ($('#radar')) buildRadar(); if ($('#flow')) buildFlow(); if ($('#orbit')) buildOrbit(); showPick(); cxLang();
-    if ($('#pbx')) { if (pbxOn) pbxPlay(pbxI); else pbxShow(pbxI); }
+    pbxPick(); if (PB) pbxPlay(pbxI);
     buildSeal(); fitOne();
     if (!init && G) { mobLayout(); buildPath(); }
     if (!init && $('#flow')) runFlow(ORDER[state.i] === 'strategy');
@@ -2103,16 +2394,11 @@
 
   /* ---------- слайды ---------- */
   var nav = $$('.nav a');
-  /* пункт шапки горит на своих экранах (data-on — список экранов, без него — data-go): «Прайс и вопросы» — на ценах и на вопросах; на
-     экране плейбука — «Систематизация» (интервью, AS-IS) или «Автоматизация» (TO-BE, плейбук) по шагу анимации: data-k — первый шаг пункта */
+  /* пункт шапки горит на своём экране (data-on — список экранов, без него — data-go); у каждого пункта главной свой экран (владелец 04.12) */
   function navOn() {
     if (!nav) return;
     var id = ORDER[state.i];
-    nav.forEach(function (a) {
-      var on = (' ' + (a.getAttribute('data-on') || a.getAttribute('data-go')) + ' ').indexOf(' ' + id + ' ') >= 0, k = a.getAttribute('data-k');
-      if (on && k !== null) on = (pbxK >= 2) === (+k >= 2);
-      a.classList.toggle('on', on);
-    });
+    nav.forEach(function (a) { a.classList.toggle('on', (' ' + (a.getAttribute('data-on') || a.getAttribute('data-go')) + ' ').indexOf(' ' + id + ' ') >= 0); });
   }
   function go(idx, instant) {
     idx = clamp(idx, 0, slides.length - 1);
@@ -2128,7 +2414,7 @@
     state.i = idx;
     /* телефон: на плотных экранах кружок меньше (CSS html.bub-s) — перемеряем и перерисовываем его сразу */
     /* + диагностика (02.12): большой кружок закрывал на телефоне низ шкалы */
-    var dense = /^(maturity|strategy)$/.test(ORDER[idx]);
+    var dense = /^(maturity|strategy|mapping|playbook|deploy|support)$/.test(ORDER[idx]);
     /* на ценах (во всю высоту) и на плотных экранах невысокого телефона кружок прячется — места под него нет */
     /* FAQ (владелец 02.12: «всё должно влезать») — на телефоне без кружка, как цены: он закрывал нижние вопросы и заголовок */
     root.classList.toggle('bub-off', ORDER[idx] === 'pricing' || ORDER[idx] === 'faq' || ((dense || ORDER[idx] === 'cases') && SH() < 700));
@@ -2148,7 +2434,7 @@
     else if (kind === 'bubble') showTip();
     applyHeadSrc();
     if ($('#flow')) runFlow(id === 'strategy');
-    if ($('#pbx')) runPbx(id === 'strategy');
+    runScene(id);
     if ($('#seal')) stampSeal(id === 'hero');
     askClose();
     var stg = $('#stage'); if (stg) { stg.scrollTop = 0; stg.scrollLeft = 0; } if (window.scrollY) window.scrollTo(0, 0);
@@ -2201,8 +2487,9 @@
   function syncUrl() {
     try { history.replaceState(null, '', location.pathname + (PAGE.paths ? '' : '?lang=' + state.lang) + (state.i > 0 ? '#' + ORDER[state.i] : '')); } catch (e) {}
   }
-  function headSrc(id) { var h = HEADS[id] || HEADS.hero; return (h.src && h.src[state.lang]) || VIDEO[state.lang]; }
-  function headCues(id) { var h = HEADS[id] || HEADS.hero; if (h.src) return (h.cues && h.cues[state.lang]) || []; return CUES[state.lang]; }
+  function headOf(id) { return PAGE.id === 'home' ? HEADS[id] || null : null; }
+  function headSrc(id) { var h = headOf(id); return (h && h.src && h.src[state.lang]) || VIDEO[state.lang]; }
+  function headCues(id) { var h = headOf(id); if (h && h.src) return (h.cues && h.cues[state.lang]) || []; return CUES[state.lang]; }
   var swapT;
   function applyHeadSrc() {
     var src = headSrc(ORDER[state.i]);
@@ -2349,7 +2636,7 @@
   function renderCalc() {
     var rg = $('#emp-n'), n = curN(), L = state.lang;
     /* кнопки слайдов и последнего блока ведут туда же, с тем же размером и языком */
-    $$('[data-ask="strategy"], #pth [data-step="strategy"]').forEach(function (a) { a.setAttribute('href', entryUrl('strategy', n)); });
+    $$('[data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) { a.setAttribute('href', entryUrl('strategy', n)); });
     $$('#pth [data-step="transformation"]').forEach(function (a) { a.setAttribute('href', entryUrl('transformation', n)); });
     $$('#pth [data-step="diag"]').forEach(function (a) { a.setAttribute('href', diagUrl()); });
     if (!rg) return;
@@ -2402,12 +2689,14 @@
       var w = el.clientWidth, sw = el.scrollWidth;
       if (w && sw > w + 0.5) { var fs = parseFloat(getComputedStyle(el).fontSize); el.style.fontSize = Math.max(9, Math.floor(fs * w / sw * 10) / 10) + 'px'; }
     });
-    /* заголовок пары «текст + рисунок»: строки не переносятся; колонка уже строки (компьютер в окне 1024…1179) — кегль ровно по колонке */
-    $$('.split > :first-child .h2').forEach(function (el) {
+    /* заголовок — всегда две строки (владелец 04.12: «всегда title 2 строки… всегда, как хочешь, должно вмещаться»): строки не переносятся;
+       самая длинная не влезает в колонку (телефон, длинный перевод, компьютер в окне 1024…1179) — кегль ровно по колонке. Ширина — меньшая
+       из своей и места у родителя: заголовок первого экрана стоит по центру и шире места, если строка длинная */
+    $$('.h1, .h2').forEach(function (el) {
       el.style.fontSize = '';
-      var w = el.clientWidth, sw = 0;
+      var p = el.parentElement, cs = getComputedStyle(p), w = Math.min(el.clientWidth, p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), sw = 0;
       $$('.l', el).forEach(function (l) { sw = Math.max(sw, l.scrollWidth); });
-      if (w && sw > w + 0.5) { var fs = parseFloat(getComputedStyle(el).fontSize); el.style.fontSize = Math.max(16, Math.floor(fs * w / sw * 10) / 10) + 'px'; }
+      if (w > 0 && sw > w + 0.5) { var fs = parseFloat(getComputedStyle(el).fontSize); el.style.fontSize = Math.max(14, Math.floor(fs * w / sw * 10) / 10) + 'px'; }
     });
   }
   function fitPricing() {
@@ -2562,9 +2851,10 @@
     var f = $('#ask-first'), s = $('#ask-skip');
     $('#ask-q').textContent = T[0]; $('#ask-s').textContent = T[1];
     f.innerHTML = '<span></span><i class="fa-solid fa-arrow-right"></i>'; f.firstChild.textContent = T[2];
-    var fh = k === 'strategy' ? diagUrl() : entryUrl('strategy', curN());
-    f.setAttribute('href', fh); f.setAttribute('data-href-en', fh); f.setAttribute('data-href-ru', fh); f.setAttribute('data-step', k === 'strategy' ? 'diag' : 'strategy');
-    s.textContent = T[3]; s.setAttribute('href', btn.getAttribute('href')); s.setAttribute('data-step', k);
+    /* перед плейбуком и перед интервью («Маппинг») — диагностика; сразу — тот же продукт */
+    var df = k === 'strategy' || k === 'map', fh = df ? diagUrl() : entryUrl('strategy', curN());
+    f.setAttribute('href', fh); f.setAttribute('data-href-en', fh); f.setAttribute('data-href-ru', fh); f.setAttribute('data-step', df ? 'diag' : 'strategy');
+    s.textContent = T[3]; s.setAttribute('href', btn.getAttribute('href')); s.setAttribute('data-step', k === 'map' ? 'strategy' : k);
     askEl.hidden = false; askFor = btn;
     var b = rr(btn), w = askEl.offsetWidth, h = askEl.offsetHeight, x = SW() < 768 ? (SW() - w) / 2 : clamp(b.left + b.width - w, 12, SW() - w - 12), y = b.top - h - 12;
     if (y < 80) y = b.top + b.height + 12;
@@ -2801,14 +3091,17 @@
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-go],[data-lang],[data-lead],[data-lead-close],[data-close-menu],[data-todo]');
     if (!el) return;
-    if (el.hasAttribute('data-go')) { e.preventDefault(); closeMenu(); go(ORDER.indexOf(el.getAttribute('data-go'))); if (el.hasAttribute('data-k')) pbxJump(+el.getAttribute('data-k')); }
+    if (el.hasAttribute('data-go')) { e.preventDefault(); closeMenu(); go(ORDER.indexOf(el.getAttribute('data-go'))); }
     else if (el.hasAttribute('data-lang')) { setLang(el.getAttribute('data-lang')); langMenu(false); }
     else if (el.hasAttribute('data-lead')) openLead(el.getAttribute('data-lead'), el.getAttribute('data-lead-kind') || 'base');
     else if (el.hasAttribute('data-lead-close')) closeLead();
     else if (el.hasAttribute('data-close-menu')) closeMenu();
     else if (el.hasAttribute('data-todo') && el.getAttribute('href') === '#') e.preventDefault();
   });
-  window.addEventListener('hashchange', function () { var k = ORDER.indexOf((location.hash || '').slice(1)); if (k >= 0) go(k); });
+  /* экран по адресу; прежние ссылки на экран плейбука (#strategy) ведут на «Маппинг» — с него начинается путь (на лендинге ИИ-стратегии
+     экран strategy свой) */
+  function hashIdx() { var h = (location.hash || '').slice(1); if (h === 'strategy' && ORDER.indexOf(h) < 0) h = 'mapping'; return ORDER.indexOf(h); }
+  window.addEventListener('hashchange', function () { var k = hashIdx(); if (k >= 0) go(k); });
 
   /* ---------- запуск ---------- */
   buildMarquee(); buildPath();
@@ -2817,7 +3110,7 @@
   /* шрифт приходит позже fonts.ready (таблица стилей грузится отложенно) — когда он загрузится, раскладку считаем заново */
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { placeLang(); mobLayout(); buildPath(); fitPricing(); fitOne(); });
   measure(); mobLayout(); buildPath();
-  var start = ORDER.indexOf((location.hash || '').slice(1)); if (start < 0) start = 0;
+  var start = hashIdx(); if (start < 0) start = 0;
   state.i = -1; state.headKind = slides[start].getAttribute('data-head');
   go(start, true);
   window.addEventListener('resize', function () {
