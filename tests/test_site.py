@@ -1483,6 +1483,56 @@ def test_head_clip_per_screen():
     assert r.returncode == 0 and "HEADS OK" in r.stdout, (r.stdout, r.stderr)
 
 
+def test_head_clips_switch_smoothly_and_load_one_by_one():
+    """FR-SITE192, NFR-SITE116. Владелец 04.12: «нарезать ролики на части под каждый блок, но так, чтобы всё плавно переключалось и сразу
+    подгружалось видео следующего блока — эффективно: не все видео сразу скачиваются, а сначала 1-й блок, сразу же второй и т. д.».
+    Два слоя <video>: новый ролик проявляется поверх старого, когда пошли кадры; загрузка — по одному файлу: ролик открытого экрана
+    (по сети), затем следующие два экрана целиком в память; ненужное обрывается. Проверено в браузере на WebM-копиях роликов."""
+    html = _html()
+    head = html[html.index('<div class="head" id="head"'):html.index('<div class="ring" id="ring"')]
+    assert '<video id="head-video" poster="/andre_ai.jpg" muted autoplay loop playsinline preload="auto"></video>' in head
+    assert '<video id="head-video-2" poster="/andre_ai.jpg" muted loop playsinline preload="auto" style="opacity:0"></video>' in head
+    assert ".head video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover;" in html, "слои друг на друге"
+    assert "vids = [vid, $('#head-video-2')].filter(Boolean)" in html
+    eng = html[html.index("  /* ---------- ролики головы: плавная смена"):html.index("  /* колесо, свайп, клавиши — блок за блоком;")]
+    # очередь: открытый экран и два следующих (экономия трафика — один), по одному файлу, сначала — ролик на экране
+    assert "AHEAD = navigator.connection && navigator.connection.saveData ? 1 : 2;" in eng
+    assert "if (PAGE.id !== 'home' || state.i < 0) return out;" in eng, "лендинг и «Обо мне» ничего не подгружают"
+    assert "for (k = 0; k <= AHEAD && state.i + k < ORDER.length; k++) { id = ORDER[state.i + k]; if (headOf(id)) out.push(headSrc(id)); }" in eng
+    assert "if (net && list.indexOf(net) < 0) { c0 = CLIP[net]; if (c0 && c0.ctl) c0.ctl.abort(); delete CLIP[net]; net = null; }" in eng
+    assert "if (net || !cur._full) return;" in eng
+    assert "fetch(u, { signal: ctl ? ctl.signal : undefined, priority: 'low' })" in eng
+    assert "rec.b = URL.createObjectURL(new Blob([b], { type: 'video/mp4' }));" in eng
+    assert "if (!c) CLIP[u] = { s: 'net' };" in eng, "ролик, что играет по сети, второй раз не качаем"
+    assert "if (e.type === 'progress' && !(b && b.length && d && b.end(b.length - 1) >= d - 0.3)) return;" in eng
+    assert "if (!el._full) el._ft = setTimeout(function () { el._full = true; if (el === (pend || vid)) pump(); }, 8000);" in eng
+    # смена: новый проявляется поверх, старый без звука договаривает; прошлый переход сразу встаёт целиком
+    assert "pend = el; vid.muted = true;" in eng
+    assert "el.style.transition = vid.style.transition = 'none'; vid.style.opacity = '1';\n    el.style.opacity = '0'; el.style.zIndex = '2'; vid.style.zIndex = '1';" in eng
+    assert "el._pt = setTimeout(function () { if (el === pend) shown(el); }, 6000);" in eng
+    assert "old._t = setTimeout(function () { if (old !== vid && old !== pend) { old.pause(); old.style.opacity = '0'; } }, 450);" in eng
+    assert "el.addEventListener('playing', function () { if (el === pend) shown(el); });" in html
+    # уже качающийся ролик экрана — ждём (до 2 с), а не тянем второй раз
+    assert "if (c && c.s === 'get') {" in eng and "applyHeadSrc(); }, 2000);" in eng
+    assert "if (wait === u) applyHeadSrc(); else pump();" in eng
+    # звук: звучит то, что на экране или вот-вот будет; iPhone — «разрешаем» оба слоя; не разрешили — без звука
+    assert "var v = pend || vid;" in html and "if (!m) bless();" in html
+    assert "vids.forEach(function (el) { if (el === vid || el === pend) return; var p = el.play && el.play(); if (p && p.catch) p.catch(noop); el.pause(); });" in html
+    assert "if (n === 'NotAllowedError' && !el.muted) { el.muted = true; if (el === (pend || vid)) { state.muted = true; micUI(true); } playV(el); return; }" in eng
+    # из памяти не играет — тот же ролик по сети
+    assert "if (el._blob) { CLIP[el._u] = { s: 'bad' }; setClip(el, el._u, el._id); if (el === pend || el === vid) playV(el); return; }" in html
+    # субтитры — того ролика, что играет; «кинескоп» — обоим слоям; первый ролик ставит go(), не setLang
+    assert "var list = pend || wait ? [] : (vid._cues || headCues(ORDER[state.i])), ct = vid.currentTime || 0" in html
+    assert "vset('transform', 'translateY(-50%) scaleY(' + sq.toFixed(4) + ')');" in html and "vid.style.transform" not in html
+    assert "if (init) vid.muted = true; else if (changed) applyHeadSrc();" in html
+    assert "var swapT;" not in html, "прежняя смена с затуханием в пустоту — убрана"
+    # NFR-SITE116: у функций основного скрипта уникальные имена — поздняя одноимённая молча подменяет раннюю
+    # (так однажды `function done` формы заявки подменил завершение смены ролика)
+    main = html[html.index("/* page:config:start */"):]
+    names = re.findall(r"^  function (\w+)\(", main, re.M)
+    assert not sorted({n for n in names if names.count(n) > 1}), sorted({n for n in names if names.count(n) > 1})
+
+
 if __name__ == "__main__":
     n = skipped = 0
     for name, fn in sorted(globals().items(), key=lambda kv: (kv[0].startswith("test_render"), kv[0])):

@@ -273,7 +273,8 @@
   .head { position: fixed; left: 0; top: 0; z-index: 45; overflow: hidden; width: 100cqw; height: var(--heroH); will-change: transform, width, height;
     background: #0b0712 url("/andre_ai.jpg") center / cover no-repeat; cursor: pointer; }
   @container stage (min-width:1024px) { .head { width: 50cqw; height: 100cqh; } }
-  .head video { position: relative; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: opacity 0.3s ease, filter 0.25s ease, transform 0.25s ease, left 0.6s var(--ease), width 0.6s var(--ease); }
+  /* два слоя ролика друг на друге (FR-SITE192): новый проявляется поверх старого */
+  .head video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: opacity 0.3s ease, filter 0.25s ease, transform 0.25s ease, left 0.6s var(--ease), width 0.6s var(--ease); }
   /* большое лицо на компьютере — левее, чтобы целиком было до затухания; в финале — зеркально, правее */
   /* лицо — по центру своей половины: ролик без сдвига и без расширения, кадр по центру */
   /* ролик квадратный (FR-SITE164): на широком экране половина шире высоты — кадр обрезается снизу (плечи), голова целиком */
@@ -1111,6 +1112,7 @@
 <!-- ===== Голова ===== -->
 <div class="head" id="head" role="button" tabindex="0" aria-label="Turn on sound" data-i18n-aria="sound">
   <video id="head-video" poster="/andre_ai.jpg" muted autoplay loop playsinline preload="auto"></video>
+  <video id="head-video-2" poster="/andre_ai.jpg" muted loop playsinline preload="auto" style="opacity:0"></video>
   <span class="hs" id="hs" aria-hidden="true"><i class="fa-solid fa-volume-xmark"></i></span>
   <span class="hplay" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
 </div>
@@ -2424,11 +2426,11 @@
     buildSeal(); fitOne();
     if (!init && G) { mobLayout(); buildPath(); }
     if (!init && $('#flow')) runFlow(ORDER[state.i] === 'strategy');
-    if (init) { vid.setAttribute('src', headSrc(ORDER[state.i])); vid.muted = true; } else if (changed) applyHeadSrc();
+    if (init) vid.muted = true; else if (changed) applyHeadSrc();
   }
 
   /* ---------- голова ---------- */
-  var head = $('#head'), vid = $('#head-video'), ring = $('#ring'), ringBar = $('#ring-bar'), hsI = $('#hs i'), tip = $('#tip'),
+  var head = $('#head'), vid = $('#head-video'), vids = [vid, $('#head-video-2')].filter(Boolean), ring = $('#ring'), ringBar = $('#ring-bar'), hsI = $('#hs i'), tip = $('#tip'),
       caps = $$('.caption span'), mics = $$('.snd'), bar = $('#progress'), bcap = $('#bcap'), bcapT = $('#bcap span');
   var G = null;
   function measure() {
@@ -2453,6 +2455,7 @@
     return { x: bigX(), y: 0, w: G.hw, h: G.hh, r: 0, m: 1 };
   }
   var cur = null, anim = null;
+  function vset(k, v) { vids.forEach(function (el) { el.style[k] = v; }); }
   function paint(R) {
     head.style.width = R.w.toFixed(1) + 'px'; head.style.height = R.h.toFixed(1) + 'px';
     head.style.transform = 'translate3d(' + R.x.toFixed(1) + 'px,' + R.y.toFixed(1) + 'px,0)';
@@ -2477,7 +2480,7 @@
     var S = toKind === 'none' ? A : B, opened = false, pl = pathLine() || { x: SW() / 4, y: SH() / 2, w: SW() / 2 },
         wline = { x: pl.x, y: pl.y, w: pl.w, h: 2 };
     if (fromKind === 'none') runPath(false);
-    if (crt) { vid.style.position = 'absolute'; vid.style.left = '0'; vid.style.top = '50%'; vid.style.height = S.h + 'px'; vid.style.transformOrigin = '50% 50%'; }
+    if (crt) { vset('position', 'absolute'); vset('left', '0'); vset('top', '50%'); vset('height', S.h + 'px'); vset('transformOrigin', '50% 50%'); }
     cancelAnimationFrame(anim);
     head.classList.remove('bubble'); root.classList.remove('head-big'); ring.style.opacity = '0';
     head.classList.toggle('crt', crt); head.style.opacity = '1';
@@ -2497,8 +2500,8 @@
             x0 = lerp(S.x, wline.x, kb), x1 = lerp(S.x + S.w, wline.x + wline.w, kb);
         R = { x: x0, y: cy - hh / 2, w: x1 - x0, h: hh, r: lerp(S.r, 1, ka), m: lerp(S.m, 0, ka) };
         var sq = Math.max(R.h / S.h, 0.002);
-        vid.style.transform = 'translateY(-50%) scaleY(' + sq.toFixed(4) + ')';
-        vid.style.filter = 'brightness(' + (1 + 1.8 * smooth(0.05, 0.33, u)).toFixed(2) + ') saturate(' + (1 + 0.6 * smooth(0.05, 0.33, u)).toFixed(2) + ')';
+        vset('transform', 'translateY(-50%) scaleY(' + sq.toFixed(4) + ')');
+        vset('filter', 'brightness(' + (1 + 1.8 * smooth(0.05, 0.33, u)).toFixed(2) + ') saturate(' + (1 + 0.6 * smooth(0.05, 0.33, u)).toFixed(2) + ')');
         head.style.setProperty('--crt', smooth(0.2, 0.3, u).toFixed(2));
         head.style.opacity = (1 - smooth(0.78, 0.96, u)).toFixed(2);
         if (toKind === 'none' && u >= 0.74 && !opened) { opened = true; runPath(true); }
@@ -2515,7 +2518,7 @@
   function settle(kind) {
     state.headKind = kind;
     head.classList.remove('crt'); head.style.setProperty('--crt', '0');
-    ['position', 'left', 'top', 'height', 'transform', 'transformOrigin', 'filter'].forEach(function (k) { vid.style[k] = ''; }); head.style.opacity = kind === 'none' ? '0' : '1';
+    ['position', 'left', 'top', 'height', 'transform', 'transformOrigin', 'filter'].forEach(function (k) { vset(k, ''); }); head.style.opacity = kind === 'none' ? '0' : '1';
     root.classList.toggle('head-big', kind === 'big'); root.classList.toggle('has-bubble', kind === 'bubble');
     head.classList.toggle('bubble', kind === 'bubble');
     ring.style.opacity = kind === 'bubble' ? '1' : '0';
@@ -2639,12 +2642,114 @@
   function headOf(id) { return PAGE.id === 'home' ? HEADS[id] || null : null; }
   function headSrc(id) { var h = headOf(id); return (h && h.src && h.src[state.lang]) || VIDEO[state.lang]; }
   function headCues(id) { var h = headOf(id); if (h && h.src) return (h.cues && h.cues[state.lang]) || []; return CUES[state.lang]; }
-  var swapT;
+  /* ---------- ролики головы: плавная смена и загрузка по очереди (FR-SITE192, NFR-SITE116) ----------
+     Владелец 04.12: «нарезать ролики на части под каждый блок, но так, чтобы всё плавно переключалось и сразу подгружалось видео
+     следующего блока — эффективно: не все видео сразу скачиваются, а сначала 1-й блок, сразу же второй и т. д.».
+     Смена — двумя слоями <video>: новый ролик запускается во втором слое и проявляется поверх, как только пошли кадры; старый до
+     этого договаривает без звука — ни чёрной вспышки, ни постера. Загрузка — по одному файлу за раз: сначала ролик экрана, который
+     открыт (играет сразу, по сети); как только его хватает до конца — ролик следующего экрана, за ним — ещё одного (AHEAD), целиком
+     в память. Перешли на экран — окно сдвинулось; загрузка, которая больше не нужна (ушли далеко по меню, сменили язык), обрывается.
+     Лендинг ИИ-стратегии и «Обо мне» (один ролик на всю страницу) ничего не подгружают. */
+  var CLIP = {}, net = null, wait = null, waitT = 0, pend = null,
+      AHEAD = navigator.connection && navigator.connection.saveData ? 1 : 2;
+  function noop() {}
+  /* очередь: ролик открытого экрана, за ним — следующие AHEAD экранов */
+  function want() {
+    var out = [], k, id;
+    if (PAGE.id !== 'home' || state.i < 0) return out;
+    for (k = 0; k <= AHEAD && state.i + k < ORDER.length; k++) { id = ORDER[state.i + k]; if (headOf(id)) out.push(headSrc(id)); }
+    return out;
+  }
+  function pump() {
+    if (!window.fetch || !window.URL || !URL.createObjectURL || !window.Blob) return;
+    var list = want(), cur = pend || vid, i, c0;
+    if (net && list.indexOf(net) < 0) { c0 = CLIP[net]; if (c0 && c0.ctl) c0.ctl.abort(); delete CLIP[net]; net = null; }
+    if (net || !cur._full) return;                         /* по одному файлу; сначала — тот, что на экране */
+    for (i = 0; i < list.length; i++) if (!CLIP[list[i]]) { getClip(list[i]); return; }
+  }
+  function getClip(u) {
+    var ctl = window.AbortController ? new AbortController() : null, rec = { s: 'get', ctl: ctl };
+    CLIP[u] = rec; net = u;
+    fetch(u, { signal: ctl ? ctl.signal : undefined, priority: 'low' })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.blob(); })
+      .then(function (b) { if (CLIP[u] === rec) { rec.s = 'ok'; rec.b = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); } },
+            function () { if (CLIP[u] === rec) rec.s = 'bad'; })
+      .then(function () { rec.ctl = null; if (net === u) net = null; if (wait === u) applyHeadSrc(); else pump(); });
+  }
+  /* ролик — в слой: из памяти, если уже скачан, иначе по сети (тогда фоном его второй раз не тянем) */
+  function setClip(el, u, id) {
+    var c = CLIP[u];
+    clearTimeout(el._ft);
+    el._u = u; el._id = id; el._cues = headCues(id); el._blob = !!(c && c.b); el._full = el._blob;
+    if (!c) CLIP[u] = { s: 'net' };
+    el.setAttribute('src', el._blob ? c.b : u);
+    /* браузер так и не сказал «хватит до конца» — через 8 с очередь всё равно идёт дальше */
+    if (!el._full) el._ft = setTimeout(function () { el._full = true; if (el === (pend || vid)) pump(); }, 8000);
+  }
+  function fed(e) {
+    var el = e.target, b = el.buffered, d = el.duration;
+    if (el._full) return;
+    if (e.type === 'progress' && !(b && b.length && d && b.end(b.length - 1) >= d - 0.3)) return;
+    el._full = true; clearTimeout(el._ft);
+    if (el === (pend || vid)) pump();
+  }
+  function playV(el) {
+    var g = el._g = (el._g || 0) + 1, p = el.play && el.play();
+    if (p && p.catch) p.catch(function (err) {
+      var n = err && err.name;
+      if (g !== el._g || n === 'AbortError') return;          /* этот запуск уже отменили */
+      /* звук без нажатия не разрешили — ролик идёт без звука, кнопка звука снова «выключено» */
+      if (n === 'NotAllowedError' && !el.muted) { el.muted = true; if (el === (pend || vid)) { state.muted = true; micUI(true); } playV(el); return; }
+      if (el === pend) shown(el);                               /* не запускается вовсе (энергосбережение) — показываем как есть */
+    });
+  }
+  function swapTo(u, id) {
+    var el = vids[vids[0] === vid ? 1 : 0];
+    wait = null; clearTimeout(waitT);
+    if (!el || el === vid) { setClip(vid, u, id); vid.muted = state.muted; playV(vid); return; }
+    clearTimeout(el._t); clearTimeout(el._pt);
+    pend = el; vid.muted = true;                               /* старый договаривает без звука, пока новый не пошёл */
+    /* прошлый переход ещё идёт (перескочили за доли секунды) — он сразу встаёт целиком: под ним никогда не проступает фон */
+    el.style.transition = vid.style.transition = 'none'; vid.style.opacity = '1';
+    el.style.opacity = '0'; el.style.zIndex = '2'; vid.style.zIndex = '1';
+    void el.offsetWidth; el.style.transition = vid.style.transition = '';
+    if (el._u === u && el.getAttribute('src')) { el._id = id; el._cues = headCues(id); try { el.currentTime = 0; } catch (e) {} }   /* этот ролик ещё в слое */
+    else setClip(el, u, id);
+    el.muted = state.muted;
+    playV(el);
+    el._pt = setTimeout(function () { if (el === pend) shown(el); }, 6000);   /* сеть стоит — старый ролик не держим бесконечно */
+  }
+  /* новый ролик пошёл — проявляется поверх старого (0,3 с), старый под ним останавливается */
+  function shown(el) {
+    if (el !== pend) return;
+    clearTimeout(el._pt); pend = null;
+    var old = vid; vid = el;
+    el.style.opacity = '1';
+    if (!el.paused) head.classList.remove('paused');
+    clearTimeout(old._t);
+    old._t = setTimeout(function () { if (old !== vid && old !== pend) { old.pause(); old.style.opacity = '0'; } }, 450);
+    capTick(); pump();
+  }
+  function drop() {
+    var el = pend; if (!el) return;
+    pend = null; el._g = (el._g || 0) + 1; clearTimeout(el._pt);
+    el.pause(); el.style.opacity = '0'; el.style.zIndex = '1'; vid.style.zIndex = '2';
+  }
   function applyHeadSrc() {
-    var src = headSrc(ORDER[state.i]);
-    if (vid.getAttribute('src') === src) return;
-    clearTimeout(swapT); vid.style.opacity = '0';
-    swapT = setTimeout(function () { vid.setAttribute('src', src); vid.muted = state.muted; var p = vid.play && vid.play(); if (p && p.catch) p.catch(function () {}); vid.style.opacity = '1'; }, 260);
+    var id = ORDER[state.i], u = headSrc(id), c = CLIP[u];
+    if (!vid._u) { setClip(vid, u, id); vid.muted = state.muted; playV(vid); pump(); return; }   /* первый ролик — сразу, по сети */
+    if (pend && pend._u === u) return;                          /* уже проявляется */
+    drop();
+    if (vid._u === u) { wait = null; clearTimeout(waitT); vid.muted = state.muted; pump(); return; }
+    /* ролик этого экрана как раз качается — ждём его (до 2 с), а не тянем второй раз; затянулось — бросаем и играем по сети */
+    if (c && c.s === 'get') {
+      if (wait !== u) {
+        wait = u; vid.muted = true; clearTimeout(waitT);
+        waitT = setTimeout(function () { if (wait !== u) return; wait = null; var c1 = CLIP[u]; if (c1 && c1.ctl) c1.ctl.abort(); delete CLIP[u]; if (net === u) net = null; applyHeadSrc(); }, 2000);
+      }
+      pump(); return;
+    }
+    swapTo(u, id); pump();
   }
   /* колесо, свайп, клавиши — блок за блоком; длинный слайд сначала листается внутри */
   var lock = 0;
@@ -2684,19 +2789,29 @@
   });
 
   /* ---------- звук и нажатия на голову (как на andre.technology/automation) ---------- */
-  function setMuted(m) {
-    state.muted = m; vid.muted = m;
-    if (!m) { try { vid.currentTime = 0; } catch (err) {} }
-    tip.setAttribute('aria-live', m ? 'polite' : 'off');
-    var p = vid.play && vid.play(); if (p && p.catch) p.catch(function () {});
-    head.classList.remove('paused');
+  function micUI(m) {
     mics.forEach(function (b) { b.classList.toggle('live', !m); b.querySelector('i').className = 'fa-solid ' + (m ? 'fa-volume-xmark' : 'fa-volume-high'); });
     hsI.className = 'fa-solid ' + (m ? 'fa-volume-xmark' : 'fa-volume-high');
+  }
+  /* iPhone пускает звук только у того <video>, который запускали нажатием, — включая звук, «разрешаем» и второй слой (FR-SITE192) */
+  function bless() {
+    vids.forEach(function (el) { if (el === vid || el === pend) return; var p = el.play && el.play(); if (p && p.catch) p.catch(noop); el.pause(); });
+  }
+  function setMuted(m) {
+    state.muted = m;
+    /* звучит ролик, который на экране или вот-вот на нём будет; ждём докачки — звук включится с новым роликом */
+    var v = pend || vid;
+    if (!wait) { v.muted = m; if (!m) { try { v.currentTime = 0; } catch (err) {} } playV(v); }
+    if (!m) bless();
+    tip.setAttribute('aria-live', m ? 'polite' : 'off');
+    head.classList.remove('paused');
+    micUI(m);
     if (!m && state.headKind === 'bubble') showTip(true); else if (m) hideTip();
   }
   function onTap() {
+    if (pend) shown(pend);
     if (state.muted) setMuted(false);
-    else if (vid.paused) { var p = vid.play && vid.play(); if (p && p.catch) p.catch(function () {}); }
+    else if (vid.paused) playV(vid);
     else vid.pause();
   }
   var drag = null;
@@ -2720,8 +2835,19 @@
   head.addEventListener('pointercancel', function () { drag = null; head.classList.remove('dragging'); });
   head.addEventListener('click', function () { if (state.headKind === 'big') onTap(); });
   head.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onTap(); } });
-  vid.addEventListener('play', function () { head.classList.remove('paused'); });
-  vid.addEventListener('pause', function () { if (!vid.ended) head.classList.add('paused'); });
+  vids.forEach(function (el) {
+    el.addEventListener('play', function () { if (el === vid) head.classList.remove('paused'); });
+    el.addEventListener('pause', function () { if (el === vid && !el.ended) head.classList.add('paused'); });
+    el.addEventListener('playing', function () { if (el === pend) shown(el); });
+    el.addEventListener('canplaythrough', fed); el.addEventListener('progress', fed);
+    el.addEventListener('error', function () {
+      if (!el._u || !el.getAttribute('src')) return;
+      /* из памяти не играет — тот же ролик по сети */
+      if (el._blob) { CLIP[el._u] = { s: 'bad' }; setClip(el, el._u, el._id); if (el === pend || el === vid) playV(el); return; }
+      fed({ target: el, type: 'error' });
+      if (el === pend) shown(el);
+    });
+  });
   mics.forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); setMuted(!state.muted); }); });
 
   var tipT;
@@ -2734,7 +2860,7 @@
     return out.length ? out : [''];
   }
   function capTick() {
-    var list = headCues(ORDER[state.i]), ct = vid.currentTime || 0, c = '', ci = -1;
+    var list = pend || wait ? [] : (vid._cues || headCues(ORDER[state.i])), ct = vid.currentTime || 0, c = '', ci = -1;
     for (var i = 0; i < list.length; i++) { if (ct >= list[i][0]) { c = list[i][1]; ci = i; } else break; }
     var txt = state.headKind === 'big' ? c : '';
     caps.forEach(function (el) { if (el.textContent !== txt) el.textContent = txt; });
