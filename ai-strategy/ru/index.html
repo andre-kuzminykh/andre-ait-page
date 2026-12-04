@@ -217,6 +217,9 @@
     .nav a.on { color: #fff; background: linear-gradient(var(--ul, #8854F3), var(--ul, #8854F3)) no-repeat bottom center / 60% 2px; }
     .nav a:hover { color: #fff; }
   }
+  /* окно 1180…1339: пунктов пять, и они длиннее («Систематизация», «Pricing & FAQ», владелец 04.12) — меню плотнее, на язык и кнопку
+     справа не наезжает */
+  @container stage (min-width:1180px) and (max-width:1339px) { .nav { padding: 0 0.4rem; } .nav a { padding: 0.3rem 0.42rem; font-size: 13px; } }
   .hdr-r { display: flex; align-items: center; gap: clamp(0.4rem, 1.6cqw, 0.9rem); }
   .lang { position: relative; display: flex; align-items: center; }
   .lang-b { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.4rem; padding: 0 0.7rem; border: 0; border-radius: 999px; background: none; cursor: pointer;
@@ -859,17 +862,7 @@
   #strategy .split > .vis, .pbx { min-width: 0; }
   .pbx { position: relative; width: min(100%, 32rem); margin: 0 auto; --rh: 40px; --st: 58px; --sh: 330px; --nw: 252px; --pk: 52px;
     --tw: 132px; --kw: 168px; --kh: 36px; }
-  /* шаги — меню наверху блока, как меню в шапке: пилюля, пункты строкой; идущий — белый, черта снизу цвета пункта заполняется за время
-     шага; пройденные — светлые, следующие — серые */
-  .pbx-steps { list-style: none; display: flex; align-items: center; gap: 0.1rem; width: max-content; max-width: 100%; height: 40px; margin: 0 auto clamp(0.9rem, 2.6cqh, 1.5rem);
-    padding: 0 0.55rem; background: rgba(10,10,16,0.5); border: 1px solid var(--line2); border-radius: 999px; }
-  .pbx-steps li { display: flex; min-width: 0; }
-  .pbx-steps button { position: relative; padding: 0.3rem 0.62rem; border: 0; background: none; color: var(--tx3); font: 400 14px var(--fm); white-space: nowrap; cursor: pointer;
-    transition: color 0.25s; }
-  .pbx-tr { position: absolute; left: 20%; right: 20%; bottom: 0; height: 2px; background: var(--ul, #8854F3); transform: scaleX(0); transform-origin: 0 50%; }
-  .pbx-steps .done button { color: var(--tx2); }
-  .pbx-steps .on button, .pbx-steps button:hover { color: #fff; }
-  .pbx-steps button:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 2px; border-radius: 999px; }
+  /* шагов в блоке нет — они в шапке: «Систематизация» (интервью, AS-IS) и «Автоматизация» (TO-BE, плейбук), владелец 04.12 */
   .pbx-stage { position: relative; height: var(--sh); }
   .pbx.swap .pbx-stage > * { opacity: 0 !important; transition: opacity 0.4s ease; }
   /* Интервью: волна голоса и рассказ печатной машинкой; слова-действия подчёркиваются цветом того, кто их делает */
@@ -967,12 +960,11 @@
   .pbx-pick button[aria-checked="true"]::after { transform: none; }
   .pbx-pick button:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: -2px; }
   @media (prefers-reduced-motion: reduce) {
-    .pbx-say, .pbx-nd, .pbx-ed, .pbx-ag, .pbx-ar, .pbx-sk, .pbx-txt mark, .pbx-pick, .pbx-steps button { transition: none !important; }
+    .pbx-say, .pbx-nd, .pbx-ed, .pbx-ag, .pbx-ar, .pbx-sk, .pbx-txt mark, .pbx-pick { transition: none !important; }
     .pbx-wave i, .pbx-cur, .pbx-rn rect, .pbx-ed.run { animation: none !important; }
   }
   @container stage (max-width:767px) {
     .pbx { --rh: 32px; --st: 45px; --sh: 252px; --nw: 214px; --pk: 44px; --tw: 104px; --kw: 140px; --kh: 30px; }
-    .pbx-steps { height: 36px; padding: 0 0.4rem; } .pbx-steps button { padding: 0.28rem 0.55rem; font-size: 12.5px; }
     .pbx-say { gap: 0.9rem; } .pbx-wave { height: 24px; gap: 3px; } .pbx-wave i { flex-basis: 2.5px; } .pbx-txt { font-size: 14px; line-height: 1.55; }
     .pbx-nd { gap: 0.5rem; padding: 0 0.6rem; } .pbx-nd > i { width: 12px; font-size: 10.5px; } .pbx-nd .nm { font-size: 10.5px; line-height: 1.2; }
     .pbx-ag { gap: 0.3rem; padding: 0.45rem; } .pbx-ag > i { font-size: 17px; } .pbx-ag .nm { font-size: 9.5px; } .pbx-ag .pc { font-size: 10px; }
@@ -981,21 +973,19 @@
     /* телефон: сначала анимация, под ней заголовок и кнопка (владелец 01.12) */
     .vis-top > .vis { order: -1; margin-bottom: 1.5rem; }
   }
-  /* невысокий телефон: сцена ниже, шаги плотнее — пара «рисунок + текст» влезает без прокрутки, в том числе под кружком вверху (360×740) */
+  /* невысокий телефон: сцена ниже — пара «рисунок + текст» влезает без прокрутки, в том числе под кружком вверху (360×740) */
   @container stage (max-width:767px) and (max-height:820px) { .pbx { --rh: 30px; --st: 42px; --sh: 228px; --nw: 210px; --pk: 40px; } }
   @container stage (max-width:767px) and (max-height:760px) {
     .pbx { --rh: 28px; --st: 39px; --sh: 200px; --nw: 204px; --pk: 36px; --tw: 92px; --kh: 28px; } .pbx-nd .nm { font-size: 10px; }
     .pbx-ag { gap: 0.22rem; padding: 0.3rem; } .pbx-ag > i { font-size: 15px; } .pbx-ag .nm { max-width: 94%; font-size: 9px; }
-    .pbx-steps { margin-bottom: 0.7rem; } #strategy .vis-top > .vis { margin-bottom: 0.5rem; }
+    #strategy .vis-top > .vis { margin-bottom: 0.5rem; }
   }
-  /* узкий телефон: пункты меню плотнее */
-  @container stage (max-width:380px) { .pbx-steps { padding: 0 0.25rem; gap: 0; } .pbx-steps button { padding: 0.28rem 0.45rem; font-size: 12px; } }
   /* мобильная версия шире телефона (окно 768…1023) в невысоком окне: сцена ниже — пара «рисунок + текст» влезает (920×827) */
   @container stage (min-width:768px) and (max-width:1023px) and (max-height:900px) { .pbx { --rh: 36px; --st: 52px; --sh: 296px; } }
   @container stage (min-width:768px) and (max-width:1023px) and (max-height:760px) {
     .pbx { --rh: 30px; --st: 42px; --sh: 228px; --pk: 40px; --tw: 108px; --kh: 32px; }
     .pbx-ag { gap: 0.3rem; padding: 0.45rem; } .pbx-ag > i { font-size: 18px; } .pbx-ag .nm { font-size: 10px; }
-    .pbx-steps { margin-bottom: 0.7rem; } #strategy .vis-top > .vis { margin-bottom: 0.75rem; }
+    #strategy .vis-top > .vis { margin-bottom: 0.75rem; }
   }
 
   /* меню (телефон): соцсети — здесь, а не в последнем блоке */
@@ -1067,6 +1057,9 @@
 <!-- ===== Шапка ===== -->
 <header class="hdr">
   <a class="logo" href="#hero" data-go="hero" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT"></a>
+  <!-- меню (владелец 04.12): «оценка — систематизация — автоматизация — кейсы — прайс и вопросы»; шаги ИИ-плейбука — «только в меню
+       вверху»: «Систематизация» — интервью и AS-IS, «Автоматизация» — TO-BE и плейбук («TO-BE и есть плейбук»). Оба ведут на экран
+       плейбука и горят по шагу анимации (data-k — первый шаг пункта); «Прайс и вопросы» горит и на ценах, и на вопросах (data-on) -->
   <nav class="nav" aria-label="Разделы" data-i18n-aria="sections">
 <!-- page:nav:start -->
     <a href="#maturity" data-go="maturity" style="--ul:#F97316" data-i18n="pb.nav1">Как это работает</a>
@@ -1473,15 +1466,14 @@
   var MONTHS = { ru: ['1 месяц', '3 месяца', '3+ месяца'], en: ['1 month', '3 months', '3+ months'] };
 
   var EN = {
-    'nav.maturity': 'Assessment', 'nav.strategy': 'Playbook', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
+    'nav.maturity': 'Assessment', 'nav.asis': 'Systematization', 'nav.tobe': 'Automation', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.prq': 'Pricing & FAQ',
     'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI Consultant',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of <span class="go">Your Company</span>', 'hero.sub': 'I scale businesses without growing headcount',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     's3.k': 'AI assessment', 's3.h': '<span class="l">Where to <span class="go">start</span></span><span class="l"><span class="pv">AI Transformation</span></span>',
     's3.p': 'Is your business AI-ready?', 's3.cta': 'Take the AI assessment',
     's4.k': 'AI Playbook', 's4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">your business</span> works</span>',
-    's4.p': 'Drop the playbook into Claude or Codex — the agent is ready', 's4.cta': 'Get your AI Playbook',
-    'pbx.k0': 'Interview',
+    's4.p': 'Drop the playbook into Claude or Codex — agent ready', 's4.cta': 'Get your AI Playbook',
     's7.k': 'Cases', 's7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI solves</span> it</span>',
     'cs.ph': 'Text your task',
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
@@ -1515,12 +1507,12 @@
   var ARIA = {
     ru: { send: 'Отправить', write: 'Написать Андрею', path: 'Ваш путь', sound: 'Включить звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть',
           hero: 'ИИ-трансформация вашей компании', seal: '$100+ миллионов сэкономлено', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', mq: 'Задачи, которые решают ИИ-сотрудники',
-          pbx: 'ИИ-плейбук по шагам: интервью, AS-IS, TO-BE, Playbook', pbxsteps: 'Шаги', pbxpick: 'Процесс',
+          pbx: 'ИИ-плейбук по шагам: интервью, AS-IS, TO-BE, Playbook', pbxpick: 'Процесс',
           start: 'Масштабируйте бизнес без роста штата',
           emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', depts: 'Отделы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
           hero: 'AI transformation of your company', seal: '$100+ millions saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
-          pbx: 'AI Playbook step by step: interview, AS-IS, TO-BE, Playbook', pbxsteps: 'Steps', pbxpick: 'Process',
+          pbx: 'AI Playbook step by step: interview, AS-IS, TO-BE, Playbook', pbxpick: 'Process',
           start: 'Scale your business without growing headcount',
           emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', csearch: 'Search cases', find: 'Search', cases: 'Cases', depts: 'Departments', social: 'Social media' }
   };
@@ -1858,7 +1850,7 @@
      Шаги идут сами, после Playbook — следующий процесс; нажатие на шаг — с него; процесс выбирается на шаге «Интервью» значком.
      Вне экрана таймеры стоят; при reduced motion — сразу итог шага */
   var PBX = [{"k":"admin","ic":"fa-clipboard-list","g":[[0],[1,2],[],[3,4]],"ru":{"n":"Администрирование","p":"Итоги встреч","say":"«После каждой встречи я беру запись из Zoom, расшифровываю её, выписываю задачи, рассылаю итоги и напоминаю о сроках»","a":[["запись из Zoom","Запись в Zoom","s"],["расшифровываю её","Расшифровать запись","h"],["выписываю задачи","Выписать задачи","h"],["рассылаю итоги","Разослать итоги","h"],["напоминаю о сроках","Напоминать о сроках","h"]],"t":[["Запись в Zoom","s"],["Протокол и задачи","a"],["Утвердить итоги","h"],["Рассылка и напоминания","a"]],"b":"ИИ-ассистент руководителя","s":[["Протокол встречи","fa-file-lines"],["Задачи из встречи","fa-list-check"],["Рассылка итогов","fa-paper-plane"],["Напоминания","fa-bell"]]},"en":{"n":"Admin","p":"Meeting follow-ups","say":"“After every meeting I grab the recording from Zoom, transcribe it, pull out the tasks, send the summary and chase the deadlines”","a":[["the recording from Zoom","Zoom recording","s"],["transcribe it","Transcribe the recording","h"],["pull out the tasks","Pull out the tasks","h"],["send the summary","Send the summary","h"],["chase the deadlines","Chase the deadlines","h"]],"t":[["Zoom recording","s"],["Minutes and tasks","a"],["Approve the summary","h"],["Summary and reminders","a"]],"b":"AI Executive Assistant","s":[["Meeting minutes","fa-file-lines"],["Action items","fa-list-check"],["Summary emails","fa-paper-plane"],["Reminders","fa-bell"]]}},{"k":"hr","ic":"fa-user-plus","g":[[0],[1],[2,3],[4]],"ru":{"n":"HR","p":"Найм","say":"«Мы пишем вакансию, отклики падают на hh.ru, разбираем сотни резюме, обзваниваем кандидатов, а решение принимает руководитель»","a":[["пишем вакансию","Написать вакансию","h"],["отклики падают на hh.ru","Отклики на hh.ru","s"],["разбираем сотни резюме","Разобрать резюме","h"],["обзваниваем кандидатов","Обзвонить кандидатов","h"],["решение принимает руководитель","Принять решение","h"]],"t":[["Вакансия на площадках","a"],["Отклики на hh.ru","s"],["Отбор и звонки","a"],["Интервью и решение","h"]],"b":"ИИ-рекрутер","s":[["Текст вакансии","fa-pen-to-square"],["Разбор резюме","fa-file-lines"],["Звонки кандидатам","fa-phone"],["Запись на интервью","fa-calendar-check"]]},"en":{"n":"HR","p":"Hiring","say":"“We write the job post, applications land on LinkedIn, we sift through hundreds of CVs, call the candidates, and the manager makes the decision”","a":[["write the job post","Write the job post","h"],["applications land on LinkedIn","LinkedIn applications","s"],["sift through hundreds of CVs","Screen the CVs","h"],["call the candidates","Call the candidates","h"],["the manager makes the decision","Make the decision","h"]],"t":[["Job post everywhere","a"],["LinkedIn applications","s"],["Screening and calls","a"],["Interview and decision","h"]],"b":"AI Recruiter","s":[["Job post","fa-pen-to-square"],["CV screening","fa-file-lines"],["Candidate calls","fa-phone"],["Interview booking","fa-calendar-check"]]}},{"k":"sales","ic":"fa-handshake","g":[[0],[1,2],[3],[4]],"ru":{"n":"Продажи","p":"Обработка заявки","say":"«Заявки приходят с сайта в CRM, менеджер перезванивает, собирает КП вручную, согласует цену с руководителем и отправляет КП клиенту»","a":[["приходят с сайта в CRM","Заявка в CRM","s"],["перезванивает","Перезвонить клиенту","h"],["собирает КП вручную","Собрать КП","h"],["согласует цену","Согласовать цену","h"],["отправляет КП клиенту","Отправить КП","h"]],"t":[["Заявка в CRM","s"],["Квалификация и КП","a"],["Утвердить цену","h"],["Отправка и дожим","a"]],"b":"ИИ-менеджер продаж","s":[["Квалификация","fa-filter"],["Звонок клиенту","fa-phone"],["Черновик КП","fa-file-invoice"],["Отправка КП","fa-paper-plane"]]},"en":{"n":"Sales","p":"Lead handling","say":"“Leads land in the CRM from the website, a manager calls back, builds the proposal by hand, agrees the price with the boss and sends it to the client”","a":[["land in the CRM","Lead in the CRM","s"],["calls back","Call the client back","h"],["builds the proposal by hand","Build the proposal","h"],["agrees the price","Approve the price","h"],["sends it to the client","Send the proposal","h"]],"t":[["Lead in the CRM","s"],["Qualify and draft","a"],["Approve the price","h"],["Send and follow up","a"]],"b":"AI Sales Rep","s":[["Qualification","fa-filter"],["Client calls","fa-phone"],["Proposal draft","fa-file-invoice"],["Follow-ups","fa-paper-plane"]]}},{"k":"support","ic":"fa-headset","g":[[0],[1,2,3],[4]],"ru":{"n":"Поддержка","p":"Обращения клиентов","say":"«Вопросы идут в чат, почту и WhatsApp: мы собираем обращения, ищем ответ в старых переписках, отвечаем клиенту и передаём сложное старшему»","a":[["идут в чат, почту и WhatsApp","Чат, почта, WhatsApp","s"],["собираем обращения","Собрать обращения","h"],["ищем ответ","Найти ответ","h"],["отвечаем клиенту","Ответить клиенту","h"],["передаём сложное старшему","Передать сложное","h"]],"t":[["Чат, почта, WhatsApp","s"],["Ответ по базе знаний","a"],["Сложные случаи","h"]],"b":"ИИ-оператор поддержки","s":[["Единая очередь","fa-inbox"],["Поиск ответа","fa-magnifying-glass"],["Ответ клиенту","fa-reply"],["Передача сложного","fa-share"]]},"en":{"n":"Support","p":"Customer requests","say":"“Questions come into chat, email and WhatsApp: we collect the requests, dig through old threads for answers, reply to the client and pass hard cases to a senior”","a":[["come into chat, email and WhatsApp","Chat, email, WhatsApp","s"],["collect the requests","Collect the requests","h"],["dig through old threads","Find the answer","h"],["reply to the client","Reply to the client","h"],["pass hard cases to a senior","Escalate hard cases","h"]],"t":[["Chat, email, WhatsApp","s"],["Knowledge-base answers","a"],["Hard cases","h"]],"b":"AI Support Agent","s":[["One queue","fa-inbox"],["Answer search","fa-magnifying-glass"],["Client replies","fa-reply"],["Escalation","fa-share"]]}},{"k":"smm","ic":"fa-hashtag","g":[[0,1,2],[3],[4]],"ru":{"n":"SMM","p":"Посты на неделю","say":"«Каждую неделю мы придумываем темы, пишем посты, ждём картинки от дизайнера, согласуем с руководителем и публикуем»","a":[["придумываем темы","Придумать темы","h"],["пишем посты","Написать посты","h"],["ждём картинки","Заказать картинки","h"],["согласуем с руководителем","Согласовать посты","h"],["публикуем","Опубликовать","h"]],"t":[["Темы, тексты, картинки","a"],["Согласовать неделю","h"],["Публикация по графику","s"]],"b":"ИИ-SMM-менеджер","s":[["Контент-план","fa-lightbulb"],["Тексты постов","fa-pen"],["Картинки","fa-image"],["Публикация","fa-calendar-check"]]},"en":{"n":"SMM","p":"Weekly posts","say":"“Every week we come up with topics, write the posts, wait for the designer’s images, get the manager’s approval and publish”","a":[["come up with topics","Pick the topics","h"],["write the posts","Write the posts","h"],["wait for the designer’s images","Order the images","h"],["get the manager’s approval","Approve the posts","h"],["publish","Publish","h"]],"t":[["Topics, copy, images","a"],["Approve the week","h"],["Scheduled publishing","s"]],"b":"AI SMM Manager","s":[["Content plan","fa-lightbulb"],["Post copy","fa-pen"],["Images","fa-image"],["Publishing","fa-calendar-check"]]}},{"k":"marketing","ic":"fa-bullhorn","g":[[0],[1,2],[3],[4]],"ru":{"n":"Маркетинг","p":"Отчёт по рекламе","say":"«Мы выгружаем данные из пяти рекламных кабинетов, сводим их в Excel, считаем окупаемость и раз в месяц двигаем бюджет»","a":[["пяти рекламных кабинетов","Рекламные кабинеты","s"],["выгружаем данные","Выгрузить данные","h"],["сводим их в Excel","Свести в таблицу","h"],["считаем окупаемость","Посчитать окупаемость","h"],["двигаем бюджет","Решить по бюджету","h"]],"t":[["Рекламные кабинеты","s"],["Отчёт каждое утро","a"],["Окупаемость каналов","a"],["Решение по бюджету","h"]],"b":"ИИ-маркетолог","s":[["Выгрузка данных","fa-download"],["Сводный отчёт","fa-table"],["Окупаемость","fa-calculator"],["Идеи по бюджету","fa-sack-dollar"]]},"en":{"n":"Marketing","p":"Ad reporting","say":"“We export data from five ad accounts, merge it in Excel, calculate the ROI and move the budget once a month”","a":[["five ad accounts","Ad accounts","s"],["export data","Export the data","h"],["merge it in Excel","Merge into a sheet","h"],["calculate the ROI","Calculate the ROI","h"],["move the budget","Decide on the budget","h"]],"t":[["Ad accounts","s"],["Daily report","a"],["ROI by channel","a"],["Budget decision","h"]],"b":"AI Marketer","s":[["Data export","fa-download"],["Summary report","fa-table"],["ROI","fa-calculator"],["Budget ideas","fa-sack-dollar"]]}},{"k":"analytics","ic":"fa-chart-line","g":[[0],[1,2],[3],[4]],"ru":{"n":"Аналитика","p":"Отчёт к планёрке","say":"«К планёрке мы собираем выгрузки из 1С и CRM, чистим данные, ищем причину падения и пишем выводы»","a":[["из 1С и CRM","1С и CRM","s"],["собираем выгрузки","Собрать выгрузки","h"],["чистим данные","Почистить данные","h"],["ищем причину падения","Найти причину","h"],["пишем выводы","Написать выводы","h"]],"t":[["1С и CRM","s"],["Данные и дашборд","a"],["Причины отклонений","a"],["Выводы и решение","h"]],"b":"ИИ-аналитик","s":[["Сбор выгрузок","fa-download"],["Чистка данных","fa-broom"],["Дашборд","fa-chart-pie"],["Причины","fa-magnifying-glass-chart"]]},"en":{"n":"Analytics","p":"Stand-up report","say":"“Before the stand-up we gather exports from the ERP and CRM, clean the data, look for why numbers dropped and write conclusions”","a":[["the ERP and CRM","ERP and CRM","s"],["gather exports","Gather the exports","h"],["clean the data","Clean the data","h"],["look for why numbers dropped","Find the cause","h"],["write conclusions","Write conclusions","h"]],"t":[["ERP and CRM","s"],["Data and dashboard","a"],["Causes of dips","a"],["Conclusions","h"]],"b":"AI Analyst","s":[["Exports","fa-download"],["Data cleaning","fa-broom"],["Dashboard","fa-chart-pie"],["Root causes","fa-magnifying-glass-chart"]]}},{"k":"design","ic":"fa-pen-nib","g":[[0],[1],[2,3],[4]],"ru":{"n":"Дизайн","p":"Баннеры по брифу","say":"«Бриф приходит в чат, мы ищем референсы, делаем макет, собираем правки из пяти писем и режем баннеры под каждый размер»","a":[["приходит в чат","Бриф в чате","s"],["ищем референсы","Найти референсы","h"],["делаем макет","Сделать макет","h"],["собираем правки","Собрать правки","h"],["режем баннеры","Нарезать размеры","h"]],"t":[["Бриф в чате","s"],["Референсы по брифу","a"],["Макет и правки","h"],["Все размеры","a"]],"b":"ИИ-дизайнер","s":[["Референсы","fa-images"],["Сбор правок","fa-comments"],["Нарезка размеров","fa-crop-simple"],["Экспорт","fa-file-export"]]},"en":{"n":"Design","p":"Banners from a brief","say":"“The brief arrives in chat, we hunt for references, make the layout, collect feedback from five emails and resize banners for every format”","a":[["arrives in chat","Brief in chat","s"],["hunt for references","Find references","h"],["make the layout","Make the layout","h"],["collect feedback","Gather feedback","h"],["resize banners","Resize for formats","h"]],"t":[["Brief in chat","s"],["References from the brief","a"],["Layout and feedback","h"],["Every format","a"]],"b":"AI Designer","s":[["References","fa-images"],["Feedback","fa-comments"],["Resizing","fa-crop-simple"],["Export","fa-file-export"]]}},{"k":"dev","ic":"fa-code","g":[[0],[1,2],[3],[4]],"ru":{"n":"Разработка","p":"Задача → релиз","say":"«Задачи приходят в чат: мы пишем код, в последний момент пишем тесты, ждём ревью и выпускаем релиз»","a":[["приходят в чат","Задача в чате","s"],["пишем код","Написать код","h"],["пишем тесты","Написать тесты","h"],["ждём ревью","Провести ревью","h"],["выпускаем релиз","Выпустить релиз","h"]],"t":[["Задача в чате","s"],["Код и тесты","a"],["Ревью","h"],["Релиз по кнопке","s"]],"b":"ИИ-разработчик","s":[["ТЗ из чата","fa-file-pen"],["Код","fa-code"],["Тесты","fa-vial"],["Правки по ревью","fa-code-pull-request"]]},"en":{"n":"Development","p":"Task to release","say":"“Tasks come into chat: we write the code, write tests at the last minute, wait for review and ship the release”","a":[["come into chat","Task in chat","s"],["write the code","Write the code","h"],["write tests","Write the tests","h"],["wait for review","Review the code","h"],["ship the release","Ship the release","h"]],"t":[["Task in chat","s"],["Code and tests","a"],["Review","h"],["One-click release","s"]],"b":"AI Developer","s":[["Spec from chat","fa-file-pen"],["Code","fa-code"],["Tests","fa-vial"],["Review fixes","fa-code-pull-request"]]}},{"k":"eng","ic":"fa-server","g":[[0],[1,2],[3],[4]],"ru":{"n":"Инжиниринг","p":"Инциденты","say":"«О сбоях мы узнаём от клиентов, потом собираем логи, ищем причину, откатываем релиз и пишем отчёт»","a":[["узнаём от клиентов","Заметить сбой","h"],["собираем логи","Собрать логи","h"],["ищем причину","Найти причину","h"],["откатываем релиз","Откатить релиз","h"],["пишем отчёт","Написать отчёт","h"]],"t":[["Мониторинг","s"],["Логи и причина","a"],["Решение об откате","h"],["Статус и отчёт","a"]],"b":"ИИ-инженер дежурства","s":[["Сбор логов","fa-file-lines"],["Поиск причины","fa-magnifying-glass"],["Статус клиентам","fa-bullhorn"],["Отчёт","fa-pen"]]},"en":{"n":"Engineering","p":"Incidents","say":"“We learn about outages from clients, then collect logs, look for the cause, roll back the release and write the report”","a":[["learn about outages","Spot the outage","h"],["collect logs","Collect the logs","h"],["look for the cause","Find the cause","h"],["roll back the release","Roll back the release","h"],["write the report","Write the report","h"]],"t":[["Monitoring","s"],["Logs and cause","a"],["Rollback decision","h"],["Status and report","a"]],"b":"AI On-call Engineer","s":[["Log collection","fa-file-lines"],["Root cause","fa-magnifying-glass"],["Status updates","fa-bullhorn"],["Incident report","fa-pen"]]}}];
-  var pbxI = 0, pbxT = [], pbxR = 0, pbxOn = false, pbxLang = '', PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
+  var pbxI = 0, pbxK = 0, pbxT = [], pbxR = 0, pbxOn = false, pbxLang = '', PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
   /* pbxR — кадр установки (кольцо ИИ-сотрудника идёт по requestAnimationFrame) */
   function pbxClear() { pbxT.forEach(clearTimeout); pbxT = []; if (pbxR) cancelAnimationFrame(pbxR); pbxR = 0; $$('#pbx .pbx-ghost').forEach(function (g) { g.parentNode.removeChild(g); }); }
   function pbxLater(fn, ms) { pbxT.push(setTimeout(fn, ms)); }
@@ -1866,17 +1858,9 @@
   function pbxVar(n) { return parseFloat(getComputedStyle($('#pbx')).getPropertyValue(n)) || 0; }
   /* штрих по рамке: SVG по периметру узла, длина пути — 100 */
   function pbxRing(rx) { return '<svg class="pbx-rn" aria-hidden="true" focusable="false"><rect width="100%" height="100%" rx="' + rx + '" pathLength="100"/></svg>'; }
-  /* шаги — меню: идущий пункт белый, его черта заполняется за время шага; у остальных черты нет; на «Интервью» — выбор процесса */
-  function pbxSteps(k, dur) {
-    $('#pbx').classList.toggle('k0', k === 0);
-    $$('#pbx-steps li').forEach(function (li, j) {
-      var f = $('.pbx-tr', li), b = $('button', li);
-      li.classList.toggle('on', j === k); li.classList.toggle('done', j < k);
-      if (j === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-      f.style.transition = 'none'; f.style.transform = j === k && dur === 0 ? 'scaleX(1)' : 'scaleX(0)';
-      if (j === k && dur > 0) { void f.offsetWidth; f.style.transition = 'transform ' + dur + 'ms linear'; f.style.transform = 'scaleX(1)'; }
-    });
-  }
+  /* шаг k (0 — интервью, 1 — AS-IS, 2 — TO-BE, 3 — плейбук) — в шапке, не в блоке (владелец 04.12: «1. Interview 2. AS-IS 3. TO-BE
+     4. Playbook — убери, только в меню вверху»): на 0–1 горит «Систематизация», на 2–3 — «Автоматизация»; на «Интервью» — выбор процесса */
+  function pbxSteps(k) { pbxK = k; $('#pbx').classList.toggle('k0', k === 0); navOn(); }
   /* выбор процесса: 10 значков, подпись — название и процесс на языке страницы */
   function pbxPick() {
     var el = $('#pbx-pick');
@@ -2091,26 +2075,27 @@
   }
   /* шаг k: с нуля (нажатие на шаг, новый процесс) — схема до начала шага; дальше шаги идут сами, после Playbook — следующий процесс */
   function pbxStep(k, fresh) {
-    if (!pbxOn || RM) { pbxClear(); pbxBuild(); pbxEnd(k); pbxSteps(k, 0); return; }
+    if (!pbxOn || RM) { pbxClear(); pbxBuild(); pbxEnd(k); pbxSteps(k); return; }
     if (fresh) { pbxClear(); pbxBuild(); pbxAt(k); }
     var run = function () {
       var t = [pbxS0, pbxS1, pbxS2, pbxS3][k]();
-      pbxSteps(k, t);
+      pbxSteps(k);
       pbxLater(function () { if (k < 3) pbxStep(k + 1, false); else pbxPlay(pbxI + 1); }, t);
     };
-    if (fresh && k > 0) { pbxSteps(k, null); pbxLater(run, 500); } else run();
+    if (fresh && k > 0) { pbxSteps(k); pbxLater(run, 500); } else run();
   }
   function pbxPlay(i) {
     pbxClear(); pbxI = (i + PBX.length) % PBX.length; pbxPick();
     if (!pbxOn || RM) { pbxStep(0, true); return; }
-    var box = $('#pbx'); box.classList.add('swap'); pbxSteps(0, null);
+    var box = $('#pbx'); box.classList.add('swap'); pbxSteps(0);
     pbxLater(function () { box.classList.remove('swap'); pbxStep(0, true); }, 450);
   }
   /* без анимации: итог шага k процесса i */
-  function pbxShow(i, k) { pbxClear(); pbxI = (i + PBX.length) % PBX.length; pbxPick(); k = k || 0; pbxBuild(); pbxEnd(k); pbxSteps(k, 0); }
+  function pbxShow(i, k) { pbxClear(); pbxI = (i + PBX.length) % PBX.length; pbxPick(); k = k || 0; pbxBuild(); pbxEnd(k); pbxSteps(k); }
   function runPbx(on) { var was = pbxOn; pbxOn = !!on; if (pbxOn && !was) pbxPlay(pbxI); else if (!pbxOn) pbxShow(pbxI); }
+  /* пункт шапки «Систематизация» / «Автоматизация»: тот же процесс — с его первого шага (интервью или TO-BE); смена процесса не ждёт */
+  function pbxJump(k) { if (!$('#pbx')) return; pbxClear(); $('#pbx').classList.remove('swap'); pbxStep(k, true); }
   if ($('#pbx')) {
-    $('#pbx-steps').addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (b) pbxStep(+b.getAttribute('data-k'), true); });
     $('#pbx-pick').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b && +b.getAttribute('data-i') !== pbxI) pbxPlay(+b.getAttribute('data-i')); });
     /* значки процессов — группа переключателей: стрелки выбирают соседний; пробел и Enter на кнопках не листают слайды */
     $('#pbx').addEventListener('keydown', function (e) {
@@ -2262,6 +2247,17 @@
 
   /* ---------- слайды ---------- */
   var nav = $$('.nav a');
+  /* пункт шапки горит на своих экранах (data-on — список экранов, без него — data-go): «Прайс и вопросы» — на ценах и на вопросах; на
+     экране плейбука — «Систематизация» (интервью, AS-IS) или «Автоматизация» (TO-BE, плейбук) по шагу анимации: data-k — первый шаг пункта */
+  function navOn() {
+    if (!nav) return;
+    var id = ORDER[state.i];
+    nav.forEach(function (a) {
+      var on = (' ' + (a.getAttribute('data-on') || a.getAttribute('data-go')) + ' ').indexOf(' ' + id + ' ') >= 0, k = a.getAttribute('data-k');
+      if (on && k !== null) on = (pbxK >= 2) === (+k >= 2);
+      a.classList.toggle('on', on);
+    });
+  }
   function go(idx, instant) {
     idx = clamp(idx, 0, slides.length - 1);
     if (idx === state.i && !instant) return;
@@ -2285,7 +2281,7 @@
     if (!RM) $$('.h1, .h2', slides[idx]).forEach(function (el) { typewrite(el, moving ? 750 : 300); });
     if (instant || RM) runPath(ORDER[idx] === 'path');
     var id = ORDER[idx];
-    nav.forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-go') === id); });
+    navOn();
     bar.style.setProperty('--p', ((idx + 1) / slides.length).toFixed(4));
     syncUrl();
     if (kind !== 'bubble') state.side = slides[idx].getAttribute('data-side') || (kind === 'none' ? state.side : 'left');
@@ -2949,7 +2945,7 @@
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-go],[data-lang],[data-lead],[data-lead-close],[data-close-menu],[data-todo]');
     if (!el) return;
-    if (el.hasAttribute('data-go')) { e.preventDefault(); closeMenu(); go(ORDER.indexOf(el.getAttribute('data-go'))); }
+    if (el.hasAttribute('data-go')) { e.preventDefault(); closeMenu(); go(ORDER.indexOf(el.getAttribute('data-go'))); if (el.hasAttribute('data-k')) pbxJump(+el.getAttribute('data-k')); }
     else if (el.hasAttribute('data-lang')) { setLang(el.getAttribute('data-lang')); langMenu(false); }
     else if (el.hasAttribute('data-lead')) openLead(el.getAttribute('data-lead'), el.getAttribute('data-lead-kind') || 'base');
     else if (el.hasAttribute('data-lead-close')) closeLead();

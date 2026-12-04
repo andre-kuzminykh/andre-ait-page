@@ -797,19 +797,18 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
     # коротко, минималистично, как везде»
     assert '<span class="l"><span class="pv">Расскажите</span>, как</span><span class="l">работает <span class="go">ваш бизнес</span></span></h2>' in sec
     assert """'s4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">your business</span> works</span>'""" in html
-    assert 'data-i18n="s4.p">Закиньте плейбук в Claude или Codex — и агент готов</p>' in sec
-    assert "'s4.p': 'Drop the playbook into Claude or Codex — the agent is ready'" in html and "персональный плейбук" not in html
-    # шаги — меню наверху блока, как меню в шапке (владелец 02.12, ночь: «1. Interview your story, by voice 2. AS-IS … — убери эту
-    # хуйню, это всё вверху в меню должно быть!»): пилюля, пункты строкой без номеров, полос и подписей; у идущего — черта цвета пункта
-    steps = re.findall(r'<li[^>]*><button type="button" data-k="(\d)"[^>]* style="--ul:(#[0-9A-F]{6})">(.*?)<i class="pbx-tr" aria-hidden="true"></i></button></li>', sec)
-    assert [(k, re.sub(r"<[^>]+>", "", n)) for k, _, n in steps] == [("0", "Интервью"), ("1", "AS-IS"), ("2", "TO-BE"), ("3", "Playbook")], steps
-    assert [c for _, c, _ in steps] == ["#F97316", "#8854F3", "#F97316", "#8854F3"], "цвета черты — как в меню шапки"
-    assert "<small" not in sec and "'pbx.d" not in html and "'pbx.k0': 'Interview'," in html
-    assert (".pbx-steps { list-style: none; display: flex; align-items: center; gap: 0.1rem; width: max-content; max-width: 100%; height: 40px; "
-            "margin: 0 auto clamp(0.9rem, 2.6cqh, 1.5rem);\n    padding: 0 0.55rem; background: rgba(10,10,16,0.5); border: 1px solid var(--line2); border-radius: 999px; }") in html
-    assert ".pbx-tr { position: absolute; left: 20%; right: 20%; bottom: 0; height: 2px; background: var(--ul, #8854F3); transform: scaleX(0); transform-origin: 0 50%; }" in html
-    assert "f.style.transform = j === k && dur === 0 ? 'scaleX(1)' : 'scaleX(0)';" in html, "черта — только у идущего пункта"
-    for part in ('id="pbx-steps"', 'id="pbx-stage"', 'id="pbx-txt"', 'id="pbx-ops"', 'id="pbx-tb"', 'id="pbx-bot"', 'id="pbx-pick" role="radiogroup"',
+    # владелец 04.12: «Drop the playbook into Claude or Codex — the agent is ready — не вмещается в одну строчку» — строка «в одну строку»
+    # (FR-SITE177): по-английски короче, по ширине как русская; не влезает (телефон) — fitOne() уменьшает шрифт
+    assert '<p class="lede one st d1" data-i18n="s4.p">Закиньте плейбук в Claude или Codex — и агент готов</p>' in sec
+    assert "'s4.p': 'Drop the playbook into Claude or Codex — agent ready'" in html and "персональный плейбук" not in html
+    assert "the agent is ready'" not in html
+    # шагов в блоке нет (владелец 04.12: «1. Interview 2. AS-IS 3. TO-BE 4. Playbook — убери, только в меню вверху»): шаг — в шапке,
+    # «Систематизация» (интервью, AS-IS) и «Автоматизация» (TO-BE, плейбук) — FR-SITE183
+    for gone in ('pbx-steps', 'pbxsteps', "'pbx.k0'", 'pbx-tr', 'aria-current="step"', 'pbxSteps(k, ', 'pbxSteps(0, null)'):
+        assert gone not in html, gone
+    assert "<small" not in sec and "'pbx.d" not in html
+    assert "function pbxSteps(k) { pbxK = k; $('#pbx').classList.toggle('k0', k === 0); navOn(); }" in html
+    for part in ('id="pbx-stage"', 'id="pbx-txt"', 'id="pbx-ops"', 'id="pbx-tb"', 'id="pbx-bot"', 'id="pbx-pick" role="radiogroup"',
                  '<div class="inner split vis-top">'):
         assert part in sec, part
     # сверху подписи процесса нет, внизу подписи этапа нет, рамки процесса и скобки слева нет
@@ -885,7 +884,7 @@ def test_playbook_turns_the_interview_into_as_is_and_to_be():
     assert ".pbx.k0 .pbx-pick { opacity: 1; visibility: visible;" in css
     assert "return '<button type=\"button\" role=\"radio\" data-i=\"' + i + '\"" in html
     js = html[html.index("/* ---------- ИИ-плейбук по шагам"):html.index("/* ---------- язык ---------- */")]
-    for fn in ("function pbxSteps(k, dur)", "function pbxPick()", "function pbxMarked(L)", "function pbxFly()", "function pbxS0()", "function pbxS1()",
+    for fn in ("function pbxSteps(k)", "function pbxPick()", "function pbxMarked(L)", "function pbxFly()", "function pbxS0()", "function pbxS1()",
                "function pbxS2()", "function pbxS3()", "function pbxGraph(now)", "function pbxStep(k, fresh)", "function pbxPlay(i)", "function pbxShow(i, k)"):
         assert fn in js, fn
     assert "g.animate(" in js and "r.animate(" in js and "nd.animate(" in js, "полёт, слияние и уход в ИИ-сотрудника — Web Animations"
@@ -927,7 +926,7 @@ def test_automation_replaces_implementation():
     for gone in ("ИИ-консультант", "AI consultant", "AI Consultant", "Консалтинг", "Consulting", "консультанта", "Ask AI Consultant"):
         assert gone not in low, gone
     assert "automation: ['" not in html, "вопроса перед консультантом нет"
-    assert "'nav.maturity': 'Assessment', 'nav.strategy': 'Playbook', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ'," in html
+    assert NAV_EN in html
 
 def test_case_cards_show_results_not_problems():
     """FR-SITE169 (ред. 02.12 вечер). «Где Find a task — сделай как было до этого: в 2 ряда, по 2 строки, карточка с иконкой белой без фона,
@@ -966,7 +965,7 @@ def test_headline_accents_0312():
     assert 'data-i18n="s10.l1">Масштабируйте <span class="go">бизнес</span></span>' in html
     assert "'s10.l1': 'Scale <span class=\"go\">your business</span>', 's10.l2': 'not <span class=\"pv\">your headcount</span>'" in html
     assert 'data-i18n="s4.p">Закиньте плейбук в Claude или Codex — и агент готов</p>' in html
-    assert "'s4.p': 'Drop the playbook into Claude or Codex — the agent is ready'" in html
+    assert "'s4.p': 'Drop the playbook into Claude or Codex — agent ready'" in html
 
 
 def test_phone_bubble_steps_aside_on_dense_slides():
@@ -1040,6 +1039,41 @@ def test_hero_title_is_your_company():
     assert "'hero.l2': 'of <span class=\"go\">Your Company</span>'" in html
 
 
+NAV_EN = ("'nav.maturity': 'Assessment', 'nav.asis': 'Systematization', 'nav.tobe': 'Automation', 'nav.cases': 'Cases', "
+          "'nav.pricing': 'Pricing', 'nav.prq': 'Pricing & FAQ',")
+
+
+def test_menu_is_the_playbook_steps():
+    """FR-SITE183 (владелец 04.12). «Вверху должно быть ещё AS-IS и TO-BE (TO-BE и есть плейбук, а AS-IS давай назовём типа
+    систематизация)»; «1. Interview 2. AS-IS 3. TO-BE 4. Playbook — убери, только в меню вверху»; «оценка — систематизация —
+    автоматизация — кейсы — прайс и вопросы». Меню шапки и телефона — пять пунктов; «Систематизация» и «Автоматизация» ведут на экран
+    ИИ-плейбука, с интервью и с TO-BE, и горят по шагу анимации; «Прайс и вопросы» горит на ценах и на вопросах."""
+    html = _html()
+    nav = html[html.index('<!-- page:nav:start -->'):html.index('<!-- page:nav:end -->')]
+    items = re.findall(r'<a href="#(\w+)" data-go="(\w+)"(?: data-k="(\d)")?(?: data-on="([\w ]+)")? style="--ul:(#[0-9A-F]{6})" data-i18n="(nav\.\w+)">([^<]+)</a>', nav)
+    assert items == [("maturity", "maturity", "", "", "#F97316", "nav.maturity", "Оценка"),
+                     ("strategy", "strategy", "0", "", "#8854F3", "nav.asis", "Систематизация"),
+                     ("strategy", "strategy", "2", "", "#F97316", "nav.tobe", "Автоматизация"),
+                     ("cases", "cases", "", "", "#8854F3", "nav.cases", "Кейсы"),
+                     ("pricing", "pricing", "", "pricing faq", "#F97316", "nav.prq", "Прайс и вопросы")], items
+    menu = html[html.index('<!-- page:menu:start -->'):html.index('<!-- page:menu:end -->')]
+    m = re.findall(r'data-go="(\w+)"(?: data-k="(\d)")? style="--ic:#[0-9A-F]{6}"><i class="fa-solid (fa-[\w-]+)"></i><span data-i18n="(nav\.\w+)">([^<]+)</span>', menu)
+    assert m == [("maturity", "", "fa-gauge-high", "nav.maturity", "Оценка"), ("strategy", "0", "fa-sitemap", "nav.asis", "Систематизация"),
+                 ("strategy", "2", "fa-robot", "nav.tobe", "Автоматизация"), ("cases", "", "fa-magnifying-glass", "nav.cases", "Кейсы"),
+                 ("pricing", "", "fa-calculator", "nav.prq", "Прайс и вопросы")], m
+    assert NAV_EN in html and "'nav.strategy'" not in html and "'nav.faq'" not in html
+    # подсветка: пункт горит на экранах из data-on (без него — data-go); на плейбуке — по шагу: 0–1 «Систематизация», 2–3 «Автоматизация»
+    assert "var on = (' ' + (a.getAttribute('data-on') || a.getAttribute('data-go')) + ' ').indexOf(' ' + id + ' ') >= 0, k = a.getAttribute('data-k');" in html
+    assert "if (on && k !== null) on = (pbxK >= 2) === (+k >= 2);" in html
+    assert "    navOn();\n    bar.style.setProperty('--p'" in html, "переход на экран — та же подсветка"
+    assert "if (!nav) return;" in html, "шаг анимации может прийти раньше, чем найдено меню"
+    # нажатие: экран плейбука — и с первого шага пункта (тот же процесс, без затемнения смены процесса)
+    assert ("go(ORDER.indexOf(el.getAttribute('data-go'))); if (el.hasAttribute('data-k')) pbxJump(+el.getAttribute('data-k')); }") in html
+    assert "function pbxJump(k) { if (!$('#pbx')) return; pbxClear(); $('#pbx').classList.remove('swap'); pbxStep(k, true); }" in html
+    # окно 1180…1339: пункты длиннее — меню плотнее, на язык и кнопку не наезжает
+    assert "@container stage (min-width:1180px) and (max-width:1339px) { .nav { padding: 0 0.4rem; } .nav a { padding: 0.3rem 0.42rem; font-size: 13px; } }" in html
+
+
 def test_menu_and_scale_like_neuronium():
     """Владелец 02.12: «вверху Assessment / Playbook / OS / Consulting / Cases / Pricing / FAQ»; «как в Нейронии — при уменьшении окна
     объекты не меняются, только пропорционально меньше»; «ИИ ОС: сверху только Company Brain, Run AI workflows from your AI Playbook,
@@ -1049,8 +1083,9 @@ def test_menu_and_scale_like_neuronium():
     nav = html[html.index('<!-- page:nav:start -->'):html.index('<!-- page:nav:end -->')]
     # владелец 02.12 (вечер): консалтинга нет — меню без «Консалтинг»
     # ночь: «убери ИИ ОС и блок тоже» — меню без «ОС», мозга нет
-    assert re.findall(r'data-i18n="nav\.\w+">([^<]+)</a>', nav) == ["Диагностика", "Плейбук", "Кейсы", "Цены", "FAQ"]
-    assert "'nav.maturity': 'Assessment', 'nav.strategy': 'Playbook', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ'," in html
+    # владелец 04.12: «оценка — систематизация — автоматизация — кейсы — прайс и вопросы» (FR-SITE183)
+    assert re.findall(r'data-i18n="nav\.\w+">([^<]+)</a>', nav) == ["Оценка", "Систематизация", "Автоматизация", "Кейсы", "Прайс и вопросы"]
+    assert NAV_EN in html
     assert "W = Math.round(w / k); H = Math.round(h / k);" in html
     assert "'s5." not in html and "'os.n" not in html and "People review and decide" not in html
     assert '<p class="hero-sub one st d1" data-i18n="s10.p">Бесплатная ИИ-диагностика: 30 минут, без звонков</p>' in html
