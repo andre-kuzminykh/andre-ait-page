@@ -76,10 +76,15 @@ def test_landing_is_an_ad_for_the_product():
         assert re.findall(r'<span class="stepn">(\d\d)</span>', s) == ["01", "02", "03", "04", "05"]
         assert "/assets/strategy_" in s, "свой ролик"
     home = _read("index.html")
+    sys.path.insert(0, _ROOT)
+    from tools.build_pages import no_home_cta
     for sid in ("cases", "pricing"):
         a = re.search(r'<section class="slide[^"]*" id="%s".*?\n  </section>' % sid, home, re.S).group(0)
         b = re.search(r'<section class="slide[^"]*" id="%s".*?\n  </section>' % sid, _read("ai-strategy/ru/index.html"), re.S).group(0)
-        assert a == b, sid + ": на лендинге — тот же блок, что на главной"
+        # FR-SITE205: кнопка «Начать ИИ-трансформацию» у каждого экрана — только у главной; на лендинге блок тот же, но без неё
+        assert no_home_cta(a) == b, sid + ": на лендинге — тот же блок, что на главной (без кнопки главной)"
+        assert 'cta-s' not in b and 'cta-v' not in b, sid
+    assert no_home_cta(re.search(r'<section class="slide[^"]*" id="cases".*?\n  </section>', home, re.S).group(0)).count('class="actions') == 0
 
 
 def test_about_is_a_one_page_cv():

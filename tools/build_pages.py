@@ -123,6 +123,12 @@ def section(s, sid):
     return m.group(0)
 
 
+def no_home_cta(sec):
+    """Кнопка «Начать ИИ-трансформацию» у каждого экрана — только у главной (FR-SITE205: «и эта кнопка везде до последнего!»;
+    в тексте блока — .cta-s, на телефоне под контентом — .cta-v): экран кейсов лендинга ИИ-стратегии остаётся, как был, без неё"""
+    return re.sub(r'\n *<div class="actions[^"]*\bcta-[sv]\b[^"]*">[^\n]*?</div>(?=\n)', '', sec)
+
+
 # ---------------------------------------------------------------- страницы
 def meta(page, lang):
     url = SITE + page['paths'][lang]
@@ -276,7 +282,7 @@ def pb_deck(home):
     </div>
   </section>
 '''
-    return hero + steps + section(home, 'cases') + section(home, 'pricing') + start
+    return hero + steps + no_home_cta(section(home, 'cases')) + section(home, 'pricing') + start
 
 
 PB_CSS = r'''  /* ===== лендинг ИИ-стратегии: номер шага, интервью голосом, карта процессов, ТЗ на агентов ===== */
