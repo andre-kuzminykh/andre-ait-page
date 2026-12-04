@@ -391,6 +391,41 @@ def test_message_envelope_bottom_right_goes_to_telegram_and_email():
     assert "/^(\\d+\\.){3}\\d+$/.test(h)" in relay, "чтение сайта — без IP-адресов"
 
 
+def test_message_card_grows_from_envelope_and_is_plain():
+    """FR-SITE191. Владелец 04.12: «"I reply personally — on Telegram or by email." — убери; в сообщении сделай не цветастое
+    фиолетово-оранжевое, а минималистичное, более однотонное; когда открываем „Написать“, форма вылазит вместе с иконкой — её
+    перекрывая и кружок тоже перекрывая». Карточка вырастает из конверта и встаёт на его место; кружок, который она задевает,
+    прячется под ней целиком. Так же — виджет на сайте партнёров (partners/mail.js)."""
+    html = _html()
+    assert 'data-i18n="mw.s"' not in html and "'mw.s':" not in html and 'class="mw-s"' not in html and ".mw-s {" not in html, "строки под заголовком нет"
+    assert "Отвечу лично — в Telegram или на почту" not in html and "I reply personally" not in html
+    assert '<div class="mw-h"><p class="mw-t" id="mw-t" data-i18n="mw.t">Написать Андрею</p>' in html
+    css = html[html.index("/* «Написать Андрею»"):html.index(".bcap span {")]
+    for c in ("#8a62f0", "#c25cb8", "#e07a3a", "rgba(160,113,255", "#e06ad8", "rgba(224,106,216", "rgba(214,60,245", "rgba(139,85,246",
+              "rgba(249,137,75", "#8b55f6", "#f9894b", "#2AABEE", "linear-gradient"):
+        assert c not in css, ("цветное в окне сообщения", c)
+    # карточка — на месте конверта и непрозрачная (текст экрана сквозь неё не просвечивает)
+    assert ".mw-c { position: absolute; right: 0; bottom: 0; width: min(340px, calc(100cqw - 36px));" in css
+    assert "background: #151518; box-shadow: 0 40px 100px -40px rgba(0,0,0,0.9); animation: mwGrow 0.42s var(--ease); }" in css
+    assert "@keyframes mwGrow { from { opacity: 0.4; clip-path: inset(calc(100% - var(--mwb)) 0 0 calc(100% - var(--mwb)) round calc(var(--mwb) / 2)); }" in css
+    assert ".mw.open .mw-l { opacity: 0; visibility: hidden;" in css, "конверт прячется под карточкой"
+    assert "html.mw-cover .head.bubble, html.mw-cover .ring, html.mw-cover #bcap { opacity: 0 !important; visibility: hidden;" in css
+    assert "@keyframes mwIn {" in html, "у карточки «Сначала …?» своё появление"
+    js = html[html.index("var openMsg = function () {};"):]
+    js = js[:js.index("f.addEventListener('submit'")]
+    assert "root.classList.toggle('mw-cover', !!c && c.left < G.bx + G.bs + p && G.bx - p < c.left + c.width && c.top < G.by + G.bs + p && G.by - p < c.top + c.height);" in js
+    assert "state.mwOpen = true; cover();" in js and "state.mwOpen = false; cover(); }" in js
+    assert "window.addEventListener('resize', function () { requestAnimationFrame(cover); });" in js
+    # сайт партнёров — тот же вид
+    mail = _read("partners/mail.js")
+    assert "Отвечу лично — в Telegram" not in mail and "I reply personally" not in mail and "'amw-s'" not in mail and ".amw-s{" not in mail
+    for c in ("#8a62f0", "#c25cb8", "#e07a3a", "rgba(160,113,255", "linear-gradient"):
+        assert c not in mail, ("цветное в окне сообщения партнёров", c)
+    assert "'.amw-l svg{width:18px;height:18px}.amw-c{position:absolute;right:0;bottom:0;" in mail
+    assert "'.amw.open .amw-l{opacity:0;visibility:hidden;" in mail and "w.classList.add('open');" in mail and "w.classList.remove('open');" in mail
+    assert "document.addEventListener('pointerdown', function (e) { if (!c.hidden && !w.contains(e.target)) close(); });" in mail
+
+
 def test_every_stage_leads_into_the_product():
     """FR-SITE156. «На каждом экране — переход в продукт, никакого „узнать об ИИ-мозге“»; перед ИИ-плейбуком — вопрос «не хотите
     сначала…?» (блока ИИ ОС с 02.12, ночь, нет — и вопроса перед ним)."""

@@ -303,51 +303,56 @@
   /* субтитры под кружком — тот же стиль, что под большим лицом */
   .bcap { position: fixed; z-index: 47; width: max-content; max-width: 150px; line-height: 1; font-size: 0; transform: translateX(-50%); text-align: center; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
   .bcap.show { opacity: 1; }
-  /* «Написать Андрею» — как «Write to us» на neuronium.ai (владелец 30.11): тихая кнопка-конверт в правом нижнем углу на каждом экране,
-     над ней — карточка: Telegram или email, сообщение, белая кнопка. Доставка — Telegram и почта (sendMessage) */
+  /* «Написать Андрею» — как «Write to us» на neuronium.ai (владелец 30.11): тихая кнопка-конверт в правом нижнем углу на каждом экране;
+     карточка (Telegram или email, сообщение, белая кнопка) вырастает из конверта и встаёт на его место — конверт и кружок под ней не
+     выглядывают (владелец 04.12, FR-SITE191). Доставка — Telegram и почта (sendMessage) */
   .mw { position: fixed; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + var(--safe-b, env(safe-area-inset-bottom, 0px))); z-index: 70;
-    display: flex; flex-direction: column; align-items: flex-end; gap: 12px; pointer-events: none; font-family: var(--fm); }
+    --mwb: 46px; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; font-family: var(--fm); }
   .mw > * { pointer-events: auto; }
   /* владелец 02.12 (ночь): «убери у письма фон градиентный, пусть будет серый минимализм» — серая полупрозрачная кнопка с тонкой рамкой */
-  .mw-l { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0; height: 46px; min-width: 46px; padding: 0 14px;
+  .mw-l { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0; height: var(--mwb); min-width: var(--mwb); padding: 0 14px;
     border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; cursor: pointer; color: #fff; font-size: 15px; background: rgba(38,38,42,0.72);
     box-shadow: 0 10px 30px -14px rgba(0,0,0,0.7); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-    transition: gap 0.42s var(--ease), background 0.25s ease, border-color 0.25s ease, transform 0.2s ease; }
+    transition: gap 0.42s var(--ease), background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, opacity 0.25s ease; }
+  .mw.open .mw-l { opacity: 0; visibility: hidden; transform: scale(0.7); transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s; }
   @media (hover: hover) { .mw-l:hover, .mw-l:focus-visible { background: rgba(58,58,64,0.82); border-color: rgba(255,255,255,0.22); } }
   .mw-l span { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0;
     transition: max-width 0.42s var(--ease), opacity 0.3s ease; }
   @media (hover: hover) { .mw:not(.open) .mw-l:hover, .mw:not(.open) .mw-l:focus-visible { gap: 10px; } .mw:not(.open) .mw-l:hover span, .mw:not(.open) .mw-l:focus-visible span { max-width: 150px; opacity: 1; } }
   .mw-l:active { transform: scale(0.96); }
-  .mw-c { width: min(340px, calc(100cqw - 36px)); padding: 20px 20px 18px; border: 1px solid transparent; border-radius: 22px; position: relative;
-    background: linear-gradient(180deg, rgba(255,255,255,0.05), transparent 40%) padding-box, linear-gradient(rgba(14,12,21,0.96), rgba(14,12,21,0.96)) padding-box,
-      linear-gradient(140deg, #8a62f0, #c25cb8 50%, #e07a3a) border-box;
-    box-shadow: 0 40px 100px -40px rgba(0,0,0,0.9), 0 30px 80px -40px rgba(160,113,255,0.55); transform-origin: 100% 100%; animation: mwIn 0.38s var(--ease); }
+  /* владелец 04.12: «не цветастое фиолетово-оранжевое, а минималистичное, более однотонное» — тёмно-серая карточка с тонкой светлой рамкой,
+     как сам конверт; без градиентной рамки и цветной тени */
+  .mw-c { position: absolute; right: 0; bottom: 0; width: min(340px, calc(100cqw - 36px)); padding: 20px 20px 18px; border: 1px solid rgba(255,255,255,0.13); border-radius: 22px;
+    background: #151518; box-shadow: 0 40px 100px -40px rgba(0,0,0,0.9); animation: mwGrow 0.42s var(--ease); }
+  /* вырастает из конверта: круг размером с кнопку в правом нижнем углу раскрывается в карточку */
+  @keyframes mwGrow { from { opacity: 0.4; clip-path: inset(calc(100% - var(--mwb)) 0 0 calc(100% - var(--mwb)) round calc(var(--mwb) / 2)); } to { opacity: 1; clip-path: inset(0 round 22px); } }
   @keyframes mwIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+  /* открытая карточка закрывает кружок: кружок под ней прячется целиком, а не выглядывает из-под края (владелец 04.12) */
+  html.mw-cover .head.bubble, html.mw-cover .ring, html.mw-cover #bcap { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
   .mw-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .mw-t { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: #fff; }
-  .mw-s { margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; color: rgba(255,255,255,0.58); }
   .mw-x { display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -8px 0 0; border: 0; border-radius: 50%; background: none; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 14px; }
   .mw-x:hover { background: rgba(255,255,255,0.08); color: #fff; }
   .mw form { display: flex; flex-direction: column; gap: 10px; }
   .mw label { display: flex; flex-direction: column; gap: 6px; }
   .mw label > span { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
   .mw input, .mw textarea { width: 100%; padding: 11px 14px; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; outline: none; background: rgba(255,255,255,0.04);
-    font: 15px/1.35 var(--fm); color: #fff; caret-color: #e06ad8; resize: none; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
+    font: 15px/1.35 var(--fm); color: #fff; caret-color: #fff; resize: none; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
   .mw textarea { height: 88px; }
   .mw input::placeholder, .mw textarea::placeholder { color: rgba(255,255,255,0.32); }
-  .mw input:focus, .mw textarea:focus { border-color: rgba(224,106,216,0.7); background: rgba(255,255,255,0.06); box-shadow: 0 0 0 4px rgba(214,60,245,0.14); }
+  .mw input:focus, .mw textarea:focus { border-color: rgba(255,255,255,0.42); background: rgba(255,255,255,0.06); box-shadow: 0 0 0 4px rgba(255,255,255,0.06); }
   .mw .bad input, .mw .bad textarea { border-color: var(--o); }
   .mw-send { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 46px; margin-top: 2px; border: 0; border-radius: 999px; background: #fff; color: #0d0b12; cursor: pointer;
-    font: 700 12px var(--fm); letter-spacing: 0.12em; text-transform: uppercase; transition: box-shadow 0.3s ease, transform 0.2s ease, opacity 0.2s; }
-  .mw-send:hover { box-shadow: -12px 10px 36px -14px rgba(139,85,246,0.85), 12px 10px 36px -14px rgba(249,137,75,0.8); }
+    font: 700 12px var(--fm); letter-spacing: 0.12em; text-transform: uppercase; transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s; }
+  .mw-send:hover { background: #e4e4e7; }
   .mw-send:disabled { opacity: 0.6; cursor: progress; }
   .mw-tg { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 12px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx3); }
-  .mw-tg .fa-telegram { color: #2AABEE; font-size: 13px; } .mw-tg:hover { color: #fff; }
+  .mw-tg .fa-telegram { font-size: 13px; } .mw-tg:hover { color: #fff; }
   .mw-done { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.85); }
-  .mw-tick { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: linear-gradient(90deg, #8b55f6, #c43cf2 34%, #f2449a 66%, #f9894b); }
+  .mw-tick { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: rgba(255,255,255,0.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
   .mw-again { padding: 0; border: 0; border-bottom: 1px solid rgba(255,255,255,0.25); background: none; color: rgba(255,255,255,0.6); cursor: pointer; font: 10.5px var(--fm); letter-spacing: 0.14em; text-transform: uppercase; }
   .mw .hp { position: absolute; left: -5000px; width: 1px; height: 1px; opacity: 0; }
-  @container stage (max-width:600px) { #cv { --mwc: 35px; } .mw { right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + var(--safe-b, env(safe-area-inset-bottom, 0px))); } .mw-l { height: 42px; min-width: 42px; padding: 0 12px; }
+  @container stage (max-width:600px) { #cv { --mwc: 35px; } .mw { right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + var(--safe-b, env(safe-area-inset-bottom, 0px))); --mwb: 42px; } .mw-l { padding: 0 12px; }
     .mw-c { width: calc(100cqw - 28px); padding: 18px 16px 16px; } }
   .bcap span { white-space: nowrap; color: #fff; font-size: 11px; font-weight: 600; line-height: 1.3; text-shadow: 0 1px 6px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.9); }
   @container stage (max-width:767px) { .bcap span { font-size: 9px; } }
@@ -1443,7 +1448,7 @@
 <!-- «Написать Андрею» — конверт справа внизу на каждом экране, как на neuronium.ai -->
 <div class="mw" id="mw">
   <div class="mw-c" id="mw-c" role="dialog" aria-labelledby="mw-t" hidden>
-    <div class="mw-h"><div><p class="mw-t" id="mw-t" data-i18n="mw.t">Message Andre</p><p class="mw-s" data-i18n="mw.s">I reply personally — on Telegram or by email.</p></div>
+    <div class="mw-h"><p class="mw-t" id="mw-t" data-i18n="mw.t">Message Andre</p>
       <button class="mw-x" type="button" id="mw-x" aria-label="Close" data-i18n-aria="close"><i class="fa-solid fa-xmark"></i></button></div>
     <form id="mw-f" novalidate>
       <label id="mw-cl"><span data-i18n="mw.c">Telegram or email</span><input id="mw-contact" type="text" autocomplete="email" placeholder="@username or you@company.com" data-i18n-ph="mw.cph" required></label>
@@ -1609,7 +1614,7 @@
     's10.l1': 'Scale <span class="go">your business</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.p': 'Free: AI assessment and your first process', 's10.cta': 'Start <span class="pv">AI transformation</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
     'ph.name': 'Your name', 'ph.email': 'Your email *', 'lead.err': 'Please enter a valid email.', 'lead.btn': 'Contact me', 'lead.thx': 'Thank you!', 'lead.thxs': 'We’ll contact you soon.',
-    'mw.t': 'Message Andre', 'mw.s': 'I reply personally — on Telegram or by email.', 'mw.c': 'Telegram or email', 'mw.cph': '@username or you@company.com',
+    'mw.t': 'Message Andre', 'mw.c': 'Telegram or email', 'mw.cph': '@username or you@company.com',
     'mw.m': 'Message', 'mw.mph': 'Tell me about your task', 'mw.send': 'Send', 'mw.ok': 'Sent. I’ll reply personally.', 'mw.again': 'Write another', 'mw.tg': 'Or straight to Telegram', 'mw.l': 'Message'
   };
   /* английские заголовки лент кейсов — пишет tools/build_cases.py */
@@ -3041,15 +3046,21 @@
   (function () {
     var mw = $('#mw'); if (!mw) return;
     var card = $('#mw-c'), btn = $('#mw-l'), f = $('#mw-f'), ci = $('#mw-contact'), ti = $('#mw-text');
-    function open() { askClose(); card.hidden = false; mw.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); state.mwOpen = true;
+    /* FR-SITE191: карточка встаёт на место конверта; кружок, который она задевает (с ободком), прячется под ней целиком */
+    function cover() {
+      var c = !card.hidden && state.headKind === 'bubble' && G ? rr(card) : null, p = 6;
+      root.classList.toggle('mw-cover', !!c && c.left < G.bx + G.bs + p && G.bx - p < c.left + c.width && c.top < G.by + G.bs + p && G.by - p < c.top + c.height);
+    }
+    function open() { askClose(); card.hidden = false; mw.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); state.mwOpen = true; cover();
       try { (ci.value ? ti : ci).focus({ preventScroll: true }); } catch (e) {} }
-    function close() { if (card.hidden) return; card.hidden = true; mw.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); state.mwOpen = false; }
+    function close() { if (card.hidden) return; card.hidden = true; mw.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); state.mwOpen = false; cover(); }
     openMsg = function (text) { if (text && !ti.value) ti.value = text; $('#mw-done').hidden = true; f.hidden = false; open(); };
     btn.addEventListener('click', function (e) { e.stopPropagation(); if (card.hidden) open(); else close(); });
     $('#mw-x').addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     document.addEventListener('pointerdown', function (e) { if (!card.hidden && !mw.contains(e.target)) close(); });
     card.addEventListener('wheel', function (e) { e.stopPropagation(); }, { passive: true });
+    window.addEventListener('resize', function () { requestAnimationFrame(cover); });  /* после measure(): кружок уже на новом месте */
     ti.addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (f.requestSubmit) f.requestSubmit(); else $('#mw-send').click(); } });
     f.addEventListener('submit', function (e) {
       e.preventDefault();
