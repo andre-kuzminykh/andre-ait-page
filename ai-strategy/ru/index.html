@@ -2017,14 +2017,14 @@
     var pr = $('#bubble-probe'); if (!pr || !CTAV || !sl || sl.getAttribute('data-head') !== 'bubble') return null;
     return SH() - parseFloat(getComputedStyle(pr).bottom) - pr.offsetHeight - 10;
   }
-  /* телефон и мобильная версия, главная (FR-SITE220; владелец 05.12: «тут как будто воздуха нет да и везде можно ж так растянуть чтоб
-     кнопка пониже была»): кнопка под контентом (.cta-v; у кейсов — строка поиска .cs-v, FR-SITE219) уходит вниз, в ряд кружка: её
-     середина — на одной линии с конвертом, сама она слева от кружка — по центру колонки, если кружок её не задевает (планшет), иначе от
-     левого края колонки; не хватает места и так — кнопка плотнее ровно настолько, насколько нужно (--ck). Строке поиска рядом с кружком
-     нужна вся подсказка («Опишите задачу»). Не помещается рядом с кружком — кнопка над кружком, по центру, как раньше.
-     Результат — в cv._y: низ места под контент над кнопкой (координаты рамки): у кнопки в ряду кружка — верх кружка с запасом (контент
-     во всю ширину в этот ряд не заходит, кружок его не закроет), над кружком — верх кнопки с её отступом. null — кнопка стоит под
-     контентом, как раньше: компьютер, другие страницы, экран без кружка */
+  /* FAQ, телефон и мобильная версия главной (FR-SITE220; владелец 05.12: «тут как будто воздуха нет да и везде можно ж так растянуть
+     чтоб кнопка пониже была»): кнопка под списком (.cta-v) уходит вниз, в ряд кружка: её середина — на одной линии с конвертом, сама она
+     слева от кружка — по центру колонки, если кружок её не задевает (планшет), иначе от левого края колонки; не хватает места и так —
+     кнопка плотнее ровно настолько, насколько нужно (--ck). Не помещается рядом с кружком — кнопка над кружком, по центру. На экранах с
+     рисунком (диагностика, путь, кейсы) кнопка — по центру сразу под контентом, как была (владелец 05.12 про «Маппинг — было»: «мне так
+     норм»), ctaBot их не трогает. Результат — в cv._y: низ места под список над кнопкой (координаты рамки): у кнопки в ряду кружка —
+     верх кружка с запасом (вопросы во всю ширину в этот ряд не заходят, кружок их не закроет), над кружком — верх кнопки с её отступом.
+     null — кнопка стоит под списком, как раньше: компьютер, другие страницы, экран без кружка */
   function ctaBot(sl, cv) {
     /* у кнопки переходы на всё (transition: all) — без них, иначе замер ширины после смены плотности вернёт прежнюю */
     var a = cv && cv.firstElementChild; if (a) a.style.transition = 'none';
@@ -2039,43 +2039,33 @@
     var pr = $('#bubble-probe'), ml = $('#mw-l'), fr = cv.closest('.frame'), inn = cv.closest('.inner');
     if (!CTAV || !CV().m || !a || !fr || !inn || !pr || !pr.offsetWidth || !sl || sl.getAttribute('data-head') !== 'bubble' || !cv.offsetHeight) return null;
     var g = parseFloat(getComputedStyle(cv).marginTop) || 0, cl = frOff(inn, fr).x, cr = cl + inn.offsetWidth, b = rr(pr),
-        bx = b.left + b.width / 2, by = b.top + b.height / 2, R = b.width / 2 + RINGP + 8, m = ml && ml.offsetWidth ? rr(ml) : null,
-        srch = cv.classList.contains('cs-v');
+        bx = b.left + b.width / 2, by = b.top + b.height / 2, R = b.width / 2 + RINGP + 8, m = ml && ml.offsetWidth ? rr(ml) : null;
     cv.classList.add('cta-b');
-    if (srch) cv.style.width = (cr - cl) + 'px';
     /* правый край кнопки высотой h с серединой на yc, при котором её скруглённый край не ближе R к середине кружка */
     var h = a.offsetHeight, rc = h / 2, yc = Math.min(m ? m.top + m.height / 2 : b.top + b.height - rc, fr.clientHeight - 10 - rc),
         dy = Math.abs(yc - by), x1 = dy < R + rc ? bx - Math.sqrt((R + rc) * (R + rc) - dy * dy) + rc : cr, w0 = a.offsetWidth,
-        put = function (x, y, w, low) {
+        put = function (x, y, low) {
           /* координаты — от блока, от которого кнопка отсчитывается (у FAQ — колонка вопросов, она position: relative) */
           var op = cv.offsetParent, o2 = op && op !== fr && fr.contains(op) ? frOff(op, fr) : { x: 0, y: 0 };
-          cv.style.left = Math.round(x - o2.x) + 'px'; cv.style.top = Math.round(y - o2.y) + 'px'; if (w) cv.style.width = Math.floor(w) + 'px';
+          cv.style.left = Math.round(x - o2.x) + 'px'; cv.style.top = Math.round(y - o2.y) + 'px';
           /* планшет: кружок правее колонки — контент колонки в ряд кружка заходить может, до кнопки с её отступом */
           cv._side = low; if (low && b.left - 5 >= cr) low = false;
           cv._ct = Math.round(y); cv._g = g; cv._y = low ? Math.floor(b.top - 10) : Math.round(y) - g; return cv._y;
         };
-    if (srch) {
-      /* поиску рядом с кружком нужна подсказка целиком: ширина строки без поля ввода + ширина подсказки тем же шрифтом */
-      var inp = $('input', a), pr2 = document.createElement('span'), need;
-      pr2.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:pre;font:' + getComputedStyle(inp).font;
-      pr2.textContent = inp.getAttribute('placeholder') || ''; a.appendChild(pr2); need = a.offsetWidth - inp.offsetWidth + pr2.offsetWidth + 6; a.removeChild(pr2);
-      if (cl + need <= x1) return put(cl, yc - h / 2, Math.min(cr, x1) - cl, true);
-      return put(cl, b.top - 10 - h, cr - cl, false);
-    }
-    if ((cl + cr + w0) / 2 <= x1) return put((cl + cr - w0) / 2, yc - h / 2, 0, true);
-    if (cl + w0 <= x1) return put(cl, yc - h / 2, 0, true);
+    if ((cl + cr + w0) / 2 <= x1) return put((cl + cr - w0) / 2, yc - h / 2, true);
+    if (cl + w0 <= x1) return put(cl, yc - h / 2, true);
     cv.style.setProperty('--ck', '1');
     var w1 = a.offsetWidth;
     if (w1 < w0 && cl + w1 <= x1) {
       /* плотность — по прямой между обычной и самой плотной шириной; ширина от плотности не совсем линейна — проверяем замером */
       var k = Math.min(1, Math.ceil((cl + w0 - x1) / (w0 - w1) * 100) / 100);
       for (;;) { cv.style.setProperty('--ck', k.toFixed(2)); if (k >= 1 || cl + a.offsetWidth <= x1) break; k = Math.min(1, k + 0.02); }
-      return put(cl, yc - h / 2, 0, true);
+      return put(cl, yc - h / 2, true);
     }
     cv.style.removeProperty('--ck');
-    return put((cl + cr - w0) / 2, b.top - 10 - h, 0, false);
+    return put((cl + cr - w0) / 2, b.top - 10 - h, false);
   }
-  /* кнопка обратно под контент (ctaBot не нашёл места или контент над ней не помещается) */
+  /* кнопка обратно под список (вопросы над ней с кнопкой в ряду кружка не помещаются) */
   function ctaOff(cv) { if (!cv) return; cv.classList.remove('cta-b'); cv.style.left = cv.style.top = cv.style.width = ''; cv.style.removeProperty('--ck'); cv._y = cv._ct = null; }
   /* четыре экрана пути — одна раскладка (FR-SITE207): сброс; на телефоне — текст одной высоты и сцена одной высоты, а группа «текст +
      сцена + кнопка» помещается над кружком справа внизу (FR-SITE212; владелец 04.12, ночь: «А еще на мобиле что-то кружок пропадает»):
@@ -2090,17 +2080,6 @@
     var th = 0, o = it[0], fr = o.sp.closest('.frame'), bt = bubTop(o.sl);
     it.forEach(function (q) { th = Math.max(th, q.txt.offsetHeight); });
     it.forEach(function (q) { q.txt.style.minHeight = th + 'px'; });
-    /* кнопка — в ряду кружка (FR-SITE220, ctaBot): сцена растёт в свободное место над кружком, но не выше 1,3 обычной; не помещается —
-       ниже, но не ниже 176 px. Остаток места mobLayout делит поровну над и под рисунком; не помещается и так — кнопка вернётся под
-       контент, и сцене снова решаем, как раньше */
-    if (fr && o.cv && o.cv._y != null) {
-      o.sp.style.marginTop = '0px'; o.vis.style.marginTop = '';
-      var p0 = parseFloat(getComputedStyle(o.pbx).getPropertyValue('--ph')) || 0, fy = o.cv._y - (frOff(o.vis, fr).y + o.vis.offsetHeight),
-          p1 = Math.floor(Math.max(Math.min(p0, 176), Math.min(p0 * 1.3, p0 + fy)));
-      if (Math.abs(p1 - p0) >= 1) it.forEach(function (q) { q.pbx.style.setProperty('--ph', p1 + 'px'); });
-      if (fy - (p1 - p0) + Math.max(0, (parseFloat(getComputedStyle(o.vis).marginTop) || 0) - 8) >= 0) return;
-      it.forEach(function (q) { q.pbx.style.removeProperty('--ph'); ctaOff(q.cv); });
-    }
     if (!fr || bt == null) return;
     o.sp.style.marginTop = '0px'; o.vis.style.marginTop = ''; if (o.cv) o.cv.style.marginTop = '';
     var last = o.cv && o.cv.offsetHeight ? o.cv : o.vis, ex = frOff(last, fr).y + last.offsetHeight - bt;
@@ -2123,8 +2102,6 @@
   function mobLayout() {
     var phone = CV().m, vts = [];
     csPlace();
-    /* кнопки под контентом — в ряд кружка (FR-SITE220): место кнопки решается до сцен, сцены растут до него */
-    $$('.slide .vis-top').forEach(function (sp) { ctaBot(sp.closest('.slide'), $('.cta-v', sp) || $('.cs-v', sp)); });
     pathFit(phone);
     $$('.slide .split').forEach(function (sp) {
       var vis = null, i; for (i = 0; i < sp.children.length; i++) if (sp.children[i].classList.contains('vis')) vis = sp.children[i];
@@ -2154,18 +2131,8 @@
          встаёт по середине места над ним (лицо видно); не помещается — группа встаёт под шапку, а кружок заходит на её низ (FR-SITE217:
          кружок не прячется) */
       if (sp.classList.contains('vis-top')) {
-        var bot = function () {
-          var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight && !c.classList.contains('cta-b')) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; };
-        /* кнопка — в ряду кружка (FR-SITE220, ctaBot): заголовок — сразу под шапкой, рисунок — по середине места между ним и кружком
-           (у сцен пути место сначала забирает сама сцена — pathFit); не помещается — отступ над рисунком до 8 px, и так нет — кнопка
-           обратно под контент, дальше — как раньше */
-        if (cv0 && cv0._y != null) {
-          var fy = cv0._y - bot(), mv = parseFloat(getComputedStyle(vis).marginTop) || 0, dv = Math.min(Math.max(0, -fy), Math.max(0, mv - 8));
-          vis.style.marginTop = (fy >= 0 ? mv + Math.floor(fy / 2) : mv - dv) + 'px';
-          if (fy + dv >= 0) return;
-          vis.style.marginTop = ''; ctaOff(cv0);
-        }
-        var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom),
+        var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot = function () {
+              var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },
             b0 = bot(), bt0 = bubTop(sl), sh0 = bt0 != null ? Math.floor(Math.max(0, bt0 - b0) / 2) : Math.floor((lim0 - b0) / 2);
         /* лендинг ИИ-стратегии (нижней кнопки нет): на плотном экране телефона кружок — вверху справа под шапкой (html.bub-s, 72 px),
            шаги встают ниже него, если хватает места — как было */

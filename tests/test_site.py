@@ -37,7 +37,7 @@ FR-SITE200…206, NFR-SITE118 (владелец 04.12, ночь) — вклад�
 FR-SITE207…220, NFR-SITE118 (владелец 04.12, ночь — 05.12) — сцена справа стоит и продолжается при листании пути; «Установка» —
             значки баз данных и бегущий пунктир; «Сопровождение» — файлы и три полоски; вкладки без многоточий и без автопереключения;
             всё по центру; глитч в конце превращений; цены владельца; кружок на телефоне крупный и не прячется; поиск кейсов на месте
-            кнопки; на телефоне кнопка в ряду кружка, экраны растянуты по высоте, в FAQ воздух.
+            кнопки; FAQ на телефоне — с воздухом, кнопка внизу, в ряду кружка.
 FR-SITE150…164 (владелец 30.11, озвучка) — главная без «Дорожной карты» и «Обучения», каждый экран ведёт в продукт
             (с вопросом «сначала …?»); размеры как на neuronium.ai; без неона; лента прогресса и конверт «Написать»
             как на neuronium.ai, сообщения — в Telegram и на почту; цены по числу сотрудников (стратегия разово,
@@ -1549,10 +1549,10 @@ def test_cta_under_the_content_and_left_column_in_place():
 def test_cases_search_takes_the_button_place_on_the_phone():
     """FR-SITE219 (владелец 05.12: «давай где поиск он будет вместо кнопки на мобиле»). В мобильной версии (холст до 1023 px) строка
     поиска кейсов — на месте кнопки «Начать ИИ-трансформацию» других экранов: под лентами задач (.cs-v), с тем же отступом. Форма одна —
-    её переносит csPlace() только при смене версии (обработчики остаются). На компьютере место пустое и скрыто — поиск под заголовком,
-    как был. Рядом с кружком строке нужна вся подсказка, иначе она во всю ширину над кружком (FR-SITE220). В браузере: 360×640 — над
-    кружком, 390×844, 412×915, 768×1024 — в ряду кружка, подсказка «Опишите задачу» целиком; компьютер — геометрия та же. У лендинга
-    ИИ-стратегии кнопки под контентом нет — поиск под заголовком, как был (стили места — в блоке главной, csPlace — при CTAV)."""
+    её переносит csPlace() только при смене версии (обработчики остаются). Строка стоит, как кнопка других экранов: по центру, сразу
+    под лентами, группа — по середине места над кружком (в ряд кружка её не ставит ctaBot — это только у FAQ, FR-SITE220). На
+    компьютере место пустое и скрыто — поиск под заголовком, как был. У лендинга ИИ-стратегии кнопки под контентом нет — поиск под
+    заголовком, как был (стили места — в блоке главной, csPlace — при CTAV)."""
     html = _html()
     cases = html[html.index('<section class="slide" id="cases"'):]
     cases = cases[:cases.index("</section>")]
@@ -1568,31 +1568,27 @@ def test_cases_search_takes_the_button_place_on_the_phone():
     for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):
         assert ".vis-top > .cs-v { display: flex" not in _read(rel), rel
     mob = html[html.index("  function mobLayout() {"):]
-    assert mob.index("csPlace();") < mob.index("ctaBot(sp.closest('.slide'), $('.cta-v', sp) || $('.cs-v', sp));") < mob.index("pathFit(phone);")
+    assert mob.index("csPlace();") < mob.index("pathFit(phone);")
     assert "var cv0 = $('.cta-v', sp) || $('.cs-v', sp); if (cv0) cv0.style.marginTop = '';" in html, "отступ над строкой — как над кнопкой"
-    # рядом с кружком — вся подсказка тем же шрифтом
-    assert "pr2.textContent = inp.getAttribute('placeholder') || ''; a.appendChild(pr2); need = a.offsetWidth - inp.offsetWidth + pr2.offsetWidth + 6;" in html
-    assert "if (cl + need <= x1) return put(cl, yc - h / 2, Math.min(cr, x1) - cl, true);" in html
-    assert "return put(cl, b.top - 10 - h, cr - cl, false);" in html
+    assert "#cv .cta-b .cs-q" not in html and "srch" not in html, "в ряд кружка строку поиска не ставим — она под лентами"
 
 
-def test_phone_cta_sits_in_the_bubble_row_and_screens_stretch():
-    """FR-SITE220 (владелец 05.12: «тут как будто воздуха нет да и везде можно ж так растянуть чтоб кнопка пониже была»). Телефон и
-    мобильная версия главной: кнопка под контентом (у кейсов — строка поиска, FR-SITE219) уходит вниз, в ряд кружка — её середина на
-    одной линии с конвертом, она слева от кружка и держит 8 px от кольца прогресса (кольцо — на RINGP px шире кружка); по центру колонки,
-    если кружок её не задевает (планшет), иначе от левого края колонки; не хватает места — кнопка плотнее ровно настолько, насколько
-    нужно (--ck, ширина проверяется замером); не помещается и так — над кружком, по центру. Заголовок — под шапкой, рисунок — по середине
-    места до кружка; сцены пути растут в это место (не выше 1,3 обычной). FAQ: поля строк до 0,85rem, список не ниже верха кружка;
-    раскрытый ответ не доходит до кнопки — строки плотнее, плавно, не плотнее 4 px; экран не листается, заголовок стоит. Ширина кнопки
-    меряется без перехода (у .btn — transition: all) и после загрузки шрифта — у FAQ тоже. Компьютер — без изменений. В браузере:
-    360×640, 375×667, 390×844, 412×915, 768×1024, RU и EN — зазор до кольца 8 px, каждый из восьми ответов FAQ без прокрутки и не доходит
-    до кнопки; компьютер 1024×768, 1440×900, 1920×1080 — геометрия экранов та же, что до правки."""
+def test_phone_faq_has_air_and_the_button_in_the_bubble_row():
+    """FR-SITE220 (владелец 05.12, снимок FAQ на 360×640: «тут как будто воздуха нет да и везде можно ж так растянуть чтоб кнопка пониже
+    была»; про экраны с рисунком, снимок «Маппинг — было»: «мне так норм»). FAQ на телефоне и в мобильной версии главной: кнопка под
+    списком уходит вниз, в ряд кружка — её середина на одной линии с конвертом, она слева от кружка и держит 8 px от кольца прогресса
+    (кольцо — на RINGP px шире кружка); по центру колонки, если кружок её не задевает (планшет), иначе от левого края колонки; не хватает
+    места — кнопка плотнее ровно настолько, насколько нужно (--ck, ширина проверяется замером); не помещается и так — над кружком, по
+    центру. Поля строк — до 0,85rem, список не ниже верха кружка; раскрытый ответ не доходит до кнопки — строки плотнее, плавно, не
+    плотнее 4 px; экран не листается, заголовок стоит. Ширина кнопки меряется без перехода (у .btn — transition: all) и после загрузки
+    шрифта. На экранах с рисунком (диагностика, путь, кейсы) — как было: кнопка по центру сразу под контентом, сцены не растягиваются.
+    Компьютер — без изменений. В браузере: 360×640, 375×667, 390×844, 412×915, 768×1024, RU и EN — зазор до кольца 8 px, каждый из восьми
+    ответов без прокрутки и не доходит до кнопки; все экраны, кроме FAQ, на телефоне и компьютере — геометрия та же, что до правки."""
     html = _html()
     pcss = html[html.index("/* page:css:start */"):html.index("/* page:css:end */")]
     for r in ("#cv .cta-b { position: absolute; margin: 0; z-index: 3; }",
               "#cv .cta-b .btn-s { padding: 0 calc(1.15rem - 0.35rem * var(--ck, 0)); font-size: calc(11.5px - 0.5px * var(--ck, 0));",
               "letter-spacing: calc(0.1em - 0.08em * var(--ck, 0)); gap: calc(0.55rem - 0.17rem * var(--ck, 0)); }",
-              "#cv .cta-b .cs-q { width: 100%; padding-left: 0.85rem; gap: 0.45rem; }",
               "#cv #faq .qa summary { transition: padding 0.3s ease; }", "#cv #faq .qa-mz .qa summary { transition: none; }"):
         assert r in pcss, r
     assert pcss.index("@container stage (max-width:1023px) {\n    #cv .cta-b {") > 0, "только мобильная версия"
@@ -1607,19 +1603,21 @@ def test_phone_cta_sits_in_the_bubble_row_and_screens_stretch():
     assert ("yc = Math.min(m ? m.top + m.height / 2 : b.top + b.height - rc, fr.clientHeight - 10 - rc),\n"
             "        dy = Math.abs(yc - by), x1 = dy < R + rc ? bx - Math.sqrt((R + rc) * (R + rc) - dy * dy) + rc : cr,") in html
     # по центру колонки → от левого края → плотнее (с проверкой замером) → над кружком
-    assert "if ((cl + cr + w0) / 2 <= x1) return put((cl + cr - w0) / 2, yc - h / 2, 0, true);" in html
-    assert "if (cl + w0 <= x1) return put(cl, yc - h / 2, 0, true);" in html
+    assert "if ((cl + cr + w0) / 2 <= x1) return put((cl + cr - w0) / 2, yc - h / 2, true);" in html
+    assert "if (cl + w0 <= x1) return put(cl, yc - h / 2, true);" in html
     assert ("for (;;) { cv.style.setProperty('--ck', k.toFixed(2)); if (k >= 1 || cl + a.offsetWidth <= x1) break; "
             "k = Math.min(1, k + 0.02); }") in html
-    assert "return put((cl + cr - w0) / 2, b.top - 10 - h, 0, false);" in html
+    assert "return put((cl + cr - w0) / 2, b.top - 10 - h, false);" in html
     assert "cv._ct = Math.round(y); cv._g = g; cv._y = low ? Math.floor(b.top - 10) : Math.round(y) - g; return cv._y;" in html
     assert "var op = cv.offsetParent, o2 = op && op !== fr && fr.contains(op) ? frOff(op, fr) : { x: 0, y: 0 };" in html, "у FAQ — от колонки"
-    # раскладка: место кнопки решается до сцен; сцены растут до 1,3; рисунок — по середине оставшегося; не помещается — как раньше
-    assert "p1 = Math.floor(Math.max(Math.min(p0, 176), Math.min(p0 * 1.3, p0 + fy)));" in html
-    assert "it.forEach(function (q) { q.pbx.style.removeProperty('--ph'); ctaOff(q.cv); });" in html
-    assert "vis.style.marginTop = (fy >= 0 ? mv + Math.floor(fy / 2) : mv - dv) + 'px';" in html
-    assert "vis.style.marginTop = ''; ctaOff(cv0);" in html
-    assert "if (c.offsetHeight && !c.classList.contains('cta-b')) mb = Math.max(mb, off(c) + c.offsetHeight);" in html
+    # экраны с рисунком — как было (владелец: «мне так норм»): ctaBot их не трогает, сцены не растягиваются
+    assert html.count("ctaBot(") == 3, "комментарий в стилях, объявление и вызов у FAQ — других вызовов нет"
+    mob = html[html.index("  function mobLayout() {"):html.index("  function pkFit(phone) {")]
+    assert len(mob) > 2000 and "pathFit(phone);" in mob
+    assert "ctaBot(" not in mob and "ctaOff(" not in mob
+    assert "p0 * 1.3" not in html and "cv0._y" not in html and "o.cv._y" not in html
+    assert ("var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot = function () {\n"
+            "              var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },") in html
     # FAQ: строки свободнее, раскрытый ответ — плотнее до 4 px и плавно; пересчёт не посреди перехода; после шрифта — тоже
     fl = html[html.index("  function faqLoose(f, fr, qa, hd, cv) {"):html.index("  function pinFaq() {")]
     assert "cap = 0.85 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16), l1 = cv._y - y0, l2 = cv._ct - cv._g - y0;" in fl
