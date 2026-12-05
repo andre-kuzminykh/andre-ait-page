@@ -26,6 +26,9 @@ from tg_miniapp import head_snippet  # noqa: E402 — FR-SITE87: страниц�
 
 SITE = 'https://andre.technology'
 NOTE = '<!-- Собрано tools/build_pages.py из index.html — правьте их, не этот файл -->\n'
+# тексты, которые до скрипта стоят в разметке без ключа словаря (дальше их пишет скрипт): «50 ИИ-навыков» под ценой держит высоту
+# карточки до первого расчёта (FR-SITE214) — английской версии нужна английская заглушка, иначе до скрипта на ней русский текст
+STATIC_EN = (('<p class="pb-sk" id="pb-sk">50 ИИ-навыков</p>', '<p class="pb-sk" id="pb-sk">50 AI skills</p>'),)
 
 
 # ---------------------------------------------------------------- разбор словаря главной (JS-литерал: 'ключ': 'значение')
@@ -166,6 +169,8 @@ def build(page, home, lang):
     body = s[a:b]
     if lang == 'en':
         body = translate(body, d, aria_en)
+        for ru_s, en_s in STATIC_EN:
+            body = body.replace(ru_s, en_s)
         s = s.replace('<html lang="ru">', '<html lang="en">', 1)
     else:
         body = ru_aria(body, aria_ru)
