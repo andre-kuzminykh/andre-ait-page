@@ -555,10 +555,21 @@ def test_ai_os_tiers():
                  "s8.first", "Первый процесс — бесплатно", "First process free", "PB_SKILLS", "pb-tier", "pb-skills", "skFirst", "tierTop",
                  "P.tier(", "tier: function"):
         assert gone not in html, gone
-    # ИИ-навыков — по десять на сотрудника, под ценой
-    assert "function pbSkills(n) { return n * 10; }" in js
+    # ИИ-навыков — по десять на сотрудника по верхней границе тарифа, под ценой (FR-SITE221; владелец 05.12: «если у нас стоит 1990 в
+    # месяц, значит у нас типа 2500 навыков… зависит от самого большого правого числа, сколько там сотрудников»)
+    assert ("function pbSkills(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][0] * 10; "
+            "return n * 10; }") in js
     assert "$('#pb-sk').textContent = P.skills(pbSkills(Math.min(n, MAXN)), more);" in js
-    assert '<p class="pb-sk" id="pb-sk">50 ИИ-навыков</p>' in html, "до скрипта — пять сотрудников, 50 ИИ-навыков"
+
+    def skills(n):
+        for top, _ in tiers:
+            if n <= top:
+                return top * 10
+        return n * 10
+    assert {n: skills(n) for n in (1, 2, 3, 4, 10, 11, 30, 31, 48, 49, 98, 99, 148, 149, 190, 198, 199, 248, 249)} == {
+        1: 10, 2: 30, 3: 30, 4: 100, 10: 100, 11: 300, 30: 300, 31: 480, 48: 480, 49: 980, 98: 980, 99: 1480, 148: 1480, 149: 1980,
+        190: 1980, 198: 1980, 199: 2480, 248: 2480, 249: 2490}
+    assert '<p class="pb-sk" id="pb-sk">100 ИИ-навыков</p>' in html, "до скрипта — пять сотрудников, тариф до 10 — 100 ИИ-навыков"
     assert "skills: function (k, more) { return grp(k, 'en') + (more ? '+' : '') + ' AI skills'; }," in js
     # только прайс: без зачёркнутой цены, без «−10%», без копеек и без слова «скидка» на странице
     assert "roll($('#pb-num'), S ? big(S) : P.req, quiet);" in js
@@ -599,8 +610,9 @@ def test_pricing_controls_and_cards():
     Playbook, а AI Transformation»; «пунктирные линии — мусорно»; «Closed AI model — secured». 04.12, ночь: «И не надо вот так вот
     справа… просто напиши, что в себя включает… AI зрелость… бесплатно… систематизация бизнеса… плейбук и трансформации… файлы для
     внедрения, там типа Claude, кодекса нейроний… И поддержка после запуска»; «2500 и навыков»; «в конце бесплатная диагностика и первый
-    процесс можешь убрать». Слева — надзаголовок, заголовок «ИИ-трансформация в одной подписке», строка «Помесячно, по числу
-    сотрудников»; справа — одна рамка: название и защищённая ИИ-модель, цена в месяц, под ней — ИИ-навыков, ползунок с числом, пять
+    процесс можешь убрать». 05.12 (FR-SITE221): «там, где и трансформация в одной подписке, там надо убрать вот это по числу
+    сотрудников, помесячно»; «Файлы для внедрения еще N8N». Слева — надзаголовок и заголовок «ИИ-трансформация в одной подписке», строки
+    под ним нет; справа — одна рамка: название и защищённая ИИ-модель, цена в месяц, под ней — ИИ-навыков, ползунок с числом, пять
     пунктов «что входит» — каждый одной строкой слева, кнопка «Начать ИИ-трансформацию». Строки «Первый процесс — бесплатно» нет."""
     sec = _pricing()
     html = _html()
@@ -610,7 +622,8 @@ def test_pricing_controls_and_cards():
             '<span class="go">одной подписке</span></span></h2>') in sec
     assert ("""'s8.h': '<span class="l"><span class="pv nw">AI Transformation</span></span><span class="l">in <span class="go">one """
             """subscription</span></span>'""") in html
-    assert '<p class="lede one" data-i18n="s8.sub">Помесячно, по числу сотрудников</p>' in sec and "'s8.sub': 'Monthly, priced by headcount'" in html
+    assert "s8.sub" not in html and "Помесячно, по числу сотрудников" not in html and "Monthly, priced by headcount" not in html
+    assert sec[sec.index('class="pr-h st"'):sec.index('id="pkgs"')].count("<p ") == 1, "у заголовка цен — только надзаголовок"
     # одна рамка: название → цена в месяц → ИИ-навыков → ползунок → что входит → кнопка
     assert sec.count('<article class="pb-card"') == 1 and 'class="tier"' not in sec and 'class="tiers"' not in html
     card = sec[sec.index('<article class="pb-card"'):sec.index('</article>')]
@@ -627,13 +640,13 @@ def test_pricing_controls_and_cards():
     assert [(ic, n) for ic, n, _ in items] == [("fa-gauge-high", "1"), ("fa-sitemap", "2"), ("fa-book-open", "3"), ("fa-file-arrow-down", "4"),
                                                ("fa-life-ring", "5")], items
     assert [re.sub(r"<[^>]+>", "", t) for _, _, t in items] == ["ИИ-зрелость — бесплатно", "Систематизация бизнеса", "Плейбук ИИ-трансформации",
-                                                               "Файлы для внедрения: Claude, Codex, Нейроний", "Поддержка после запуска"]
+                                                               "Файлы для внедрения: Claude, Codex, n8n, Нейроний", "Поддержка после запуска"]
     assert '<span data-i18n="pb.s1">ИИ-зрелость — <b class="fr">бесплатно</b></span>' in card
     assert card.count("<li>") == 5 and "<b data-i18n=" not in card and "pb.v" not in html, "справа у пунктов ничего нет"
-    # «Файлы для внедрения» — Claude, Codex и Нейроний ссылкой (адрес — по языку)
-    assert ('<span data-i18n="pb.s4">Файлы для внедрения: Claude, Codex, <a id="ad-os" href="https://neuronium.ai/ru/" '
+    # «Файлы для внедрения» — Claude, Codex, n8n и Нейроний ссылкой (адрес — по языку)
+    assert ('<span data-i18n="pb.s4">Файлы для внедрения: Claude, Codex, n8n, <a id="ad-os" href="https://neuronium.ai/ru/" '
             'data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" target="_blank" rel="noopener">Нейроний</a></span>') in card
-    assert ("'pb.s4': 'Deployment files: Claude, Codex, <a id=\"ad-os\" href=\"https://neuronium.ai/\" data-href-ru=\"https://neuronium.ai/ru/\" "
+    assert ("'pb.s4': 'Deployment files: Claude, Codex, n8n, <a id=\"ad-os\" href=\"https://neuronium.ai/\" data-href-ru=\"https://neuronium.ai/ru/\" "
             "data-href-en=\"https://neuronium.ai/\" target=\"_blank\" rel=\"noopener\">Neuronium</a>'") in html
     for k, v in (("pb.n", "AI Transformation"), ("pb.lock", "Secured AI model"), ("pb.s1", 'AI maturity — <b class="fr">free</b>'),
                  ("pb.s2", "Business systematization"), ("pb.s3", "AI Transformation Playbook"), ("pb.s5", "Support after launch"),
@@ -670,7 +683,7 @@ def test_pricing_controls_and_cards():
     # телефон: «Сотрудников» и число строкой, ползунок под ними во всю ширину; ужатие не мельче 0,9; на невысоком — без строки-повтора
     assert ".emp { flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.5rem; margin-top: 0.9rem; }" in css
     assert ".emp .rng { order: 1; flex: 1 1 100%; height: 40px; }" in css
-    assert "@container stage (max-width:767px) and (max-height:700px) { #pricing .pr-h .lede { display: none; }" in html
+    assert "@container stage (max-width:767px) and (max-height:700px) {\n    /* строка «Файлы для внедрения: Claude, Codex, n8n, Нейроний»" in html
     assert "#pricing .pb-inc { gap: 0.45rem; padding-top: 0.75rem; } #pricing .emp .rng { height: 34px; } }" in css
     assert "zmin = SW() < 768 ? 0.9 : 0.5" in js
     # телефон: пункты — 12 px, длинный переносится под свой текст, а не мельчит весь список (владелец: «не мельчи сильно»)
@@ -754,11 +767,14 @@ def test_faq_is_one_list_of_questions():
     assert "Pick a platform — Claude, ChatGPT, Codex, n8n or Neuronium — and follow the playbook" in html
     assert "как дообучать ИИ-сотрудников на ваших данных" in faq and "how to train AI employees on your data" in html
     # цена — подписка в месяц, та же сетка, что в ценах (FR-SITE214, владелец 05.12: «1 $19; … 199–248 $1 990; 249+ По запросу»):
-    # от 249 — по запросу, по 10 ИИ-навыков на сотрудника; разовой оплаты и «первого процесса бесплатно» нет
+    # от 249 — по запросу; ИИ-навыков — по 10 на сотрудника верхней границы тарифа (FR-SITE221, владелец 05.12: «навыки привязываем
+    # типа к самой высокой точке… зависит от самого большого правого числа, сколько там сотрудников»): за $1 990 — 2 480;
+    # разовой оплаты и «первого процесса бесплатно» нет
     assert ("Диагностика — бесплатно. ИИ-трансформация — подписка в месяц по числу сотрудников: от $19 за одного до $1\xa0990 за 248; "
-            "от 249 — по запросу. По 10 ИИ-навыков на сотрудника.") in faq
+            "от 249 — по запросу. ИИ-навыков — по 10 на сотрудника верхней границы тарифа: за $1\xa0990 — 2\xa0480.") in faq
     assert ("AI transformation is a monthly subscription priced by headcount: from $19 for one employee to $1,990 for 248; 249 and more — "
-            "on request. 10 AI skills per employee.") in html
+            "on request. AI skills: 10 per employee at the plan's upper limit — 2,480 for $1,990.") in html
+    assert "По 10 ИИ-навыков на сотрудника." not in faq and "10 AI skills per employee." not in html
     assert "разово" not in faq and "one-time" not in html and "Первый процесс — бесплатно" not in faq and "first process is free" not in html
     assert "защищённой ИИ-модели" in faq and "secured AI model" in html and "закрытой ИИ-модели" not in html and "closed AI model" not in html
     assert '<p class="lede one" data-i18n="s9.p">Веду весь путь — от интервью до поддержки</p>' in faq
@@ -1127,16 +1143,17 @@ def test_mapping_draws_the_as_is_map_from_the_interview():
     # связь — как только встали обе её карточки (владелец 03.12: «стрелки появляются в процессе»); карта собрана — и всё
     assert "var at = Math.max(t[e[0]] || 0, t[e[1]] || 0) + 160;" in js and "land[+m.getAttribute('data-i')] = dl + 700;" in js
     assert "return pbxEdgesAt(pq('.pbx-ops'), pbxLay(PBX[pbxI]).e, land) + 600;" in js
-    # слово встало карточкой — короткий неназойливый глитч (FR-SITE213; владелец 04.12, ночь: «конечную анимацию сделать получше типа
-    # как глитч может какой неназойливый»)
-    assert "pbxGl(r, 1000);" in js
+    # глитча нет (FR-SITE222, заменяет FR-SITE213; владелец 05.12: «Давай все-таки такого глича не будет, просто очень плавный такой
+    # переход, без вот таких вот рывков. Вот, везде, где сейчас глич был»): слово плавно доезжает до карточки и гаснет, карточка проявляется
+    assert "pbxGl" not in html
+    for gone in ("@keyframes pbxGl", ".gl ", "hue-rotate", "clip-path"):
+        assert gone not in js + css, ("без глитча", gone)
+    assert "pbxLater(function () { r.classList.add('on'); }, 700);" in js
     assert "  var SC = {\n    map: { build: pbxBuild, steps: [pbxS0, pbxS1], end: mapEnd },\n" in js
-    # без свечений и подложек: цветные сдвиги (drop-shadow) — только в 0,4-секундном глитче конца превращения (FR-SITE213), радиальный
-    # градиент — только маска кольца ИИ-сотрудника (внутри круг прозрачный, FR-SITE218)
-    gl = css[css.index("  @keyframes pbxGl {"):css.index("56%, 100% { translate: none; clip-path: none; filter: none; }")]
-    rest = css.replace(gl, "")
-    assert "box-shadow" not in css and "drop-shadow" not in rest, "без свечений и подложек"
-    assert rest.count("radial-gradient") == 2 and rest.count("mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px)") == 2
+    # без свечений и подложек; радиальный градиент — только маска кольца ИИ-сотрудника (внутри круг прозрачный, FR-SITE218): у кольца в
+    # сборке и у собранного (.full), с приставкой -webkit- и без
+    assert "box-shadow" not in css and "drop-shadow" not in css, "без свечений и подложек"
+    assert css.count("radial-gradient") == 4 and css.count("mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px)") == 4
     # рисунки «как есть»: пять карточек в две колонки (0 и 1; 0,5 — по центру), одно решение с «да» / «нет», «нет» — назад (цикл)
     lay = _lay()
     assert sorted(lay) == ["B", "F", "M", "T"]
@@ -1209,26 +1226,47 @@ def test_playbook_turns_the_map_into_an_ai_employee():
     # рождение ИИ-сотрудника: карточки — по углам (agSpots), энергия её цвета — к кольцу, четверть за четвертью до 100 %
     assert "function pbxS3() { return pbxBirth(false); }" in js and "function pbEnd() { pbxBirth(true); }" in js
     assert """ln += '<path class="pbx-en ' + o[1] + '" d="M' + fx(p.ex) + ' ' + fx(p.ey) + ' L' + fx(p.rx) + ' ' + fx(p.ry) + '" pathLength="100"/>';""" in js
-    assert "L.t.forEach(function (o, q) { ag.style.setProperty('--c' + (q + 1), PBXC[o[1]]); });" in js
-    assert ("pbxLater(function () { pbxPulse(ag); pbxTween(0, 1, 420, function (f) { agQ(ag, q, f); }); pc.textContent = Math.round((q + 1) / m * 100) "
+    assert ("pbxLater(function () { pbxPulse(ag); pbxTween(0, 1, 520, function (f) { agQ(ag, q, f); }); pc.textContent = Math.round((q + 1) / m * 100) "
             "+ '%'; }, at + 360);") in js
-    assert ("tbs.forEach(function (nd) { nd.classList.add('on'); }); ag.classList.add('on'); agAll(ag, L.t.map(function (o) { return o[1]; })); "
-            "pc.textContent = '100%';") in js, "итог без анимации — собранный ИИ-сотрудник, 100 %"
-    assert "PBXC = { a: '#8854F3', h: '#F97316', s: '#8b93a3' }" in js
-    # заполнился — кольцо горит целиком, значок и проценты белые; внутри круг прозрачный (FR-SITE218); в конце — короткий глитч
+    assert ("tbs.forEach(function (nd) { nd.classList.add('on'); }); ag.classList.add('on'); agAll(ag); pc.textContent = '100%';") in js, \
+        "итог без анимации — собранный ИИ-сотрудник, 100 %"
+    # энергия бежит по общим часам: «Установка» собирает этот итог заново — пунктир подхватывается с той же фазы, без рывка (FR-SITE222)
+    assert "pbxLater(function () { e.classList.add('on'); pbxPh(e, 700); }, at);" in js
+    assert "ens.forEach(function (e) { e.classList.add('on'); pbxPh(e, 700); }); return 0;" in js
+    assert "function pbxDl(P, off) { return Math.round((off || 0) - performance.now() % P); }" in js
+    assert "function pbxPh(el, P, off) { el.style.animationDelay = pbxDl(P, off) + 'ms'; }" in js
+    # заполнился — кольцо горит целиком, значок и проценты белые; внутри круг прозрачный (FR-SITE218); вдох мягкий и плавный, без глитча
+    # (FR-SITE222): чуть крупнее и обратно, поверх текущего вида — два вдоха подряд не дёргают друг друга
     assert "pbxLater(function () { ag.classList.add('ok'); ag.classList.add('full'); pbxPulse(ag); }, t0 + (m - 1) * gap + 900);" in js
-    assert "pbxGl(ag, t0 + (m - 1) * gap + 2000);" in js
+    assert ("el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.035)', offset: 0.4 }, { transform: 'scale(1)' }], { duration: 640, "
+            "easing: 'cubic-bezier(0.37, 0, 0.63, 1)', composite: 'add' });") in js
     assert ".pbx-ag.full > i, .pbx-ag.full .pc { color: #fff; }" in css
-    assert """return '<div class="pbx-ag ' + cls + '"' + (st ? ' style="' + st + '"' : '') + '><i class="fa-solid fa-robot"></i><span class="nm">' + pbxEsc(L.b) + '</span><span class="pc">' + pc + '</span></div>';""" in js
-    # кольцо: четыре четверти от «9 часов», каждая — цвета своей карточки, заполняется на 0…90°; один conic-gradient — на ::before,
-    # маской оставлено только кольцо толщиной --rw: внутри круг прозрачный (владелец 05.12: «тут круг внутри прозрачный»)
+    assert ("""return '<div class="pbx-ag ' + cls + '" style="--ho:' + agHo(L) + 'deg' + (st ? ';' + st : '') + '"><i class="fa-solid fa-robot"></i>"""
+            """<span class="nm">' + pbxEsc(L.b) +""") in js
+    # кольцо (FR-SITE223; владелец 05.12: «фиолетово-оранжевый градиент, то есть он из градиента состоит… Но градиент в той стороне,
+    # вот если оранжевый, да, то как бы на той стороне оранжевого, где вот там человек»): conic-gradient на ::before — оранжевое на стороне
+    # карточки человека (--ho — угол на неё от «12 часов» по часовой стрелке), по кругу плавно уходит в фиолетовый; маски — кольцо
+    # толщиной --rw (внутри прозрачно) и заполненные четверти от «9 часов» (--f1…--f4); собран (.full) — одна маска кольца, без швов
     ring = css[css.index("  .pbx-ag::before {"):]
-    ring = ring[:ring.index("}") + 1]
-    assert "conic-gradient(" in ring and "mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw)));" in ring
-    assert "border: var(--rw) solid transparent; text-align: center; background: none;" in css
-    assert ("conic-gradient(from 270deg, var(--c1) 0 var(--f1), var(--e) 0 90deg, var(--c2) 90deg calc(90deg + var(--f2)), var(--e) 0 180deg,") in css
-    assert css.count("conic-gradient(") == 1
+    ring = ring[:ring.index("mask-composite: intersect; }") + 1]
+    assert ("background: conic-gradient(from calc(var(--ho) + 180deg), #8854F3 0deg, #8854F3 60deg, #F97316 150deg, #F97316 210deg, #8854F3 300deg, "
+            "#8854F3 360deg);") in ring
+    for part in ("-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw))),",
+                 "    mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw))),",
+                 "conic-gradient(from 270deg, #000 0 var(--f1), transparent 0 90deg, #000 90deg calc(90deg + var(--f2)), transparent 0 180deg,",
+                 "-webkit-mask-composite: source-in;"):
+        assert part in ring, part
+    assert ".pbx-ag.full::before { -webkit-mask: radial-gradient(farthest-side," in css
+    assert "border: var(--rw) solid var(--e); text-align: center; background: none;" in css
+    assert css.count("conic-gradient(") == 3
     assert "function agQ(ag, q, f) { ag.style.setProperty('--f' + (q + 1), (Math.max(0, Math.min(1, f)) * 90).toFixed(2) + 'deg'); }" in js
+    assert "function agHo(L) { var q = -1; L.t.forEach(function (o, j) { if (q < 0 && o[1] === 'h') q = j; }); return [315, 45, 135, 225][q < 0 ? 2 : q]; }" in js
+    # места карточек — по часовой от левого верхнего: угол на место карточки человека от «12 часов» — 315, 45, 135, 225°
+    for d in _pbx():
+        for lang in ("ru", "en"):
+            assert [t[1] for t in d[lang]["t"]].index("h") == 2, ("карточка человека — справа внизу: оранжевое — там (135°)", d["k"], lang)
+    # переезд — свойством translate, плавно, без отскока (FR-SITE222)
+    assert "transform 1s cubic-bezier(0.22,1,0.36,1), translate 1.1s cubic-bezier(0.65,0,0.35,1); }" in css
     assert ".pbx-en.a { stroke: #a071ff; } .pbx-en.h { stroke: #ff8a33; }" in css and ".pbx-en.on { opacity: 1; animation: pbxFlow 0.7s linear infinite; }" in css
     # вкладка в фоне — значение всё равно встаёт; кадры гасятся вместе с таймерами
     assert "pbxLater(function () { fn(b); }, dur + 120);" in js and "pbxR.forEach(cancelAnimationFrame); pbxR = [];" in js
@@ -1252,56 +1290,64 @@ def test_playbook_turns_the_map_into_an_ai_employee():
 
 
 def test_skills_and_systems_take_the_same_four_corners():
-    """FR-SITE195, FR-SITE196 → FR-SITE202, FR-SITE203 → FR-SITE208, FR-SITE215, FR-SITE218 (владелец 04.12: «ИИ-навыки составляют
-    ИИ-агента, а потом ИИ-агент вот интегрируется с системами, типа на тех же местах все элементы стоят, чтобы складная история была по
-    блокам»; 05.12: «там где внедрение ты чуть расстояние сохрани от того что выше тыкается смм админ и тд»). Места — одна функция
-    agSpots: четыре угла сцены по часовой стрелке от левого верхнего, карточка — того же размера, что в схеме; верхние и нижние — на
-    18 px внутрь (под вкладками функций воздух), но внутренний угол карточки не ближе 12 px к кругу ИИ-сотрудника. На каждом размере
-    сцены (компьютер — сцена 28…40rem, мобильная версия, телефон, невысокие окна, сцена телефона, ужатая до 176 px) карточки не наезжают
-    ни на круг, ни друг на друга, не выходят за сцену; линия энергии видна и входит в кольцо в той четверти, которую заполняет (кольцо —
-    conic-gradient от «9 часов»). Системы «Установки» — цилиндры баз данных с подписью — на тех же местах: с подписью внутри сцены, на
-    круг не наезжают, пунктир от кольца к цилиндру виден. Схемы «как есть» и «как будет» влезают в сцену, ряды не наезжают, поле под
-    возврат «нет» — внутри; «Поддержка»: файлы, ИИ-сотрудник и полоски метрик не наезжают друг на друга."""
+    """FR-SITE195, FR-SITE196 → FR-SITE202, FR-SITE215, FR-SITE218; «Установка» и «Сопровождение» — FR-SITE224, FR-SITE225 (владелец
+    04.12: «ИИ-навыки составляют ИИ-агента…»; 05.12: «там где внедрение ты чуть расстояние сохрани от того что выше тыкается смм админ
+    и тд»; «давай оно будет слева, вот этот ассистент… системы, они будут как бы справа типа подключаться»; «длинные очень получаются
+    такие пунктирные линии… можно сократить сами линии… Там где-то может быть 3 системы… где-то 5 систем может быть. Расставь тоже
+    красиво, сократи расстояние и пониже опусти»; «он на том же месте остается… только у него вместо систем уже будут вот эти вот
+    скорость, качество и стоимость»). Карточки «как будет» — по четырём углам сцены (agSpots): по часовой стрелке от левого верхнего,
+    того же размера, что в схеме; верхние и нижние — на 18 px внутрь, внутренний угол карточки не ближе 12 px к кругу ИИ-сотрудника;
+    линия энергии видна и входит в кольцо в той четверти, которую заполняет. «Установка» начинает с этого итога. Системы (3…5) — дугой
+    справа от ИИ-сотрудника на одном расстоянии (dpGeo): кольцо, пунктир --ln, полцилиндра; цилиндры с подписью справа — внутри сцены,
+    не касаются друг друга (между ними не меньше 6 px), на круг не наезжают, подпись не заходит на соседний цилиндр, над верхним —
+    место под конфетти; пунктир от кольца виден и короткий. «Сопровождение»: ИИ-сотрудник — там же; три строки показателей справа — во
+    всю оставшуюся ширину (не уже 120 px), внутри сцены и не наезжают друг на друга; связь от строки к кольцу видна. На каждом размере
+    сцены — компьютер (сцена 28…40rem, ниже — до 300 px), мобильная версия, телефон, невысокие окна, сцена телефона, ужатая до 176 px."""
     import math
     js, css = _scenes()
-    assert js.count("P = agSpots(S.W, S.H, cw, rh)") == 2, "карточки «как будет» и системы — на одних местах"
-    assert "dpSys(d, agSpots(W, H, pbxCw(W), pbxVar('--rh')), W, H, true, 'spx-old')" in js, "«Поддержка» начинает с итога «Установки»"
+    assert js.count("P = agSpots(S.W, S.H, cw, rh)") == 2, "карточки «как будет» — в «Плейбуке» и в начале «Установки», на одних местах"
     assert ("var tw = pbxVar('--tw'), cx = W / 2, cy = H / 2, mx = W / 2 - cw / 2 - 2, my0 = H / 2 - rh / 2 - 2, ix = mx - cw / 2, ro = tw / 2 + 12,\n"
             "        my = Math.min(my0, Math.max(my0 - 18, rh / 2 + Math.sqrt(Math.max(0, ro * ro - ix * ix))));") in js
     assert "return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (c) {" in js
     assert "var x = cx + c[0] * mx, y = cy + c[1] * my, vx = x - cx, vy = y - cy, ln = Math.sqrt(vx * vx + vy * vy) || 1, ux = vx / ln, uy = vy / ln," in js
     assert "t2 = Math.min(cw / 2 / Math.abs(vx), rh / 2 / Math.abs(vy));" in js
     assert "return { x: x, y: y, ex: x - vx * t2 - ux * 4, ey: y - vy * t2 - uy * 4, rx: cx + ux * (tw / 2 + 5), ry: cy + uy * (tw / 2 + 5) };" in js
-    # карточка — ширины схемы: в «Плейбуке» — карточки схемы «как будет», в «Установке» и «Поддержке» — та же формула
     assert "function pbxCw(W) { return Math.min(pbxVar('--nw'), (W - pbxVar('--cg')) / 2 - pbxVar('--bk') - 26); }" in js
     assert "cg = pbxVar('--cg'), rh = pbxVar('--rh'), bk = pbxVar('--bk'), cw = pbxCw(W), n = 0;" in js
-    assert "cw = pbxCw(S.W), rh = pbxVar('--rh'), P = agSpots(S.W, S.H, cw, rh)," in js
+    assert "var cw = pbxCw(S.W), rh = pbxVar('--rh'), P = agSpots(S.W, S.H, cw, rh), ed = pbxDl(700);" in js
     assert "cw = tbs[0].offsetWidth, rh = tbs[0].offsetHeight," in js
     assert "var st = n > 1 ? Math.min(pbxVar('--st'), (H - rh - 4) / (n - 1)) : 0, o = (H - (n - 1) * st - rh) / 2;" in js
-    # цилиндр системы — по месту, вместе с подписью внутри сцены
-    assert ("var dh = Math.round(pbxVar('--rh') * 0.95), dw = Math.round(dh * 0.84), cap = 22, tw = pbxVar('--tw'), cx = W / 2, cy = H / 2, ln = '', h = '',") in js
-    assert ("var p = P[q], x = p.x, yc = Math.max(dh / 2 + 2, Math.min(p.y, H - 2 - cap - dh / 2)), vx = x - cx, vy = yc - cy, "
-            "l = Math.sqrt(vx * vx + vy * vy) || 1,") in js
-    assert ("ux = vx / l, uy = vy / l, t2 = Math.min(dw / 2 / Math.max(Math.abs(vx), 0.01), dh / 2 / Math.max(Math.abs(vy), 0.01)),") in js
-    assert "a = [cx + ux * (tw / 2 + 5), cy + uy * (tw / 2 + 5), x - vx * t2 - ux * 6, yc - vy * t2 - uy * 6].map(fx);" in js
-    # «Поддержка»: ИИ-сотрудник — на четверти ширины слева, файлы — над ним, полоски — справа от середины
-    assert ("var aw = Math.round(Math.min(pbxVar('--tw'), H * 0.46)), fh = Math.round(pbxVar('--rh') * 1.2), gp = Math.round(pbxVar('--rh') * 0.45),\n"
-            "        top = Math.max(0, (H - fh - gp - aw) / 2);") in js
-    assert "return { aw: aw, ax: Math.round(W * 0.27), cy: top + fh + gp + aw / 2, fy: top + fh / 2, mx: Math.round(W * 0.56) };" in js
+    # места «Установки» и «Сопровождения» — одна функция dpGeo: «Сопровождение» — с теми же системами, ИИ-сотрудник на том же месте
+    assert ("    var R = pbxVar('--tw') / 2, cr = pbxVar('--cr'), dh = Math.round(pbxVar('--rh') * 0.95), s = n > 1 ? (H - dh - 4 - cr) / (n - 1) : 0;\n"
+            "    if (n > 1 && s < dh + 6) { dh = Math.max(22, Math.floor((H - 4 - cr - 6 * (n - 1)) / n)); s = (H - dh - 4 - cr) / (n - 1); }\n"
+            "    s = Math.min(s, dh + pbxVar('--sg'));\n"
+            "    var dw = Math.round(dh * 0.84), Rc = R + 6 + pbxVar('--ln') + dw / 2, half = (n - 1) / 2 * s, tm = [0, 0, 30, 40, 50, 56][n] || 56,\n"
+            "        Ry = half > 0 ? Math.max(Rc, half / Math.sin(tm * Math.PI / 180)) : Rc, cw = R + Rc + dw / 2 + pbxVar('--lg') + pbxVar('--lw'),\n"
+            "        ax = Math.max(R + 2, (W - cw) / 2 + R), up = Math.max(R, half + dh / 2 + cr), dn = Math.max(R, half + dh / 2), sp = Math.max(0, H - up - dn),\n"
+            "        ay = Math.max(up, Math.min(H - dn - 2, up + sp / 2 + Math.min(sp / 4, 18))), P = [];\n"
+            "    for (var i = 0; i < n; i++) { var dy = (i - (n - 1) / 2) * s; P.push({ x: ax + Rc * Math.cos(Math.asin(Math.max(-1, Math.min(1, dy / Ry)))), y: ay + dy }); }") in js
+    assert "var d = PBX[pbxI], L = d[state.lang], S = pbxStage(), g = dpGeo(S.W, S.H, d.y.length)," in js
+    assert "    var g = dpGeo(W, H, PBX[pbxI].y.length);\n    g.mx = Math.round(g.ax + g.R + 6 + pbxVar('--ln') + 4); g.mw = Math.max(0, Math.min(300, Math.round(W - g.mx - 6))); g.rs = pbxVar('--rs');" in js
+    assert "h = k ? '<div class=\"spx-old\">' + dpSys(d, g, W, H, true, 'spo') + '</div>' : ''" in js, "«Сопровождение» начинает с итога «Установки»"
+    assert "var y = g.ay + (j - 1) * g.rs, a = [g.mx - 10, y], e = dpEdge(g, a[0], a[1], 5)," in js
+    assert "function dpEdge(g, x, y, pad) { var vx = x - g.ax, vy = y - g.ay, l = Math.sqrt(vx * vx + vy * vy) || 1; return [g.ax + vx / l * (g.R + pad), g.ay + vy / l * (g.R + pad)]; }" in js
 
     def rule(text):
         assert text in css, text
         return {k: float(v) for k, v in re.findall(r"--(\w+): ([\d.]+)px", text)}
-    base = rule(".pbx { position: relative; width: min(100%, 38rem); margin: 0 auto; --nw: 204px; --cg: 64px; --rh: 46px; --st: 76px; --bk: 18px; --ph: 330px; --tw: 136px; }")
-    tall = rule(".pbx { --nw: 214px; --rh: 50px; --st: 86px; --ph: 384px; --tw: 156px; }")
-    low = rule(".pbx { --rh: 42px; --st: 64px; --ph: 290px; --tw: 122px; }")
-    mob = rule(".pbx { width: min(100%, 34rem); --nw: 176px; --cg: 44px; --rh: 42px; --st: 64px; --bk: 16px; --ph: 300px; --tw: 120px; }")
-    ph6 = rule(".pbx { --nw: 140px; --cg: 32px; --rh: 38px; --st: 56px; --bk: 13px; --ph: 262px; --tw: 104px; }")
-    h760 = rule(".pbx { --ph: 236px; --st: 52px; --rh: 36px; }")
-    h680 = rule(".pbx { --ph: 212px; --st: 46px; --rh: 34px; --tw: 92px; }")
+    base = rule(".pbx { position: relative; width: min(100%, 38rem); margin: 0 auto; --nw: 204px; --cg: 64px; --rh: 46px; --st: 76px; --bk: 18px; --ph: 330px; "
+                "--tw: 136px;\n    --lw: 132px; --ln: 46px; --lg: 9px; --cr: 20px; --sg: 22px; --rs: 62px; --vh: 16px; --af: 14px; }")
+    tall = rule(".pbx { --nw: 214px; --rh: 50px; --st: 86px; --ph: 384px; --tw: 156px; --rs: 66px; }")
+    low = rule(".pbx { --rh: 42px; --st: 64px; --ph: 290px; --tw: 122px; --rs: 56px; }")
+    mob = rule(".pbx { width: min(100%, 34rem); --nw: 176px; --cg: 44px; --rh: 42px; --st: 64px; --bk: 16px; --ph: 300px; --tw: 120px;\n"
+               "      --lw: 118px; --ln: 38px; --cr: 18px; --sg: 18px; --rs: 56px; --af: 13px; }")
+    ph6 = rule(".pbx { --nw: 140px; --cg: 32px; --rh: 38px; --st: 56px; --bk: 13px; --ph: 262px; --tw: 104px;\n"
+               "      --lw: 96px; --ln: 26px; --lg: 7px; --cr: 14px; --sg: 14px; --rs: 48px; --vh: 14px; --af: 11.5px; }")
+    h760 = rule(".pbx { --ph: 236px; --st: 52px; --rh: 36px; --rs: 46px; }")
+    h680 = rule(".pbx { --ph: 212px; --st: 46px; --rh: 34px; --tw: 92px; --rs: 42px; --cr: 12px; }")
     assert ".vt .pbx { width: min(100%, 40rem); }" in css
     assert ".pbx-stage { position: relative; height: var(--ph); }" in css and ".dpx .pbx-stage" not in css, "у всех четырёх сцен — одна высота"
-    # телефон: группа не помещается над кружком — сцена ниже, но не ниже 176 px (pathFit, FR-SITE212)
+    # телефон: группа не помещается над кружком — сцена ниже, но не ниже 176 px (pathFit, FR-SITE212); компьютер — не ниже 300 px
     assert "cut = Math.min(Math.ceil(ex), Math.max(0, ph - 176));" in _html()
 
     def mix(*parts):
@@ -1310,7 +1356,7 @@ def test_skills_and_systems_take_the_same_four_corners():
             out.update(p)
         return out
     # (где, ширины сцены, переменные, высоты сцены сверх --ph)
-    cases = [("компьютер", (448, 544, 640), mix(base), ()), ("компьютер, высокое окно", (448, 640), mix(base, tall), ()),
+    cases = [("компьютер", (448, 544, 640), mix(base), (300,)), ("компьютер, высокое окно", (448, 640), mix(base, tall), (300,)),
              ("компьютер, невысокое окно", (448, 640), mix(base, low), ()), ("мобильная версия", (544,), mix(base, mob), ()),
              ("мобильная версия ниже 760", (544,), mix(base, mob, h760), ()), ("мобильная версия ниже 680", (544,), mix(base, mob, h760, h680), ()),
              ("телефон", (288, 328, 358, 398), mix(base, mob, ph6), (176,)), ("телефон ниже 760", (288, 328, 358), mix(base, mob, ph6, h760), (176,)),
@@ -1333,9 +1379,30 @@ def test_skills_and_systems_take_the_same_four_corners():
             out.append(dict(x=x, y=y, ex=x - vx * t2 - ux * 4, ey=y - vy * t2 - uy * 4, rx=cx + ux * (tw / 2 + 5), ry=cy + uy * (tw / 2 + 5)))
         return out
 
-    def near(b, W, H):
-        nx, ny = min(max(W / 2, b[0]), b[2]), min(max(H / 2, b[1]), b[3])
-        return math.hypot(nx - W / 2, ny - H / 2)
+    def dp_geo(W, H, n, v):
+        R, cr, dh = v["tw"] / 2, v["cr"], jr(v["rh"] * 0.95)
+        s = (H - dh - 4 - cr) / (n - 1) if n > 1 else 0
+        if n > 1 and s < dh + 6:
+            dh = max(22, math.floor((H - 4 - cr - 6 * (n - 1)) / n))
+            s = (H - dh - 4 - cr) / (n - 1)
+        s = min(s, dh + v["sg"])
+        dw = jr(dh * 0.84)
+        Rc, half = R + 6 + v["ln"] + dw / 2, (n - 1) / 2 * s
+        Ry = max(Rc, half / math.sin(math.radians([0, 0, 30, 40, 50, 56][n]))) if half > 0 else Rc
+        cw = R + Rc + dw / 2 + v["lg"] + v["lw"]
+        ax = max(R + 2, (W - cw) / 2 + R)
+        up, dn = max(R, half + dh / 2 + cr), max(R, half + dh / 2)
+        sp = max(0, H - up - dn)
+        ay = max(up, min(H - dn - 2, up + sp / 2 + min(sp / 4, 18)))
+        P = [(ax + Rc * math.cos(math.asin(max(-1, min(1, (i - (n - 1) / 2) * s / Ry)))), ay + (i - (n - 1) / 2) * s) for i in range(n)]
+        return R, ax, ay, dw, dh, cr, P
+
+    def near(b, cx, cy):
+        nx, ny = min(max(cx, b[0]), b[2]), min(max(cy, b[1]), b[3])
+        return math.hypot(nx - cx, ny - cy)
+
+    def hit(a, b):
+        return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
     lay = _lay()
     for where, widths, v, extra in cases:
         for W in widths:
@@ -1346,11 +1413,11 @@ def test_skills_and_systems_take_the_same_four_corners():
                 boxes = [(p["x"] - cw / 2, p["y"] - rh / 2, p["x"] + cw / 2, p["y"] + rh / 2) for p in P]
                 for q, (p, b) in enumerate(zip(P, boxes)):
                     assert b[0] >= 0 and b[1] >= 0 and b[2] <= W and b[3] <= H, ("карточка — внутри сцены", where, W, H, q)
-                    assert near(b, W, H) > tw / 2 + 11.5, ("карточка не наезжает на круг ИИ-сотрудника", where, W, H, q)
+                    assert near(b, W / 2, H / 2) > tw / 2 + 11.5, ("карточка не наезжает на круг ИИ-сотрудника", where, W, H, q)
                     if H == v["ph"] and where.startswith("компьютер"):
                         assert min(b[1], H - b[3]) >= 18, ("под вкладками функций — воздух", where, W, H, q)
                     ln = math.hypot(p["rx"] - p["ex"], p["ry"] - p["ey"])
-                    # видна: на сцене обычной высоты — не короче 30 px; на сцене телефона, ужатой до 176 px (320 px в ширину), — 10 px
+                    # видна: на сцене обычной высоты — не короче 30 px; на сцене, ужатой до 176 / 300 px, — 10 px
                     assert ln >= (30 if H == v["ph"] else 10), ("линия энергии видна", where, W, H, q, round(ln, 1))
                     # точка входа на кольце — угол по часовой стрелке от «12 часов»; кольцо заполняется от «9 часов» (from 270deg): четверть q
                     ang = (math.degrees(math.atan2(p["rx"] - W / 2, -(p["ry"] - H / 2))) - 270) % 360
@@ -1359,26 +1426,38 @@ def test_skills_and_systems_take_the_same_four_corners():
                     for j in range(i + 1, 4):
                         a, b = boxes[i], boxes[j]
                         assert a[2] + 8 <= b[0] or b[2] + 8 <= a[0] or a[3] + 8 <= b[1] or b[3] + 8 <= a[1], ("карточки не наезжают", where, W, H, i, j)
-                # «Установка»: цилиндр базы данных с подписью (22 px) — внутри сцены, на круг не наезжает, пунктир от кольца виден
-                dh = jr(rh * 0.95)
-                dw = jr(dh * 0.84)
-                for q, p in enumerate(P):
-                    yc = max(dh / 2 + 2, min(p["y"], H - 2 - 22 - dh / 2))
-                    cyl = (p["x"] - dw / 2, yc - dh / 2, p["x"] + dw / 2, yc + dh / 2 + 22)
-                    assert cyl[0] >= 0 and cyl[1] >= 0 and cyl[2] <= W and cyl[3] <= H, ("цилиндр с подписью — внутри сцены", where, W, H, q)
-                    assert near(cyl, W, H) > tw / 2 + 6, ("цилиндр с подписью не наезжает на круг", where, W, H, q)
-                    vx, vy = p["x"] - W / 2, yc - H / 2
-                    ln = math.hypot(vx, vy) or 1
-                    ux, uy = vx / ln, vy / ln
-                    t2 = min(dw / 2 / max(abs(vx), 0.01), dh / 2 / max(abs(vy), 0.01))
-                    seg = math.hypot(p["x"] - vx * t2 - ux * 6 - (W / 2 + ux * (tw / 2 + 5)), yc - vy * t2 - uy * 6 - (H / 2 + uy * (tw / 2 + 5)))
-                    assert seg >= (24 if H == v["ph"] else 10), ("пунктир от кольца к цилиндру виден", where, W, H, q, round(seg, 1))
-                # «Поддержка»: файлы над ИИ-сотрудником, полоски справа — без наложений, внутри сцены
-                aw, fh, gp = jr(min(tw, H * 0.46)), jr(rh * 1.2), jr(rh * 0.45)
-                top = max(0, (H - fh - gp - aw) / 2)
-                ax, acy, mx_ = jr(W * 0.27), top + fh + gp + aw / 2, jr(W * 0.56)
-                assert H - fh - gp - aw >= 0 and acy + aw / 2 <= H and ax - aw / 2 >= 0, ("файлы и ИИ-сотрудник — внутри сцены", where, W, H)
-                assert ax + aw / 2 + 12 <= mx_, ("ИИ-сотрудник не наезжает на полоски", where, W, H)
+                # «Установка» и «Сопровождение»: три, четыре и пять систем
+                for n in (3, 4, 5):
+                    R, ax, ay, dw, dh, cr, Y = dp_geo(W, H, n, v)
+                    k = (where, W, H, n)
+                    assert ax - R >= 0 and ay - R >= 0 and ay + R <= H, ("ИИ-сотрудник — внутри сцены", k)
+                    cyl = [(x - dw / 2, y - dh / 2, x + dw / 2, y + dh / 2) for x, y in Y]
+                    for q, ((x, y), b) in enumerate(zip(Y, cyl)):
+                        assert b[1] >= 0 and b[3] <= H, ("цилиндр — внутри сцены", k, q)
+                        assert b[2] + v["lg"] + v["lw"] <= W, ("подпись — внутри сцены", k, q)
+                        assert y - dh * 0.3 - 1.3 * cr >= 0, ("над верхней системой — место под её конфетти", k, q)
+                        assert near(b, ax, ay) >= R + 12, ("цилиндр не наезжает на круг", k, q)
+                        lab = (b[2] + v["lg"], y - 8, b[2] + v["lg"] + v["lw"], y + 8)
+                        assert not any(hit(lab, c) for j, c in enumerate(cyl) if j != q), ("подпись не заходит на соседний цилиндр", k, q)
+                        if q:
+                            assert b[1] - cyl[q - 1][3] >= 5.99, ("цилиндры не касаются друг друга", k, q)
+                        # пунктир — от кольца (+5 px) до края цилиндра (−5 px) по линии к его центру: виден и короткий
+                        vx, vy = x - ax, y - ay
+                        ln = math.hypot(vx, vy)
+                        t2 = min(dw / 2 / max(abs(vx), 0.01), dh / 2 / max(abs(vy), 0.01))
+                        seg = math.hypot(x - vx * t2 - vx / ln * 5 - (ax + vx / ln * (R + 5)), y - vy * t2 - vy / ln * 5 - (ay + vy / ln * (R + 5)))
+                        assert 10 <= seg <= v["ln"] + 6, ("пунктир от кольца к цилиндру виден и короткий", k, q, round(seg, 1))
+                    # «Сопровождение»: строки показателей справа — во всю ширину, внутри сцены, не наезжают; связь к кольцу видна
+                    mx = jr(ax + R + 6 + v["ln"] + 4)
+                    mw = max(0, min(300, jr(W - mx - 6)))
+                    vh, gap = v.get("vh", 16), (7.2 if W < 420 else 9.6)
+                    assert mw >= 120, ("показатели не уже 120 px", k, mw)
+                    assert ay - v["rs"] - vh / 2 >= 0 and ay + v["rs"] + vh / 2 + gap + 3 <= H, ("строки показателей — внутри сцены", k)
+                    assert v["rs"] >= vh + gap + 3 + 8, ("строки показателей не наезжают", k)
+                    for j in range(3):
+                        y = ay + (j - 1) * v["rs"]
+                        vx, vy = mx - 10 - ax, y - ay
+                        assert math.hypot(vx, vy) - R - 5 >= 10, ("связь показателя с кольцом видна", k, j)
             # схемы: ряды влезают в сцену и не наезжают (между ними — место под стрелку), поле под возврат «нет» и его подпись — внутри
             H = v["ph"]
             for key, L in lay.items():
@@ -1390,18 +1469,26 @@ def test_skills_and_systems_take_the_same_four_corners():
 
 
 def test_deploy_and_support_scenes():
-    """FR-SITE196 → FR-SITE203 → FR-SITE208, FR-SITE218; FR-SITE197 → FR-SITE204 → FR-SITE209. «Установка» (владелец 04.12, ночь:
-    «Там, где платформы, Claude, кодекс… Вообще убери их просто»; «системы должны серыми быть, люди оранжевые, и фиолетовые — это типы
-    AI»; 05.12: «тут круг внутри прозрачный, системы это значки баз данных», «значки баз данных с иконкой нужной и подписью, линии
-    пунктирные и анимированные»): надзаголовок экрана — «Установка» (в меню — по-прежнему «Внедрение»), «Подключите ИИ-сотрудников к
-    вашим системам», подзаголовка и строки платформ нет; в центре — тот же собранный ИИ-сотрудник (кольцо — цвета его четырёх карточек,
-    внутри прозрачно), по углам, на местах карточек, — четыре рабочие системы процесса («нет никакого hh.ru… там рабочие системы»):
-    серые цилиндры баз данных со значком системы и подписью под ним; к каждой по очереди дорастает серый пунктир и бежит, система
-    загорается. «Поддержка» (04.12, ночь: «рекомендация от Андрея AI убери», «файлы… как файлы… снизу подпись… белая», «3 полоски,
-    скорость, качество… справа», «И нету никакого пунктирного»): надзаголовок «Сопровождение», «ИИ-сотрудники учатся на ваших данных»,
-    подзаголовка нет; ИИ-сотрудник слева, над ним по очереди — файлы (значок и белая подпись) падают в него; справа — три полоски:
-    скорость, качество, стоимость; ваши примеры и правки команды — дообучение (кольцо наполняется заново, версия v1.0 → v1.2, полоски
-    длиннее, фиолетовым), новые случаи — показатели падают (оранжевым)."""
+    """FR-SITE208 → FR-SITE224, FR-SITE218; FR-SITE209 → FR-SITE225; FR-SITE222, FR-SITE223. «Установка» (владелец 04.12, ночь: «Там, где
+    платформы, Claude, кодекс… Вообще убери их просто»; 05.12: «значки баз данных с иконкой нужной и подписью, линии пунктирные и
+    анимированные»; «давай оно не по центру будет, давай оно будет слева, вот этот ассистент… Типа он слева собирается. И у него все вот
+    эти вот системы, они будут как бы справа типа подключаться»; «он подключается уже весь такой градиентный к системам… своими
+    градиентными анимированными пунктирными линиями. И вот эти все трекер-задачи и все прочее тоже начинают становиться
+    фиолетово-оранжевыми, типа они в работе… путь от ассистента к системам линия. Туда анимация двигается»; «Там, если календарь, там
+    встречи сделай какую-нибудь… как конфетти такое, типа встречи, почта, значит, письма, Zoom там… задачки там, типа сделано»; «Там
+    где-то может быть 3 системы… где-то 5 систем может быть»): надзаголовок — «Установка» (в меню — «Внедрение»), подзаголовка и
+    платформ нет; ИИ-сотрудник с градиентным кольцом — слева; у каждой функции 3…5 рабочих систем — серые цилиндры баз данных со
+    значком и подписью справа; к каждой по очереди дорастает пунктир (фиолетовый у ИИ-сотрудника, оранжевый у системы) и бежит к ней;
+    дошёл — система «в работе»: фиолетово-оранжевая обводка и лёгкий тон того же градиента, из неё конфетти её артефактов (у каждой
+    системы — свой значок результата), потом по одному в цикле. С «Плейбука» сцена продолжается: карточки и энергия гаснут, ИИ-сотрудник
+    плавно уходит влево (translate). «Сопровождение» (05.12: «он на том же месте остается, вот, только у него вместо систем уже будут вот
+    эти вот скорость, качество и стоимость, а вон те вот… письма, задачи, календари… Оно типа начинает поступать в этого ассистента…
+    условно пунктирными линиями приходило… И из-за них вот как-то там растет скорость, качество или падает… Тоже надо сделать
+    относительно задач… И тоже как бы не глич, а плавные такие, короче, анимации»): ИИ-сотрудник на том же месте и того же размера;
+    справа — три показателя; по связям в него входят артефакты задач тремя волнами: сделанные им (фиолетовые) — показатели растут, он
+    дообучается (оранжевое обходит кольцо, v1.1); новые случаи (серые) — падают (оранжевым); правки команды (оранжевые) — дообучается
+    (v1.2), показатели выше старта; потом задачи — по одной. Бегущий пунктир и артефакты в цикле — по общим часам: на соседнем экране
+    подхватываются с той же фазы; у кривых нет выброса — ничего не перелетает и не отскакивает (NFR-SITE119)."""
     html = _html()
     data = _pbx()
     js, css = _scenes()
@@ -1415,35 +1502,64 @@ def test_deploy_and_support_scenes():
     assert """'dp.h': '<span class="l">Connect <span class="pv nw">AI Employees</span></span><span class="l">to <span class="go">your systems</span></span>'""" in html
     for gone in ('data-i18n="dp.p"', "'dp.p'", "dpx-pf", "'dp.pf'", "Платформы:", "Platforms:"):
         assert gone not in html, ("подзаголовка и платформ нет", gone)
-    # системы: у каждой функции — четыре рабочие, с разными значками, по-русски и по-английски
+    # системы: у функции 3…5 рабочих, с разными значками; у каждой — подпись по-русски и по-английски и значок её результата
+    sizes = set()
     for d in data:
-        assert len(d["y"]) == 4 and len({y[0] for y in d["y"]}) == 4, d["k"]
-        assert all(len(y) == 3 and y[0].startswith("fa-") and y[1] and y[2] for y in d["y"]), d["k"]
+        sizes.add(len(d["y"]))
+        assert 3 <= len(d["y"]) <= 5 and len({y[0] for y in d["y"]}) == len(d["y"]) and len({y[1] for y in d["y"]}) == len(d["y"]), d["k"]
+        assert all(len(y) == 4 and y[0].startswith("fa-") and y[1] and y[2] and y[3].startswith("fa-") for y in d["y"]), d["k"]
+    assert sizes == {3, 4, 5}, ("где-то 3 системы, где-то 5", sizes)
+    sy = {d["k"]: [(y[1], y[3]) for y in d["y"]] for d in data}
+    assert sy["mgmt"] == [("Zoom", "fa-circle-play"), ("Почта", "fa-envelope"), ("Календарь", "fa-calendar-check"), ("Трекер задач", "fa-square-check")], \
+        "встречи, письма, Zoom, задачи «сделано»"
     assert "hh.ru" not in re.sub(r"/\*.*?\*/", " ", html, flags=re.S), "площадок вроде hh.ru нет — только рабочие системы"
-    # система — цилиндр базы данных (корпус и крышка), внутри — значок системы, под ним — подпись
-    assert ("""var DB_SVG = '<svg viewBox="0 0 40 48" aria-hidden="true" focusable="false"><path d="M2 7 V41 A18 6 0 0 0 38 41 V7"/>' +\n"""
-            """    '<path class="tp" d="M2 7 A18 6 0 0 1 38 7 A18 6 0 0 1 2 7 Z"/></svg>';""") in js
-    assert """h += '<div class="dpx-sy' + c + '" style="left:' + fx(x - dw / 2) + 'px;top:' + fx(yc - dh / 2) + 'px;--dw:' + dw + 'px;--dh:' + dh + 'px">' + DB_SVG +""" in js
+    # цилиндр: серый слой и тот же цилиндр фиолетово-оранжевым поверх (проявляется «в работе»); градиенты — один раз на экране
+    assert """var DB_PATHS = '<path d="M2 7 V41 A18 6 0 0 0 38 41 V7"/><path class="tp" d="M2 7 A18 6 0 0 1 38 7 A18 6 0 0 1 2 7 Z"/>',""" in js
+    assert """DB_SVG = '<svg viewBox="0 0 40 48" aria-hidden="true" focusable="false"><g class="g0">' + DB_PATHS + '</g><g class="g1">' + DB_PATHS + '</g></svg>';""" in js
+    assert dep.count('<linearGradient id="pbx-po" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="48"><stop offset="0" stop-color="#a071ff"/>'
+                     '<stop offset="1" stop-color="#ff8a33"/></linearGradient>') == 1
+    assert ('<linearGradient id="pbx-pf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="48"><stop offset="0" stop-color="#8854F3" stop-opacity="0.24"/>'
+            '<stop offset="1" stop-color="#F97316" stop-opacity="0.24"/></linearGradient>') in dep
+    assert html.count('id="pbx-po"') == 1 and html.count('id="pbx-pf"') == 1
+    assert ".dpx-sy .g0 path { fill: #0b0b10; stroke: rgba(255,255,255,0.32); }" in css
+    assert ".dpx-sy .g1 { opacity: 0; transition: opacity 0.8s ease; }" in css and ".dpx-sy .g1 path { fill: url(#pbx-pf); stroke: url(#pbx-po); }" in css
+    assert ".dpx-sy.ok .g1 { opacity: 1; }" in css and ".dpx-sy.ok > i, .dpx-sy.ok .nm { color: #fff; }" in css
+    # подпись — справа от цилиндра, не шире --lw
+    assert ".dpx-sy .nm { position: absolute; left: calc(100% + var(--lg)); top: 50%; transform: translateY(-50%); width: max-content; max-width: var(--lw);" in css
+    assert ("""h += '<div class="dpx-sy' + (on ? ' on ok' : '') + '" style="left:' + fx(p.x - dw / 2) + 'px;top:' + fx(p.y - dh / 2) + 'px;--dw:' + dw + 'px;--dh:' + dh + 'px">' + DB_SVG +""") in js
     assert """'<i class="' + faI(y[0]) + '"></i><span class="nm">' + pbxEsc(y[lg]) + '</span></div>';""" in js
-    assert ".dpx-sy { --c: rgba(255,255,255,0.32); --ci: #a0a8b8; position: absolute; z-index: 1; width: var(--dw); height: var(--dh);" in css
-    assert ".dpx-sy svg path { fill: #0b0b10; stroke: var(--c); stroke-width: 1.5; vector-effect: non-scaling-stroke;" in css
-    assert ".dpx-sy > i { position: absolute; left: 50%; top: 59%; transform: translate(-50%, -50%); font-size: calc(var(--dh) * 0.32);" in css
-    assert ".dpx-sy .nm { position: absolute; left: 50%; top: calc(100% + 0.42rem); transform: translateX(-50%);" in css
-    assert ".dpx-sy.ok { --c: rgba(255,255,255,0.7); --ci: #fff; }" in css and ".dpx-sy.ok .nm { color: #fff; }" in css
-    # связь — серый пунктир: дорастает от кольца до системы и бежит; дорос — система загорается и вздрагивает
-    assert (".dpx-ln path { fill: none; stroke: rgba(160,168,184,0.75); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 3 5; "
-            "opacity: 0; transition: opacity 0.2s ease; }") in css
+    # связь — пунктир с градиентом вдоль линии: фиолетовый у ИИ-сотрудника, оранжевый у системы; бежит от начала к концу — к системе
+    assert "df += pbxGrad(pf + q, a, b, '#a071ff', '#ff8a33');" in js
+    assert """ln += '<path' + (on ? ' class="on" style="animation-delay:' + pbxDl(800) + 'ms"' : '') + ' stroke="url(#' + pf + q + ')" data-l="' +""" in js
+    assert ("'<linearGradient id=\"' + id + '\" gradientUnits=\"userSpaceOnUse\" x1=\"' + fx(a[0]) + '\" y1=\"' + fx(a[1]) + '\" x2=\"' + fx(b[0]) + "
+            "'\" y2=\"' + fx(b[1]) + '\">' +") in js
+    assert (".dpx-ln path { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 3 5; opacity: 0; transition: opacity 0.3s ease; }") in css
     assert ".dpx-ln path.on { opacity: 1; animation: dpxFlow 0.8s linear infinite; }" in css and "@keyframes dpxFlow { to { stroke-dashoffset: -8; } }" in css
+    # у каждой сцены — свои id градиентов (Установка — dpg, её итог в начале «Сопровождения» — spo, связи показателей — spg)
+    assert "dpSys(d, g, S.W, S.H, false, 'dpg')" in js and "dpSys(d, g, W, H, true, 'spo')" in js and "df += pbxGrad('spg' + j, a, e, '#ff8a33', '#a071ff');" in js
+    # путь — по очереди сверху вниз: пунктир дорос — система «в работе», мягкий вдох, конфетти артефактов; потом — по одному в цикле
     assert "function dpGrow(p, dur) {" in js and "pbxTween(0.02, 1, dur, function (k) { p.setAttribute('d', d(k)); });" in js
-    assert "pbxLater(function () { dpGrow(tr[q], 520); }, t);" in js and "pbxLater(function () { y.classList.add('ok'); pbxPulse(y); }, t + 560);" in js
-    # ИИ-сотрудник уже собран: кольцо — цвета его карточек, внутри прозрачно; заливок и градиентной обводки систем нет
-    assert "agAll(pq('.dpx-ag'), L.t.map(function (o) { return o[1]; }));" in js
-    assert "agHTML(L, 'dpx-ag full' + (k ? ' on' : ''), '100%')" in js
-    assert "linearGradient" not in js, "в сценах — без градиентных обводок"
-    for gone in ("pbxFill", "#dpk", ".pbx-rn", "var DPS", "var DPF", "DPB", "dpS2", "dpx-tab", "dpxRun", ".dpx.live"):
+    assert "p.setAttribute('d', d(0.02)); p.classList.add('on'); pbxPh(p, 800);" in js
+    assert "pbxLater(function () { dpGrow(tr[q], 560); }, t);" in js
+    assert ("pbxLater(function () { y.classList.add('ok'); pbxPulse(y); pqa('.dpx-b[data-q=\"' + q + '\"]').forEach(function (a) { a.classList.add('bu'); }); }, "
+            "t + 560);") in js
+    assert "pbxLater(function () { pqa('.dpx-l[data-q=\"' + q + '\"]').forEach(dpLoop); }, t + 1900);" in js
+    assert "[[-0.25, -1.05, -16], [0.5, -1.3, 10], [1.15, -0.9, 22]].forEach(function (c, j) {" in js
+    assert "var o = (q * 1300 + j * 2800) % 5600;" in js and "function dpLoop(a) { a.classList.add('lp'); pbxPh(a, 5600, +a.getAttribute('data-o')); }" in js
+    assert ".dpx-ar { position: absolute; z-index: 3; font-size: var(--af); line-height: 1; color: #b08cff; opacity: 0;" in css and ".dpx-ar.o { color: #ff9d5c; }" in css
+    assert ".dpx-ar.bu { animation: dpxBu 1.5s cubic-bezier(0.22,1,0.36,1) both; }" in css and ".dpx-ar.lp { animation: dpxLp 5.6s ease-out infinite; }" in css
+    # ИИ-сотрудник — слева, уже собран; с «Плейбука» — из центра плавным переездом (translate), карточки и энергия гаснут
+    assert "S.st.innerHTML = en + dpSys(d, g, S.W, S.H, false, 'dpg') + tb + agHTML(L, 'dpx-ag' + (k ? ' on' : ''), '100%', st);\n    agAll(pq('.dpx-ag'));" in js
+    assert "st += ';translate:' + fx(S.W / 2 - g.ax) + 'px ' + fx(S.H / 2 - g.ay) + 'px';" in js
+    assert "pbxLater(function () { pqa('.dpx-tb, .dpx-en .pbx-en').forEach(function (e) { e.classList.add('out'); }); }, 250);" in js
+    assert "pbxLater(function () { ag.style.translate = '0px 0px'; }, 450);" in js
+    assert "pbxLater(function () { y.classList.add('on'); }, 1050 + q * 110);" in js
+    # энергия «Плейбука» в начале «Установки» — с той же фазы (общие часы)
+    assert "en += '<path class=\"pbx-en ' + o[1] + ' on\" style=\"animation-delay:' + ed + 'ms\"" in js
+    for gone in ("pbxFill", "#dpk", ".pbx-rn", "var DPS", "var DPF", "DPB", "dpS2", "dpx-tab", "dpxRun", ".dpx.live", "PBXC", "pbxGl", "agRefill", "spx-f"):
         assert gone not in html, gone
     assert "    dp: { build: dpBuild, steps: [dpS0, dpS1], k: [dpK, dpS1], end: dpEnd },\n" in js
-    # «Поддержка»
+    # «Сопровождение»
     assert '<p class="kicker st"><span data-i18n="su.k">Сопровождение</span></p>' in sup and "'su.k': 'Ongoing support'" in html
     assert ('<h2 class="h2 st" data-i18n="su.h"><span class="l"><span class="pv">ИИ-сотрудники</span> учатся</span><span class="l">на '
             '<span class="go">ваших данных</span></span></h2>') in sup
@@ -1451,34 +1567,34 @@ def test_deploy_and_support_scenes():
     assert 'data-i18n="su.p"' not in html and "'su.p'" not in html, "подзаголовка нет (FR-SITE216)"
     assert "Agents learn" not in html and "Агенты учатся" not in html
     m = re.search(r"  var SPX = (\{.*?\});\n", js, re.S)
-    assert m, "показатели и файлы «Поддержки»"
-    assert _js_value(m.group(1)) == {
-        "ru": {"m": ["Скорость", "Качество", "Стоимость"],
-               "d": [["Ваши примеры", "fa-file-lines", "s"], ["Новые случаи", "fa-file-circle-plus", "s"], ["Правки команды", "fa-file-pen", "h"]],
-               "y": "да", "n": "нет"},
-        "en": {"m": ["Speed", "Quality", "Cost"],
-               "d": [["Your examples", "fa-file-lines", "s"], ["New cases", "fa-file-circle-plus", "s"], ["Team edits", "fa-file-pen", "h"]],
-               "y": "yes", "n": "no"}}
+    assert m, "показатели «Поддержки»"
+    assert _js_value(m.group(1)) == {"ru": {"m": ["Скорость", "Качество", "Стоимость"], "y": "да", "n": "нет"},
+                                     "en": {"m": ["Speed", "Quality", "Cost"], "y": "yes", "n": "no"}}
     for gone in ("Рекомендации от Andre AI", "Recommendations from Andre AI", "spx-rc", "spx-cap", "spx-t ", ".spx-t", "L.r.forEach"):
         assert gone not in html, gone
-    # файлы — значок файла и белая подпись, без рамки; над ИИ-сотрудником по очереди, падают в него
-    f = css[css.index("  .spx-f {"):]
-    f = f[:f.index("}") + 1]
-    assert "border" not in f and "background" not in f, "файл — без рамки и подложки"
-    assert ".spx-f > i { font-size: 30px; line-height: 1; color: #a0a8b8; }" in css and ".spx-f.h > i { color: #ff8a33; }" in css
-    assert ".spx-f > b { font: 600 12px/1.2 var(--fd); color: #fff; white-space: nowrap; }" in css
-    assert ("f.animate([{ transform: 'translate(-50%, -50%)', opacity: 1 }, { transform: 'translate(-50%, -50%) translateY(' + fx(dy * 0.85) + "
-            "'px) scale(0.35)', opacity: 0 }],") in js
-    # дообучение (ваши примеры, правки команды): кольцо наполняется заново, версия растёт; новые случаи — без дообучения
-    assert "var learn = r !== 1;" in js
-    assert "pbxLater(function () { pbxPulse(ag); if (learn) { $('.pc', ag).textContent = 'v1.' + (++ver); agRefill(ag); } }, t + 1700);" in js
-    assert "function agRefill(ag) { pbxTween(0, 4, 900, function (f) { for (var q = 0; q < 4; q++) agQ(ag, q, f - q); }); }" in js
+    # ИИ-сотрудник — на том же месте; показатели — справа; от строки к кольцу — пунктир, бежит к ИИ-сотруднику
+    assert "agHTML(L, 'spx-ag' + (k ? ' on' : ''), k ? '100%' : 'v1.0', 'left:' + fx(g.ax) + 'px;top:' + fx(g.ay) + 'px')" in js
+    assert "'<div class=\"spx-m\" style=\"left:' + g.mx + 'px;width:' + g.mw + 'px\">' +" in js
+    assert ".spx-r { position: absolute; left: 0; right: 0; top: calc(var(--y) - var(--vh) / 2);" in css
+    assert "pqa('.spx-ln path').forEach(function (p, k) { pbxLater(function () { dpGrow(p, 650); }, t0 + 280 + k * 160); });" in js
+    # артефакты задач — значки систем функции: три волны (сделал он — фиолетовые, новые случаи — серые, правки команды — оранжевые)
+    assert "['', 's', 'h'].forEach(function (c, w) { ar += '<i class=\"spx-a spx-w ' + faI(d.y[(j + w) % n][3]) + (c ? ' ' + c : '') + '\" data-w=\"' + w + '\" style=\"' + ps + '\"></i>'; });" in js
+    assert ".spx-a.s { color: #a0a8b8; } .spx-a.h { color: #ff8a33; }" in css
+    assert "pqa('.spx-w[data-w=\"' + w + '\"]').forEach(function (a, j) { pbxLater(function () { spFly(a, 1300); }, at + j * 170); });" in js
+    # вошли — вдох, показатели меняются; на своих задачах и правках команды — дообучение: оранжевое обходит кольцо, версия растёт
+    assert "pbxLater(function () { pbxPulse(ag); if (w !== 1) { agPc(ag, 'v1.' + (++ver)); agSpin(ag); } spGrow(w + 1, V); }, at + 1300 + 170);" in js
+    assert "pbxTween(h0, h0 + 360, 1600, function (v) { ag.style.setProperty('--ho', (v % 360).toFixed(1) + 'deg'); });" in js
+    assert "function agPc(ag, txt) { var pc = $('.pc', ag); pc.style.opacity = '0'; pbxLater(function () { pc.textContent = txt; pc.style.opacity = ''; }, 320); }" in js
+    assert "pbxLater(function () { pqa('.spx-l').forEach(spLoop); }, t - 900);" in js and "function spLoop(a) { a.classList.add('lp'); pbxPh(a, 6000, +a.getAttribute('data-o')); }" in js
     assert "ag.classList.add('on'); $('.pc', ag).textContent = 'v1.2';" in js, "итог — версия v1.2"
+    # с «Установки»: системы, связи и артефакты гаснут разом (обёртка), под именем — версия
+    assert "pbxLater(function () { pq('.spx-old').classList.add('out'); }, 250);" in js and "pbxLater(function () { agPc(ag, 'v1.0'); }, 450);" in js
+    assert ".spx-old { position: absolute; inset: 0; transition: opacity 0.5s ease; }" in css and ".spx-old.out { opacity: 0; }" in css
     # три полоски справа: длиннее — фиолетовым, короче — оранжевым
     assert ".spx-r .bar i { position: absolute; inset: 0; transform-origin: 0 50%; background: #8854F3;" in css and ".spx-r.dn .bar i { background: #F97316; }" in css
     assert "row.classList.toggle('dn', !up);" in js
-    assert "    sp: { build: spBuild, steps: [spS0], k: [spK, spS0], end: spEnd }\n" in js
-    # показатели: ваши примеры — лучше, новые случаи — хуже, правки команды — выше всего; у стоимости знак по смыслу (дешевле — «−»)
+    assert "    sp: { build: spBuild, steps: [spS0, spS1], k: [spK, spS1], end: spEnd }\n" in js
+    # показатели: свои задачи — лучше, новые случаи — хуже, правки команды — выше всего; у стоимости знак по смыслу (дешевле — «−»)
     assert "var s = 1.6 + (i % 3) * 0.2, q = 70 + (i % 5) * 3, c = 30 + (i % 4) * 3;" in js
     assert "return [[s, s + 0.7, s + 0.2, s + 1.3], [q, q + 8, q - 2, q + 14], [c, c + 12, c + 4, c + 20]];" in js
     for i in range(len(data)):
@@ -1489,12 +1605,15 @@ def test_deploy_and_support_scenes():
         assert V[0][3] <= 4 and V[1][3] <= 100 and V[2][3] < 100, (i, V)
     assert "function spFmt(k, v) { return k === 0 ? '×' + v.toFixed(1).replace('.', state.lang === 'ru' ? ',' : '.') : (k === 2 ? '−' : '') + Math.round(v) + '%'; }" in js
     assert "return (k === 2 ? (up ? '−' : '+') : (up ? '+' : '−')) + n;" in js
-    # без свечений; при reduced motion — без переходов и анимаций
+    # без свечений и без отскоков; при reduced motion — без переходов и анимаций, артефактов нет
     for bad in ("box-shadow", "blur("):
         assert bad not in css, bad
-    assert ("@media (prefers-reduced-motion: reduce) {\n    .pbx-say, .pbx-nd, .pbx-e, .pbx-eh, .pbx-el, .pbx-ag, .pbx-en, .dpx-sy, .dpx-sy .nm, "
-            ".dpx-sy > i, .dpx-sy svg path, .dpx-ln path, .pbx-txt mark, .pbx-pick button, .spx-f, .spx-r, .spx-r .d, .spx-r .bar i "
-            "{ transition: none !important; }\n    .pbx-wave i, .pbx-cur, .pbx-en.on, .dpx-ln path.on, .gl { animation: none !important; }") in css
+    for cb in re.findall(r"cubic-bezier\(([^)]*)\)", css + js):
+        y1, y2 = (float(x) for x in cb.split(",")[1::2])
+        assert 0 <= y1 <= 1 and 0 <= y2 <= 1, ("без отскока", cb)
+    assert ("@media (prefers-reduced-motion: reduce) {\n    .pbx-say, .pbx-nd, .pbx-e, .pbx-eh, .pbx-el, .pbx-ag, .pbx-ag .pc, .pbx-en, .dpx-sy, .dpx-sy .nm, "
+            ".dpx-sy > i, .dpx-sy .g1, .dpx-ln path, .pbx-txt mark, .pbx-pick button, .spx-r, .spx-r .d, .spx-r .bar i, .spx-old { transition: none !important; }\n"
+            "    .pbx-wave i, .pbx-cur, .pbx-en.on, .dpx-ln path.on { animation: none !important; }\n    .dpx-ar, .spx-a { display: none !important; }") in css
     # подписи сцен (aria) на двух языках
     for k in ("scmap", "scpb", "scdp", "scsp"):
         assert html.count("%s: '" % k) == 2 and 'data-i18n-aria="%s"' % k in html, k
@@ -1509,8 +1628,16 @@ def test_cta_under_the_content_and_left_column_in_place():
     каждом экране по центру». На телефоне кнопка экрана — под его контентом, группа «текст + рисунок + кнопка» по середине, экран не
     прокручивается, кружок не прячется. На компьютере левая колонка стоит, где стояла; рисунок — по центру правой части экрана (между
     правым краем текста и краем экрана), сцена 28…40rem; заходит на кружок — поднимается рисунок, колонка стоит. Подзаголовков над
-    рисунками нет (FR-SITE216). Стили кнопки — только у главной; у кейсов кнопки нет."""
+    рисунками нет (FR-SITE216). Стили кнопки — только у главной; у кейсов кнопки нет. Ред. 05.12, вечер (FR-SITE226; владелец: «проверь,
+    чтобы кнопка «Начать ИИ-трансформацию» не дергалась, чтобы вот между переходами было все очень плавно»): у кнопок переходы — только
+    цвета, тени и сдвига при наведении; с transition: all кнопка тянула унаследованную смену видимости экрана и на соседних экранах пути,
+    где экраны меняются в один кадр, 1–2 кадра была скрыта — мигала. В браузере (390×844 и 1440×900, покадрово, все переходы вниз и
+    вверх): на соседних экранах пути кнопка не двигается и не пропадает ни на кадр, на остальных — едет плавно, без скачков в конце."""
     html = _html()
+    btn = html[html.index("  .btn { display: inline-flex;"):]
+    btn = btn[:btn.index("}")]
+    assert "transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;" in btn
+    assert "transition: all" not in re.sub(r"/\*.*?\*/", " ", html, flags=re.S), "переходы всего подряд тянут и видимость — кнопка мигает"
     pcss = html[html.index("/* page:css:start */"):html.index("/* page:css:end */")]
     for r in ("#cv .cta-v { display: none; }", "#cv .cta-s { display: none; }", "#cv #hero .cta-s, #cv #start .cta-s { display: inline-flex; }",
               "#cv .cta-v { display: flex; justify-content: center; margin: clamp(1.1rem, 3cqh, 1.6rem) 0 0; }",
@@ -1580,8 +1707,8 @@ def test_phone_faq_has_air_and_the_button_in_the_bubble_row():
     (кольцо — на RINGP px шире кружка); по центру колонки, если кружок её не задевает (планшет), иначе от левого края колонки; не хватает
     места — кнопка плотнее ровно настолько, насколько нужно (--ck, ширина проверяется замером); не помещается и так — над кружком, по
     центру. Поля строк — до 0,85rem, список не ниже верха кружка; раскрытый ответ не доходит до кнопки — строки плотнее, плавно, не
-    плотнее 4 px; экран не листается, заголовок стоит. Ширина кнопки меряется без перехода (у .btn — transition: all) и после загрузки
-    шрифта. На экранах с рисунком (диагностика, путь, кейсы) — как было: кнопка по центру сразу под контентом, сцены не растягиваются.
+    плотнее 4 px; экран не листается, заголовок стоит. Ширина кнопки меряется сразу (у .btn переходы только цвета, тени и сдвига —
+    FR-SITE226) и после загрузки шрифта. На экранах с рисунком (диагностика, путь, кейсы) — как было: кнопка по центру сразу под контентом, сцены не растягиваются.
     Компьютер — без изменений. В браузере: 360×640, 375×667, 390×844, 412×915, 768×1024, RU и EN — зазор до кольца 8 px, каждый из восьми
     ответов без прокрутки и не доходит до кнопки; все экраны, кроме FAQ, на телефоне и компьютере — геометрия та же, что до правки."""
     html = _html()
@@ -1592,9 +1719,9 @@ def test_phone_faq_has_air_and_the_button_in_the_bubble_row():
               "#cv #faq .qa summary { transition: padding 0.3s ease; }", "#cv #faq .qa-mz .qa summary { transition: none; }"):
         assert r in pcss, r
     assert pcss.index("@container stage (max-width:1023px) {\n    #cv .cta-b {") > 0, "только мобильная версия"
-    # замер без перехода; место — только на главной, на телефоне, у экрана с кружком
-    assert "var a = cv && cv.firstElementChild; if (a) a.style.transition = 'none';" in html
-    assert "if (a) { void a.offsetWidth; a.style.transition = ''; }" in html
+    # замер — сразу: у кнопки размеры без переходов (FR-SITE226); место — только на главной, на телефоне, у экрана с кружком
+    assert "ctaBot0" not in html and "a.style.transition = 'none'" not in html
+    assert "  function ctaBot(sl, cv) {\n    if (!cv) return null;\n    var a = cv.firstElementChild;" in html
     assert ("if (!CTAV || !CV().m || !a || !fr || !inn || !pr || !pr.offsetWidth || !sl || sl.getAttribute('data-head') !== 'bubble' || "
             "!cv.offsetHeight) return null;") in html
     # 8 px от кольца прогресса: кольцо — на RINGP шире кружка, то же число ставит placeAux
@@ -2026,7 +2153,8 @@ def test_titles_are_two_lines_and_ledes_one_line():
     хочешь, должно вмещаться». На каждом экране главной заголовок — ровно две строки (`.l`, без переносов внутри), под ним — не больше
     одной строки (`.one`; у кейсов — строка поиска); на английском — так же. Ред. 05.12 (FR-SITE216; владелец 04.12, ночь: «давай вот эти
     все, короче, уберем штуки»): строка под заголовком осталась только у первого экрана, цен и FAQ — у диагностики, четырёх сцен пути и
-    финала её нет. Не влезает (телефон, длинный перевод, окно 1024…1179) — кегль ровно по колонке (`fitOne`). Невысокое окно мобильной
+    финала её нет. Ред. 05.12 (FR-SITE221; владелец: «там, где и трансформация в одной подписке, там надо убрать вот это по числу
+    сотрудников, помесячно») — у цен строки нет. Не влезает (телефон, длинный перевод, окно 1024…1179) — кегль ровно по колонке (`fitOne`). Невысокое окно мобильной
     версии: радар диагностики ниже — кнопка не уходит за край (920×700)."""
     html = _html()
     deck = html[html.index('<main class="deck" id="deck">'):html.index('</main>')]
@@ -2047,7 +2175,7 @@ def test_titles_are_two_lines_and_ledes_one_line():
         ones = re.findall(r'<p class="(?:lede|hero-sub) one[^"]*" data-i18n="([\w.]+)">([^<]+)</p>', sec)
         if sid == "cases":
             assert not ones and '<form class="cs-q" id="cs-q" role="search" novalidate>' in sec, "у кейсов под заголовком — строка поиска"
-        elif sid in ("hero", "pricing", "faq"):
+        elif sid in ("hero", "faq"):
             assert len(ones) == 1, ("под заголовком — одна строка", sid, ones)
             assert ("'%s': '" % ones[0][0]) in en, (sid, ones[0][0])
         else:
