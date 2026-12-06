@@ -1654,7 +1654,7 @@ def test_deploy_and_support_scenes():
     assert '<p class="kicker st"><span data-i18n="dp.k">Внедрение ИИ-сотрудников</span></p>' in dep and "'dp.k': 'AI employee deployment'" in html
     assert 'data-i18n="nav.deploy">Внедрение<' in html and "'nav.deploy': 'Deployment'" in html, "в меню — по-прежнему «Внедрение»"
     assert ('<h2 class="h2 st" data-i18n="dp.h"><span class="l">Подключите <span class="pv nw">ИИ-сотрудников</span></span><span class="l">к '
-            '<span class="go">вашим системам</span></span></h2>') in dep
+            'вашим <span class="go">системам</span></span></h2>') in dep, "«вашим» белым, «системам» оранжевым (FR-SITE256)"
     assert """'dp.h': '<span class="l">Connect <span class="pv nw">AI Employees</span></span><span class="l">to <span class="go">your systems</span></span>'""" in html
     for gone in ('data-i18n="dp.p"', "'dp.p'", "dpx-pf", "'dp.pf'", "Платформы:", "Platforms:"):
         assert gone not in html, ("подзаголовка и платформ нет", gone)
@@ -1728,7 +1728,7 @@ def test_deploy_and_support_scenes():
     # «Сопровождение»
     assert '<p class="kicker st"><span data-i18n="su.k">Поддержка после запуска</span></p>' in sup and "'su.k': 'Support after launch'" in html
     assert ('<h2 class="h2 st" data-i18n="su.h"><span class="l"><span class="pv">ИИ-сотрудники</span> учатся</span><span class="l">на '
-            '<span class="go">ваших данных</span></span></h2>') in sup
+            'ваших <span class="go">данных</span></span></h2>') in sup, "«ваших» белым, «данных» оранжевым (FR-SITE256)"
     assert """'su.h': '<span class="l"><span class="pv">AI Employees</span> learn</span><span class="l">from <span class="go">your data</span></span>'""" in html
     assert 'data-i18n="su.p"' not in html and "'su.p'" not in html, "подзаголовка нет (FR-SITE216)"
     assert "Agents learn" not in html and "Агенты учатся" not in html
