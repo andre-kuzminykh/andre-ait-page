@@ -12,7 +12,7 @@
     услуги, отрасли и языки с подписями на обоих языках, даты, отзывы);
   * вписывает в partners/index.html компактную копию JSON
     (<script type="application/json" id="partners-data">);
-  * ставит в адреса partners.css и partners.js метку версии ?v=<sha1[:8]>
+  * ставит в адреса partners.css, partners.js и mail.js метку версии ?v=<sha1[:8]>
     содержимого — после правки посетитель не получит старый файл из кеша.
 
     python3 tools/build_partners.py           # проверить и собрать
@@ -36,6 +36,9 @@ INDEX = os.path.join(DIR, "index.html")
 DATA = os.path.join(DIR, "partners.json")
 CSS = os.path.join(DIR, "partners.css")
 JS = os.path.join(DIR, "partners.js")
+# FR-SITE155 (ред. 06.12): конверт «Написать» — свой файл рядом; метку версии ему ставим так же, как CSS и JS,
+# иначе после правки письма браузер до 10 минут держит прежний скрипт (GitHub Pages кеширует файлы)
+MAIL = os.path.join(DIR, "mail.js")
 
 SERVICES = ("review", "bootcamp", "neuronium")
 CERTIFIED = "andre-ai-certified"
@@ -46,7 +49,7 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # цифры, «_» и «-», первый — буква или цифра). По нему «Пригласить клиента» собирает ссылку andre.technology/?promo=…&partner=…
 PROMO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{3,31}$")
 INLINE_RE = re.compile(r'(<script type="application/json" id="partners-data">)(.*?)(</script>)', re.S)
-VER_RE = re.compile(r'(partners\.(?:css|js))\?v=[0-9a-f]{8}')
+VER_RE = re.compile(r'(partners\.(?:css|js)|mail\.js)\?v=[0-9a-f]{8}')
 
 
 def _read(path):
@@ -188,7 +191,7 @@ def render_index(html, partners):
     if not INLINE_RE.search(html):
         raise ValueError("partners/index.html: нет <script type=\"application/json\" id=\"partners-data\">")
     html = INLINE_RE.sub(lambda m: m.group(1) + inline_json(partners) + m.group(3), html, count=1)
-    vers = {"partners.css": version(CSS), "partners.js": version(JS)}
+    vers = {"partners.css": version(CSS), "partners.js": version(JS), "mail.js": version(MAIL)}
     return VER_RE.sub(lambda m: "%s?v=%s" % (m.group(1), vers[m.group(1)]), html)
 
 
@@ -259,7 +262,7 @@ def main():
     a = ap.parse_args()
     changed = build(check=a.check)
     if a.check:
-        print("PARTNERS BUILD OK — страница собрана из текущих partners.json, partners.css, partners.js")
+        print("PARTNERS BUILD OK — страница собрана из текущих partners.json, partners.css, partners.js, mail.js")
         return
     print("partners/index.html " + ("обновлён" if changed else "уже актуален"))
     if a.og:
