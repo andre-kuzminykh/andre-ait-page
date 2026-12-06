@@ -1027,15 +1027,17 @@
   html.pk-col .pbx-pick button { flex-direction: column; gap: 0.3rem; height: 38px; padding: 0 0.2rem; font-size: var(--pkf, 9.5px); letter-spacing: 0.04em; }
   html.pk-col .pbx-pick button > i { font-size: 12px; }
   /* Интервью (FR-SITE194): фиолетовая волна голоса и рассказ печатной машинкой; слова-действия выделяются цветом того, кто их делает:
-     оранжевым — человек, серым — система; остальной текст гаснет */
+     оранжевым — человек, серым — система; остальной текст гаснет. Волна и рассказ — по центру сцены, как вкладки над ней и подпись под
+     ней (FR-SITE266; владелец 06.12: «там где аудиоволна сделай по середине а не слева выравнивание»); слова к карточкам летят от
+     своего места на экране (pbxFly меряет его), выравнивание им не мешает */
   .pbx-say { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
   .pbx-say.out { opacity: 0; transform: translateY(-10px); }
-  .pbx-wave { display: flex; align-items: center; gap: 4px; height: 30px; }
+  .pbx-wave { display: flex; align-items: center; justify-content: center; gap: 4px; height: 30px; }
   .pbx-wave i { flex: 0 0 3px; height: 100%; border-radius: 2px; background: #8854F3; transform: scaleY(0.12); animation: pbxBar 1.1s ease-in-out infinite;
     animation-delay: calc(var(--k) * -0.08s); }
   @keyframes pbxBar { 0%, 100% { transform: scaleY(0.12); } 50% { transform: scaleY(var(--h, 0.8)); } }
   .pbx.heard .pbx-wave i { animation: none; transform: scaleY(0.08); opacity: 0.45; transition: transform 0.5s ease, opacity 0.5s ease; }
-  .pbx-txt { margin: 0; font-size: 17px; line-height: 1.6; font-weight: 500; color: #fff; transition: color 0.5s ease; }
+  .pbx-txt { margin: 0; font-size: 17px; line-height: 1.6; font-weight: 500; color: #fff; text-align: center; transition: color 0.5s ease; }
   .pbx.heard .pbx-txt { color: rgba(255,255,255,0.34); }
   .pbx-txt mark { --mc: #F97316; --mt: #ff9d5c; color: inherit; background: linear-gradient(var(--mc), var(--mc)) no-repeat 0 100% / 0 2px;
     transition: background-size 0.4s cubic-bezier(0.22,1,0.36,1), color 0.35s ease, opacity 0.25s ease; }
@@ -1389,7 +1391,7 @@
     <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="lang-v">RU</span><i class="fa-solid fa-chevron-down"></i></button><div class="lang-m" id="lang-m" hidden><button type="button" data-lang="en" onclick="location.href='/ai-strategy/'+location.hash">EN</button><button type="button" data-lang="ru" onclick="location.href='/ai-strategy/ru/'+location.hash">RU</button></div></div>
     <!-- владелец 01.12: «на мобиле сначала меню, а потом кнопка бесплатной оценки» -->
     <button class="burger" type="button" id="burger" aria-label="Меню" data-i18n-aria="menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-    <a class="btn cta" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="cta.diag"><span class="pv">ИИ-диагностика</span></span><i class="fa-solid fa-arrow-right cta-long"></i></a>
+    <a class="btn cta" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="cta.diag"><span class="pv">ИИ-трансформация</span></span><i class="fa-solid fa-arrow-right cta-long"></i></a>
   </div>
 </header>
 
@@ -1610,7 +1612,7 @@
           <div class="t-pr"><div class="pr-row" id="pb-row"><span class="cur">$</span><span class="num" id="pb-num"></span><span class="pb-sub"><span class="per" id="pb-per"></span></span></div><p class="pb-sk" id="pb-sk">100 ИИ-навыков</p></div>
           <div class="emp">
             <label class="sz-l" for="emp-in" data-i18n="s8.step1">Сотрудников</label>
-            <input class="rng" id="emp-n" type="range" min="0" max="1000" step="1" value="292" aria-label="Сотрудников" data-i18n-aria="emp">
+            <input class="rng" id="emp-n" type="range" min="0" max="1000" step="1" value="291" aria-label="Сотрудников" data-i18n-aria="emp">
             <input class="emp-in" id="emp-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" value="5" autocomplete="off" aria-label="Сотрудников, числом" data-i18n-aria="empn">
           </div>
           <ul class="pb-inc">
@@ -1765,24 +1767,26 @@
      на сайте — «только прайс»). Ред. 04.12, вечер (FR-SITE198): продаём ИИ-трансформацию целиком («в прайсе не AI Playbook, а AI
      Transformation») — ежемесячная подписка по числу сотрудников («это ежемесячная подписка»). Ред. 04.12, ночь (FR-SITE214; владелец:
      «Ценники я тебе сейчас вышлю. Правильные»; «скидок нет»): 1 — $19; 2–3 — $49; 4–10 — $99; 11–30 — $249; 31–48 — $390; 49–98 — $790;
-     99–148 — $1 190; 149–198 — $1 590; 199–248 — $1 990 в месяц; 249+ — по запросу. Бесплатного первого процесса больше нет («в конце
+     99–148 — $1 190; 149–198 — $1 590; 199–248 — $1 990 в месяц; 249+ — по запросу (ред. 06.12 — FR-SITE265: 199–250 — $1 990, 251+ — по
+     запросу; владелец: «до $1 990 за 250… включительно 250»). Бесплатного первого процесса больше нет («в конце
      бесплатная диагностика и первый процесс можешь убрать») — бесплатна только ИИ-зрелость; ползунок — от одного сотрудника. ИИ-навыков —
      по десять на сотрудника («250 сотрудников. Значит, там 2500 процессов можно сделать… 2500 ИИ-навыков»). Цен Нейрония на сайте нет —
      ни в ценах, ни в FAQ (владелец 02.12, ночь: «цена одна в ценах»): Нейроний — ссылкой в строке «Файлы для внедрения». Консультантов
      на сайте нет (владелец 02.12: «убери всё, что касается консультантов»). Та же сетка — на лендинге ИИ-стратегии (собирается из этого
      файла) */
-  /* от 249 — по запросу (сетка владельца: «249+ — По запросу»): MAXN — первое число без цены, оно же край ползунка («249+»), потолок
-     набранного числа и порог заявки — «Связаться» открывает форму, а не почту (FR-SITE214) */
-  var MAXN = 249, RNG_MAX = 249;
-  var PB_TIERS = [[1, 19], [3, 49], [10, 99], [30, 249], [48, 390], [98, 790], [148, 1190], [198, 1590], [248, 1990]];
-  /* ИИ-трансформация — в месяц по сетке, в долларах; больше 248 — null (по запросу) */
+  /* от 251 — по запросу (FR-SITE265, было «249+ — По запросу», FR-SITE214; владелец 06.12: «до $1 990 за 250… включительно 250»):
+     MAXN — первое число без цены, оно же край ползунка («251+»), потолок набранного числа и порог заявки — «Связаться» открывает форму,
+     а не почту */
+  var MAXN = 251, RNG_MAX = 251;
+  var PB_TIERS = [[1, 19], [3, 49], [10, 99], [30, 249], [48, 390], [98, 790], [148, 1190], [198, 1590], [250, 1990]];
+  /* ИИ-трансформация — в месяц по сетке, в долларах; больше 250 — null (по запросу) */
   function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }
   /* ИИ-навыков — по десять на сотрудника по верхней границе тарифа (владелец 05.12: «навыки привязываем типа к самой высокой точке.
      Например, если у нас стоит 1990 в месяц, значит у нас типа 2500 навыков… у каждого тарифа есть максимальное количество навыков,
-     зависит от самого большого правого числа, сколько там сотрудников»): 4–10 сотрудников — 100, 199–248 — 2 480; от 249 — «2 490+» */
+     зависит от самого большого правого числа, сколько там сотрудников»): 4–10 сотрудников — 100, 199–250 — 2 500; от 251 — «2 510+» */
   function pbSkills(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][0] * 10; return n * 10; }
 
-  /* ползунок: 1…249 по логарифму (1 — 16 — 249 на равных отрезках); набрать можно любое число — от 249 «по запросу» */
+  /* ползунок: 1…251 по логарифму (1 — 16 — 251 на равных отрезках); набрать можно любое число — от 251 «по запросу» */
   function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, Math.max(0, v) / 1000)))); }
   function nToPos(n) { return n >= RNG_MAX ? 1000 : Math.round(Math.log(Math.max(1, n)) / Math.log(RNG_MAX) * 1000); }
   /* разряды: по-русски — неразрывным пробелом («1 490»), по-английски — запятой («1,490») */
@@ -1822,7 +1826,7 @@
 
   var EN = {
     'nav.maturity': 'Assessment', 'nav.mapping': 'Mapping', 'nav.playbook': 'Playbook', 'nav.deploy': 'Deployment', 'nav.support': 'Support', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
-    'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI Consultant', 'speaker.tag': 'Business growth without headcount growth',
+    'cta.diag': '<span class="pv">AI Transformation</span>', 'speaker.role': 'AI Consultant', 'speaker.tag': 'Business growth without headcount growth',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of <span class="go">Your Company</span>',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     'rc0': 'AI is barely used at work', 'rc1': 'AI is used in pockets, with no system', 'rc2': 'AI works in several departments',
@@ -1842,13 +1846,13 @@
     'pb.n': 'AI Transformation', 'pb.lock': 'Secured AI model', 'pb.s1': 'AI maturity assessment — <b class="fr">free</b>', 'pb.s2': 'AI business systematization',
     'pb.s3': 'AI Transformation Playbook', 'pb.s4': 'Files to deploy AI employees',
     'pb.s5': 'Support after launch',
-    's9.h': '<span class="l">From <span class="go">AI maturity</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
+    's9.h': '<span class="l">From <span class="go">AI assessment</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
     'fq.q1': "Where do I start?", 'fa.q1': "With the free AI maturity assessment: 35 questions, about 30 minutes. You see your company’s AI maturity level and the first steps.",
     'fq.q2': "What is AI systematization?", 'fa.q2': "An as-is (AS-IS) map of your processes. This is mapping: you and your colleagues describe out loud how you work, I ask follow-up questions and break the work down into operations — who does them and in which systems.",
-    'fq.q3': "What is in the AI Playbook?", 'fa.q3': "The AI Transformation Playbook is a step-by-step plan: which tasks AI employees take over, which decisions stay with a human (the to-be process, TO-BE) and which AI employees to add. Ready in a few days to two weeks.",
+    'fq.q3': "What is in the AI Playbook?", 'fa.q3': "The AI Transformation Playbook is a step-by-step plan: which tasks AI employees take over, which decisions stay with a human (the to-be process, TO-BE) and which AI employees to add.",
     'fq.q4': "How do I deploy AI employees?", 'fa.q4': "With the files to deploy AI employees from the playbook — they work with Claude, Codex, n8n and Neuronium. AI employees connect to the systems you already use. Need help? My colleagues will connect them.",
     'fq.q5': "What’s in support after launch?", 'fa.q5': "I help your team settle in and show how to train AI employees on your data, so they work faster, better and cheaper.",
-    'fq.q6': "How much does it cost?", 'fa.q6': "The AI maturity assessment is free. AI transformation is a monthly subscription priced by headcount: from $19 for one employee to $1,990 for 248; 249 and more — on request. AI skills: 10 per employee at the plan's upper limit — 2,480 for $1,990.",
+    'fq.q6': "How much does it cost?", 'fa.q6': "The AI maturity assessment is free. AI transformation is a monthly subscription priced by headcount: from $19 for one employee to $1,990 for 250; 251 and more — on request. AI skills: 10 per employee at the plan's upper limit — 2,500 for $1,990.",
     'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, systematize the business, build the AI Transformation Playbook and deploy AI employees. I lead the whole way — from the first interviews to support after launch.",
     'fq.q8': "Is it secure?", 'fa.q8': "Yes. Your AI transformation runs on a secured AI model: company data doesn’t go to public models and stays yours. AI employees get access only to the systems they need and follow the rules you approve.",
     's10.l1': 'Scale <span class="go">your business</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.cta': 'Start <span class="pv">AI transformation</span>',
@@ -2109,7 +2113,9 @@
         краям; у диагностики — края радара). Сцена — во всю эту ширину за вычетом отступа колонок с двух сторон, но не шире 44rem (было
         40rem, FR-SITE247) и не уже 28rem (в узком окне карточки и подписи не обрезаются — тогда она встаёт от отступа у текста);
      3) низ рисунка заходит на кружок справа внизу — рисунок поднимается, но не выше шапки (deskBub; у сцен пути — все четыре одинаково,
-        deskVts; ниже сцену не делаем — её высота и так по содержимому, FR-SITE247).
+        deskVts; ниже сцену не делаем — её высота и так по содержимому, FR-SITE247). Радар диагностики не поднимается (FR-SITE264;
+        владелец 06.12: «сделай анимацию центрирование по середине а то смещено вверх видимо изза круга, пофиг на кружок»): он стоит
+        по середине высоты, на одной линии с текстом, — кружок справа внизу задевает разве что пустой угол его рамки.
      Координаты — по раскладке (offsetTop/offsetLeft от рамки), а не по экрану: соседние слайды сдвинуты анимацией смены */
   function frOff(el, fr) { var x = 0, y = 0; while (el && el !== fr) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x, y: y }; }
   function deskVt(sp, txt, vis, dx) {
@@ -2147,7 +2153,7 @@
      Сцена заходит на кружок справа внизу — она поднимается (deskBub); ниже её не делаем: высота сцены и так по содержимому (FR-SITE247) */
   function deskVts(list) {
     var path = [], rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, dx = null, th = 0;
-    list.forEach(function (a) { if (a[2].querySelector('.sc')) path.push(a); else { deskVt(a[0], a[1], a[2]); deskBub(a[2], a[2].querySelector('.radar') || a[2]); } });
+    list.forEach(function (a) { if (a[2].querySelector('.sc')) path.push(a); else deskVt(a[0], a[1], a[2]); });
     if (!path.length) return;
     path.forEach(function (a) { th = Math.max(th, a[1].offsetHeight); });
     path.forEach(function (a) { a[1].style.minHeight = th + 'px'; });
@@ -2390,13 +2396,14 @@
          вся», «все по центру остальное по середине выровнено», «а просто ниже вот всего контента нижнего»): порядок задаёт CSS, группа
          «текст + рисунок + кнопка» встаёт по середине между шапкой и низом экрана. Кружок справа внизу помещается под группой — она
          встаёт по середине места над ним (лицо видно); не помещается — группа встаёт под шапку, а кружок заходит на её низ (FR-SITE217:
-         кружок не прячется) */
+         кружок не прячется). Диагностика (FR-SITE264; владелец 06.12: «пофиг на кружок — сделай нормально») — по середине между шапкой и
+         низом экрана, кружок не в счёт; ниже, чем пускает кнопку кольцо кружка, группа не встаёт (ниже, nd1) */
       if (sp.classList.contains('vis-top')) {
         /* кнопка по центру под рисунком, кружок её задевает — группа плотнее (FR-SITE232; у четырёх экранов пути — pathFit) */
         if (CTAV && sl && !sl.classList.contains('sc-s')) ctaLift(sl, sp, txt, vis, cv0);
         var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot = function () {
               var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },
-            b0 = bot(), bt0 = bubTop(sl), sh0 = bt0 != null ? Math.floor(Math.max(0, bt0 - b0) / 2) : Math.floor((lim0 - b0) / 2);
+            b0 = bot(), bt0 = sl && sl.id === 'maturity' ? null : bubTop(sl), sh0 = bt0 != null ? Math.floor(Math.max(0, bt0 - b0) / 2) : Math.floor((lim0 - b0) / 2);
         /* лендинг ИИ-стратегии (нижней кнопки нет): на плотном экране телефона кружок — вверху справа под шапкой (html.bub-s, 72 px),
            шаги встают ниже него, если хватает места — как было */
         if (!CTAV && phone && sl && DENSE.test(sl.id) && SH() >= 700)
@@ -2467,13 +2474,17 @@
      красиво вместе с линиями»). Сцена прошла — сразу её итог, и без переходов (.now): карточки, линии, подписи и системы встают на
      новые места разом — раньше карточки ИИ-сотрудника переезжали к своим местам за секунду (переход .mv), сцена «разлеталась». Сцена
      ещё идёт и окно меняет посетитель (событие resize меньше секунды назад, rzAt) — тоже сразу итог: так при каждом шаге перетаскивания
-     рисунок просто перестраивается, а не начинается заново; иначе (шрифт пришёл позже) — сначала, чтобы её увидели целиком */
+     рисунок просто перестраивается, а не начинается заново; иначе (шрифт пришёл позже) — сначала, чтобы её увидели целиком. Края
+     вкладок над сценой (pkEdge, FR-SITE267) — тоже часть размера: шрифт пришёл позже, вкладки стали шире или уже — сцена собирается
+     под новые края (_e — края, под которые она собрана) */
   var rzAt = -1e9;
+  function pkKey(st) { var e = pkEdge(st.offsetWidth); return Math.round(e.l) + ':' + Math.round(e.r); }
   function pbxRefit() {
     if (!PB || PB._w == null) return;
-    var st = PB.querySelector('.pbx-stage'); if (!st || (Math.abs(st.offsetWidth - PB._w) < 1 && Math.abs(st.offsetHeight - PB._h) < 1)) return;
+    var st = PB.querySelector('.pbx-stage');
+    if (!st || (Math.abs(st.offsetWidth - PB._w) < 1 && Math.abs(st.offsetHeight - PB._h) < 1 && PB._e === pkKey(st))) return;
     if (!PB._done && Date.now() - rzAt > 1000) { pbxPlay(pbxI, ''); return; }
-    var sc = PB, S = scOf(); pbxClear(); sc.classList.remove('swap'); sc.classList.add('now'); sc._w = st.offsetWidth; sc._h = st.offsetHeight;
+    var sc = PB, S = scOf(); pbxClear(); sc.classList.remove('swap'); sc.classList.add('now'); sc._w = st.offsetWidth; sc._h = st.offsetHeight; sc._e = pkKey(st);
     S.build(); S.end(); sc._done = true; void sc.offsetWidth;
     requestAnimationFrame(function () { sc.classList.remove('now'); });
   }
@@ -2946,16 +2957,32 @@
     $$('#playbook .pbx-stage, #deploy .pbx-stage, #support .pbx-stage').forEach(function (e) { if (e.offsetWidth) { W = Math.min(W, e.offsetWidth); H = Math.min(H, e.offsetHeight); } });
     return agMid(W, H);
   }
+  /* края вкладок над сценой (FR-SITE267; владелец 06.12 про «Сопровождение»: «не надо так линии и артефакты слева прям ужимать, дай
+     простор если возможно до границ меню сверху»): от левого края значка или слова в первой колонке вкладок до правого края в последней —
+     в координатах сцены (вкладки и сцена — в одной .pbx и во всю её ширину; offsetLeft — по раскладке, без сдвига анимации смены
+     экрана). До этих краёв расходятся карточки «Плейбука», системы «Установки» и артефакты «Сопровождения» — ИИ-сотрудник посередине,
+     связи к нему длиннее. Вкладок нет — края сцены */
+  function pkEdge(W) {
+    var p = PB && pq('.pbx-pick'), st = PB && pq('.pbx-stage'), l = W, r = 0;
+    if (p && st) $$('button', p).forEach(function (b) {
+      for (var i = 0; i < b.children.length; i++) {
+        var c = b.children[i], x = b.offsetLeft + c.offsetLeft - st.offsetLeft; if (!c.offsetWidth) continue;
+        l = Math.min(l, x); r = Math.max(r, x + c.offsetWidth);
+      }
+    });
+    return r > l ? { l: Math.max(0, l), r: Math.min(W, r) } : { l: 0, r: W };
+  }
   function agMid(W, H) {
     var vt = SW() < 1024, R = pbxVar('--tw') / 2, lm = Math.max(8, Math.round(pbxVar('--ln') * 0.4)), rh = Math.round(pbxVar('--rh') * (vt ? 1.3 : 1)),
-        cw = Math.min(pbxVar('--nw'), Math.floor(W / 2 - R - 8 - lm)), sd = [[], []], g = { vt: vt, R: R, ax: W / 2, ay: H / 2, cw: cw, rh: rh, C: [] };
+        cw = Math.min(pbxVar('--nw'), Math.floor(W / 2 - R - 8 - lm)), sd = [[], []], g = { vt: vt, R: R, ax: W / 2, ay: H / 2, cw: cw, rh: rh, C: [], e: pkEdge(W) };
     PBX[pbxI].ru.t.forEach(function (o, q) { sd[o[1] === 'h' ? 0 : 1].push(q); });
     /* шаг столбика: на компьютере под цилиндром системы — подпись, промежуток больше */
     g.sc = Math.min(rh + (vt ? 10 : 24), (H - rh - 4) / Math.max(1, sd[0].length - 1, sd[1].length - 1));
     sd.forEach(function (Q, s) {
-      var k = s ? 1 : -1;
+      /* карточка — внешним краем у края вкладок (FR-SITE267), но не ближе к кольцу, чем зазор lm: места мало (телефон) — как было */
+      var k = s ? 1 : -1, D = s ? g.e.r - g.ax : g.ax - g.e.l;
       Q.forEach(function (q, j) {
-        var y = g.ay + (j - (Q.length - 1) / 2) * g.sc, x = g.ax + k * (R + 6 + lm + cw / 2), ex = x - k * (cw / 2 + 4), vx = ex - g.ax, vy = y - g.ay,
+        var y = g.ay + (j - (Q.length - 1) / 2) * g.sc, x = g.ax + k * Math.max(R + 6 + lm + cw / 2, D - cw / 2), ex = x - k * (cw / 2 + 4), vx = ex - g.ax, vy = y - g.ay,
             l = Math.sqrt(vx * vx + vy * vy) || 1;
         g.C[q] = { x: x, y: y, ex: ex, ey: y, rx: g.ax + vx / l * (R + 5), ry: g.ay + vy / l * (R + 5), sd: k };
       });
@@ -3073,7 +3100,16 @@
   function dpGeo(W, H) {
     var g = agGeo(W, H), dh = Math.round(g.rh * (g.vt ? 0.72 : 0.8)), dw = Math.round(dh * 0.84);
     g.dw = dw; g.dh = dh; g.cr = pbxVar('--cr'); g.af = pbxVar('--af');
-    g.P = g.C.map(function (c) { return { x: c.x, y: c.y - 7 }; });
+    /* столбик систем — у края вкладок (FR-SITE267; владелец 06.12: «не надо так линии… прям ужимать, дай простор… до границ меню»):
+       внешний край самой широкой на своей стороне (цилиндр или подпись под ним) — у края, пунктир от кольца — длиннее. Ширину подписи
+       меряем пробой в сцене (подпись может встать в две строки — max-width); места мало — система на месте карточки, как было */
+    var Y = pbxSys(PBX[pbxI]), lg = state.lang === 'en' ? 2 : 1, hw = [dw / 2, dw / 2], st = PB && pq('.pbx-stage');
+    if (st) {
+      var pr = document.createElement('div'); pr.className = 'dpx-sy'; pr.style.visibility = 'hidden'; pr.innerHTML = '<span class="nm"></span>'; st.appendChild(pr);
+      Y.forEach(function (y, q) { var s = g.C[q].sd < 0 ? 0 : 1; pr.firstChild.textContent = y[lg]; hw[s] = Math.max(hw[s], pr.firstChild.offsetWidth / 2); });
+      st.removeChild(pr);
+    }
+    g.P = g.C.map(function (c) { return { x: c.sd < 0 ? Math.min(c.x, g.e.l + hw[0]) : Math.max(c.x, g.e.r - hw[1]), y: c.y - 7 }; });
     return g;
   }
   /* точка на кольце ИИ-сотрудника по линии к (x, y), с зазором pad */
@@ -3216,12 +3252,17 @@
      горизонтали каждый — так близко к кругу, как можно: от кольца до его рамки (значок и подпись под ним) — --mg, тот же отступ, что у
      показателей справа; короткая подпись — ближе к кругу, длинная — дальше, отступ один. Верхний и нижний стоят ближе к оси круга, чем
      средний, — дугой вокруг него, но серединой не правее левого края кольца: узкий значок («ТЗ») сверху не встаёт над кругом, а
-     остаётся слева (тогда он чуть дальше --mg, на 1–2 px). --x / --y — путь до кольца по прямой к его центру */
+     остаётся слева (тогда он чуть дальше --mg, на 1–2 px). --x / --y — путь до кольца по прямой к его центру.
+     Ред. 06.12, вечер (FR-SITE267; владелец: «не надо так линии и артефакты слева прям ужимать, дай простор если возможно до границ
+     меню сверху»): артефакты — столбиком у левого края вкладок: середины на одной вертикали, самый широкий — краем у края вкладок,
+     и летят к кольцу через всю левую половину. Столбик не помещается левее кольца с отступом --mg (узкая сцена) — дугой у круга, как было */
   function spNear(g) {
-    var D = g.R + g.mg;
-    pqa('.spx-a').forEach(function (a) {
+    var D = g.R + g.mg, as = pqa('.spx-a'), mw = 0;
+    as.forEach(function (a) { mw = Math.max(mw, a.offsetWidth); });
+    var cx = g.e.l + mw / 2, col = cx + mw / 2 <= g.ax - D;
+    as.forEach(function (a) {
       var w = a.offsetWidth, h = a.offsetHeight, y = g.ay + +a.getAttribute('data-q') * g.sc, t = Math.max(0, Math.abs(y - g.ay) - h / 2),
-          x = Math.min(g.ax - w / 2 - Math.sqrt(Math.max(0, D * D - t * t)), g.ax - g.R - 1), e = dpEdge(g, x, y, 2);
+          x = col ? cx : Math.min(g.ax - w / 2 - Math.sqrt(Math.max(0, D * D - t * t)), g.ax - g.R - 1), e = dpEdge(g, x, y, 2);
       a.style.left = fx(x) + 'px'; a.style.top = fx(y) + 'px'; a.style.setProperty('--x', fx(e[0] - x) + 'px'); a.style.setProperty('--y', fx(e[1] - y) + 'px');
     });
   }
@@ -3350,11 +3391,11 @@
     pbxClear(); pbxI = (i + PBX.length) % PBX.length; pbxPick();
     if (!PB) return;
     var S = scOf(), K = from === 'k' && S.k, st = PB.querySelector('.pbx-stage');
-    PB._done = false; PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight;
+    PB._done = false; PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight; PB._e = pkKey(st);
     if (RM) { S.build(); S.end(); PB._done = true; return; }
     if (from != null) { S.build(!!K); scStep(K || S.steps, 0); return; }
     PB.classList.add('swap');
-    pbxLater(function () { PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight; S.build(); scStep(S.steps, 0); }, 450);
+    pbxLater(function () { PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight; PB._e = pkKey(st); S.build(); scStep(S.steps, 0); }, 450);
   }
   /* экран id: ушли со сцены — её таймеры стоят; пришли — та же функция (from — как в pbxPlay) */
   function runScene(id, from) {
@@ -3942,7 +3983,7 @@
   function entryUrl(pkg, n) { return PRODUCT + '?pkg=' + pkg + '&emp=' + Math.min(n, MAXN) + '&period=' + state.period + '&lang=' + state.lang + REF; }
   function diagUrl() { return DIAG + (state.lang === 'ru' ? '?lang=ru' : ''); }
   function partnersUrl() { return PARTNERS + (state.lang === 'ru' ? '?lang=ru' : ''); }
-  /* от 249: заявка; источник называет размер и пакет: «Pricing: 249+ / strategy» */
+  /* от 251: заявка; источник называет размер и пакет: «Pricing: 251+ / strategy» */
   function leadSource(pkg) { var n = curN(); return 'Pricing: ' + (n >= MAXN ? MAXN + '+' : n) + ' / ' + pkg; }
   var calcLang = null;
   function renderCalc() {
@@ -3960,7 +4001,7 @@
     /* крупно: разряды — узким промежутком */
     function big(d) { return thin(money(d, L).slice(1)); }
     /* карточка ИИ-трансформации: цена по сетке (прайс, без скидки) — в месяц (владелец 04.12, вечер: «это ежемесячная подписка»); под
-       ней — ИИ-навыков, по десять на сотрудника по верхней границе тарифа (FR-SITE214, FR-SITE221); больше 248 — «По запросу» и
+       ней — ИИ-навыков, по десять на сотрудника по верхней границе тарифа (FR-SITE214, FR-SITE221); больше 250 — «По запросу» и
        «Связаться» (заявка) */
     var S = more ? null : pbPrice(n);
     var row = $('#pb-row'); row.classList.toggle('req', !S);
@@ -4023,13 +4064,13 @@
     }
   }
   if ($('#emp-n')) {
-    /* цена меняется во время перетаскивания — событие input; число можно набрать: от 249 — «249+» и «По запросу» (FR-SITE214) */
+    /* цена меняется во время перетаскивания — событие input; число можно набрать: от 251 — «251+» и «По запросу» (FR-SITE214, FR-SITE265) */
     $('#emp-n').addEventListener('input', function (e) { state.emp = posToN(+e.target.value); renderCalc(); });
     var empIn = $('#emp-in');
     empIn.addEventListener('input', function () { var v = parseInt(empIn.value.replace(/\D/g, ''), 10); if (v >= 1) { state.emp = Math.min(v, MAXN); renderCalc(); } });
     empIn.addEventListener('blur', function () { renderCalc(); });
     empIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); empIn.blur(); } });
-    /* до 249 — обычный переход в продукт по кнопке пакета; от 249 — прежняя заявка */
+    /* до 250 — обычный переход в продукт по кнопке пакета; от 251 — прежняя заявка */
     $('#pkgs').addEventListener('click', function (e) { var b = e.target.closest('[data-pick]'); if (!b) return; state.pkg = b.getAttribute('data-pick');
       if (curN() < MAXN) return;
       e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); });
