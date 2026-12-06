@@ -1500,7 +1500,8 @@ def test_ai_employee_keeps_one_place_in_the_middle():
             "        cw = Math.min(pbxVar('--nw'), Math.floor(W / 2 - R - 8 - lm)), sd = [[], []], g = { vt: vt, R: R, ax: W / 2, ay: H / 2, cw: cw, rh: rh, C: [] };\n"
             "    PBX[pbxI].ru.t.forEach(function (o, q) { sd[o[1] === 'h' ? 0 : 1].push(q); });\n") in js
     assert ("    g.sc = Math.min(rh + (vt ? 10 : 24), (H - rh - 4) / Math.max(1, sd[0].length - 1, sd[1].length - 1));\n"
-            "    g.lx = g.ax - R - 6 - lm - cw / 2;\n") in js
+            "    sd.forEach(function (Q, s) {\n") in js
+    assert "g.lx" not in js and "g.Q" not in js, "места столбика задач «Сопровождения» больше нет: артефакты — дугой у круга (spNear, FR-SITE262)"
     assert ("        var y = g.ay + (j - (Q.length - 1) / 2) * g.sc, x = g.ax + k * (R + 6 + lm + cw / 2), ex = x - k * (cw / 2 + 4), vx = ex - g.ax, vy = y - g.ay,\n"
             "            l = Math.sqrt(vx * vx + vy * vy) || 1;\n"
             "        g.C[q] = { x: x, y: y, ex: ex, ey: y, rx: g.ax + vx / l * (R + 5), ry: g.ay + vy / l * (R + 5), sd: k };\n      });") in js
@@ -1517,10 +1518,19 @@ def test_ai_employee_keeps_one_place_in_the_middle():
     assert (".dpx-sy .nm { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); width: max-content; max-width: 8.5rem; "
             "text-align: center;\n    font: 600 11.5px/1.2 var(--fd);") in css
     assert ".dpx-sy .nm { top: calc(100% + 3px); max-width: 7.5rem; }" in css and ".dpx-sy .nm { font-size: 10px; }" in css
-    # «Сопровождение»: задачи — с середины левого столбика (g.Q), показатели — справа от круга с отступом --mg, по высоте круга (FR-SITE260)
+    # «Сопровождение»: показатели — справа от круга с отступом --mg, по высоте круга (FR-SITE260); задачи — слева, дугой у круга, в том же
+    # отступе --mg от кольца (spNear, FR-SITE262)
     assert ("    var g = dpGeo(W, H), dw = pbxVar('--dw');\n"
-            "    g.mx = Math.round(g.ax + g.R + pbxVar('--mg')); g.Q = [-1, 0, 1].map(function (k) { return { x: g.lx, y: g.ay + k * g.sc }; });\n"
+            "    g.mg = pbxVar('--mg'); g.mx = Math.round(g.ax + g.R + g.mg);\n"
             "    g.mw = Math.max(0, Math.min(pbxVar('--mw') + dw, Math.floor(W - g.mx - 1))); g.mc = g.mw - dw < pbxVar('--mn');") in js
+    assert ("  function spNear(g) {\n"
+            "    var D = g.R + g.mg;\n"
+            "    pqa('.spx-a').forEach(function (a) {\n"
+            "      var w = a.offsetWidth, h = a.offsetHeight, y = g.ay + +a.getAttribute('data-q') * g.sc, t = Math.max(0, Math.abs(y - g.ay) - h / 2),\n"
+            "          x = Math.min(g.ax - w / 2 - Math.sqrt(Math.max(0, D * D - t * t)), g.ax - g.R - 1), e = dpEdge(g, x, y, 2);\n"
+            "      a.style.left = fx(x) + 'px'; a.style.top = fx(y) + 'px'; a.style.setProperty('--x', fx(e[0] - x) + 'px'); a.style.setProperty('--y', fx(e[1] - y) + 'px');\n"
+            "    });\n  }") in js
+    assert "    st.st.innerHTML = h;\n    spNear(g);\n    agAll(pq('.spx-ag'));\n" in js, "места артефактов — по их размеру, сразу после сборки сцены"
     assert "function pbxCw(W) { return Math.min(pbxVar('--nw'), (W - pbxVar('--cg')) / 2 - pbxVar('--bk') - 26); }" in js
     assert "cg = pbxVar('--cg'), rh = pbxVar('--rh'), bk = pbxVar('--bk'), cw = pbxCw(W), n = 0;" in js
     assert "var st = n > 1 ? Math.min(pbxVar('--st'), (H - rh - 4) / (n - 1)) : 0, o = (H - (n - 1) * st - rh) / 2;" in js
@@ -1594,6 +1604,10 @@ def test_ai_employee_keeps_one_place_in_the_middle():
         return math.hypot(nx - cx, ny - cy)
     caps = [c for d in _pbx() for y in d["y"] for c in (y[4], y[5])]
     assert max(len(c) for c in caps) <= 12, ("подпись артефакта — одно-два слова", max(caps, key=len))
+    # самая длинная подпись артефакта «Сопровождения»: задачи ИИ, новый случай (nc), «Решение человека» — 16 знаков
+    alls = caps + [x for d in _pbx() for x in d["nc"][1:]] + ["Решение человека", "Human decision"]
+    alen, amin = max(len(c) for c in alls), min(len(c) for c in alls)
+    assert alen == 16 and amin == 2, (alen, amin)
     lay = _lay()
     pats = sorted({tuple(t[1] for t in d["ru"]["t"]) for d in _pbx()})
 
@@ -1652,10 +1666,29 @@ def test_ai_employee_keeps_one_place_in_the_middle():
             ys = sorted(p["y"] - 7 for p in C if p["sd"] == s_)
             for a, b in zip(ys, ys[1:]):
                 assert (b - dh / 2) - (a + dh / 2 + off + lh) >= 2, ("подпись системы не заходит на цилиндр под ней", k0)
-        # «Сопровождение»: задачи прилетают с середины левого столбика; показатели — справа от круга с отступом --mg, по высоте круга
-        # (FR-SITE260); прирост — справа от числа, в своей колонке; ширины текста — моноширинный шрифт, 0,6 em на знак
-        assert abs(lx - hp["x"]) < 1e-6 and lx - cw / 2 >= 0 and lx + cw / 2 <= ax - R - 4, ("задачи — с середины левого столбика", k0)
-        assert ay - sc - 15 >= 0 and ay + sc + 15 <= H, ("задачи слева — внутри сцены по высоте", k0)
+        # «Сопровождение»: задачи прилетают слева, дугой у круга (spNear, FR-SITE262): рамка артефакта — по самой длинной подписи (16 знаков)
+        # и значку над ней; от кольца до рамки — --mg, как у показателей справа (было — с середины левого столбика карточек, дальше от
+        # кольца); показатели — справа от круга с отступом --mg, по высоте круга (FR-SITE260); прирост — справа от числа, в своей колонке;
+        # ширины текста — моноширинный шрифт, 0,6 em на знак
+        afs, agp = (10, 3) if kind == "p" else (11, 4)
+        ah, D = v["af"] + agp + 1.2 * afs, R + v["mg"]
+        old = (ax - R) - (lx + 0.6 * afs * alen / 2)
+        assert v["mg"] < old, ("артефакты — ближе к кругу, чем с середины столбика карточек", k0, round(old, 1))
+        # каждый — по своей ширине: самая длинная подпись (16 знаков, «Решение человека») и самая короткая (2 знака, «КП»; значок
+        # файла бывает уже подписи — рамка тогда по подписи, 12 px на телефоне); серединой — не правее левого края кольца (узкий сверху
+        # тогда чуть дальше --mg, не больше чем на 2,5 px)
+        for aw in (max(1.25 * v["af"], 0.6 * afs * alen), 0.6 * afs * amin):
+            arts = []
+            for q in (-1, 0, 1):
+                y = ay + q * sc
+                t = max(0, abs(y - ay) - ah / 2)
+                x0 = ax - aw / 2 - math.sqrt(max(0, D * D - t * t))
+                x = min(x0, ax - R - 1)
+                b = (x - aw / 2, y - ah / 2, x + aw / 2, y + ah / 2)
+                arts.append(b)
+                assert b[0] >= 0 and b[1] >= 0 and b[3] <= H and x < ax - R and b[2] < ax, ("артефакт — в сцене, слева от круга", k0, q, round(b[0], 1))
+                assert -0.01 < near(b, ax, ay) - D < (2.5 if x < x0 else 0.01), ("от кольца до артефакта — --mg", k0, q, round(near(b, ax, ay) - R, 2))
+            assert all(b[1] - a[3] >= 6 for a, b in zip(arts, arts[1:])), ("артефакты не касаются друг друга", k0)
         mx = jr(ax + R + v["mg"])
         mw = max(0, min(v["mw"] + v["dw"], math.floor(W - mx - 1)))
         mc = mw - v["dw"] < v["mn"]
@@ -1725,7 +1758,7 @@ def test_support_metrics_span_the_circle_with_delta_on_the_right():
     assert "g.mw = Math.max(0, Math.min(pbxVar('--mw') + dw, Math.floor(W - g.mx - 1))); g.mc = g.mw - dw < pbxVar('--mn');" in js
     assert "h += '<div class=\"spx-m' + (g.mc ? ' c' : '') + '\" style=\"left:' + g.mx" in js
     # отступ от круга — больше прежних 8 px
-    assert "g.mx = Math.round(g.ax + g.R + pbxVar('--mg'));" in js and "g.ax + g.R + 8" not in js
+    assert "g.mg = pbxVar('--mg'); g.mx = Math.round(g.ax + g.R + g.mg);" in js and "g.ax + g.R + 8" not in js
     assert "--mw: 140px; --dw: 41px; --mn: 116px; --mg: 16px; }" in css and "--mw: 104px; --dw: 36px; --mn: 100px; --mg: 12px; }" in css
     # в невысоком окне (круг 92 px) строки ближе — три строки помещаются по высоте круга с воздухом
     assert ".pbx-ag > i { font-size: 15px; } .spx-r { row-gap: 0.3rem; } }" in css
@@ -1882,37 +1915,60 @@ def test_deploy_and_support_scenes():
         assert gone not in html, ("связей показателей с кольцом нет", gone)
     # прирост — справа от числа, в своей колонке (ред. FR-SITE260; было — над числом)
     assert ".spx-r .d { grid-area: d; padding-left: 0.45rem; white-space: nowrap;" in css and "bottom: calc(100% + 0.3rem)" not in css
-    # артефакт: значок и подпись под ним; на компьютере — на месте системы «Установки», на телефоне — слева (g.Q, FR-SITE240); путь до
-    # кольца — --x / --y
-    assert "function spArt(g, q, cls, ic, cap, at) {\n    var p = g.Q[q], e = dpEdge(g, p.x, p.y, 2);" in js
-    assert "'<i class=\"' + faI(ic) + '\"></i><span>' + pbxEsc(cap) + '</span></div>';" in js
-    # все артефакты — слева, с трёх мест по высоте (g.Q, FR-SITE240, FR-SITE247): задачи ИИ — значки результата их систем с подписью
-    # (y[4] / y[5]); новый случай — необычный вход этой функции (серый, nc); решение человека (оранжевое; FR-SITE254)
+    # артефакт: значок и подпись под ним; q — его строка слева от ИИ-сотрудника (−1, 0, 1), место и путь до кольца (--x / --y) ставит
+    # spNear по размеру артефактов (FR-SITE262)
+    assert ("function spArt(q, cls, ic, cap, at) {\n    return '<div class=\"spx-a ' + cls + '\" data-q=\"' + q + '\" ' + at + '><i class=\"' + faI(ic) + "
+            "'\"></i><span>' + pbxEsc(cap) + '</span></div>';") in js
+    # все артефакты — слева, в трёх строках по высоте (FR-SITE240, FR-SITE247): задачи ИИ — значки результата их систем с подписью
+    # (y[4] / y[5]) — сверху вниз; новый случай — необычный вход этой функции (серый, nc) — внизу; решение человека (оранжевое;
+    # FR-SITE254) — посередине
     assert "lg = state.lang === 'en' ? 5 : 4," in js
-    assert "ai.slice(0, 3).forEach(function (q, j) { ar += spArt(g, j, 'spx-w', Y[q][3], Y[q][lg], 'data-w=\"0\"'); });" in js
-    assert ("ar += spArt(g, 2, 'spx-w s', d.nc[0], d.nc[state.lang === 'en' ? 2 : 1], 'data-w=\"1\"') + spArt(g, 1, 'spx-w h', 'fa-user-pen', S.ed, "
+    assert "ai.slice(0, 3).forEach(function (q, j) { ar += spArt(j - 1, 'spx-w', Y[q][3], Y[q][lg], 'data-w=\"0\"'); });" in js
+    assert ("ar += spArt(1, 'spx-w s', d.nc[0], d.nc[state.lang === 'en' ? 2 : 1], 'data-w=\"1\"') + spArt(0, 'spx-w h', 'fa-user-pen', S.ed, "
             "'data-w=\"2\"');") in js
     assert "spx-l" not in html, "артефактов «по одному в цикле» больше нет: история идёт по кругу целиком"
     assert ".spx-a > i { font-size: var(--af); line-height: 1; color: #b08cff; }" in css and ".spx-a.s > i { color: #a0a8b8; } .spx-a.h > i { color: #ff8a33; }" in css
     assert ".spx-a > span { font: 600 11px/1.2 var(--fd); color: #fff; white-space: nowrap; }" in css
-    # полёт — без линий (WAAPI): проявился на месте системы, подпись погасла, значок летит к кольцу и гаснет; в цикле — бесконечно,
-    # каждый раз в P
-    assert "o = { duration: P || D, iterations: P ? Infinity : 1, fill: 'forwards' }," in js
-    assert "{ transform: tr(0, 1), opacity: 1, offset: 0.42 * k, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' }, { transform: tr(1, 0.45), opacity: 0, offset: k }];" in js
-    assert "$('span', a).animate([{ opacity: 1 }, { opacity: 1, offset: 0.4 * k }, { opacity: 0, offset: 0.52 * k }, { opacity: 0, offset: 1 }], o);" in js
-    # история по кругу (FR-SITE241): задачи ИИ — по одной через 0,75 с, вошла — вдох; в первый раз — дообучение (v1.1), показатели
-    # растут; новый случай — просели (оранжевым); пример от человека — дообучение (версия растёт), показатели выше старта; «стабильно»;
-    # через 2,6 с — снова. Подпись над сценой — по шагам
+    # полёт — без линий (WAAPI): проявился на своём месте за 0,18 с, держится, подпись гаснет — значок за 0,55 с летит к кольцу и гаснет
+    # (FR-SITE262; было 0,27 и 1,1 с); без отскока
+    fly = js[js.index("  function spFly(a, D) {"):js.index("  function spS1() {")]
+    assert "var x = parseFloat(a.style.getPropertyValue('--x')), y = parseFloat(a.style.getPropertyValue('--y')), h = D - 550," in fly
+    assert "f = function (ms) { return +(ms / D).toFixed(4); }, o = { duration: D, fill: 'forwards' }," in fly
+    assert ("a.animate([{ transform: tr(0, 0.8), opacity: 0, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }, { transform: tr(0, 1), opacity: 1, offset: f(180) },\n"
+            "               { transform: tr(0, 1), opacity: 1, offset: f(h), easing: 'cubic-bezier(0.5, 0, 0.5, 1)' }, { transform: tr(1, 0.45), opacity: 0 }], o);") in fly
+    assert "$('span', a).animate([{ opacity: 1 }, { opacity: 1, offset: f(h - 60) }, { opacity: 0, offset: f(h + 120) }, { opacity: 0 }], o);" in fly
+    assert "Infinity" not in fly and "P ||" not in fly, "повтора с периодом P больше нет: история идёт по кругу целиком"
+    # история по кругу (FR-SITE241): задачи ИИ — по одной через 0,45 с (было 0,75), каждая — Dw = 1,2 с (было 1,9), вошла — вдох; в первый
+    # раз — дообучение (v1.1), показатели растут; новый случай — просели (оранжевым); решение человека — дообучение (версия растёт),
+    # показатели выше старта; «стабильно»; через 1,5 с — снова (было 2,6). Новый случай и решение человека — Ds = 1,55 с: их подписи
+    # держатся дольше. Подпись под сценой — по шагам (FR-SITE262: темп живее)
     sp1 = js[js.index("  function spS1() {"):js.index("  function spEnd() {")]
-    assert "pbxLater(function () { spFly(a, D); }, t + j * 750);" in sp1 and "pbxLater(function () { pbxPulse(ag); }, t + j * 750 + D - 200);" in sp1
-    assert ("if (first) pbxLater(function () { agTrain(ag, w0[1] || w0[0], true, 'v1.' + (++ver)); pbxLater(function () { to(col(1)); }, 250); }, t);"
-            in sp1) and "t += first ? 2500 : 600;" in sp1
-    assert "pbxLater(function () { pbxCap('s1'); spFly(nc, D); }, t);" in sp1 and "pbxLater(function () { pbxPulse(ag); to(first ? col(2) : dip); }, t + D);" in sp1
-    assert "pbxLater(function () { pbxCap('s2'); spFly(ed, D); }, t);" in sp1
-    assert ("pbxLater(function () { pbxPulse(ag); agTrain(ag, ed, false, 'v1.' + (++ver)); pbxLater(function () { to(col(3)); }, 250); }, t + D);"
-            in sp1) and "t += D + 2500;" in sp1, "решение человека — ИИ-сотрудник учится, показатели растут, когда градиент пошёл"
-    assert "pbxLater(function () { pbxCap('s3'); }, t);" in sp1 and "pbxLater(function () { round(false); }, t + 2600);" in sp1
+    assert "Dw = 1200, Ds = 1550," in sp1 and "var t = 100;" in sp1
+    assert "pbxLater(function () { spFly(a, Dw); }, t + j * 450);" in sp1 and "pbxLater(function () { pbxPulse(ag); }, t + j * 450 + Dw - 120);" in sp1
+    assert "t += (w0.length - 1) * 450 + Dw;" in sp1
+    assert ("if (first) pbxLater(function () { agTrain(ag, w0[1] || w0[0], true, 'v1.' + (++ver)); pbxLater(function () { to(col(1)); }, 200); }, t);"
+            in sp1) and "t += first ? 1700 : 300;" in sp1
+    assert "pbxLater(function () { pbxCap('s1'); spFly(nc, Ds); }, t);" in sp1 and "pbxLater(function () { pbxPulse(ag); to(first ? col(2) : dip); }, t + Ds - 120);" in sp1
+    assert "t += Ds + 700;" in sp1 and "pbxLater(function () { pbxCap('s2'); spFly(ed, Ds); }, t);" in sp1
+    assert ("pbxLater(function () { pbxPulse(ag); agTrain(ag, ed, false, 'v1.' + (++ver)); pbxLater(function () { to(col(3)); }, 200); }, t + Ds - 120);"
+            in sp1) and "t += Ds + 1700;" in sp1, "решение человека — ИИ-сотрудник учится, показатели растут, когда градиент пошёл"
+    assert "pbxLater(function () { pbxCap('s3'); }, t);" in sp1 and "pbxLater(function () { round(false); }, t + 1500);" in sp1
     assert "return round(true) + 200;" in sp1, "сцена «прошла» после первого круга — дальше круг идёт сам"
+    # первый круг — 10,9 с (было 16,4), следующие — 9,5 с (было 14,5); каждая подпись держится не меньше 1,5 с
+    def lap(first, n=3):
+        t, caps = 100, [0]
+        t += (n - 1) * 450 + 1200
+        t += 1700 if first else 300
+        caps.append(t)
+        t += 1550 + 700
+        caps.append(t)
+        t += 1550 + 1700
+        caps.append(t)
+        return t + 1500, caps
+    (l1, c1), (l2, c2) = lap(True), lap(False)
+    assert (l1, l2) == (10900, 9500), (l1, l2)
+    for L, C in ((l1, c1), (l2, c2)):
+        assert min(b - a for a, b in zip(C, C[1:] + [L])) >= 1500, (C, L)
     # просадка в следующих кругах — на столько же, на сколько новый случай уронил показатели в первом
     assert "dip = col(3).map(function (v, k) { return v - (V[k][1] - V[k][2]); })" in sp1
     assert "function spGo(A, B) {" in js and "spGrow" not in js and "lp.forEach" not in js
@@ -1923,8 +1979,8 @@ def test_deploy_and_support_scenes():
     tr = tr[:tr.index("\n  }\n") + 4]
     for part in ("ag.style.setProperty('--ta', (Math.atan2(dx, dy) * 180 / Math.PI).toFixed(1) + 'deg'); ag.style.setProperty('--tp', '0deg');",
                  "ag.classList.toggle('ai', !!ai); ag.classList.add('tr');", "agPc(ag, SPX[state.lang].tr);",
-                 "pbxTween(0, 180, 1500, function (x) { ag.style.setProperty('--tp', x.toFixed(1) + 'deg'); });",
-                 "pbxLater(function () { ag.classList.remove('tr'); agPc(ag, v); }, 1900);", "return 2500;"):
+                 "pbxTween(0, 180, 1000, function (x) { ag.style.setProperty('--tp', x.toFixed(1) + 'deg'); });",
+                 "pbxLater(function () { ag.classList.remove('tr'); agPc(ag, v); }, 1250);", "return 1700;"):
         assert part in tr, part
     ring = css[css.index("  .pbx-ag::after {"):css.index("  .pbx-ag.tr::after {")]
     assert "background: conic-gradient(from var(--ta, 0deg), var(--tc, #F97316) 0deg, #8854F3 150deg, #8854F3 210deg, var(--tc, #F97316) 360deg);" in ring
@@ -1934,9 +1990,21 @@ def test_deploy_and_support_scenes():
     assert ".pbx-ag.tr::after { opacity: 1; transition-duration: 0.2s; }" in css and ".pbx-ag.ai { --tc: #c9b0ff; }" in css
     assert "function agPc(ag, txt) { var pc = $('.pc', ag); pc.style.opacity = '0'; pbxLater(function () { pc.textContent = txt; pc.style.opacity = ''; }, 320); }" in js
     assert "ag.classList.add('on'); $('.pc', ag).textContent = 'v1.2';" in js, "итог — версия v1.2"
-    # с «Установки»: системы, связи и артефакты гаснут разом (обёртка), под именем — версия
-    assert "pbxLater(function () { pq('.spx-old').classList.add('out'); }, 250);" in js and "pbxLater(function () { agPc(ag, 'v1.0'); }, 450);" in js
-    assert ".spx-old { position: absolute; inset: 0; transition: opacity 0.5s ease; }" in css and ".spx-old.out { opacity: 0; }" in css
+    # с «Установки»: системы, связи и артефакты гаснут разом (обёртка) за 0,35 с, под именем — версия; показатели — когда итог погас
+    # (FR-SITE262: всё проступает быстрее — было 0,25 + 0,5 с и показатели с 0,8 с)
+    spk = js[js.index("  function spK() {"):js.index("  function spGo(A, B) {")]
+    assert "pbxLater(function () { pq('.spx-old').classList.add('out'); }, 100);" in spk and "pbxLater(function () { agPc(ag, 'v1.0'); }, 200);" in spk
+    assert "return spIn(450) + 140;" in spk and "pbxLater(function () { ag.classList.add('on'); }, 40);\n    return spIn(150) + 140;" in spk
+    assert ".spx-old { position: absolute; inset: 0; transition: opacity 0.35s ease; }" in css and ".spx-old.out { opacity: 0; }" in css
+    assert 100 + 350 <= 450, "строки показателей — после того, как итог «Установки» погас"
+    # показатели — по одному через 80 мс (было 140), проступают за 0,4 с (было 0,6), полоски доходят за 0,8 с (было 1), числа — за 0,8 с,
+    # прирост виден 1,6 с; ИИ-сотрудник проступает за 0,45 с (в других сценах — 0,7 с)
+    assert "pqa('.spx-r').forEach(function (r, k) { pbxLater(function () { r.classList.add('on'); }, t0 + k * 80); });\n    return t0 + 2 * 80;" in js
+    assert "opacity: 0; transform: translateY(8px); transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }" in css
+    assert "transition: transform 0.8s cubic-bezier(0.22,1,0.36,1), background-color 0.4s ease; }" in css
+    assert "pbxTween(a, b, 800, function (v) { n.textContent = spFmt(k, v); });" in js and "pbxLater(function () { d.classList.remove('on'); }, 1600);" in js
+    assert ".spx-ag { transition-duration: 0.45s, 0.6s; }" in css
+    assert css.index(".spx-ag { transition-duration") > css.index("  .pbx-ag { --f1:"), "темп «Сопровождения» перекрывает общий — стоит после него"
     # три полоски справа: длиннее — фиолетовым, короче — оранжевым
     assert ".spx-r .bar i { position: absolute; inset: 0; transform-origin: 0 50%; background: #8854F3;" in css and ".spx-r.dn .bar i { background: #F97316; }" in css
     assert "row.classList.toggle('dn', !up);" in js
@@ -1982,7 +2050,10 @@ def test_scene_captions_say_what_happens():
     цветом; над сценой, вкладки функций — под сценой; «Человек даёт пример — ИИ учится» → «Человек решает — ИИ учится» (решение человека,
     FR-SITE254). Ред. 06.12, вечер: FR-SITE257 (владелец: «", как вы работаете Вы рассказываете, как работаете" — нет, типа я беру у вас
     интервью») — первая строка «Маппинга» не повторяет заголовок, а говорит, что происходит: «Беру у вас интервью» (EN «I interview your
-    team»); FR-SITE259 («подписи анимаций под ними, а выбор смм и тд сверху над анимацией») — строка под сценой, вкладки — над ней."""
+    team»); FR-SITE259 («подписи анимаций под ними, а выбор смм и тд сверху над анимацией») — строка под сценой, вкладки — над ней.
+    Ред. 06.12, ночь (3): FR-SITE261 (владелец: «"Из рассказа собираю карту бизнес-процесса" и тд что я делаю на каждом шаге», «ищу
+    точки автоматизации») — каждая строка от первого лица: что на этом шаге делает Андре (по-английски — с «I …»); заголовок экрана
+    строка не повторяет; в одну строку и на телефоне 360 px — подпись шириной 328 px, 12,5 px моноширинным, 0,6 em на знак."""
     html = _html()
     js, css = _scenes()
     m = re.search(r"  var CAP = (\{.*?\});\n", js, re.S)
@@ -1999,14 +2070,24 @@ def test_scene_captions_say_what_happens():
             for term in ("AS-IS", "TO-BE", "агент", "agent", "LLM", "пайплайн", "pipeline", "workflow"):
                 assert term.lower() not in plain.lower(), ("без терминов", lang, k, term)
     assert [cap["ru"][k] for k in keys] == [
-        "Беру у вас интервью", "Из рассказа — карта процесса", "Так процесс идёт сейчас", "Задачи — ИИ, решение — человеку",
-        "Задачи собираются в ИИ-сотрудника", "У каждой задачи — своя система", "ИИ-сотрудник работает в ваших системах",
-        "ИИ-сотрудник делает задачи", "Новый случай — показатели просели", "Человек решает — ИИ учится", "Работа снова стабильна"]
+        "Беру у вас интервью", "Из рассказа собираю карту бизнес-процесса", "Ищу точки автоматизации", "Отдаю задачи ИИ, решения — человеку",
+        "Собираю задачи в ИИ-сотрудника", "Подбираю систему под каждую задачу", "Запускаю ИИ-сотрудника в ваших системах",
+        "Слежу, как ИИ-сотрудник делает задачи", "Вижу новый случай — показатели просели", "Дообучаю ИИ на решении человека",
+        "Держу работу стабильной"]
     assert [cap["en"][k] for k in keys] == [
-        "I interview your team", "Your story becomes a process map", "This is how the process runs today",
-        "Tasks go to AI, decisions to a human", "The tasks form an AI employee", "Every task has its own system",
-        "The AI employee works in your systems", "The AI employee does the tasks", "A new case — the numbers dip",
-        "A human decides — AI learns", "Work is stable again"]
+        "I interview your team", "I turn your story into a process map", "I look for automation opportunities",
+        "I give tasks to AI, decisions to people", "I assemble the tasks into an AI employee", "I pick a system for every task",
+        "I launch the AI employee in your systems", "I watch the AI employee do the tasks", "I spot a new case — the numbers dip",
+        "I retrain the AI on a human decision", "I keep the work stable"]
+    # от первого лица (FR-SITE261): по-английски — с «I …»; в одну строку на телефоне 360 px (подпись 328 px, 12,5 px, 0,6 em на знак)
+    assert all(cap["en"][k].startswith("I ") for k in keys)
+    for lang in ("ru", "en"):
+        for k in keys:
+            assert len(cap[lang][k]) * 0.6 * 12.5 <= 328, ("в одну строку и на телефоне", lang, k)
+    # заголовки экранов строки не повторяют: «Расскажите, как вы работаете», «Подключите ИИ-сотрудников к вашим системам»,
+    # «ИИ-сотрудники учатся на ваших данных»
+    for gone in ("Расскажите", "Вы рассказываете", "Подключите", "к вашим системам", "учатся на ваших данных", "Connect AI", "learn from"):
+        assert all(gone.lower() not in cap[lang][k].lower() for lang in ("ru", "en") for k in keys), gone
     # строка — под каждой из четырёх сцен, сразу за ней (FR-SITE259); над сценой — вкладки функций
     assert html.count('<p class="pbx-cap" aria-hidden="true"></p>') == 4
     for sc in ("map", "pb", "dp", "sp"):

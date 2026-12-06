@@ -1239,7 +1239,7 @@
      выше, ниже — полоска, справа от неё число и прирост */
   .spx-m { position: absolute; display: flex; flex-direction: column; justify-content: space-between; }
   .spx-r { display: grid; grid-template-columns: minmax(0, 1fr) auto var(--dw); grid-template-areas: "k v d" "b b ."; align-items: end; row-gap: 0.6rem;
-    opacity: 0; transform: translateY(8px); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+    opacity: 0; transform: translateY(8px); transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1); }
   .spx-r.on { opacity: 1; transform: none; }
   .spx-r .k { grid-area: k; min-width: 0; padding-right: 0.5rem; white-space: nowrap; font: 600 11px/1.2 var(--fm); letter-spacing: 0.08em; text-transform: uppercase;
     color: var(--tx3); }
@@ -1253,7 +1253,7 @@
   .spx-m.c .spx-r .k { padding-right: 0; line-height: 1; }
   .spx-m.c .spx-r .bar { margin-right: 0.5rem; }
   .spx-m.c .spx-r .d { align-self: end; }
-  .spx-r .bar i { position: absolute; inset: 0; transform-origin: 0 50%; background: #8854F3; transition: transform 1s cubic-bezier(0.22,1,0.36,1), background-color 0.5s ease; }
+  .spx-r .bar i { position: absolute; inset: 0; transform-origin: 0 50%; background: #8854F3; transition: transform 0.8s cubic-bezier(0.22,1,0.36,1), background-color 0.4s ease; }
   .spx-r.dn .bar i { background: #F97316; }
   /* артефакт задачи: значок (что это — письмо, встреча, задача) и белая подпись под ним; стоит на месте системы, летит без линий в
      ИИ-сотрудника (--x, --y — до кольца) и гаснет у кольца — анимацию ставит сцена (spFly); значок фиолетовый — сделал он, серый —
@@ -1264,8 +1264,11 @@
   .spx-a.s > i { color: #a0a8b8; } .spx-a.h > i { color: #ff8a33; }
   .spx-a > span { font: 600 11px/1.2 var(--fd); color: #fff; white-space: nowrap; }
   /* «Сопровождение» продолжает «Установку»: её системы, связи и артефакты гаснут — разом, обёрткой */
-  .spx-old { position: absolute; inset: 0; transition: opacity 0.5s ease; }
+  .spx-old { position: absolute; inset: 0; transition: opacity 0.35s ease; }
   .spx-old.out { opacity: 0; }
+  /* темп «Сопровождения» (FR-SITE262; владелец 06.12: «анимацию можно поживее сделать а то медленно все появлется»): ИИ-сотрудник
+     проступает за 0,45 с (в других сценах — 0,7 с), показатели — за 0,4 с, полоски доходят за 0,8 с, итог «Установки» гаснет за 0,35 с */
+  .spx-ag { transition-duration: 0.45s, 0.6s; }
   @media (prefers-reduced-motion: reduce) {
     .pbx-say, .pbx-nd, .pbx-e, .pbx-eh, .pbx-el, .pbx-ag, .pbx-ag .pc, .pbx-en, .dpx-sy, .dpx-sy .nm, .dpx-sy > i, .dpx-sy .g1, .dpx-ln path, .pbx-txt mark, .pbx-pick button, .spx-r, .spx-r .d, .spx-r .bar i, .spx-old { transition: none !important; }
     .pbx-wave i, .pbx-cur, .pbx-en.on, .dpx-ln path.on { animation: none !important; }
@@ -2856,16 +2859,18 @@
   /* подписи к анимациям (FR-SITE242; владелец 06.12: «некие подписи к анимациям красиво… чтобы было понятно, что происходит»): одна
      строка, меняется по шагам. Ред. FR-SITE245 (владелец 06.12: «в подписи не надо цветов»): серая, простым текстом, без выделения
      слов цветом; ред. FR-SITE259 — под сценой. FR-SITE257 (владелец 06.12: «нет, типа я беру у вас интервью»): первая строка
-     «Маппинга» — про интервью, заголовок «Расскажите, как вы работаете» она не повторяет */
+     «Маппинга» — про интервью, заголовок «Расскажите, как вы работаете» она не повторяет. FR-SITE261 (владелец 06.12: «"Из рассказа
+     собираю карту бизнес-процесса" и тд что я делаю на каждом шаге», «ищу точки автоматизации»): каждая строка — от первого лица, что
+     на этом шаге делает Андре; заголовок экрана строка не повторяет */
   var CAP = {
-    ru: { m0: 'Беру у вас интервью', m1: 'Из рассказа — карта процесса', p0: 'Так процесс идёт сейчас',
-          p1: 'Задачи — ИИ, решение — человеку', p2: 'Задачи собираются в ИИ-сотрудника',
-          d0: 'У каждой задачи — своя система', d1: 'ИИ-сотрудник работает в ваших системах', s0: 'ИИ-сотрудник делает задачи',
-          s1: 'Новый случай — показатели просели', s2: 'Человек решает — ИИ учится', s3: 'Работа снова стабильна' },
-    en: { m0: 'I interview your team', m1: 'Your story becomes a process map', p0: 'This is how the process runs today',
-          p1: 'Tasks go to AI, decisions to a human', p2: 'The tasks form an AI employee',
-          d0: 'Every task has its own system', d1: 'The AI employee works in your systems', s0: 'The AI employee does the tasks',
-          s1: 'A new case — the numbers dip', s2: 'A human decides — AI learns', s3: 'Work is stable again' } };
+    ru: { m0: 'Беру у вас интервью', m1: 'Из рассказа собираю карту бизнес-процесса', p0: 'Ищу точки автоматизации',
+          p1: 'Отдаю задачи ИИ, решения — человеку', p2: 'Собираю задачи в ИИ-сотрудника',
+          d0: 'Подбираю систему под каждую задачу', d1: 'Запускаю ИИ-сотрудника в ваших системах', s0: 'Слежу, как ИИ-сотрудник делает задачи',
+          s1: 'Вижу новый случай — показатели просели', s2: 'Дообучаю ИИ на решении человека', s3: 'Держу работу стабильной' },
+    en: { m0: 'I interview your team', m1: 'I turn your story into a process map', p0: 'I look for automation opportunities',
+          p1: 'I give tasks to AI, decisions to people', p2: 'I assemble the tasks into an AI employee',
+          d0: 'I pick a system for every task', d1: 'I launch the AI employee in your systems', s0: 'I watch the AI employee do the tasks',
+          s1: 'I spot a new case — the numbers dip', s2: 'I retrain the AI on a human decision', s3: 'I keep the work stable' } };
   var pbxI = 0, pbxT = [], pbxR = [], pbxLang = '', PB = null, PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
   /* PB — сцена на экране; pq / pqa — поиск внутри неё (части у сцен одинаковые, без id). pbxR — кадры анимаций (кольцо, числа) */
   function pq(q) { return PB.querySelector(q); }
@@ -3076,7 +3081,6 @@
     PBX[pbxI].ru.t.forEach(function (o, q) { sd[o[1] === 'h' ? 0 : 1].push(q); });
     /* шаг столбика: на компьютере под цилиндром системы — подпись, промежуток больше */
     g.sc = Math.min(rh + (vt ? 10 : 24), (H - rh - 4) / Math.max(1, sd[0].length - 1, sd[1].length - 1));
-    g.lx = g.ax - R - 6 - lm - cw / 2;
     sd.forEach(function (Q, s) {
       var k = s ? 1 : -1;
       Q.forEach(function (q, j) {
@@ -3114,15 +3118,15 @@
      крутится, а прям фиолетово-оранжевый градиент запускается как обучение и метрики растут»): от места, где в кольцо вошёл артефакт a,
      в обе стороны разливается градиент (слой .tr, --ta — угол входа по часовой стрелке от «12 часов», --tp — сколько разлилось, 0…180°):
      решение человека — от оранжевого к фиолетовому, свои задачи (ai) — от светло-фиолетового; под именем — «обучение», разлилось —
-     новая версия v, слой гаснет, кольцо снова обычное. Сколько идёт — возвращает */
+     новая версия v, слой гаснет, кольцо снова обычное. Сколько идёт — возвращает (FR-SITE262: разливается за 1 с, было 1,5) */
   function agTrain(ag, a, ai, v) {
     var dx = parseFloat(a.style.left) - parseFloat(ag.style.left), dy = parseFloat(ag.style.top) - parseFloat(a.style.top);
     ag.style.setProperty('--ta', (Math.atan2(dx, dy) * 180 / Math.PI).toFixed(1) + 'deg'); ag.style.setProperty('--tp', '0deg');
     ag.classList.toggle('ai', !!ai); ag.classList.add('tr');
     agPc(ag, SPX[state.lang].tr);
-    pbxTween(0, 180, 1500, function (x) { ag.style.setProperty('--tp', x.toFixed(1) + 'deg'); });
-    pbxLater(function () { ag.classList.remove('tr'); agPc(ag, v); }, 1900);
-    return 2500;
+    pbxTween(0, 180, 1000, function (x) { ag.style.setProperty('--tp', x.toFixed(1) + 'deg'); });
+    pbxLater(function () { ag.classList.remove('tr'); agPc(ag, v); }, 1250);
+    return 1700;
   }
   /* значение плавно идёт от a к b за dur мс (кадры не идут — вкладка в фоне — оно всё равно встаёт на b) */
   function pbxTween(a, b, dur, fn) {
@@ -3322,22 +3326,33 @@
     var d = b - a, up = d > 0, n = k === 0 ? Math.abs(d).toFixed(1).replace('.', state.lang === 'ru' ? ',' : '.') + '×' : Math.round(Math.abs(d)) + '%';
     return (k === 2 ? (up ? '−' : '+') : (up ? '+' : '−')) + n;
   }
-  /* места «Сопровождения»: ИИ-сотрудник и места систем — как в «Установке» (dpGeo); задачи прилетают слева — с середины левого столбика
-     (g.Q); показатели — справа от круга с отступом --mg, по высоте круга — от его верха до низа (FR-SITE260). Полоска не шире --mw
+  /* места «Сопровождения»: ИИ-сотрудник и места систем — как в «Установке» (dpGeo); задачи прилетают слева — с дуги у круга (spNear,
+     FR-SITE262); показатели — справа от круга с отступом --mg, по высоте круга — от его верха до низа (FR-SITE260). Полоска не шире --mw
      (FR-SITE248; владелец 06.12: «полоски скорости, качества и т. д. можно покороче сделать»), справа от числа — колонка прироста
      --dw; места на подпись и число в одну строку меньше --mn — компактно (g.mc): подпись строкой выше */
   function spGeo(W, H) {
     var g = dpGeo(W, H), dw = pbxVar('--dw');
-    g.mx = Math.round(g.ax + g.R + pbxVar('--mg')); g.Q = [-1, 0, 1].map(function (k) { return { x: g.lx, y: g.ay + k * g.sc }; });
+    g.mg = pbxVar('--mg'); g.mx = Math.round(g.ax + g.R + g.mg);
     g.mw = Math.max(0, Math.min(pbxVar('--mw') + dw, Math.floor(W - g.mx - 1))); g.mc = g.mw - dw < pbxVar('--mn');
     return g;
   }
-  /* артефакт: значок ic и подпись под ним; стоит в месте q (g.Q — слева от ИИ-сотрудника), --x / --y — путь до
-     кольца; cls — роль и цвет (.s — новый случай, .h — решение человека), at — атрибуты */
-  function spArt(g, q, cls, ic, cap, at) {
-    var p = g.Q[q], e = dpEdge(g, p.x, p.y, 2);
-    return '<div class="spx-a ' + cls + '" ' + at + ' style="left:' + fx(p.x) + 'px;top:' + fx(p.y) + 'px;--x:' + fx(e[0] - p.x) + 'px;--y:' + fx(e[1] - p.y) + 'px">' +
-      '<i class="' + faI(ic) + '"></i><span>' + pbxEsc(cap) + '</span></div>';
+  /* артефакт: значок ic и подпись под ним; q — его строка слева от ИИ-сотрудника (−1 — верхняя, 0 — средняя, 1 — нижняя, место ставит
+     spNear); cls — роль и цвет (.s — новый случай, .h — решение человека), at — атрибуты */
+  function spArt(q, cls, ic, cap, at) {
+    return '<div class="spx-a ' + cls + '" data-q="' + q + '" ' + at + '><i class="' + faI(ic) + '"></i><span>' + pbxEsc(cap) + '</span></div>';
+  }
+  /* артефакты — поближе к ИИ-сотруднику (FR-SITE262; владелец 06.12: «плюс поближе артефакты»): строки — на шаге столбика (g.sc), а по
+     горизонтали каждый — так близко к кругу, как можно: от кольца до его рамки (значок и подпись под ним) — --mg, тот же отступ, что у
+     показателей справа; короткая подпись — ближе к кругу, длинная — дальше, отступ один. Верхний и нижний стоят ближе к оси круга, чем
+     средний, — дугой вокруг него, но серединой не правее левого края кольца: узкий значок («ТЗ») сверху не встаёт над кругом, а
+     остаётся слева (тогда он чуть дальше --mg, на 1–2 px). --x / --y — путь до кольца по прямой к его центру */
+  function spNear(g) {
+    var D = g.R + g.mg;
+    pqa('.spx-a').forEach(function (a) {
+      var w = a.offsetWidth, h = a.offsetHeight, y = g.ay + +a.getAttribute('data-q') * g.sc, t = Math.max(0, Math.abs(y - g.ay) - h / 2),
+          x = Math.min(g.ax - w / 2 - Math.sqrt(Math.max(0, D * D - t * t)), g.ax - g.R - 1), e = dpEdge(g, x, y, 2);
+      a.style.left = fx(x) + 'px'; a.style.top = fx(y) + 'px'; a.style.setProperty('--x', fx(e[0] - x) + 'px'); a.style.setProperty('--y', fx(e[1] - y) + 'px');
+    });
   }
   /* k — сцена продолжает «Внедрение» (FR-SITE207): сначала на ней его итог (обёртка .spx-old гасит его разом). Артефакты (data-w): три
      задачи ИИ — из его систем, новый случай — необычный вход этой функции (серый, PBX nc), решение человека (оранжевый; FR-SITE254) */
@@ -3345,37 +3360,40 @@
     var d = PBX[pbxI], L = d[state.lang], S = SPX[state.lang], st = pbxStage(), W = st.W, H = st.H, V = spVals(pbxI), g = spGeo(W, H), Y = pbxSys(d),
         lg = state.lang === 'en' ? 5 : 4, ai = [], h = k ? '<div class="spx-old">' + dpSys(d, g, W, H, true) + '</div>' : '', ar = '';
     L.t.forEach(function (o, q) { if (o[1] !== 'h') ai.push(q); });
-    ai.slice(0, 3).forEach(function (q, j) { ar += spArt(g, j, 'spx-w', Y[q][3], Y[q][lg], 'data-w="0"'); });
-    ar += spArt(g, 2, 'spx-w s', d.nc[0], d.nc[state.lang === 'en' ? 2 : 1], 'data-w="1"') + spArt(g, 1, 'spx-w h', 'fa-user-pen', S.ed, 'data-w="2"');
+    ai.slice(0, 3).forEach(function (q, j) { ar += spArt(j - 1, 'spx-w', Y[q][3], Y[q][lg], 'data-w="0"'); });
+    ar += spArt(1, 'spx-w s', d.nc[0], d.nc[state.lang === 'en' ? 2 : 1], 'data-w="1"') + spArt(0, 'spx-w h', 'fa-user-pen', S.ed, 'data-w="2"');
     h += '<div class="spx-m' + (g.mc ? ' c' : '') + '" style="left:' + g.mx + 'px;top:' + fx(g.ay - g.R) + 'px;width:' + g.mw + 'px;height:' + fx(2 * g.R) + 'px">' +
          S.m.map(function (m, j) {
            return '<div class="spx-r"><span class="k">' + pbxEsc(m) + '</span><b class="v"><span>' + spFmt(j, V[j][0]) + '</span></b><i class="d"></i>' +
                   '<span class="bar"><i style="transform:scaleX(' + spBar(j, V[j][0]) + ')"></i></span></div>';
          }).join('') + '</div>' + ar + agHTML(L, 'spx-ag' + (k ? ' on' : ''), k ? '100%' : 'v1.0', g);
     st.st.innerHTML = h;
+    spNear(g);
     agAll(pq('.spx-ag'));
   }
   /* подпись под именем ИИ-сотрудника меняется плавно: гаснет, проявляется новая (FR-SITE222) */
   function agPc(ag, txt) { var pc = $('.pc', ag); pc.style.opacity = '0'; pbxLater(function () { pc.textContent = txt; pc.style.opacity = ''; }, 320); }
-  /* показатели проявляются по одному */
+  /* показатели проявляются по одному, друг за другом через 80 мс (FR-SITE262; владелец 06.12: «анимацию можно поживее сделать а то
+     медленно все появлется»); возвращает, когда пошла последняя строка */
   function spIn(t0) {
-    pqa('.spx-r').forEach(function (r, k) { pbxLater(function () { r.classList.add('on'); }, t0 + k * 140); });
-    return t0 + 2 * 140 + 600;
+    pqa('.spx-r').forEach(function (r, k) { pbxLater(function () { r.classList.add('on'); }, t0 + k * 80); });
+    return t0 + 2 * 80;
   }
   /* «Сопровождение» продолжает «Установку»: системы, их связи и артефакты гаснут, ИИ-сотрудник стоит на месте, под именем — версия;
-     справа проступают показатели — когда подписи систем погасли (не накладываются) */
+     справа проступают показатели — когда подписи систем погасли (не накладываются): гаснут 0,1…0,45 с, строки — с 0,45 с */
   function spK() {
     pbxCap('s0');
     var ag = pq('.spx-ag');
-    pbxLater(function () { pq('.spx-old').classList.add('out'); }, 250);
-    pbxLater(function () { agPc(ag, 'v1.0'); }, 450);
-    return spIn(800) + 200;
+    pbxLater(function () { pq('.spx-old').classList.add('out'); }, 100);
+    pbxLater(function () { agPc(ag, 'v1.0'); }, 200);
+    return spIn(450) + 140;
   }
+  /* вход на экран: ИИ-сотрудник проступает сразу, показатели — за ним; первая задача летит уже на 0,55 с (было на 1,8 с) */
   function spS0() {
     pbxCap('s0');
     var ag = pq('.spx-ag');
-    pbxLater(function () { ag.classList.add('on'); }, 80);
-    return spIn(380) + 200;
+    pbxLater(function () { ag.classList.add('on'); }, 40);
+    return spIn(150) + 140;
   }
   /* показатели идут от A к B: полосы растут (фиолетовым) или падают (оранжевым), числа досчитывают, справа от числа на миг — прирост */
   function spGo(A, B) {
@@ -3384,51 +3402,52 @@
       row.classList.toggle('dn', !up);
       $('.bar i', row).style.transform = 'scaleX(' + spBar(k, b) + ')';
       d.textContent = spDelta(k, a, b); d.classList.toggle('dn', !up); d.classList.add('on');
-      pbxTween(a, b, 1000, function (v) { n.textContent = spFmt(k, v); });
-      pbxLater(function () { d.classList.remove('on'); }, 2000);
+      pbxTween(a, b, 800, function (v) { n.textContent = spFmt(k, v); });
+      pbxLater(function () { d.classList.remove('on'); }, 1600);
     });
   }
-  /* артефакт задачи: проявляется на месте системы с подписью, подпись гаснет — значок летит в ИИ-сотрудника и гаснет у кольца, без
-     линий; D — сколько идёт, P — период, если повторяется (в цикле артефакты функции идут по очереди, каждый — раз в P) */
-  function spFly(a, D, P) {
+  /* артефакт задачи: проявляется на своём месте с подписью (0,18 с), держится, подпись гаснет — значок летит в ИИ-сотрудника (0,55 с) и
+     гаснет у кольца, без линий; D — сколько идёт всё вместе, держится он D − 0,73 с (FR-SITE262: проявляется и летит быстрее, чем было —
+     0,27 и 1,1 с) */
+  function spFly(a, D) {
     if (!a.animate) return;
-    var k = D / (P || D), x = parseFloat(a.style.getPropertyValue('--x')), y = parseFloat(a.style.getPropertyValue('--y')),
-        tr = function (f, s) { return 'translate(-50%, -50%) translate(' + fx(x * f) + 'px, ' + fx(y * f) + 'px) scale(' + s + ')'; },
-        o = { duration: P || D, iterations: P ? Infinity : 1, fill: 'forwards' },
-        K = [{ transform: tr(0, 0.85), opacity: 0, easing: 'ease-out' }, { transform: tr(0, 1), opacity: 1, offset: 0.14 * k },
-             { transform: tr(0, 1), opacity: 1, offset: 0.42 * k, easing: 'cubic-bezier(0.45, 0, 0.55, 1)' }, { transform: tr(1, 0.45), opacity: 0, offset: k }];
-    if (k < 1) K.push({ transform: tr(1, 0.45), opacity: 0, offset: 1 });
-    a.animate(K, o);
-    $('span', a).animate([{ opacity: 1 }, { opacity: 1, offset: 0.4 * k }, { opacity: 0, offset: 0.52 * k }, { opacity: 0, offset: 1 }], o);
+    var x = parseFloat(a.style.getPropertyValue('--x')), y = parseFloat(a.style.getPropertyValue('--y')), h = D - 550,
+        f = function (ms) { return +(ms / D).toFixed(4); }, o = { duration: D, fill: 'forwards' },
+        tr = function (k, s) { return 'translate(-50%, -50%) translate(' + fx(x * k) + 'px, ' + fx(y * k) + 'px) scale(' + s + ')'; };
+    a.animate([{ transform: tr(0, 0.8), opacity: 0, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }, { transform: tr(0, 1), opacity: 1, offset: f(180) },
+               { transform: tr(0, 1), opacity: 1, offset: f(h), easing: 'cubic-bezier(0.5, 0, 0.5, 1)' }, { transform: tr(1, 0.45), opacity: 0 }], o);
+    $('span', a).animate([{ opacity: 1 }, { opacity: 1, offset: f(h - 60) }, { opacity: 0, offset: f(h + 120) }, { opacity: 0 }], o);
   }
   /* история по кругу (FR-SITE241; владелец 06.12: «когда какие-то документы приходят… скорость просела, качество просело, потом мы
      новое дали и восстановили… это оранжевое человеческое кормит примерами… появляются новые какие-нибудь звонки, может проседать, а
      мы делаем вот это стабильно»): три задачи ИИ входят по одной (в первый раз он на них дообучается — показатели растут) → новый
      случай — необычный вход этой функции, серый, — показатели просели (оранжевым) → решение человека (оранжевое) — ИИ-сотрудник
      учится: по кольцу разливается фиолетово-оранжевый градиент, версия растёт, показатели восстановились (FR-SITE254) → «работа снова
-     стабильна» → снова. На своих задачах он учится тем же разливом, светло-фиолетовым. Подпись под сценой — по шагам */
+     стабильна» → снова. На своих задачах он учится тем же разливом, светло-фиолетовым. Подпись под сценой — по шагам. Темп (FR-SITE262;
+     владелец 06.12: «анимацию можно поживее сделать»): свои задачи — через 0,45 с, каждая идёт Dw = 1,2 с (было через 0,75 с по 1,9 с);
+     новый случай и решение человека — Ds = 1,55 с, их подписи держатся дольше; круг — около 11 с (было 16,4), дальше — около 9,5 с */
   function spS1() {
-    var ag = pq('.spx-ag'), V = spVals(pbxI), D = 1900, ver = 0, w0 = pqa('.spx-w[data-w="0"]'), nc = pq('.spx-w[data-w="1"]'), ed = pq('.spx-w[data-w="2"]'),
+    var ag = pq('.spx-ag'), V = spVals(pbxI), Dw = 1200, Ds = 1550, ver = 0, w0 = pqa('.spx-w[data-w="0"]'), nc = pq('.spx-w[data-w="1"]'), ed = pq('.spx-w[data-w="2"]'),
         col = function (r) { return V.map(function (v) { return v[r]; }); }, dip = col(3).map(function (v, k) { return v - (V[k][1] - V[k][2]); }), now = col(0);
     function to(B) { spGo(now, B); now = B; }
     function round(first) {
-      var t = 300;
+      var t = 100;
       pbxCap('s0');
       w0.forEach(function (a, j) {
-        pbxLater(function () { spFly(a, D); }, t + j * 750);
-        pbxLater(function () { pbxPulse(ag); }, t + j * 750 + D - 200);
+        pbxLater(function () { spFly(a, Dw); }, t + j * 450);
+        pbxLater(function () { pbxPulse(ag); }, t + j * 450 + Dw - 120);
       });
-      t += (w0.length - 1) * 750 + D;
-      if (first) pbxLater(function () { agTrain(ag, w0[1] || w0[0], true, 'v1.' + (++ver)); pbxLater(function () { to(col(1)); }, 250); }, t);
-      t += first ? 2500 : 600;
-      pbxLater(function () { pbxCap('s1'); spFly(nc, D); }, t);
-      pbxLater(function () { pbxPulse(ag); to(first ? col(2) : dip); }, t + D);
-      t += D + 1300;
-      pbxLater(function () { pbxCap('s2'); spFly(ed, D); }, t);
-      pbxLater(function () { pbxPulse(ag); agTrain(ag, ed, false, 'v1.' + (++ver)); pbxLater(function () { to(col(3)); }, 250); }, t + D);
-      t += D + 2500;
+      t += (w0.length - 1) * 450 + Dw;
+      if (first) pbxLater(function () { agTrain(ag, w0[1] || w0[0], true, 'v1.' + (++ver)); pbxLater(function () { to(col(1)); }, 200); }, t);
+      t += first ? 1700 : 300;
+      pbxLater(function () { pbxCap('s1'); spFly(nc, Ds); }, t);
+      pbxLater(function () { pbxPulse(ag); to(first ? col(2) : dip); }, t + Ds - 120);
+      t += Ds + 700;
+      pbxLater(function () { pbxCap('s2'); spFly(ed, Ds); }, t);
+      pbxLater(function () { pbxPulse(ag); agTrain(ag, ed, false, 'v1.' + (++ver)); pbxLater(function () { to(col(3)); }, 200); }, t + Ds - 120);
+      t += Ds + 1700;
       pbxLater(function () { pbxCap('s3'); }, t);
-      pbxLater(function () { round(false); }, t + 2600);
+      pbxLater(function () { round(false); }, t + 1500);
       return t;
     }
     return round(true) + 200;
