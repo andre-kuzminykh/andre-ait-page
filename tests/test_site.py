@@ -962,12 +962,19 @@ def test_links_follow_the_language():
 
 # ── 01.12: правки по голосовому владельца (FR-SITE165…173) ─────────────────
 
-def test_hero_scales_without_headcount():
-    """FR-SITE165. «На первой странице — „Масштабирую бизнес без роста штата“ вместо „Помогаю компаниям перейти в новую ИИ-экономику“»."""
+def test_hero_has_no_subtitle():
+    """FR-SITE165 → FR-SITE233 (владелец 06.12: «вообще убери этим серым фразу … никаких подтайтлов давай не делать»). На первом экране
+    под заголовком сразу кнопка: серой строки «Масштабирую бизнес без роста штата» (EN «I scale businesses without growing headcount»)
+    нет ни в разметке, ни в словаре; прежней «Помогаю компаниям перейти в новую ИИ-экономику» — тоже. Правила `.hero-sub` остаются —
+    ими пользуются подзаголовки собранных страниц /ai-strategy/ и /about/ (у них свой текст)."""
     html = _html()
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
-    assert 'data-i18n="hero.sub">Масштабирую бизнес без роста штата</p>' in hero and "ИИ-экономику" not in hero
-    assert "'hero.sub': 'I scale businesses without growing headcount'" in html
+    assert "hero-sub" not in hero and "hero.sub" not in html and "ИИ-экономику" not in hero
+    assert "Масштабирую бизнес без роста штата" not in html and "I scale businesses without growing headcount" not in html
+    txt = hero[hero.index('<div class="hero-txt">'):hero.index('<div class="hint"')]
+    assert re.findall(r'<(h1|p|a)\b', txt) == ["h1", "a"], "заголовок и кнопка — между ними ничего"
+    assert '<a class="btn st d2 cta-s" href="https://maturity.andre.technology/?lang=ru"' in txt
+    assert "  .hero-sub { margin: 0;" in html and ".hero-sub.pb-sub" in _read("ai-strategy/index.html") and ".hero-sub.cv-sub" in _read("about/index.html")
 
 
 def test_maturity_starts_with_where_to_begin_and_a_continuous_bar():
@@ -1248,8 +1255,8 @@ def test_playbook_turns_the_map_into_an_ai_employee():
             "left 1s cubic-bezier(0.65,0,0.35,1) 0.25s; }") in css
     assert "pbxLater(function () { ag.classList.add('on'); }, 950);" in js, "круг вырастает, когда карточки ушли с его места"
     assert """ln += '<path class="pbx-en ' + o[1] + '" d="M' + fx(p.ex) + ' ' + fx(p.ey) + ' L' + fx(p.rx) + ' ' + fx(p.ry) + '" pathLength="100"/>';""" in js
-    assert ("pbxLater(function () { pbxPulse(ag); pbxTween(0, 1, 520, function (f) { agQ(ag, q, f); }); pc.textContent = Math.round((q + 1) / m * 100) "
-            "+ '%'; }, at + 360);") in js
+    assert ("pbxLater(function () { pbxPulse(ag); pbxTween(0, 1, 520, function (f) { agQ(ag, q, f); if (q === hq) agHc(ag, f); }); "
+            "pc.textContent = Math.round((q + 1) / m * 100) + '%'; }, at + 360);") in js
     assert ("tbs.forEach(function (nd) { nd.classList.add('on'); }); ag.classList.add('on'); agAll(ag); pc.textContent = '100%';") in js, \
         "итог без анимации — собранный ИИ-сотрудник, 100 %"
     # энергия бежит по общим часам: «Установка» собирает этот итог заново — пунктир подхватывается с той же фазы, без рывка (FR-SITE222)
@@ -1272,8 +1279,24 @@ def test_playbook_turns_the_map_into_an_ai_employee():
     # идёт справа — кольцо заполняется подряд, а не четвертью у карточки); собран (.full) — одна маска кольца, без швов
     ring = css[css.index("  .pbx-ag::before {"):]
     ring = ring[:ring.index("mask-composite: intersect; }") + 1]
-    assert ("background: conic-gradient(from calc(var(--ho) + 180deg), #8854F3 0deg, #8854F3 60deg, #F97316 150deg, #F97316 210deg, #8854F3 300deg, "
-            "#8854F3 360deg);") in ring
+    # ред. 06.12, ночь (FR-SITE231; владелец: «оранжевый только третий, а ты второй тоже оранжевый градиент сделал, там градиент должен
+    # быть только где оранж»): оранжевое — узкой дугой по линии карточки человека: чистое ±12°, к ±23° уходит в фиолетовый (линии соседних
+    # карточек — дальше 29°: на 1440×900 — 75° и 139° при 105°); цвет дуги — --hc, по умолчанию оранжевый
+    assert ("background: conic-gradient(from calc(var(--ho) + 180deg), #8854F3 0deg, #8854F3 157deg, var(--hc) 168deg, var(--hc) 192deg, "
+            "#8854F3 203deg, #8854F3 360deg);") in ring
+    assert "#F97316 150deg" not in css and "#8854F3 60deg" not in css
+    assert ".pbx-ag { --f1: 0deg; --f2: 0deg; --f3: 0deg; --f4: 0deg; --ho: 135deg; --hc: #F97316;" in css
+    # дуга загорается, когда до кольца дошла энергия карточки человека, а не со своей четвертью соседней (её линия — в той же четверти);
+    # сразу собранный («Установка», «Сопровождение», заход без анимации) — дуга оранжевая
+    assert "function agHq(L) { var q = -1; L.t.forEach(function (o, j) { if (q < 0 && o[1] === 'h') q = j; }); return q < 0 ? 2 : q; }" in js
+    assert ("ag.style.setProperty('--hc', 'rgb(' + Math.round(136 + 113 * k) + ', ' + Math.round(84 + 31 * k) + ', ' + Math.round(243 - 221 * k) + ')');"
+            in js), "f = 0 — #8854F3, 1 — #F97316"
+    birth = js[js.index("  function pbxBirth(now) {"):]
+    birth = birth[:birth.index("\n  }\n") + 4]
+    assert "ens = $$('.pbx-en', bot), hq = agHq(L);" in birth
+    assert birth.index("agAll(ag); pc.textContent = '100%';") < birth.index("return 0;") < birth.index("    agHc(ag, 0);\n"), "сначала фиолетовая — только у анимации"
+    assert "pbxTween(0, 1, 520, function (f) { agQ(ag, q, f); if (q === hq) agHc(ag, f); });" in birth
+    assert js.count("agHc(") == 3, "объявление, фиолетовая в начале рождения, загорание с энергией человека"
     for part in ("-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw))),",
                  "    mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw))),",
                  "conic-gradient(from 0deg, #000 0 var(--f1), transparent 0 90deg, #000 90deg calc(90deg + var(--f2)), transparent 0 180deg,",
@@ -1284,7 +1307,7 @@ def test_playbook_turns_the_map_into_an_ai_employee():
     assert css.count("conic-gradient(") == 3 and "from 270deg" not in css
     assert "function agQ(ag, q, f) { ag.style.setProperty('--f' + (q + 1), (Math.max(0, Math.min(1, f)) * 90).toFixed(2) + 'deg'); }" in js
     # оранжевое — по линии к карточке человека в столбике (угол по часовой стрелке от «12 часов»); место навыков общее у трёх сцен
-    assert "function agHo(L, g) {" in js and "var p = g.C[q < 0 ? 2 : q];" in js
+    assert "function agHo(L, g) {" in js and "var p = g.C[agHq(L)];" in js
     assert "return Math.round((Math.atan2(p.ex - g.ax, g.ay - p.ey) * 180 / Math.PI + 360) % 360);" in js
     for d in _pbx():
         for lang in ("ru", "en"):
@@ -1701,29 +1724,67 @@ def test_reduced_motion_has_no_transitions_that_delay_layout():
 
 
 def test_cta_clears_the_bubble_on_short_phones():
-    """FR-SITE230 (владелец 06.12: «проверь что все ок на всех экранах любых адаптивно»; «и эта кнопка везде до последнего!»). На
-    невысоком телефоне (iPhone SE, iPhone в Safari с панелями: 375×548…393×659, 360×640) группа «текст + рисунок + кнопка» над кружком не
-    помещается, и кружок закрывал до трети кнопки на «Диагностике» и экранах пути. Кнопка остаётся под контентом, но встаёт левее —
-    ровно настолько, чтобы её скруглённый край был не ближе 8 px к кольцу кружка (как в ряду кружка у FAQ); у левого края колонки места
-    не хватает — она плотнее (--ck); не хватает и так — стоит как была, кружок заходит на неё (FR-SITE217). Кружок не задевает — кнопка
-    по центру, как была. В браузере (375×548, 375×629, 390×664, 393×659, 360×640, 320×568, 390×844): кружок не закрывает кнопку ни на
-    одном экране, кнопка не уходит за левый край колонки, текст не обрезан."""
+    """FR-SITE232 (заменяет FR-SITE230; владелец 06.12: «сделай кнопку "Начать ИИ-трансформацию" по середине кнопку на мобиле а не
+    слева»). На невысоком телефоне (iPhone в Safari с панелями: 390×664, 393×659; 375×667, 360×640, 320×568) кружок задевал кнопку под
+    рисунком, и она уходила влево. Теперь кнопка стоит по центру, а поднимается группа над ней — по шагам и ровно на нужное (ctaNeed —
+    на сколько кнопке подняться, чтобы её скруглённый край был не ближе 8 px к кольцу кружка): «Диагностика» — отступы над рисунком и над
+    кнопкой до 8 px, зазоры сетки до 8 px, отступ под надзаголовком до 8 px, радар ниже, но не ниже 96 px (ctaLift); четыре экрана пути —
+    одинаково: зазоры, отступ под надзаголовком, сцена не ниже 150 px (pathLift). Группа по середине места над кружком не опускается ниже,
+    чем он пускает. Поджатием не поднять (375×548 — iPhone SE в Safari с панелями) — группа не трогается, кнопка, как раньше, левее
+    кружка ровно настолько, чтобы её край был не ближе 8 px к кольцу (запасной ход ctaClear; у края колонки — плотнее, --ck). В
+    браузере (320×568, 360×640, 375×667, 390×664, 393×659, 390×844 — по центру, зазор до кольца 7–9 px; 375×548 — «Диагностика» по
+    центру, путь и FAQ — левее кружка, зазор 8 px): кружок не закрывает кнопку ни на одном экране, рамка не прокручивается."""
     html = _html()
+    need = html[html.index("  function ctaNeed(sl, cv) {"):]
+    need = need[:need.index("\n  }\n") + 4]
+    assert "if (!a || !fr || !pr || !pr.offsetWidth || !a.offsetWidth || !CTAV || !CV().m || bubTop(sl) == null) return 0;" in need
+    assert "d = b.width / 2 + RINGP + 8 + rc," in need, "не ближе 8 px к кольцу; кнопка — капсула с полукругами радиуса h/2"
+    assert "return Math.abs(dx) < d ? Math.max(0, Math.ceil(o.y + rc - (by - Math.sqrt(d * d - dx * dx)))) : 0;" in need
+    # «Диагностика»: поднимаем, только если поднимет целиком (иначе — запасной ход), по шагам и ровно на нужное
+    lift = html[html.index("  function ctaLift(sl, sp, txt, vis, cv) {"):]
+    lift = lift[:lift.index("\n  }\n") + 4]
+    assert "if (nd > room) return;" in lift
+    assert "e.style.marginTop = Math.max(8, m - nd).toFixed(1) + 'px'; nd = ctaNeed(sl, cv);" in lift
+    assert "if (nd > 0 && rg > 8) { sp.style.rowGap = Math.max(8, rg - nd / 2).toFixed(1) + 'px'; nd = ctaNeed(sl, cv); }" in lift
+    assert "if (nd > 0 && km > 8) { k.style.marginBottom = Math.max(8, km - nd).toFixed(1) + 'px'; nd = ctaNeed(sl, cv); }" in lift
+    assert "var rh = rd ? rd.getBoundingClientRect().height / (CV().k || 1) : 0;" in lift, "радар — SVG: offsetHeight у него нет"
+    assert "if (nd > 0 && rh > 96) rd.style.maxHeight = Math.max(96, Math.floor(rh - nd)) + 'px';" in lift
+    # четыре экрана пути — одинаково на всех четырёх, сцена не ниже 150 px (столбик из четырёх навыков — без нахлёста)
+    pl = html[html.index("  function pathLift(it, o) {"):]
+    pl = pl[:pl.index("\n  }\n") + 4]
+    assert "if (nd > 2 * Math.max(0, rg - 8) + Math.max(0, km - 8) + Math.max(0, ph - 150)) return;" in pl
+    assert "rg = Math.max(8, rg - nd / 2); it.forEach(function (q) { q.sp.style.rowGap = rg.toFixed(1) + 'px'; });" in pl
+    assert "km = Math.max(8, km - nd);" in pl and "it.forEach(function (q) { q.txt.style.minHeight = th + 'px'; });" in pl, "текст — снова одной высоты"
+    assert "if (ph > 150) it.forEach(function (q) { q.pbx.style.setProperty('--ph', Math.max(150, ph - nd) + 'px'); });" in pl
+    fit = html[html.index("  function pathFit(phone) {"):html.index("  function pathLift(it, o) {")]
+    assert "o.sp._vm = null; liftOff(o.sp); });" in fit and "    pathLift(it, o);\n  }" in fit
+    assert ("function liftOff(sp) { var k = $('.kicker', sp), rd = $('#radar', sp); sp.style.rowGap = ''; if (k) k.style.marginBottom = ''; "
+            "if (rd) rd.style.maxHeight = ''; }") in html
+    # раскладка: сброс → поджатие → по середине, но не ниже, чем пускает кружок → запасной ход
+    mob = html[html.index("  function mobLayout() {"):html.index("  function pkFit(phone) {")]
+    assert ("var cv0 = $('.cta-v', sp) || $('.cs-v', sp); if (cv0) cv0.style.marginTop = ''; ctaClear(sl, cv0, true); "
+            "if (!sl || !sl.classList.contains('sc-s')) liftOff(sp);") in mob, "у четырёх экранов пути поджатие ставит pathFit"
+    i1 = mob.index("if (CTAV && sl && !sl.classList.contains('sc-s')) ctaLift(sl, sp, txt, vis, cv0);")
+    i2 = mob.index("if (sh0 > 0) { var nd1 = ctaNeed(sl, cv0); if (nd1 > 0) sp.style.marginTop = Math.max(0, (parseFloat(sp.style.marginTop) || 0) - nd1) + 'px'; }")
+    i3 = mob.index("        ctaClear(sl, cv0);\n        return;")
+    assert i1 < mob.index("var lim0 = fr.clientHeight") < i2 < i3
+    # запасной ход — прежний сдвиг влево (FR-SITE230): без перестройки строки, плотность — как у кнопки в ряду кружка FAQ
     fn = html[html.index("  function ctaClear(sl, cv, off) {"):]
     fn = fn[:fn.index("\n  }\n") + 4]
     assert "if (!cv || !cv.classList.contains('cta-v')) return;" in fn
     assert "cv.classList.remove('cta-x'); cv.style.removeProperty('--cx'); cv.style.removeProperty('--ck');" in fn
     assert "R = b.width / 2 + RINGP + 8, cl = frOff(inn, fr).x," in fn, "не ближе 8 px к кольцу; левый край — край колонки"
     assert "var x1 = bx - Math.sqrt((R + rc) * (R + rc) - dy * dy) + rc, x0 = frOff(a, fr).x, w0 = a.offsetWidth;" in fn
+    assert "if (x0 + w0 <= x1) return;" in fn, "кружок не задевает — по центру"
     assert "if (x1 - w0 >= cl) { cv.style.setProperty('--cx', Math.ceil(x0 + w0 - x1) + 'px'); return; }" in fn
-    assert "if (w1 >= w0 || cl + w1 > x1) { cv.classList.remove('cta-x'); cv.style.removeProperty('--ck'); return; }" in fn, "не помещается и плотной — как была"
+    assert "if (w1 >= w0 || cl + w1 > x1) { cv.classList.remove('cta-x'); cv.style.removeProperty('--ck'); return; }" in fn, "не помещается и плотной — по центру"
     assert "cv.style.setProperty('--cx', Math.max(0, Math.round(frOff(a, fr).x - cl)) + 'px');" in fn
-    # сброс — при каждой раскладке; расчёт — после того, как группа встала (экраны с рисунком; у кейсов на месте кнопки — поиск)
-    assert "var cv0 = $('.cta-v', sp) || $('.cs-v', sp); if (cv0) cv0.style.marginTop = ''; ctaClear(sl, cv0, true);" in html
-    assert "        /* кружок задевает кнопку под рисунком — она левее (FR-SITE230) */\n        ctaClear(sl, cv0);\n        return;" in html
-    # сдвиг — без перестройки строки (position: relative), плотность — те же правила, что у кнопки в ряду кружка FAQ
     assert "#cv .cta-x { position: relative; left: calc(-1 * var(--cx, 0px)); }" in html
     assert "#cv .cta-b .btn-s, #cv .cta-x .btn-s { padding: 0 calc(1.15rem - 0.35rem * var(--ck, 0)); font-size: calc(11.5px - 0.5px * var(--ck, 0));" in html
+    # собранные страницы — без этого (кнопки под контентом у них нет, CTAV — false)
+    for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html", "about/index.html", "about/ru/index.html"):
+        page = _read(rel)
+        assert "#cv .cta-x" not in page, rel
 
 
 def test_cta_under_the_content_and_left_column_in_place():
@@ -1806,27 +1867,42 @@ def test_cases_search_takes_the_button_place_on_the_phone():
 
 
 def test_phone_faq_has_air_and_the_button_in_the_bubble_row():
-    """FR-SITE220 (владелец 05.12, снимок FAQ на 360×640: «тут как будто воздуха нет да и везде можно ж так растянуть чтоб кнопка пониже
-    была»; про экраны с рисунком, снимок «Маппинг — было»: «мне так норм»). FAQ на телефоне и в мобильной версии главной: кнопка под
-    списком уходит вниз, в ряд кружка — её середина на одной линии с конвертом, она слева от кружка и держит 8 px от кольца прогресса
-    (кольцо — на RINGP px шире кружка); по центру колонки, если кружок её не задевает (планшет), иначе от левого края колонки; не хватает
-    места — кнопка плотнее ровно настолько, насколько нужно (--ck, ширина проверяется замером); не помещается и так — над кружком, по
-    центру. Поля строк — до 0,85rem, список не ниже верха кружка; раскрытый ответ не доходит до кнопки — строки плотнее, плавно, не
+    """FR-SITE220, ред. FR-SITE232 (владелец 05.12, снимок FAQ на 360×640: «тут как будто воздуха нет да и везде можно ж так растянуть
+    чтоб кнопка пониже была»; про экраны с рисунком, снимок «Маппинг — было»: «мне так норм»; 06.12: «сделай кнопку "Начать
+    ИИ-трансформацию" по середине кнопку на мобиле а не слева»). FAQ на телефоне и в мобильной версии главной: кнопка под списком уходит
+    вниз и стоит по центру колонки — в ряду кружка (её середина на одной линии с конвертом, 8 px от кольца прогресса; кольцо — на RINGP
+    px шире кружка), если кружок её там не задевает (планшет), иначе — над кружком (телефон). Над кнопкой по центру не помещается список
+    (375×548) или раскрытый длинный ответ (невысокий телефон: строки уже по 4 px) — запасной ход, как раньше: в ряду кружка слева от него,
+    от левого края колонки, не хватает места — плотнее ровно настолько, насколько нужно (--ck, ширина проверяется замером); ответ закрыли —
+    кнопка обратно по центру. Переезд — плавно, 0,3 с, как поля строк (прежние место и плотность без перехода, новые — с ним; переход
+    плотности — только пока кнопка едет). Поля строк — до 0,85rem, список не ниже верха кружка; раскрытый ответ не доходит до кнопки — строки плотнее, плавно, не
     плотнее 4 px; экран не листается, заголовок стоит. Ширина кнопки меряется сразу (у .btn переходы только цвета, тени и сдвига —
     FR-SITE226) и после загрузки шрифта. На экранах с рисунком (диагностика, путь, кейсы) — как было: кнопка по центру сразу под контентом, сцены не растягиваются.
     Компьютер — без изменений. В браузере: 360×640, 375×667, 390×844, 412×915, 768×1024, RU и EN — зазор до кольца 8 px, каждый из восьми
-    ответов без прокрутки и не доходит до кнопки; все экраны, кроме FAQ, на телефоне и компьютере — геометрия та же, что до правки."""
+    ответов без прокрутки и не доходит до кнопки; все экраны, кроме FAQ, на телефоне и компьютере — геометрия та же, что до правки.
+    Ред. FR-SITE232 — в браузере 320×568, 360×640, 375×667, 390×664, 393×659, 390×844, 412×915, RU и EN: список закрыт — кнопка по центру
+    над кружком, 7,5–8,5 px до кольца (320×568 — 6,4: холст уменьшен); раскрыт ответ на невысоком телефоне — кнопка в ряду кружка (как до
+    правки), каждый из восьми ответов без прокрутки и не доходит до кнопки (12–21 px); 390×844 и 412×915 — по центру и с раскрытым
+    ответом (25–27 px); покадрово (390×664, 360×640) кнопка едет за 0,3 с без скачков туда и обратно, ширина меняется так же плавно
+    (244 → 231 px, 244 → 201 px); 375×548 — в ряду кружка слева, 8 px до кольца (раскрытый ответ там заходит на кнопку — как и до правки)."""
     html = _html()
     pcss = html[html.index("/* page:css:start */"):html.index("/* page:css:end */")]
     for r in ("#cv .cta-b { position: absolute; margin: 0; z-index: 3; }",
               "#cv .cta-b .btn-s, #cv .cta-x .btn-s { padding: 0 calc(1.15rem - 0.35rem * var(--ck, 0)); font-size: calc(11.5px - 0.5px * var(--ck, 0));",
               "letter-spacing: calc(0.1em - 0.08em * var(--ck, 0)); gap: calc(0.55rem - 0.17rem * var(--ck, 0)); }",
-              "#cv #faq .qa summary { transition: padding 0.3s ease; }", "#cv #faq .qa-mz .qa summary { transition: none; }"):
+              "#cv #faq .qa summary { transition: padding 0.3s ease; }", "#cv #faq .qa-mz .qa summary { transition: none; }",
+              "#cv #faq .cta-b { transition: left 0.3s ease, top 0.3s ease; }", "#cv #faq .cta-b.cta-mz { transition: none; }",
+              "#cv #faq .cta-b.cta-gl .btn-s { transition: padding 0.3s ease, font-size 0.3s ease, letter-spacing 0.3s ease, gap 0.3s ease,\n"
+              "      background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }"):
         assert r in pcss, r
+    # переход плотности — только у переезжающей кнопки: у .btn самой по себе размеры без переходов (FR-SITE226)
+    assert pcss.count(".cta-gl") == 2 and html.count("cta-gl") == 6, "правило, комментарий, сброс в ctaBot, ctaGlide (добавить, снять)"
     assert pcss.index("@container stage (max-width:1023px) {\n    #cv .cta-b {") > 0, "только мобильная версия"
     # замер — сразу: у кнопки размеры без переходов (FR-SITE226); место — только на главной, на телефоне, у экрана с кружком
     assert "ctaBot0" not in html and "a.style.transition = 'none'" not in html
-    assert "  function ctaBot(sl, cv) {\n    if (!cv) return null;\n    var a = cv.firstElementChild;" in html
+    assert "  function ctaBot(sl, cv, side) {\n    if (!cv) return null;\n    var a = cv.firstElementChild;" in html
+    assert ("cv.classList.remove('cta-b'); cv.classList.remove('cta-gl'); cv.style.left = cv.style.top = cv.style.width = ''; "
+            "cv.style.removeProperty('--ck'); cv._y = cv._ct = null;\n    var pr = $('#bubble-probe'),") in html, "замер — без перехода плотности"
     assert ("if (!CTAV || !CV().m || !a || !fr || !inn || !pr || !pr.offsetWidth || !sl || sl.getAttribute('data-head') !== 'bubble' || "
             "!cv.offsetHeight) return null;") in html
     # 8 px от кольца прогресса: кольцо — на RINGP шире кружка, то же число ставит placeAux
@@ -1834,28 +1910,45 @@ def test_phone_faq_has_air_and_the_button_in_the_bubble_row():
     assert "R = b.width / 2 + 8," not in html, "считали от кружка без кольца — зазор до кольца был 3 px"
     assert ("yc = Math.min(m ? m.top + m.height / 2 : b.top + b.height - rc, fr.clientHeight - 10 - rc),\n"
             "        dy = Math.abs(yc - by), x1 = dy < R + rc ? bx - Math.sqrt((R + rc) * (R + rc) - dy * dy) + rc : cr,") in html
-    # по центру колонки → от левого края → плотнее (с проверкой замером) → над кружком
-    assert "if ((cl + cr + w0) / 2 <= x1) return put((cl + cr - w0) / 2, yc - h / 2, true);" in html
-    assert "if (cl + w0 <= x1) return put(cl, yc - h / 2, true);" in html
-    assert ("for (;;) { cv.style.setProperty('--ck', k.toFixed(2)); if (k >= 1 || cl + a.offsetWidth <= x1) break; "
-            "k = Math.min(1, k + 0.02); }") in html
-    assert "return put((cl + cr - w0) / 2, b.top - 10 - h, false);" in html
+    # по центру: в ряду кружка → над кружком; запасной ход (side): от левого края → плотнее (с проверкой замером)
+    bot = html[html.index("  function ctaBot(sl, cv, side) {"):]
+    bot = bot[:bot.index("\n  }\n") + 4]
+    i1 = bot.index("if ((cl + cr + w0) / 2 <= x1) return put((cl + cr - w0) / 2, yc - h / 2, true);")
+    i2 = bot.index("if (!side) return put((cl + cr - w0) / 2, b.top - RINGP - 8 - h, false);")
+    i3 = bot.index("if (cl + w0 <= x1) return put(cl, yc - h / 2, true);")
+    i4 = bot.index("for (;;) { cv.style.setProperty('--ck', k.toFixed(2)); if (k >= 1 || cl + a.offsetWidth <= x1) break; k = Math.min(1, k + 0.02); }")
+    assert i1 < i2 < i3 < i4 and bot.rstrip().endswith("cv.style.removeProperty('--ck');\n    return null;\n  }")
     assert "cv._ct = Math.round(y); cv._g = g; cv._y = low ? Math.floor(b.top - 10) : Math.round(y) - g; return cv._y;" in html
     assert "var op = cv.offsetParent, o2 = op && op !== fr && fr.contains(op) ? frOff(op, fr) : { x: 0, y: 0 };" in html, "у FAQ — от колонки"
     # экраны с рисунком — как было (владелец: «мне так норм»): ctaBot их не трогает, сцены не растягиваются
-    assert html.count("ctaBot(") == 3, "комментарий в стилях, объявление и вызов у FAQ — других вызовов нет"
+    assert html.count("ctaBot(") == 5, "два комментария в стилях, объявление и два вызова у FAQ (по центру, запасной) — других нет"
     mob = html[html.index("  function mobLayout() {"):html.index("  function pkFit(phone) {")]
     assert len(mob) > 2000 and "pathFit(phone);" in mob
-    assert "ctaBot(" not in mob and "ctaOff(" not in mob
+    assert "ctaBot(" not in mob and "ctaOff(" not in mob and "ctaBot(sl, cv0" not in html
     assert "p0 * 1.3" not in html and "cv0._y" not in html and "o.cv._y" not in html
     assert ("var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot = function () {\n"
             "              var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },") in html
     # FAQ: строки свободнее, раскрытый ответ — плотнее до 4 px и плавно; пересчёт не посреди перехода; после шрифта — тоже
-    fl = html[html.index("  function faqLoose(f, fr, qa, hd, cv) {"):html.index("  function pinFaq() {")]
+    fl = html[html.index("  function faqLoose(f, fr, qa, hd, cv, strict) {"):html.index("  function pinFaq() {")]
+    # кнопка по центру над кружком (strict): раскрытый ответ обязан поместиться над ней при строках в 4 px — иначе запасной ход
+    assert fl.index("if (qc < 5) return false;") < fl.index("if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < 4) return false;") < fl.index("var qt = ")
     assert "cap = 0.85 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16), l1 = cv._y - y0, l2 = cv._ct - cv._g - y0;" in fl
     assert "var qt = a ? Math.max(4, Math.min(qc, q0 + (l2 - top - L - a) / (2 * n))) : qc," in fl
     assert "f._qt = Date.now();" in fl
-    assert "if (ctaBot($('#faq'), cv1) != null && faqLoose(f, fr, qa, hd, cv1)) { if (G) bubCls(state.i, state.headKind, true); return; }" in html
+    pf = html[html.index("  function pinFaq() {"):]
+    j1 = pf.index("var qp0 = f.style.getPropertyValue('--qp'), cp = cv1 && cv1.classList.contains('cta-b') ? "
+                  "[cv1.style.left, cv1.style.top, cv1.style.getPropertyValue('--ck')] : null;")
+    j2 = pf.index("if (ctaBot($('#faq'), cv1) != null && faqLoose(f, fr, qa, hd, cv1, true)) { ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); return; }")
+    j3 = pf.index("if (qp0) f.style.setProperty('--qp', qp0);")
+    j4 = pf.index("if (ctaBot($('#faq'), cv1, true) != null && faqLoose(f, fr, qa, hd, cv1)) { ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); return; }")
+    # переезд плавно: прежнее место без перехода, стиль посчитан, новое — с переходом; первый расчёт (кнопка внизу не стояла) — сразу
+    gl = html[html.index("  function ctaGlide(cv, cp) {"):]
+    gl = gl[:gl.index("\n  }\n") + 4]
+    assert "if (cp[0] === nl && cp[1] === nt && cp[2] === nk) return;" in gl
+    assert ("cv.classList.add('cta-mz'); cv.style.left = cp[0]; cv.style.top = cp[1]; ck(cp[2]); void cv.offsetWidth;\n"
+            "    cv.classList.remove('cta-mz'); cv.classList.add('cta-gl'); cv.style.left = nl; cv.style.top = nt; ck(nk);\n"
+            "    clearTimeout(cv._gl); cv._gl = setTimeout(function () { cv.classList.remove('cta-gl'); }, 450);") in gl
+    assert j1 < j2 < j3 < j4 < pf.index("ctaOff(cv1); f.classList.add('qa-mz');"), "по центру → запасной ход → под списком, как раньше"
     assert "ctaOff(cv1); f.classList.add('qa-mz');" in html and "void f.offsetHeight; f.classList.remove('qa-mz');" in html
     assert "if (f && f._qt && Date.now() - f._qt < 340) { clearTimeout(f._qT); f._qT = setTimeout(pinFaq, 360); return; }" in html
     assert "var f = function () { placeLang(); mobLayout(); buildPath(); fitPricing(); fitOne(); pinFaq(); };" in html
@@ -2260,8 +2353,10 @@ def test_titles_are_two_lines_and_ledes_one_line():
     все, короче, уберем штуки»): строка под заголовком осталась только у первого экрана, цен и FAQ — у диагностики, четырёх сцен пути и
     финала её нет. Ред. 05.12 (FR-SITE221; владелец: «там, где и трансформация в одной подписке, там надо убрать вот это по числу
     сотрудников, помесячно») — у цен строки нет. Ред. 06.12 (FR-SITE229; владелец: «@Веду весь путь — от интервью до поддержки@ -
-    убери») — у FAQ строки нет: она осталась только у первого экрана. Не влезает (телефон, длинный перевод, окно 1024…1179) — кегль ровно
-    по колонке (`fitOne`). Невысокое окно мобильной версии: радар диагностики ниже — кнопка не уходит за край (920×700)."""
+    убери») — у FAQ строки нет: она осталась только у первого экрана. Ред. 06.12, ночь (FR-SITE233; владелец: «вообще убери этим серым
+    фразу … никаких подтайтлов давай не делать») — и у первого экрана строки нет: подзаголовков на главной нет совсем. Не влезает
+    (телефон, длинный перевод, окно 1024…1179) — кегль ровно по колонке (`fitOne`). Невысокое окно
+    мобильной версии: радар диагностики ниже — кнопка не уходит за край (920×700)."""
     html = _html()
     deck = html[html.index('<main class="deck" id="deck">'):html.index('</main>')]
     en = html[html.index("    en: {"):]
@@ -2279,13 +2374,9 @@ def test_titles_are_two_lines_and_ledes_one_line():
             keys = re.findall(r'<span class="l" data-i18n="([\w.]+)">', body)
             assert len(keys) == 2 and all(("'%s': '" % k) in en for k in keys), sid
         ones = re.findall(r'<p class="(?:lede|hero-sub) one[^"]*" data-i18n="([\w.]+)">([^<]+)</p>', sec)
+        assert not ones and '<p class="lede' not in sec and 'class="hero-sub' not in sec, ("подзаголовка нет (FR-SITE216, FR-SITE233)", sid)
         if sid == "cases":
-            assert not ones and '<form class="cs-q" id="cs-q" role="search" novalidate>' in sec, "у кейсов под заголовком — строка поиска"
-        elif sid == "hero":
-            assert len(ones) == 1, ("под заголовком — одна строка", sid, ones)
-            assert ("'%s': '" % ones[0][0]) in en, (sid, ones[0][0])
-        else:
-            assert not ones and '<p class="lede' not in sec and 'class="hero-sub' not in sec, ("подзаголовка нет (FR-SITE216)", sid)
+            assert '<form class="cs-q" id="cs-q" role="search" novalidate>' in sec, "у кейсов под заголовком — строка поиска"
     assert ".one { white-space: nowrap;" in html
     assert ("    $$('.h1, .h2').forEach(function (el) {\n      el.style.fontSize = '';\n      var p = el.parentElement, cs = getComputedStyle(p), "
             "w = Math.min(el.clientWidth, p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)), sw = 0;\n"
