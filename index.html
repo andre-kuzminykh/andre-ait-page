@@ -71,7 +71,7 @@
     var l = null;
     try { l = localStorage.getItem('ait_lang'); } catch (e) {}
     var q = (location.search.match(/[?&]lang=(ru|en)\b/) || [])[1];
-    window.AIT_Q = location.search; /* адрес до того, как страница его перепишет: эксперименты ?x=1 (FR-SITE243, FR-SITE244) */
+    window.AIT_Q = location.search; /* адрес до того, как страница его перепишет: эксперимент ?x=1 (FR-SITE243) */
     l = window.AIT_PAGE_LANG || q || l || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');
     document.documentElement.lang = l === 'en' ? 'en' : 'ru';
     document.documentElement.className += ' has-js';
@@ -141,6 +141,12 @@
     /* сначала заголовок с подзаголовком, под ними рисунок, под рисунком — кнопка */
     #cv .vis-top > .vis { order: 0; margin: clamp(1.1rem, 3cqh, 1.8rem) 0 0; }
     #cv .vis-top > .cta-v { order: 1; }
+    /* четыре сцены пути (FR-SITE245; владелец 06.12: «сверху подпись серая, потом анимация, потом выборы из менеджмента и т. д. … и
+       видишь, чтобы расстояния между друг другом проверь нормальные, а не вот это вот»): заголовок → подпись → анимация → вкладки →
+       кнопка, отступы между ними ровные — без зазора сетки поверх полей (было по 50 px: зазор сетки и поле по 25) */
+    #cv .sc-s .vis-top { row-gap: 0; }
+    #cv .sc-s .vis-top > .vis { margin-top: clamp(1rem, 2.6cqh, 1.5rem); }
+    #cv .sc-s .vis-top > .cta-v { margin-top: clamp(1rem, 2.6cqh, 1.5rem); }
     /* кейсы (FR-SITE219; владелец 05.12: «давай где поиск он будет вместо кнопки на мобиле»): поиск — на месте кнопки «Начать
        ИИ-трансформацию» других экранов, сразу под лентами задач (.cs-v, отступ — как у кнопки); форму переносит сюда csPlace(). На
        компьютере место пустое и скрыто — поиск под заголовком, как был. У лендинга ИИ-стратегии кнопки нет — поиск там, где был */
@@ -544,31 +550,27 @@
     cursor: pointer; border: 0; background: none; color: #fff; font-size: 14px; transition: color 0.2s; }
   @media (hover:hover) { .snd:hover { color: var(--p2); } }
   .speaker .role { font-size: 12px; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.08em; }
-  /* эксперимент (FR-SITE243, ?x=1; владелец 06.12: «там, где Андрей и консультант написано… чтобы снизу было написано „Масштабируй
-     бизнес без роста штата“»): плашка в две строки — имя и роль, под ними строка; «бизнес» оранжевым, «штата» фиолетовым, как в финале */
+  /* эксперимент (FR-SITE243, ?x=1; владелец 06.12: «там, где Андрей и консультант написано… чтобы снизу было написано…»; ред. 06.12:
+     «неровно всё, микрофон по центру выровнять, в подписи не надо цветов, там тот же шрифт и написано „Рост бизнеса без роста штата“ —
+     и на англ одинаковые слова»; «это тоже по серединке, по центру бейджа выровни»): плашка в две строки — имя и роль, под ними строка
+     тем же шрифтом, что роль (12 px, прописные, белым на 80 %), без цветов; обе строки — по центру друг под другом, звук слева — по
+     середине высоты плашки; поля сверху и снизу равные. Без эксперимента обёртки строк (.sp-t, .sp-1) не участвуют в раскладке — плашка
+     как была: звук, имя, черта, роль в один ряд */
+  .speaker .sp-t, .speaker .sp-1 { display: contents; }
   .speaker .tag { display: none; }
   /* ширина — по содержимому (max-content): плашка стоит от середины (left: 50%), и без этого её ужимает до половины экрана, а строка
-     вылезает за край (телефон, 1024 px). Строка — 11,5 px: плашка 310 px, и на самом узком холсте (360 px) до краёв по 25 px */
-  .x-tag .speaker { display: grid; grid-template-columns: auto auto auto 1fr; align-items: center; column-gap: 0.45rem; row-gap: 0; border-radius: 22px;
-    width: max-content; padding-top: 0.15rem; padding-bottom: 0.45rem; }
-  .x-tag .speaker .snd { grid-row: 1 / span 2; }
-  .x-tag .speaker .tag { display: block; grid-column: 2 / span 3; margin-top: -0.3rem; font-size: 11.5px;
-    letter-spacing: 0.01em; color: rgba(255,255,255,0.72); }
-  .x-tag .speaker .tag .go { color: #ff8a33; } .x-tag .speaker .tag .pv { color: #b08cff; }
-  /* плашка в две строки на 10 px выше — субтитры ролика над ней выше на столько же, зазор прежний */
+     вылезает за край (телефон, 1024 px) */
+  .x-tag .speaker { width: max-content; padding-top: 0.3rem; padding-bottom: 0.3rem; }
+  .x-tag .speaker .sp-t { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; }
+  .x-tag .speaker .sp-1 { display: flex; align-items: center; gap: 0.45rem; }
+  @container stage (min-width:1024px) { .x-tag .speaker .sp-1 { gap: 0.7rem; } }
+  .x-tag .speaker .tag { display: block; font-size: 12px; line-height: 1.3; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.08em; }
+  /* по-английски строка длиннее (40 знаков против 28): на узком телефоне кегль чуть меньше, чтобы плашка не доходила до краёв экрана
+     ближе 16 px (холст 360 px — 10,2 px; 412 px и шире — 12 px) */
+  html[lang=en].x-tag .speaker .tag { font-size: min(12px, calc((100cqw - 2 * 16px - 76px) / 25.6)); letter-spacing: 0.04em; }
+  /* плашка в две строки выше — субтитры ролика над ней выше на столько же, зазор прежний */
   .x-tag .caption { top: calc(var(--heroH) - 4.75rem); }
   @container stage (min-width:1024px) { .x-tag .caption { top: auto; bottom: calc(8% + 4.25rem); } }
-  /* эксперимент (FR-SITE244, ?x=1): раскладка «Плейбука» — a: как сейчас; b: вкладки, подпись, анимация, заголовок внизу; c: заголовок,
-     подпись, анимация, вкладки под ней; d: подпись, анимация, вкладки, заголовок внизу. Кнопка «Вариант» слева внизу переключает */
-  #playbook[data-lay=c] .pbx, #playbook[data-lay=d] .pbx { display: flex; flex-direction: column; }
-  #playbook[data-lay=c] .pbx-pick, #playbook[data-lay=d] .pbx-pick { order: 3; margin: 0.9rem 0 0; }
-  @container stage (max-width:1023px) {
-    #cv #playbook[data-lay=b] .vis-top > .vis, #cv #playbook[data-lay=d] .vis-top > .vis { order: 0; margin-top: 0; }
-    #cv #playbook[data-lay=b] .vis-top > :first-child, #cv #playbook[data-lay=d] .vis-top > :first-child { order: 1; margin-top: 1.2rem; }
-    #cv #playbook[data-lay=b] .vis-top > .cta-v, #cv #playbook[data-lay=d] .vis-top > .cta-v { order: 2; }
-  }
-  .x-sw { position: fixed; z-index: 90; left: 12px; bottom: 12px; padding: 0.6rem 0.95rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28);
-    background: rgba(10,10,14,0.88); color: #fff; font: 600 12px var(--fm); cursor: pointer; }
 
   @keyframes soundWaveIn { 0% { transform: scale(0.6); opacity: 0.5; } 100% { transform: scale(1); opacity: 0; } }
   .caption { position: fixed; z-index: 48; left: 50%; top: calc(var(--heroH) - 4.1rem); transform: translate(-50%, -100%); width: max-content; max-width: 92cqw; text-align: center; pointer-events: none; }
@@ -599,8 +601,11 @@
     .pr-r { margin-left: auto; margin-right: auto; }
   }
 
-  /* телефон: у заголовка одинаковые отступы сверху (надзаголовок) и снизу (ссылка) */
-  @container stage (max-width:767px) { .split .kicker { margin-bottom: 1.3rem; } .split .actions { margin-top: 1.3rem; }
+  /* телефон и планшет (FR-SITE250; владелец 06.12: «"Цены / ИИ-трансформация в одной подписке" — расстояние тоже между ними большое на
+     мобиле смотрю — пройдись по всем местам»): надзаголовок — ближе к заголовку, как на компьютере: зазор — около половины кегля
+     заголовка (0,7rem при 22 px; было 1,3rem — почти целый кегль). Снизу (ссылка, кнопка) — как было */
+  @container stage (max-width:1023px) { .kicker { margin-bottom: 0.7rem; } }
+  @container stage (max-width:767px) { .split .actions { margin-top: 1.3rem; }
     .frame .kicker { font-size: 12.5px; letter-spacing: 0.14em; } .frame .actions .link { font-size: 13.5px; } .frame .actions .link i { font-size: 11px; } }
 
   /* ===== 3. радар ===== */
@@ -772,15 +777,17 @@
   .pb-inc .fr { font-weight: 600; color: var(--o2); }
   .pb-inc a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 3px; transition: text-decoration-color 0.25s ease; }
   @media (hover:hover) { .pb-inc a:hover { text-decoration-color: #fff; } }
-  /* «Файлы для внедрения ИИ-сотрудников» — с чем совместимы: строка значков под текстом пункта (FR-SITE236; владелец 06.12: «пометить
-     как типа совместимо с и просто значками») — однотонные, как соцсети в финале; Нейроний — ссылкой */
-  .pb-inc li.pb-fl { flex-wrap: wrap; }
-  .pb-cw { flex: 0 0 100%; display: flex; align-items: center; gap: 0.6rem; margin-top: 0.35rem; padding-left: calc(14px + 0.65rem);
-    font-size: 11px; font-weight: 500; letter-spacing: 0.02em; color: var(--tx3); }
-  .pb-ic { display: inline-flex; align-items: center; gap: 0.65rem; }
-  .pb-ic svg { display: block; width: 15px; height: 15px; fill: rgba(255,255,255,0.72); transition: fill 0.2s ease; }
-  .pb-ic a { display: block; line-height: 0; text-decoration: none; }
-  @media (hover:hover) { .pb-ic a:hover svg { fill: #fff; } }
+  /* «Файлы для внедрения ИИ-сотрудников» — с чем совместимы (FR-SITE236, ред. FR-SITE253; владелец 06.12: «клоды и прочие n8n сделай в
+     цвете и тоже с гиперссылками», «"совместимы" — или как лучше, может в одну строчку»): значки — сразу за текстом пункта, в той же
+     строке, в цветах платформ (Claude — терракотовый, n8n — розовый, Codex и Нейроний — белые, как их знаки на тёмном) и ссылками на
+     их сайты. Отдельной строки «совместимо с» нет — это название группы для экранного диктора. Не помещаются в строку (узкий телефон) —
+     переносятся целиком под текст пункта, с его левого края */
+  .pb-ic { display: inline-flex; align-items: center; gap: 0.6rem; vertical-align: -2px; white-space: nowrap; }
+  .pb-ic a { display: block; line-height: 0; text-decoration: none; border-radius: 4px; transition: transform 0.2s ease, filter 0.2s ease; }
+  .pb-ic svg { display: block; width: 15px; height: 15px; }
+  .pb-ic .pi-cl svg { fill: #D97757; } .pb-ic .pi-cx svg { fill: #fff; } .pb-ic .pi-n8 svg { fill: #EA4B71; } .pb-ic .pi-nr rect { fill: #fff; }
+  @media (hover:hover) { .pb-ic a:hover { transform: translateY(-1px); filter: brightness(1.15); } }
+  .pb-ic a:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }
   /* кнопка во всю ширину рамки: светлая, при наведении — белая, стрелка сдвигается (без перелива цветом) */
   .pb-card .t-go { display: flex; align-items: center; justify-content: center; gap: 0.65rem; height: 52px; padding: 0 1.3rem; border: 0; border-radius: 15px;
     background: #f3eef8; color: #0b0a10; font: 600 13px var(--fm); letter-spacing: 0.02em; white-space: nowrap; text-decoration: none; cursor: pointer;
@@ -810,12 +817,12 @@
     .pb-inc { margin: 0.5rem 0 1rem; padding-top: 0.9rem; gap: 0.6rem; }
     /* пункты — 12 px; самый длинный («Файлы для внедрения ИИ-сотрудников») на узком телефоне переносится под свой текст, а не
        мельчит весь список (FR-SITE214; владелец 04.12: «не мельчи сильно») */
-    .pb-inc li { gap: 0.5rem; font-size: 12px; } .pb-cw { padding-left: calc(14px + 0.5rem); }
+    .pb-inc li { gap: 0.5rem; font-size: 12px; }
     .pb-card .t-go { height: 46px; font-size: 12px; }
   }
   /* невысокий телефон (до 700 px): рамка влезает целиком */
   @container stage (max-width:767px) and (max-height:700px) {
-    /* строка «Файлы для внедрения ИИ-сотрудников» со значками под ней (FR-SITE214, FR-SITE236): пункты чуть плотнее,
+    /* строка «Файлы для внедрения ИИ-сотрудников» со значками (FR-SITE214, FR-SITE236, FR-SITE253): пункты чуть плотнее,
        ползунок ниже — рамка цен над кнопкой письма без прокрутки (360 × 640) */
     #pricing .pb-inc { gap: 0.45rem; padding-top: 0.75rem; } #pricing .emp .rng { height: 34px; } }
   /* ===== 9. вопросы ===== */
@@ -866,7 +873,10 @@
   /* политика и условия — внизу финального экрана (блока «Путь» больше нет, владелец 01.12) */
   .scene .st-legal { position: absolute; z-index: 50; left: 0; right: 0; bottom: calc(var(--safe-b, env(safe-area-inset-bottom, 0px)) + 1.1rem); margin: 0; padding: 0 1rem; }
   @container stage (min-width:1024px) { #start .st-legal { left: 50cqw; right: 0; } html.side-r #start .st-legal { left: 0; right: 50cqw; } }
-  @container stage (max-width:1023px) { #start .hero-txt { padding-bottom: 5.6rem; } .scene .st-legal { bottom: calc(var(--safe-b, env(safe-area-inset-bottom, 0px)) + 0.55rem); padding: 0 3.6rem 0 1rem; gap: 0.2rem 1.1rem; font-size: 9px; } }
+  /* телефон и планшет (FR-SITE251; владелец 06.12, скрин финала: «поч не ровно»): поля подвала одинаковые слева и справа — соцсети,
+     ссылки и © стоят по оси экрана, как заголовок и кнопка (было 1rem слева и 3,6rem справа под письмо в углу — ряд уезжал влево на
+     ~21 px). Справа поле то же, что под письмо, — длинные ссылки (по-русски) переносятся на две строки по центру, а не заходят под него */
+  @container stage (max-width:1023px) { #start .hero-txt { padding-bottom: 6.6rem; } .scene .st-legal { bottom: calc(var(--safe-b, env(safe-area-inset-bottom, 0px)) + 0.55rem); padding: 0 3.6rem; gap: 0.2rem 1.1rem; font-size: 9px; } }
 
   /* ===== лента прогресса ===== */
 
@@ -987,25 +997,29 @@
      как компоненты»; «должно быть видно, где используются циклы, где ветвление, короче, там, мержи»; «все операции только это глаголы…
      То, что AI как бы фиолетовым, то, что человек оранжевым, то, что система серым»; вечер: «в туби тоже 4 карточки»; ред. 04.12,
      ночь — 05.12 (FR-SITE207…218): «рекомендация от Андрея AI убери», «файлы… снизу подпись… белая», «3 полоски… справа». Поэтому:
-     · сверху у каждой из четырёх сцен — одни и те же вкладки десяти функций в два ряда: значок и слово, выбранная — белая, без черты;
-       выбор общий для четырёх экранов;
+     · над сценой — серая подпись, что происходит; под сценой — одни и те же вкладки десяти функций в два ряда (ред. 06.12,
+       FR-SITE245): значок и слово, выбранная — белая, без черты; выбор общий для четырёх экранов;
      · карточка — один компонент на все сцены: рамка цвета исполнителя, значок и глагол до двух строк; схема — в две колонки, связи —
        SVG цвета карточки, из которой выходят: следом, слияние, развилка, цикл «нет» по полю;
-     · ИИ-сотрудник — круг в центре сцены, четыре места вокруг — по углам: в «Плейбуке» туда разлетаются четыре карточки «как будет»,
-       в «Установке» на тех же местах — рабочие системы (серые); в «Поддержке» ИИ-сотрудник слева, файлы падают в него сверху, справа —
-       три полоски «скорость, качество, стоимость».
+     · ИИ-сотрудник — круг посередине сцены, на одном месте в трёх сценах (FR-SITE227, FR-SITE240, FR-SITE247): в «Плейбуке» навыки
+       расходятся по сторонам — человека налево, ИИ направо; в «Установке» на их местах — рабочие системы задач; в «Сопровождении»
+       задачи прилетают в него слева, справа — три полоски «скорость, качество, стоимость».
      Без рамок вокруг сцены и подложек, без свечений и бегущего белого; анимации — transform, opacity, штрих SVG ===== */
   .sc-s .split > .vis, .pbx { min-width: 0; }
   /* --nw — ширина карточки (не больше), --cg — промежуток между колонками, --rh — высота карточки, --st — шаг рядов, --bk — поле
-     под возврат «нет», --ph — высота сцены, --tw — круг ИИ-сотрудника; «Сопровождение» (FR-SITE228): --sw — подпись артефакта не
-     шире, --mw — столбик показателей не уже (по ним считается общее место ИИ-сотрудника, agGeo) */
-  .pbx { position: relative; width: min(100%, 38rem); margin: 0 auto; --nw: 204px; --cg: 64px; --rh: 46px; --st: 76px; --bk: 18px; --ph: 330px; --tw: 136px;
-    --lw: 132px; --ln: 46px; --lg: 9px; --cr: 20px; --sg: 22px; --rs: 62px; --vh: 16px; --af: 14px; --sw: 100px; --mw: 140px; }
+     под возврат «нет», --ph — высота сцены, --tw — круг ИИ-сотрудника, --ln — от него зависит зазор карточки до кольца, --cr — место
+     над системой под конфетти; «Сопровождение» (FR-SITE228): --vh — высота строки показателя, --af — значок артефакта, --mw — столбик
+     показателей не шире (FR-SITE248: полоски короче) */
+  .pbx { position: relative; width: min(100%, 38rem); margin: 0 auto; --nw: 204px; --cg: 64px; --rh: 46px; --st: 76px; --bk: 18px; --ph: 220px; --tw: 136px;
+    --ln: 46px; --cr: 20px; --vh: 16px; --af: 14px; --mw: 140px; }
   .pbx-stage { position: relative; height: var(--ph); }
   .pbx.swap .pbx-stage > * { opacity: 0 !important; transition: opacity 0.4s ease; }
+  /* сцену пересобрали под новый размер окна (pbxRefit, FR-SITE249): итог встаёт разом, без переходов — ничего не летит. Селектор
+     сильнее правил с !important у карточек (.pbx .pbx-nd.vf > i) */
+  .pbx.sc.now .pbx-stage *, .pbx.sc.now .pbx-stage *::before, .pbx.sc.now .pbx-stage *::after { transition: none !important; }
   /* вкладки десяти функций (FR-SITE200): два ряда по пять — значок и слово; выбранная — белая, без черты под ней (владелец 04.12, ночь:
      «там не нужны дополнительные какое-то подчеркивание, чтобы лишнего не было такого») */
-  .pbx-pick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.2rem 0.3rem; margin: 0 0 1.1rem; }
+  .pbx-pick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.2rem 0.3rem; margin: var(--pkm, 1rem) 0 0; }
   .pbx-pick button { position: relative; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 0.45rem; height: 32px; padding: 0 0.35rem;
     border: 0; border-radius: 8px; background: none; color: rgba(255,255,255,0.4); font: 600 var(--pkf, 10.5px)/1 var(--fm); letter-spacing: 0.06em; text-transform: uppercase;
     white-space: nowrap; cursor: pointer; transition: color 0.25s ease; }
@@ -1056,8 +1070,8 @@
   .pbx-nd.mg { transform: none; transition: opacity 0.45s ease, left 1s cubic-bezier(0.65,0,0.35,1), top 1s cubic-bezier(0.65,0,0.35,1); }
   .pbx-nd.mg > i, .pbx-nd.mg .nm { opacity: 0; transition: opacity 0.4s ease 0.12s; }
   .pbx-nd.mg.on > i, .pbx-nd.mg.on .nm { opacity: 1; }
-  /* навыки уходят столбиком направо, к рождению ИИ-сотрудника (FR-SITE227): сначала по высоте, потом вбок — пути карточек не
-     пересекаются, друг на друга они не наезжают */
+  /* навыки расходятся по сторонам рождающегося ИИ-сотрудника — человека налево, ИИ столбиком направо (FR-SITE227, FR-SITE240,
+     FR-SITE247): сначала по высоте, потом вбок — пути карточек не пересекаются, друг на друга они не наезжают */
   .pbx-nd.mv { transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1), top 0.7s cubic-bezier(0.65,0,0.35,1), left 1s cubic-bezier(0.65,0,0.35,1) 0.25s,
     width 1s cubic-bezier(0.65,0,0.35,1) 0.25s, height 0.7s cubic-bezier(0.65,0,0.35,1); }
   /* телефон и планшет (FR-SITE240): ИИ-сотрудник по центру, карточка задачи — значок над словами; слова гаснут, пока карточка едет */
@@ -1067,9 +1081,8 @@
   .pbx-nd.vt > i, .pbx-nd.vt .nm { transition: opacity 0.35s ease; }
   .pbx .pbx-nd.vf > i, .pbx .pbx-nd.vf .nm { opacity: 0 !important; transition: opacity 0.25s ease !important; }
   /* подпись к анимации (FR-SITE242): одна строка над сценой, меняется плавно */
-  .pbx-cap { min-height: 1.35em; margin: -0.35rem 0 0.6rem; font: 600 12.5px/1.35 var(--fd); color: rgba(255,255,255,0.74); text-align: center; transition: opacity 0.22s ease; }
+  .pbx-cap { min-height: 1.35em; margin: 0 0 var(--cpm, 0.6rem); font: 500 12.5px/1.35 var(--fd); color: var(--tx3); text-align: center; transition: opacity 0.22s ease; }
   .pbx-cap.out { opacity: 0; }
-  .pbx-cap b { font-weight: 700; } .pbx-cap b.a { color: #b08cff; } .pbx-cap b.h { color: #ff8a33; }
   /* связи схемы (FR-SITE201): SVG поверх сцены, под карточками; линия — цвета карточки, из которой выходит, рисуется штрихом; наконечник
      и подпись «да» / «нет» появляются, когда линия дошла */
   .pbx-eg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -1118,6 +1131,19 @@
     mask-composite: intersect; }
   .pbx-ag.full::before { -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw)));
     -webkit-mask-composite: source-over; mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw))); mask-composite: add; }
+  /* обучение («Сопровождение», FR-SITE254): слой ::after поверх кольца — градиент от входа (--ta: оранжевый — решение человека,
+     светло-фиолетовый — свои задачи, .ai) к фиолетовому на дальней стороне; виден только разлившийся участок — по --tp в обе стороны от
+     входа (вторая маска). Стоит на месте и заполняется, не крутится; разлился — гаснет */
+  .pbx-ag::after { content: ''; position: absolute; inset: calc(var(--rw) * -1); z-index: -1; border-radius: 50%; pointer-events: none; opacity: 0;
+    background: conic-gradient(from var(--ta, 0deg), var(--tc, #F97316) 0deg, #8854F3 150deg, #8854F3 210deg, var(--tc, #F97316) 360deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw))),
+      conic-gradient(from calc(var(--ta, 0deg) - var(--tp, 0deg)), #000 0deg calc(var(--tp, 0deg) * 2), transparent 0deg);
+    -webkit-mask-composite: source-in;
+    mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw))),
+      conic-gradient(from calc(var(--ta, 0deg) - var(--tp, 0deg)), #000 0deg calc(var(--tp, 0deg) * 2), transparent 0deg);
+    mask-composite: intersect; transition: opacity 0.6s ease; }
+  .pbx-ag.tr::after { opacity: 1; transition-duration: 0.2s; }
+  .pbx-ag.ai { --tc: #c9b0ff; }
   .pbx-ag.on { opacity: 1; transform: none; }
   .pbx-ag > i { font-size: 22px; color: #b08cff; transition: color 0.5s ease 0.3s; }
   .pbx-ag .nm { max-width: 88%; font: 700 clamp(8px, calc(var(--tw) * 0.095), 11px)/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1154,7 +1180,8 @@
   .dpx-sy .g1 path { fill: url(#pbx-pf); stroke: url(#pbx-po); }
   .dpx-sy.ok .g1 { opacity: 1; }
   .dpx-sy > i { position: absolute; left: 50%; top: 59%; transform: translate(-50%, -50%); font-size: calc(var(--dh) * 0.32); line-height: 1; color: #a0a8b8; transition: color 0.8s ease; }
-  .dpx-sy .nm { position: absolute; left: calc(100% + var(--lg)); top: 50%; transform: translateY(-50%); width: max-content; max-width: var(--lw);
+  /* подпись — под цилиндром (FR-SITE240 на телефоне, FR-SITE247 и на компьютере: система стоит на месте карточки задачи) */
+  .dpx-sy .nm { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); width: max-content; max-width: 8.5rem; text-align: center;
     font: 600 11.5px/1.2 var(--fd); color: rgba(255,255,255,0.55); transition: color 0.8s ease; }
   .dpx-sy.ok > i, .dpx-sy.ok .nm { color: #fff; }
   /* система задачи (FR-SITE240; владелец 06.12: «системы подключаются такие, чтобы выполнять те или иные операции… там, где человек…
@@ -1186,9 +1213,9 @@
      сотрудника без линий как артефакт с подписью о нём снизу и совпадение с предыдущим блоком а справа качество скорость и стоимость не
      надо пунктиры». ИИ-сотрудник — там же, где в «Установке», того же размера; артефакты задач — значок и белая подпись под ним —
      появляются по одному там, где стояли системы, и без линий летят в него; справа — три показателя: подпись, число, полоска, без
-     пунктиров. Задачи, которые он сделал сам (фиолетовые), — показатели растут; новый случай (серый) — падают (оранжевым); правка
-     команды (оранжевая) — он дообучается: оранжевое обходит кольцо, версия растёт, показатели — выше старта. Потом задачи идут в него
-     по одной, спокойно. Строку показателя ставит сцена: --y — середина строки с числом, --vh — высота этой строки; прирост — над
+     пунктиров. Задачи, которые он сделал сам (фиолетовые), — показатели растут; новый случай (серый) — падают (оранжевым); решение
+     человека (оранжевое) — он учится: по кольцу разливается градиент (FR-SITE254), версия растёт, показатели — выше старта. Потом
+     задачи идут в него по одной, спокойно. Строку показателя ставит сцена: --y — середина строки с числом, --vh — высота этой строки; прирост — над
      числом (в узком столбике не наезжает на подпись) */
   .spx-m { position: absolute; top: 0; bottom: 0; }
   .spx-r { position: absolute; left: 0; right: 0; top: calc(var(--y) - var(--vh) / 2); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; row-gap: 0.6rem;
@@ -1205,7 +1232,7 @@
   .spx-r.dn .bar i { background: #F97316; }
   /* артефакт задачи: значок (что это — письмо, встреча, задача) и белая подпись под ним; стоит на месте системы, летит без линий в
      ИИ-сотрудника (--x, --y — до кольца) и гаснет у кольца — анимацию ставит сцена (spFly); значок фиолетовый — сделал он, серый —
-     новый случай, оранжевый — правка команды */
+     новый случай, оранжевый — решение человека (FR-SITE254) */
   .spx-a { position: absolute; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0; transform: translate(-50%, -50%);
     pointer-events: none; will-change: transform, opacity; }
   .spx-a > i { font-size: var(--af); line-height: 1; color: #b08cff; }
@@ -1221,15 +1248,15 @@
   }
   /* мобильная версия: карточки меньше, вкладки — значок над словом (пять в ряд, два ряда) */
   @container stage (max-width:1023px) {
-    .pbx { width: min(100%, 34rem); --nw: 176px; --cg: 44px; --rh: 42px; --st: 64px; --bk: 16px; --ph: 300px; --tw: 120px;
-      --lw: 118px; --ln: 38px; --cr: 18px; --sg: 18px; --rs: 56px; --af: 13px; }
-    .pbx-pick { gap: 0.15rem 0.2rem; margin-bottom: 0.8rem; }
+    .pbx { width: min(100%, 34rem); --nw: 176px; --cg: 44px; --rh: 42px; --st: 64px; --bk: 16px; --ph: 196px; --tw: 120px;
+      --ln: 38px; --cr: 18px; --af: 13px; --cpm: 0.55rem; --pkm: 0.75rem; }
+    .pbx-pick { gap: 0.15rem 0.2rem; }
     .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.2rem; font-size: var(--pkf, 9px); letter-spacing: 0.03em; }
     .pbx-pick button > i { font-size: 13px; }
   }
   @container stage (max-width:600px) {
-    .pbx { --nw: 140px; --cg: 32px; --rh: 38px; --st: 56px; --bk: 13px; --ph: 262px; --tw: 104px;
-      --lw: 96px; --ln: 26px; --lg: 7px; --cr: 14px; --sg: 14px; --rs: 48px; --vh: 14px; --af: 14px; --sw: 86px; --mw: 104px; }
+    .pbx { --nw: 140px; --cg: 32px; --rh: 38px; --st: 56px; --bk: 13px; --ph: 180px; --tw: 104px;
+      --ln: 26px; --cr: 14px; --vh: 14px; --af: 14px; --mw: 104px; }
     .pbx-say { gap: 0.9rem; } .pbx-wave { height: 24px; gap: 3px; } .pbx-wave i { flex-basis: 2.5px; } .pbx-txt { font-size: 14px; line-height: 1.55; }
     .pbx-nd { gap: 0.42rem; padding: 0 0.5rem; border-radius: 9px; } .pbx-nd > i { width: 12px; font-size: 10.5px; } .pbx-nd .nm { font-size: 10.5px; line-height: 1.2; }
     .pbx-el { font-size: 9px; letter-spacing: 0.03em; }
@@ -1238,33 +1265,32 @@
     .spx-r { row-gap: 0.45rem; } .spx-r .k { font-size: 9.5px; letter-spacing: 0.05em; } .spx-r .v { font-size: 14px; } .spx-r .d { font-size: 10px; }
     .spx-a { gap: 3px; } .spx-a > span { font-size: 10px; }
   }
-  /* телефон и планшет (FR-SITE240): подпись системы — под цилиндром; показатели «Поддержки» справа от ИИ-сотрудника — плотнее */
+  /* телефон и планшет (FR-SITE240): подпись системы под цилиндром — ближе и уже; показатели «Поддержки» справа от ИИ-сотрудника — плотнее */
   @container stage (max-width:1023px) {
-    .dpx-sy .nm { left: 50%; top: calc(100% + 3px); transform: translateX(-50%); max-width: 7.5rem; text-align: center; white-space: normal; }
+    .dpx-sy .nm { top: calc(100% + 3px); max-width: 7.5rem; }
     .spx-r .k { letter-spacing: 0.02em; }
   }
   @container stage (max-width:380px) { .pbx { --tw: 96px; } .spx-r .k { font-size: 9px; } .spx-r .v { font-size: 13px; } }
   /* невысокий телефон: сцена ниже — заголовок, сцена и кнопка внизу влезают без прокрутки */
-  @container stage (max-width:1023px) and (max-height:760px) { .pbx { --ph: 236px; --st: 52px; --rh: 36px; --rs: 46px; } .pbx-pick button { height: 40px; } }
-  @container stage (max-width:1023px) and (max-height:680px) { .pbx { --ph: 212px; --st: 46px; --rh: 34px; --tw: 92px; --rs: 42px; --cr: 12px; } .pbx-pick button { height: 36px; gap: 0.22rem; }
-    .pbx-pick { margin-bottom: 0.5rem; } .pbx-ag > i { font-size: 15px; } }
-  /* невысокий телефон (FR-SITE242): строка подписи — без лишних полей, ровно между вкладками и сценой: группа почти не выше прежней, и
-     кнопка под сценой по-прежнему встаёт над кружком (320×568 — по центру, зазор до кольца 13 px) */
-  @container stage (max-width:1023px) and (max-height:760px) { .pbx-pick { margin-bottom: 0.3rem; } .pbx-cap { margin: 0 0 0.3rem; } }
+  @container stage (max-width:1023px) and (max-height:760px) { .pbx { --ph: 172px; --st: 52px; --rh: 36px; } .pbx-pick button { height: 40px; } }
+  @container stage (max-width:1023px) and (max-height:680px) { .pbx { --ph: 160px; --st: 46px; --rh: 34px; --tw: 92px; --cr: 12px; } .pbx-pick button { height: 36px; gap: 0.22rem; }
+    .pbx-ag > i { font-size: 15px; } }
+  /* невысокий телефон (FR-SITE242, ред. FR-SITE245): подпись над сценой и вкладки под ней — плотнее */
+  @container stage (max-width:1023px) and (max-height:760px) { .pbx { --cpm: 0.4rem; --pkm: 0.55rem; } }
   /* ===== компьютер, экраны .vt — диагностика и четыре сцены пути (FR-SITE205, ред. FR-SITE211): строк над рисунком и подзаголовков
      нет (владелец 04.12, ночь: «давай вообще уберем вот это вот то, что сверху… давай вот эти все, короче, уберем штуки»); левая колонка
      — надзаголовок, заголовок и кнопка на прежних местах; рисунок — по центру правой части экрана и крупнее (deskVt) ===== */
   @container stage (min-width:1024px) {
     .vt > :first-child { display: flex; flex-direction: column; }
     .vt > .vis { justify-self: center; width: 100%; }
-    .vt .pbx { width: min(100%, 40rem); }
+    .vt .pbx { width: min(100%, 44rem); }
   }
   /* четыре экрана пути: текст одной высоты (min-height ставит mobLayout) прижат к низу — кнопка под ним стоит на одном месте у всех
      четырёх (FR-SITE207) */
   .sc-s .split > :first-child { display: flex; flex-direction: column; justify-content: flex-end; }
   /* компьютер в высоком окне — сцены крупнее */
-  @container stage (min-width:1024px) and (min-height:860px) { .pbx { --nw: 214px; --rh: 50px; --st: 86px; --ph: 384px; --tw: 156px; --rs: 66px; } .pbx-nd .nm { font-size: 13px; } }
-  @container stage (min-width:1024px) and (max-height:720px) { .pbx { --rh: 42px; --st: 64px; --ph: 290px; --tw: 122px; --rs: 56px; } }
+  @container stage (min-width:1024px) and (min-height:860px) { .pbx { --nw: 214px; --rh: 50px; --st: 86px; --ph: 240px; --tw: 156px; } .pbx-nd .nm { font-size: 13px; } }
+  @container stage (min-width:1024px) and (max-height:720px) { .pbx { --rh: 42px; --st: 64px; --ph: 204px; --tw: 122px; } }
 
   /* меню (телефон): соцсети — здесь, а не в последнем блоке */
   .m-soc { display: flex; justify-content: center; gap: 1.3rem; margin-top: 1.8rem; }
@@ -1339,7 +1365,7 @@
 <!-- плашка «Andre AI | ИИ-консультант» (владелец 03.12: «Andre AI | AI Consultant» — роль ведущего; консалтинга как услуги на сайте нет,
      FR-SITE180): слева — звук; писать — конвертом справа внизу -->
 <div class="speaker">
-  <button class="snd" type="button" aria-label="Включить звук" data-i18n-aria="sound"><i class="fa-solid fa-volume-xmark"></i></button><b>Andre AI</b><span class="sep">|</span><span class="role" data-i18n="speaker.role">ИИ-консультант</span><span class="tag" data-i18n="speaker.tag">Масштабируй <span class="go">бизнес</span> без роста <span class="pv">штата</span></span>
+  <button class="snd" type="button" aria-label="Включить звук" data-i18n-aria="sound"><i class="fa-solid fa-volume-xmark"></i></button><span class="sp-t"><span class="sp-1"><b>Andre AI</b><span class="sep">|</span><span class="role" data-i18n="speaker.role">ИИ-консультант</span></span><span class="tag" data-i18n="speaker.tag">Рост бизнеса без роста штата</span></span>
 </div>
 
 <!-- ===== Шапка ===== -->
@@ -1454,12 +1480,12 @@
       </div>
       <div class="vis vis-fill vis-mid st d2">
         <div class="pbx sc" data-sc="map" role="group" aria-label="Интервью становится картой процессов «как есть»" data-i18n-aria="scmap">
-          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
           <p class="pbx-cap" aria-hidden="true"></p>
           <div class="pbx-stage" aria-hidden="true">
             <div class="pbx-say"><span class="pbx-wave"><i style="--k:0;--h:0.35"></i><i style="--k:1;--h:0.60"></i><i style="--k:2;--h:0.90"></i><i style="--k:3;--h:0.55"></i><i style="--k:4;--h:0.75"></i><i style="--k:5;--h:1.00"></i><i style="--k:6;--h:0.65"></i><i style="--k:7;--h:0.40"></i><i style="--k:8;--h:0.80"></i><i style="--k:9;--h:0.95"></i><i style="--k:10;--h:0.50"></i><i style="--k:11;--h:0.70"></i><i style="--k:12;--h:0.45"></i><i style="--k:13;--h:0.85"></i><i style="--k:14;--h:0.60"></i><i style="--k:15;--h:0.30"></i><i style="--k:16;--h:0.70"></i><i style="--k:17;--h:0.90"></i><i style="--k:18;--h:0.55"></i><i style="--k:19;--h:0.40"></i><i style="--k:20;--h:0.75"></i><i style="--k:21;--h:0.60"></i><i style="--k:22;--h:0.35"></i><i style="--k:23;--h:0.50"></i><i style="--k:24;--h:0.80"></i><i style="--k:25;--h:0.45"></i><i style="--k:26;--h:0.70"></i><i style="--k:27;--h:0.55"></i><i style="--k:28;--h:0.90"></i><i style="--k:29;--h:0.40"></i><i style="--k:30;--h:0.65"></i><i style="--k:31;--h:0.85"></i><i style="--k:32;--h:0.50"></i><i style="--k:33;--h:0.30"></i><i style="--k:34;--h:0.60"></i><i style="--k:35;--h:0.80"></i></span><p class="pbx-txt"></p></div>
             <div class="pbx-flow pbx-ops"></div>
           </div>
+          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
         </div>
       </div>
       <div class="actions st d3 cta-v"><a class="btn btn-s" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span><i class="fa-solid fa-arrow-right"></i></a></div>
@@ -1481,13 +1507,13 @@
       </div>
       <div class="vis vis-fill vis-mid st d2">
         <div class="pbx sc" data-sc="pb" role="group" aria-label="Карта «как есть» становится процессом «как будет»: три задачи ИИ и решение человека рождают ИИ-сотрудника" data-i18n-aria="scpb">
-          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
           <p class="pbx-cap" aria-hidden="true"></p>
           <div class="pbx-stage" aria-hidden="true">
             <div class="pbx-flow pbx-ops"></div>
             <div class="pbx-flow pbx-tb"></div>
             <div class="pbx-bot"></div>
           </div>
+          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
         </div>
       </div>
       <div class="actions st d3 cta-v"><a class="btn btn-s" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span><i class="fa-solid fa-arrow-right"></i></a></div>
@@ -1513,9 +1539,9 @@
       </div>
       <div class="vis vis-fill vis-mid st d2">
         <div class="pbx sc dpx" data-sc="dp" role="group" aria-label="ИИ-сотрудник подключается к рабочим системам" data-i18n-aria="scdp">
-          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
           <p class="pbx-cap" aria-hidden="true"></p>
           <div class="pbx-stage" aria-hidden="true"></div>
+          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
           <!-- система «в работе» (FR-SITE224): обводка цилиндра — фиолетово-оранжевая, внутри — лёгкий тон того же градиента; цилиндры
                «Установки» и «Сопровождения» берут их отсюда -->
           <svg class="pbx-defs" aria-hidden="true" focusable="false"><defs>
@@ -1543,9 +1569,9 @@
       </div>
       <div class="vis vis-fill vis-mid st d2">
         <div class="pbx sc spx" data-sc="sp" role="group" aria-label="ИИ-сотрудник учится на ваших данных: скорость, качество и стоимость становятся лучше" data-i18n-aria="scsp">
-          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
           <p class="pbx-cap" aria-hidden="true"></p>
           <div class="pbx-stage" aria-hidden="true"></div>
+          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
         </div>
       </div>
       <div class="actions st d3 cta-v"><a class="btn btn-s" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span><i class="fa-solid fa-arrow-right"></i></a></div>
@@ -1646,7 +1672,7 @@
             <li><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span data-i18n="pb.s1">Диагностика ИИ-зрелости — <b class="fr">бесплатно</b></span></li>
             <li><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="pb.s2">ИИ-систематизация бизнеса</span></li>
             <li><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-i18n="pb.s3">Плейбук ИИ-трансформации</span></li>
-            <li class="pb-fl"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span data-i18n="pb.s4">Файлы для внедрения ИИ-сотрудников</span><span class="pb-cw"><span data-i18n="pb.cw">совместимо с</span><span class="pb-ic"><svg viewBox="0 0 24 24" role="img" aria-label="Claude"><title>Claude</title><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="Codex"><title>Codex</title><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><svg viewBox="0 0 24 24" role="img" aria-label="n8n"><title>n8n</title><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg><a id="ad-os" href="https://neuronium.ai/ru/" data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" target="_blank" rel="noopener" title="Нейроний" aria-label="Нейроний" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><text x="12" y="16.9" text-anchor="middle" fill="#0a0a0e" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="800" textLength="16" lengthAdjust="spacingAndGlyphs">Nr</text></svg></a></span></span></li>
+            <li class="pb-fl"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span><span data-i18n="pb.s4">Файлы для внедрения ИИ-сотрудников</span> <span class="pb-ic" role="group" aria-label="Совместимо с" data-i18n-aria="cw"><a class="pi-cl" href="https://claude.ai/" target="_blank" rel="noopener" title="Claude" aria-label="Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a><a class="pi-cx" href="https://openai.com/codex/" target="_blank" rel="noopener" title="Codex" aria-label="Codex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></a><a class="pi-n8" href="https://n8n.io/" target="_blank" rel="noopener" title="n8n" aria-label="n8n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg></a><a id="ad-os" class="pi-nr" href="https://neuronium.ai/ru/" data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" target="_blank" rel="noopener" title="Нейроний" aria-label="Нейроний" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><text x="12" y="16.9" text-anchor="middle" fill="#0a0a0e" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="800" textLength="16" lengthAdjust="spacingAndGlyphs">Nr</text></svg></a></span></span></li>
             <li><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span data-i18n="pb.s5">Поддержка после запуска</span></li>
           </ul>
           <a class="t-go" id="pb-go" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-pick="strategy"><span data-i18n="s8.c.strategy">Начать ИИ-трансформацию</span><i class="fa-solid fa-arrow-right"></i></a>
@@ -1895,7 +1921,7 @@
 
   var EN = {
     'nav.maturity': 'Assessment', 'nav.mapping': 'Mapping', 'nav.playbook': 'Playbook', 'nav.deploy': 'Deployment', 'nav.support': 'Support', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
-    'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI Consultant', 'speaker.tag': 'Scale <span class="go">your business</span>, not <span class="pv">headcount</span>',
+    'cta.diag': 'Free <span class="pv">AI Assessment</span>', 'speaker.role': 'AI Consultant', 'speaker.tag': 'Business growth without headcount growth',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of <span class="go">Your Company</span>',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     's3.k': 'AI maturity assessment', 's3.h': '<span class="l">Answer <span class="pv">35 questions</span></span><span class="l">and see <span class="go">where to start</span></span>',
@@ -1911,7 +1937,7 @@
     's8.k': 'Pricing', 's8.h': '<span class="l"><span class="pv nw">AI Transformation</span></span><span class="l">in <span class="go">one subscription</span></span>', 's8.step1': 'Employees',
     's8.c.strategy': 'Start AI transformation',
     'pb.n': 'AI Transformation', 'pb.lock': 'Secured AI model', 'pb.s1': 'AI maturity assessment — <b class="fr">free</b>', 'pb.s2': 'AI business systematization',
-    'pb.s3': 'AI Transformation Playbook', 'pb.s4': 'Files to deploy AI employees', 'pb.cw': 'works with',
+    'pb.s3': 'AI Transformation Playbook', 'pb.s4': 'Files to deploy AI employees',
     'pb.s5': 'Support after launch',
     's9.h': '<span class="l">From <span class="go">AI maturity</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
     'fq.q1': "Where do I start?", 'fa.q1': "With the free AI maturity assessment: 35 questions, about 30 minutes. You see your company’s AI maturity level and the first steps.",
@@ -1940,14 +1966,14 @@
           scdp: 'ИИ-сотрудник подключается к рабочим системам', scsp: 'ИИ-сотрудник учится на ваших данных: скорость, качество и стоимость становятся лучше', pbxpick: 'Функция',
           player: 'Плеер', hprev: 'Назад', hagain: 'Повторить', hnext: 'Дальше',
           start: 'Масштабируйте бизнес без роста штата',
-          emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', nr: 'Нейроний', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', depts: 'Отделы', social: 'Соцсети' },
+          emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', nr: 'Нейроний', cw: 'Совместимо с', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', depts: 'Отделы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
           hero: 'AI transformation of your company', seal: '$100+ millions saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
           scmap: 'An interview becomes an as-is process map', scpb: 'The as-is map becomes the to-be process: three AI tasks and one human decision give birth to an AI employee',
           scdp: 'The AI employee connects to your work systems', scsp: 'The AI employee learns from your data: speed, quality and cost improve', pbxpick: 'Function',
           player: 'Player', hprev: 'Back', hagain: 'Replay', hnext: 'Next',
           start: 'Scale your business without growing headcount',
-          emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', nr: 'Neuronium', csearch: 'Search cases', find: 'Search', cases: 'Cases', depts: 'Departments', social: 'Social media' }
+          emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', nr: 'Neuronium', cw: 'Works with', csearch: 'Search cases', find: 'Search', cases: 'Cases', depts: 'Departments', social: 'Social media' }
   };
   var LEAD_TXT = {
     ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Расчёт пакета', 'Оставьте контакт — пришлю расчёт для вашей компании.'],
@@ -2174,22 +2200,22 @@
   /* компьютер, экраны .vt — диагностика и четыре сцены пути (FR-SITE205, ред. FR-SITE211; владелец 04.12, ночь: «по центру было
      выровнено именно то, что справа находится… сейчас то, что справа экран на вебе, оно по левому краю выровнено… А надо прям по центру,
      чтобы все оно было выровнено, каждый вот на каждом экране по центру»):
-     1) левая колонка — там же, где стояла: сдвиг dx — пара «текст + рисунок» по середине места до кружка со сценой 32rem посередине
-        колонки, как до 04.12, ночь (deskDx);
+     1) левая колонка: сдвиг dx — пара «текст + рисунок» по середине места до кружка со сценой 40rem посередине колонки (deskDx; было
+        32rem — ред. FR-SITE247: ИИ-сотрудник по центру сцены, сцене справа нужно больше места, колонка текста стоит левее);
      2) рисунок — по центру правой части экрана: между правым краем текста и правым краем экрана, места слева и справа поровну (по видимым
-        краям; у диагностики — края радара). Сцена — во всю эту ширину за вычетом отступа колонок с двух сторон, но не шире 40rem и не уже
-        28rem (в узком окне карточки и подписи не обрезаются — тогда она встаёт от отступа у текста);
-     3) низ рисунка заходит на кружок справа внизу — рисунок поднимается, но не выше шапки (deskBub; у сцен пути сначала ниже становится
-        сама сцена — deskVts).
+        краям; у диагностики — края радара). Сцена — во всю эту ширину за вычетом отступа колонок с двух сторон, но не шире 44rem (было
+        40rem, FR-SITE247) и не уже 28rem (в узком окне карточки и подписи не обрезаются — тогда она встаёт от отступа у текста);
+     3) низ рисунка заходит на кружок справа внизу — рисунок поднимается, но не выше шапки (deskBub; у сцен пути — все четыре одинаково,
+        deskVts; ниже сцену не делаем — её высота и так по содержимому, FR-SITE247).
      Координаты — по раскладке (offsetTop/offsetLeft от рамки), а не по экрану: соседние слайды сдвинуты анимацией смены */
   function frOff(el, fr) { var x = 0, y = 0; while (el && el !== fr) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x, y: y }; }
   function deskVt(sp, txt, vis, dx) {
     var fr = sp.closest('.frame'); if (!fr) return;
-    var sc0 = vis.querySelector('.sc'), rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, cw = vis.offsetWidth, w0 = Math.min(cw, 32 * rem), vb;
+    var sc0 = vis.querySelector('.sc'), rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, cw = vis.offsetWidth, w0 = Math.min(cw, 40 * rem), vb;
     if (dx == null) { vb = sc0 ? { l: (cw - w0) / 2, r: (cw + w0) / 2 } : visBox(vis); dx = deskDx(sp, txt, vis, sc0 ? vb : { l: 0, r: vb.r - vb.l }); }
     if (Math.abs(dx) > 0.5) sp.style.left = Math.round(dx) + 'px';
     var Wf = fr.offsetWidth, g = parseFloat(getComputedStyle(sp).columnGap) || 0, te = frOff(txt, fr).x + txt.offsetWidth;
-    if (sc0) vis.style.width = Math.round(Math.min(40 * rem, Math.max(Wf - te - 2 * g, Math.min(28 * rem, Wf - te - g - 12)))) + 'px';
+    if (sc0) vis.style.width = Math.round(Math.min(44 * rem, Math.max(Wf - te - 2 * g, Math.min(28 * rem, Wf - te - g - 12)))) + 'px';
     vb = sc0 ? { l: 0, r: vis.offsetWidth } : visBox(vis);
     var w = vb.r - vb.l, x = Math.max(te + g, Math.min((te + Wf - w) / 2, Wf - 12 - w)), mx = Math.round(x - (frOff(vis, fr).x + vb.l));
     if (Math.abs(mx) > 0.5) vis.style.left = mx + 'px';
@@ -2215,24 +2241,19 @@
   }
   /* компьютер, экраны .vt. Четыре экрана пути — одной раскладкой (FR-SITE207): общий сдвиг колонок (самый правый из своих — кнопка
      каждого экрана на одном месте и текст не заходит за левое поле), текст одной высоты, сцена одной ширины и высоты на одном месте.
-     Сцена заходит на кружок справа внизу — сначала она ниже (по середине высоты: низ поднимается на половину), но не ниже 300 px;
-     остаток — подъём (deskBub) */
+     Сцена заходит на кружок справа внизу — она поднимается (deskBub); ниже её не делаем: высота сцены и так по содержимому (FR-SITE247) */
   function deskVts(list) {
     var path = [], rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, dx = null, th = 0;
     list.forEach(function (a) { if (a[2].querySelector('.sc')) path.push(a); else { deskVt(a[0], a[1], a[2]); deskBub(a[2], a[2].querySelector('.radar') || a[2]); } });
     if (!path.length) return;
     path.forEach(function (a) { th = Math.max(th, a[1].offsetHeight); });
     path.forEach(function (a) { a[1].style.minHeight = th + 'px'; });
-    path.forEach(function (a) { var cw = a[2].offsetWidth, w0 = Math.min(cw, 32 * rem), d = deskDx(a[0], a[1], a[2], { l: (cw - w0) / 2, r: (cw + w0) / 2 }); dx = dx == null ? d : Math.max(dx, d); });
+    path.forEach(function (a) { var cw = a[2].offsetWidth, w0 = Math.min(cw, 40 * rem), d = deskDx(a[0], a[1], a[2], { l: (cw - w0) / 2, r: (cw + w0) / 2 }); dx = dx == null ? d : Math.max(dx, d); });
     path.forEach(function (a) { deskVt(a[0], a[1], a[2], dx); });
     pkFit(false);
     var a = path[0], fr = a[0].closest('.frame'), pbx = a[2].querySelector('.pbx'), bub = $('#bubble-probe'); if (!fr || !pbx || !bub) return;
     var b = rr(bub), p = frOff(pbx, fr), over = p.y + pbx.offsetHeight - (b.top - 18);
-    if (p.x + pbx.offsetWidth > b.left - 18 && over > 0.5) {
-      var ph = parseFloat(getComputedStyle(pbx).getPropertyValue('--ph')) || 0, cut = Math.max(0, Math.min(Math.ceil(over * 2), ph - Math.min(ph, 300)));
-      if (cut) path.forEach(function (q) { q[2].querySelector('.pbx').style.setProperty('--ph', (ph - cut) + 'px'); });
-      path.forEach(function (q) { deskBub(q[2], q[2].querySelector('.pbx')); });
-    }
+    if (p.x + pbx.offsetWidth > b.left - 18 && over > 0.5) path.forEach(function (q) { deskBub(q[2], q[2].querySelector('.pbx')); });
   }
   /* плотные экраны: на телефоне кружок на них меньше (html.bub-s) — у других страниц; на главной кружок везде одного размера (FR-SITE217) */
   var DENSE = /^(maturity|strategy|mapping|playbook|deploy|support)$/;
@@ -2257,7 +2278,7 @@
      норм»), ctaBot их не трогает. Результат — в cv._y: низ места под список над кнопкой (координаты рамки): у кнопки в ряду кружка —
      верх кружка с запасом (вопросы во всю ширину в этот ряд не заходят, кружок их не закроет), над кружком — верх кнопки с её отступом.
      null — кнопка стоит под списком, как раньше: компьютер, другие страницы, экран без кружка */
-  function ctaBot(sl, cv, side) {
+  function ctaBot(sl, cv, side, yAt) {
     if (!cv) return null;
     var a = cv.firstElementChild;
     cv.classList.remove('cta-b'); cv.classList.remove('cta-gl'); cv.style.left = cv.style.top = cv.style.width = ''; cv.style.removeProperty('--ck'); cv._y = cv._ct = null;
@@ -2277,6 +2298,8 @@
           if (low && b.left - 5 >= cr) low = false;
           cv._ct = Math.round(y); cv._g = g; cv._y = low ? Math.floor(b.top - 10) : Math.round(y) - g; return cv._y;
         };
+    /* FAQ, раскрыт ответ (FR-SITE252): кнопка по центру на высоте yAt — под списком с ответом; кружок может зайти на неё */
+    if (yAt != null) return put((cl + cr - w0) / 2, yAt, false);
     if ((cl + cr + w0) / 2 <= x1) return put((cl + cr - w0) / 2, yc - h / 2, true);
     if (!side) return put((cl + cr - w0) / 2, b.top - RINGP - 8 - h, false);
     if (cl + w0 <= x1) return put(cl, yc - h / 2, true);
@@ -2367,9 +2390,11 @@
   function ctaOff(cv) { if (!cv) return; cv.classList.remove('cta-b'); cv.style.left = cv.style.top = cv.style.width = ''; cv.style.removeProperty('--ck'); cv._y = cv._ct = null; }
   /* четыре экрана пути — одна раскладка (FR-SITE207): сброс; на телефоне — текст одной высоты и сцена одной высоты, а группа «текст +
      сцена + кнопка» помещается над кружком справа внизу (FR-SITE212; владелец 04.12, ночь: «А еще на мобиле что-то кружок пропадает»):
-     сцена становится ниже, но не ниже 176 px, потом — отступы над сценой и над кнопкой (не меньше 8 px; их ставит mobLayout по sp._vm);
-     не помещается и так — кружок заходит на группу, он не прячется (FR-SITE217: «пофиг что он заходит за элементы»), но не на кнопку:
-     она по центру, и кружок её задевает — группа ещё плотнее (pathLift, FR-SITE232) */
+     сначала отступы над сценой и над кнопкой (не меньше 8 px; их ставит mobLayout по sp._vm), потом сцена — ниже, но не ниже pathPm
+     (FR-SITE245: высота сцены и так по содержимому, лишнего места в ней нет — сначала отступы); не помещается и так — кружок заходит на
+     группу, он не прячется (FR-SITE217: «пофиг что он заходит за элементы»), но не на кнопку: она по центру, и кружок её задевает —
+     группа ещё плотнее (pathLift, FR-SITE232) */
+  function pathPm(pbx) { return Math.max(150, 3 * Math.round((parseFloat(getComputedStyle(pbx).getPropertyValue('--rh')) || 0) * 1.3) + 16); }
   function pathFit(phone) {
     var it = $$('.sc-s .split').map(function (sp) { var vis = $('.vis', sp); return { sp: sp, vis: vis, txt: vis && vis.previousElementSibling, pbx: vis && $('.pbx', vis), cv: $('.cta-v', sp), sl: sp.closest('.slide') }; })
       .filter(function (o) { return o.vis && o.txt && o.pbx; });
@@ -2382,17 +2407,24 @@
     if (!fr || bt == null) return;
     o.sp.style.marginTop = '0px'; o.vis.style.marginTop = ''; if (o.cv) o.cv.style.marginTop = '';
     var last = o.cv && o.cv.offsetHeight ? o.cv : o.vis, ex = frOff(last, fr).y + last.offsetHeight - bt;
-    if (ex <= 0) return;
-    var ph = parseFloat(getComputedStyle(o.pbx).getPropertyValue('--ph')) || 0, cut = Math.min(Math.ceil(ex), Math.max(0, ph - 176));
-    if (cut > 0) { it.forEach(function (q) { q.pbx.style.setProperty('--ph', (ph - cut) + 'px'); }); ex = frOff(last, fr).y + last.offsetHeight - bt; }
-    if (ex <= 0 || !o.cv) return;
-    var m1 = parseFloat(getComputedStyle(o.vis).marginTop) || 0, m2 = parseFloat(getComputedStyle(o.cv).marginTop) || 0, room = Math.max(0, m1 - 8) + Math.max(0, m2 - 8);
-    if (room > 0) {
-      var f = Math.min(1, Math.ceil(ex) / room), vm = [m1 - Math.max(0, m1 - 8) * f, m2 - Math.max(0, m2 - 8) * f].map(function (v) { return Math.floor(v * 10) / 10; });
-      it.forEach(function (q) { q.sp._vm = vm; });
-      o.vis.style.marginTop = vm[0] + 'px'; o.cv.style.marginTop = vm[1] + 'px';
+    if (ex > 0) {
+      var m1 = parseFloat(getComputedStyle(o.vis).marginTop) || 0, m2 = o.cv ? parseFloat(getComputedStyle(o.cv).marginTop) || 0 : 8,
+          room = Math.max(0, m1 - 8) + Math.max(0, m2 - 8);
+      if (room > 0 && o.cv) {
+        var f = Math.min(1, Math.ceil(ex) / room), vm = [m1 - Math.max(0, m1 - 8) * f, m2 - Math.max(0, m2 - 8) * f].map(function (v) { return Math.floor(v * 10) / 10; });
+        it.forEach(function (q) { q.sp._vm = vm; });
+        o.vis.style.marginTop = vm[0] + 'px'; o.cv.style.marginTop = vm[1] + 'px';
+        ex = frOff(last, fr).y + last.offsetHeight - bt;
+      }
     }
-    pathLift(it, o);
+    if (ex > 0) {
+      var ph = parseFloat(getComputedStyle(o.pbx).getPropertyValue('--ph')) || 0, cut = Math.min(Math.ceil(ex), Math.max(0, ph - pathPm(o.pbx)));
+      if (cut > 0) it.forEach(function (q) { q.pbx.style.setProperty('--ph', (ph - cut) + 'px'); });
+    }
+    /* группа над кружком поместилась (низ — у верха кружка с запасом 10 px), а кнопку по центру его кольцо всё равно задевает: кольцо
+       шире кружка на RINGP, и до него нужно 8 px — тоже поджатие (pathLift сам ничего не делает, если кнопка свободна). Раньше при
+       ex ≤ 0 его не было — и кнопка уходила влево (320×568, 360×640) */
+    if (o.cv) pathLift(it, o);
   }
   /* четыре экрана пути, телефон (FR-SITE232; владелец 06.12: «сделай кнопку "Начать ИИ-трансформацию" по середине кнопку на мобиле а не
      слева»): кнопка — по центру под сценой; кружок её задевает — группа плотнее, одинаково на четырёх экранах и ровно на нужное: зазоры
@@ -2403,7 +2435,7 @@
     var nd = ctaNeed(o.sl, o.cv); if (nd <= 0) return;
     var rg = parseFloat(getComputedStyle(o.sp).rowGap) || 0, k0 = $('.kicker', o.txt), km = k0 ? parseFloat(getComputedStyle(k0).marginBottom) || 0 : 0, th = 0,
         ph = parseFloat(getComputedStyle(o.pbx).getPropertyValue('--ph')) || 0,
-        pm = Math.max(150, 3 * Math.round((parseFloat(getComputedStyle(o.pbx).getPropertyValue('--rh')) || 0) * 1.3) + 16);
+        pm = pathPm(o.pbx);
     if (nd > 2 * Math.max(0, rg - 8) + Math.max(0, km - 8) + Math.max(0, ph - pm)) return;
     if (rg > 8) {
       rg = Math.max(8, rg - nd / 2); it.forEach(function (q) { q.sp.style.rowGap = rg.toFixed(1) + 'px'; });
@@ -2527,12 +2559,20 @@
     if (!phone) root.classList.toggle('pk-col', col);
     if (col && w > room) { var f = Math.max(7, Math.floor(fs * room / w * 10) / 10); picks.forEach(function (x) { x.style.setProperty('--pkf', f + 'px'); }); }
   }
-  /* размер сцены поменялся (новая раскладка — окно, шрифт, язык) — собрать её заново: сцена прошла — сразу итог, нет — сначала */
+  /* размер сцены поменялся (новая раскладка — окно, масштаб, шрифт, язык) — собрать её заново под новый размер (FR-SITE249; владелец
+     06.12: «когда на вебе меняю масштаб экрана, то все прямоугольники и прочее элементы плохо летят куда-то, а не плавно адаптируются
+     красиво вместе с линиями»). Сцена прошла — сразу её итог, и без переходов (.now): карточки, линии, подписи и системы встают на
+     новые места разом — раньше карточки ИИ-сотрудника переезжали к своим местам за секунду (переход .mv), сцена «разлеталась». Сцена
+     ещё идёт и окно меняет посетитель (событие resize меньше секунды назад, rzAt) — тоже сразу итог: так при каждом шаге перетаскивания
+     рисунок просто перестраивается, а не начинается заново; иначе (шрифт пришёл позже) — сначала, чтобы её увидели целиком */
+  var rzAt = -1e9;
   function pbxRefit() {
     if (!PB || PB._w == null) return;
     var st = PB.querySelector('.pbx-stage'); if (!st || (Math.abs(st.offsetWidth - PB._w) < 1 && Math.abs(st.offsetHeight - PB._h) < 1)) return;
-    if (!PB._done) { pbxPlay(pbxI, ''); return; }
-    pbxClear(); PB._w = st.offsetWidth; PB._h = st.offsetHeight; var S = scOf(); S.build(); S.end(); PB._done = true;
+    if (!PB._done && Date.now() - rzAt > 1000) { pbxPlay(pbxI, ''); return; }
+    var sc = PB, S = scOf(); pbxClear(); sc.classList.remove('swap'); sc.classList.add('now'); sc._w = st.offsetWidth; sc._h = st.offsetHeight;
+    S.build(); S.end(); sc._done = true; void sc.offsetWidth;
+    requestAnimationFrame(function () { sc.classList.remove('now'); });
   }
   /* круг этапов: 0–1 мес (Quick Wins, AI-Driven) — 1–3 мес (AI-First) — 3+ мес (AI-Native); доли круга ~ по длительности */
   var PHASES = [{ f: 0.24, c: '#F97316', dl: 0.5, sd: 1.0 }, { f: 0.4, c: '#c06bc9', dl: 1.55, sd: 1.45 }, { f: 0.36, c: '#8854F3', dl: 3.05, sd: 1.3 }];
@@ -2613,14 +2653,15 @@
      месте оставалось».
      · Маппинг — фиолетовая волна голоса, рассказ печатается, слова-действия выделяются цветом исполнителя и слетают в карточки «как
        есть»; связи рисуются, как только встали обе карточки: следом, слияние, развилка, «да» и «нет» с возвратом по полю;
-     · Плейбук — карта «как есть» перетекает в «как будет» 2 × 2: три операции ИИ и решение команды с возвратом «нет»; четыре карточки
-       — навыки — уходят столбиком направо, слева рождается ИИ-сотрудник, энергия пунктиром от навыков влево наполняет его кольцо по
-       четверти, до 100 % (FR-SITE227);
-     · Установка — тот же ИИ-сотрудник на том же месте слева; справа дугой — рабочие системы процесса (три–пять), серые; градиентный
-       пунктир дорастает до каждой, система становится фиолетово-оранжевой («в работе»), из неё конфетти её артефактов (FR-SITE224);
-     · Сопровождение — ИИ-сотрудник на том же месте; там, где стояли системы, по одному появляются артефакты задач с подписью под
-       значком и без линий летят в него; справа — скорость, качество, стоимость, без пунктиров; показатели растут и падают, он
-       дообучается — версия растёт (FR-SITE228).
+     · Плейбук — карта «как есть» перетекает в «как будет» 2 × 2: три операции ИИ и решение человека с возвратом «нет»; четыре
+       карточки — навыки — расходятся по сторонам (человека налево, ИИ направо), посередине рождается ИИ-сотрудник, энергия пунктиром
+       от навыков наполняет его кольцо по четверти, до 100 % (FR-SITE227, FR-SITE240, FR-SITE247);
+     · Установка — тот же ИИ-сотрудник на том же месте посередине; на местах навыков — рабочие системы процесса (по числу задач),
+       серые; градиентный пунктир дорастает до каждой, система становится фиолетово-оранжевой («в работе»), из неё конфетти её
+       артефактов (FR-SITE224);
+     · Сопровождение — ИИ-сотрудник на том же месте; слева по одному появляются артефакты задач с подписью под значком и без линий
+       летят в него; справа — скорость, качество, стоимость; новый случай — серым, решение человека — оранжевым, ИИ-сотрудник учится
+       (градиент обучения), показатели восстанавливаются, версия растёт (FR-SITE228, FR-SITE254).
      Кольцо ИИ-сотрудника — фиолетово-оранжевый градиент, оранжевое — к человеку (FR-SITE223); глитча нет — все превращения и переезды
      плавные (FR-SITE222).
      Сверху у каждой сцены — вкладки десяти функций; выбор общий для четырёх экранов; сцена прошла — стоит на итоге, функцию меняет
@@ -2633,12 +2674,15 @@
      в «Сопровождении» под значком (FR-SITE228)]; по языкам: n — функция,
      p — процесс, say — рассказ,
      a — [слова из рассказа, карточка «как есть», кто, значок системы], t — «как будет» [карточка, кто, значок] (три ИИ и решение команды),
-     b — ИИ-сотрудник */
+     b — ИИ-сотрудник; nc — новый случай в «Сопровождении», [значок, RU, EN]: вход этой функции, какого ИИ-сотрудник ещё не видел, —
+     прилагательное к тому, что к ней приходит (FR-SITE254; владелец 06.12: «какое-нибудь прилагательное относительно кандидатов,
+     вакансий и т. д. — они серые приходят»); подпись — до 16 знаков: на телефоне 320 px она под значком слева от ИИ-сотрудника */
   var PBX = [
     { k: 'mgmt', ic: 'fa-sitemap', lay: 'T', g: [[0], [1], [2], [3, 4]],
       y: [['fa-video', 'Zoom', 'Zoom', 'fa-circle-play', 'Запись', 'Recording'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'Письмо', 'Email'], ['fa-calendar-days', 'Календарь', 'Calendar', 'fa-calendar-check', 'Встреча', 'Meeting'],
           ['fa-list-check', 'Трекер задач', 'Task tracker', 'fa-square-check', 'Задача', 'Task']],
       s: [0, 3, 1, 2],
+      nc: ['fa-calendar-check', 'Спорная встреча', 'Heated meeting'],
       ru: { n: 'Менеджмент', p: 'Итоги встреч', say: '«После встречи я беру запись из Zoom, выписываю задачи, согласую итоги с участниками — нет согласия, правлю, — рассылаю их и напоминаю о сроках»',
             a: [['запись из Zoom', 'Записать встречу', 's', 'fa-video'], ['выписываю задачи', 'Выписать задачи', 'h'], ['согласую итоги', 'Согласовать итоги', 'h'], ['рассылаю их', 'Разослать итоги', 'h'], ['напоминаю о сроках', 'Напомнить о сроках', 'h']],
             t: [['Составить протокол', 'a', 'fa-file-lines'], ['Выделить задачи', 'a', 'fa-list-check'], ['Утвердить итоги', 'h', 'fa-user-check'], ['Разослать и напомнить', 'a', 'fa-paper-plane']],
@@ -2650,6 +2694,7 @@
     { k: 'hr', ic: 'fa-user-plus', lay: 'F', g: [[0], [1, 2, 3], [], [4]],
       y: [['fa-id-card', 'ATS', 'ATS', 'fa-user-check', 'Кандидат', 'Candidate'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'Отклик', 'Application'], ['fa-calendar-days', 'Календарь', 'Calendar', 'fa-calendar-check', 'Интервью', 'Interview'], ['fa-file-lines', 'Документы', 'Docs', 'fa-file-pen', 'Вакансия', 'Job post']],
       s: [3, 0, 1, 2],
+      nc: ['fa-user-check', 'Сложный кандидат', 'Tricky candidate'],
       ru: { n: 'HR', p: 'Найм', say: '«Пишем вакансию, отклики приходят в ATS и на почту, отбираем резюме — подходящих нет, переписываем вакансию, — и проводим интервью»',
             a: [['Пишем вакансию', 'Написать вакансию', 'h'], ['приходят в ATS', 'Принять отклики', 's', 'fa-id-card'], ['на почту', 'Собрать письма', 's', 'fa-envelope'], ['отбираем резюме', 'Отобрать резюме', 'h'], ['проводим интервью', 'Провести интервью', 'h']],
             t: [['Написать вакансию', 'a', 'fa-pen-to-square'], ['Отобрать резюме', 'a', 'fa-filter'], ['Утвердить кандидатов', 'h', 'fa-user-check'], ['Назначить интервью', 'a', 'fa-calendar-check']],
@@ -2662,6 +2707,7 @@
       y: [['fa-address-book', 'CRM', 'CRM', 'fa-handshake', 'Сделка', 'Deal'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'КП', 'Proposal'], ['fa-phone', 'Телефония', 'Phone', 'fa-phone-volume', 'Звонок', 'Call'],
           ['fa-comments', 'Мессенджеры', 'Messengers', 'fa-comment', 'Сообщение', 'Message'], ['fa-calendar-days', 'Календарь', 'Calendar', 'fa-calendar-check', 'Встреча', 'Meeting']],
       s: [2, 0, 1, 3],
+      nc: ['fa-handshake', 'Крупная сделка', 'Large deal'],
       ru: { n: 'Продажи', p: 'Обработка заявки', say: '«Заявки падают с сайта в CRM, менеджер собирает КП вручную, согласует цену с руководителем — не прошло, переделывает, — отправляет КП и дожимает клиента»',
             a: [['с сайта в CRM', 'Принять заявку', 's', 'fa-address-book'], ['собирает КП вручную', 'Собрать КП', 'h'], ['согласует цену', 'Согласовать цену', 'h'], ['отправляет КП', 'Отправить КП', 'h'], ['дожимает клиента', 'Дожать клиента', 'h']],
             t: [['Квалифицировать лид', 'a', 'fa-filter'], ['Составить КП', 'a', 'fa-file-invoice'], ['Утвердить цену', 'h', 'fa-user-check'], ['Отправить и дожать', 'a', 'fa-paper-plane']],
@@ -2674,6 +2720,7 @@
       y: [['fa-comments', 'Чат', 'Chat', 'fa-comment-dots', 'Вопрос', 'Question'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'Письмо', 'Email'], ['fa-headset', 'Хелпдеск', 'Help desk', 'fa-ticket', 'Тикет', 'Ticket'],
           ['fa-book', 'База знаний', 'Knowledge base', 'fa-file-lines', 'Статья', 'Article']],
       s: [0, 3, 2, 1],
+      nc: ['fa-comment-dots', 'Редкий вопрос', 'Rare question'],
       ru: { n: 'Поддержка', p: 'Обращения клиентов', say: '«Вопросы идут в чат и на почту, мы ищем ответ в старых переписках, отвечаем клиенту — не помогло, ищем снова, — и закрываем обращение»',
             a: [['идут в чат', 'Принять из чата', 's', 'fa-comments'], ['на почту', 'Принять письмо', 's', 'fa-envelope'], ['ищем ответ', 'Найти ответ', 'h'], ['отвечаем клиенту', 'Ответить клиенту', 'h'], ['закрываем обращение', 'Закрыть обращение', 'h']],
             t: [['Собрать обращения', 'a', 'fa-inbox'], ['Подготовить ответ', 'a', 'fa-reply'], ['Проверить ответ', 'h', 'fa-user-check'], ['Ответить клиенту', 'a', 'fa-paper-plane']],
@@ -2686,6 +2733,7 @@
       y: [['fa-book-open', 'Notion', 'Notion', 'fa-lightbulb', 'Идея', 'Idea'], ['fa-brands fa-instagram', 'Instagram', 'Instagram', 'fa-heart', 'Комментарий', 'Comment'], ['fa-brands fa-telegram', 'Telegram', 'Telegram', 'fa-paper-plane', 'Пост', 'Post'],
           ['fa-calendar-days', 'Планировщик', 'Scheduler', 'fa-clock', 'Расписание', 'Schedule']],
       s: [0, 3, 2, 1],
+      nc: ['fa-comment', 'Резкий отзыв', 'Harsh comment'],
       ru: { n: 'SMM', p: 'Контент-план', say: '«Собираем идеи в Notion, пишем посты, согласуем с руководителем — не понравилось, переписываем, — публикуем в соцсетях и отвечаем на комментарии»',
             a: [['идеи в Notion', 'Собрать идеи', 's', 'fa-book-open'], ['пишем посты', 'Написать посты', 'h'], ['согласуем с руководителем', 'Согласовать пост', 'h'], ['публикуем в соцсетях', 'Опубликовать посты', 's', 'fa-brands fa-instagram'], ['отвечаем на комментарии', 'Ответить на комментарии', 'h']],
             t: [['Предложить темы', 'a', 'fa-lightbulb'], ['Написать посты', 'a', 'fa-pen'], ['Утвердить посты', 'h', 'fa-user-check'], ['Опубликовать и ответить', 'a', 'fa-paper-plane']],
@@ -2698,6 +2746,7 @@
       y: [['fa-address-book', 'CRM', 'CRM', 'fa-users', 'Аудитория', 'Audience'], ['fa-bullhorn', 'Рекламный кабинет', 'Ads manager', 'fa-rectangle-ad', 'Объявление', 'Ad'], ['fa-chart-line', 'Веб-аналитика', 'Web analytics', 'fa-chart-simple', 'Конверсии', 'Conversions'],
           ['fa-table', 'Таблицы', 'Sheets', 'fa-table-cells', 'Отчёт', 'Report']],
       s: [0, 1, 3, 2],
+      nc: ['fa-users', 'Узкая аудитория', 'Niche audience'],
       ru: { n: 'Маркетинг', p: 'Рекламные кампании', say: '«Выгружаем аудитории из CRM, запускаем рекламу, проверяем окупаемость — не окупается, перезапускаем, — масштабируем лучшие кампании и пишем отчёт»',
             a: [['аудитории из CRM', 'Выгрузить аудитории', 's', 'fa-address-book'], ['запускаем рекламу', 'Запустить рекламу', 'h'], ['проверяем окупаемость', 'Проверить окупаемость', 'h'], ['масштабируем лучшие кампании', 'Масштабировать лучшее', 'h'], ['пишем отчёт', 'Написать отчёт', 'h']],
             t: [['Собрать аудитории', 'a', 'fa-users'], ['Запустить кампании', 'a', 'fa-bullhorn'], ['Утвердить бюджет', 'h', 'fa-user-check'], ['Масштабировать и отчитаться', 'a', 'fa-chart-line']],
@@ -2710,6 +2759,7 @@
       y: [['fa-database', '1С', 'ERP', 'fa-file-invoice', 'Выгрузка', 'Export'], ['fa-address-book', 'CRM', 'CRM', 'fa-users', 'Клиенты', 'Customers'], ['fa-table', 'Таблицы', 'Sheets', 'fa-table-cells', 'Сводка', 'Summary'],
           ['fa-chart-pie', 'BI', 'BI', 'fa-chart-pie', 'Дашборд', 'Dashboard'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'Отчёт', 'Report']],
       s: [0, 3, 2, 4],
+      nc: ['fa-chart-simple', 'Странные цифры', 'Strange numbers'],
       ru: { n: 'Аналитика', p: 'Отчёт руководителю', say: '«Выгружаем данные из 1С и CRM, сводим всё в Excel, проверяем цифры — не сходится, сводим заново, — и отправляем отчёт руководителю»',
             a: [['из 1С', 'Выгрузить из 1С', 's', 'fa-database'], ['и CRM', 'Выгрузить из CRM', 's', 'fa-address-book'], ['сводим всё в Excel', 'Свести в Excel', 'h'], ['проверяем цифры', 'Проверить цифры', 'h'], ['отправляем отчёт', 'Отправить отчёт', 'h']],
             t: [['Собрать данные', 'a', 'fa-database'], ['Построить отчёт', 'a', 'fa-chart-pie'], ['Проверить выводы', 'h', 'fa-user-check'], ['Разослать отчёт', 'a', 'fa-paper-plane']],
@@ -2721,6 +2771,7 @@
     { k: 'design', ic: 'fa-pen-nib', lay: 'F', g: [[0], [1, 2], [3], [4]],
       y: [['fa-list-check', 'Трекер задач', 'Task tracker', 'fa-square-check', 'ТЗ', 'Brief'], ['fa-brands fa-figma', 'Figma', 'Figma', 'fa-shapes', 'Макет', 'Mockup'], ['fa-folder-open', 'Диск', 'Drive', 'fa-file-image', 'Исходники', 'Files'], ['fa-comments', 'Мессенджер', 'Messenger', 'fa-thumbs-up', 'Выбор', 'Choice']],
       s: [0, 1, 3, 2],
+      nc: ['fa-square-check', 'Размытое ТЗ', 'Vague brief'],
       ru: { n: 'Дизайн', p: 'Макеты', say: '«Разбираем ТЗ из трекера, делаем макеты для сайта и соцсетей, показываем заказчику — есть правки, начинаем заново, — и сдаём исходники в Figma»',
             a: [['Разбираем ТЗ', 'Разобрать ТЗ', 'h'], ['макеты для сайта', 'Сделать макет сайта', 'h'], ['и соцсетей', 'Сделать макет постов', 'h'], ['показываем заказчику', 'Показать заказчику', 'h'], ['исходники в Figma', 'Сдать исходники', 's', 'fa-brands fa-figma']],
             t: [['Разобрать ТЗ', 'a', 'fa-clipboard-list'], ['Сделать варианты', 'a', 'fa-pen-nib'], ['Выбрать вариант', 'h', 'fa-user-check'], ['Подготовить форматы', 'a', 'fa-images']],
@@ -2733,6 +2784,7 @@
       y: [['fa-brands fa-jira', 'Jira', 'Jira', 'fa-square-check', 'Задача', 'Ticket'], ['fa-brands fa-github', 'GitHub', 'GitHub', 'fa-code-merge', 'Пул-реквест', 'Pull request'], ['fa-gears', 'CI/CD', 'CI/CD', 'fa-circle-check', 'Сборка', 'Build'],
           ['fa-bug', 'Мониторинг ошибок', 'Error tracking', 'fa-shield-halved', 'Ошибка', 'Error'], ['fa-code', 'Редактор кода', 'Code editor', 'fa-file-code', 'Код', 'Code']],
       s: [0, 4, 1, 2],
+      nc: ['fa-square-check', 'Нетиповая задача', 'Unusual ticket'],
       ru: { n: 'Разработка', p: 'От задачи до релиза', say: '«Берём задачу из Jira, пишем код, отдаём на ревью — есть замечания, дописываем, — прогоняем тесты в CI и выкатываем релиз»',
             a: [['задачу из Jira', 'Взять задачу', 's', 'fa-brands fa-jira'], ['пишем код', 'Написать код', 'h'], ['отдаём на ревью', 'Пройти ревью', 'h'], ['тесты в CI', 'Прогнать тесты', 's', 'fa-gears'], ['выкатываем релиз', 'Выкатить релиз', 'h']],
             t: [['Разобрать задачу', 'a', 'fa-clipboard-list'], ['Написать код', 'a', 'fa-code'], ['Проверить код', 'h', 'fa-user-check'], ['Выкатить релиз', 'a', 'fa-rocket']],
@@ -2745,6 +2797,7 @@
       y: [['fa-chart-line', 'Мониторинг', 'Monitoring', 'fa-bell', 'Алерт', 'Alert'], ['fa-headset', 'Хелпдеск', 'Help desk', 'fa-ticket', 'Жалоба', 'Complaint'], ['fa-scroll', 'Логи', 'Logs', 'fa-magnifying-glass', 'Причина', 'Root cause'],
           ['fa-server', 'Серверы', 'Servers', 'fa-arrows-rotate', 'Перезапуск', 'Restart'], ['fa-book', 'База знаний', 'Knowledge base', 'fa-file-lines', 'Разбор', 'Postmortem']],
       s: [0, 2, 3, 4],
+      nc: ['fa-bell', 'Незнакомый алерт', 'Unfamiliar alert'],
       ru: { n: 'Инжиниринг', p: 'Инциденты', say: '«Алерты приходят из мониторинга, жалобы — из поддержки, ищем причину по логам, чиним и проверяем — не помогло, ищем дальше, — и пишем разбор инцидента»',
             a: [['из мониторинга', 'Поднять алерт', 's', 'fa-chart-line'], ['из поддержки', 'Принять жалобу', 's', 'fa-headset'], ['ищем причину', 'Найти причину', 'h'], ['чиним и проверяем', 'Починить и проверить', 'h'], ['пишем разбор', 'Написать разбор', 'h']],
             t: [['Собрать алерты', 'a', 'fa-bell'], ['Найти причину', 'a', 'fa-magnifying-glass'], ['Утвердить исправление', 'h', 'fa-user-check'], ['Написать разбор', 'a', 'fa-file-lines']],
@@ -2756,29 +2809,33 @@
   ];
   /* схемы «как есть» в две колонки — места карточек [колонка 0 | 0,5 (по центру) | 1, ряд] и связи [откуда, куда, «да»/«нет»]: T — следом
      и цикл «нет» по правому полю; M — слияние двух систем, ветвление «да»/«нет» и возврат; F — развилка, слияние и возврат «нет» к началу
-     по левому полю. B — «как будет» 2 × 2: левый верхний → правый верхний → правый нижний (решение команды: «да» — дальше, «нет» —
+     по левому полю; F — в три ряда, как T и M (FR-SITE246; владелец 06.12: «почему где-то „да“ прилипает к карточке там, где
+     стрелки»): четвёртый ряд «да» вниз — по прямой в узкий промежуток, подпись у её начала касалась карточки, а сцене нужна была лишняя
+     высота; теперь «да» — вбок, подпись над линией, как у T и M. B — «как будет» 2 × 2: левый верхний → правый верхний → правый нижний (решение команды: «да» — дальше, «нет» —
      вернуть ИИ на доработку) → левый нижний; четыре карточки встают ровно туда, откуда разлетятся по углам */
   var LAY = {
     T: { p: [[0, 0], [1, 0], [1, 1], [0, 1], [0, 2]], e: [[0, 1], [1, 2], [2, 3, 'y'], [2, 1, 'n'], [3, 4]] },
     M: { p: [[0, 0], [1, 0], [0.5, 1], [1, 2], [0, 2]], e: [[0, 2], [1, 2], [2, 3], [3, 4, 'y'], [3, 2, 'n']] },
-    F: { p: [[0.5, 0], [0, 1], [1, 1], [0.5, 2], [0.5, 3]], e: [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4, 'y'], [3, 0, 'n']] },
+    F: { p: [[0.5, 0], [0, 1], [1, 1], [0, 2], [1, 2]], e: [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4, 'y'], [3, 0, 'n']] },
     B: { p: [[0, 0], [1, 0], [1, 1], [0, 1]], e: [[0, 1], [1, 2], [2, 3, 'y'], [2, 1, 'n']] }
   };
-  /* Сопровождение: показатели ИИ-сотрудника (владелец: «скорость — качество — стоимость»), подписи артефактов нового случая (nc) и
-     правки команды (ed); y / n — подписи «да» / «нет» у связей схем */
-  var SPX = { ru: { m: ['Скорость', 'Качество', 'Стоимость'], y: 'да', n: 'нет', nc: 'Новый случай', ed: 'Пример от человека' },
-              en: { m: ['Speed', 'Quality', 'Cost'], y: 'yes', n: 'no', nc: 'New case', ed: 'Human example' } };
+  /* Сопровождение: показатели ИИ-сотрудника (владелец: «скорость — качество — стоимость»), подпись артефакта решения человека (ed) и
+     под именем ИИ-сотрудника, пока он учится (tr; FR-SITE254: «потом типа решение человека оранжевым»; новый случай — у каждой
+     функции свой, PBX nc); y / n — подписи «да» / «нет» у связей схем */
+  var SPX = { ru: { m: ['Скорость', 'Качество', 'Стоимость'], y: 'да', n: 'нет', ed: 'Решение человека', tr: 'обучение' },
+              en: { m: ['Speed', 'Quality', 'Cost'], y: 'yes', n: 'no', ed: 'Human decision', tr: 'training' } };
   /* подписи к анимациям (FR-SITE242; владелец 06.12: «некие подписи к анимациям красиво… чтобы было понятно, что происходит»): одна
-     строка над сценой, меняется по шагам; фиолетовым — ИИ, оранжевым — человек (и просадка показателей), как на схемах */
+     строка над сценой, меняется по шагам. Ред. FR-SITE245 (владелец 06.12: «сверху подпись серая», «в подписи не надо цветов»): серая,
+     простым текстом, без выделения слов цветом */
   var CAP = {
-    ru: { m0: 'Вы <b class="h">рассказываете</b>, как работаете', m1: 'Из рассказа — <b class="a">карта процесса</b>', p0: 'Так процесс идёт сейчас',
-          p1: 'Задачи — <b class="a">ИИ</b>, решение — <b class="h">человеку</b>', p2: 'Задачи собираются в <b class="a">ИИ-сотрудника</b>',
-          d0: 'У каждой задачи — своя система', d1: '<b class="a">ИИ-сотрудник</b> работает в ваших системах', s0: '<b class="a">ИИ-сотрудник</b> делает задачи',
-          s1: 'Новый случай — показатели <b class="h">просели</b>', s2: '<b class="h">Человек</b> даёт пример — ИИ учится', s3: 'Работа снова <b class="a">стабильна</b>' },
-    en: { m0: 'You <b class="h">describe</b> how you work', m1: 'Your story becomes a <b class="a">process map</b>', p0: 'This is how the process runs today',
-          p1: 'Tasks go to <b class="a">AI</b>, decisions to a <b class="h">human</b>', p2: 'The tasks form an <b class="a">AI employee</b>',
-          d0: 'Every task has its own system', d1: 'The <b class="a">AI employee</b> works in your systems', s0: 'The <b class="a">AI employee</b> does the tasks',
-          s1: 'A new case — the numbers <b class="h">dip</b>', s2: 'A <b class="h">human</b> shows an example — AI learns', s3: 'Work is <b class="a">stable</b> again' } };
+    ru: { m0: 'Вы рассказываете, как работаете', m1: 'Из рассказа — карта процесса', p0: 'Так процесс идёт сейчас',
+          p1: 'Задачи — ИИ, решение — человеку', p2: 'Задачи собираются в ИИ-сотрудника',
+          d0: 'У каждой задачи — своя система', d1: 'ИИ-сотрудник работает в ваших системах', s0: 'ИИ-сотрудник делает задачи',
+          s1: 'Новый случай — показатели просели', s2: 'Человек решает — ИИ учится', s3: 'Работа снова стабильна' },
+    en: { m0: 'You describe how you work', m1: 'Your story becomes a process map', p0: 'This is how the process runs today',
+          p1: 'Tasks go to AI, decisions to a human', p2: 'The tasks form an AI employee',
+          d0: 'Every task has its own system', d1: 'The AI employee works in your systems', s0: 'The AI employee does the tasks',
+          s1: 'A new case — the numbers dip', s2: 'A human decides — AI learns', s3: 'Work is stable again' } };
   var pbxI = 0, pbxT = [], pbxR = [], pbxLang = '', PB = null, PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
   /* PB — сцена на экране; pq / pqa — поиск внутри неё (части у сцен одинаковые, без id). pbxR — кадры анимаций (кольцо, числа) */
   function pq(q) { return PB.querySelector(q); }
@@ -2837,7 +2894,7 @@
         d = 'M' + fx(A.x) + ' ' + fx(y1) + ' L' + fx(A.x) + ' ' + fx(ym - q) + ' Q' + fx(A.x) + ' ' + fx(ym) + ' ' + fx(A.x + s2 * q) + ' ' + fx(ym) +
             ' L' + fx(B.x - s2 * q) + ' ' + fx(ym) + ' Q' + fx(B.x) + ' ' + fx(ym) + ' ' + fx(B.x) + ' ' + fx(ym + q) + ' L' + fx(ex) + ' ' + fx(ey);
       }
-      lx = A.x + 7; ly = (y1 + ym) / 2; la = 'l';
+      lx = A.x + 7; ly = Math.abs(B.x - A.x) < 1 ? (y1 + y2 + g) / 2 : (y1 + ym) / 2; la = 'l';
     } else {
       var sd = Math.max(A.c, B.c) === 1 ? 1 : -1, xm = G.W / 2 + sd * (G.cg / 2 + G.cw + G.bk), sx = A.x + sd * w;
       ex = B.x + sd * (w + g); ey = B.y; ux = -sd;
@@ -2879,7 +2936,7 @@
     var c = pq('.pbx-cap'), id = state.lang + k;
     if (!c || c._k === id) return;
     c._k = id; c.classList.add('out'); clearTimeout(c._t);
-    c._t = setTimeout(function () { c.innerHTML = CAP[state.lang][k] || ''; c.classList.remove('out'); }, 220);
+    c._t = setTimeout(function () { c.textContent = CAP[state.lang][k] || ''; c.classList.remove('out'); }, 220);
   }
   /* системы функции по задачам «как будет» (FR-SITE240): у каждой задачи — своя система, s — её номер в y */
   function pbxSys(d) { return d.s.map(function (i) { return d.y[i]; }); }
@@ -2895,7 +2952,7 @@
     if (tx) { tx.style.minHeight = ''; tx.innerHTML = pbxMarked(L); tx.style.minHeight = tx.offsetHeight + 'px'; tx.textContent = ''; pq('.pbx-say').classList.remove('out'); }
   }
   /* итог без анимации: Маппинг — карта «как есть»; Плейбук — ИИ-сотрудник и четыре карточки по углам */
-  function mapEnd() { pbxCap('m1'); pq('.pbx-say').classList.add('out'); pqa('.pbx-ops .pbx-nd, .pbx-ops [data-e]').forEach(function (r) { r.classList.add('on'); }); }
+  function mapEnd() { pbxCap('m1'); PB.classList.add('heard'); pq('.pbx-say').classList.add('out'); pqa('.pbx-ops .pbx-nd, .pbx-ops [data-e]').forEach(function (r) { r.classList.add('on'); }); }
   function pbEnd() { pbxBirth(true); }
   /* слова слетают из рассказа в карточки «как есть»; возвращает, когда встаёт каждая карточка, — по этим временам рисуются связи */
   function pbxFly() {
@@ -2971,42 +3028,24 @@
     return pbxEdgesAt(tb, LAY.B.e, t.map(function (x) { return Math.max(x, last); })) + 1500;
   }
   /* ИИ-сотрудник стоит на одном месте в трёх сценах подряд — «Плейбук», «Установка», «Сопровождение» (FR-SITE227; владелец 06.12:
-     «давай слева ИИ сотрудник и справа будут вот навыки и слева от них идут пунктиром / и оттуда потом все сделай так чтобы не
-     перемещать ии сотрудника и на одном месте оставалось»): слева; справа от него — то, с чем он работает: навыки «Плейбука», системы
-     «Установки», артефакты и показатели «Сопровождения». Место одно на все десять функций и на три сцены: по ширине — середина группы
-     шириной в самую широкую из трёх сцен, по высоте — как у пяти систем (по середине сцены, чуть ниже, если есть место; над верхней
-     системой — место под её артефакты). Возвращает ИИ-сотрудника (ax, ay, R), карточку навыка (cw, rh) и места четырёх навыков C —
-     столбиком справа, левые края по дуге вокруг кольца (крайние левее — пунктиры к кольцу почти одной длины): центр карточки (x, y),
-     начало пунктира у её левого края (ex, ey), конец у кольца (rx, ry). Столбик навыков в невысокой сцене может стоять на пару пикселей
-     выше ИИ-сотрудника — чтобы влезть по высоте. Сцены трёх экранов могут разниться на пиксель (колонка текста рядом — с другим
-     текстом, округление сетки: 573 и 574 px на 1280×800) — место считаем по самой узкой и самой низкой из них, иначе при листании
-     ИИ-сотрудник сдвигался на полпикселя */
+     «чтобы не перемещать ии сотрудника и на одном месте оставалось»). Где — по центру сцены (FR-SITE240 на телефоне, FR-SITE247 на
+     компьютере; владелец 06.12: «я хочу, чтобы этот робот стоял посередине на мобиле… навыки тоже надо сделать и слева и справа…
+     человеческие слева, фиолетовые справа»; «ИИ сотрудник по середине и для веба то же всё это действует»): задача человека — слева,
+     задачи ИИ — столбиком справа; пунктир до кольца короткий. Место одно на три сцены: системы «Установки» встают на места своих задач,
+     в «Сопровождении» задачи прилетают слева (lx — середина левого столбика, sc — шаг), показатели — справа на том же шаге. Карточка: на
+     телефоне и в мобильной версии (vt) — значок над словами, на 30 % выше; на компьютере — значок слева от слов, как в схемах.
+     Сцены трёх экранов могут разниться на пиксель (колонка текста рядом — с другим текстом, округление сетки: 573 и 574 px на
+     1280×800) — место считаем по самой узкой и самой низкой из них, иначе при листании ИИ-сотрудник сдвигался на полпикселя */
   function agGeo(W, H) {
     $$('#playbook .pbx-stage, #deploy .pbx-stage, #support .pbx-stage').forEach(function (e) { if (e.offsetWidth) { W = Math.min(W, e.offsetWidth); H = Math.min(H, e.offsetHeight); } });
-    if (pbxMid()) return agMid(W, H);
-    var R = pbxVar('--tw') / 2, ln = pbxVar('--ln'), rh = pbxVar('--rh'), cw = pbxCw(W), cr = pbxVar('--cr'), f3 = dpFit(H, 3), f5 = dpFit(H, 5),
-        rs = R + 6 + ln + f3.dw / 2,
-        G = Math.max(R + R + 6 + ln + cw, R + rs + f3.dw / 2 + pbxVar('--lg') + pbxVar('--lw'), R + rs + pbxVar('--sw') / 2 + 10 + pbxVar('--mw')),
-        up = Math.max(R, f5.half + f5.dh / 2 + cr), dn = Math.max(R, f5.half + f5.dh / 2), sp = Math.max(0, H - up - dn),
-        g = { R: R, ax: Math.max(R + 2, (W - G) / 2 + R), ay: Math.max(up, Math.min(H - dn - 2, up + sp / 2 + Math.min(sp / 4, 18))), cw: cw, rh: rh },
-        sc = Math.min(rh + Math.max(10, Math.round(rh * 0.28)), (H - rh - 4) / 3), hc = 1.5 * sc;
-    g.C = agArc(g, 4, sc, R + 6 + ln, Math.max(hc + rh / 2 + 2, Math.min(H - hc - rh / 2 - 2, g.ay))).map(function (p) {
-      var ex = p.x - 4, vx = ex - g.ax, vy = p.y - g.ay, l = Math.sqrt(vx * vx + vy * vy) || 1;
-      return { x: p.x + cw / 2, y: p.y, ex: ex, ey: p.y, rx: g.ax + vx / l * (R + 5), ry: g.ay + vy / l * (R + 5) };
-    });
-    return g;
+    return agMid(W, H);
   }
-  /* телефон и планшет — сцена под текстом (FR-SITE240; владелец 06.12: «я хочу, чтобы этот робот стоял посередине на мобиле… навыки
-     тоже надо сделать и слева и справа… человеческие слева, фиолетовые справа»): ИИ-сотрудник — по центру сцены; задачи человека —
-     столбиком слева, задачи ИИ — справа; карточка — значок над словами (.vt), пунктир до кольца короткий. Место одно на три сцены:
-     системы «Внедрения» встают на места своих задач, в «Поддержке» задачи прилетают слева (lx — середина левого столбика, sc — шаг),
-     показатели — справа */
-  function pbxMid() { return SW() < 1024; }
   function agMid(W, H) {
-    var R = pbxVar('--tw') / 2, lm = Math.max(8, Math.round(pbxVar('--ln') * 0.4)), rh = Math.round(pbxVar('--rh') * 1.3),
-        cw = Math.min(pbxVar('--nw'), Math.floor(W / 2 - R - 8 - lm)), sd = [[], []], g = { mid: true, R: R, ax: W / 2, ay: H / 2, cw: cw, rh: rh, C: [] };
+    var vt = SW() < 1024, R = pbxVar('--tw') / 2, lm = Math.max(8, Math.round(pbxVar('--ln') * 0.4)), rh = Math.round(pbxVar('--rh') * (vt ? 1.3 : 1)),
+        cw = Math.min(pbxVar('--nw'), Math.floor(W / 2 - R - 8 - lm)), sd = [[], []], g = { vt: vt, R: R, ax: W / 2, ay: H / 2, cw: cw, rh: rh, C: [] };
     PBX[pbxI].ru.t.forEach(function (o, q) { sd[o[1] === 'h' ? 0 : 1].push(q); });
-    g.sc = Math.min(rh + 10, (H - rh - 4) / Math.max(1, sd[0].length - 1, sd[1].length - 1));
+    /* шаг столбика: на компьютере под цилиндром системы — подпись, промежуток больше */
+    g.sc = Math.min(rh + (vt ? 10 : 24), (H - rh - 4) / Math.max(1, sd[0].length - 1, sd[1].length - 1));
     g.lx = g.ax - R - 6 - lm - cw / 2;
     sd.forEach(function (Q, s) {
       var k = s ? 1 : -1;
@@ -3022,17 +3061,6 @@
   function agVt(nd, now) {
     if (now) { nd.classList.add('vt'); return; }
     nd.classList.add('vf'); pbxLater(function () { nd.classList.add('vt'); nd.classList.remove('vf'); }, 650);
-  }
-  /* n мест справа от ИИ-сотрудника с шагом s по высоте, середина — cy: по дуге радиуса Rc вокруг кольца; крайние выше, чем дуга
-     позволяет, — дуга вытягивается в овал (Ry), до них чуть дальше (владелец 05.12: «длинные очень получаются такие пунктирные линии…
-     можно сократить сами линии») */
-  function agArc(g, n, s, Rc, cy) {
-    var half = (n - 1) / 2 * s, tm = [0, 0, 30, 40, 50, 56][n] || 56, Ry = half > 0 ? Math.max(Rc, half / Math.sin(tm * Math.PI / 180)) : Rc, P = [];
-    for (var i = 0; i < n; i++) {
-      var y = cy + (i - (n - 1) / 2) * s;
-      P.push({ x: g.ax + Rc * Math.cos(Math.asin(Math.max(-1, Math.min(1, (y - g.ay) / Ry)))), y: y });
-    }
-    return P;
   }
   /* кольцо ИИ-сотрудника (FR-SITE223, ред. FR-SITE231): оранжевое — узкой дугой по линии к карточке человека (угол по часовой стрелке
      от «12 часов»); карточки человека нет — к третьей. Место навыков общее у трёх сцен — и сторона одна. agHq — какая карточка */
@@ -3052,10 +3080,19 @@
   function agQ(ag, q, f) { ag.style.setProperty('--f' + (q + 1), (Math.max(0, Math.min(1, f)) * 90).toFixed(2) + 'deg'); }
   /* собранный ИИ-сотрудник: кольцо заполнено целиком, робот и подпись белые (.full); внутри круг прозрачный (FR-SITE218) */
   function agAll(ag) { for (var q = 0; q < 4; q++) agQ(ag, q, 1); ag.classList.add('ok'); ag.classList.add('full'); }
-  /* ИИ-сотрудник дообучился («Сопровождение», FR-SITE225): оранжевое плавно обходит кольцо и возвращается к стороне человека */
-  function agSpin(ag) {
-    var h0 = parseFloat(ag.style.getPropertyValue('--ho')) || 135;
-    pbxTween(h0, h0 + 360, 1600, function (v) { ag.style.setProperty('--ho', (v % 360).toFixed(1) + 'deg'); });
+  /* ИИ-сотрудник учится («Сопровождение», FR-SITE254, ред. FR-SITE225; владелец 06.12: «не так как щас анимация оранжевый сегмент
+     крутится, а прям фиолетово-оранжевый градиент запускается как обучение и метрики растут»): от места, где в кольцо вошёл артефакт a,
+     в обе стороны разливается градиент (слой .tr, --ta — угол входа по часовой стрелке от «12 часов», --tp — сколько разлилось, 0…180°):
+     решение человека — от оранжевого к фиолетовому, свои задачи (ai) — от светло-фиолетового; под именем — «обучение», разлилось —
+     новая версия v, слой гаснет, кольцо снова обычное. Сколько идёт — возвращает */
+  function agTrain(ag, a, ai, v) {
+    var dx = parseFloat(a.style.left) - parseFloat(ag.style.left), dy = parseFloat(ag.style.top) - parseFloat(a.style.top);
+    ag.style.setProperty('--ta', (Math.atan2(dx, dy) * 180 / Math.PI).toFixed(1) + 'deg'); ag.style.setProperty('--tp', '0deg');
+    ag.classList.toggle('ai', !!ai); ag.classList.add('tr');
+    agPc(ag, SPX[state.lang].tr);
+    pbxTween(0, 180, 1500, function (x) { ag.style.setProperty('--tp', x.toFixed(1) + 'deg'); });
+    pbxLater(function () { ag.classList.remove('tr'); agPc(ag, v); }, 1900);
+    return 2500;
   }
   /* значение плавно идёт от a к b за dur мс (кадры не идут — вкладка в фоне — оно всё равно встаёт на b) */
   function pbxTween(a, b, dur, fn) {
@@ -3077,13 +3114,13 @@
     return '<div class="pbx-ag ' + cls + '" style="--ho:' + agHo(L, g) + 'deg;left:' + fx(g.ax) + 'px;top:' + fx(g.ay) + 'px"><i class="fa-solid fa-robot"></i><span class="nm">' +
       pbxEsc(L.b) + '</span><span class="pc">' + pc + '</span></div>';
   }
-  /* Рождение ИИ-сотрудника (FR-SITE202, ред. FR-SITE227; владелец 04.12, ночь: «они разлетаются как бы и рождают агента. Они как бы
-     должны наполнять 100%… от них это идет как энергия… А агент наполняется фиолетово-оранжевым»; 06.12: «давай слева ИИ сотрудник и
-     справа будут вот навыки и слева от них идут пунктиром»): связи «как будет» гаснут, четыре карточки-навыка уходят столбиком
-     направо — сначала по высоте, потом вбок (.mv: пути не пересекаются, карточки не наезжают друг на друга); слева — там, где
-     ИИ-сотрудник останется и в «Установке», и в «Сопровождении», — вырастает круг; от каждого навыка к нему влево бежит пунктир-энергия
-     его цвета и прибавляет четверть кольца — 25, 50, 75, 100 %; на 100 % робот и проценты белеют, внутри круг прозрачный (FR-SITE218).
-     Линии остаются: всё соединено с ИИ-сотрудником */
+  /* Рождение ИИ-сотрудника (FR-SITE202, ред. FR-SITE227, FR-SITE240, FR-SITE247; владелец 04.12, ночь: «они разлетаются как бы и
+     рождают агента. Они как бы должны наполнять 100%… от них это идет как энергия… А агент наполняется фиолетово-оранжевым»; 06.12:
+     «ИИ сотрудник по середине… человеческие слева, фиолетовые справа»): связи «как будет» гаснут, четыре карточки-навыка расходятся по
+     сторонам — задача человека налево, задачи ИИ столбиком направо — сначала по высоте, потом вбок (.mv: пути не пересекаются,
+     карточки не наезжают друг на друга); посередине — там, где ИИ-сотрудник останется и в «Установке», и в «Сопровождении», —
+     вырастает круг; от каждого навыка к нему бежит пунктир-энергия его цвета и прибавляет четверть кольца — 25, 50, 75, 100 %; на
+     100 % робот и проценты белеют, внутри круг прозрачный (FR-SITE218). Линии остаются: всё соединено с ИИ-сотрудником */
   function pbxS3() { return pbxBirth(false); }
   function pbxBirth(now) {
     var L = PBX[pbxI][state.lang], S = pbxStage(), tbs = pqa('.pbx-tb .pbx-nd'), g = agGeo(S.W, S.H), bot = pq('.pbx-bot'), ln = '', m = L.t.length, t0 = 1500, gap = 620;
@@ -3096,7 +3133,7 @@
     pqa('.pbx-tb [data-e]').forEach(function (e) { e.classList.remove('on'); });
     tbs.forEach(function (nd, q) {
       nd.classList.add('mv'); nd.style.left = fx(g.C[q].x - g.cw / 2) + 'px'; nd.style.top = fx(g.C[q].y - g.rh / 2) + 'px';
-      if (g.mid) { nd.style.width = fx(g.cw) + 'px'; nd.style.height = fx(g.rh) + 'px'; agVt(nd, now); }
+      nd.style.width = fx(g.cw) + 'px'; nd.style.height = fx(g.rh) + 'px'; if (g.vt) agVt(nd, now);
     });
     pbxCap('p2');
     if (now) {
@@ -3124,22 +3161,14 @@
      заново — и подхватывает их с той же фазы, без рывка в момент смены экрана. P — период анимации, off — сдвиг в нём (мс) */
   function pbxDl(P, off) { return Math.round((off || 0) - performance.now() % P); }
   function pbxPh(el, P, off) { el.style.animationDelay = pbxDl(P, off) + 'ms'; }
-  /* систем n: размер цилиндра и шаг по высоте. Шаг — не больше цилиндра с промежутком --sg; в невысокой сцене цилиндры меньше, чтобы
-     не касались друг друга; над верхней системой — место под её артефакты (--cr) */
-  function dpFit(H, n) {
-    var cr = pbxVar('--cr'), dh = Math.round(pbxVar('--rh') * 0.95), s = n > 1 ? (H - dh - 4 - cr) / (n - 1) : 0;
-    if (n > 1 && s < dh + 6) { dh = Math.max(22, Math.floor((H - 4 - cr - 6 * (n - 1)) / n)); s = (H - dh - 4 - cr) / (n - 1); }
-    s = Math.min(s, dh + pbxVar('--sg'));
-    return { dh: dh, dw: Math.round(dh * 0.84), s: s, half: (n - 1) / 2 * s };
-  }
-  /* «Установка» и «Сопровождение»: где ИИ-сотрудник и его системы (FR-SITE224, ред. FR-SITE227, FR-SITE240). ИИ-сотрудник — на общем
-     месте (agGeo); система задачи — на месте её карточки (владелец 06.12: «системы подключаются такие, чтобы выполнять те или иные
-     операции»): на компьютере — левым краем там, где был левый край карточки, подпись справа (не шире --lw); на телефоне — по
-     середине карточки, чуть выше, подпись под цилиндром. Возвращает места: ИИ-сотрудник (ax, ay, R), цилиндр (dw, dh), системы P */
+  /* «Установка» и «Сопровождение»: где ИИ-сотрудник и его системы (FR-SITE224, ред. FR-SITE227, FR-SITE240, FR-SITE247). ИИ-сотрудник —
+     на общем месте (agGeo); система задачи — на месте её карточки (владелец 06.12: «системы подключаются такие, чтобы выполнять те или
+     иные операции»): по середине карточки, чуть выше, подпись под цилиндром. Возвращает места: ИИ-сотрудник (ax, ay, R), цилиндр
+     (dw, dh), системы P */
   function dpGeo(W, H) {
-    var g = agGeo(W, H), dh = Math.round(g.rh * (g.mid ? 0.72 : 0.95)), dw = Math.round(dh * 0.84);
+    var g = agGeo(W, H), dh = Math.round(g.rh * (g.vt ? 0.72 : 0.8)), dw = Math.round(dh * 0.84);
     g.dw = dw; g.dh = dh; g.cr = pbxVar('--cr');
-    g.P = g.C.map(function (c) { return g.mid ? { x: c.x, y: c.y - 7 } : { x: c.ex + 4 + dw / 2, y: c.y }; });
+    g.P = g.C.map(function (c) { return { x: c.x, y: c.y - 7 }; });
     return g;
   }
   /* точка на кольце ИИ-сотрудника по линии к (x, y), с зазором pad */
@@ -3188,7 +3217,7 @@
       L.t.forEach(function (o, q) {
         var p = g.C[q], box = ' style="left:' + fx(p.x - g.cw / 2) + 'px;top:' + fx(p.y - g.rh / 2) + 'px;width:' + fx(g.cw) + 'px;height:' + fx(g.rh) + 'px"';
         en += '<path class="pbx-en ' + o[1] + ' on" style="animation-delay:' + ed + 'ms" d="M' + fx(p.ex) + ' ' + fx(p.ey) + ' L' + fx(p.rx) + ' ' + fx(p.ry) + '" pathLength="100"/>';
-        tb += '<div class="pbx-nd ' + o[1] + ' dpx-tb on' + (g.mid ? ' vt' : '') + '"' + box + '><i class="' + faI(o[2]) + '"></i><span class="nm">' + pbxEsc(o[0]) + '</span></div>';
+        tb += '<div class="pbx-nd ' + o[1] + ' dpx-tb on' + (g.vt ? ' vt' : '') + '"' + box + '><i class="' + faI(o[2]) + '"></i><span class="nm">' + pbxEsc(o[0]) + '</span></div>';
       });
       en = '<svg class="pbx-eg dpx-en" viewBox="0 0 ' + fx(S.W) + ' ' + fx(S.H) + '" aria-hidden="true" focusable="false">' + en + '</svg>';
     }
@@ -3245,9 +3274,9 @@
      «Установке» стояли системы, и летят в ИИ-сотрудника; из-за них показатели меняются (владелец 05.12: «И из-за них вот как-то там
      растет скорость, качество или падает… Тоже надо сделать относительно задач»): три задачи, которые он сделал сам (фиолетовые), —
      дообучается на них (версия v1.1), показатели растут; новый случай (серый) — падают (оранжевым; владелец 04.12: «может оранжевое
-     быть — метрики упали»); правка команды (оранжевая) — снова дообучается (v1.2), показатели выше старта. Потом задачи идут из систем
-     по очереди, по одной.
-     Показатели функции i — старт, после её задач, после нового случая, после правки команды: скорость — во сколько раз быстрее, чем
+     быть — метрики упали»); решение человека (оранжевое) — снова учится (v1.2, FR-SITE254), показатели выше старта. Потом задачи идут
+     из систем по очереди, по одной.
+     Показатели функции i — старт, после её задач, после нового случая, после решения человека: скорость — во сколько раз быстрее, чем
      вручную; качество — доля без правок; стоимость — на сколько дешевле. Чем больше — тем лучше */
   function spVals(i) {
     var s = 1.6 + (i % 3) * 0.2, q = 70 + (i % 5) * 3, c = 30 + (i % 4) * 3;
@@ -3262,34 +3291,30 @@
     var d = b - a, up = d > 0, n = k === 0 ? Math.abs(d).toFixed(1).replace('.', state.lang === 'ru' ? ',' : '.') + '×' : Math.round(Math.abs(d)) + '%';
     return (k === 2 ? (up ? '−' : '+') : (up ? '+' : '−')) + n;
   }
-  /* места «Сопровождения»: ИИ-сотрудник и места систем — как в «Установке» (dpGeo); показатели — справа от подписей артефактов (подпись
-     не шире --sw) до края сцены, по высоте — вокруг ИИ-сотрудника с шагом --rs */
+  /* места «Сопровождения»: ИИ-сотрудник и места систем — как в «Установке» (dpGeo); задачи прилетают слева — с середины левого столбика
+     (g.Q); показатели — справа от круга, по высоте — на шаге столбика вокруг ИИ-сотрудника. Столбик показателей не шире --mw
+     (FR-SITE248; владелец 06.12: «полоски скорости, качества и т. д. можно покороче сделать»): было — до края сцены, до 300 px */
   function spGeo(W, H) {
-    var g = dpGeo(W, H), xm = 0;
-    if (g.mid) {
-      g.mx = Math.round(g.ax + g.R + 8); g.Q = [-1, 0, 1].map(function (k) { return { x: g.lx, y: g.ay + k * g.sc }; });
-    } else {
-      g.P.forEach(function (p) { xm = Math.max(xm, p.x); });
-      g.mx = Math.round(xm + pbxVar('--sw') / 2 + 10); g.Q = g.P;
-    }
-    g.mw = Math.max(0, Math.min(300, Math.round(W - g.mx - (g.mid ? 2 : 6)))); g.rs = pbxVar('--rs');
+    var g = dpGeo(W, H);
+    g.mx = Math.round(g.ax + g.R + 8); g.Q = [-1, 0, 1].map(function (k) { return { x: g.lx, y: g.ay + k * g.sc }; });
+    g.mw = Math.max(0, Math.min(pbxVar('--mw'), Math.round(W - g.mx - 2))); g.rs = g.sc;
     return g;
   }
-  /* артефакт: значок ic и подпись под ним; стоит в месте q (g.Q: на компьютере — системы, на телефоне — слева), --x / --y — путь до
-     кольца; cls — роль и цвет (.s — новый случай, .h — пример от человека), at — атрибуты */
+  /* артефакт: значок ic и подпись под ним; стоит в месте q (g.Q — слева от ИИ-сотрудника), --x / --y — путь до
+     кольца; cls — роль и цвет (.s — новый случай, .h — решение человека), at — атрибуты */
   function spArt(g, q, cls, ic, cap, at) {
     var p = g.Q[q], e = dpEdge(g, p.x, p.y, 2);
     return '<div class="spx-a ' + cls + '" ' + at + ' style="left:' + fx(p.x) + 'px;top:' + fx(p.y) + 'px;--x:' + fx(e[0] - p.x) + 'px;--y:' + fx(e[1] - p.y) + 'px">' +
       '<i class="' + faI(ic) + '"></i><span>' + pbxEsc(cap) + '</span></div>';
   }
   /* k — сцена продолжает «Внедрение» (FR-SITE207): сначала на ней его итог (обёртка .spx-old гасит его разом). Артефакты (data-w): три
-     задачи ИИ — из его систем, новый случай (серый), пример от человека (оранжевый) — из системы человека; на телефоне все — слева */
+     задачи ИИ — из его систем, новый случай — необычный вход этой функции (серый, PBX nc), решение человека (оранжевый; FR-SITE254) */
   function spBuild(k) {
     var d = PBX[pbxI], L = d[state.lang], S = SPX[state.lang], st = pbxStage(), W = st.W, H = st.H, V = spVals(pbxI), g = spGeo(W, H), Y = pbxSys(d),
-        lg = state.lang === 'en' ? 5 : 4, ai = [], hq = agHq(L), h = k ? '<div class="spx-old">' + dpSys(d, g, W, H, true) + '</div>' : '', ar = '';
+        lg = state.lang === 'en' ? 5 : 4, ai = [], h = k ? '<div class="spx-old">' + dpSys(d, g, W, H, true) + '</div>' : '', ar = '';
     L.t.forEach(function (o, q) { if (o[1] !== 'h') ai.push(q); });
-    ai.slice(0, 3).forEach(function (q, j) { ar += spArt(g, g.mid ? j : q, 'spx-w', Y[q][3], Y[q][lg], 'data-w="0"'); });
-    ar += spArt(g, g.mid ? 2 : ai[ai.length - 1], 'spx-w s', 'fa-circle-question', S.nc, 'data-w="1"') + spArt(g, g.mid ? 1 : hq, 'spx-w h', 'fa-user-pen', S.ed, 'data-w="2"');
+    ai.slice(0, 3).forEach(function (q, j) { ar += spArt(g, j, 'spx-w', Y[q][3], Y[q][lg], 'data-w="0"'); });
+    ar += spArt(g, 2, 'spx-w s', d.nc[0], d.nc[state.lang === 'en' ? 2 : 1], 'data-w="1"') + spArt(g, 1, 'spx-w h', 'fa-user-pen', S.ed, 'data-w="2"');
     h += '<div class="spx-m" style="left:' + g.mx + 'px;width:' + g.mw + 'px">' +
          S.m.map(function (m, j) {
            return '<div class="spx-r" style="--y:' + fx(g.ay + (j - 1) * g.rs) + 'px"><span class="k">' + pbxEsc(m) + '</span><b class="v"><i class="d"></i><span>' + spFmt(j, V[j][0]) +
@@ -3347,8 +3372,9 @@
   /* история по кругу (FR-SITE241; владелец 06.12: «когда какие-то документы приходят… скорость просела, качество просело, потом мы
      новое дали и восстановили… это оранжевое человеческое кормит примерами… появляются новые какие-нибудь звонки, может проседать, а
      мы делаем вот это стабильно»): три задачи ИИ входят по одной (в первый раз он на них дообучается — показатели растут) → новый
-     случай — показатели просели (оранжевым) → человек даёт пример — ИИ-сотрудник дообучается (оранжевое обходит кольцо, версия
-     растёт), показатели восстановились → «работа снова стабильна» → снова. Подпись над сценой — по шагам */
+     случай — необычный вход этой функции, серый, — показатели просели (оранжевым) → решение человека (оранжевое) — ИИ-сотрудник
+     учится: по кольцу разливается фиолетово-оранжевый градиент, версия растёт, показатели восстановились (FR-SITE254) → «работа снова
+     стабильна» → снова. На своих задачах он учится тем же разливом, светло-фиолетовым. Подпись над сценой — по шагам */
   function spS1() {
     var ag = pq('.spx-ag'), V = spVals(pbxI), D = 1900, ver = 0, w0 = pqa('.spx-w[data-w="0"]'), nc = pq('.spx-w[data-w="1"]'), ed = pq('.spx-w[data-w="2"]'),
         col = function (r) { return V.map(function (v) { return v[r]; }); }, dip = col(3).map(function (v, k) { return v - (V[k][1] - V[k][2]); }), now = col(0);
@@ -3361,14 +3387,14 @@
         pbxLater(function () { pbxPulse(ag); }, t + j * 750 + D - 200);
       });
       t += (w0.length - 1) * 750 + D;
-      if (first) pbxLater(function () { agPc(ag, 'v1.' + (++ver)); agSpin(ag); to(col(1)); }, t);
-      t += first ? 1300 : 600;
+      if (first) pbxLater(function () { agTrain(ag, w0[1] || w0[0], true, 'v1.' + (++ver)); pbxLater(function () { to(col(1)); }, 250); }, t);
+      t += first ? 2500 : 600;
       pbxLater(function () { pbxCap('s1'); spFly(nc, D); }, t);
       pbxLater(function () { pbxPulse(ag); to(first ? col(2) : dip); }, t + D);
       t += D + 1300;
       pbxLater(function () { pbxCap('s2'); spFly(ed, D); }, t);
-      pbxLater(function () { pbxPulse(ag); agPc(ag, 'v1.' + (++ver)); agSpin(ag); to(col(3)); }, t + D);
-      t += D + 1500;
+      pbxLater(function () { pbxPulse(ag); agTrain(ag, ed, false, 'v1.' + (++ver)); pbxLater(function () { to(col(3)); }, 250); }, t + D);
+      t += D + 2500;
       pbxLater(function () { pbxCap('s3'); }, t);
       pbxLater(function () { round(false); }, t + 2600);
       return t;
@@ -4138,8 +4164,12 @@
      до 0,85rem и не ниже верха кружка (кружок не закрывает вопросы); раскрыт ответ — строки плотнее ровно настолько, чтобы ответ не
      дошёл до кнопки (на низ длинного ответа кружок может зайти — FR-SITE217), но не плотнее 4 px, и плавно (CSS). Заголовок стоит
      на месте, экран не листается (NFR-SITE117). false — так не помещается (кнопка над кружком, очень низкий экран): тогда как раньше —
-     кнопка под списком, место под самый длинный ответ заранее. strict (кнопка по центру над кружком, FR-SITE232): раскрытый ответ
-     обязан поместиться над ней и при строках в 4 px — иначе false, и кнопка, пока он раскрыт, уходит в ряд кружка (pinFaq) */
+     кнопка под списком, место под самый длинный ответ заранее. strict (кнопка по центру над кружком, FR-SITE232): раскрытый ответ над
+     ней не помещается и при строках в 4 px — кнопка остаётся по центру и уходит ниже (FR-SITE252; владелец 06.12: «когда вопросы
+     открываются — это ок, чтобы кнопка ниже уходила! это ок, что кружок может что-то перекрывать: мы изначально проектируем так, чтобы
+     он не перекрывал, но если перекрыл — это ок, его оттащить можно»; раньше она уезжала влево, в ряд кружка): строки — как у
+     закрытого списка, кнопка — сразу под ответом (её обычный отступ), не ниже 10 px от низа экрана; внизу тесно — строки плотнее, до
+     4 px. Возвращает { y } — где встать кнопке (pinFaq ставит её туда, ctaBot) */
   function faqLoose(f, fr, qa, hd, cv, strict) {
     var rows = $$('details', qa), n = rows.length, sm = $('summary', qa), prev = f.style.getPropertyValue('--qp');
     if (!n || !sm || !cv || cv._y == null) return false;
@@ -4150,12 +4180,16 @@
     var qc = Math.min(cap, q0 + (l1 - top - L) / (2 * n));
     if (qc < 5) qc = Math.min(cap, q0 + (l2 - top - L) / (2 * n));
     if (qc < 5) return false;
-    if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < 4) return false;
-    var qt = a ? Math.max(4, Math.min(qc, q0 + (l2 - top - L - a) / (2 * n))) : qc, v = (Math.floor(qt * 10) / 10).toFixed(1) + 'px';
+    var qt = a ? Math.max(4, Math.min(qc, q0 + (l2 - top - L - a) / (2 * n))) : qc, low = null;
+    if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < 4) {
+      var ym = fr.clientHeight - 10 - cv.firstElementChild.offsetHeight, yb = function (q) { return y0 + top + L + a + 2 * n * (q - q0) + (cv._g || 0); };
+      qt = Math.max(4, Math.min(qc, qc - (yb(qc) - ym) / (2 * n))); low = { y: Math.min(ym, Math.round(yb(Math.floor(qt * 10) / 10))) };
+    }
+    var v = (Math.floor(qt * 10) / 10).toFixed(1) + 'px';
     /* новое значение — плавно от прежнего (прежнее на место, стиль посчитан, переходы включены, новое); первый расчёт — сразу */
     if (prev && prev !== v) { f.style.setProperty('--qp', prev); void f.offsetHeight; f._qt = Date.now(); f.classList.remove('qa-mz'); f.style.setProperty('--qp', v); }
     else { f.style.setProperty('--qp', v); void f.offsetHeight; f.classList.remove('qa-mz'); }
-    return true;
+    return low || true;
   }
   function pinFaq() {
     var f = $('#faq .inner'), fr = f && f.parentNode, qa = $('#faq-qa'), hd = $('#faq .fq-l'); if (!f || !fr.clientHeight || !qa || !hd) return;
@@ -4163,9 +4197,11 @@
     var cv1 = $('.cta-v', f);
     if (getComputedStyle(f).gridTemplateColumns.split(' ').length < 2) { f.style.marginTop = '0px'; hd.style.marginTop = ''; }
     var qp0 = f.style.getPropertyValue('--qp'), cp = cv1 && cv1.classList.contains('cta-b') ? [cv1.style.left, cv1.style.top, cv1.style.getPropertyValue('--ck')] : null;
-    if (ctaBot($('#faq'), cv1) != null && faqLoose(f, fr, qa, hd, cv1, true)) { ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); return; }
-    /* над кнопкой по центру не помещается список (375×548) или раскрытый длинный ответ (невысокий телефон: 390×664, 360×640…) — запасной
-       ход: кнопка в ряду кружка левее него, как раньше (FR-SITE232, FR-SITE220); закрыли ответ — плавно обратно по центру */
+    var lo = ctaBot($('#faq'), cv1) != null && faqLoose(f, fr, qa, hd, cv1, true);
+    /* раскрытый ответ над кнопкой не помещается — она по центру ниже, под ответом (FR-SITE252); закрыли — плавно обратно */
+    if (lo) { if (lo.y != null) ctaBot($('#faq'), cv1, false, lo.y); ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); return; }
+    /* над кнопкой по центру не помещается и закрытый список (375×548) — запасной ход: кнопка в ряду кружка левее него, как раньше
+       (FR-SITE232, FR-SITE220) */
     if (qp0) f.style.setProperty('--qp', qp0);
     if (ctaBot($('#faq'), cv1, true) != null && faqLoose(f, fr, qa, hd, cv1)) { ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); return; }
     ctaOff(cv1); f.classList.add('qa-mz');
@@ -4584,7 +4620,7 @@
   state.i = -1; state.headKind = slides[start].getAttribute('data-head');
   go(start, true);
   window.addEventListener('resize', function () {
-    measure(); cancelAnimationFrame(anim); paint(rectOf(state.headKind)); settle(state.headKind); mobLayout(); buildPath(); askClose(); placeLang(); fitPricing(); fitOne(); if (ORDER[state.i] === 'pricing') $('#pkgs').scrollLeft = 0;
+    rzAt = Date.now(); measure(); cancelAnimationFrame(anim); paint(rectOf(state.headKind)); settle(state.headKind); mobLayout(); buildPath(); askClose(); placeLang(); fitPricing(); fitOne(); if (ORDER[state.i] === 'pricing') $('#pkgs').scrollLeft = 0;
     if ($('#flow') && state.flowVert !== ($('#flow').parentNode.clientWidth < 470)) buildFlow();
   });
   window.addEventListener('orientationchange', function () { setTimeout(function () { measure(); paint(rectOf(state.headKind)); placeAux(); }, 250); });
@@ -4594,22 +4630,12 @@
 })();
 </script>
 <script>
-/* эксперименты (FR-SITE243, FR-SITE244): ?x=1 — строка под плашкой «Andre AI | ИИ-консультант» и кнопка вариантов раскладки «Плейбука»
-   (a…d; ?x=1&pl=c — сразу вариант c). Без ?x страница как обычно */
+/* эксперимент (FR-SITE243): ?x=1 — строка под плашкой «Andre AI | ИИ-консультант». Без ?x страница как обычно. Раскладки «Плейбука»
+   (FR-SITE244) больше не эксперимент: выбран вариант c — у всех четырёх сцен (FR-SITE245). Эксперимент FR-SITE255 (кружок на телефоне
+   вверху по центру) снят: владелец 06.12 — «давай как было внизу справа» */
 (function () {
-  var Q = window.AIT_Q || location.search, m = /[?&]x=/.test(Q), pl = /[?&]pl=([a-d])/.exec(Q), V = ['a', 'b', 'c', 'd'], i, pb, bt;
-  if (!m) return;
-  document.documentElement.classList.add('x-tag');
-  pb = document.getElementById('playbook'); if (!pb) return;
-  i = pl ? V.indexOf(pl[1]) : 1;
-  bt = document.createElement('button'); bt.type = 'button'; bt.className = 'x-sw';
-  function set() {
-    pb.setAttribute('data-lay', V[i]);
-    bt.textContent = (document.documentElement.lang === 'en' ? 'Layout ' : 'Вариант ') + V[i].toUpperCase() + ' · ' + (i + 1) + '/4';
-    window.dispatchEvent(new Event('resize'));
-  }
-  bt.addEventListener('click', function () { i = (i + 1) % V.length; set(); });
-  document.body.appendChild(bt); set();
+  var Q = window.AIT_Q || location.search;
+  if (/[?&]x=/.test(Q)) document.documentElement.classList.add('x-tag');
 })();
 </script>
 </body>
