@@ -1119,7 +1119,7 @@ def test_mapping_draws_the_as_is_map_from_the_interview():
     assert '<p class="kicker st"><span data-i18n="mp.k">ИИ-маппинг процессов</span></p>' in sec and "'mp.k': 'AI Process Mapping'" in html
     assert "Систематизация" not in sec
     assert ('<h2 class="h2 st" data-i18n="s4.h"><span class="l"><span class="pv">Расскажите</span>, как</span><span class="l">'
-            '<span class="go">вы работаете</span></span></h2>') in sec
+            'вы <span class="go">работаете</span></span></h2>') in sec, "FR-SITE234: «вы» белым"
     assert """'s4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">you work</span></span>'""" in html
     for part in ('<div class="pbx sc" data-sc="map" role="group"', '<div class="pbx-say"><span class="pbx-wave">', '<p class="pbx-txt"></p></div>',
                  '<div class="pbx-flow pbx-ops"></div>'):
@@ -1229,9 +1229,14 @@ def test_playbook_turns_the_map_into_an_ai_employee():
     assert '<p class="kicker st"><span data-i18n="pl.k">Плейбук ИИ-трансформации</span></p>' in sec and "'pl.k': 'AI Transformation Playbook'" in html
     # заголовок — что делает ИИ и что решает команда (FR-SITE229; владелец 06.12 про «ИИ решает задачи, вы управляете»: «тоже
     # непонятно»): «ИИ» — фиолетовым, «команда» — оранжевым, как карточки «как будет» (FR-SITE216)
+    # ред. 06.12, ночь (FR-SITE235; владелец: «здесь не команда а что-то другое, т. к. 1 человек тоже может быть юзер»): «человек» —
+    # как оранжевая карточка человека; подходит и одному владельцу, и команде
     assert ('<h2 class="h2 st" data-i18n="pl.h"><span class="l">Что делает <span class="pv">ИИ</span>,</span><span class="l">что решает '
-            '<span class="go">команда</span></span></h2>') in sec
-    assert """'pl.h': '<span class="l">What <span class="pv">AI</span> does,</span><span class="l">what <span class="go">your team</span> decides</span>'""" in html
+            '<span class="go">человек</span></span></h2>') in sec
+    assert """'pl.h': '<span class="l">What <span class="pv">AI</span> does,</span><span class="l">what <span class="go">humans</span> decide</span>'""" in html
+    assert "решает <span class=\"go\">команда" not in html and "your team</span> decides" not in html
+    assert html.count("три задачи ИИ и решение человека рождают ИИ-сотрудника") == 2 and "one human decision give birth" in html
+    assert "решение команды рождают" not in html and "team decision give birth" not in html
     bare = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
     assert "вы управляете" not in bare and "you stay in charge" not in bare
     for part in ('<div class="pbx sc" data-sc="pb" role="group"', '<div class="pbx-flow pbx-ops"></div>', '<div class="pbx-flow pbx-tb"></div>',
@@ -2067,10 +2072,11 @@ def test_headline_accents_0312():
     или в Codex — и готов будет агент»."""
     html = _html()
     hero = html[html.index('<section class="slide'):html.index("</h1>")]
-    assert '<span class="l" data-i18n="hero.l2"><span class="go">вашей компании</span></span>' in hero
+    assert '<span class="l" data-i18n="hero.l2">вашего <span class="go">бизнеса</span></span>' in hero, "FR-SITE234: «вашего» белым"
     assert "'hero.l2': 'of <span class=\"go\">Your Company</span>'" in html
-    # ред. 04.12, ночь (FR-SITE201): «Расскажите, как вы работаете» — «как» белое, «вы работаете» — оранжевым
-    assert '<span class="l"><span class="pv">Расскажите</span>, как</span><span class="l"><span class="go">вы работаете</span></span>' in html
+    # ред. 04.12, ночь (FR-SITE201): «Расскажите, как вы работаете» — «как» белое, «вы работаете» — оранжевым;
+    # ред. 06.12, ночь (FR-SITE234; владелец: «"Расскажите, как вы работаете" вы белым»): «вы» белым, оранжевым — «работаете»
+    assert '<span class="l"><span class="pv">Расскажите</span>, как</span><span class="l">вы <span class="go">работаете</span></span>' in html
     assert """'s4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">you work</span></span>'""" in html
     assert '<span class="l">Найдите <span class="go">свою задачу</span></span><span class="l">и как её <span class="pv">решает ИИ</span></span></h2>' in html
     assert """'s7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI solves</span> it</span>'""" in html
@@ -2159,11 +2165,15 @@ def test_quality_seal_is_stamped_on_the_first_screen():
 
 
 def test_hero_title_is_your_company():
-    """FR-SITE165 (владелец 01.12): «на первом — „ИИ-трансформация вашей компании“» (EN — «AI Transformation of Your Company»)."""
+    """FR-SITE165 (владелец 01.12): «на первом — „ИИ-трансформация вашей компании“» (EN — «AI Transformation of Your Company»);
+    ред. FR-SITE234 (06.12, ночь): RU — «ИИ-трансформация вашего бизнеса», «вашего» белым, «бизнеса» оранжевым."""
     html = _html()
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
     # владелец 03.12: «AI Transformation of Your Company — Your оранж»: «Your Company» — оранжевым целиком
-    assert '<span class="l" data-i18n="hero.l2"><span class="go">вашей компании</span></span>' in hero and "бизнеса" not in hero.split("</h1>")[0]
+    # ред. 06.12, ночь (FR-SITE234; владелец: «на главной "вашего бизнеса" и вашего белым»): RU — «вашего бизнеса», «вашего» белым
+    assert '<span class="l" data-i18n="hero.l2">вашего <span class="go">бизнеса</span></span>' in hero and "компании" not in hero.split("</h1>")[0]
+    assert 'aria-label="ИИ-трансформация вашего бизнеса"' in hero and "hero: 'ИИ-трансформация вашего бизнеса'," in html
+    assert "ИИ-трансформация вашей компании" not in html
     assert "'hero.l2': 'of <span class=\"go\">Your Company</span>'" in html
 
 
