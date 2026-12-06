@@ -636,20 +636,27 @@ def test_pricing_controls_and_cards():
     assert card.rstrip().endswith('</a>'), "после кнопки в рамке ничего нет"
     assert sec.count('id="emp-n"') == 1 and sec.count('id="ad-os"') == 1 and '<a class="ad"' not in html and "'ad.os'" not in html
     # что входит — пять пунктов, каждый одной строкой слева: значок и текст, справа ничего; ИИ-зрелость — первой, «бесплатно» оранжевым
-    items = re.findall(r'<li><i class="fa-solid (fa-[a-z-]+)" aria-hidden="true"></i><span data-i18n="pb\.s(\d)">(.*?)</span></li>', card)
+    items = re.findall(r'<li(?: class="pb-fl")?><i class="fa-solid (fa-[a-z-]+)" aria-hidden="true"></i><span data-i18n="pb\.s(\d)">(.*?)</span>(?:</li>|<span class="pb-cw">)', card)
     assert [(ic, n) for ic, n, _ in items] == [("fa-gauge-high", "1"), ("fa-sitemap", "2"), ("fa-book-open", "3"), ("fa-file-arrow-down", "4"),
                                                ("fa-life-ring", "5")], items
-    assert [re.sub(r"<[^>]+>", "", t) for _, _, t in items] == ["ИИ-зрелость — бесплатно", "Систематизация бизнеса", "Плейбук ИИ-трансформации",
-                                                               "Файлы для внедрения: Claude, Codex, n8n, Нейроний", "Поддержка после запуска"]
-    assert '<span data-i18n="pb.s1">ИИ-зрелость — <b class="fr">бесплатно</b></span>' in card
-    assert card.count("<li>") == 5 and "<b data-i18n=" not in card and "pb.v" not in html, "справа у пунктов ничего нет"
-    # «Файлы для внедрения» — Claude, Codex, n8n и Нейроний ссылкой (адрес — по языку)
-    assert ('<span data-i18n="pb.s4">Файлы для внедрения: Claude, Codex, n8n, <a id="ad-os" href="https://neuronium.ai/ru/" '
-            'data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" target="_blank" rel="noopener">Нейроний</a></span>') in card
-    assert ("'pb.s4': 'Deployment files: Claude, Codex, n8n, <a id=\"ad-os\" href=\"https://neuronium.ai/\" data-href-ru=\"https://neuronium.ai/ru/\" "
-            "data-href-en=\"https://neuronium.ai/\" target=\"_blank\" rel=\"noopener\">Neuronium</a>'") in html
-    for k, v in (("pb.n", "AI Transformation"), ("pb.lock", "Secured AI model"), ("pb.s1", 'AI maturity — <b class="fr">free</b>'),
-                 ("pb.s2", "Business systematization"), ("pb.s3", "AI Transformation Playbook"), ("pb.s5", "Support after launch"),
+    # понятия владельца 06.12 (FR-SITE236): «диагностика ИИ-зрелости… ИИ-систематизация бизнеса… плейбук ИИ-трансформации, файлы для
+    # внедрения ИИ-сотрудников… поддержка после запуска»
+    assert [re.sub(r"<[^>]+>", "", t) for _, _, t in items] == ["Диагностика ИИ-зрелости — бесплатно", "ИИ-систематизация бизнеса",
+                                                               "Плейбук ИИ-трансформации", "Файлы для внедрения ИИ-сотрудников", "Поддержка после запуска"]
+    assert '<span data-i18n="pb.s1">Диагностика ИИ-зрелости — <b class="fr">бесплатно</b></span>' in card
+    assert card.count("<li>") == 4 and card.count('<li class="pb-fl">') == 1 and "<b data-i18n=" not in card and "pb.v" not in html
+    # «Файлы для внедрения ИИ-сотрудников» — «совместимо с» и значки строкой под текстом: Claude, Codex, n8n; Нейроний — ссылкой (адрес — по языку)
+    cw = card[card.index('<span class="pb-cw">'):card.index('</li>', card.index('<span class="pb-cw">'))]
+    assert cw.startswith('<span class="pb-cw"><span data-i18n="pb.cw">совместимо с</span><span class="pb-ic"><svg viewBox="0 0 24 24" role="img" aria-label="Claude"><title>Claude</title><path d="')
+    assert [a for a in re.findall(r'aria-label="([^"]+)"', cw)] == ["Claude", "Codex", "n8n", "Нейроний"]
+    assert ('<a id="ad-os" href="https://neuronium.ai/ru/" data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" '
+            'target="_blank" rel="noopener" title="Нейроний" aria-label="Нейроний" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true">') in cw
+    assert ">Nr</text></svg></a></span></span>" in cw and "nr: 'Нейроний'," in html and "nr: 'Neuronium'," in html
+    assert "'pb.s4': 'Files to deploy AI employees', 'pb.cw': 'works with'," in html and "Deployment files" not in html
+    assert ".pb-cw { flex: 0 0 100%; display: flex; align-items: center; gap: 0.6rem; margin-top: 0.35rem; padding-left: calc(14px + 0.65rem);" in html
+    assert ".pb-ic svg { display: block; width: 15px; height: 15px; fill: rgba(255,255,255,0.72); transition: fill 0.2s ease; }" in html
+    for k, v in (("pb.n", "AI Transformation"), ("pb.lock", "Secured AI model"), ("pb.s1", 'AI maturity assessment — <b class="fr">free</b>'),
+                 ("pb.s2", "AI business systematization"), ("pb.s3", "AI Transformation Playbook"), ("pb.s5", "Support after launch"),
                  ("s8.c.strategy", "Start AI transformation")):
         assert "'%s': '%s'" % (k, v) in html, k
     # убрано: «первый процесс — бесплатно», «Открывается и в Нейронии», тариф, разовая оплата, «закрытая модель», «программа установки»
@@ -683,11 +690,11 @@ def test_pricing_controls_and_cards():
     # телефон: «Сотрудников» и число строкой, ползунок под ними во всю ширину; ужатие не мельче 0,9; на невысоком — без строки-повтора
     assert ".emp { flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.5rem; margin-top: 0.9rem; }" in css
     assert ".emp .rng { order: 1; flex: 1 1 100%; height: 40px; }" in css
-    assert "@container stage (max-width:767px) and (max-height:700px) {\n    /* строка «Файлы для внедрения: Claude, Codex, n8n, Нейроний»" in html
+    assert "@container stage (max-width:767px) and (max-height:700px) {\n    /* строка «Файлы для внедрения ИИ-сотрудников» со значками под ней" in html
     assert "#pricing .pb-inc { gap: 0.45rem; padding-top: 0.75rem; } #pricing .emp .rng { height: 34px; } }" in css
     assert "zmin = SW() < 768 ? 0.9 : 0.5" in js
     # телефон: пункты — 12 px, длинный переносится под свой текст, а не мельчит весь список (владелец: «не мельчи сильно»)
-    assert ".pb-inc li { gap: 0.5rem; font-size: 12px; }" in css and "--pbk" not in css
+    assert ".pb-inc li { gap: 0.5rem; font-size: 12px; } .pb-cw { padding-left: calc(14px + 0.5rem); }" in css and "--pbk" not in css
     assert ".pb-name { font-size: 11.5px; letter-spacing: 0.16em; white-space: nowrap; }" in css
     # компьютер: колонка заголовка не шире своей дорожки — длинный заголовок ужимается, а не уходит за экран (окно 1024…1179)
     assert ".split > :first-child { justify-self: end; max-width: 100%; text-align: right; }" in html
@@ -750,27 +757,29 @@ def test_faq_is_one_list_of_questions():
     assert "готового плана</span>" not in html and "a ready plan</span>" not in html
     qs = re.findall(r'data-i18n="fq\.(q\d)">([^<]+)<', faq)
     assert [q for q, _ in qs] == ["q%d" % i for i in range(1, 9)], qs
-    assert [q for _, q in qs] == ["С чего начать?", "Что такое маппинг?", "Что такое ИИ-плейбук?", "Как подключить ИИ-сотрудников?",
-                                  "Что входит в поддержку?", "Сколько это стоит?", "Можно ли всё сделать самим?", "Это безопасно?"]
+    # понятия — как в ценах (FR-SITE237; владелец 06.12: «такие же должны быть понятия использованы, как и в прайсе»)
+    assert [q for _, q in qs] == ["С чего начать?", "Что даёт ИИ-систематизация?", "Что в плейбуке ИИ-трансформации?", "Как внедрить ИИ-сотрудников?",
+                                  "Что даёт поддержка после запуска?", "Сколько это стоит?", "Можно ли всё сделать самим?", "Это безопасно?"]
     assert faq.count("<details") == 8 and "fq.q9" not in html and "'fq.g1'" not in html and "'fq.s1'" not in html
     en = re.findall(r"'fq\.(q\d)': \"([^\"]+)\"", html)
     assert [q for q, _ in en] == ["q%d" % i for i in range(1, 9)] and all(("'fa.%s': \"" % q) in html for q, _ in en)
-    assert [q for _, q in en] == ["Where do I start?", "What is mapping?", "What is the AI Playbook?", "How do I connect AI employees?",
-                                  "What does support include?", "How much does it cost?", "Can we do it all ourselves?", "Is it secure?"]
+    assert [q for _, q in en] == ["Where do I start?", "What is AI systematization?", "What is in the AI Playbook?", "How do I deploy AI employees?",
+                                  "What’s in support after launch?", "How much does it cost?", "Can we do it all ourselves?", "Is it secure?"]
     for q in [q for _, q in qs] + [q for _, q in en]:
         assert len(q) <= 34, q
     # по экранам: зрелость — бесплатно, маппинг — систематизация («как есть»), плейбук — что забирает ИИ и что остаётся команде («как
     # будет»), внедрение — платформы (только здесь), поддержка — дообучение на ваших данных
-    assert "бесплатной ИИ-диагностики" in faq and "Систематизация бизнеса." in faq and "карту процессов «как есть» (AS-IS)" in faq
-    assert "какие решения остаются за командой (процесс «как будет», TO-BE)" in faq
-    assert "Выберите платформу — Claude, ChatGPT, Codex, n8n или Нейроний — и по инструкции из плейбука подключите ИИ-сотрудников" in faq
-    assert "Pick a platform — Claude, ChatGPT, Codex, n8n or Neuronium — and follow the playbook" in html
+    assert "С бесплатной диагностики ИИ-зрелости" in faq and "Карту процессов «как есть» (AS-IS). Это маппинг:" in faq
+    assert "какие решения остаются за человеком (процесс «как будет», TO-BE)" in faq and "Диагностика ИИ-зрелости — бесплатно." in faq
+    assert "По файлам для внедрения ИИ-сотрудников из плейбука — они совместимы с Claude, Codex, n8n и Нейронием." in faq
+    assert "With the files to deploy AI employees from the playbook — they work with Claude, Codex, n8n and Neuronium." in html
+    assert "ChatGPT" not in faq and "Pick a platform" not in html and "The AI maturity assessment is free." in html
     assert "как дообучать ИИ-сотрудников на ваших данных" in faq and "how to train AI employees on your data" in html
     # цена — подписка в месяц, та же сетка, что в ценах (FR-SITE214, владелец 05.12: «1 $19; … 199–248 $1 990; 249+ По запросу»):
     # от 249 — по запросу; ИИ-навыков — по 10 на сотрудника верхней границы тарифа (FR-SITE221, владелец 05.12: «навыки привязываем
     # типа к самой высокой точке… зависит от самого большого правого числа, сколько там сотрудников»): за $1 990 — 2 480;
     # разовой оплаты и «первого процесса бесплатно» нет
-    assert ("Диагностика — бесплатно. ИИ-трансформация — подписка в месяц по числу сотрудников: от $19 за одного до $1\xa0990 за 248; "
+    assert ("Диагностика ИИ-зрелости — бесплатно. ИИ-трансформация — подписка в месяц по числу сотрудников: от $19 за одного до $1\xa0990 за 248; "
             "от 249 — по запросу. ИИ-навыков — по 10 на сотрудника верхней границы тарифа: за $1\xa0990 — 2\xa0480.") in faq
     assert ("AI transformation is a monthly subscription priced by headcount: from $19 for one employee to $1,990 for 248; 249 and more — "
             "on request. AI skills: 10 per employee at the plan's upper limit — 2,480 for $1,990.") in html
@@ -860,6 +869,17 @@ def test_final_slide_without_path_block():
     assert "Антрополит" not in html
 
 
+def test_final_legal_order_on_phone():
+    """FR-SITE239 (владелец 06.12: «в самом низу 2026 © Andre AI Technologies Ltd. И выше политика конфиденциальности, условия
+    использования»): на телефоне строка © — последней, своей строкой; разметка и компьютер — как были. Кейсы (FR-SITE238): на телефоне
+    у лент нет своего верхнего отступа поверх отступа рисунка."""
+    html = _html()
+    start = html[html.index('id="start"'):html.index("<!-- page:deck:end -->")]
+    assert '<span class="cp">2026 &copy; Andre AI Technologies LTD</span><a href="/privacy/ru/"' in start
+    assert "@container stage (max-width:767px) { .legal .cp { order: 1; flex: 0 0 100%; text-align: center; } }" in html
+    assert "    #cv .cases-vis .mq { margin-top: 0; }\n  }" in html
+
+
 def test_final_slide_social_icons():
     """FR-SITE181 (владелец 03.12): «соцсети внизу на последнем слайде поставь только иконки: на русском: ютуб, инст, тикток, телеграм,
     линкдин и почта; англ: ютуб, инст, тикток, х, линкдин и почта — значки однотонные». Строка значков — над копирайтом финала, без
@@ -892,7 +912,8 @@ def test_cases_search_by_task_or_website():
     assert "fetch('/assets/cases/' + L + '.json')" in html
     # владелец 02.12 (вечер): «website мы не спрашиваем, просто по задаче — Text your task»; подсказки «например… или mysite.com» нет
     assert "var URLRE = " not in html and "/site?url=" not in html and "cxSite" not in html and 'id="cx-site"' not in html
-    assert 'placeholder="Опишите задачу" data-i18n-ph="cs.ph"' in html and "'cs.ph': 'Text your task'," in html
+    # владелец 06.12: «Опишите вашу задачу, должно быть» (FR-SITE238)
+    assert html.count('placeholder="Опишите вашу задачу" data-i18n-ph="cs.ph"') == 2 and "'cs.ph': 'Describe your task'," in html
     assert "cs-hint" not in html and "cs.hint" not in html and "mysite" not in html
     assert "function classify(text)" in html and "function stem(w)" in html
     import json
@@ -994,7 +1015,7 @@ def test_maturity_starts_with_where_to_begin_and_a_continuous_bar():
     assert mat.count('<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>') == 2, "кнопка — та же (компьютер и телефон)"
     assert 'data-i18n="s3.p"' not in mat and "'s3.p'" not in html and "Is your business AI-ready?" not in html, "подзаголовка нет"
     assert "35 вопросов о том" not in mat and '<p class="lede' not in mat
-    assert '<span data-i18n="s3.k">ИИ-диагностика</span>' in mat and "'s3.k': 'AI assessment'," in html and "бесплатно" not in mat
+    assert '<span data-i18n="s3.k">Диагностика ИИ-зрелости</span>' in mat and "'s3.k': 'AI maturity assessment'," in html and "бесплатно" not in mat
     assert "как работает компания" not in mat
     assert '<b></b><i></i></div>' not in mat and ".lvbar i {" not in html and "@keyframes lvm" not in html
     assert ".slide.on .lvbar span::after { animation: lvFill 2s linear forwards; animation-delay: calc(var(--k) * 2s); }" in html
@@ -1116,7 +1137,8 @@ def test_mapping_draws_the_as_is_map_from_the_interview():
     js, css = _scenes()
     sec = html[html.index('<section class="slide sc-s" id="mapping"'):html.index('<section class="slide sc-s" id="playbook"')]
     # тексты: «ИИ-маппинг процессов» / «AI Process Mapping», не «Систематизация»; «Расскажите, как вы работаете»
-    assert '<p class="kicker st"><span data-i18n="mp.k">ИИ-маппинг процессов</span></p>' in sec and "'mp.k': 'AI Process Mapping'" in html
+    # надзаголовок — понятие прайса (FR-SITE237, владелец 06.12); «маппинг» — в меню и в ответе FAQ, чтобы было понятно, что это
+    assert '<p class="kicker st"><span data-i18n="mp.k">ИИ-систематизация бизнеса</span></p>' in sec and "'mp.k': 'AI business systematization'" in html
     assert "Систематизация" not in sec
     assert ('<h2 class="h2 st" data-i18n="s4.h"><span class="l"><span class="pv">Расскажите</span>, как</span><span class="l">'
             'вы <span class="go">работаете</span></span></h2>') in sec, "FR-SITE234: «вы» белым"
@@ -1569,7 +1591,7 @@ def test_deploy_and_support_scenes():
     dep = html[html.index('<section class="slide sc-s" id="deploy"'):html.index('<section class="slide sc-s" id="support"')]
     sup = html[html.index('<section class="slide sc-s" id="support"'):html.index('<section class="slide" id="cases"')]
     # «Установка»
-    assert '<p class="kicker st"><span data-i18n="dp.k">Установка</span></p>' in dep and "'dp.k': 'Setup'" in html
+    assert '<p class="kicker st"><span data-i18n="dp.k">Внедрение ИИ-сотрудников</span></p>' in dep and "'dp.k': 'AI employee deployment'" in html
     assert 'data-i18n="nav.deploy">Внедрение<' in html and "'nav.deploy': 'Deployment'" in html, "в меню — по-прежнему «Внедрение»"
     assert ('<h2 class="h2 st" data-i18n="dp.h"><span class="l">Подключите <span class="pv nw">ИИ-сотрудников</span></span><span class="l">к '
             '<span class="go">вашим системам</span></span></h2>') in dep
@@ -1635,7 +1657,7 @@ def test_deploy_and_support_scenes():
         assert gone not in html, gone
     assert "    dp: { build: dpBuild, steps: [dpS0, dpS1], k: [dpK, dpS1], end: dpEnd },\n" in js
     # «Сопровождение»
-    assert '<p class="kicker st"><span data-i18n="su.k">Сопровождение</span></p>' in sup and "'su.k': 'Ongoing support'" in html
+    assert '<p class="kicker st"><span data-i18n="su.k">Поддержка после запуска</span></p>' in sup and "'su.k': 'Support after launch'" in html
     assert ('<h2 class="h2 st" data-i18n="su.h"><span class="l"><span class="pv">ИИ-сотрудники</span> учатся</span><span class="l">на '
             '<span class="go">ваших данных</span></span></h2>') in sup
     assert """'su.h': '<span class="l"><span class="pv">AI Employees</span> learn</span><span class="l">from <span class="go">your data</span></span>'""" in html
