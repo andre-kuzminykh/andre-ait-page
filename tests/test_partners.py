@@ -114,7 +114,7 @@ def test_page_is_self_contained_in_its_folder():
 
 def test_style_tokens_match_the_main_page():
     """FR-SITE120: «в таком же стиле» — те же цвета, шрифт, кнопка, надзаголовок и
-    заголовок, что на главной (index.html), но своим файлом."""
+    заголовок, что на главной (index.html), но своим файлом; FR-SITE152 — буквы без неона."""
     css, main = _css(), _read("index.html")
     for token in ("--bg: #050505", "--p: #8854F3", "--p2: #a071ff", "--o: #F97316", "--o2: #ff8a33", "--tx3: #94a3b8"):
         assert token in css and token in main, token
@@ -123,7 +123,11 @@ def test_style_tokens_match_the_main_page():
     assert btn_hover in css and btn_hover in main, "кнопка — белая пилюля с переливом, как на главной"
     assert ".kicker { display: flex; align-items: center;" in css and "letter-spacing: 0.18em; text-transform: uppercase; color: var(--tx3); }" in css
     assert ".h2 { margin: 0; font-weight: 800; text-transform: uppercase;" in css
-    assert ".glow {" in css and "@keyframes glowW" in css and ".grain {" in css
+    # FR-SITE152 (ред. 06.12): буквы без неона, как на главной с 30.11 — свечения и его анимации нет, только тень под текстом
+    assert ".grain {" in css and "@keyframes glow" not in css and "text-shadow: 0 0 18px currentColor" not in css
+    assert ".glow { text-shadow: 0 2px 8px rgba(0,0,0,0.45); }" in css
+    assert ".h1 .pv, .h2 .pv, .h2 .go { text-shadow: 0 2px 8px rgba(0,0,0,0.5); }" in css
+    assert "@keyframes glowW" not in main and ".glow, .glow .gp, .glow .pv, .glow .go { text-shadow: 0 2px 8px rgba(0,0,0,0.45); }" in main
 
 
 def test_no_dead_links_and_logo_like_the_main_page():
@@ -147,7 +151,7 @@ def test_paths_are_relative_and_main_site_links_are_absolute():
     for m in re.finditer(r'\b(?:src|href)="([^"]+)"', html):
         url = m.group(1)
         assert not url.startswith("/") and not url.startswith("../"), "путь от корня не сработает на поддомене: " + url
-        assert re.match(r"^(https://|mailto:|#|\?p=|partners\.(css|js)\?v=|favicon|apple-touch-icon)", url), url
+        assert re.match(r"^(https://|mailto:|#|\?p=|(partners\.(css|js)|mail\.js)\?v=|favicon|apple-touch-icon)", url), url
     assert "fetch('partners.json'" in js and "'/partners" not in js and '"/partners' not in js
     assert "href=\"?p=' + encodeURIComponent(p.slug)" in js, "адрес профиля — относительный ?p=<slug>"
     for path in re.findall(r'(?:src|href)="(/[^"]*)"', html):
@@ -226,14 +230,14 @@ def test_partners_json_follows_the_schema():
 
 
 def test_inline_copy_and_versions_are_built_from_the_files():
-    """FR-SITE137: встроенная копия = partners.json; метки ?v= = содержимое CSS и JS —
-    правка без пересборки ловится здесь (`python3 tools/build_partners.py`)."""
+    """FR-SITE137: встроенная копия = partners.json; метки ?v= = содержимое CSS, JS и конверта mail.js
+    (FR-SITE155, ред. 06.12) — правка без пересборки ловится здесь (`python3 tools/build_partners.py`)."""
     from tools import build_partners
     html = _html()
     inline = re.search(r'<script type="application/json" id="partners-data">(.*?)</script>', html, re.S).group(1)
     assert json.loads(inline.replace("<\\/", "</")) == _data()
     assert "</" not in inline.replace("<\\/", ""), "«</» в данных экранирован"
-    for name in ("partners.css", "partners.js"):
+    for name in ("partners.css", "partners.js", "mail.js"):
         with open(os.path.join(_ROOT, "partners", name), "rb") as f:
             v = hashlib.sha1(f.read()).hexdigest()[:8]
         assert "%s?v=%s" % (name, v) in html, name + ": метка версии устарела — пересоберите страницу"
@@ -360,6 +364,24 @@ def test_forms_post_to_formsubmit_like_the_main_page():
         assert 'id="%s"' % field in html, field
 
 
+def test_message_envelope_like_the_main_page():
+    """FR-SITE155 (ред. 06.12): «сообщение всегда должно быть справа внизу — везде» (владелец 30.11) — на сайте партнёров
+    тот же серый конверт справа внизу, что на главной, своим файлом mail.js: относительный путь с меткой версии
+    (NFR-SITE110, FR-SITE137), тот же адрес почты и ретранслятор, ловушка для ботов, язык — как у страницы; карточка
+    однотонная и вырастает из конверта (FR-SITE191)."""
+    html, mail, main = _html(), _read("partners/mail.js"), _read("index.html")
+    assert re.search(r'<script src="mail\.js\?v=[0-9a-f]{8}" defer></script>', html)
+    assert "var MAIL = '%s';" % ENDPOINT in mail and "var LEAD_ENDPOINT = '%s';" % ENDPOINT in main
+    relay = re.search(r"var RELAY = '([^']*)';", main).group(1)
+    assert "var RELAY = '%s';" % relay in mail, "ретранслятор — тот же, что у главной"
+    assert ".amw{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));" in mail
+    assert "background:rgba(38,38,42,.72)" in mail and "rgba(38,38,42,0.72)" in main, "серый конверт, как на главной"
+    assert "@keyframes amwGrow" in mail and "background:#151518" in mail, "однотонная карточка вырастает из конверта"
+    assert "if (hp.value) { f.hidden = true; done.hidden = false; return; }" in mail, "бот в ловушке ничего не отправляет"
+    assert "function L() { return document.documentElement.lang === 'en' ? 'en' : 'ru'; }" in mail
+    assert "ru: { l: 'Написать', t: 'Написать Андрею'" in mail and "en: { l: 'Message', t: 'Message Andre'" in mail
+
+
 # ── FR-SITE139: языки ───────────────────────────────────────────────────────
 
 def test_i18n_covers_both_languages():
@@ -387,12 +409,16 @@ def test_i18n_covers_both_languages():
 
 
 def test_language_rule_is_the_main_page_rule():
-    """FR-SITE139: ?lang= → ait_lang → язык браузера — как на главной."""
+    """FR-SITE139: ?lang= → ait_lang → язык браузера — как на главной. Ред. 06.12: движок главной
+    собирает и страницы с одним языком (/ai-strategy/ru/, /about/ru/ — FR-SITE162, FR-SITE163), поэтому перед
+    правилом у него стоит язык такой страницы (window.AIT_PAGE_LANG); у самой главной он не задан — порядок тот же."""
     html, main = _html(), _read("index.html")
+    rule = "q || l || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');"
     for line in ("try { l = localStorage.getItem('ait_lang'); } catch (e) {}",
-                 "var q = (location.search.match(/[?&]lang=(ru|en)\\b/) || [])[1];",
-                 "l = q || l || ((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en');"):
+                 "var q = (location.search.match(/[?&]lang=(ru|en)\\b/) || [])[1];"):
         assert line in html and line in main, line
+    assert "l = " + rule in html and "l = window.AIT_PAGE_LANG || " + rule in main
+    assert "AIT_PAGE_LANG" not in main[:main.index("l = window.AIT_PAGE_LANG")], "у главной язык страницы не задан"
     assert 'data-lang="en"' in html and 'data-lang="ru"' in html
     assert "sset('ait_lang', lang);" in _js()
 
@@ -432,13 +458,14 @@ def test_reduced_motion_is_respected_in_css():
 
 
 def test_js_syntax_and_escaping():
-    """NFR-SITE109: partners.js — валидный JS (node --check, если node есть); всё из
+    """NFR-SITE109: partners.js и конверт mail.js — валидный JS (node --check, если node есть); всё из
     профиля выводится экранированным."""
     js = _js()
     node = shutil.which("node")
     if node:
-        r = subprocess.run([node, "--check", os.path.join(_ROOT, "partners/partners.js")], capture_output=True, text=True)
-        assert r.returncode == 0, r.stderr
+        for name in ("partners.js", "mail.js"):
+            r = subprocess.run([node, "--check", os.path.join(_ROOT, "partners", name)], capture_output=True, text=True)
+            assert r.returncode == 0, name + ": " + r.stderr
     assert "'use strict';" in js
     assert "function esc(s) { return String(s == null ? '' : s).replace(/[&<>\"']/g," in js
     assert "function nb(s) { return esc(s)." in js, "перенос по дефису — поверх экранирования"

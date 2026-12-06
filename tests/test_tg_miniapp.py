@@ -125,30 +125,20 @@ def test_launch_check_only_fires_on_telegram_launch_params():
 
 
 def test_generators_share_one_launch_check():
-    """Проверка запуска одна на три генератора (tools/tg_miniapp.py), и
-    страницы на диске совпадают со сборкой: руками их не правят."""
-    for gen in ("build_strategy.py", "build_about.py", "build_course_entry.py"):
-        src = _read("tools/" + gen)
-        assert "from tg_miniapp import head_snippet" in src, gen
-    assert 'head_snippet("deck")' in _read("tools/build_strategy.py")
-    assert 'head_snippet("deck")' in _read("tools/build_about.py")
+    """Проверка запуска одна на все генераторы (tools/tg_miniapp.py), и страницы на диске совпадают со сборкой:
+    лендинг ИИ-стратегии и «Обо мне» собирает tools/build_pages.py из главной (30.11), вход в курс — build_course_entry."""
+    for gen in ("build_pages.py", "build_course_entry.py"):
+        assert "from tg_miniapp import head_snippet" in _read("tools/" + gen), gen
+    assert "head_snippet('deck')" in _read("tools/build_pages.py")
     assert 'head_snippet("page")' in _read("tools/build_course_entry.py")
-
-    import build_strategy
-    import build_about
+    import subprocess
+    r = subprocess.run(["python3", os.path.join(_ROOT, "tools", "build_pages.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
     import build_course_entry
-    from strategy_copy import EN as SEN, RU as SRU
-    from about_copy import EN as AEN, RU as ARU
-    from typo import bind_copy
-    built = {
-        "ai-strategy/index.html": build_strategy.page(bind_copy(SEN, "en"), "en"),
-        "ai-strategy/ru/index.html": build_strategy.page(bind_copy(SRU, "ru"), "ru"),
-        "about/index.html": build_about.page(bind_copy(AEN, "en")),
-        "about/ru/index.html": build_about.page(bind_copy(ARU, "ru")),
-    }
-    built.update(build_course_entry.build())
+    built = build_course_entry.build()
     for rel in PAGES:
-        assert _read(rel) == built[rel], rel + " разошёлся с генератором — пересоберите"
+        if rel in built:
+            assert _read(rel) == built[rel], rel + " разошёлся с генератором — пересоберите"
 
 
 # ── поведение в Telegram (assets/tg-miniapp.js) ───────────────────────────
@@ -224,19 +214,16 @@ def test_miniapp_back_button_and_safe_area():
 
 
 def test_safe_area_defaults_keep_the_site_unchanged():
-    """Страницы берут отступы из --safe-b / --safe-t, а задаёт их только
-    tg-miniapp.js. Значения по умолчанию — прежние: env() снизу, 0 сверху, —
-    поэтому вне Telegram раскладка та же (замер в Chromium — совпадение с
-    main на 1440×900, 1024×768, 390×844)."""
-    for rel in ("assets/strategy.css", "assets/about.css"):
-        css = _read(rel)
-        assert css.count("env(safe-area-inset-bottom, 0px)") == \
-            css.count("var(--safe-b, env(safe-area-inset-bottom, 0px))") >= 7, \
+    """Страницы берут отступы из --safe-b / --safe-t, а задаёт их только tg-miniapp.js. Значения по умолчанию — прежние:
+    env() снизу, 0 сверху, — поэтому вне Telegram раскладка та же. С 30.11 лендинг ИИ-стратегии и «Обо мне» собираются из
+    главной (tools/build_pages.py) — отступы живут в её стилях."""
+    for rel in ("index.html", "ai-strategy/ru/index.html", "about/ru/index.html"):
+        html = _read(rel)
+        css = html[html.index("<style>"):html.index("</style>")]
+        assert css.count("env(safe-area-inset-bottom, 0px)") == css.count("var(--safe-b, env(safe-area-inset-bottom, 0px))") >= 7, \
             rel + ": каждый нижний отступ должен идти через --safe-b"
         assert not re.search(r"--safe-[bt]\s*:", css), rel + ": переменные задаёт только tg-miniapp.js"
-        assert "header { position: fixed; top: calc(var(--safe-t, 0px) / var(--z, 1));" in css, rel
-    assert ".deck { position: fixed; inset: calc(var(--safe-t, 0px) / var(--z, 1)) 0 0;" in _read("assets/strategy.css")
-    assert ".read { position: fixed; inset: calc(var(--safe-t, 0px) / var(--z, 1)) 0 0;" in _read("assets/about.css")
+        assert "padding-top: calc(env(safe-area-inset-top, 0px) + var(--safe-t, 0px) / var(--sk, 1));" in css, rel + ": шапка ниже панели Telegram"
     for rel in ("automation/index.html", "automation_ru/index.html"):
         html = _read(rel)
         assert "header{position:fixed;top:var(--safe-t,0px);" in html, rel
