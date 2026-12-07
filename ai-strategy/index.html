@@ -951,6 +951,9 @@
     color: var(--tx3); cursor: pointer; font: 600 11px var(--fm); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: color 0.2s, border-color 0.2s, background 0.2s; }
   .cx-f button:hover { color: #fff; }
   .cx-f button[aria-pressed="true"] { color: #fff; border-color: rgba(160,113,255,0.7); background: rgba(136,84,243,0.16); }
+  .cx-g { margin-top: 0.4rem; }
+  /* на компьютере ряд мышью не прокрутить — фильтры переносятся (13 функций не влезают в строку; FR-SITE286) */
+  @container stage (min-width:1024px) { .cx-f { flex-wrap: wrap; overflow: visible; } }
   .cx-n { margin: 0.4rem 0 0.9rem; font-size: 12px; letter-spacing: 0.08em; color: var(--tx3); }
   .cx-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
   @container stage (max-width:700px) { .cx-list { grid-template-columns: minmax(0, 1fr); } .cx-q { height: 52px; } .cx-q input { font-size: 16px; } }
@@ -960,7 +963,13 @@
   .cx-it b { font-size: 15px; line-height: 1.35; color: #fff; }
   .cx-it span { font-size: 12.5px; line-height: 1.5; color: var(--tx3); }
   .cx-tag { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 10.5px !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--p2) !important; }
-  .cx-tag i { font-style: normal; display: inline-grid; place-items: center; min-width: 1.6rem; height: 1.25rem; padding: 0 0.25rem; border-radius: 5px; background: rgba(136,84,243,0.18); color: #e2d6ff; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .cx-tag i { display: inline-grid; place-items: center; width: 1.6rem; height: 1.25rem; border-radius: 5px; background: rgba(136,84,243,0.18); color: #e2d6ff; font-size: 10px; }
+  /* было → стало (FR-SITE286): было — зачёркнуто, стало — оранжевым */
+  .cx-it .cx-kv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.45rem; }
+  .cx-kv small { flex: 1 0 100%; font-size: 11.5px; }
+  .cx-kv s, .cx-vv s { color: var(--tx3); text-decoration-color: rgba(148,163,184,0.6); }
+  .cx-kv i, .cx-vv i { font-size: 0.75em; color: var(--tx3); }
+  .cx-kv em { font-style: normal; font-weight: 700; color: var(--o2); }
   .cx-empty { padding: 2rem 0; text-align: center; color: var(--tx3); font-size: 14px; }
   .cx-more { grid-column: 1 / -1; justify-self: center; margin-top: 0.4rem; height: 40px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--line2); background: none; color: #fff; cursor: pointer; font: 600 11px var(--fm); letter-spacing: 0.12em; text-transform: uppercase; }
   .cx-case { max-width: 46rem; }
@@ -970,16 +979,21 @@
   .cx-who { margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tx3); }
   .cx-prob { margin: 0 0 1.4rem; font-size: 16px; line-height: 1.65; color: var(--tx2); }
   .cx-h { margin: 1.4rem 0 0.7rem; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--p2); }
-  .cx-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; counter-reset: s; }
-  .cx-steps li { position: relative; padding: 0.85rem 1rem 0.85rem 3.2rem; border-radius: 14px; background: rgba(255,255,255,0.035); border: 1px solid var(--line); font-size: 14.5px; line-height: 1.55; color: #fff; counter-increment: s; }
-  .cx-steps li::before { content: counter(s); position: absolute; left: 1rem; top: 0.85rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700;
-    background: #8854F3; color: #fff; }
   .cx-out { margin: 0; padding: 1rem 1.1rem; border-radius: 14px; border-left: 2px solid var(--o2); background: rgba(249,115,22,0.07); font-size: 15px; line-height: 1.6; color: #fff; }
-  .cx-emp { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 0.2rem; font-size: 13px; color: var(--tx2); }
-  .cx-emp i { font-style: normal; display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 9px; font-weight: 800; color: #fff;
-    background: rgba(136,84,243,0.22); border: 1px solid rgba(136,84,243,0.5); }
+  .cx-co { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tx2); }
+  .cx-kpi { display: flex; flex-direction: column; gap: 0.35rem; margin: 1.1rem 0 0.2rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); }
+  .cx-kl { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx3); }
+  .cx-vv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; font-size: clamp(20px, 2.2cqw, 26px); font-weight: 800; color: #fff; }
+  .cx-vv s { font-weight: 600; }
+  .cx-vv em { font-style: normal; color: var(--o2); }
+  .cx-ag { list-style: none; margin: 0.7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .cx-ag li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid rgba(136,84,243,0.45); background: rgba(136,84,243,0.12); font-size: 13px; line-height: 1.3; color: #fff; }
+  .cx-ag i { color: var(--p2); font-size: 12px; }
+  .cx-sys { margin: 0.7rem 0 0; font-size: 13px; line-height: 1.6; color: var(--tx3); }
+  .cx-qq { margin: 0 0 0.6rem; font-size: 16px; line-height: 1.55; font-weight: 600; color: #fff; }
+  .cx-note { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.6; color: var(--tx3); }
   .cx-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 1.8rem; }
-  .cx-act .link { font-size: 12px; }
+  .cx-act .link { font-size: 12px; font-family: var(--fm); }
   .cx-rel { margin-top: 2.2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
   @container stage (max-width:700px) { .cx-rel { grid-template-columns: minmax(0, 1fr); } }
 
@@ -1590,33 +1604,33 @@
         <div class="mq" role="list" aria-label="Tasks AI employees solve" data-i18n-aria="mq">
 <!-- cases:mq:start -->
         <div class="mq-row"><div class="mq-track">
-          <a class="mc" href="#cases" data-case="nt-customer-interview-quotes"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.1">I can't listen to a customer and take notes at the same time</span></a>
-          <a class="mc" href="#cases" data-case="jd-new-customer-success-role"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.2">We're creating a role nobody here has done before</span></a>
-          <a class="mc" href="#cases" data-case="ca-packaging-lead-time-comparison"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.3">Procurement compares us with other plants on price alone</span></a>
-          <a class="mc" href="#cases" data-case="ig-consultant-recognisable-covers"><i class="fa-solid fa-hashtag" aria-hidden="true"></i><span data-i18n="mq.4">My covers come from the same templates as everyone else's</span></a>
-          <a class="mc" href="#cases" data-case="sq-one-template-no-replies"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.5">We send the same template to everyone and nobody answers</span></a>
-          <a class="mc" href="#cases" data-case="ws-flower-shop-widget-covers-button"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.6">Our chat bubble covered the “Order” button on phones</span></a>
-          <a class="mc" href="#cases" data-case="da-clinic-no-show-pattern"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span data-i18n="mq.7">Patients don't turn up for appointments and doctors sit idle</span></a>
-          <a class="mc" href="#cases" data-case="cg-law-firm-logo-refresh-options"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span data-i18n="mq.8">The partners have argued about a new logo for a year</span></a>
-          <a class="mc" href="#cases" data-case="be-yoga-studio-last-spot-double-booking"><i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="mq.9">Two clients booked the last spot in the same class</span></a>
-          <a class="mc" href="#cases" data-case="se-passport-numbers-in-order-logs"><i class="fa-solid fa-server" aria-hidden="true"></i><span data-i18n="mq.10">Recipients' passport numbers end up in our application logs</span></a>
-          <a class="mc" href="#cases" data-case="tm-client-task-sheet-out-of-date"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.11">Our task sheet for the client is always a week out of date</span></a>
-          <a class="mc" href="#cases" data-case="cs-cnc-programmer-no-applicants"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.12">Nobody applies for our CNC programmer vacancy</span></a>
-          <a class="mc" href="#cases" data-case="cd-news-site-paid-subscription"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.13">Readers could pay for the news, but we don't know for what</span></a>
+          <a class="mc" href="#cases" data-case="s02-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.1">How to get 40% more inquiries to a consultation</span></a>
+          <a class="mc" href="#cases" data-case="m03-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.2">How to launch an AI automation pilot in 1 week instead of 2</span></a>
+          <a class="mc" href="#cases" data-case="sm07-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.3">How to confirm a table booking in 1 minute instead of 40</span></a>
+          <a class="mc" href="#cases" data-case="md05-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.4">How to plan pharmacy restocking 2x faster</span></a>
+          <a class="mc" href="#cases" data-case="lg14-01"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.5">How to cut monthly subscriber churn by 20%</span></a>
+          <a class="mc" href="#cases" data-case="s13-03"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.6">How to do 5 assemblies a day instead of 4 through routing</span></a>
+          <a class="mc" href="#cases" data-case="m14-04"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.7">How to cut pizzeria food cost by 4 percentage points</span></a>
+          <a class="mc" href="#cases" data-case="sm14-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.8">How to cut ready-food write-offs by 40%</span></a>
+          <a class="mc" href="#cases" data-case="md14-07"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.9">How to cut the cost of hiring an operator by 40%</span></a>
+          <a class="mc" href="#cases" data-case="lg06-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.10">How to publish seller listings 6 times faster</span></a>
+          <a class="mc" href="#cases" data-case="s03-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.11">How to sell a package after diagnostics 35% more often</span></a>
+          <a class="mc" href="#cases" data-case="m08-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.12">How to book a salon client in 8 minutes instead of 20</span></a>
+          <a class="mc" href="#cases" data-case="sm16-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.13">How to run out of fast-moving products 2.5x less often</span></a>
         </div></div>
         <div class="mq-row rev"><div class="mq-track">
-          <a class="mc" href="#cases" data-case="vg-jewelry-photos-to-short-video"><i class="fa-solid fa-hashtag" aria-hidden="true"></i><span data-i18n="mq.14">Video gets the reach, and all I have are photos of my rings</span></a>
-          <a class="mc" href="#cases" data-case="sc-freight-rate-requests-missing-details"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.15">Rate requests come in by email with half the details missing</span></a>
-          <a class="mc" href="#cases" data-case="di-inhouse-accountant-or-outsourcing"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span data-i18n="mq.16">Hire a full-time accountant or keep the outsourcing firm</span></a>
-          <a class="mc" href="#cases" data-case="ds-pet-store-app-and-site-mismatch"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span data-i18n="mq.17">Our app and our website look like two different stores</span></a>
-          <a class="mc" href="#cases" data-case="at-lab-network-hanging-test-run"><i class="fa-solid fa-code" aria-hidden="true"></i><span data-i18n="mq.18">Test runs hang for an hour and block everyone's changes</span></a>
-          <a class="mc" href="#cases" data-case="pe-viral-story-takes-news-site-down"><i class="fa-solid fa-server" aria-hidden="true"></i><span data-i18n="mq.19">Every time a story goes viral, the news site falls over</span></a>
-          <a class="mc" href="#cases" data-case="ps-repair-shop-status-calls"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.20">Customers call every day asking if their phone is fixed yet</span></a>
-          <a class="mc" href="#cases" data-case="cv-rescreen-after-criteria-change"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.21">Requirements changed halfway, after we had screened 40 CVs</span></a>
-          <a class="mc" href="#cases" data-case="pp-homepage-sounds-like-rivals"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.22">Our homepage says the same thing as every competitor's</span></a>
-          <a class="mc" href="#cases" data-case="lq-insurance-broker-fleet-requests"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.23">Car owners and fleet managers end up in the same queue</span></a>
-          <a class="mc" href="#cases" data-case="pt-commercial-broker-listing-presentations"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><span data-i18n="mq.24">Every listing presentation we send looks different</span></a>
-          <a class="mc" href="#cases" data-case="sm-shop-outages-learned-from-customers"><i class="fa-solid fa-server" aria-hidden="true"></i><span data-i18n="mq.25">We find out the shop is down when customers write to us</span></a>
+          <a class="mc" href="#cases" data-case="md18-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.14">How to wrap up an A/B test in 2 days instead of 5</span></a>
+          <a class="mc" href="#cases" data-case="lg03-02"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.15">How to win 40% more chargeback disputes</span></a>
+          <a class="mc" href="#cases" data-case="s11-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.16">How to cut clients’ wasted ad budget 2x</span></a>
+          <a class="mc" href="#cases" data-case="m18-03"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.17">How to raise visits per technician from 4 to 5 a day</span></a>
+          <a class="mc" href="#cases" data-case="sm03-04"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.18">How to get 40% more applicants to an interview</span></a>
+          <a class="mc" href="#cases" data-case="md01-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.19">How to prepare a scheduled doctor visit 2x faster</span></a>
+          <a class="mc" href="#cases" data-case="lg17-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.20">How to answer passengers in 1 minute instead of 25</span></a>
+          <a class="mc" href="#cases" data-case="s05-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.21">How to turn 30% more parent inquiries into students</span></a>
+          <a class="mc" href="#cases" data-case="m11-05"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.22">How to calculate teacher pay in 3 hours instead of 12</span></a>
+          <a class="mc" href="#cases" data-case="sm17-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.23">How to cut empty shelves in chain stores 2x</span></a>
+          <a class="mc" href="#cases" data-case="md02-04"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.24">How to spot a location's slump 3x faster</span></a>
+          <a class="mc" href="#cases" data-case="lg04-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.25">How to cut promotions that lose the chain money by 40%</span></a>
         </div></div>
 <!-- cases:mq:end -->
         </div>
@@ -1715,7 +1729,7 @@
   <div class="ask-b"><a class="btn btn-s" id="ask-first" href="https://maturity.andre.technology/" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"></a><a class="ask-skip" id="ask-skip" href="https://strategy.andre.technology/?lang=ru"></a></div>
 </div>
 
-<!-- Кейсы во весь экран: поиск своей задачи, по адресу сайта — подборка; кейс — как его решают (данные — /assets/cases/<язык>.json) -->
+<!-- Кейсы во весь экран (FR-SITE161, FR-SITE286): поиск своей задачи, фильтры — размер бизнеса и функция; кейс — было → стало и как это делают ИИ-агенты (данные — /assets/cases/<язык>.json) -->
 <div class="cx" id="cx" hidden role="dialog" aria-modal="true" aria-label="Cases" data-i18n-aria="cases">
   <div class="cx-in">
     <div class="cx-top">
@@ -1724,7 +1738,9 @@
         <input id="cx-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" data-i18n-ph="cs.ph" aria-label="Search cases" data-i18n-aria="csearch">
         <button type="button" class="cx-x" id="cx-x" aria-label="Close" data-i18n-aria="close"><i class="fa-solid fa-xmark"></i></button>
       </form>
-      <div class="cx-f" id="cx-f" role="group" aria-label="Departments" data-i18n-aria="depts"></div>
+      <!-- фильтры (FR-SITE286): размер бизнеса и функция компании -->
+      <div class="cx-f" id="cx-f" role="group" aria-label="Business size" data-i18n-aria="sizes"></div>
+      <div class="cx-f cx-g" id="cx-g" role="group" aria-label="Functions" data-i18n-aria="funcs"></div>
     </div>
     <p class="cx-n" id="cx-n" aria-live="polite"></p>
     <div class="cx-list" id="cx-list"></div>
@@ -1846,9 +1862,13 @@
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
           ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'],
                  map: ['Сначала бесплатная ИИ-диагностика?', 'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью'] },
-          cs: { all: 'Все', found: function (n) { return n + ' ' + plural(n, ['кейс', 'кейса', 'кейсов']); }, top: 'Популярные задачи', none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.',
-                more: 'Показать ещё', back: 'Все кейсы', how: 'Как решает ИИ', out: 'Что получилось', was: 'Что было', emp: 'ИИ-сотрудник', cta: 'Начать с бесплатной диагностики', open: 'Попробовать в Нейронии',
-                rel: 'Похожие задачи', reading: 'Читаем ваш сайт…', seen: function (t) { return 'Ваш сайт: «' + t + '»'; }, looks: 'Похоже, ваша сфера:', pick: 'Выберите вашу сферу — покажем подходящие кейсы:',
+          cs: { all: 'Любой размер', allf: 'Все функции', found: function (n) { return n + ' ' + plural(n, ['кейс', 'кейса', 'кейсов']); },
+                top: function (n) { return n + ' ' + plural(n, ['сценарий', 'сценария', 'сценариев']) + ' ИИ-трансформации — от соло до крупного бизнеса'; },
+                none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', more: 'Показать ещё', back: 'Все кейсы',
+                how: 'Как это делают ИИ-агенты', hum: 'Что остаётся человеку', was: 'Как было', sys: 'Системы',
+                note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса. Функция —',
+                cta: 'Начать с бесплатной диагностики', talk: 'Обсудить такой процесс',
+                ask: function (t) { return 'Интересует сценарий «' + t + '». Как сделать это у нас?'; }, rel: 'Ещё для этого бизнеса',
                 loading: 'Загружаем кейсы…', fail: 'Кейсы не загрузились. Обновите страницу.', write: 'Написать Андрею' },
           path: { pick: 'ваш выбор', note: function (s, n) { return 'Вы выбрали: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'продолжить' },
           mw: { bad: 'Укажите Telegram (@username) или email' } },
@@ -1857,9 +1877,13 @@
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
           ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'],
                  map: ['Start with the free AI assessment?', 'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview'] },
-          cs: { all: 'All', found: function (n) { return n + (n === 1 ? ' case' : ' cases'); }, top: 'Popular tasks', none: 'No such case yet — message Andre and we’ll work through your task.',
-                more: 'Show more', back: 'All cases', how: 'How AI solves it', out: 'The result', was: 'Before', emp: 'AI employee', cta: 'Start with the free assessment', open: 'Try it in Neuronium',
-                rel: 'Similar tasks', reading: 'Reading your website…', seen: function (t) { return 'Your site: “' + t + '”'; }, looks: 'Looks like your field:', pick: 'Pick your field — we’ll show the cases that fit:',
+          cs: { all: 'Any size', allf: 'All functions', found: function (n) { return n + (n === 1 ? ' case' : ' cases'); },
+                top: function (n) { return n.toLocaleString('en-US') + ' AI transformation scenarios — from solo to enterprise'; },
+                none: 'No such case yet — message Andre and we’ll work through your task.', more: 'Show more', back: 'All cases',
+                how: 'How AI agents do it', hum: 'What stays with people', was: 'How it was', sys: 'Systems',
+                note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business. Function:',
+                cta: 'Start with the free assessment', talk: 'Discuss this process',
+                ask: function (t) { return 'I’m interested in the scenario “' + t + '”. How could we do this at our company?'; }, rel: 'More for this business',
                 loading: 'Loading cases…', fail: 'Cases didn’t load. Refresh the page.', write: 'Message Andre' },
           path: { pick: 'your choice', note: function (s, n) { return 'You picked: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'continue' },
           mw: { bad: 'Enter your Telegram (@username) or email' } }
@@ -1912,7 +1936,7 @@
   };
   /* английские заголовки лент кейсов — пишет tools/build_cases.py */
   /* cases:mq-en:start */
-  var MQ_EN = { 'mq.1': "I can't listen to a customer and take notes at the same time", 'mq.2': "We're creating a role nobody here has done before", 'mq.3': "Procurement compares us with other plants on price alone", 'mq.4': "My covers come from the same templates as everyone else's", 'mq.5': "We send the same template to everyone and nobody answers", 'mq.6': "Our chat bubble covered the “Order” button on phones", 'mq.7': "Patients don't turn up for appointments and doctors sit idle", 'mq.8': "The partners have argued about a new logo for a year", 'mq.9': "Two clients booked the last spot in the same class", 'mq.10': "Recipients' passport numbers end up in our application logs", 'mq.11': "Our task sheet for the client is always a week out of date", 'mq.12': "Nobody applies for our CNC programmer vacancy", 'mq.13': "Readers could pay for the news, but we don't know for what", 'mq.14': "Video gets the reach, and all I have are photos of my rings", 'mq.15': "Rate requests come in by email with half the details missing", 'mq.16': "Hire a full-time accountant or keep the outsourcing firm", 'mq.17': "Our app and our website look like two different stores", 'mq.18': "Test runs hang for an hour and block everyone's changes", 'mq.19': "Every time a story goes viral, the news site falls over", 'mq.20': "Customers call every day asking if their phone is fixed yet", 'mq.21': "Requirements changed halfway, after we had screened 40 CVs", 'mq.22': "Our homepage says the same thing as every competitor's", 'mq.23': "Car owners and fleet managers end up in the same queue", 'mq.24': "Every listing presentation we send looks different", 'mq.25': "We find out the shop is down when customers write to us" };
+  var MQ_EN = { 'mq.1': "How to get 40% more inquiries to a consultation", 'mq.2': "How to launch an AI automation pilot in 1 week instead of 2", 'mq.3': "How to confirm a table booking in 1 minute instead of 40", 'mq.4': "How to plan pharmacy restocking 2x faster", 'mq.5': "How to cut monthly subscriber churn by 20%", 'mq.6': "How to do 5 assemblies a day instead of 4 through routing", 'mq.7': "How to cut pizzeria food cost by 4 percentage points", 'mq.8': "How to cut ready-food write-offs by 40%", 'mq.9': "How to cut the cost of hiring an operator by 40%", 'mq.10': "How to publish seller listings 6 times faster", 'mq.11': "How to sell a package after diagnostics 35% more often", 'mq.12': "How to book a salon client in 8 minutes instead of 20", 'mq.13': "How to run out of fast-moving products 2.5x less often", 'mq.14': "How to wrap up an A/B test in 2 days instead of 5", 'mq.15': "How to win 40% more chargeback disputes", 'mq.16': "How to cut clients’ wasted ad budget 2x", 'mq.17': "How to raise visits per technician from 4 to 5 a day", 'mq.18': "How to get 40% more applicants to an interview", 'mq.19': "How to prepare a scheduled doctor visit 2x faster", 'mq.20': "How to answer passengers in 1 minute instead of 25", 'mq.21': "How to turn 30% more parent inquiries into students", 'mq.22': "How to calculate teacher pay in 3 hours instead of 12", 'mq.23': "How to cut empty shelves in chain stores 2x", 'mq.24': "How to spot a location's slump 3x faster", 'mq.25': "How to cut promotions that lose the chain money by 40%" };
   /* cases:mq-en:end */
   Object.keys(MQ_EN).forEach(function (k) { EN[k] = MQ_EN[k]; });
   var ARIA = {
@@ -1922,14 +1946,14 @@
           scdp: 'ИИ-сотрудник подключается к рабочим системам', scsp: 'ИИ-сотрудник учится на ваших данных: скорость, качество и стоимость становятся лучше', pbxpick: 'Функция',
           player: 'Плеер', hprev: 'Назад', hagain: 'Повторить', hnext: 'Дальше',
           start: 'Масштабируйте бизнес без роста штата',
-          emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', nr: 'Нейроний', cw: 'Совместимо с', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', depts: 'Отделы', social: 'Соцсети' },
+          emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', nr: 'Нейроний', cw: 'Совместимо с', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', sizes: 'Размер бизнеса', funcs: 'Функции', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
           hero: 'AI transformation of your business', seal: '$100+ millions saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
           scmap: 'An interview becomes an as-is process map', scpb: 'The as-is map becomes the to-be process: three AI tasks and one human decision give birth to an AI employee',
           scdp: 'The AI employee connects to your work systems', scsp: 'The AI employee learns from your data: speed, quality and cost improve', pbxpick: 'Function',
           player: 'Player', hprev: 'Back', hagain: 'Replay', hnext: 'Next',
           start: 'Scale your business without growing headcount',
-          emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', nr: 'Neuronium', cw: 'Works with', csearch: 'Search cases', find: 'Search', cases: 'Cases', depts: 'Departments', social: 'Social media' }
+          emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', nr: 'Neuronium', cw: 'Works with', csearch: 'Search cases', find: 'Search', cases: 'Cases', sizes: 'Business size', funcs: 'Functions', social: 'Social media' }
   };
   var LEAD_TXT = {
     ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Расчёт пакета', 'Оставьте контакт — пришлю расчёт для вашей компании.'],
@@ -4579,12 +4603,13 @@
     $('#mw-back').addEventListener('click', function () { $('#mw-fail').hidden = true; f.hidden = false; try { ti.focus(); } catch (e) {} });
   })();
 
-  /* ---------- кейсы: своя задача, кейсы по сайту (владелец 30.11) ---------- */
-  /* База — 1000 сценариев применения 100 ИИ-сотрудников Нейрония (по 10 на каждого; neuronium.ai, src/data/content), её собирает
-     tools/build_cases.py в /assets/cases/<язык>.json. Поиск — по словам задачи с основами слов («клиенты» найдёт «клиентов»). Адрес сайта:
-     ретранслятор читает заголовок и описание страницы (RELAY/site), по словам определяется сфера бизнеса и подбираются кейсы; без
-     ретранслятора — по словам из адреса, сферу можно выбрать. Кейс открывается здесь же: задача, как решает ИИ, что меняется, переходы */
-  var CX = { data: {}, q: '', dept: '', ind: '', site: null, shown: 24 }, cxEl = $('#cx'), cxIn = $('#cx-in');
+  /* ---------- кейсы: своя задача (владелец 30.11), 1000 сценариев ИИ-трансформации (FR-SITE286) ---------- */
+  /* База — 1000 типовых сценариев: 100 видов бизнеса от соло до крупного × 10 процессов (репозиторий andre-ai-cases; владелец 07.12:
+     заменить ими кейсы Нейрония и перевести на английский), её собирает tools/build_cases.py в /assets/cases/<язык>.json. Поиск — по
+     словам задачи с основами слов («клиенты» найдёт «клиентов»), по виду бизнеса («стоматология», «кофейня») и по системам; фильтры —
+     размер бизнеса и функция. Кейс открывается здесь же: было → стало, как это делают ИИ-агенты, что остаётся человеку, как было.
+     Компании — собирательные, цифры — оценка: так кейс и подписан */
+  var CX = { data: {}, q: '', seg: '', fn: '', shown: 24 }, cxEl = $('#cx'), cxIn = $('#cx-in');
   function cxLoad() {
     var L = state.lang;
     if (CX.data[L]) return Promise.resolve(CX.data[L]);
@@ -4601,12 +4626,19 @@
     return s.length >= 3 ? s : w;
   }
   var STOP = {};
-  'и в на с по не для как что у из за к от о об мы наш нас мой мне это все при или но а the a an and to of in for on with my our we is are it at by be not no'.split(' ').forEach(function (w) { STOP[w] = 1; });
+  'и в на с по не для как что у из за к от о об мы наш нас мой мне это все при или но а the a an and to of in for on with my our we is are it at by be not no how'.split(' ').forEach(function (w) { STOP[w] = 1; });
   function words(s) { return norm(s).split(' ').filter(function (w) { return w && !STOP[w]; }).map(stem); }
+  function ws(s) { return ' ' + words(s).join(' ') + ' '; }
+  /* кейс: [id, функция, заголовок, вопрос, компания, масштаб, как было, как с агентами, что у человека, [агенты], системы, метрика, было,
+     стало, лучше, хук]; подсегмент — id до «-», сегмент — подсегмент без цифр */
   function cxIndex(d) {
+    d.fnBy = {}; d.funcs.forEach(function (f) { d.fnBy[f[0]] = f; });
+    d.segBy = {}; d.segs.forEach(function (g) { d.segBy[g[0]] = g; });
     d.cases.forEach(function (c) {
-      c._t = ' ' + words(c[4]).join(' ') + ' '; c._g = ' ' + words((c[10] || []).join(' ')).join(' ') + ' ';
-      c._p = ' ' + words(c[6]).join(' ') + ' '; c._w = ' ' + words(c[5]).join(' ') + ' '; c._r = ' ' + words(c[7].join(' ') + ' ' + c[8]).join(' ') + ' ';
+      var u = c[0].slice(0, c[0].indexOf('-')), sb = d.subs[u] || ['', ''], f = d.fnBy[c[1]] || ['', '', ''];
+      c._u = u; c._s = u.replace(/\d+$/, '');
+      c._t = ws(c[2]); c._g = ws(sb[0] + ' ' + sb[1] + ' ' + f[1] + ' ' + f[2] + ' ' + c[9].join(' ') + ' ' + c[11]);
+      c._p = ws(c[3] + ' ' + c[4] + ' ' + c[15]); c._w = ws(c[6] + ' ' + c[7]); c._r = ws(c[8] + ' ' + c[10] + ' ' + c[5]);
       c._a = c._t + c._g + c._p + c._w + c._r;
     });
     d.byId = {}; d.cases.forEach(function (c) { d.byId[c[0]] = c; });
@@ -4624,28 +4656,34 @@
       if (h) hit += k; s += h * k; });
     return hit ? s * (0.4 + hit / all) : 0;
   }
+  /* «было → стало»: было — зачёркнуто, стало — оранжевым */
+  function cxKV(c, to, tag) {
+    var k = document.createElement(tag); k.className = tag === 'span' ? 'cx-kv' : 'cx-vv';
+    k.innerHTML = '<s></s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em></em>';
+    k.firstChild.textContent = c[12]; k.lastChild.textContent = c[13]; to.appendChild(k); return k;
+  }
+  /* карточка: размер и функция, заголовок «Как … на N», метрика было → стало, компания (FR-SITE286) */
   function cxCard(c, d) {
-    var e = d.emp[c[1]], b = document.createElement('button');
+    var f = d.fnBy[c[1]], g = d.segBy[c._s], b = document.createElement('button');
     b.type = 'button'; b.className = 'cx-it'; b.setAttribute('data-id', c[0]);
-    b.innerHTML = '<span class="cx-tag"><i></i></span><b></b><span></span>';
-    b.firstChild.firstChild.textContent = e[0]; b.firstChild.appendChild(document.createTextNode(e[1]));
-    /* владелец 01.12: в карточке — не проблема, а что в итоге получилось (и для кого) */
-    b.children[1].textContent = c[8]; b.children[2].textContent = c[5];
+    b.innerHTML = '<span class="cx-tag"><i class="fa-solid ' + f[3] + '" aria-hidden="true"></i></span><b></b>';
+    b.firstChild.appendChild(document.createTextNode(g[1] + ' · ' + f[1])); b.children[1].textContent = c[2];
+    var kv = cxKV(c, b, 'span'), k = document.createElement('small'); k.textContent = c[11]; kv.insertBefore(k, kv.firstChild);
+    var co = document.createElement('span'); co.textContent = c[4]; b.appendChild(co);
     b.addEventListener('click', function () { cxShow(c[0]); });
     return b;
   }
   function cxRender() {
     var d = CX.data[state.lang]; if (!d || !cxEl) return;
-    var P = TXT[state.lang].cs, qs = words(CX.q), soft = false, list;
-    if (!qs.length && CX.site && CX.site.words.length) { qs = CX.site.words; soft = true; }
-    list = d.cases.filter(function (c) { return (!CX.dept || d.emp[c[1]][3] === CX.dept) && (!CX.ind || c[2] === CX.ind); });
+    var P = TXT[state.lang].cs, qs = words(CX.q), list;
+    list = d.cases.filter(function (c) { return (!CX.seg || c._s === CX.seg) && (!CX.fn || c[1] === CX.fn); });
     if (qs.length) {
       var W = weights(d, qs), sc = list.map(function (c, i) { return [score(c, qs, W), i, c]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
-      /* слабые совпадения (меньше трети лучшего) не показываем — по сайту список только сортируется */
+      /* слабые совпадения (меньше трети лучшего) не показываем */
       var top = sc.length ? sc[0][0] : 0;
-      list = sc.filter(function (x) { return soft || (x[0] > 0 && x[0] >= top * 0.34); }).map(function (x) { return x[2]; });
-    } else if (!CX.dept && !CX.ind && d.top) list = d.top.map(function (id) { return d.byId[id]; }).filter(Boolean);
-    $('#cx-n').textContent = qs.length || CX.dept || CX.ind ? P.found(list.length) : P.top;
+      list = sc.filter(function (x) { return x[0] > 0 && x[0] >= top * 0.34; }).map(function (x) { return x[2]; });
+    }
+    $('#cx-n').textContent = qs.length || CX.seg || CX.fn ? P.found(list.length) : P.top(list.length);
     var box = $('#cx-list'); box.innerHTML = '';
     if (!list.length) {
       var em = document.createElement('div'); em.className = 'cx-empty'; em.innerHTML = '<p></p><button class="btn btn-s" type="button"></button>';
@@ -4656,61 +4694,45 @@
     if (list.length > CX.shown) { var m = document.createElement('button'); m.type = 'button'; m.className = 'cx-more'; m.textContent = P.more;
       m.addEventListener('click', function () { CX.shown += 24; cxRender(); }); box.appendChild(m); }
   }
-  function cxList() { if (!cxEl) return; $('#cx-case').hidden = true; $('#cx-list').hidden = false; $('#cx-n').hidden = false; }
+  function cxList() { if (!cxEl) return; $('#cx-case').hidden = true; $('#cx-case').removeAttribute('data-id'); $('#cx-list').hidden = false; $('#cx-n').hidden = false; }
   function cxShow(id) {
     var d = CX.data[state.lang], c = d && d.byId[id]; if (!c) return;
-    var P = TXT[state.lang].cs, e = d.emp[c[1]], el = $('#cx-case'), nr = 'https://neuronium.ai' + (state.lang === 'ru' ? '/ru' : '');
-    el.innerHTML = '';
+    var P = TXT[state.lang].cs, f = d.fnBy[c[1]], g = d.segBy[c._s], sb = d.subs[c._u] || [''], el = $('#cx-case');
+    el.innerHTML = ''; el.setAttribute('data-id', id);
     function add(tag, cls, text, to) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; (to || el).appendChild(n); return n; }
     var back = add('button', 'cx-back'); back.type = 'button'; back.innerHTML = '<i class="fa-solid fa-arrow-left"></i>'; add('span', '', P.back, back); back.addEventListener('click', cxList);
-    /* сначала — что получилось, потом как это делает ИИ и что было до (владелец 01.12) */
-    add('p', 'cx-who', c[5]); add('p', 'cx-h', P.out); add('h3', 'cx-res', c[8]);
-    var ea = add('a', 'cx-emp'); ea.href = nr + e[2]; ea.target = '_blank'; ea.rel = 'noopener'; add('i', '', e[0], ea); add('span', '', P.emp + ' · ' + e[1], ea);
-    add('p', 'cx-h', P.how); var ol = add('ol', 'cx-steps'); c[7].forEach(function (s) { add('li', '', s, ol); });
-    add('p', 'cx-h', P.was); add('p', 'cx-out', c[4]); add('p', 'cx-prob', c[6]);
-    var act = add('div', 'cx-act'), a1 = add('a', 'btn btn-s', null, act), a2 = add('a', 'link', null, act);
+    /* сначала — что получается (заголовок и метрика), потом как это делают агенты и что у человека, потом — как было (владелец 01.12) */
+    add('p', 'cx-who', g[1] + ' · ' + g[2] + ' · ' + sb[0]); add('h3', 'cx-res', c[2]); add('p', 'cx-co', c[4] + ' · ' + c[5]);
+    var kp = add('div', 'cx-kpi'); add('span', 'cx-kl', c[11], kp); cxKV(c, kp, 'div');
+    add('p', 'cx-h', P.how); add('p', 'cx-out', c[7]);
+    var ag = add('ul', 'cx-ag'); c[9].forEach(function (a) { var li = add('li', '', null, ag); li.innerHTML = '<i class="fa-solid fa-robot" aria-hidden="true"></i>'; add('span', '', a, li); });
+    add('p', 'cx-sys', P.sys + ': ' + c[10]);
+    add('p', 'cx-h', P.hum); add('p', 'cx-prob', c[8]);
+    add('p', 'cx-h', P.was); add('p', 'cx-qq', c[3]); add('p', 'cx-prob', c[6]);
+    add('p', 'cx-note', P.note + ' ' + f[2] + '.');
+    var act = add('div', 'cx-act'), a1 = add('a', 'btn btn-s', null, act), a2 = add('button', 'link', null, act);
     a1.href = diagUrl(); add('span', '', P.cta, a1); a1.insertAdjacentHTML('beforeend', '<i class="fa-solid fa-arrow-right"></i>');
-    a2.href = nr + '/cases/' + c[0] + '/'; a2.target = '_blank'; a2.rel = 'noopener'; add('span', '', P.open, a2); a2.insertAdjacentHTML('beforeend', '<i class="fa-solid fa-arrow-up-right-from-square"></i>');
-    var rel = d.cases.filter(function (x) { return x[1] === c[1] && x[0] !== c[0]; }).slice(0, 3);
+    a2.type = 'button'; add('span', '', P.talk, a2); a2.insertAdjacentHTML('beforeend', '<i class="fa-regular fa-paper-plane"></i>');
+    a2.addEventListener('click', function () { cxClose(); openMsg(P.ask(c[2])); });
+    var rel = d.cases.filter(function (x) { return x._u === c._u && x[0] !== c[0]; }).slice(0, 3);
     if (rel.length) { add('p', 'cx-h', P.rel); var rg = add('div', 'cx-rel'); rel.forEach(function (x) { rg.appendChild(cxCard(x, d)); }); }
     $('#cx-list').hidden = true; $('#cx-n').hidden = true; el.hidden = false; cxEl.scrollTop = 0;
   }
+  /* фильтры: размер бизнеса (соло … крупный) и функция компании */
   function cxFilters(d) {
-    var box = $('#cx-f'), P = TXT[state.lang].cs; if (box.getAttribute('data-l') === state.lang) return;
-    box.setAttribute('data-l', state.lang); box.innerHTML = '';
-    [['', P.all, 'fa-layer-group']].concat(d.depts).forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-dept', x[0]);
-      b.setAttribute('aria-pressed', String(CX.dept === x[0])); b.innerHTML = '<i class="fa-solid ' + x[2] + '"></i><span></span>'; b.lastChild.textContent = x[1]; box.appendChild(b); });
-  }
-  /* сфера бизнеса по словам сайта: основы слов, совпадение по началу слова */
-  var IND_RAW = {
-    saas: 'saas software platform api cloud app приложение сервис платформа облачный программа crm b2b стартап startup интеграция integration подписка subscription soft',
-    ecommerce: 'shop store cart интернет магазин товары каталог купить buy заказать order marketplace маркетплейс ozon wildberries shopify корзина magazin tovar kupit',
-    retail: 'retail розница розничный бутик boutique outlet торговый супермаркет supermarket гипермаркет',
-    agency: 'agency агентство digital креатив creative реклама advertising branding брендинг smm продвижение promotion seo таргет',
-    consulting: 'consulting consultancy консалтинг консультант advisory аудит audit аутсорсинг outsourcing',
-    finance: 'bank банк финансы finance financial бухгалтерия accounting accountant бухгалтер invest инвестиции страхование insurance кредит loan fintech налог tax платежи payment buhgalt finans strah kredit nalog',
-    healthcare: 'clinic клиника медицина медицинский medical medicine health здоровье стоматология dental dentist doctor врач hospital больница аптека pharmacy лечение treatment stomat klinik medic zdorov vrach apteka dent',
-    education: 'school школа курсы course academy академия обучение education университет university training тренинг ученики students learning shkola kurs obuchen akadem',
-    manufacturing: 'завод factory производство производитель manufacturing manufacturer industrial промышленный оборудование equipment станок металл metal цех zavod proizvod oborudovan',
-    logistics: 'logistics логистика доставка delivery склад warehouse транспорт transport грузоперевозки freight курьер courier fulfillment фулфилмент shipping logist dostavk sklad gruz',
-    realestate: 'недвижимость estate realty квартиры apartments застройщик developer строительство construction property аренда rent ипотека mortgage риэлтор realtor nedvizh kvartir stroi arenda',
-    hospitality: 'ресторан restaurant кафе cafe отель hotel гостиница кофейня coffee еда food меню menu бронирование booking хостел hostel кейтеринг catering пиццерия pizza restoran kafe otel gostinic',
-    legal: 'юрист юридический law legal адвокат lawyer attorney нотариус notary патент patent yurist advokat notarius pravo',
-    media: 'media медиа blog блог канал channel youtube подкаст podcast издание publishing журнал magazine news новости продакшн production',
-    recruiting: 'рекрутинг recruiting recruitment кадровый staffing headhunting вакансии vacancies jobs hiring персонал',
-    services: 'салон salon фитнес fitness спа spa клининг cleaning ремонт repair автосервис beauty красота барбершоп barber стрижка массаж massage йога yoga wellness remont avto krasot massazh fitnes klining',
-  }, IND_KW = {};
-  Object.keys(IND_RAW).forEach(function (k) { IND_KW[k] = words(IND_RAW[k]); });
-  function classify(text) {
-    var ws = ' ' + words(text).join(' ') + ' ', best = [];
-    Object.keys(IND_KW).forEach(function (k) { var s = 0; IND_KW[k].forEach(function (w) { if (ws.indexOf(' ' + w) >= 0) s++; }); if (s) best.push([s, k]); });
-    best.sort(function (a, b) { return b[0] - a[0]; });
-    return best.slice(0, 3).map(function (x) { return x[1]; });
+    var P = TXT[state.lang].cs, fb = $('#cx-f'), gb = $('#cx-g'); if (fb.getAttribute('data-l') === state.lang) return;
+    fb.setAttribute('data-l', state.lang);
+    function chips(box, attr, items, cur) {
+      box.innerHTML = '';
+      items.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute(attr, x[0]); b.setAttribute('aria-pressed', String(cur === x[0]));
+        b.innerHTML = '<i class="fa-solid ' + x[3] + '"></i><span></span>'; b.lastChild.textContent = x[1]; box.appendChild(b); });
+    }
+    chips(fb, 'data-seg', [['', P.all, '', 'fa-layer-group']].concat(d.segs), CX.seg);
+    chips(gb, 'data-fn', [['', P.allf, '', 'fa-layer-group']].concat(d.funcs), CX.fn);
   }
   function cxQuery(q) {
     q = (q || '').trim(); CX.shown = 24;
-    CX.q = q; if (q) { CX.site = null; CX.ind = ''; }
-    cxList(); cxRender();
+    CX.q = q; cxList(); cxRender();
   }
   function cxOpen(q) {
     if (!cxEl) return;
@@ -4722,15 +4744,18 @@
     return cxLoad().then(function (d) { cxFilters(d); cxQuery(cxIn.value); return d; }, function () { $('#cx-n').textContent = TXT[state.lang].cs.fail; });
   }
   function cxClose() { if (!cxEl || cxEl.hidden) return; cxEl.hidden = true; state.cxOpen = false; lock = Date.now() + 500; }
+  /* смена языка: тот же список, открытый кейс — на новом языке */
   function cxLang() { if (!state.cxOpen) return; var open = !$('#cx-case').hidden && $('#cx-case').getAttribute('data-id');
-    cxLoad().then(function (d) { cxFilters(d); cxRender(); }); }
+    cxLoad().then(function (d) { cxFilters(d); cxRender(); if (open) cxShow(open); }); }
   if (cxEl) {
     var cxT = 0;
     cxIn.addEventListener('input', function () { clearTimeout(cxT); var v = cxIn.value; cxT = setTimeout(function () { cxQuery(v); }, 90); });
     $('#cx-q').addEventListener('submit', function (e) { e.preventDefault(); cxQuery(cxIn.value); });
     $('#cx-x').addEventListener('click', cxClose);
-    $('#cx-f').addEventListener('click', function (e) { var b = e.target.closest('[data-dept]'); if (!b) return; CX.dept = b.getAttribute('data-dept');
-      $$('#cx-f button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); CX.shown = 24; cxList(); cxRender(); });
+    [['#cx-f', 'data-seg', 'seg'], ['#cx-g', 'data-fn', 'fn']].forEach(function (x) {
+      $(x[0]).addEventListener('click', function (e) { var b = e.target.closest('[' + x[1] + ']'); if (!b) return; CX[x[2]] = b.getAttribute(x[1]);
+        $$(x[0] + ' button').forEach(function (y) { y.setAttribute('aria-pressed', String(y === b)); }); CX.shown = 24; cxList(); cxRender(); });
+    });
     document.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || !state.cxOpen) return; if (!$('#cx-case').hidden) cxList(); else cxClose(); });
   }
   if ($('#cs-q')) {
