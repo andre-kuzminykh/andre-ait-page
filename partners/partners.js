@@ -311,7 +311,7 @@
   var RATE_MIN = 50, RATE_MAX = 300, RATE_STEP = 10;     // FR-SITE126: фильтр ставки $50–300 (на краю 300 — «и выше»)
   var PRIOR_RATING = 4.0, PRIOR_WEIGHT = 5;              // FR-SITE122: байесовская поправка рейтинга на число отзывов
   var CERT_ID = 'andre-ai-certified';
-  var ENDPOINT = 'https://formsubmit.co/ajax/admin@andre.technology';  // FR-SITE133/136: тот же канал, что у заявок главной
+  var RELAY = '';  // FR-SITE283: тот же ретранслятор, что у форм главной (адрес — как RELAY в index.html); window.AIT_RELAY — стенд и тесты
   var SORTS_LIST = ['best', 'rate_up', 'rate_down', 'projects'];
   /* FR-SITE143…145: каталог и заявки — у продукта Andre AI (договорённость 26.11, §2–§3): публичный список активных партнёров, заявка партнёру,
      заявка в партнёры; CORS продукт открывает для andre.technology и partners.andre.technology. Адрес продукта можно подменить строкой
@@ -858,11 +858,16 @@
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(ok, legacy); else legacy();
   }
 
-  /* ---------- заявки через FormSubmit — как заявки главной (FR-SITE133, FR-SITE136) ---------- */
+  /* ---------- заявки письмом команде — через ретранслятор, как формы главной (FR-SITE133, FR-SITE136, FR-SITE283) ---------- */
+  /* владелец 07.12: «меняем сервис отправки» — FormSubmit с ноября отвечает 521; ретранслятор tools/contact-relay пишет в Telegram,
+     с ключом Resend — и на почту. Ретранслятор не принял (502, ok: false) — не ушло (FR-SITE282) */
+  function relayUrl() { var w = window.AIT_RELAY; return (typeof w === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(w) ? w : RELAY).replace(/\/+$/, ''); }
   function send(payload) {
-    if (!window.fetch) return Promise.reject(new Error('no fetch'));
-    return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error('send ' + r.status); return r; });
+    var u = relayUrl();
+    if (!u || !window.fetch) return Promise.reject(new Error('no relay'));
+    return fetch(u + '/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status);
+        return r.json().then(function (d) { if (d && d.ok === false) throw new Error('relay refused'); return r; }, function () { return r; }); });
   }
   /* не ушло (нет сети) — в очередь под тем же ключом, что у главной; отправится при следующем заходе */
   function queue(payload) { try { var q = JSON.parse(sget('ait_lead_queue') || '[]'); q.push(payload); sset('ait_lead_queue', JSON.stringify(q)); } catch (e) {} }

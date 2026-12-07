@@ -1,12 +1,12 @@
 /* «Написать Андрею» на сайте партнёров — тот же конверт справа внизу, что на andre.technology и neuronium.ai (владелец 30.11:
-   «сообщение всегда должно быть справа внизу — везде»). Сообщение уходит в FormSubmit (почта) и, если задан RELAY, в ретранслятор
-   tools/contact-relay (Telegram). Язык — по <html lang> (английский подставляет partners.js). Пути — только относительные (NFR-SITE110).
+   «сообщение всегда должно быть справа внизу — везде»). Сообщение уходит в ретранслятор tools/contact-relay (Telegram, с ключом Resend —
+   и почта; FR-SITE283: FormSubmit с ноября не отвечает). Язык — по <html lang> (английский подставляет partners.js). Пути — только относительные (NFR-SITE110).
    Вид — как на главной (FR-SITE191, владелец 04.12): серый конверт, однотонная карточка без цветной рамки вырастает из конверта
    и встаёт на его место; под заголовком больше нет строки про то, где отвечу. */
 (function () {
   'use strict';
-  var RELAY = '';
-  var MAIL = 'https://formsubmit.co/ajax/admin@andre.technology';
+  var RELAY = '';  /* тот же адрес, что RELAY главной (FR-SITE283); window.AIT_RELAY — стенд и тесты */
+  function relayUrl() { var w = window.AIT_RELAY; return (typeof w === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(w) ? w : RELAY).replace(/\/+$/, ''); }
   var T = {
     ru: { l: 'Написать', t: 'Написать Андрею', c: 'Telegram или email', cph: '@username или you@company.com',
           m: 'Сообщение', mph: 'Расскажите о задаче', send: 'Отправить', ok: 'Отправлено. Отвечу лично.', again: 'Написать ещё', close: 'Закрыть',
@@ -62,19 +62,17 @@
         if (hp.value) { f.hidden = true; done.hidden = false; return; }
         var p = { site: 'partners.andre.technology', kind: 'message', _subject: 'Сообщение Андрею с сайта партнёров', contact: cv, message: mv, lang: L(), page: location.href,
                   submitted_at: new Date().toISOString(), _template: 'table', _captcha: 'false' };
-        /* ждём ответа (FR-SITE282): ушло хоть одним путём — «Отправлено»; FormSubmit и отказ отдаёт с кодом 200 и success: "false" —
-           верим полю. Не ушло — честно «Не отправилось», письмо с тем же текстом, а сообщение ждёт в очереди главной (ait_lead_queue:
-           её отправит partners.js или главная при следующем заходе) */
-        var jobs = [fetch(MAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(p) })
-          .then(function (r) { if (!r.ok) throw new Error('mail ' + r.status); return r.json().then(function (d) { if (d && String(d.success) === 'false') throw new Error('mail refused'); }, function () {}); })];
-        if (RELAY) jobs.push(fetch(RELAY.replace(/\/$/, '') + '/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
-          .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status); }));
-        var left = jobs.length, ok = false; sb.disabled = true;
-        jobs.forEach(function (j) { j.then(function () { ok = true; }, function () {}).then(function () { if (--left) return; sb.disabled = false;
-          if (ok) { f.hidden = true; done.hidden = false; f.reset(); return; }
+        /* ждём ответа (FR-SITE282): ретранслятор принял — «Отправлено»; не принял (502, ok: false), нет сети или адреса — честно
+           «Не отправилось», письмо с тем же текстом, а сообщение ждёт в очереди главной (ait_lead_queue: её отправит partners.js или
+           главная при следующем заходе) */
+        var u = relayUrl(); sb.disabled = true;
+        (u && window.fetch ? fetch(u + '/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
+          .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status); return r.json().then(function (d) { if (d && d.ok === false) throw new Error('relay refused'); }, function () {}); })
+          : Promise.reject(new Error('no relay'))).then(function () { sb.disabled = false; f.hidden = true; done.hidden = false; f.reset(); }, function () {
+          sb.disabled = false;
           try { var q = JSON.parse(localStorage.getItem('ait_lead_queue') || '[]'); q.push(p); localStorage.setItem('ait_lead_queue', JSON.stringify(q)); } catch (e) {}
           ma.href = 'mailto:admin@andre.technology?subject=' + encodeURIComponent(L() === 'ru' ? p._subject : 'Message to Andre — partners.andre.technology') + '&body=' + encodeURIComponent((mv + '\n\n' + cv).slice(0, 1800));
-          f.hidden = true; fl.hidden = false; }); });
+          f.hidden = true; fl.hidden = false; });
       };
       b.setAttribute('aria-label', t.t); b.title = t.l;
     }

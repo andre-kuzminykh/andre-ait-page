@@ -4,16 +4,19 @@
  * Владелец 30.11: «надо, чтобы сообщения отправлялись — мне в Telegram и на почту». Сайты статические (GitHub Pages), токен бота
  * в браузер класть нельзя — поэтому сообщение идёт сюда, а отсюда:
  *   • в Telegram — бот (TG_BOT_TOKEN) пишет в чат владельца (TG_CHAT_ID);
- *   • на почту — через Resend (RESEND_API_KEY, MAIL_TO, MAIL_FROM), если ключ задан. Без ключа почту отправляет сам сайт через
- *     FormSubmit — сайты шлют сообщение обоими путями сразу.
+ *   • на почту — через Resend (RESEND_API_KEY, MAIL_TO, MAIL_FROM), если ключ задан.
+ * С 07.12 (FR-SITE283, владелец: «меняем сервис отправки» — FormSubmit с ноября отвечает 521) это единственный канал andre.technology:
+ * сюда идут «Написать», заявка 251+, конверт и заявки сайта партнёров.
  *
  * Маршруты:
- *   POST /message  {site, kind, contact | email, subject?, message, page?, lang?, website?}  → 200 {ok, telegram, email}
+ *   POST /message  {site?, kind? | type?, contact | email, subject? | _subject?, message?, page?, lang?, website?, …поля заявки}
+ *                  → 200 {ok, telegram, email}. Заявки без текста (251+, консультант, партнёр): сообщение собирается из их полей
  *   GET  /site?url=https://example.com → 200 {ok, title, description, text} — заголовок, описание и первые заголовки страницы:
  *        по ним сайт подбирает кейсы под бизнес посетителя (поиск кейсов на andre.technology)
  *
- * Переменные (Workers → Settings → Variables and Secrets): TG_BOT_TOKEN (secret), TG_CHAT_ID, ALLOWED_ORIGINS (через запятую;
- * по умолчанию — домены сайтов и localhost), необязательно RESEND_API_KEY (secret), MAIL_TO, MAIL_FROM.
+ * Переменные (Workers → Settings → Variables and Secrets): TG_BOT_TOKEN (secret), TG_CHAT_ID, RESEND_API_KEY (secret — почта),
+ * необязательно MAIL_TO (по умолчанию admin@andre.technology), MAIL_FROM, ALLOWED_ORIGINS (через запятую; по умолчанию — домены
+ * сайтов и localhost).
  * Развёртывание — tools/contact-relay/README.md.
  */
 
@@ -22,6 +25,8 @@ const DEFAULT_ORIGINS = [
   'https://neuronium.ai', 'https://www.neuronium.ai',
 ]
 const MAX = { contact: 200, subject: 200, message: 4000, page: 500, site: 60, kind: 40 }
+/* служебные поля — у них свои строки в сообщении; поля с «_» — служебные поля прежнего FormSubmit (_subject — тема) */
+const META = new Set(['site', 'kind', 'type', 'contact', 'email', 'subject', 'message', 'page', 'lang', 'website', 'submitted_at'])
 
 function allowedOrigin(req, env) {
   const origin = req.headers.get('Origin') || ''
@@ -40,6 +45,17 @@ function json(body, status, origin) {
 
 const clip = (v, n) => String(v == null ? '' : v).replace(/\u0000/g, '').trim().slice(0, n)
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+
+/* поля заявки строками «поле: значение» — имя, компания, что интересует, ставка, опыт… (FR-SITE283) */
+function details(b) {
+  const out = []
+  for (const [k, v] of Object.entries(b || {})) {
+    if (k.startsWith('_') || META.has(k) || v == null || typeof v === 'object') continue
+    const s = clip(v, 500)
+    if (s && s !== '—') out.push(`${k}: ${s}`)
+  }
+  return out.join('\n')
+}
 
 async function toTelegram(env, m) {
   if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) return false
@@ -60,15 +76,18 @@ async function toTelegram(env, m) {
   return r.ok
 }
 
+/* почта (владелец 07.12: «но мне будут только в тг тогда отправлять, а не на почту?») — через Resend, если задан RESEND_API_KEY.
+   По умолчанию — на admin@andre.technology с onboarding@resend.dev: так Resend шлёт без подтверждения домена (только на адрес, с
+   которым зарегистрирован аккаунт — поэтому регистрироваться с admin@andre.technology). Подтвердите домен — задайте MAIL_FROM */
 async function toEmail(env, m) {
-  if (!env.RESEND_API_KEY || !env.MAIL_TO) return false
+  if (!env.RESEND_API_KEY) return false
   const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.contact) ? m.contact : undefined
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: env.MAIL_FROM || 'Site <noreply@andre.technology>',
-      to: env.MAIL_TO.split(',').map((s) => s.trim()),
+      from: env.MAIL_FROM || 'Andre AI <onboarding@resend.dev>',
+      to: (env.MAIL_TO || 'admin@andre.technology').split(',').map((s) => s.trim()),
       subject: `${m.site || 'site'}: ${m.subject || 'сообщение'} — ${m.contact}`,
       text: `${m.message}\n\nОт: ${m.contact}\n${m.page || ''}`,
       ...(replyTo ? { reply_to: replyTo } : {}),
@@ -80,10 +99,13 @@ async function toEmail(env, m) {
 async function message(req, env, origin) {
   let b
   try { b = await req.json() } catch { return json({ ok: false, error: 'bad json' }, 400, origin) }
-  if (b && b.website) return json({ ok: true }, 200, origin) // ловушка для ботов: отвечаем «ок», ничего не шлём
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return json({ ok: false, error: 'bad json' }, 400, origin)
+  if (b.website || b._honey) return json({ ok: true }, 200, origin) // ловушка для ботов: отвечаем «ок», ничего не шлём
+  const text = clip(b.message, MAX.message), extra = details(b)
   const m = {
-    site: clip(b.site, MAX.site), kind: clip(b.kind, MAX.kind), contact: clip(b.contact || b.email, MAX.contact),
-    subject: clip(b.subject, MAX.subject), message: clip(b.message, MAX.message), page: clip(b.page, MAX.page), lang: clip(b.lang, 5),
+    site: clip(b.site || new URL(origin).host, MAX.site), kind: clip(b.kind || b.type || (text ? 'message' : 'request'), MAX.kind),
+    contact: clip(b.contact || b.email, MAX.contact), subject: clip(b.subject || b._subject, MAX.subject),
+    message: clip([text, extra].filter(Boolean).join('\n\n'), MAX.message), page: clip(b.page, MAX.page), lang: clip(b.lang, 5),
   }
   if (!m.contact || !m.message) return json({ ok: false, error: 'contact and message are required' }, 400, origin)
   const [telegram, email] = await Promise.all([toTelegram(env, m).catch(() => false), toEmail(env, m).catch(() => false)])

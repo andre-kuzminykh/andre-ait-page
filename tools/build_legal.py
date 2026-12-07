@@ -17,6 +17,8 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://andre.technology"
 UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
+# политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283); условия — прежние
+UPDATED_BY_KIND = {"privacy": {"en": "December 7, 2026", "ru": "7 декабря 2026"}}
 EMAIL = "admin@andre.technology"
 LOGO = ("https://i.ibb.co/gn7SmgY/"
         "866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png")
@@ -65,7 +67,7 @@ LEGAL = {
                     "- To keep the site secure and working (our legitimate interest).",
                 ]),
                 ("Who processes it for us", [
-                    "- FormSubmit (formsubmit.co) delivers form submissions to our mailbox.",
+                    "- Cloudflare Workers receives form submissions and passes them to us via Telegram and, through Resend, by email.",
                     "- GitHub Pages hosts the site; Google Fonts and Cloudflare cdnjs deliver fonts and icons.",
                     "- Our email provider stores the messages we receive.",
                     "We do not sell personal data and share it only with these providers, or when the law requires it. "
@@ -120,7 +122,7 @@ LEGAL = {
                     "- Чтобы сайт работал и был защищён (наш законный интерес).",
                 ]),
                 ("Кто обрабатывает данные по нашему поручению", [
-                    "- FormSubmit (formsubmit.co) доставляет отправленные формы на нашу почту.",
+                    "- Cloudflare Workers принимает отправленные формы и передаёт их нам в Telegram и через Resend — на почту.",
                     "- GitHub Pages размещает сайт; Google Fonts и Cloudflare cdnjs отдают шрифты и значки.",
                     "- Наш почтовый сервис хранит полученные письма.",
                     "Мы не продаём персональные данные и передаём их только этим сервисам или по требованию закона. "
@@ -346,7 +348,7 @@ def build():
                 path=PATHS[kind][lang], path_en=PATHS[kind]["en"], path_ru=PATHS[kind]["ru"],
                 css=CSS, home="/?lang=%s" % lang, logo=LOGO, ui_home=ui["home"],
                 en_on=" active" if lang == "en" else "", ru_on=" active" if lang == "ru" else "",
-                ui_updated=ui["updated"], updated=UPDATED[lang], lead=doc["lead"],
+                ui_updated=ui["updated"], updated=UPDATED_BY_KIND.get(kind, UPDATED)[lang], lead=doc["lead"],
                 body="\n".join(_section(t, items) for t, items in doc["sections"]),
                 copy=ui["copy"], other_href=PATHS[other][lang], other=ui["other"] if kind == "privacy" else ui["other_p"],
                 email=EMAIL)

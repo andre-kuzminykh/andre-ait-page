@@ -4378,7 +4378,7 @@ Story: «можно их карточки открывать и у них пуб
 профиля: заявку получит команда Andre AI и подберёт вам сертифицированного
 консультанта».
 
-Тесты: `test_partners.test_forms_post_to_formsubmit_like_the_main_page`,
+Тесты: `test_partners.test_forms_post_to_the_relay_like_the_main_page`,
 `test_partners.test_render_request_form_validates_and_sends_the_slug`.
 
 ### FR-SITE134 — «Как стать партнёром»: Академия, сертификат, собеседование
@@ -4422,7 +4422,7 @@ FormSubmit ниже — запасной путь.
 каналом FormSubmit, тема «Partner application — partners.andre.technology», тип
 `partner_application`.
 
-Тесты: `test_partners.test_forms_post_to_formsubmit_like_the_main_page`,
+Тесты: `test_partners.test_forms_post_to_the_relay_like_the_main_page`,
 `test_partners.test_render_application_form_validates`.
 
 ### FR-SITE137 — данные: partners/partners.json
@@ -8577,3 +8577,52 @@ Gherkin:
 Что нужно от владельца, чтобы сообщения доходили (код этого не заменит): развернуть ретранслятор `tools/contact-relay` (Telegram, с
 ключом Resend — и почта; шаги — его README) и вписать адрес в `RELAY` главной и `partners/mail.js`, или перейти с FormSubmit на
 работающий сервис форм.
+
+Ред. 07.12, вечер (FR-SITE283): FormSubmit убран, канал всех форм — ретранслятор; «не ушло» — его ответ не 2xx или `ok: false`
+(вместо `success: "false"` FormSubmit), нет адреса `RELAY` — тоже не ушло. Остальное — как выше.
+
+### FR-SITE283 — Все формы — в Telegram (и на почту) через ретранслятор, без FormSubmit (ред. FR-SITE155, FR-SITE142, FR-SITE133, FR-SITE136, FR-SITE96)
+
+Story (владелец 07.12: «8739736994 — чат айди, токен тоже есть, меняем сервис отправки»; следом: «но мне будут только в тг тогда
+отправлять, а не на почту?». FormSubmit с ноября отвечает 521 — FR-SITE282).
+
+Требование:
+- FormSubmit не используется нигде. «Написать Андрею» (главная, лендинг ИИ-стратегии, «Обо мне»), заявка 251+, отправка очереди
+  `ait_lead_queue`, конверт и заявки сайта партнёров (после продукта, FR-SITE144) — POST `<RELAY>/message` в ретранслятор
+  `tools/contact-relay/worker.js` (Cloudflare Worker). Адрес — один: `var RELAY = '…'` в `index.html` (страницы, собранные из неё, —
+  тот же), `partners/mail.js`, `partners/partners.js`; `window.AIT_RELAY` (строка `http(s)://…`) — адрес стенда и тестов, читается
+  при отправке. Пустой `RELAY` — не уходит ничего: «Не отправилось» и письмо (FR-SITE282).
+- Токен бота (`TG_BOT_TOKEN`) и ключ почты (`RESEND_API_KEY`) — секреты воркера в Cloudflare; на сайте и в репозитории их нет (сайт
+  статический, репозиторий открыт). `TG_CHAT_ID` — переменная воркера, в репозиторий не пишется.
+- Ретранслятор: принимает запросы только со страниц сайтов (Origin); пишет в Telegram (`TG_CHAT_ID`) и, если задан
+  `RESEND_API_KEY`, — на почту: по умолчанию на `admin@andre.technology` с `onboarding@resend.dev` (Resend шлёт так без подтверждения
+  домена — только на адрес, с которым зарегистрирован аккаунт); `MAIL_TO`, `MAIL_FROM` — переопределить. Ответ на письмо — посетителю,
+  если его контакт — email. Заявка без текста (251+, консультант, партнёр) — сообщение из её полей строками «поле: значение» (служебные
+  поля с «_», `page`, `submitted_at` и т. п. — не в списке; `_subject` — тема). Ловушка `website` / `_honey` — «ок» и ничего не шлёт;
+  нет контакта или текста — 400; ни Telegram, ни почта не взяли — 502 и `ok: false`.
+- Политика конфиденциальности: вместо FormSubmit — «Cloudflare Workers принимает отправленные формы и передаёт их нам в Telegram и
+  через Resend — на почту» (EN — так же), дата обновления политики — 7 декабря 2026; у условий дата прежняя.
+- Развёртывание — `tools/contact-relay/README.md` (бот, chat id, воркер, переменные, Resend, адрес, проверка `curl`).
+
+Gherkin:
+```gherkin
+Сценарий: ретранслятор развёрнут
+  Дано RELAY — адрес воркера, у воркера заданы TG_BOT_TOKEN, TG_CHAT_ID и RESEND_API_KEY
+  Когда посетитель отправляет «Написать», заявку 251+ или заявку на сайте партнёров
+  Тогда владельцу приходит сообщение в Telegram и письмо на admin@andre.technology
+  И посетитель видит «Отправлено» / «Спасибо!» / «Заявка отправлена»
+
+Сценарий: заявка без текста
+  Дано заявка 251+: имя, email, что интересует
+  Тогда в Telegram — «name: …», «interested_in: …», «От: <email>», тема «New lead — andre.technology»
+
+Сценарий: ретранслятор не принял или не задан
+  Дано воркер ответил 502 / ok: false, или RELAY пуст
+  Тогда посетитель видит «Не отправилось» и письмо с тем же текстом (FR-SITE282), сообщение ждёт в очереди
+```
+
+Тесты: `test_site.test_all_forms_go_to_the_telegram_relay` (нет FormSubmit, один RELAY на всех страницах, политика; ретранслятор в
+node с подставными Telegram и Resend: заявка без текста, сообщение, ловушка, чужой Origin, отказ — 502, пустая заявка — 400),
+`test_site.test_failed_send_is_honest_and_offers_email` (`send()` на ответах ретранслятора), `test_site.test_message_envelope_bottom_right_goes_to_telegram_and_email`,
+`test_partners.test_forms_post_to_the_relay_like_the_main_page`, `test_partners.test_message_envelope_like_the_main_page`, браузерные
+тесты заявок сайта партнёров (ретранслятор стенда — `window.AIT_RELAY`).

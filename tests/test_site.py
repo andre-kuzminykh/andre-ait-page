@@ -157,7 +157,7 @@ def test_typewriter_caret_takes_no_room():
 
 
 def test_lead_form_payload_is_unchanged():
-    """FR-SITE142: заявка 250+ — прежняя: тот же канал FormSubmit и те же поля, промокода в ней нет."""
+    """FR-SITE142: заявка 250+ — прежняя: те же поля, промокода в ней нет; канал — ретранслятор, как у всех форм (FR-SITE283)."""
     html = _html()
     assert ("var payload = { name: (ln.value || '').trim() || '—', email: em, interested_in: state.lead, page: location.href, "
             "submitted_at: new Date().toISOString(), _subject: 'New lead — andre.technology', _template: 'table', _captcha: 'false' };") in html
@@ -304,7 +304,7 @@ def _pricing():
 def _calc_js():
     html = _html()
     return html[html.index("/* Цены (владелец 03.12"):html.index("var DIMS = {")] + \
-        html[html.index("/* ---------- калькулятор (30.11) ---------- */"):html.index("/* ---------- заявки и рассылка")]
+        html[html.index("/* ---------- калькулятор (30.11) ---------- */"):html.index("/* ---------- заявки и сообщения")]
 
 
 def test_slides_in_order():
@@ -404,19 +404,18 @@ def test_badge_has_sound_on_the_left():
 
 
 def test_message_envelope_bottom_right_goes_to_telegram_and_email():
-    """FR-SITE155. «Письмо справа внизу, как в Нейронии» на каждом экране; сообщения — «в Телеграм и на почту»:
-    FormSubmit (почта) и ретранслятор tools/contact-relay (Telegram) одновременно; не ушло — ждёт в очереди, а посетитель видит
-    честное «Не отправилось» и письмо с тем же текстом (FR-SITE282)."""
+    """FR-SITE155. «Письмо справа внизу, как в Нейронии» на каждом экране; сообщения — «в Телеграм и на почту»: ретранслятор
+    tools/contact-relay (Telegram, с ключом Resend — и почта; с 07.12 — единственный канал, FR-SITE283); не ушло — ждёт в очереди,
+    а посетитель видит честное «Не отправилось» и письмо с тем же текстом (FR-SITE282)."""
     html = _html()
     assert '<div class="mw" id="mw">' in html and 'id="mw-l"' in html and 'fa-regular fa-envelope' in html
     assert ".mw { position: fixed; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + var(--safe-b, env(safe-area-inset-bottom, 0px)));" in html
-    assert "var RELAY = '';" in html and "RELAY.replace(/\\/$/, '') + '/message'" in html
-    assert "var jobs = [send(payload)];" in html, "почта — всегда"
-    assert "sendMsg(payload).then(function () {" in html and "function () { queue(payload); sb.disabled = false;" in html
+    assert re.search(r"var RELAY = '(https://[^'\s]+|)';", html) and "return fetch(u + '/message', {" in html
+    assert "send(payload).then(function () { sb.disabled = false;" in html and "function () { queue(payload); sb.disabled = false;" in html
     assert "msg-btn" not in html and "news-form" not in html, "ни кнопки под кружком, ни подписки в подвале"
     relay = _read("tools/contact-relay/worker.js")
     assert "api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage" in relay and "TG_CHAT_ID" in relay
-    assert "if (b && b.website) return json({ ok: true }, 200, origin)" in relay, "ловушка для ботов"
+    assert "if (b.website || b._honey) return json({ ok: true }, 200, origin)" in relay, "ловушка для ботов"
     assert "/^(\\d+\\.){3}\\d+$/.test(h)" in relay, "чтение сайта — без IP-адресов"
 
 
@@ -429,14 +428,14 @@ def test_failed_send_is_honest_and_offers_email():
     import shutil
     import subprocess
     html = _html()
-    # FormSubmit: отказ с кодом 200 — тоже отказ
-    assert ("return r.json().then(function (d) { if (d && String(d.success) === 'false') throw new Error('send refused'); return r; }, "
+    # ретранслятор не принял (502 или ok: false с кодом 200) — тоже не ушло (FR-SITE283: FormSubmit больше нет)
+    assert ("return r.json().then(function (d) { if (d && d.ok === false) throw new Error('relay refused'); return r; }, "
             "function () { return r; }); }); }") in html
     assert ("function mailto(subj, body) { return 'mailto:admin@andre.technology?subject=' + encodeURIComponent(subj) + '&body=' + "
             "encodeURIComponent(String(body).slice(0, 1800)); }") in html
     # «Написать»: успех — «Отправлено», сбой — «Не отправилось» и письмо; ложного «Отправлено» после сбоя нет
     assert ".catch(function () { queue(payload); }).then(" not in html
-    assert ("sendMsg(payload).then(function () { sb.disabled = false; f.hidden = true; $('#mw-done').hidden = false; f.reset(); },\n"
+    assert ("send(payload).then(function () { sb.disabled = false; f.hidden = true; $('#mw-done').hidden = false; f.reset(); },\n"
             "        function () { queue(payload); sb.disabled = false; f.hidden = true; $('#mw-mail').href = mailto(state.lang === 'ru' ? payload._subject : 'Message to Andre — andre.technology', m + '\\n\\n' + c); "
             "$('#mw-fail').hidden = false; cover(); });") in html
     assert '<div class="mw-done" id="mw-fail" hidden role="alert">' in html and 'id="mw-mail" href="mailto:admin@andre.technology"' in html
@@ -457,33 +456,112 @@ def test_failed_send_is_honest_and_offers_email():
     # сайт партнёров: конверт ждёт ответа, заявки — тот же честный сбой
     mail = _read("partners/mail.js")
     assert "f.hidden = true; done.hidden = false; f.reset();\n      };" not in mail, "«Отправлено» — по ответу, не сразу"
-    assert "if (ok) { f.hidden = true; done.hidden = false; f.reset(); return; }" in mail
-    assert "if (d && String(d.success) === 'false') throw new Error('mail refused');" in mail
+    assert ": Promise.reject(new Error('no relay'))).then(function () { sb.disabled = false; f.hidden = true; done.hidden = false; f.reset(); }, function () {" in mail
+    assert "if (d && d.ok === false) throw new Error('relay refused');" in mail
     assert "localStorage.setItem('ait_lead_queue', JSON.stringify(q));" in mail and "f.hidden = true; fl.hidden = false;" in mail
     pj = _read("partners/partners.js")
     assert "if (via === 'queue') { failView(step, payload); return; }" in pj
     assert "var mf = $('.m-fail', ov); if (mf) mf.hidden = true;" in pj
     assert '"fail.h": "Not sent"' in pj and '"fail.h": "Не отправилось"' in pj
-    # поведение send()/sendMsg() на ответах FormSubmit: 200 + success "true" — ушло; 200 + success "false" (форма не активирована),
-    # 521 (сервис лежит) — не ушло; 200 без JSON — ушло (код важнее)
+    # поведение send() на ответах ретранслятора: 200 + ok: true — ушло; 502 (ни Telegram, ни почта не взяли), 200 + ok: false, нет
+    # адреса — не ушло; 200 без JSON — ушло (код важнее); адрес — window.AIT_RELAY (стенд), иначе RELAY
     node = shutil.which("node")
     if not node:
         _skip("нет node — поведение send() не проверено")
-    src = html[html.index("  function send(payload) {"):html.index("  /* не ушло ни одним путём — говорим честно")]
-    src += html[html.index("  var RELAY = '';"):html.index("  /* список языков")]
-    js = ("globalThis.window = globalThis; var LEAD_ENDPOINT = 'x';\n" + src + "\n"
-          "var R = [[{ ok: true, json: function () { return Promise.resolve({ success: 'true' }); } }, true],\n"
-          "         [{ ok: true, json: function () { return Promise.resolve({ success: 'false', message: 'This form needs Activation.' }); } }, false],\n"
-          "         [{ ok: false, status: 521, json: function () { return Promise.resolve({}); } }, false],\n"
-          "         [{ ok: true, json: function () { return Promise.reject(new Error('html')); } }, true]], out = [];\n"
-          "R.reduce(function (p, c) { return p.then(function () { globalThis.fetch = function () { return Promise.resolve(c[0]); };\n"
-          "  return Promise.all([send({}).then(function () { return true; }, function () { return false; }),\n"
-          "                      sendMsg({}).then(function () { return true; }, function () { return false; })])\n"
-          "    .then(function (v) { out.push([v[0] === c[1], v[1] === c[1]]); }); }); }, Promise.resolve())\n"
-          "  .then(function () { console.log(JSON.stringify(out)); });\n")
+    src = html[html.index("  var RELAY = '"):html.index("  var ov = $('#lead')")]
+    src += html[html.index("  function relayUrl() {"):html.index("  /* не ушло ни одним путём — говорим честно")]
+    js = ("globalThis.window = globalThis; var calls = [];\n" + src + "\n"
+          "function J(o) { return function () { return Promise.resolve(o); }; }\n"
+          "var R = [['https://relay.test', { ok: true, json: J({ ok: true, telegram: true }) }, true],\n"
+          "         ['https://relay.test/', { ok: false, status: 502, json: J({ ok: false }) }, false],\n"
+          "         ['https://relay.test', { ok: true, json: J({ ok: false }) }, false],\n"
+          "         ['https://relay.test', { ok: true, json: function () { return Promise.reject(new Error('html')); } }, true],\n"
+          "         ['', { ok: true, json: J({ ok: true }) }, false],\n"
+          "         ['javascript:alert(1)', { ok: true, json: J({ ok: true }) }, RELAY !== '']], out = [];\n"
+          "R.reduce(function (p, c) { return p.then(function () { window.AIT_RELAY = c[0];\n"
+          "  globalThis.fetch = function (u) { calls.push(u); return Promise.resolve(c[1]); };\n"
+          "  return send({}).then(function () { return true; }, function () { return false; }).then(function (v) { out.push(v === c[2]); }); }); },\n"
+          "  Promise.resolve()).then(function () { console.log(JSON.stringify({ out: out, calls: calls })); });\n")
     r = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=30)
     assert r.returncode == 0, r.stderr
-    assert json.loads(r.stdout) == [[True, True]] * 4, r.stdout
+    res = json.loads(r.stdout)
+    assert res["out"] == [True] * 6, res
+    assert res["calls"][:4] == ["https://relay.test/message"] * 4, "адрес — без двойной косой черты"
+
+
+def test_all_forms_go_to_the_telegram_relay():
+    """FR-SITE283. Владелец 07.12: «8739736994 — чат айди, токен тоже есть, меняем сервис отправки»; «но мне будут только в тг
+    тогда отправлять, а не на почту?». FormSubmit (с ноября — 521) убран: «Написать», заявка 251+, очередь, конверт и заявки сайта
+    партнёров идут в ретранслятор tools/contact-relay — один адрес RELAY на всех страницах; токен бота и ключ почты — в Cloudflare,
+    не на сайте (сайт статический, репозиторий открыт). Ретранслятор пишет в Telegram и — с ключом Resend — на admin@andre.technology;
+    заявки без текста собирает из их полей; чужой Origin и ловушка для ботов — ничего не шлют; не ушло никуда — 502 и ok: false.
+    В политике конфиденциальности вместо FormSubmit — Cloudflare Workers, Telegram и Resend."""
+    import shutil
+    import subprocess
+    html = _html()
+    relay = re.search(r"var RELAY = '([^']*)';", html).group(1)
+    assert relay == "" or re.fullmatch(r"https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev", relay), relay
+    files = ["index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html", "about/index.html", "about/ru/index.html",
+             "partners/mail.js", "partners/partners.js", "partners/index.html"]
+    for rel in files:
+        src = _read(rel)
+        assert "formsubmit.co" not in src, ("FormSubmit больше нет", rel)
+        if rel != "partners/index.html":
+            assert "var RELAY = '%s';" % relay in src, ("один адрес ретранслятора", rel)
+            assert ("function relayUrl() { var w = window.AIT_RELAY; return (typeof w === 'string' && /^https?:\\/\\/[^\\s\"'<>]+$/.test(w) ? w : "
+                    "RELAY).replace(/\\/+$/, ''); }") in src, ("адрес — RELAY или стенд", rel)
+    assert "send(payload).then(function () { done(gen); }, function () { queue(payload); failed(gen, payload); });" in html, "заявка 251+"
+    assert "      send(h).then(function () {" in html, "очередь — тоже в ретранслятор"
+    assert "sendMsg" not in html and "LEAD_ENDPOINT" not in html
+    # политика конфиденциальности
+    for rel, line in (("privacy/index.html", "Cloudflare Workers receives form submissions and passes them to us via Telegram and, through Resend, by email."),
+                      ("privacy/ru/index.html", "Cloudflare Workers принимает отправленные формы и передаёт их нам в Telegram и через Resend — на почту.")):
+        page = _read(rel)
+        assert line in page and "FormSubmit" not in page, rel
+    assert "December 7, 2026" in _read("privacy/index.html") and "7 декабря 2026" in _read("privacy/ru/index.html")
+    assert "November 2, 2026" in _read("terms/index.html"), "условия не менялись — дата прежняя"
+    # ретранслятор: поведение на подставном Telegram и Resend
+    node = shutil.which("node")
+    if not node:
+        _skip("нет node — ретранслятор не проверен")
+    url = "file://" + os.path.join(_ROOT, "tools", "contact-relay", "worker.js")
+    js = """
+const m = await import(%s); const W = m.default, calls = []; let tgOk = true;
+globalThis.fetch = async (u, init) => { u = String(u); calls.push({ u, b: JSON.parse(init.body) });
+  if (u.startsWith('https://api.telegram.org/')) return new Response('{}', { status: tgOk ? 200 : 500 });
+  return new Response('{}', { status: u.startsWith('https://api.resend.com/') ? 200 : 404 }); };
+const env = { TG_BOT_TOKEN: 'T', TG_CHAT_ID: '42', RESEND_API_KEY: 'R' };
+const post = (b, e = env, origin = 'https://andre.technology') => W.fetch(new Request('https://relay.test/message', { method: 'POST',
+  headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }), e);
+const out = {}; let r;
+r = await post({ name: 'Тест', email: 'test@example.com', interested_in: 'Pricing: 251+ / strategy', page: 'https://andre.technology/',
+  submitted_at: '2026-12-07T20:00:00Z', _subject: 'New lead — andre.technology', _template: 'table', _captcha: 'false' });
+out.lead = { s: r.status, b: await r.json(), tg: calls.find((c) => c.u.includes('telegram')), mail: calls.find((c) => c.u.includes('resend')) };
+calls.length = 0; r = await post({ site: 'andre.technology', kind: 'message', contact: 'tester_name', message: 'Нужен ассистент', lang: 'ru' });
+out.msg = { s: r.status, text: calls.find((c) => c.u.includes('telegram')).b.text };
+calls.length = 0; r = await post({ contact: '@x', message: 'spam', _honey: 'bot' }); out.honey = { s: r.status, n: calls.length };
+calls.length = 0; r = await post({ contact: '@x', message: 'hi' }, env, 'https://evil.example'); out.origin = { s: r.status, n: calls.length };
+calls.length = 0; tgOk = false; r = await post({ contact: '@x', message: 'hi' }, { TG_BOT_TOKEN: 'T', TG_CHAT_ID: '42' }); out.down = { s: r.status, b: await r.json() };
+calls.length = 0; r = await post({ email: 'test@example.com' }); out.empty = { s: r.status, n: calls.length };
+console.log(JSON.stringify(out));
+""" % json.dumps(url)
+    r = subprocess.run([node, "--input-type=module", "-e", js], capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, r.stderr
+    o = json.loads(r.stdout)
+    lead = o["lead"]
+    assert lead["s"] == 200 and lead["b"] == {"ok": True, "telegram": True, "email": True}, lead
+    assert lead["tg"]["u"] == "https://api.telegram.org/botT/sendMessage" and lead["tg"]["b"]["chat_id"] == "42"
+    text = lead["tg"]["b"]["text"]
+    for part in ("<b>andre.technology</b> · request", "<b>От:</b> test@example.com", "<b>Тема:</b> New lead — andre.technology",
+                 "name: Тест", "interested_in: Pricing: 251+ / strategy", "<i>https://andre.technology/</i>"):
+        assert part in text, (part, text)
+    assert "_template" not in text and "submitted_at" not in text and "_captcha" not in text, text
+    mail = lead["mail"]["b"]
+    assert mail["to"] == ["admin@andre.technology"] and "onboarding@resend.dev" in mail["from"] and mail["reply_to"] == "test@example.com", mail
+    assert "<b>andre.technology</b> · message · ru" in o["msg"]["text"] and "<b>От:</b> @tester_name" in o["msg"]["text"] and "Нужен ассистент" in o["msg"]["text"]
+    assert o["honey"] == {"s": 200, "n": 0} and o["origin"] == {"s": 403, "n": 0}, (o["honey"], o["origin"])
+    assert o["down"]["s"] == 502 and o["down"]["b"]["ok"] is False, o["down"]
+    assert o["empty"] == {"s": 400, "n": 0}, o["empty"]
 
 
 def test_message_card_grows_from_envelope_and_is_plain():

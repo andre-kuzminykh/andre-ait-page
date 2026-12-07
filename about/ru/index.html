@@ -4111,15 +4111,20 @@
       e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); });
   }
 
-  /* ---------- заявки и рассылка (FormSubmit, как на текущем сайте) ---------- */
-  var LEAD_ENDPOINT = 'https://formsubmit.co/ajax/admin@andre.technology';
+  /* ---------- заявки и сообщения: ретранслятор → Telegram (FR-SITE283) ---------- */
+  /* Владелец 07.12: «меняем сервис отправки» — FormSubmit с ноября отвечает 521. Всё, что отправляет посетитель («Написать», заявка
+     251+, очередь), идёт в ретранслятор tools/contact-relay (Cloudflare Worker): бот пишет владельцу в Telegram, с ключом Resend — и на
+     почту; токен бота хранится в Cloudflare, на сайт его класть нельзя. Адрес — RELAY, тот же — в partners/mail.js и partners.js;
+     window.AIT_RELAY — стенд и тесты. Пусто или ретранслятор не принял — не ушло: форма честно говорит «Не отправилось» и даёт письмо
+     (FR-SITE282), сообщение ждёт в очереди */
+  var RELAY = '';
   var ov = $('#lead'), lf = $('#lead-form'), le = $('#lead-email'), ln = $('#lead-name'), lerr = $('#lead-err'), lbtn = $('#lead-btn');
-  function send(payload) { if (!window.fetch) return Promise.reject(new Error('no fetch'));
-    return fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error('send ' + r.status);
-        /* FormSubmit и отказ (форма не активирована, фильтр) отдаёт с кодом 200 и success: "false" — верим полю, а не только коду:
-           иначе посетитель увидит «Отправлено», а письма не будет (FR-SITE282) */
-        return r.json().then(function (d) { if (d && String(d.success) === 'false') throw new Error('send refused'); return r; }, function () { return r; }); }); }
+  function relayUrl() { var w = window.AIT_RELAY; return (typeof w === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(w) ? w : RELAY).replace(/\/+$/, ''); }
+  function send(payload) { var u = relayUrl(); if (!u || !window.fetch) return Promise.reject(new Error('no relay'));
+    return fetch(u + '/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status);
+        /* ни Telegram, ни почта не взяли — ретранслятор отвечает 502 или ok: false: не ушло, а не «Отправлено» (FR-SITE282) */
+        return r.json().then(function (d) { if (d && d.ok === false) throw new Error('relay refused'); return r; }, function () { return r; }); }); }
   /* не ушло ни одним путём — говорим честно и даём то же письмом: mailto с темой и текстом, адрес виден в тексте (FR-SITE282) */
   function mailto(subj, body) { return 'mailto:admin@andre.technology?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(String(body).slice(0, 1800)); }
   function queue(payload) { try { var q = JSON.parse(sget('ait_lead_queue') || '[]'); q.push(payload); sset('ait_lead_queue', JSON.stringify(q)); } catch (e) {} }
@@ -4368,18 +4373,6 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') askClose(); });
 
-  /* ---------- «Написать Андрею»: Telegram и почта ---------- */
-  /* Владелец 30.11: «чтобы сообщения мне отправлялись в Телеграм и на почту». Сообщение уходит сразу двумя путями: в ретранслятор
-     (tools/contact-relay — Cloudflare Worker: Telegram, а с ключом Resend — и почта) и в FormSubmit на admin@andre.technology. Адрес
-     ретранслятора — RELAY (пусто — только почта). Не ушло ни одним путём — ждёт в localStorage и уходит при следующем открытии (queue) */
-  var RELAY = '';
-  function sendMsg(payload) {
-    var jobs = [send(payload)];
-    if (RELAY && window.fetch) jobs.push(fetch(RELAY.replace(/\/$/, '') + '/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error('relay ' + r.status); }));
-    return new Promise(function (res, rej) { var left = jobs.length, ok = false;
-      jobs.forEach(function (j) { j.then(function () { ok = true; }, function () {}).then(function () { if (--left === 0) { if (ok) res(); else rej(new Error('not sent')); } }); }); });
-  }
   /* список языков: открыть / закрыть; клик мимо и Esc — закрыть */
   function langMenu(on) {
     var b = $('#lang-b'), m = $('#lang-m'); if (!b || !m) return;
@@ -4420,8 +4413,9 @@
       var payload = { site: 'andre.technology', kind: 'message', _subject: 'Сообщение Андрею с сайта', contact: c, message: m, lang: state.lang, page: location.href,
                       submitted_at: new Date().toISOString(), _template: 'table', _captcha: 'false' }, sb = $('#mw-send');
       sb.disabled = true;
-      /* не ушло ни одним путём — ждёт в очереди, а посетитель видит «Не отправилось» и письмо с тем же текстом (FR-SITE282) */
-      sendMsg(payload).then(function () { sb.disabled = false; f.hidden = true; $('#mw-done').hidden = false; f.reset(); },
+      /* «Написать Андрею» (владелец 30.11: «чтобы сообщения мне отправлялись в Телеграм») — в ретранслятор, как все формы (send,
+         FR-SITE283); не ушло — ждёт в очереди, а посетитель видит «Не отправилось» и письмо с тем же текстом (FR-SITE282) */
+      send(payload).then(function () { sb.disabled = false; f.hidden = true; $('#mw-done').hidden = false; f.reset(); },
         function () { queue(payload); sb.disabled = false; f.hidden = true; $('#mw-mail').href = mailto(state.lang === 'ru' ? payload._subject : 'Message to Andre — andre.technology', m + '\n\n' + c); $('#mw-fail').hidden = false; cover(); });
     });
     $('#mw-again').addEventListener('click', function () { $('#mw-done').hidden = true; f.hidden = false; try { ti.focus(); } catch (e) {} });
