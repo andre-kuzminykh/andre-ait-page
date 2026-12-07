@@ -493,6 +493,13 @@
   /* компьютер: экран пополам — текст по середине тёмной половины (владелец 02.12: «это же не середина и центр», «ровно по середине»),
      граница фото чёткая (без растушёвки); по вертикали — по середине места под шапкой */
   @container stage (min-width:1024px) { .scene .hero-txt { top: 0; left: 50cqw; right: 0; padding: var(--hdr) 1cqw 0; gap: clamp(1.1rem, 2.6cqh, 1.9rem); } }
+  /* надпись над заголовком первого экрана (FR-SITE285) — от заголовка на тот же отступ, что у надписей других экранов, а не на шаг
+     колонки: отступ колонки вычитается */
+  .scene .hero-txt .kicker { margin: 0 0 calc(0.7rem - clamp(0.75rem, 2.1cqh, 1.4rem)); line-height: 20px; }
+  /* компьютер: заголовок и кнопка — там же, где были без надписи (надпись лёгкая, а печать «$100+» под кнопкой на невысоком окне
+     иначе наезжает на кнопку): снизу — запас ровно на высоту надписи с её отступом */
+  @container stage (min-width:1024px) { .scene .hero-txt .kicker { margin-bottom: calc(clamp(0.8rem, 2cqh, 1.3rem) - clamp(1.1rem, 2.6cqh, 1.9rem)); }
+    #hero .hero-txt { padding-bottom: calc(20px + clamp(0.8rem, 2cqh, 1.3rem)); } }
   .h1 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.12; color: #fff; font-size: 29px; }
   .h1 .l { display: block; white-space: nowrap; }
   @container stage (min-width:1024px) { .h1 { font-size: 42px; } }
@@ -1488,6 +1495,9 @@
   <!-- 1. Первый экран -->
   <section class="slide scene scene-r" id="hero" data-head="big" data-side="right" aria-label="ИИ-трансформация вашего бизнеса" data-i18n-aria="hero">
     <div class="hero-txt">
+      <!-- FR-SITE285 (владелец 07.12: «Рост бизнеса без роста штата — давай на первом главном … небольшим текстом, как в других блоках
+           подпись»): надпись над заголовком, как у остальных экранов; между заголовком и кнопкой по-прежнему ничего (FR-SITE233) -->
+      <p class="kicker st"><span data-i18n="hero.k">Рост бизнеса без роста штата</span></p>
       <h1 class="h1 glow st"><span class="l" data-i18n="hero.l1"><span class="pv">ИИ-трансформация</span></span><span class="l" data-i18n="hero.l2">вашего <span class="go">бизнеса</span></span></h1>
       <!-- печать «$100M+» (владелец 01.12, вариант 4): штамп на фото, в правом верхнем углу рядом с головой — и на телефоне, и на
            компьютере; рисует buildSeal(), переносит к плашке «Andre AI» placeSeal(), ставит stampSeal() -->
@@ -1996,6 +2006,7 @@
   var EN = {
     'nav.maturity': 'Assessment', 'nav.mapping': 'Mapping', 'nav.playbook': 'Playbook', 'nav.deploy': 'Deployment', 'nav.support': 'Support', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
     'cta.diag': '<span class="pv">AI Transformation</span>', 'speaker.role': 'AI Consultant', 'speaker.tag': 'Business growth without headcount growth',
+    'hero.k': 'Grow your business without growing headcount',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of <span class="go">Your Business</span>',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     'rc0': 'AI is barely used at work', 'rc1': 'AI is used in pockets, with no system', 'rc2': 'AI works in several departments',
