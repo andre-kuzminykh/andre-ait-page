@@ -6419,6 +6419,8 @@ FR-SITE224), группа ниже середины сцены, над верх�
 Ред. 06.12 — FR-SITE230: кнопку под рисунком, которую задевает кружок, кладём левее (и, если надо, плотнее) — кружок её не закрывает;
 места не хватает и так — кнопка стоит как была.
 
+Ред. 07.12 — FR-SITE284: кружок крупнее — 134 px (уже 360 px — 124 px), планшет в портрете — как телефон.
+
 Тесты: `test_site.test_phone_bubble_steps_aside_on_dense_slides`, `test_site.test_phone_titles_and_animations_are_centred`,
 `test_site.test_faq_never_scrolls_and_stays_clear_of_the_bubble`, `test_site.test_cta_under_the_content_and_left_column_in_place`,
 `test_site.test_adaptive_canvas_bubble_face_and_language_list`.
@@ -8635,3 +8637,26 @@ node с подставными Telegram и Resend: заявка без текс�
 `test_site.test_failed_send_is_honest_and_offers_email` (`send()` на ответах ретранслятора), `test_site.test_message_envelope_bottom_right_goes_to_telegram_and_email`,
 `test_partners.test_forms_post_to_the_relay_like_the_main_page`, `test_partners.test_message_envelope_like_the_main_page`, браузерные
 тесты заявок сайта партнёров (ретранслятор стенда — `window.AIT_RELAY`).
+
+### FR-SITE284 — Кружок с лицом чуть крупнее (ред. FR-SITE217)
+
+Story (владелец 07.12: «кружок давай чуть побольше сделаем»).
+
+Требование:
+- Кружок с лицом крупнее примерно на 13%: компьютер — `--bs: clamp(190px, 15.4cqw, 270px)` (было `clamp(170px, 13.6cqw, 240px)`;
+  окно 1440 — 222 px вместо 196, 1024 — 190 вместо 170); телефон — 134 px (было 120), телефон уже 360 px — 124 px (было 112);
+  планшет в портрете (768) — 134 px, как телефон (было 104 — меньше, чем на телефоне).
+- Конверт — на ободке кружка по прежней формуле (`--mwc`, `--bs * 0.098`). Всё, что обходит кружок (кнопка у FAQ и цен, радар
+  диагностики, кнопка под рисунком — FR-SITE220, FR-SITE230, FR-SITE276, FR-SITE278, FR-SITE280), берёт его размер из замера —
+  новых наездов на кнопки и текст нет.
+
+Gherkin:
+```gherkin
+Сценарий: кружок крупнее
+  Дано главная на 320×568 … 2560×1440
+  Тогда кружок с лицом примерно на 13% крупнее, чем до 07.12
+  И он не заходит на кнопки и текст сильнее, чем заходил до правки
+```
+
+Тесты: `test_site.test_bubble_a_bit_bigger_0712`, `test_site.test_phone_bubble_steps_aside_on_dense_slides`; в браузере — замер
+наездов кружка на кнопки и строки текста на 18 размерах до и после правки.

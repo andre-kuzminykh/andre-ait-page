@@ -110,14 +110,15 @@
     --gut: clamp(16px, 4cqw, 48px); --hdr: 72px;
     --fd: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --fm: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --ease: cubic-bezier(0.22,1,0.36,1);
-    /* голова: высота видео первого экрана; кружок — как на andre.technology/automation */
-    --heroH: 62cqh; --bs: clamp(170px, 13.6cqw, 240px); --mwc: 41px;
+    /* голова: высота видео первого экрана; кружок — как на andre.technology/automation, с 07.12 крупнее на ~13% (FR-SITE284;
+       владелец: «кружок давай чуть побольше сделаем») */
+    --heroH: 62cqh; --bs: clamp(190px, 15.4cqw, 270px); --mwc: 41px;
     /* рабочая ширина слайда — левее кружка; снизу запас под кружок на узких экранах */
     --cw: 1120px; --safeB: 1.6rem;
   }
   @container stage (max-width:1023px) and (orientation: portrait) and (max-height:700px) { #cv { --heroH: 55cqh; } }
-  @container stage (max-width:768px) { #cv { --bs: 104px; --hdr: 66px; } }
-  @container stage (max-width:359px) { #cv { --bs: 104px; } }
+  @container stage (max-width:768px) { #cv { --bs: 134px; --hdr: 66px; } }
+  @container stage (max-width:359px) { #cv { --bs: 124px; } }
   @container stage (min-width:1024px) { #cv { --cw: 1180px; --safeB: 2.2rem; } }
   /* мобильная версия шире телефона (окно 600…1023): текст и карточки — колонкой по центру, фон и фото — во всю ширину */
   @container stage (min-width:601px) and (max-width:1023px) { #cv { --cw: 600px; } }

@@ -3157,9 +3157,25 @@ def test_headline_accents_0312():
     assert 'data-i18n="dp.p"' not in html and "'dp.p'" not in html and "Playbook into Claude" not in html
 
 
+def test_bubble_a_bit_bigger_0712():
+    """FR-SITE284. Владелец 07.12: «кружок давай чуть побольше сделаем». Кружок с лицом крупнее примерно на 13%: компьютер —
+    clamp(190px, 15.4cqw, 270px) вместо clamp(170px, 13.6cqw, 240px) (окно 1440 — 222 px вместо 196), телефон — 134 px вместо 120
+    (уже 360 — 124 вместо 112); планшет в портрете (768) — как телефон, а не 104 px. Конверт — на ободке по той же формуле, раскладка
+    (кнопки, цены, FAQ, радар) берёт размер кружка из замера, поэтому новых наездов нет — проверено на 18 размерах от 320×568 до
+    2560×1440."""
+    html = _html()
+    assert "--heroH: 62cqh; --bs: clamp(190px, 15.4cqw, 270px); --mwc: 41px;" in html
+    assert "@container stage (max-width:768px) { #cv { --bs: 134px; --hdr: 66px; } }" in html
+    assert "@container stage (max-width:359px) { #cv { --bs: 124px; } }" in html
+    sizes = re.findall(r"--bs: ([^;]+);", html)
+    for old in ("clamp(170px, 13.6cqw, 240px)", "104px", "120px", "112px"):
+        assert old not in sizes, ("прежний размер кружка", old, sizes)
+
+
 def test_phone_bubble_steps_aside_on_dense_slides():
     """FR-SITE173 → ред. 04.12, ночь (FR-SITE205) → ред. 05.12 (FR-SITE217; владелец: «а чет на мобиле кружок мелкий да и пофиг что
-    он заходит за элементы»). На главной кружок на телефоне на всех экранах одного размера — 120 px (самый узкий телефон — 112 px),
+    он заходит за элементы»). На главной кружок на телефоне на всех экранах одного размера — 120 px (самый узкий телефон — 112 px;
+    с 07.12 — 134 и 124 px, FR-SITE284),
     справа внизу, конверт — на его ободке; он не прячется и не ужимается — ни на плотных экранах, ни на ценах и в FAQ, даже если
     заходит на группу «заголовок + рисунок + кнопка». На лендинге ИИ-стратегии (кнопки под контентом нет) — как было: на плотных
     экранах кружок 72 px вверху справа под шапкой, сцена — ниже него; на невысоком телефоне, на ценах и в FAQ кружка нет."""
@@ -3176,8 +3192,8 @@ def test_phone_bubble_steps_aside_on_dense_slides():
     for gone in ("bubNo", "sl._cb", "mw-off", "faqMw", "html.bub-s #cv { --bs: 72px; }"):
         assert gone not in html, gone
     home = html[html.index("/* page:css:start */"):html.index("/* page:css:end */")]
-    assert "@container stage (max-width:767px) { #cv { --bs: 120px; } }" in home
-    assert "@container stage (max-width:359px) { #cv { --bs: 112px; } }" in home
+    assert "@container stage (max-width:768px) { #cv { --bs: 134px; } }" in home
+    assert "@container stage (max-width:359px) { #cv { --bs: 124px; } }" in home
     assert "bub-off" not in home and "bub-s" not in home and "bub-pf" not in home, "на главной кружок не прячется и не ужимается"
     # кружок и письмо — по одной формуле на всех экранах: письмо на ободке кружка справа внизу
     assert ("#bubble-probe { width: var(--bs); height: var(--bs); right: calc(var(--mwc) - var(--bs) * 0.098 + env(safe-area-inset-right, 0px));\n"
