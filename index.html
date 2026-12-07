@@ -4194,19 +4194,41 @@
       $$('.l', el).forEach(function (l) { sw = Math.max(sw, l.scrollWidth); });
       if (w > 0 && sw > w + 0.5) { var fs = parseFloat(getComputedStyle(el).fontSize); el.style.fontSize = Math.max(14, Math.floor(fs * w / sw * 10) / 10) + 'px'; }
     });
+    /* кегль заголовка цен мог поменяться — высота экрана цен тоже: масштаб и место по высоте (FR-SITE276) считаем заново, иначе при
+       первом показе карточка стояла на 5 px ниже, чем после первого движения ползунка (390 × 844) */
+    fitPricing();
   }
   function fitPricing() {
     var fr = $('#pricing .frame'), inn = fr && fr.firstElementChild; if (!inn) return;
-    inn.style.zoom = ''; fitPrices();
+    inn.style.zoom = ''; inn.style.marginTop = ''; fitPrices();
     /* телефон: не мельче 0,9 (владелец 02.12: «всё мелко, ничего не видно») — если и так не влезает, экран цен листается */
     var cs = getComputedStyle(fr), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), zmin = SW() < 768 ? 0.9 : 0.5;
     for (var i = 0; i < 3; i++) {
       var room = fr.clientHeight - pad, now = fr.scrollHeight - pad, z = parseFloat(inn.style.zoom) || 1;
-      if (now <= room + 0.5) return;
+      if (now <= room + 0.5) break;
       inn.style.zoom = Math.max(zmin, z * room / now * 0.995).toFixed(4);
-      if (z <= zmin) return;
+      if (z <= zmin) break;
     }
+    prMid(fr, inn);
   }
+  /* телефон (FR-SITE276; владелец 07.12 к экрану цен: «тут можно чуть ниже поставить элементы все»): заголовок и карточка цен — не
+     под самой шапкой, а по середине места между шапкой и кружком справа внизу, как группы других экранов (mobLayout): карточка во
+     всю ширину, поэтому её низ — над кружком (bubTop, с запасом 10 px). Невысокий телефон — места нет, всё стоит как было. Высота
+     карточки от числа сотрудников не меняется (строка цены — --nf), так что при перетаскивании ползунка ничего не прыгает */
+  function prMid(fr, inn) {
+    if (SW() >= 768) return;
+    var bt = bubTop($('#pricing')); if (bt == null) return;
+    /* масштаб — по самой рамке: он учитывает и масштаб холста, и сдвиг скрытого экрана (0,985 — пересчёт при смене размера окна, пока
+       открыт другой экран, иначе карточка вставала на 5 px ниже) */
+    var fb = fr.getBoundingClientRect(), k = fb.height / fr.offsetHeight || 1, b = (inn.getBoundingClientRect().bottom - fb.top) / k + fr.scrollTop,
+        sh = Math.floor(Math.max(0, bt - b) / 2), z = parseFloat(inn.style.zoom) || 1;
+    if (sh > 0) inn.style.marginTop = (sh / z).toFixed(2) + 'px';
+  }
+  /* значки и шрифты приходят позже и прибавляют карточке 4–6 px — без перерасчёта она стояла ниже середины, а после первого движения
+     ползунка вставала на место. Отступ сверху размер блока не меняет — наблюдатель сам себя не будит */
+  if (window.ResizeObserver && $('#pricing .frame > .inner')) new ResizeObserver(function () {
+    var fr = $('#pricing .frame'), inn = fr.firstElementChild; inn.style.marginTop = ''; prMid(fr, inn);
+  }).observe($('#pricing .frame > .inner'));
   if ($('#emp-n')) {
     /* цена меняется во время перетаскивания — событие input; число можно набрать: от 251 — «251+» и «По запросу» (FR-SITE214, FR-SITE265) */
     $('#emp-n').addEventListener('input', function (e) { state.emp = posToN(+e.target.value); renderCalc(); });

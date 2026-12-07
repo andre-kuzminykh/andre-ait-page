@@ -756,9 +756,42 @@ def test_price_fit_has_no_transitions_to_wait_for():
     assert "#pkgs .t-pr, #pkgs .t-pr *, #pricing .frame > .inner { transition: none !important; }" in html
     js = _calc_js()
     assert "$$('#pkgs .pr-row').forEach(function (r) { shrink(r, $('.num', r), 0.55); });" in js
-    assert "inn.style.zoom = ''; fitPrices();" in js
+    assert "inn.style.zoom = ''; inn.style.marginTop = ''; fitPrices();" in js
     assert "var f = function () { placeLang(); mobLayout(); buildPath(); fitPricing(); fitOne(); pinFaq(); };" in html
     assert "document.fonts.ready.then(fontLay);" in html
+
+
+def test_phone_pricing_sits_in_the_middle_above_the_bubble():
+    """FR-SITE276 (владелец 07.12 к экрану цен на телефоне: «тут можно чуть ниже поставить элементы все»). На телефоне заголовок и
+    карточка цен — не под самой шапкой, а по середине места между шапкой и кружком справа внизу, как группы других экранов
+    (mobLayout): низ карточки во всю ширину — над кружком (bubTop, запас 10 px). Невысокий телефон — места нет, всё как было (ужатие
+    до 0,9, FR-SITE149); мобильная версия и компьютер — без изменений. Значки и шрифт приходят позже и прибавляют карточке 4–6 px —
+    наблюдатель размера пересчитывает отступ; масштаб — по самой рамке (скрытый экран сжат до 0,985); после подгонки кеглей
+    заголовков (fitOne) — заново."""
+    html = _html()
+    fp = html[html.index("  function fitPricing() {"):]
+    fp = fp[:fp.index("\n  }\n") + 4]
+    assert "inn.style.zoom = ''; inn.style.marginTop = ''; fitPrices();" in fp
+    assert "if (now <= room + 0.5) break;" in fp and "if (z <= zmin) break;" in fp and "prMid(fr, inn);\n  }" in fp, "сначала ужатие, потом середина"
+    pm = html[html.index("  function prMid(fr, inn) {"):]
+    pm = pm[:pm.index("\n  }\n") + 4]
+    assert "if (SW() >= 768) return;" in pm and "var bt = bubTop($('#pricing')); if (bt == null) return;" in pm
+    assert "k = fb.height / fr.offsetHeight || 1" in pm and "CV().k" not in pm, "масштаб — по рамке, со сдвигом скрытого экрана"
+    assert "sh = Math.floor(Math.max(0, bt - b) / 2)" in pm, "по середине места над кружком, как mobLayout"
+    assert "if (sh > 0) inn.style.marginTop = (sh / z).toFixed(2) + 'px';" in pm, "отступ — в единицах ужатого блока"
+    assert ("new ResizeObserver(function () {\n    var fr = $('#pricing .frame'), inn = fr.firstElementChild; inn.style.marginTop = ''; "
+            "prMid(fr, inn);\n  }).observe($('#pricing .frame > .inner'));") in html
+    fo = html[html.index("  function fitOne() {"):html.index("  function fitPricing() {")]
+    assert fo.rstrip().endswith("fitPricing();\n  }"), "после кеглей заголовков — заново"
+    # телефон: блок по-прежнему без автоматического отступа (его ставит prMid), у нижнего края — место под конверт
+    assert "#pricing .frame > .inner { margin-top: 0; }" in html
+    # модель: 390 × 844 (шапка 66, рамка с 83, кружок 120 в 23 px от низа) — карточка встаёт на 31 px ниже, до кружка 32 px
+    top, h, H = 83, 545, 844
+    bt = H - 23 - 120 - 10
+    sh = max(0, bt - (top + h)) // 2
+    assert sh == 31 and (bt + 10) - (top + sh + h) >= 32
+    # 360 × 640 — места нет: блок не двигается
+    assert max(0, (640 - 23 - 120 - 10) - (79 + 491)) // 2 == 0
 
 
 def test_faq_is_one_list_of_questions():
