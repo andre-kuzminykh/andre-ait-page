@@ -679,7 +679,7 @@ def test_pricing_controls_and_cards():
               ".pb-ic a:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }"):
         assert r in html, r
     for k, v in (("pb.n", "AI Transformation"), ("pb.lock", "Secured AI model"), ("pb.s1", 'AI Maturity Assessment — <b class="fr">Free</b>'),
-                 ("pb.s2", "AI Business Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "AI Employees for"), ("pb.s5", "Support After Launch"),
+                 ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "AI Employees for"), ("pb.s5", "Support After Launch"),
                  ("s8.c.strategy", "Start AI transformation")):
         assert "'%s': '%s'" % (k, v) in html, k
     # убрано: «первый процесс — бесплатно», «Открывается и в Нейронии», тариф, разовая оплата, «закрытая модель», «программа установки»
@@ -793,7 +793,7 @@ def test_faq_is_one_list_of_questions():
     assert faq.count("<details") == 8 and "fq.q9" not in html and "'fq.g1'" not in html and "'fq.s1'" not in html
     en = re.findall(r"'fq\.(q\d)': \"([^\"]+)\"", html)
     assert [q for q, _ in en] == ["q%d" % i for i in range(1, 9)] and all(("'fa.%s': \"" % q) in html for q, _ in en)
-    assert [q for _, q in en] == ["Where do I start?", "What is AI business mapping?", "What is in the AI Playbook?", "How do I deploy AI employees?",
+    assert [q for _, q in en] == ["Where do I start?", "What is AI process mapping?", "What is in the AI Playbook?", "How do I deploy AI employees?",
                                   "What’s in support after launch?", "How much does it cost?", "Can we do it all ourselves?", "Is it secure?"]
     for q in [q for _, q in qs] + [q for _, q in en]:
         assert len(q) <= 34, q
@@ -1239,7 +1239,7 @@ def test_mapping_draws_the_as_is_map_from_the_interview():
     sec = html[html.index('<section class="slide sc-s" id="mapping"'):html.index('<section class="slide sc-s" id="playbook"')]
     # тексты: «ИИ-маппинг процессов» / «AI Process Mapping», не «Систематизация»; «Расскажите, как вы работаете»
     # надзаголовок — понятие прайса (FR-SITE237, владелец 06.12); «маппинг» — в меню и в ответе FAQ, чтобы было понятно, что это
-    assert '<p class="kicker st"><span data-i18n="mp.k">ИИ-систематизация бизнеса</span></p>' in sec and "'mp.k': 'AI business mapping'" in html
+    assert '<p class="kicker st"><span data-i18n="mp.k">ИИ-систематизация бизнеса</span></p>' in sec and "'mp.k': 'AI business process mapping'" in html
     assert "Систематизация" not in sec
     assert ('<h2 class="h2 st" data-i18n="s4.h"><span class="l"><span class="pv">Расскажите</span>, как</span><span class="l">'
             'вы <span class="go">работаете</span></span></h2>') in sec, "FR-SITE234: «вы» белым"
@@ -2154,7 +2154,10 @@ def test_scene_captions_say_what_happens():
     точки автоматизации») — каждая строка от первого лица: что на этом шаге делает Андре (по-английски — с «I …»); заголовок экрана
     строка не повторяет; в одну строку и на телефоне 360 px — подпись шириной 328 px, 12,5 px моноширинным, 0,6 em на знак.
     Ред. 06.12, ночь (FR-SITE268; владелец: «и на русском "решать задачи"», «и английскую поменяй на solve»): «Слежу, как
-    ИИ-сотрудник решает задачи» (было «делает задачи»), по-английски — «I watch the AI employee solve tasks» (было «do the tasks»)."""
+    ИИ-сотрудник решает задачи» (было «делает задачи»), по-английски — «I watch the AI employee solve tasks» (было «do the tasks»).
+    Ред. 07.12 (FR-SITE275; владелец: «"I retrain the AI on a human decision" — давай не I, а просто друг за другом не только Я, но
+    и Вы и что еще чтобы разнообразие было»): строки — по очереди от разных лиц: я, вы, мы, ИИ и сами вещи; две соседние строки не
+    начинаются с одного лица."""
     html = _html()
     js, css = _scenes()
     m = re.search(r"  var CAP = (\{.*?\});\n", js, re.S)
@@ -2171,17 +2174,26 @@ def test_scene_captions_say_what_happens():
             for term in ("AS-IS", "TO-BE", "агент", "agent", "LLM", "пайплайн", "pipeline", "workflow"):
                 assert term.lower() not in plain.lower(), ("без терминов", lang, k, term)
     assert [cap["ru"][k] for k in keys] == [
-        "Беру у вас интервью", "Из рассказа собираю карту бизнес-процесса", "Ищу точки автоматизации", "Отдаю задачи ИИ, решения — человеку",
-        "Собираю задачи в ИИ-сотрудника", "Подбираю систему под каждую задачу", "Запускаю ИИ-сотрудника в ваших системах",
-        "Слежу, как ИИ-сотрудник решает задачи", "Вижу новый случай — показатели просели", "Дообучаю ИИ на решении человека",
-        "Держу работу стабильной"]
+        "Беру у вас интервью", "Ваш рассказ становится картой процесса", "Вместе ищем точки автоматизации", "ИИ берёт задачи, люди — решения",
+        "Собираю задачи в ИИ-сотрудника", "У каждой задачи — своя система", "ИИ-сотрудник работает в ваших системах",
+        "Вы видите, как ИИ-сотрудник решает задачи", "Новый случай — показатели просели", "Человек решает — ИИ дообучается",
+        "Мы держим работу стабильной"]
     assert [cap["en"][k] for k in keys] == [
-        "I interview your team", "I turn your story into a process map", "I look for automation opportunities",
-        "I give tasks to AI, decisions to people", "I assemble the tasks into an AI employee", "I pick a system for every task",
-        "I launch the AI employee in your systems", "I watch the AI employee solve tasks", "I spot a new case — the numbers dip",
-        "I retrain the AI on a human decision", "I keep the work stable"]
-    # от первого лица (FR-SITE261): по-английски — с «I …»; в одну строку на телефоне 360 px (подпись 328 px, 12,5 px, 0,6 em на знак)
-    assert all(cap["en"][k].startswith("I ") for k in keys)
+        "I interview your team", "Your story becomes a process map", "Together we find automation opportunities",
+        "AI takes tasks, people make decisions", "I assemble the tasks into an AI employee", "Every task gets its own system",
+        "The AI employee goes live in your systems", "You watch the AI employee solve tasks", "A new case — the numbers dip",
+        "A person decides — the AI learns", "We keep the work stable"]
+    # не только «я» (FR-SITE275, ред. FR-SITE261): строки от разных лиц — я, вы, мы, ИИ и вещи; соседние — не от одного лица
+    en = [cap["en"][k] for k in keys]
+    assert sum(t.startswith("I ") for t in en) <= 2 and "I retrain" not in " ".join(en)
+    for who in ("I ", "You", "We", "Together we", "AI ", "The AI"):
+        assert any(t.startswith(who) for t in en), who
+    assert all(not (a.startswith("I ") and b.startswith("I ")) for a, b in zip(en, en[1:])), "две строки подряд с «I»"
+    ru = [cap["ru"][k] for k in keys]
+    for who in ("Вы ", "Ваш ", "Мы ", "Вместе ", "ИИ ", "Человек "):
+        assert any(t.startswith(who) for t in ru), who
+    assert "Дообучаю" not in " ".join(ru) and "Держу" not in " ".join(ru)
+    # в одну строку на телефоне 360 px (подпись 328 px, 12,5 px, 0,6 em на знак)
     for lang in ("ru", "en"):
         for k in keys:
             assert len(cap[lang][k]) * 0.6 * 12.5 <= 328, ("в одну строку и на телефоне", lang, k)
