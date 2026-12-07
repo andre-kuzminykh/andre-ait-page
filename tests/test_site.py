@@ -2114,8 +2114,8 @@ def test_scene_captions_say_what_happens():
     Ред. 06.12, ночь (3): FR-SITE261 (владелец: «"Из рассказа собираю карту бизнес-процесса" и тд что я делаю на каждом шаге», «ищу
     точки автоматизации») — каждая строка от первого лица: что на этом шаге делает Андре (по-английски — с «I …»); заголовок экрана
     строка не повторяет; в одну строку и на телефоне 360 px — подпись шириной 328 px, 12,5 px моноширинным, 0,6 em на знак.
-    Ред. 06.12, ночь (FR-SITE268; владелец: «и на русском "решать задачи"»): «Слежу, как ИИ-сотрудник решает задачи» (было «делает
-    задачи»); по-английски — как было."""
+    Ред. 06.12, ночь (FR-SITE268; владелец: «и на русском "решать задачи"», «и английскую поменяй на solve»): «Слежу, как
+    ИИ-сотрудник решает задачи» (было «делает задачи»), по-английски — «I watch the AI employee solve tasks» (было «do the tasks»)."""
     html = _html()
     js, css = _scenes()
     m = re.search(r"  var CAP = (\{.*?\});\n", js, re.S)
@@ -2139,7 +2139,7 @@ def test_scene_captions_say_what_happens():
     assert [cap["en"][k] for k in keys] == [
         "I interview your team", "I turn your story into a process map", "I look for automation opportunities",
         "I give tasks to AI, decisions to people", "I assemble the tasks into an AI employee", "I pick a system for every task",
-        "I launch the AI employee in your systems", "I watch the AI employee do the tasks", "I spot a new case — the numbers dip",
+        "I launch the AI employee in your systems", "I watch the AI employee solve tasks", "I spot a new case — the numbers dip",
         "I retrain the AI on a human decision", "I keep the work stable"]
     # от первого лица (FR-SITE261): по-английски — с «I …»; в одну строку на телефоне 360 px (подпись 328 px, 12,5 px, 0,6 em на знак)
     assert all(cap["en"][k].startswith("I ") for k in keys)
