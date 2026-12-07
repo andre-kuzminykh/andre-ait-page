@@ -2876,7 +2876,7 @@
   var CAP = {
     ru: { m0: 'Беру у вас интервью', m1: 'Из рассказа собираю карту бизнес-процесса', p0: 'Ищу точки автоматизации',
           p1: 'Отдаю задачи ИИ, решения — человеку', p2: 'Собираю задачи в ИИ-сотрудника',
-          d0: 'Подбираю систему под каждую задачу', d1: 'Запускаю ИИ-сотрудника в ваших системах', s0: 'Слежу, как ИИ-сотрудник делает задачи',
+          d0: 'Подбираю систему под каждую задачу', d1: 'Запускаю ИИ-сотрудника в ваших системах', s0: 'Слежу, как ИИ-сотрудник решает задачи',
           s1: 'Вижу новый случай — показатели просели', s2: 'Дообучаю ИИ на решении человека', s3: 'Держу работу стабильной' },
     en: { m0: 'I interview your team', m1: 'I turn your story into a process map', p0: 'I look for automation opportunities',
           p1: 'I give tasks to AI, decisions to people', p2: 'I assemble the tasks into an AI employee',
@@ -3101,9 +3101,14 @@
     });
     return r > l ? { l: Math.max(0, l), r: Math.min(W, r) } : { l: 0, r: W };
   }
+  /* не до самых краёв (FR-SITE268; владелец 06.12, ночь: «линии можно и поправее а артефакты тоже правее то есть короче расстояние…
+     чуть сократи расстояния и везде также»): схемы расходятся на долю PKF пути от середины сцены до края вкладок — связи короче, а
+     простор, о котором просил FR-SITE267, остаётся; одна доля у карточек, систем и артефактов и на всех размерах */
+  var PKF = 0.8;
+  function pkIn(e, ax) { return { l: ax - (ax - e.l) * PKF, r: ax + (e.r - ax) * PKF }; }
   function agMid(W, H) {
     var vt = SW() < 1024, R = pbxVar('--tw') / 2, lm = Math.max(8, Math.round(pbxVar('--ln') * 0.4)), rh = Math.round(pbxVar('--rh') * (vt ? 1.3 : 1)),
-        cw = Math.min(pbxVar('--nw'), Math.floor(W / 2 - R - 8 - lm)), sd = [[], []], g = { vt: vt, R: R, ax: W / 2, ay: H / 2, cw: cw, rh: rh, C: [], e: pkEdge(W) };
+        cw = Math.min(pbxVar('--nw'), Math.floor(W / 2 - R - 8 - lm)), sd = [[], []], g = { vt: vt, R: R, ax: W / 2, ay: H / 2, cw: cw, rh: rh, C: [], e: pkIn(pkEdge(W), W / 2) };
     PBX[pbxI].ru.t.forEach(function (o, q) { sd[o[1] === 'h' ? 0 : 1].push(q); });
     /* шаг столбика: на компьютере под цилиндром системы — подпись, промежуток больше */
     g.sc = Math.min(rh + (vt ? 10 : 24), (H - rh - 4) / Math.max(1, sd[0].length - 1, sd[1].length - 1));
