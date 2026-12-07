@@ -1260,25 +1260,26 @@ def test_cases_search_by_task_or_website():
     # владелец 06.12: «Опишите вашу задачу, должно быть» (FR-SITE238)
     assert html.count('placeholder="Опишите вашу задачу" data-i18n-ph="cs.ph"') == 2 and "'cs.ph': 'Describe your task'," in html
     assert "cs-hint" not in html and "cs.hint" not in html and "mysite" not in html
-    assert "function classify(text)" in html and "function stem(w)" in html
+    # ред. 07.12 (FR-SITE286): база — 1000 сценариев andre-ai-cases; подбор сферы по сайту (classify) ушёл вместе с базой Нейрония
+    assert "function classify(text)" not in html and "IND_RAW" not in html and "function stem(w)" in html
     import json
     for lang in ("ru", "en"):
         d = json.loads(_read("assets/cases/%s.json" % lang))
-        assert d["v"] == 1 and d["cases"] and d["emp"] and len(d["ind"]) == 16, lang
+        assert d["v"] == 2 and len(d["cases"]) == 1000 and len(d["segs"]) == 5 and len(d["subs"]) == 100, lang
         c = d["cases"][0]
-        assert len(c) == 11 and len(c[7]) == 3 and str(c[1]) in d["emp"], c
-        assert all(x in d["byId"] if "byId" in d else True for x in d["top"])
+        assert len(c) == 16 and c[1] in {f[0] for f in d["funcs"]} and isinstance(c[9], list), c
     mq = html[html.index("<!-- cases:mq:start -->"):html.index("<!-- cases:mq:end -->")]
     ids = re.findall(r'data-case="([^"]+)"', mq)
     assert ids and all(ids), "карточки лент открывают свой кейс"
 
 
-def test_cases_index_matches_the_neuronium_base():
-    """FR-SITE161: индекс и ленты собраны tools/build_cases.py из базы nr-page и не разошлись с ней."""
+def test_cases_index_matches_the_scenario_base():
+    """FR-SITE161, FR-SITE286: индекс, ленты и переводы собраны tools/build_cases.py из базы andre-ai-cases и не разошлись с ней
+    (ред. 07.12: прежде — база Нейрония nr-page)."""
     import subprocess
-    src = os.path.join(_ROOT, "..", "nr-page", "src", "data", "content")
+    src = os.path.join(_ROOT, "..", "andre-ai-cases", "facts", "scenarios")
     if not os.path.isdir(src):
-        _skip("нет базы кейсов nr-page рядом")
+        _skip("нет базы сценариев andre-ai-cases рядом")
     r = subprocess.run(["python3", os.path.join(_ROOT, "tools", "build_cases.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
 
@@ -1327,6 +1328,83 @@ def test_links_follow_the_language():
 
 
 # ── 01.12: правки по голосовому владельца (FR-SITE165…173) ─────────────────
+
+def _vals(s, en):
+    """Числа строки «было»/«стало» с учётом разрядов и множителей: «2 500 ₽» = «₽2,500», «350 тыс. ₽» = «₽350k», «1,5 ч» = «1.5 h»."""
+    s = s.replace("\u00a0", " ").replace("\u202f", " ")
+    s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s) if en else re.sub(r"(?<=\d) (?=\d{3}\b)", "", s).replace(",", ".")
+    mul = {"k": 1e3, "тыс": 1e3, "M": 1e6, "млн": 1e6, "B": 1e9, "млрд": 1e9}
+    return sorted(round(float(m.group(1)) * mul.get(m.group(2) or "", 1), 3)
+                  for m in re.finditer(r"(\d+(?:\.\d+)?)(?:\s*(k|M|B|тыс|млн|млрд)(?![a-zа-я]))?", s))
+
+
+def test_cases_are_1000_scenarios_in_ru_and_en():
+    """FR-SITE286. Владелец 07.12: кейсы — 1000 сценариев ИИ-трансформации из andre-ai-cases (100 видов бизнеса от соло до крупного ×
+    10 процессов) вместо базы Нейрония, «заменить и перевести на EN». В обоих языках — одни и те же 1000 кейсов. Ред. 07.12 вечер
+    (владелец: «хрень полная, это нейрослоп, надо просто иконку и тайтл и никаких фильтров и т. д., только поиск»): в списке — значок и
+    заголовок, фильтров и счётчика нет. В кейсе — было → стало, как это делают ИИ-агенты, что остаётся человеку, как было, и подпись:
+    компания — собирательный пример, цифры — оценка. Ссылок в Нейроний из кейсов нет."""
+    import json, shutil, subprocess
+    html = _html()
+    ru, en = (json.loads(_read("assets/cases/%s.json" % l)) for l in ("ru", "en"))
+    assert [c[0] for c in ru["cases"]] == [c[0] for c in en["cases"]], "одни и те же кейсы в том же порядке"
+    assert [f[0] for f in ru["funcs"]] == [f[0] for f in en["funcs"]] and [g[0] for g in ru["segs"]] == ["s", "m", "sm", "md", "lg"]
+    assert sorted(ru["subs"]) == sorted(en["subs"])
+    cyr = re.compile("[А-Яа-яЁё]")
+    segs = {}
+    for r, e in zip(ru["cases"], en["cases"]):
+        sub = r[0].split("-")[0]
+        segs[re.sub(r"\d", "", sub)] = segs.get(re.sub(r"\d", "", sub), 0) + 1
+        assert sub in ru["subs"] and r[1] == e[1] and r[14] == e[14] in ("↓", "↑"), r[0]
+        assert r[2].startswith("Как ") and e[2].startswith("How "), (r[2], e[2])
+        assert all(x for x in r[2:14] + e[2:14]) and len(r[9]) == len(e[9]) >= 2, r[0]
+        assert not cyr.search(json.dumps(e, ensure_ascii=False)), e
+        # числа «было» и «стало» переведены без потерь
+        assert _vals(r[12], False) == _vals(e[12], True) and _vals(r[13], False) == _vals(e[13], True), (r[12], e[12], r[13], e[13])
+    assert segs == {"s": 200, "m": 200, "sm": 200, "md": 200, "lg": 200}, segs
+    assert not any(cyr.search(v[0] + v[1]) for v in en["subs"].values())
+    assert [c[0].split("-")[0] for c in ru["cases"][:5]] == ["s01", "m01", "sm01", "md01", "lg01"], "без запроса — разные бизнесы вперемешку"
+    # переводы лежат в репозитории, у каждого — отпечаток русского текста (по нему --check видит устаревшие)
+    tr = sorted(os.listdir(os.path.join(_ROOT, "tools", "cases", "en")))
+    assert len(tr) == 100
+    for f in tr[:3]:
+        t = json.loads(_read("tools/cases/en/" + f))
+        assert re.fullmatch(r"[0-9a-f]{10}", t["sub"]["ru"]) and all(re.fullmatch(r"[0-9a-f]{10}", x["ru"]) for x in t["items"]), f
+    # экран: только поиск, карточка — значок и заголовок; кейс
+    cx = html[html.index('<div class="cx" id="cx"'):html.index('<article class="cx-case"')]
+    js = html[html.index("/* ---------- кейсы: своя задача"):html.index("/* ---------- меню и ссылки")]
+    for gone in ('class="cx-f"', "cx-g", "cxFilters", "data-seg", "data-fn", "cx-tag", "cx-kv", "P.found", "P.top"):
+        assert gone not in cx + js, gone
+    assert "b.innerHTML = '<i class=\"fa-solid ' + d.fnBy[c[1]][3] + '\" aria-hidden=\"true\"></i><b></b>'; b.lastChild.textContent = c[2];" in js
+    assert "$('#cx-n').textContent = '';" in js and ".cx-n:empty { display: none; }" in html, "счётчика над списком нет"
+    assert ".cx-it > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }" in html, "значок белый, без подложки"
+    assert "neuronium" not in js and not re.search(r"cx-emp\b", html) and "cx-steps" not in html
+    assert "add('p', 'cx-note', P.note + ' ' + f[2] + '.');" in js
+    assert "note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса. Функция —'," in html
+    assert "note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business. Function:'," in html
+    assert "a2.addEventListener('click', function () { cxClose(); openMsg(P.ask(c[2])); });" in js, "«Обсудить такой процесс» — письмо Андрею"
+    # поиск в node: по виду бизнеса и по задаче — на обоих языках
+    node = shutil.which("node")
+    if not node:
+        _skip("нет node — поиск кейсов не проверен")
+    fns = js[js.index("  function norm(s)"):js.index("  /* «было → стало»")]
+    probe = fns + """
+    var fs = require('fs'), out = {};
+    function find(L, q) { var d = JSON.parse(fs.readFileSync('assets/cases/' + L + '.json', 'utf8')); if (!d.byId) cxIndex(d);
+      var qs = words(q), W = weights(d, qs);
+      return d.cases.map(function (c) { return [score(c, qs, W), c[0]]; }).filter(function (x) { return x[0] > 0; })
+        .sort(function (a, b) { return b[0] - a[0]; }).slice(0, 5).map(function (x) { return x[1]; }); }
+    out.ru1 = find('ru', 'стоматология неявки'); out.ru2 = find('ru', 'кофейня'); out.en1 = find('en', 'dental no-shows'); out.en2 = find('en', 'coffee shop');
+    console.log(JSON.stringify(out));"""
+    r = subprocess.run([node, "-e", probe], capture_output=True, text=True, timeout=60, cwd=_ROOT)
+    assert r.returncode == 0, r.stderr
+    got = json.loads(r.stdout)
+    for k in ("ru1", "en1"):
+        # стоматология: кабинет (m09), медцентр (sm05), сеть клиник (md01), федеральная сеть (lg08)
+        assert got[k] and got[k][0].split("-")[0] in ("m09", "sm05", "md01", "lg08"), (k, got[k])
+    for k in ("ru2", "en2"):
+        assert got[k] and got[k][0].split("-")[0] in ("m14", "md02"), (k, got[k])  # кофейня; сеть кафе и кофеен
+
 
 def test_hero_kicker_growth_without_headcount():
     """FR-SITE285. Владелец 07.12: «Рост бизнеса без роста штата — давай на первом главном перед кнопкой выше также небольшим текстом,
@@ -3150,14 +3228,14 @@ def test_case_cards_show_results_not_problems():
     d = json.loads(_read("assets/cases/ru.json"))
     by = {c[0]: c for c in d["cases"]}
     for cid, _, n, text in cards:
-        assert text == by[cid][4], "в карточке — задача (заголовок кейса)"
+        assert text == by[cid][2], "в карточке — задача (заголовок кейса)"
         assert "'mq.%s': " % n in html, n
     assert ".mc > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }" in html, "значок белый, без подложки"
     assert "-webkit-line-clamp: 2" in html[html.index(".mc > span {"):html.index(".mc > span {") + 300], "две строки"
     assert "$$('.mc > span').forEach(function (el) {" in html, "не влезает в две строки — шрифт карточки меньше"
     assert "e.target.closest('.mc[data-case]')" in html, "нажатие открывает кейс"
     assert ".mq-row:hover .mq-track { animation-play-state: paused; }" in html
-    assert "b.children[1].textContent = c[8]; b.children[2].textContent = c[5];" in html
+    assert "b.lastChild.textContent = c[2];" in html, "FR-SITE286: в карточке — значок и заголовок «Как … на N»"
 
 def test_headline_accents_0312():
     """FR-SITE182 (владелец 03.12): «Tell me how — how белое», «AI Transformation of Your Company — Your оранж», «"AI solves" —

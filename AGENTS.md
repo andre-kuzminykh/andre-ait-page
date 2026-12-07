@@ -15,8 +15,9 @@
   `page:meta`, `page:nav`, `page:menu`, `page:deck`, `page:css`, `page:config` подменяет сборка.
 - `ai-strategy/`, `about/` (+ `ru/`) — собирает `python3 tools/build_pages.py` из `index.html` (слайды и тексты
   страниц — в самом скрипте); руками не правятся. После правки главной — пересобрать.
-- `assets/cases/{ru,en}.json` и ленты кейсов на главной — `python3 tools/build_cases.py` из базы сценариев
-  Нейрония (репозиторий nr-page рядом, `src/data/content`, схема — nr-page/docs/CONTENT-GUIDE.md).
+- `assets/cases/{ru,en}.json` и ленты кейсов на главной — `python3 tools/build_cases.py` из 1000 сценариев ИИ-трансформации
+  (репозиторий andre-ai-cases рядом, ветка `claude/gracious-ptolemy-n6q6gj`, `facts/scenarios`, схема — его `facts/SCENARIO-GUIDE.md`);
+  английский — переводы `tools/cases/en/<подсегмент>.json` с отпечатком русского текста (устарел — перевести заново и `--stamp`), FR-SITE286.
 - `tools/contact-relay/` — ретранслятор всех форм сайта в Telegram (и почту через Resend): Cloudflare Worker, развёртывание —
   его README; адрес — `RELAY`, один и тот же в `index.html`, `partners/mail.js` и `partners/partners.js` (FR-SITE283; FormSubmit
   с 07.12 не используется). Токен бота и ключ почты — только секретами воркера в Cloudflare, в репозиторий (он открыт) — никогда.
