@@ -996,12 +996,13 @@
      Без рамок вокруг сцены и подложек, без свечений и бегущего белого; анимации — transform, opacity, штрих SVG ===== */
   .sc-s .split > .vis, .pbx { min-width: 0; }
   /* --nw — ширина карточки (не больше), --cg — промежуток между колонками, --rh — высота карточки, --st — шаг рядов, --bk — поле
-     под возврат «нет», --ph — высота сцены, --tw — круг ИИ-сотрудника, --ln — от него зависит зазор карточки до кольца, --cr — место
-     над системой под конфетти; «Сопровождение» (FR-SITE228): --af — значок артефакта, --mw — полоска показателя не шире (FR-SITE248:
-     полоски короче), --dw — колонка прироста справа от числа, --mn — подпись и число в одну строку не уже (иначе подпись — строкой
-     выше), --mg — отступ показателей от круга (FR-SITE260) */
+     под возврат «нет», --ph — высота сцены, --tw — круг ИИ-сотрудника, --ln — от него зависит зазор карточки до кольца, --af — значок
+     артефакта («Установка», «Сопровождение»); «Сопровождение» (FR-SITE228): --mw — полоска показателя не шире (FR-SITE248: полоски
+     короче), --dw — колонка прироста справа от числа, --mn — подпись и число в одну строку не уже (иначе подпись — строкой выше),
+     --mg — отступ артефактов дугой от круга (FR-SITE262), --mo — отступ показателей от круга (FR-SITE272; владелец 07.12: «чуть правее
+     еще можно от круга отступить немного совсем»: было --mg, 16 px, на телефоне 12) */
   .pbx { position: relative; width: min(100%, 38rem); margin: 0 auto; --nw: 204px; --cg: 64px; --rh: 46px; --st: 76px; --bk: 18px; --ph: 220px; --tw: 136px;
-    --ln: 46px; --cr: 20px; --af: 14px; --mw: 140px; --dw: 41px; --mn: 116px; --mg: 16px; }
+    --ln: 46px; --af: 14px; --mw: 140px; --dw: 41px; --mn: 116px; --mg: 16px; --mo: 24px; }
   .pbx-stage { position: relative; height: var(--ph); }
   .pbx.swap .pbx-stage > * { opacity: 0 !important; transition: opacity 0.4s ease; }
   /* сцену пересобрали под новый размер окна (pbxRefit, FR-SITE249): итог встаёт разом, без переходов — ничего не летит. Селектор
@@ -1193,22 +1194,25 @@
   .dpx-ln path.a { stroke: #a071ff; } .dpx-ln path.h { stroke: #ff8a33; }
   .pbx-nd.dpx-tb.out { opacity: 0; transform: scale(0.96); transition: opacity 0.5s ease, transform 0.6s ease; }
   .dpx-en .pbx-en.out { opacity: 0; }
-  /* связи с системами: градиент — атрибутом stroke у каждой (свой linearGradient вдоль линии); пунктир бежит от начала линии к концу —
-     от ИИ-сотрудника к системе */
+  /* связи с системами: пунктир бежит от начала линии к концу — от системы к ИИ-сотруднику (FR-SITE270; владелец 07.12: «из систем в
+     агента направление линий»; было — от ИИ-сотрудника к системе) */
   .dpx-ln { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
   .dpx-ln path { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 3 5; opacity: 0; transition: opacity 0.3s ease; }
   .dpx-ln path.on { opacity: 1; animation: dpxFlow 0.8s linear infinite; }
   @keyframes dpxFlow { to { stroke-dashoffset: -8; } }
-  /* артефакты системы: значок её результата; .bu — конфетти, когда до системы дошла связь, .lp — по одному в цикле; куда летит — --x,
-     --y, поворот — --r (ставит dpSys) */
+  /* артефакт системы — значок её результата (FR-SITE270; владелец 07.12: «давай не прыгают артефакты в бд а по одному по линиям к
+     ассистенту проходят красивой анимацией»): выходит из цилиндра (место — у конца связи), едет по пунктиру к кольцу и тает в нём
+     (--x, --y — путь до кольца, ставит dpSys). Все системы — в одном цикле 5,6 с, каждая в свою долю: по одному, сверху вниз; на путь —
+     около секунды, сначала разгон, к кольцу — плавное торможение, у кольца значок уменьшается и гаснет. Было — конфетти над цилиндром
+     и подпрыгивания в цикле */
   .dpx-ar { position: absolute; z-index: 3; font-size: var(--af); line-height: 1; color: #b08cff; opacity: 0; transform: translate(-50%, -50%); pointer-events: none; }
   .dpx-ar.o { color: #ff9d5c; }
-  .dpx-ar.bu { animation: dpxBu 1.5s cubic-bezier(0.22,1,0.36,1) both; }
-  .dpx-ar.lp { animation: dpxLp 5.6s ease-out infinite; }
-  @keyframes dpxBu { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); } 14% { opacity: 1; } 62% { opacity: 0.9; }
-    100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)) scale(1); } }
-  @keyframes dpxLp { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); } 5% { opacity: 1; } 17% { opacity: 0.85; }
-    25%, 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)) scale(1); } }
+  .dpx-ar.fw { animation: dpxFw 5.6s linear infinite both; }
+  @keyframes dpxFw {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+    4% { opacity: 1; transform: translate(-50%, -50%) scale(1); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+    20% { opacity: 1; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.85); animation-timing-function: ease-in; }
+    24%, 100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.3); } }
   /* Сопровождение (FR-SITE228; ред. FR-SITE225, FR-SITE204, FR-SITE209). Владелец 05.12: «когда в поддержку переходит, он на том же
      месте остается… письма, задачи, календари… Оно типа начинает поступать в этого ассистента… И из-за них вот как-то там растет
      скорость, качество или падает… Тоже надо сделать относительно задач»; 06.12: «в поддержке пусть артефакты по одному летят в ии
@@ -1262,14 +1266,14 @@
   /* мобильная версия: карточки меньше, вкладки — значок над словом (пять в ряд, два ряда) */
   @container stage (max-width:1023px) {
     .pbx { width: min(100%, 34rem); --nw: 176px; --cg: 44px; --rh: 42px; --st: 64px; --bk: 16px; --ph: 196px; --tw: 120px;
-      --ln: 38px; --cr: 18px; --af: 13px; --cpm: 0.55rem; --pkm: 0.75rem; }
+      --ln: 38px; --af: 13px; --cpm: 0.55rem; --pkm: 0.75rem; }
     .pbx-pick { gap: 0.15rem 0.2rem; }
     .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.2rem; font-size: var(--pkf, 9px); letter-spacing: 0.03em; }
     .pbx-pick button > i { font-size: 13px; }
   }
   @container stage (max-width:600px) {
     .pbx { --nw: 140px; --cg: 32px; --rh: 38px; --st: 56px; --bk: 13px; --ph: 180px; --tw: 104px;
-      --ln: 26px; --cr: 14px; --af: 14px; --mw: 104px; --dw: 36px; --mn: 100px; --mg: 12px; }
+      --ln: 26px; --af: 14px; --mw: 104px; --dw: 36px; --mn: 100px; --mg: 12px; --mo: 16px; }
     .pbx-say { gap: 0.9rem; } .pbx-wave { height: 24px; gap: 3px; } .pbx-wave i { flex-basis: 2.5px; } .pbx-txt { font-size: 14px; line-height: 1.55; }
     .pbx-nd { gap: 0.42rem; padding: 0 0.5rem; border-radius: 9px; } .pbx-nd > i { width: 12px; font-size: 10.5px; } .pbx-nd .nm { font-size: 10.5px; line-height: 1.2; }
     .pbx-el { font-size: 9px; letter-spacing: 0.03em; }
@@ -1287,7 +1291,7 @@
   @container stage (max-width:380px) { .pbx { --tw: 96px; } .spx-r .k { font-size: 9px; } .spx-r .v { font-size: 13px; } }
   /* невысокий телефон: сцена ниже — заголовок, сцена и кнопка внизу влезают без прокрутки */
   @container stage (max-width:1023px) and (max-height:760px) { .pbx { --ph: 172px; --st: 52px; --rh: 36px; } .pbx-pick button { height: 40px; } }
-  @container stage (max-width:1023px) and (max-height:680px) { .pbx { --ph: 160px; --st: 46px; --rh: 34px; --tw: 92px; --cr: 12px; } .pbx-pick button { height: 36px; gap: 0.22rem; }
+  @container stage (max-width:1023px) and (max-height:680px) { .pbx { --ph: 160px; --st: 46px; --rh: 34px; --tw: 92px; } .pbx-pick button { height: 36px; gap: 0.22rem; }
     .pbx-ag > i { font-size: 15px; } .spx-r { row-gap: 0.3rem; } }
   /* невысокий телефон (FR-SITE242, ред. FR-SITE259): вкладки над сценой и подпись под ней — плотнее */
   @container stage (max-width:1023px) and (max-height:760px) { .pbx { --cpm: 0.4rem; --pkm: 0.55rem; } }
@@ -1626,11 +1630,11 @@
             <input class="emp-in" id="emp-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" value="5" autocomplete="off" aria-label="Employees, as a number" data-i18n-aria="empn">
           </div>
           <ul class="pb-inc">
-            <li><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span data-i18n="pb.s1">AI maturity assessment — <b class="fr">free</b></span></li>
-            <li><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="pb.s2">AI business systematization</span></li>
+            <li><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span data-i18n="pb.s1">AI Maturity Assessment — <b class="fr">Free</b></span></li>
+            <li><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="pb.s2">AI Business Mapping</span></li>
             <li><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-i18n="pb.s3">AI Transformation Playbook</span></li>
-            <li class="pb-fl"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span><span data-i18n="pb.s4">Files to deploy AI employees</span> <span class="pb-ic" role="group" aria-label="Works with" data-i18n-aria="cw"><a class="pi-cl" href="https://claude.ai/" target="_blank" rel="noopener" title="Claude" aria-label="Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a><a class="pi-cx" href="https://openai.com/codex/" target="_blank" rel="noopener" title="Codex" aria-label="Codex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></a><a class="pi-n8" href="https://n8n.io/" target="_blank" rel="noopener" title="n8n" aria-label="n8n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg></a><a id="ad-os" class="pi-nr" href="https://neuronium.ai/" data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" target="_blank" rel="noopener" title="Нейроний" aria-label="Neuronium" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><text x="12" y="16.9" text-anchor="middle" fill="#0a0a0e" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="800" textLength="16" lengthAdjust="spacingAndGlyphs">Nr</text></svg></a></span></span></li>
-            <li><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span data-i18n="pb.s5">Support after launch</span></li>
+            <li class="pb-fl"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span><span data-i18n="pb.s4">AI Employees for</span> <span class="pb-ic" role="group" aria-label="Works with" data-i18n-aria="cw"><a class="pi-cl" href="https://claude.ai/" target="_blank" rel="noopener" title="Claude" aria-label="Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a><a class="pi-cx" href="https://openai.com/codex/" target="_blank" rel="noopener" title="Codex" aria-label="Codex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></a><a class="pi-n8" href="https://n8n.io/" target="_blank" rel="noopener" title="n8n" aria-label="n8n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg></a><a id="ad-os" class="pi-nr" href="https://neuronium.ai/" data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" target="_blank" rel="noopener" title="Нейроний" aria-label="Neuronium" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><text x="12" y="16.9" text-anchor="middle" fill="#0a0a0e" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="800" textLength="16" lengthAdjust="spacingAndGlyphs">Nr</text></svg></a></span></span></li>
+            <li><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span data-i18n="pb.s5">Support After Launch</span></li>
           </ul>
           <a class="t-go" id="pb-go" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-pick="strategy"><span data-i18n="s8.c.strategy">Start AI transformation</span><i class="fa-solid fa-arrow-right"></i></a>
         </article>
@@ -1843,7 +1847,7 @@
     'rc3': 'Decisions rely on data and AI', 'rc4': 'Processes are built around AI',
     's3.k': 'AI maturity assessment', 's3.h': '<span class="l">Answer <span class="pv">35 questions</span></span><span class="l">and see <span class="go">where to start</span></span>',
     's4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">you work</span></span>', 's4.cta': 'Get your AI Playbook',
-    'mp.k': 'AI business systematization',
+    'mp.k': 'AI business mapping',
     'pl.k': 'AI Transformation Playbook', 'pl.h': '<span class="l">What <span class="pv">AI</span> does,</span><span class="l">what <span class="go">humans</span> decide</span>',
     'dp.k': 'AI employee deployment', 'dp.h': '<span class="l">Connect <span class="pv nw">AI Employees</span></span><span class="l">to <span class="go">your systems</span></span>',
     'su.k': 'Support after launch', 'su.h': '<span class="l"><span class="pv">AI Employees</span> learn</span><span class="l">from <span class="go">your data</span></span>',
@@ -1853,17 +1857,17 @@
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
     's8.k': 'Pricing', 's8.h': '<span class="l"><span class="pv nw">AI Transformation</span></span><span class="l">in <span class="go">one subscription</span></span>', 's8.step1': 'Employees',
     's8.c.strategy': 'Start AI transformation',
-    'pb.n': 'AI Transformation', 'pb.lock': 'Secured AI model', 'pb.s1': 'AI maturity assessment — <b class="fr">free</b>', 'pb.s2': 'AI business systematization',
-    'pb.s3': 'AI Transformation Playbook', 'pb.s4': 'Files to deploy AI employees',
-    'pb.s5': 'Support after launch',
+    'pb.n': 'AI Transformation', 'pb.lock': 'Secured AI model', 'pb.s1': 'AI Maturity Assessment — <b class="fr">Free</b>', 'pb.s2': 'AI Business Mapping',
+    'pb.s3': 'AI Transformation Playbook', 'pb.s4': 'AI Employees for',
+    'pb.s5': 'Support After Launch',
     's9.h': '<span class="l">From <span class="go">AI assessment</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
     'fq.q1': "Where do I start?", 'fa.q1': "With the free AI maturity assessment: 35 questions, about 30 minutes. You see your company’s AI maturity level and the first steps.",
-    'fq.q2': "What is AI systematization?", 'fa.q2': "An as-is (AS-IS) map of your processes. This is mapping: you and your colleagues describe out loud how you work, I ask follow-up questions and break the work down into operations — who does them and in which systems.",
+    'fq.q2': "What is AI business mapping?", 'fa.q2': "An as-is (AS-IS) map of your processes: you and your colleagues describe out loud how you work, I ask follow-up questions and break the work down into operations — who does them and in which systems.",
     'fq.q3': "What is in the AI Playbook?", 'fa.q3': "The AI Transformation Playbook is a step-by-step plan: which tasks AI employees take over, which decisions stay with a human (the to-be process, TO-BE) and which AI employees to add.",
     'fq.q4': "How do I deploy AI employees?", 'fa.q4': "With the files to deploy AI employees from the playbook — they work with Claude, Codex, n8n and Neuronium. AI employees connect to the systems you already use. Need help? My colleagues will connect them.",
     'fq.q5': "What’s in support after launch?", 'fa.q5': "I help your team settle in and show how to train AI employees on your data, so they work faster, better and cheaper.",
     'fq.q6': "How much does it cost?", 'fa.q6': "The AI maturity assessment is free. AI transformation is a monthly subscription priced by headcount: from $19 for one employee to $1,990 for 250; 251 and more — on request. AI skills: 10 per employee at the plan's upper limit — 2,500 for $1,990.",
-    'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, systematize the business, build the AI Transformation Playbook and deploy AI employees. I lead the whole way — from the first interviews to support after launch.",
+    'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, map your processes, build the AI Transformation Playbook and deploy AI employees. I lead the whole way — from the first interviews to support after launch.",
     'fq.q8': "Is it secure?", 'fa.q8': "Yes. Your AI transformation runs on a secured AI model: company data doesn’t go to public models and stays yours. AI employees get access only to the systems they need and follow the rules you approve.",
     's10.l1': 'Scale <span class="go">your business</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.cta': 'Start <span class="pv">AI transformation</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
@@ -3114,7 +3118,7 @@
      (dw, dh), системы P */
   function dpGeo(W, H) {
     var g = agGeo(W, H), dh = Math.round(g.rh * (g.vt ? 0.72 : 0.8)), dw = Math.round(dh * 0.84);
-    g.dw = dw; g.dh = dh; g.cr = pbxVar('--cr'); g.af = pbxVar('--af');
+    g.dw = dw; g.dh = dh;
     /* столбик систем — у края вкладок (FR-SITE267; владелец 06.12: «не надо так линии… прям ужимать, дай простор… до границ меню»):
        внешний край самой широкой на своей стороне (цилиндр или подпись под ним) — у края, пунктир от кольца — длиннее. Ширину подписи
        меряем пробой в сцене (подпись может встать в две строки — max-width); места мало — система на месте карточки, как было */
@@ -3132,37 +3136,30 @@
   /* системы процесса и связи к ним (FR-SITE224; владелец 05.12: «значки баз данных с иконкой нужной и подписью, линии пунктирные и
      анимированные»; ред. FR-SITE240: «там, где человек… свои системы могут быть»): у каждой задачи — своя система (pbxSys); цилиндр,
      значок системы, подпись; связь — пунктир от кольца к краю цилиндра по линии к его центру, цветом того, кто делает задачу (ИИ —
-     фиолетовым, человек — оранжевым, как энергия навыка в «Плейбуке»); концы — в data-l (дорастает в dpGrow). Артефакты системы (её
-     значок результата, y[3]): три — конфетти, когда до неё дошла связь (.dpx-b), два — по одному в цикле (.dpx-l, сдвиг в цикле —
-     data-o); от верха цилиндра — вверх, в сторону от ИИ-сотрудника (sg); у верхней системы в невысокой сцене — ниже (up, до нуля:
-     тогда только вбок), не за верх сцены — значком целиком, с поворотом (g.af · 0,65; FR-SITE259: над сценой — вкладки, раньше значок
-     заходил за верх на 7–8 px); места нет и у самого цилиндра — начало чуть ниже (oy). on — итог: системы в работе, пунктир бежит, артефакты — в
-     цикле (по общим часам, pbxDl) */
+     фиолетовым, человек — оранжевым, как энергия навыка в «Плейбуке»); концы — в data-l, от системы к кольцу (FR-SITE270: туда и
+     дорастает в dpGrow, и бежит). Артефакт системы (её
+     значок результата, y[3]; FR-SITE270) — один: от конца связи у цилиндра по пунктиру к кольцу (.dpx-f, --x/--y), своя доля цикла —
+     data-o (по одному, сверху вниз). on — итог: системы в работе, пунктир бежит, артефакты — в цикле (по общим часам, dpFlow) */
   function dpSys(d, g, W, H, on) {
-    var lg = state.lang === 'en' ? 2 : 1, T = d.ru.t, ln = '', h = '', ar = '', dw = g.dw, dh = g.dh, cr = g.cr;
-    pbxSys(d).forEach(function (y, q) {
-      var p = g.P[q], c = T[q][1] === 'h' ? 'h' : 'a', sg = g.C[q].sd < 0 ? -1 : 1, vx = p.x - g.ax, vy = p.y - g.ay,
+    var lg = state.lang === 'en' ? 2 : 1, T = d.ru.t, ln = '', h = '', ar = '', dw = g.dw, dh = g.dh, Y = pbxSys(d), n = Y.length;
+    Y.forEach(function (y, q) {
+      var p = g.P[q], c = T[q][1] === 'h' ? 'h' : 'a', vx = p.x - g.ax, vy = p.y - g.ay,
           t2 = Math.min(dw / 2 / Math.max(Math.abs(vx), 0.01), dh / 2 / Math.max(Math.abs(vy), 0.01)),
           a = dpEdge(g, p.x, p.y, 5), l = Math.sqrt(vx * vx + vy * vy) || 1, b = [p.x - vx * t2 - vx / l * 5, p.y - vy * t2 - vy / l * 5],
-          oy = Math.max(p.y - dh * 0.3, g.af * 0.65), ox = 'left:' + fx(p.x + sg * dw * 0.1) + 'px;top:' + fx(oy) + 'px;', ic = faI(y[3]), o = c === 'h' ? ' o' : '',
-          up = Math.max(0, Math.min(1, (oy - g.af * 0.65) / (1.3 * cr)));
-      ln += '<path class="' + c + (on ? ' on" style="animation-delay:' + pbxDl(800) + 'ms"' : '"') + ' data-l="' + [a[0], a[1], b[0], b[1]].map(fx).join(' ') +
-            '" d="M' + fx(a[0]) + ' ' + fx(a[1]) + ' L' + fx(b[0]) + ' ' + fx(b[1]) + '"/>';
+          ic = faI(y[3]), o = c === 'h' ? ' o' : '', t = Math.round(q * 5600 / n);
+      ln += '<path class="' + c + (on ? ' on" style="animation-delay:' + pbxDl(800) + 'ms"' : '"') + ' data-l="' + [b[0], b[1], a[0], a[1]].map(fx).join(' ') +
+            '" d="M' + fx(b[0]) + ' ' + fx(b[1]) + ' L' + fx(a[0]) + ' ' + fx(a[1]) + '"/>';
       h += '<div class="dpx-sy ' + c + (on ? ' on ok' : '') + '" style="left:' + fx(p.x - dw / 2) + 'px;top:' + fx(p.y - dh / 2) + 'px;--dw:' + dw + 'px;--dh:' + dh + 'px">' + DB_SVG +
            '<i class="' + faI(y[0]) + '"></i><span class="nm">' + pbxEsc(y[lg]) + '</span></div>';
-      [[-0.25, -1.05, -16], [0.5, -1.3, 10], [1.15, -0.9, 22]].forEach(function (c, j) {
-        ar += '<i class="dpx-ar dpx-b ' + ic + o + '" data-q="' + q + '" style="' + ox + '--x:' + fx(sg * c[0] * cr) + 'px;--y:' + fx(c[1] * cr * up) + 'px;--r:' + sg * c[2] + 'deg;animation-delay:' + j * 90 + 'ms"></i>';
-      });
-      [[0.3, -1, 12], [1, -0.75, -10]].forEach(function (c, j) {
-        var t = (q * 1300 + j * 2800) % 5600;
-        ar += '<i class="dpx-ar dpx-l ' + ic + o + (on ? ' lp' : '') + '" data-q="' + q + '" data-o="' + t + '" style="' + ox + '--x:' + fx(sg * c[0] * cr) + 'px;--y:' + fx(c[1] * cr * up) +
-              'px;--r:' + sg * c[2] + 'deg' + (on ? ';animation-delay:' + pbxDl(5600, t) + 'ms' : '') + '"></i>';
-      });
+      ar += '<i class="dpx-ar dpx-f ' + ic + o + (on ? ' fw' : '') + '" data-q="' + q + '" data-o="' + t + '" style="left:' + fx(b[0]) + 'px;top:' + fx(b[1]) + 'px;--x:' +
+            fx(a[0] - b[0]) + 'px;--y:' + fx(a[1] - b[1]) + 'px' + (on ? ';animation-delay:' + dpDl(t) + 'ms' : '') + '"></i>';
     });
     return '<svg class="dpx-ln" viewBox="0 0 ' + fx(W) + ' ' + fx(H) + '" aria-hidden="true" focusable="false">' + ln + '</svg>' + h + ar;
   }
-  /* артефакт системы — в цикл */
-  function dpLoop(a) { a.classList.add('lp'); pbxPh(a, 5600, +a.getAttribute('data-o')); }
+  /* артефакт системы — в цикл (FR-SITE270): по общим часам (FR-SITE222), но задержка всегда вперёд — до своей доли цикла; иначе
+     артефакт, пущенный посреди своей доли, возник бы сразу на середине пунктира */
+  function dpDl(t) { var d = pbxDl(5600, t); return d < 0 ? d + 5600 : d; }
+  function dpFlow(a) { a.style.animationDelay = dpDl(+a.getAttribute('data-o')) + 'ms'; a.classList.add('fw'); }
   /* Установка (FR-SITE224, ред. FR-SITE227; ред. FR-SITE203, FR-SITE208, FR-SITE218): ИИ-сотрудник — на том же месте, что в «Плейбуке»
      (agGeo), кольцо фиолетово-оранжевое, внутри прозрачно; справа дугой — рабочие системы процесса, серые цилиндры со значком и
      подписью. k — сцена продолжает «Плейбук» (FR-SITE207): сначала на ней его итог — тот же ИИ-сотрудник, навыки столбиком справа и
@@ -3205,16 +3202,15 @@
     p.setAttribute('d', d(0.02)); p.classList.add('on'); pbxPh(p, 800);
     pbxTween(0.02, 1, dur, function (k) { p.setAttribute('d', d(k)); });
   }
-  /* ИИ-сотрудник прокладывает путь к системам по очереди сверху вниз (владелец: «путь от ассистента к системам линия. Туда анимация
-     двигается»): пунктир дорос — система «в работе» (фиолетово-оранжевая, мягко «вдыхает»), из неё конфетти её артефактов, потом —
-     по одному в цикле */
+  /* системы подключаются к ИИ-сотруднику по очереди сверху вниз (FR-SITE270; владелец 07.12: «из систем в агента направление линий»,
+     «по одному по линиям к ассистенту проходят»; было — путь от ассистента к системам): система «в работе» (фиолетово-оранжевая, мягко
+     «вдыхает»), от неё к кольцу дорастает пунктир, дорос — по нему в цикле поехал её артефакт */
   function dpS1() {
     pbxCap('d1');
     var tr = pqa('.dpx-ln path'), sy = pqa('.dpx-sy'), t = 0;
     sy.forEach(function (y, q) {
-      pbxLater(function () { dpGrow(tr[q], 560); }, t);
-      pbxLater(function () { y.classList.add('ok'); pbxPulse(y); pqa('.dpx-b[data-q="' + q + '"]').forEach(function (a) { a.classList.add('bu'); }); }, t + 560);
-      pbxLater(function () { pqa('.dpx-l[data-q="' + q + '"]').forEach(dpLoop); }, t + 1900);
+      pbxLater(function () { y.classList.add('ok'); pbxPulse(y); dpGrow(tr[q], 560); }, t);
+      pbxLater(function () { pqa('.dpx-f[data-q="' + q + '"]').forEach(dpFlow); }, t + 560);
       t += 480;
     });
     return t + 1600;
@@ -3224,7 +3220,7 @@
     pq('.dpx-ag').classList.add('on'); pq('.dpx-ag').classList.add('hg');
     pqa('.dpx-sy').forEach(function (e) { e.classList.add('on'); e.classList.add('ok'); });
     pqa('.dpx-ln path').forEach(function (p) { p.classList.add('on'); pbxPh(p, 800); });
-    pqa('.dpx-l').forEach(dpLoop);
+    pqa('.dpx-f').forEach(dpFlow);
   }
   /* Сопровождение (FR-SITE228; ред. FR-SITE225, FR-SITE204, FR-SITE209): ИИ-сотрудник — на том же месте, что в «Плейбуке» и
      «Установке»; справа — три показателя: скорость, качество, стоимость, без пунктиров (владелец 06.12: «в поддержке пусть артефакты по
@@ -3251,12 +3247,12 @@
     return (k === 2 ? (up ? '−' : '+') : (up ? '+' : '−')) + n;
   }
   /* места «Сопровождения»: ИИ-сотрудник и места систем — как в «Установке» (dpGeo); задачи прилетают слева — с дуги у круга (spNear,
-     FR-SITE262); показатели — справа от круга с отступом --mg, по высоте круга — от его верха до низа (FR-SITE260). Полоска не шире --mw
+     FR-SITE262); показатели — справа от круга с отступом --mo (FR-SITE272; было --mg), по высоте круга — от его верха до низа (FR-SITE260). Полоска не шире --mw
      (FR-SITE248; владелец 06.12: «полоски скорости, качества и т. д. можно покороче сделать»), справа от числа — колонка прироста
      --dw; места на подпись и число в одну строку меньше --mn — компактно (g.mc): подпись строкой выше */
   function spGeo(W, H) {
     var g = dpGeo(W, H), dw = pbxVar('--dw');
-    g.mg = pbxVar('--mg'); g.mx = Math.round(g.ax + g.R + g.mg);
+    g.mg = pbxVar('--mg'); g.mx = Math.round(g.ax + g.R + pbxVar('--mo'));
     g.mw = Math.max(0, Math.min(pbxVar('--mw') + dw, Math.floor(W - g.mx - 1))); g.mc = g.mw - dw < pbxVar('--mn');
     return g;
   }
