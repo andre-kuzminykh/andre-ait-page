@@ -5,7 +5,7 @@
    и встаёт на его место; под заголовком больше нет строки про то, где отвечу. */
 (function () {
   'use strict';
-  var RELAY = '';  /* тот же адрес, что RELAY главной (FR-SITE283); window.AIT_RELAY — стенд и тесты */
+  var RELAY = 'https://contact-relay.purple-leaf-2f6b.workers.dev';  /* тот же адрес, что RELAY главной (FR-SITE283); window.AIT_RELAY — стенд и тесты */
   function relayUrl() { var w = window.AIT_RELAY; return (typeof w === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(w) ? w : RELAY).replace(/\/+$/, ''); }
   var T = {
     ru: { l: 'Написать', t: 'Написать Андрею', c: 'Telegram или email', cph: '@username или you@company.com',

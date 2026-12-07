@@ -311,7 +311,7 @@
   var RATE_MIN = 50, RATE_MAX = 300, RATE_STEP = 10;     // FR-SITE126: фильтр ставки $50–300 (на краю 300 — «и выше»)
   var PRIOR_RATING = 4.0, PRIOR_WEIGHT = 5;              // FR-SITE122: байесовская поправка рейтинга на число отзывов
   var CERT_ID = 'andre-ai-certified';
-  var RELAY = '';  // FR-SITE283: тот же ретранслятор, что у форм главной (адрес — как RELAY в index.html); window.AIT_RELAY — стенд и тесты
+  var RELAY = 'https://contact-relay.purple-leaf-2f6b.workers.dev';  // FR-SITE283: тот же ретранслятор, что у форм главной (адрес — как RELAY в index.html); window.AIT_RELAY — стенд и тесты
   var SORTS_LIST = ['best', 'rate_up', 'rate_down', 'projects'];
   /* FR-SITE143…145: каталог и заявки — у продукта Andre AI (договорённость 26.11, §2–§3): публичный список активных партнёров, заявка партнёру,
      заявка в партнёры; CORS продукт открывает для andre.technology и partners.andre.technology. Адрес продукта можно подменить строкой

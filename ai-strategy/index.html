@@ -4265,7 +4265,7 @@
      почту; токен бота хранится в Cloudflare, на сайт его класть нельзя. Адрес — RELAY, тот же — в partners/mail.js и partners.js;
      window.AIT_RELAY — стенд и тесты. Пусто или ретранслятор не принял — не ушло: форма честно говорит «Не отправилось» и даёт письмо
      (FR-SITE282), сообщение ждёт в очереди */
-  var RELAY = '';
+  var RELAY = 'https://contact-relay.purple-leaf-2f6b.workers.dev';
   var ov = $('#lead'), lf = $('#lead-form'), le = $('#lead-email'), ln = $('#lead-name'), lerr = $('#lead-err'), lbtn = $('#lead-btn');
   function relayUrl() { var w = window.AIT_RELAY; return (typeof w === 'string' && /^https?:\/\/[^\s"'<>]+$/.test(w) ? w : RELAY).replace(/\/+$/, ''); }
   function send(payload) { var u = relayUrl(); if (!u || !window.fetch) return Promise.reject(new Error('no relay'));

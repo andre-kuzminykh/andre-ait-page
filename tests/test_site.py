@@ -465,7 +465,7 @@ def test_failed_send_is_honest_and_offers_email():
     assert "var mf = $('.m-fail', ov); if (mf) mf.hidden = true;" in pj
     assert '"fail.h": "Not sent"' in pj and '"fail.h": "Не отправилось"' in pj
     # поведение send() на ответах ретранслятора: 200 + ok: true — ушло; 502 (ни Telegram, ни почта не взяли), 200 + ok: false, нет
-    # адреса — не ушло; 200 без JSON — ушло (код важнее); адрес — window.AIT_RELAY (стенд), иначе RELAY
+    # адреса — не ушло; 200 без JSON — ушло (код важнее); адрес — window.AIT_RELAY (стенд), иначе RELAY (последний случай — RELAY пуст)
     node = shutil.which("node")
     if not node:
         _skip("нет node — поведение send() не проверено")
@@ -477,17 +477,19 @@ def test_failed_send_is_honest_and_offers_email():
           "         ['https://relay.test/', { ok: false, status: 502, json: J({ ok: false }) }, false],\n"
           "         ['https://relay.test', { ok: true, json: J({ ok: false }) }, false],\n"
           "         ['https://relay.test', { ok: true, json: function () { return Promise.reject(new Error('html')); } }, true],\n"
-          "         ['', { ok: true, json: J({ ok: true }) }, false],\n"
-          "         ['javascript:alert(1)', { ok: true, json: J({ ok: true }) }, RELAY !== '']], out = [];\n"
-          "R.reduce(function (p, c) { return p.then(function () { window.AIT_RELAY = c[0];\n"
+          "         ['', { ok: true, json: J({ ok: true }) }, RELAY !== ''],\n"
+          "         ['javascript:alert(1)', { ok: true, json: J({ ok: true }) }, RELAY !== ''],\n"
+          "         ['', { ok: true, json: J({ ok: true }) }, false, '']], out = [], MAIN = RELAY;\n"
+          "R.reduce(function (p, c) { return p.then(function () { window.AIT_RELAY = c[0]; if (c.length > 3) RELAY = c[3];\n"
           "  globalThis.fetch = function (u) { calls.push(u); return Promise.resolve(c[1]); };\n"
           "  return send({}).then(function () { return true; }, function () { return false; }).then(function (v) { out.push(v === c[2]); }); }); },\n"
-          "  Promise.resolve()).then(function () { console.log(JSON.stringify({ out: out, calls: calls })); });\n")
+          "  Promise.resolve()).then(function () { console.log(JSON.stringify({ out: out, calls: calls, main: MAIN })); });\n")
     r = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=30)
     assert r.returncode == 0, r.stderr
     res = json.loads(r.stdout)
-    assert res["out"] == [True] * 6, res
+    assert res["out"] == [True] * 7, res
     assert res["calls"][:4] == ["https://relay.test/message"] * 4, "адрес — без двойной косой черты"
+    assert res["calls"][4:] == [res["main"] + "/message"] * 2, ("нет адреса стенда — RELAY; RELAY пуст — запроса нет", res["calls"])
 
 
 def test_all_forms_go_to_the_telegram_relay():
@@ -504,7 +506,8 @@ def test_all_forms_go_to_the_telegram_relay():
     import subprocess
     html = _html()
     relay = re.search(r"var RELAY = '([^']*)';", html).group(1)
-    assert relay == "" or re.fullmatch(r"https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev", relay), relay
+    # развёрнут 07.12: живая проверка — Telegram принял (почта — когда будет ключ Resend); пустой адрес снова отключил бы все формы
+    assert re.fullmatch(r"https://[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev", relay), relay
     files = ["index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html", "about/index.html", "about/ru/index.html",
              "partners/mail.js", "partners/partners.js", "partners/index.html"]
     for rel in files:
