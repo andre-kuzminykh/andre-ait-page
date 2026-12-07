@@ -918,31 +918,19 @@
   .cx-q input::-webkit-search-cancel-button { display: none; }
   .cx-x { width: 44px; height: 44px; flex: 0 0 auto; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; font-size: 16px; }
   .cx-x:hover { background: rgba(255,255,255,0.16); }
-  .cx-f { display: flex; gap: 0.4rem; margin-top: 0.8rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-  .cx-f::-webkit-scrollbar { display: none; }
-  .cx-f button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.45rem; height: 34px; padding: 0 0.85rem; border-radius: 999px; border: 1px solid var(--line2); background: none;
-    color: var(--tx3); cursor: pointer; font: 600 11px var(--fm); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; transition: color 0.2s, border-color 0.2s, background 0.2s; }
-  .cx-f button:hover { color: #fff; }
-  .cx-f button[aria-pressed="true"] { color: #fff; border-color: rgba(160,113,255,0.7); background: rgba(136,84,243,0.16); }
-  .cx-g { margin-top: 0.4rem; }
-  /* на компьютере ряд мышью не прокрутить — фильтры переносятся (13 функций не влезают в строку; FR-SITE286) */
-  @container stage (min-width:1024px) { .cx-f { flex-wrap: wrap; overflow: visible; } }
+  .cx-n:empty { display: none; }
   .cx-n { margin: 0.4rem 0 0.9rem; font-size: 12px; letter-spacing: 0.08em; color: var(--tx3); }
   .cx-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
   @container stage (max-width:700px) { .cx-list { grid-template-columns: minmax(0, 1fr); } .cx-q { height: 52px; } .cx-q input { font-size: 16px; } }
-  .cx-it { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem 1.1rem; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.012));
+  /* карточка — значок и заголовок, ничего больше (владелец 07.12: «просто иконку и тайтл и никаких фильтров, только поиск») */
+  .cx-it { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.1rem; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.012));
     text-align: left; color: inherit; cursor: pointer; font: inherit; transition: border-color 0.2s, transform 0.2s; }
+  .cx-it > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }
   .cx-it:hover { border-color: rgba(160,113,255,0.6); transform: translateY(-1px); }
   .cx-it b { font-size: 15px; line-height: 1.35; color: #fff; }
-  .cx-it span { font-size: 12.5px; line-height: 1.5; color: var(--tx3); }
-  .cx-tag { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 10.5px !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--p2) !important; }
-  .cx-tag i { display: inline-grid; place-items: center; width: 1.6rem; height: 1.25rem; border-radius: 5px; background: rgba(136,84,243,0.18); color: #e2d6ff; font-size: 10px; }
   /* было → стало (FR-SITE286): было — зачёркнуто, стало — оранжевым */
-  .cx-it .cx-kv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.45rem; }
-  .cx-kv small { flex: 1 0 100%; font-size: 11.5px; }
-  .cx-kv s, .cx-vv s { color: var(--tx3); text-decoration-color: rgba(148,163,184,0.6); }
-  .cx-kv i, .cx-vv i { font-size: 0.75em; color: var(--tx3); }
-  .cx-kv em { font-style: normal; font-weight: 700; color: var(--o2); }
+  .cx-vv s { color: var(--tx3); text-decoration-color: rgba(148,163,184,0.6); }
+  .cx-vv i { font-size: 0.75em; color: var(--tx3); }
   .cx-empty { padding: 2rem 0; text-align: center; color: var(--tx3); font-size: 14px; }
   .cx-more { grid-column: 1 / -1; justify-self: center; margin-top: 0.4rem; height: 40px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--line2); background: none; color: #fff; cursor: pointer; font: 600 11px var(--fm); letter-spacing: 0.12em; text-transform: uppercase; }
   .cx-case { max-width: 46rem; }
@@ -1581,7 +1569,7 @@
   <div class="ask-b"><a class="btn btn-s" id="ask-first" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"></a><a class="ask-skip" id="ask-skip" href="https://strategy.andre.technology/?lang=ru"></a></div>
 </div>
 
-<!-- Кейсы во весь экран (FR-SITE161, FR-SITE286): поиск своей задачи, фильтры — размер бизнеса и функция; кейс — было → стало и как это делают ИИ-агенты (данные — /assets/cases/<язык>.json) -->
+<!-- Кейсы во весь экран (FR-SITE161, FR-SITE286): поиск своей задачи, карточка — значок и заголовок; кейс — было → стало и как это делают ИИ-агенты (данные — /assets/cases/<язык>.json) -->
 <div class="cx" id="cx" hidden role="dialog" aria-modal="true" aria-label="Кейсы" data-i18n-aria="cases">
   <div class="cx-in">
     <div class="cx-top">
@@ -1590,9 +1578,6 @@
         <input id="cx-in" type="search" autocomplete="off" enterkeyhint="search" placeholder="Опишите вашу задачу" data-i18n-ph="cs.ph" aria-label="Поиск кейсов" data-i18n-aria="csearch">
         <button type="button" class="cx-x" id="cx-x" aria-label="Закрыть" data-i18n-aria="close"><i class="fa-solid fa-xmark"></i></button>
       </form>
-      <!-- фильтры (FR-SITE286): размер бизнеса и функция компании -->
-      <div class="cx-f" id="cx-f" role="group" aria-label="Размер бизнеса" data-i18n-aria="sizes"></div>
-      <div class="cx-f cx-g" id="cx-g" role="group" aria-label="Функции" data-i18n-aria="funcs"></div>
     </div>
     <p class="cx-n" id="cx-n" aria-live="polite"></p>
     <div class="cx-list" id="cx-list"></div>
@@ -1714,9 +1699,7 @@
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
           ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'],
                  map: ['Сначала бесплатная ИИ-диагностика?', 'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью'] },
-          cs: { all: 'Любой размер', allf: 'Все функции', found: function (n) { return n + ' ' + plural(n, ['кейс', 'кейса', 'кейсов']); },
-                top: function (n) { return n + ' ' + plural(n, ['сценарий', 'сценария', 'сценариев']) + ' ИИ-трансформации — от соло до крупного бизнеса'; },
-                none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', more: 'Показать ещё', back: 'Все кейсы',
+          cs: { none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', more: 'Показать ещё', back: 'Все кейсы',
                 how: 'Как это делают ИИ-агенты', hum: 'Что остаётся человеку', was: 'Как было', sys: 'Системы',
                 note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса. Функция —',
                 cta: 'Начать с бесплатной диагностики', talk: 'Обсудить такой процесс',
@@ -1729,9 +1712,7 @@
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
           ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'],
                  map: ['Start with the free AI assessment?', 'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview'] },
-          cs: { all: 'Any size', allf: 'All functions', found: function (n) { return n + (n === 1 ? ' case' : ' cases'); },
-                top: function (n) { return n.toLocaleString('en-US') + ' AI transformation scenarios — from solo to enterprise'; },
-                none: 'No such case yet — message Andre and we’ll work through your task.', more: 'Show more', back: 'All cases',
+          cs: { none: 'No such case yet — message Andre and we’ll work through your task.', more: 'Show more', back: 'All cases',
                 how: 'How AI agents do it', hum: 'What stays with people', was: 'How it was', sys: 'Systems',
                 note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business. Function:',
                 cta: 'Start with the free assessment', talk: 'Discuss this process',
@@ -1798,14 +1779,14 @@
           scdp: 'ИИ-сотрудник подключается к рабочим системам', scsp: 'ИИ-сотрудник учится на ваших данных: скорость, качество и стоимость становятся лучше', pbxpick: 'Функция',
           player: 'Плеер', hprev: 'Назад', hagain: 'Повторить', hnext: 'Дальше',
           start: 'Масштабируйте бизнес без роста штата',
-          emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', nr: 'Нейроний', cw: 'Совместимо с', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', sizes: 'Размер бизнеса', funcs: 'Функции', social: 'Соцсети' },
+          emp: 'Сотрудников', empn: 'Сотрудников, числом', pkgs: 'Пакеты', nr: 'Нейроний', cw: 'Совместимо с', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
           hero: 'AI transformation of your business', seal: '$100+ millions saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
           scmap: 'An interview becomes an as-is process map', scpb: 'The as-is map becomes the to-be process: three AI tasks and one human decision give birth to an AI employee',
           scdp: 'The AI employee connects to your work systems', scsp: 'The AI employee learns from your data: speed, quality and cost improve', pbxpick: 'Function',
           player: 'Player', hprev: 'Back', hagain: 'Replay', hnext: 'Next',
           start: 'Scale your business without growing headcount',
-          emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', nr: 'Neuronium', cw: 'Works with', csearch: 'Search cases', find: 'Search', cases: 'Cases', sizes: 'Business size', funcs: 'Functions', social: 'Social media' }
+          emp: 'Employees', empn: 'Employees, as a number', pkgs: 'Packages', nr: 'Neuronium', cw: 'Works with', csearch: 'Search cases', find: 'Search', cases: 'Cases', social: 'Social media' }
   };
   var LEAD_TXT = {
     ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Расчёт пакета', 'Оставьте контакт — пришлю расчёт для вашей компании.'],
@@ -4458,10 +4439,10 @@
   /* ---------- кейсы: своя задача (владелец 30.11), 1000 сценариев ИИ-трансформации (FR-SITE286) ---------- */
   /* База — 1000 типовых сценариев: 100 видов бизнеса от соло до крупного × 10 процессов (репозиторий andre-ai-cases; владелец 07.12:
      заменить ими кейсы Нейрония и перевести на английский), её собирает tools/build_cases.py в /assets/cases/<язык>.json. Поиск — по
-     словам задачи с основами слов («клиенты» найдёт «клиентов»), по виду бизнеса («стоматология», «кофейня») и по системам; фильтры —
-     размер бизнеса и функция. Кейс открывается здесь же: было → стало, как это делают ИИ-агенты, что остаётся человеку, как было.
+     словам задачи с основами слов («клиенты» найдёт «клиентов»), по виду бизнеса («стоматология», «кофейня») и по системам; фильтров нет,
+     в списке — значок и заголовок (владелец 07.12: «никаких фильтров, только поиск»). Кейс открывается здесь же: было → стало, как это делают ИИ-агенты, что остаётся человеку, как было.
      Компании — собирательные, цифры — оценка: так кейс и подписан */
-  var CX = { data: {}, q: '', seg: '', fn: '', shown: 24 }, cxEl = $('#cx'), cxIn = $('#cx-in');
+  var CX = { data: {}, q: '', shown: 24 }, cxEl = $('#cx'), cxIn = $('#cx-in');
   function cxLoad() {
     var L = state.lang;
     if (CX.data[L]) return Promise.resolve(CX.data[L]);
@@ -4508,34 +4489,31 @@
       if (h) hit += k; s += h * k; });
     return hit ? s * (0.4 + hit / all) : 0;
   }
-  /* «было → стало»: было — зачёркнуто, стало — оранжевым */
-  function cxKV(c, to, tag) {
-    var k = document.createElement(tag); k.className = tag === 'span' ? 'cx-kv' : 'cx-vv';
+  /* «было → стало» в кейсе: было — зачёркнуто, стало — оранжевым */
+  function cxKV(c, to) {
+    var k = document.createElement('div'); k.className = 'cx-vv';
     k.innerHTML = '<s></s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em></em>';
     k.firstChild.textContent = c[12]; k.lastChild.textContent = c[13]; to.appendChild(k); return k;
   }
-  /* карточка: размер и функция, заголовок «Как … на N», метрика было → стало, компания (FR-SITE286) */
+  /* карточка — значок функции и заголовок, ничего больше (владелец 07.12: «вот так хрень полная, это нейрослоп, надо просто иконку
+     и тайтл и никаких фильтров и т. д., только поиск») */
   function cxCard(c, d) {
-    var f = d.fnBy[c[1]], g = d.segBy[c._s], b = document.createElement('button');
+    var b = document.createElement('button');
     b.type = 'button'; b.className = 'cx-it'; b.setAttribute('data-id', c[0]);
-    b.innerHTML = '<span class="cx-tag"><i class="fa-solid ' + f[3] + '" aria-hidden="true"></i></span><b></b>';
-    b.firstChild.appendChild(document.createTextNode(g[1] + ' · ' + f[1])); b.children[1].textContent = c[2];
-    var kv = cxKV(c, b, 'span'), k = document.createElement('small'); k.textContent = c[11]; kv.insertBefore(k, kv.firstChild);
-    var co = document.createElement('span'); co.textContent = c[4]; b.appendChild(co);
+    b.innerHTML = '<i class="fa-solid ' + d.fnBy[c[1]][3] + '" aria-hidden="true"></i><b></b>'; b.lastChild.textContent = c[2];
     b.addEventListener('click', function () { cxShow(c[0]); });
     return b;
   }
   function cxRender() {
     var d = CX.data[state.lang]; if (!d || !cxEl) return;
-    var P = TXT[state.lang].cs, qs = words(CX.q), list;
-    list = d.cases.filter(function (c) { return (!CX.seg || c._s === CX.seg) && (!CX.fn || c[1] === CX.fn); });
+    var P = TXT[state.lang].cs, qs = words(CX.q), list = d.cases;
     if (qs.length) {
       var W = weights(d, qs), sc = list.map(function (c, i) { return [score(c, qs, W), i, c]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
       /* слабые совпадения (меньше трети лучшего) не показываем */
       var top = sc.length ? sc[0][0] : 0;
       list = sc.filter(function (x) { return x[0] > 0 && x[0] >= top * 0.34; }).map(function (x) { return x[2]; });
     }
-    $('#cx-n').textContent = qs.length || CX.seg || CX.fn ? P.found(list.length) : P.top(list.length);
+    $('#cx-n').textContent = '';
     var box = $('#cx-list'); box.innerHTML = '';
     if (!list.length) {
       var em = document.createElement('div'); em.className = 'cx-empty'; em.innerHTML = '<p></p><button class="btn btn-s" type="button"></button>';
@@ -4555,7 +4533,7 @@
     var back = add('button', 'cx-back'); back.type = 'button'; back.innerHTML = '<i class="fa-solid fa-arrow-left"></i>'; add('span', '', P.back, back); back.addEventListener('click', cxList);
     /* сначала — что получается (заголовок и метрика), потом как это делают агенты и что у человека, потом — как было (владелец 01.12) */
     add('p', 'cx-who', g[1] + ' · ' + g[2] + ' · ' + sb[0]); add('h3', 'cx-res', c[2]); add('p', 'cx-co', c[4] + ' · ' + c[5]);
-    var kp = add('div', 'cx-kpi'); add('span', 'cx-kl', c[11], kp); cxKV(c, kp, 'div');
+    var kp = add('div', 'cx-kpi'); add('span', 'cx-kl', c[11], kp); cxKV(c, kp);
     add('p', 'cx-h', P.how); add('p', 'cx-out', c[7]);
     var ag = add('ul', 'cx-ag'); c[9].forEach(function (a) { var li = add('li', '', null, ag); li.innerHTML = '<i class="fa-solid fa-robot" aria-hidden="true"></i>'; add('span', '', a, li); });
     add('p', 'cx-sys', P.sys + ': ' + c[10]);
@@ -4570,18 +4548,6 @@
     if (rel.length) { add('p', 'cx-h', P.rel); var rg = add('div', 'cx-rel'); rel.forEach(function (x) { rg.appendChild(cxCard(x, d)); }); }
     $('#cx-list').hidden = true; $('#cx-n').hidden = true; el.hidden = false; cxEl.scrollTop = 0;
   }
-  /* фильтры: размер бизнеса (соло … крупный) и функция компании */
-  function cxFilters(d) {
-    var P = TXT[state.lang].cs, fb = $('#cx-f'), gb = $('#cx-g'); if (fb.getAttribute('data-l') === state.lang) return;
-    fb.setAttribute('data-l', state.lang);
-    function chips(box, attr, items, cur) {
-      box.innerHTML = '';
-      items.forEach(function (x) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute(attr, x[0]); b.setAttribute('aria-pressed', String(cur === x[0]));
-        b.innerHTML = '<i class="fa-solid ' + x[3] + '"></i><span></span>'; b.lastChild.textContent = x[1]; box.appendChild(b); });
-    }
-    chips(fb, 'data-seg', [['', P.all, '', 'fa-layer-group']].concat(d.segs), CX.seg);
-    chips(gb, 'data-fn', [['', P.allf, '', 'fa-layer-group']].concat(d.funcs), CX.fn);
-  }
   function cxQuery(q) {
     q = (q || '').trim(); CX.shown = 24;
     CX.q = q; cxList(); cxRender();
@@ -4593,21 +4559,17 @@
     if (q != null) cxIn.value = q;
     try { cxIn.focus({ preventScroll: true }); } catch (e) {}
     $('#cx-n').textContent = TXT[state.lang].cs.loading;
-    return cxLoad().then(function (d) { cxFilters(d); cxQuery(cxIn.value); return d; }, function () { $('#cx-n').textContent = TXT[state.lang].cs.fail; });
+    return cxLoad().then(function (d) { cxQuery(cxIn.value); return d; }, function () { $('#cx-n').textContent = TXT[state.lang].cs.fail; });
   }
   function cxClose() { if (!cxEl || cxEl.hidden) return; cxEl.hidden = true; state.cxOpen = false; lock = Date.now() + 500; }
   /* смена языка: тот же список, открытый кейс — на новом языке */
   function cxLang() { if (!state.cxOpen) return; var open = !$('#cx-case').hidden && $('#cx-case').getAttribute('data-id');
-    cxLoad().then(function (d) { cxFilters(d); cxRender(); if (open) cxShow(open); }); }
+    cxLoad().then(function () { cxRender(); if (open) cxShow(open); }); }
   if (cxEl) {
     var cxT = 0;
     cxIn.addEventListener('input', function () { clearTimeout(cxT); var v = cxIn.value; cxT = setTimeout(function () { cxQuery(v); }, 90); });
     $('#cx-q').addEventListener('submit', function (e) { e.preventDefault(); cxQuery(cxIn.value); });
     $('#cx-x').addEventListener('click', cxClose);
-    [['#cx-f', 'data-seg', 'seg'], ['#cx-g', 'data-fn', 'fn']].forEach(function (x) {
-      $(x[0]).addEventListener('click', function (e) { var b = e.target.closest('[' + x[1] + ']'); if (!b) return; CX[x[2]] = b.getAttribute(x[1]);
-        $$(x[0] + ' button').forEach(function (y) { y.setAttribute('aria-pressed', String(y === b)); }); CX.shown = 24; cxList(); cxRender(); });
-    });
     document.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || !state.cxOpen) return; if (!$('#cx-case').hidden) cxList(); else cxClose(); });
   }
   if ($('#cs-q')) {

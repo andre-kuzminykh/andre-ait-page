@@ -1340,9 +1340,10 @@ def _vals(s, en):
 
 def test_cases_are_1000_scenarios_in_ru_and_en():
     """FR-SITE286. Владелец 07.12: кейсы — 1000 сценариев ИИ-трансформации из andre-ai-cases (100 видов бизнеса от соло до крупного ×
-    10 процессов) вместо базы Нейрония, «заменить и перевести на EN». В обоих языках — одни и те же 1000 кейсов; фильтры — размер бизнеса
-    и функция; в карточке — заголовок «Как … на N», метрика было → стало и компания; в кейсе — как это делают ИИ-агенты, что остаётся
-    человеку, как было, и подпись: компания — собирательный пример, цифры — оценка. Ссылок в Нейроний из кейсов нет."""
+    10 процессов) вместо базы Нейрония, «заменить и перевести на EN». В обоих языках — одни и те же 1000 кейсов. Ред. 07.12 вечер
+    (владелец: «хрень полная, это нейрослоп, надо просто иконку и тайтл и никаких фильтров и т. д., только поиск»): в списке — значок и
+    заголовок, фильтров и счётчика нет. В кейсе — было → стало, как это делают ИИ-агенты, что остаётся человеку, как было, и подпись:
+    компания — собирательный пример, цифры — оценка. Ссылок в Нейроний из кейсов нет."""
     import json, shutil, subprocess
     html = _html()
     ru, en = (json.loads(_read("assets/cases/%s.json" % l)) for l in ("ru", "en"))
@@ -1369,15 +1370,15 @@ def test_cases_are_1000_scenarios_in_ru_and_en():
     for f in tr[:3]:
         t = json.loads(_read("tools/cases/en/" + f))
         assert re.fullmatch(r"[0-9a-f]{10}", t["sub"]["ru"]) and all(re.fullmatch(r"[0-9a-f]{10}", x["ru"]) for x in t["items"]), f
-    # экран: фильтры размера и функции, карточка и кейс
+    # экран: только поиск, карточка — значок и заголовок; кейс
     cx = html[html.index('<div class="cx" id="cx"'):html.index('<article class="cx-case"')]
-    assert 'id="cx-f" role="group" aria-label="Размер бизнеса" data-i18n-aria="sizes"' in cx
-    assert 'id="cx-g" role="group" aria-label="Функции" data-i18n-aria="funcs"' in cx
-    assert "@container stage (min-width:1024px) { .cx-f { flex-wrap: wrap; overflow: visible; } }" in html, "на компьютере фильтры переносятся"
     js = html[html.index("/* ---------- кейсы: своя задача"):html.index("/* ---------- меню и ссылки")]
+    for gone in ('class="cx-f"', "cx-g", "cxFilters", "data-seg", "data-fn", "cx-tag", "cx-kv", "P.found", "P.top"):
+        assert gone not in cx + js, gone
+    assert "b.innerHTML = '<i class=\"fa-solid ' + d.fnBy[c[1]][3] + '\" aria-hidden=\"true\"></i><b></b>'; b.lastChild.textContent = c[2];" in js
+    assert "$('#cx-n').textContent = '';" in js and ".cx-n:empty { display: none; }" in html, "счётчика над списком нет"
+    assert ".cx-it > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }" in html, "значок белый, без подложки"
     assert "neuronium" not in js and not re.search(r"cx-emp\b", html) and "cx-steps" not in html
-    assert "chips(fb, 'data-seg', [['', P.all, '', 'fa-layer-group']].concat(d.segs), CX.seg);" in js
-    assert "chips(gb, 'data-fn', [['', P.allf, '', 'fa-layer-group']].concat(d.funcs), CX.fn);" in js
     assert "add('p', 'cx-note', P.note + ' ' + f[2] + '.');" in js
     assert "note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса. Функция —'," in html
     assert "note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business. Function:'," in html
@@ -3234,7 +3235,7 @@ def test_case_cards_show_results_not_problems():
     assert "$$('.mc > span').forEach(function (el) {" in html, "не влезает в две строки — шрифт карточки меньше"
     assert "e.target.closest('.mc[data-case]')" in html, "нажатие открывает кейс"
     assert ".mq-row:hover .mq-track { animation-play-state: paused; }" in html
-    assert "b.children[1].textContent = c[2];" in html, "FR-SITE286: в карточке — заголовок «Как … на N», ниже было → стало"
+    assert "b.lastChild.textContent = c[2];" in html, "FR-SITE286: в карточке — значок и заголовок «Как … на N»"
 
 def test_headline_accents_0312():
     """FR-SITE182 (владелец 03.12): «Tell me how — how белое», «AI Transformation of Your Company — Your оранж», «"AI solves" —
