@@ -1328,6 +1328,25 @@ def test_links_follow_the_language():
 
 # ── 01.12: правки по голосовому владельца (FR-SITE165…173) ─────────────────
 
+def test_hero_kicker_growth_without_headcount():
+    """FR-SITE285. Владелец 07.12: «Рост бизнеса без роста штата — давай на первом главном перед кнопкой выше также небольшим текстом,
+    как в других блоках подпись». Над заголовком первого экрана — надпись тем же стилем, что у остальных экранов (.kicker): RU «Рост
+    бизнеса без роста штата», EN «Grow your business without growing headcount». От заголовка — на отступ надписи других экранов, а не
+    на шаг колонки. На компьютере заголовок и кнопка стоят там же, где без надписи: снизу — запас на её высоту, иначе на невысоком окне
+    печать «$100+» наезжает на кнопку. Между заголовком и кнопкой по-прежнему ничего (FR-SITE233)."""
+    html = _html()
+    hero = html[html.index('id="hero"'):html.index('id="maturity"')]
+    txt = hero[hero.index('<div class="hero-txt">'):hero.index('<h1')]
+    assert '<p class="kicker st"><span data-i18n="hero.k">Рост бизнеса без роста штата</span></p>' in txt, "надпись — над заголовком"
+    assert "'hero.k': 'Grow your business without growing headcount'," in html
+    assert ".scene .hero-txt .kicker { margin: 0 0 calc(0.7rem - clamp(0.75rem, 2.1cqh, 1.4rem)); line-height: 20px; }" in html
+    assert ("@container stage (min-width:1024px) { .scene .hero-txt .kicker { margin-bottom: calc(clamp(0.8rem, 2cqh, 1.3rem) - "
+            "clamp(1.1rem, 2.6cqh, 1.9rem)); }\n    #hero .hero-txt { padding-bottom: calc(20px + clamp(0.8rem, 2cqh, 1.3rem)); } }") in html
+    # у последнего экрана надписи нет — там эта мысль и так в заголовке («Масштабируйте бизнес без роста штата»)
+    start = html[html.index('id="start"'):html.index('<div class="legal st-legal">')]
+    assert 'class="kicker' not in start
+
+
 def test_hero_has_no_subtitle():
     """FR-SITE165 → FR-SITE233 (владелец 06.12: «вообще убери этим серым фразу … никаких подтайтлов давай не делать»). На первом экране
     под заголовком сразу кнопка: серой строки «Масштабирую бизнес без роста штата» (EN «I scale businesses without growing headcount»)
@@ -1338,7 +1357,8 @@ def test_hero_has_no_subtitle():
     assert "hero-sub" not in hero and "hero.sub" not in html and "ИИ-экономику" not in hero
     assert "Масштабирую бизнес без роста штата" not in html and "I scale businesses without growing headcount" not in html
     txt = hero[hero.index('<div class="hero-txt">'):hero.index('<div class="hint"')]
-    assert re.findall(r'<(h1|p|a)\b', txt) == ["h1", "a"], "заголовок и кнопка — между ними ничего"
+    # ред. 07.12 (FR-SITE285): над заголовком — надпись, как у других экранов; между заголовком и кнопкой — по-прежнему ничего
+    assert re.findall(r'<(h1|p|a)\b', txt) == ["p", "h1", "a"], "надпись, заголовок и кнопка — между заголовком и кнопкой ничего"
     assert '<a class="btn st d2 cta-s" href="https://maturity.andre.technology/?lang=ru"' in txt
     assert "  .hero-sub { margin: 0;" in html and ".hero-sub.pb-sub" in _read("ai-strategy/index.html") and ".hero-sub.cv-sub" in _read("about/index.html")
 
@@ -3089,7 +3109,10 @@ def test_phone_kicker_gap_and_even_footer():
     html = _html()
     assert "@container stage (max-width:1023px) { .kicker { margin-bottom: 0.7rem; } }" in html
     k = [m.group(0) for m in re.finditer(r"\.kicker \{[^}]*margin-bottom:[^}]*\}", html)]
-    assert len(k) >= 1 and all("1.3rem" not in x for x in k), k
+    # исключение — надпись первого экрана на компьютере (FR-SITE285): отступ тот же, что у надписей других экранов на компьютере
+    # (clamp до 1,3rem), за вычетом шага колонки; на телефоне у неё — те же 0,7rem
+    hero_k = ".kicker { margin-bottom: calc(clamp(0.8rem, 2cqh, 1.3rem) - clamp(1.1rem, 2.6cqh, 1.9rem)); }"
+    assert len(k) >= 1 and all("1.3rem" not in x for x in k if x != hero_k), k
     assert ".split .kicker { margin-bottom: 1.3rem; }" not in html, "прежний зазор — почти целый кегль заголовка"
     assert ("@container stage (max-width:1023px) { #start .hero-txt { padding-bottom: 6.6rem; } .scene .st-legal { bottom: calc(var(--safe-b, "
             "env(safe-area-inset-bottom, 0px)) + 0.55rem); padding: 0 3.6rem; gap: 0.2rem 1.1rem; font-size: 9px; } }") in html
@@ -3157,9 +3180,25 @@ def test_headline_accents_0312():
     assert 'data-i18n="dp.p"' not in html and "'dp.p'" not in html and "Playbook into Claude" not in html
 
 
+def test_bubble_a_bit_bigger_0712():
+    """FR-SITE284. Владелец 07.12: «кружок давай чуть побольше сделаем». Кружок с лицом крупнее примерно на 13%: компьютер —
+    clamp(190px, 15.4cqw, 270px) вместо clamp(170px, 13.6cqw, 240px) (окно 1440 — 222 px вместо 196), телефон — 134 px вместо 120
+    (уже 360 — 124 вместо 112); планшет в портрете (768) — как телефон, а не 104 px. Конверт — на ободке по той же формуле, раскладка
+    (кнопки, цены, FAQ, радар) берёт размер кружка из замера, поэтому новых наездов нет — проверено на 18 размерах от 320×568 до
+    2560×1440."""
+    html = _html()
+    assert "--heroH: 62cqh; --bs: clamp(190px, 15.4cqw, 270px); --mwc: 41px;" in html
+    assert "@container stage (max-width:768px) { #cv { --bs: 134px; --hdr: 66px; } }" in html
+    assert "@container stage (max-width:359px) { #cv { --bs: 124px; } }" in html
+    sizes = re.findall(r"--bs: ([^;]+);", html)
+    for old in ("clamp(170px, 13.6cqw, 240px)", "104px", "120px", "112px"):
+        assert old not in sizes, ("прежний размер кружка", old, sizes)
+
+
 def test_phone_bubble_steps_aside_on_dense_slides():
     """FR-SITE173 → ред. 04.12, ночь (FR-SITE205) → ред. 05.12 (FR-SITE217; владелец: «а чет на мобиле кружок мелкий да и пофиг что
-    он заходит за элементы»). На главной кружок на телефоне на всех экранах одного размера — 120 px (самый узкий телефон — 112 px),
+    он заходит за элементы»). На главной кружок на телефоне на всех экранах одного размера — 120 px (самый узкий телефон — 112 px;
+    с 07.12 — 134 и 124 px, FR-SITE284),
     справа внизу, конверт — на его ободке; он не прячется и не ужимается — ни на плотных экранах, ни на ценах и в FAQ, даже если
     заходит на группу «заголовок + рисунок + кнопка». На лендинге ИИ-стратегии (кнопки под контентом нет) — как было: на плотных
     экранах кружок 72 px вверху справа под шапкой, сцена — ниже него; на невысоком телефоне, на ценах и в FAQ кружка нет."""
@@ -3176,8 +3215,8 @@ def test_phone_bubble_steps_aside_on_dense_slides():
     for gone in ("bubNo", "sl._cb", "mw-off", "faqMw", "html.bub-s #cv { --bs: 72px; }"):
         assert gone not in html, gone
     home = html[html.index("/* page:css:start */"):html.index("/* page:css:end */")]
-    assert "@container stage (max-width:767px) { #cv { --bs: 120px; } }" in home
-    assert "@container stage (max-width:359px) { #cv { --bs: 112px; } }" in home
+    assert "@container stage (max-width:768px) { #cv { --bs: 134px; } }" in home
+    assert "@container stage (max-width:359px) { #cv { --bs: 124px; } }" in home
     assert "bub-off" not in home and "bub-s" not in home and "bub-pf" not in home, "на главной кружок не прячется и не ужимается"
     # кружок и письмо — по одной формуле на всех экранах: письмо на ободке кружка справа внизу
     assert ("#bubble-probe { width: var(--bs); height: var(--bs); right: calc(var(--mwc) - var(--bs) * 0.098 + env(safe-area-inset-right, 0px));\n"

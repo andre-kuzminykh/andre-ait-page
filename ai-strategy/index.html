@@ -110,14 +110,15 @@
     --gut: clamp(16px, 4cqw, 48px); --hdr: 72px;
     --fd: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --fm: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --ease: cubic-bezier(0.22,1,0.36,1);
-    /* голова: высота видео первого экрана; кружок — как на andre.technology/automation */
-    --heroH: 62cqh; --bs: clamp(170px, 13.6cqw, 240px); --mwc: 41px;
+    /* голова: высота видео первого экрана; кружок — как на andre.technology/automation, с 07.12 крупнее на ~13% (FR-SITE284;
+       владелец: «кружок давай чуть побольше сделаем») */
+    --heroH: 62cqh; --bs: clamp(190px, 15.4cqw, 270px); --mwc: 41px;
     /* рабочая ширина слайда — левее кружка; снизу запас под кружок на узких экранах */
     --cw: 1120px; --safeB: 1.6rem;
   }
   @container stage (max-width:1023px) and (orientation: portrait) and (max-height:700px) { #cv { --heroH: 55cqh; } }
-  @container stage (max-width:768px) { #cv { --bs: 104px; --hdr: 66px; } }
-  @container stage (max-width:359px) { #cv { --bs: 104px; } }
+  @container stage (max-width:768px) { #cv { --bs: 134px; --hdr: 66px; } }
+  @container stage (max-width:359px) { #cv { --bs: 124px; } }
   @container stage (min-width:1024px) { #cv { --cw: 1180px; --safeB: 2.2rem; } }
   /* мобильная версия шире телефона (окно 600…1023): текст и карточки — колонкой по центру, фон и фото — во всю ширину */
   @container stage (min-width:601px) and (max-width:1023px) { #cv { --cw: 600px; } }
@@ -464,6 +465,13 @@
   /* компьютер: экран пополам — текст по середине тёмной половины (владелец 02.12: «это же не середина и центр», «ровно по середине»),
      граница фото чёткая (без растушёвки); по вертикали — по середине места под шапкой */
   @container stage (min-width:1024px) { .scene .hero-txt { top: 0; left: 50cqw; right: 0; padding: var(--hdr) 1cqw 0; gap: clamp(1.1rem, 2.6cqh, 1.9rem); } }
+  /* надпись над заголовком первого экрана (FR-SITE285) — от заголовка на тот же отступ, что у надписей других экранов, а не на шаг
+     колонки: отступ колонки вычитается */
+  .scene .hero-txt .kicker { margin: 0 0 calc(0.7rem - clamp(0.75rem, 2.1cqh, 1.4rem)); line-height: 20px; }
+  /* компьютер: заголовок и кнопка — там же, где были без надписи (надпись лёгкая, а печать «$100+» под кнопкой на невысоком окне
+     иначе наезжает на кнопку): снизу — запас ровно на высоту надписи с её отступом */
+  @container stage (min-width:1024px) { .scene .hero-txt .kicker { margin-bottom: calc(clamp(0.8rem, 2cqh, 1.3rem) - clamp(1.1rem, 2.6cqh, 1.9rem)); }
+    #hero .hero-txt { padding-bottom: calc(20px + clamp(0.8rem, 2cqh, 1.3rem)); } }
   .h1 { margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; line-height: 1.12; color: #fff; font-size: 29px; }
   .h1 .l { display: block; white-space: nowrap; }
   @container stage (min-width:1024px) { .h1 { font-size: 42px; } }
@@ -1865,6 +1873,7 @@
   var EN = {
     'nav.maturity': 'Assessment', 'nav.mapping': 'Mapping', 'nav.playbook': 'Playbook', 'nav.deploy': 'Deployment', 'nav.support': 'Support', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
     'cta.diag': '<span class="pv">AI Transformation</span>', 'speaker.role': 'AI Consultant', 'speaker.tag': 'Business growth without headcount growth',
+    'hero.k': 'Grow your business without growing headcount',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of <span class="go">Your Business</span>',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     'rc0': 'AI is barely used at work', 'rc1': 'AI is used in pockets, with no system', 'rc2': 'AI works in several departments',
