@@ -8245,3 +8245,22 @@ Story (владелец 07.12, к строкам «Speed ×2.9 +1.1× / Quality 
 Тесты: `test_site.test_support_metrics_span_the_circle_with_delta_on_the_right`, модель в
 `test_site.test_ai_employee_keeps_one_place_in_the_middle` (16…24,5 px от круга, внутри сцены, компактный вид влезает). Проверено в
 браузере: от кольца до подписей — 23,4 px на 1440×900, 24 на 1024×768, 15,6–15,7 на телефонах 390, 360, 320; показатели внутри сцены.
+
+### FR-SITE273 — Первый экран по-английски: «AI Transformation / of Your Business» (ред. FR-SITE182, FR-SITE234)
+
+Story (владелец 07.12, к первому экрану: «"of Your Company" - на первой»; на вопрос, что поменять: «of Your Business надо»).
+
+Требование: заголовок первого экрана по-английски — «AI Transformation» и второй строкой «of Your Business» (было «of Your
+Company»): «AI Transformation» фиолетовым, «of» белым, «Your Business» оранжевым — как по-русски «ИИ-трансформация / вашего
+бизнеса» (FR-SITE234). Подпись экрана для экранного диктора — «AI transformation of your business». Русский — без изменений.
+
+Gherkin:
+```gherkin
+Сценарий: первый экран по-английски
+  Дано посетитель открыл главную на английском
+  Тогда заголовок — «AI Transformation» и второй строкой «of Your Business»
+  И «of» белое, «Your Business» оранжевое
+```
+
+Тесты: `test_site.test_hero_title_is_your_company`, `test_site` (FR-SITE182 — цвета заголовков). Проверено в браузере: 1440×900,
+1024×768, 390×844, 320×568 — заголовок в две строки, без прокрутки.

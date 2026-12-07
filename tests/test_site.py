@@ -2719,7 +2719,7 @@ def test_headline_accents_0312():
     html = _html()
     hero = html[html.index('<section class="slide'):html.index("</h1>")]
     assert '<span class="l" data-i18n="hero.l2">вашего <span class="go">бизнеса</span></span>' in hero, "FR-SITE234: «вашего» белым"
-    assert "'hero.l2': 'of <span class=\"go\">Your Company</span>'" in html
+    assert "'hero.l2': 'of <span class=\"go\">Your Business</span>'" in html
     # ред. 04.12, ночь (FR-SITE201): «Расскажите, как вы работаете» — «как» белое, «вы работаете» — оранжевым;
     # ред. 06.12, ночь (FR-SITE234; владелец: «"Расскажите, как вы работаете" вы белым»): «вы» белым, оранжевым — «работаете»
     assert '<span class="l"><span class="pv">Расскажите</span>, как</span><span class="l">вы <span class="go">работаете</span></span>' in html
@@ -2820,7 +2820,10 @@ def test_hero_title_is_your_company():
     assert '<span class="l" data-i18n="hero.l2">вашего <span class="go">бизнеса</span></span>' in hero and "компании" not in hero.split("</h1>")[0]
     assert 'aria-label="ИИ-трансформация вашего бизнеса"' in hero and "hero: 'ИИ-трансформация вашего бизнеса'," in html
     assert "ИИ-трансформация вашей компании" not in html
-    assert "'hero.l2': 'of <span class=\"go\">Your Company</span>'" in html
+    # ред. 07.12 (FR-SITE273; владелец: «of Your Business надо»): EN — как RU, «AI Transformation / of Your Business», «of» белым,
+    # «Your Business» оранжевым; подпись для экранного диктора — та же
+    assert "'hero.l2': 'of <span class=\"go\">Your Business</span>'" in html and "hero: 'AI transformation of your business'," in html
+    assert "Your Company" not in html and "of your company" not in html
 
 
 NAV_EN = ("'nav.maturity': 'Assessment', 'nav.mapping': 'Mapping', 'nav.playbook': 'Playbook', 'nav.deploy': 'Deployment', "
