@@ -414,7 +414,8 @@ def test_message_envelope_bottom_right_goes_to_telegram_and_email():
     assert "send(payload).then(function () { sb.disabled = false;" in html and "function () { queue(payload); sb.disabled = false;" in html
     assert "msg-btn" not in html and "news-form" not in html, "ни кнопки под кружком, ни подписки в подвале"
     relay = _read("tools/contact-relay/worker.js")
-    assert "api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage" in relay and "TG_CHAT_ID" in relay
+    assert "const token = val(env.TG_BOT_TOKEN).replace(/^bot(?=\\d)/i, ''), chat = val(env.TG_CHAT_ID)" in relay
+    assert "api.telegram.org/bot${token}/sendMessage" in relay and "chat_id: chat," in relay
     assert "if (b.website || b._honey) return json({ ok: true }, 200, origin)" in relay, "ловушка для ботов"
     assert "/^(\\d+\\.){3}\\d+$/.test(h)" in relay, "чтение сайта — без IP-адресов"
 
@@ -495,7 +496,10 @@ def test_all_forms_go_to_the_telegram_relay():
     партнёров идут в ретранслятор tools/contact-relay — один адрес RELAY на всех страницах; токен бота и ключ почты — в Cloudflare,
     не на сайте (сайт статический, репозиторий открыт). Ретранслятор пишет в Telegram и — с ключом Resend — на admin@andre.technology;
     заявки без текста собирает из их полей; чужой Origin и ловушка для ботов — ничего не шлют; не ушло никуда — 502 и ok: false.
-    В политике конфиденциальности вместо FormSubmit — Cloudflare Workers, Telegram и Resend."""
+    В политике конфиденциальности вместо FormSubmit — Cloudflare Workers, Telegram и Resend.
+    Развёртывание 07.12 (первая проверка ответила «telegram: false, email: false» — по ней не понять, что поправить): путь, который
+    не сработал, называет причину в why — нет переменных или код ответа Telegram / Resend; текст их ответа — только в логах воркера,
+    токена и ключа нет нигде; пробелы и перевод строки, вставленные вместе с токеном и chat id, не мешают."""
     import shutil
     import subprocess
     html = _html()
@@ -526,10 +530,13 @@ def test_all_forms_go_to_the_telegram_relay():
         _skip("нет node — ретранслятор не проверен")
     url = "file://" + os.path.join(_ROOT, "tools", "contact-relay", "worker.js")
     js = """
-const m = await import(%s); const W = m.default, calls = []; let tgOk = true;
-globalThis.fetch = async (u, init) => { u = String(u); calls.push({ u, b: JSON.parse(init.body) });
-  if (u.startsWith('https://api.telegram.org/')) return new Response('{}', { status: tgOk ? 200 : 500 });
-  return new Response('{}', { status: u.startsWith('https://api.resend.com/') ? 200 : 404 }); };
+const m = await import(%s); const W = m.default, calls = [], logs = []; let tgStatus = 200, mailStatus = 200;
+const print = console.log; console.log = (...a) => logs.push(a.join(' '));
+const fail = (s, d) => new Response(JSON.stringify({ ok: false, error_code: s, description: d }), { status: s });
+globalThis.fetch = async (u, init) => { u = String(u); calls.push({ u, b: JSON.parse(init.body), h: init.headers });
+  if (u.startsWith('https://api.telegram.org/')) return tgStatus === 200 ? new Response('{"ok":true}') : fail(tgStatus, "Forbidden: bot can't initiate conversation with a user");
+  if (u.startsWith('https://api.resend.com/')) return mailStatus === 200 ? new Response('{"id":"1"}') : fail(mailStatus, 'You can only send testing emails to your own email address');
+  return new Response('{}', { status: 404 }); };
 const env = { TG_BOT_TOKEN: 'T', TG_CHAT_ID: '42', RESEND_API_KEY: 'R' };
 const post = (b, e = env, origin = 'https://andre.technology') => W.fetch(new Request('https://relay.test/message', { method: 'POST',
   headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }), e);
@@ -541,9 +548,13 @@ calls.length = 0; r = await post({ site: 'andre.technology', kind: 'message', co
 out.msg = { s: r.status, text: calls.find((c) => c.u.includes('telegram')).b.text };
 calls.length = 0; r = await post({ contact: '@x', message: 'spam', _honey: 'bot' }); out.honey = { s: r.status, n: calls.length };
 calls.length = 0; r = await post({ contact: '@x', message: 'hi' }, env, 'https://evil.example'); out.origin = { s: r.status, n: calls.length };
-calls.length = 0; tgOk = false; r = await post({ contact: '@x', message: 'hi' }, { TG_BOT_TOKEN: 'T', TG_CHAT_ID: '42' }); out.down = { s: r.status, b: await r.json() };
+calls.length = 0; tgStatus = 403; r = await post({ contact: '@x', message: 'hi' }, { TG_BOT_TOKEN: 'T', TG_CHAT_ID: '42' }); out.down = { s: r.status, raw: await r.text() };
+calls.length = 0; r = await post({ contact: '@x', message: 'hi' }, {}); out.nocfg = { s: r.status, b: await r.json(), n: calls.length };
+calls.length = 0; tgStatus = 200; mailStatus = 403;
+r = await post({ contact: '@x', message: 'hi' }, { TG_BOT_TOKEN: ' bot123:ABC\\n', TG_CHAT_ID: ' 42 ', RESEND_API_KEY: ' re_k \\n' });
+out.trim = { s: r.status, b: await r.json(), tg: calls.find((c) => c.u.includes('telegram')), auth: calls.find((c) => c.u.includes('resend')).h.Authorization };
 calls.length = 0; r = await post({ email: 'test@example.com' }); out.empty = { s: r.status, n: calls.length };
-console.log(JSON.stringify(out));
+out.logs = logs; print(JSON.stringify(out));
 """ % json.dumps(url)
     r = subprocess.run([node, "--input-type=module", "-e", js], capture_output=True, text=True, timeout=30)
     assert r.returncode == 0, r.stderr
@@ -560,7 +571,19 @@ console.log(JSON.stringify(out));
     assert mail["to"] == ["admin@andre.technology"] and "onboarding@resend.dev" in mail["from"] and mail["reply_to"] == "test@example.com", mail
     assert "<b>andre.technology</b> · message · ru" in o["msg"]["text"] and "<b>От:</b> @tester_name" in o["msg"]["text"] and "Нужен ассистент" in o["msg"]["text"]
     assert o["honey"] == {"s": 200, "n": 0} and o["origin"] == {"s": 403, "n": 0}, (o["honey"], o["origin"])
-    assert o["down"]["s"] == 502 and o["down"]["b"]["ok"] is False, o["down"]
+    down = o["down"]
+    assert down["s"] == 502 and json.loads(down["raw"]) == {"ok": False, "telegram": False, "email": False,
+                                                           "why": {"telegram": "http-403", "email": "no-key"}}, down
+    assert "Forbidden" not in down["raw"], "текст ответа Telegram — только в логах воркера, не посетителю"
+    assert o["nocfg"] == {"s": 502, "b": {"ok": False, "telegram": False, "email": False,
+                                          "why": {"telegram": "no-config", "email": "no-key"}}, "n": 0}, o["nocfg"]
+    t = o["trim"]
+    assert t["s"] == 200 and t["b"] == {"ok": True, "telegram": True, "email": False, "why": {"telegram": "ok", "email": "http-403"}}, t
+    assert t["tg"]["u"] == "https://api.telegram.org/bot123:ABC/sendMessage" and t["tg"]["b"]["chat_id"] == "42", t["tg"]
+    assert t["auth"] == "Bearer re_k", t["auth"]
+    logs = "\n".join(o["logs"])
+    assert "telegram 403" in logs and "Forbidden: bot can't initiate" in logs and "email 403" in logs, logs
+    assert "123:ABC" not in logs and "re_k" not in logs, ("токена и ключа в логах нет", logs)
     assert o["empty"] == {"s": 400, "n": 0}, o["empty"]
 
 

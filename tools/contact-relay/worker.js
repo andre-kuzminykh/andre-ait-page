@@ -10,7 +10,8 @@
  *
  * Маршруты:
  *   POST /message  {site?, kind? | type?, contact | email, subject? | _subject?, message?, page?, lang?, website?, …поля заявки}
- *                  → 200 {ok, telegram, email}. Заявки без текста (251+, консультант, партнёр): сообщение собирается из их полей
+ *                  → 200 {ok, telegram, email, why?}; ни Telegram, ни почта не взяли — 502. why — причина по каждому пути, если он
+ *                  не сработал. Заявки без текста (251+, консультант, партнёр): сообщение собирается из их полей
  *   GET  /site?url=https://example.com → 200 {ok, title, description, text} — заголовок, описание и первые заголовки страницы:
  *        по ним сайт подбирает кейсы под бизнес посетителя (поиск кейсов на andre.technology)
  *
@@ -43,6 +44,9 @@ function json(body, status, origin) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...cors(origin) } })
 }
 
+/* значение переменной без пробелов и переводов строки по краям: их легко вставить вместе с токеном, и тогда Telegram отвечает
+   401/404, хотя токен верный (развёртывание 07.12) */
+const val = (v) => String(v == null ? '' : v).trim()
 const clip = (v, n) => String(v == null ? '' : v).replace(/\u0000/g, '').trim().slice(0, n)
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -57,8 +61,19 @@ function details(b) {
   return out.join('\n')
 }
 
+/* итог отправки — 'ok' или короткая причина: 'no-config' / 'no-key' (переменные не заданы), 'http-<код>' (ответ Telegram или Resend —
+   что значит какой код, в README), 'error' (сеть). Причина — в ответе (why) и, с текстом ответа сервиса, в Workers Logs; токена и
+   ключа нет ни там, ни там (развёртывание 07.12: по «telegram: false» без причины не понять, что поправить) */
+async function why(service, r) {
+  if (r.ok) return 'ok'
+  const t = await r.text().catch(() => '')
+  console.log(service, r.status, t.slice(0, 300))
+  return 'http-' + r.status
+}
+
 async function toTelegram(env, m) {
-  if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) return false
+  const token = val(env.TG_BOT_TOKEN).replace(/^bot(?=\d)/i, ''), chat = val(env.TG_CHAT_ID)
+  if (!token || !chat) return 'no-config'
   const who = /@/.test(m.contact) && !/^@/.test(m.contact) ? m.contact : m.contact.replace(/^@?/, '@')
   const lines = [
     `<b>${esc(m.site || 'site')}</b> · ${esc(m.kind || 'message')}${m.lang ? ' · ' + esc(m.lang) : ''}`,
@@ -68,23 +83,24 @@ async function toTelegram(env, m) {
     esc(m.message),
     m.page ? `\n<i>${esc(m.page)}</i>` : '',
   ].filter((x, i) => x !== '' || i === 3)
-  const r = await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`, {
+  const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: env.TG_CHAT_ID, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true }),
+    body: JSON.stringify({ chat_id: chat, text: lines.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true }),
   })
-  return r.ok
+  return why('telegram', r)
 }
 
 /* почта (владелец 07.12: «но мне будут только в тг тогда отправлять, а не на почту?») — через Resend, если задан RESEND_API_KEY.
    По умолчанию — на admin@andre.technology с onboarding@resend.dev: так Resend шлёт без подтверждения домена (только на адрес, с
    которым зарегистрирован аккаунт — поэтому регистрироваться с admin@andre.technology). Подтвердите домен — задайте MAIL_FROM */
 async function toEmail(env, m) {
-  if (!env.RESEND_API_KEY) return false
+  const key = val(env.RESEND_API_KEY)
+  if (!key) return 'no-key'
   const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.contact) ? m.contact : undefined
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: env.MAIL_FROM || 'Andre AI <onboarding@resend.dev>',
       to: (env.MAIL_TO || 'admin@andre.technology').split(',').map((s) => s.trim()),
@@ -93,7 +109,7 @@ async function toEmail(env, m) {
       ...(replyTo ? { reply_to: replyTo } : {}),
     }),
   })
-  return r.ok
+  return why('email', r)
 }
 
 async function message(req, env, origin) {
@@ -108,8 +124,10 @@ async function message(req, env, origin) {
     message: clip([text, extra].filter(Boolean).join('\n\n'), MAX.message), page: clip(b.page, MAX.page), lang: clip(b.lang, 5),
   }
   if (!m.contact || !m.message) return json({ ok: false, error: 'contact and message are required' }, 400, origin)
-  const [telegram, email] = await Promise.all([toTelegram(env, m).catch(() => false), toEmail(env, m).catch(() => false)])
-  return json({ ok: telegram || email, telegram, email }, telegram || email ? 200 : 502, origin)
+  const [tg, mail] = await Promise.all([toTelegram(env, m).catch(() => 'error'), toEmail(env, m).catch(() => 'error')])
+  const telegram = tg === 'ok', email = mail === 'ok'
+  return json({ ok: telegram || email, telegram, email, ...(telegram && email ? {} : { why: { telegram: tg, email: mail } }) },
+    telegram || email ? 200 : 502, origin)
 }
 
 /* чтение сайта посетителя: только http(s), без адресов внутренних сетей и портов; до 600 КБ и 6 секунд */
