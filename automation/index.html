@@ -258,6 +258,14 @@
 
   .hero{font-size:clamp(1.55rem,5vw,3.3rem);font-weight:800;text-transform:uppercase;line-height:1.12;letter-spacing:-.02em;padding-top:.5rem}
   .hero span.line{display:block}
+  /* FR-SITE281 (владелец 07.12: «финально проверь что на всех любых размерах
+     все ок отображается»): неразрывная строка «business process automation»
+     ≈ 15,66em в JetBrains Mono 800 была шире колонки телефона — страница
+     уезжала вбок (390 px — на 21 px, 320 — на 91). Кегль — прежний, но не
+     больше ширины колонки / 15,9; с 768 px и шире — как был */
+  .hero-fit{container-type:inline-size}
+  .hero{font-size:min(clamp(1.55rem,5vw,3.3rem),calc((100vw - 46px) / 15.9))}
+  @supports (font-size:1cqi){ .hero{font-size:min(clamp(1.55rem,5vw,3.3rem),calc(100cqi / 15.9))} }
   .hero .plum,.hero .flame{white-space:nowrap}
   .desc{color:var(--muted);max-width:min(62em,92vw);margin:1.35rem auto 0;font-size:clamp(15.5px,1.18vw,24px);line-height:1.6}
   .desc .lb{display:none}
@@ -376,7 +384,7 @@
           <div class="tile lg" style="border-color:rgba(249,115,22,.5);animation-delay:.2s"><i class="fa-solid fa-robot" style="font-size:38px;color:#F97316"></i><div class="bar" style="background:rgba(249,115,22,.5)"></div></div>
           <div class="tile sm" style="border-color:rgba(136,84,243,.3);animation-delay:.4s"><i class="fa-solid fa-gears" style="font-size:26px;color:#8854F3"></i><div class="bar" style="background:rgba(136,84,243,.5)"></div></div>
         </div>
-        <h1 class="hero" id="hero-h"><span class="line">Welcome to the course on</span><span class="line"><span class="plum">business process automation</span></span><span class="line">with <span class="flame">AI agents</span></span></h1>
+        <div class="hero-fit"><h1 class="hero" id="hero-h"><span class="line">Welcome to the course on</span><span class="line"><span class="plum">business process automation</span></span><span class="line">with <span class="flame">AI agents</span></span></h1></div>
         <p class="desc" id="hero-d">You will learn to transform your business into an AI-First company: <br class="lb">automate processes with AI agents, scale without growing headcount, <br class="lb">and achieve a measurable economic effect.</p>
       </div>
     </section>

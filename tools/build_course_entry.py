@@ -125,7 +125,16 @@ EN = {
              '<span class="line">with <span class="flame">AI agents</span></span>'),
     "font_css": "family=JetBrains+Mono:wght@400;500;700;800",
     "font_family": "'JetBrains Mono',ui-monospace,SFMono-Regular,monospace",
-    "hero_fit_css": "",
+    # FR-SITE281: кегль прежний, но не шире колонки — на телефоне строка не вылезает
+    "hero_fit_css": """
+  /* FR-SITE281 (владелец 07.12: «финально проверь что на всех любых размерах
+     все ок отображается»): неразрывная строка «business process automation»
+     ≈ 15,66em в JetBrains Mono 800 была шире колонки телефона — страница
+     уезжала вбок (390 px — на 21 px, 320 — на 91). Кегль — прежний, но не
+     больше ширины колонки / 15,9; с 768 px и шире — как был */
+  .hero-fit{container-type:inline-size}
+  .hero{font-size:min(clamp(1.55rem,5vw,3.3rem),calc((100vw - 46px) / 15.9))}
+  @supports (font-size:1cqi){ .hero{font-size:min(clamp(1.55rem,5vw,3.3rem),calc(100cqi / 15.9))} }""",
     "hero_desc": ("You will learn to transform your business into an AI-First company: "
                   '<br class="lb">automate processes with AI agents, scale without growing headcount, '
                   '<br class="lb">and achieve a measurable economic effect.'),

@@ -765,27 +765,38 @@
     #faq .frame { padding-bottom: calc(16px + var(--safe-b, env(safe-area-inset-bottom, 0px))); } }
   /* окно 1024…1179 — компьютер в натуральную величину (владелец 02.12: «так мелко ничего не должно быть»): рамка цен чуть уже */
   @container stage (min-width:1024px) and (max-width:1179px) { .pr-split { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 3cqw; } }
+  /* телефон, невысокое окно (FR-SITE278; владелец 07.12: «финально проверь что на всех любых размерах все ок отображается»): кружок
+     справа внизу закрывал правую часть кнопки «Начать ИИ-трансформацию» (390×664 и 393×659 — iPhone в Safari с панелями, 375×667,
+     360×640, 320×568) — как под рисунком (FR-SITE232), кнопка не уходит влево, а поднимается группа над ней: отступы и зазоры цен
+     плотнее на --pq (0…1, ровно на нужное — ставит prLift; 0 — как было) */
   @container stage (max-width:767px) {
     #pricing .frame > .inner { margin-top: 0; }
-    .pr-split { gap: 1rem; } .pr-r { width: 100%; }
-    .pb-card { --nf: 46px; padding: 1.15rem 1.1rem 1rem; border-radius: 22px; }
+    #pricing .kicker { margin-bottom: calc(0.7rem - 0.25rem * var(--pq, 0)); }
+    .pr-split { gap: calc(1rem - 0.5rem * var(--pq, 0)); } .pr-r { width: 100%; }
+    .pb-card { --nf: calc(46px - 4px * var(--pq, 0)); padding: calc(1.15rem - 0.3rem * var(--pq, 0)) 1.1rem 1rem; border-radius: 22px; }
     .pb-name { font-size: 11.5px; letter-spacing: 0.16em; white-space: nowrap; } .pb-lock { font-size: 10px; } .pb-lock i { font-size: 9px; }
-    .t-pr { margin-top: 0.85rem; } .t-pr .cur { font-size: 17px; } .pb-sub { font-size: 11.5px; line-height: 1.3; margin-left: 0.6rem; }
-    .pb-sk { margin-top: 0.45rem; font-size: 13px; }
+    .t-pr { margin-top: calc(0.85rem - 0.35rem * var(--pq, 0)); } .t-pr .cur { font-size: 17px; } .pb-sub { font-size: 11.5px; line-height: 1.3; margin-left: 0.6rem; }
+    .pb-sk { margin-top: calc(0.45rem - 0.2rem * var(--pq, 0)); font-size: 13px; }
     /* телефон: «Сотрудников» и число строкой, ползунок под ними во всю ширину — под палец */
-    .emp { flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.5rem; margin-top: 0.9rem; }
-    .emp .rng { order: 1; flex: 1 1 100%; height: 40px; }
-    .pb-inc { margin: 0.5rem 0 1rem; padding-top: 0.9rem; gap: 0.6rem; }
+    .emp { flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.5rem; margin-top: calc(0.9rem - 0.4rem * var(--pq, 0)); }
+    .emp .rng { order: 1; flex: 1 1 100%; height: calc(40px - 12px * var(--pq, 0)); }
+    .pb-inc { margin: calc(0.5rem - 0.15rem * var(--pq, 0)) 0 calc(1rem - 0.4rem * var(--pq, 0)); padding-top: calc(0.9rem - 0.4rem * var(--pq, 0));
+      gap: calc(0.6rem - 0.35rem * var(--pq, 0)); }
     /* пункты — 12 px; самый длинный («Файлы для внедрения ИИ-сотрудников») на узком телефоне переносится под свой текст, а не
        мельчит весь список (FR-SITE214; владелец 04.12: «не мельчи сильно») */
     .pb-inc li { gap: 0.5rem; font-size: 12px; }
     .pb-card .t-go { height: 46px; font-size: 12px; }
+    /* запасной ход (FR-SITE278): поднять не вышло и плотнее, и мельче до 0,9 — это только 375×548 (iPhone SE в Safari с панелями):
+       кнопка короче, до кольца кружка (ширину ставит prLift), надпись по её середине; не помещается — плотнее на --ck */
+    #pricing .pb-card .t-go.pq-x { padding: 0 calc(1.3rem - 0.8rem * var(--ck, 0)); font-size: calc(12px - 1.5px * var(--ck, 0));
+      letter-spacing: calc(0.02em - 0.02em * var(--ck, 0)); gap: calc(0.65rem - 0.35rem * var(--ck, 0)); }
   }
   /* невысокий телефон (до 700 px): рамка влезает целиком */
   @container stage (max-width:767px) and (max-height:700px) {
     /* строка «Файлы для внедрения ИИ-сотрудников» со значками (FR-SITE214, FR-SITE236, FR-SITE253): пункты чуть плотнее,
        ползунок ниже — рамка цен над кнопкой письма без прокрутки (360 × 640) */
-    #pricing .pb-inc { gap: 0.45rem; padding-top: 0.75rem; } #pricing .emp .rng { height: 34px; } }
+    #pricing .pb-inc { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); padding-top: calc(0.75rem - 0.25rem * var(--pq, 0)); }
+    #pricing .emp .rng { height: calc(34px - 6px * var(--pq, 0)); } }
   /* ===== 9. вопросы ===== */
   /* FAQ — как кейсы и цены (владелец 03.12: «FAQ тоже слева и справа как везде»): на компьютере заголовок слева у середины, вопросы
      справа; на телефоне и в мобильной версии — заголовок по центру, вопросы под ним */
@@ -1261,7 +1272,10 @@
     .dpx-sy .nm { top: calc(100% + 3px); max-width: 7.5rem; }
     .spx-r .k { letter-spacing: 0.02em; }
   }
-  @container stage (max-width:380px) { .pbx { --tw: 96px; } .spx-r .k { font-size: 9px; } .spx-r .v { font-size: 13px; } }
+  @container stage (max-width:380px) { .pbx { --tw: 96px; } .spx-r .k { font-size: 9px; } .spx-r .v { font-size: 13px; }
+    /* узкий телефон (FR-SITE279): карточка схемы — 96 px, подписи — 72 px, и слова в 12 букв («Опубликовать», «applications») не
+       влезали; поля и зазор у значка меньше — подписи на 5 px шире. Что не влезает и так — меньше кеглем (pbxNmFit) */
+    .pbx-nd { gap: 0.32rem; padding: 0 0.4rem; } }
   /* невысокий телефон: сцена ниже — заголовок, сцена и кнопка внизу влезают без прокрутки */
   @container stage (max-width:1023px) and (max-height:760px) { .pbx { --ph: 172px; --st: 52px; --rh: 36px; } .pbx-pick button { height: 40px; } }
   @container stage (max-width:1023px) and (max-height:680px) { .pbx { --ph: 160px; --st: 46px; --rh: 34px; --tw: 92px; } .pbx-pick button { height: 36px; gap: 0.22rem; }
@@ -1981,7 +1995,8 @@
      3) низ рисунка заходит на кружок справа внизу — рисунок поднимается, но не выше шапки (deskBub; у сцен пути — все четыре одинаково,
         deskVts; ниже сцену не делаем — её высота и так по содержимому, FR-SITE247). Радар диагностики не поднимается (FR-SITE264;
         владелец 06.12: «сделай анимацию центрирование по середине а то смещено вверх видимо изза круга, пофиг на кружок»): он стоит
-        по середине высоты, на одной линии с текстом, — кружок справа внизу задевает разве что пустой угол его рамки.
+        по середине высоты, на одной линии с текстом, — кружок справа внизу задевает разве что пустой угол его рамки; на невысоком
+        окне шкалу и подпись из-под кружка убирает radClear (FR-SITE280).
      Координаты — по раскладке (offsetTop/offsetLeft от рамки), а не по экрану: соседние слайды сдвинуты анимацией смены */
   function frOff(el, fr) { var x = 0, y = 0; while (el && el !== fr) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x: x, y: y }; }
   function deskVt(sp, txt, vis, dx) {
@@ -2003,6 +2018,45 @@
     var dy = Math.min(p.y + el.offsetHeight - (b.top - gap), frOff(vis, fr).y - (hdr + 14));
     if (dy > 0.5) vis.style.top = -Math.round(dy) + 'px';
   }
+  /* диагностика, компьютер (FR-SITE280; владелец 07.12: «финально проверь что на всех любых размерах все ок отображается»): радар стоит
+     по середине высоты (FR-SITE264), и на невысоком окне (1024×600…1280×720, телефон боком) правый край шкалы уровней и подпись под ней
+     уходили под кружок справа внизу — на 1024×640 на 43 px. Теперь шкала и подпись (каждая из пяти — по своему тексту, а не по ширине
+     строки) держат от кольца кружка 8 px, как кнопки (FR-SITE232): радар встаёт левее ровно на нужное, не ближе отступа колонок к тексту
+     (как цены и вопросы, deskSide); не хватило — рисунок радара ниже ростом: группа остаётся по середине, а её низ поднимается на половину
+     разницы (не ниже 240 px); остаток — вверх, не выше шапки. На 1024×768…1920×1080 шкала и подпись кружок не задевают — там как было */
+  function radClear(vis) {
+    var fr = vis.closest('.frame'), pr = $('#bubble-probe'), rd = $('#radar', vis), txt = vis.previousElementSibling;
+    if (!fr || !pr || !pr.offsetWidth || !rd || !txt) return;
+    var b = rr(pr), R = b.width / 2 + RINGP + 8, cx = b.left + b.width / 2, cy = b.top + b.height / 2,
+        /* сколько не хватает до круга кружка с кольцом и 8 px: h — влево, иначе — вверх (у круга мешает ближайшая к центру точка) */
+        need = function (h) {
+          var m = 0;
+          $$('.lvbar span, .rd-cap span', vis).forEach(function (e) {
+            var p = frOff(e, fr), x1 = p.x, w = e.offsetWidth, y2 = p.y + e.offsetHeight, r = e.getBoundingClientRect(), g, q, nx, ny, u;
+            if (e.parentNode.classList.contains('rd-cap') && r.width) {
+              g = document.createRange(); g.selectNodeContents(e); q = g.getBoundingClientRect();
+              x1 = p.x + (q.left - r.left) * e.offsetWidth / r.width; w = q.width * e.offsetWidth / r.width;
+            }
+            nx = Math.max(x1, Math.min(cx, x1 + w)); ny = Math.max(p.y, Math.min(cy, y2));
+            if ((nx - cx) * (nx - cx) + (ny - cy) * (ny - cy) >= R * R) return;
+            u = h ? ny - cy : nx - cx; u = Math.sqrt(R * R - u * u);
+            m = Math.max(m, h ? x1 + w - (cx - u) : y2 - (cy - u));
+          });
+          return m;
+        },
+        n = need(true), vb, s, hdr;
+    if (n <= 0.5) return;
+    vb = visBox(vis);
+    s = Math.min(Math.ceil(n), Math.floor(frOff(vis, fr).x + vb.l - (frOff(txt, fr).x + txt.offsetWidth + (parseFloat(getComputedStyle(vis.parentNode).columnGap) || 0))));
+    if (s > 0) vis.style.left = ((parseFloat(vis.style.left) || 0) - s) + 'px';
+    n = need(false); if (n <= 0.5) return;
+    /* радар — SVG: у него нет offsetHeight; высота — по рамке, в масштабе раскладки его обёртки (у соседних слайдов свой масштаб смены) */
+    var rw = rd.parentNode.getBoundingClientRect().width, rh = rw ? rd.getBoundingClientRect().height * rd.parentNode.offsetWidth / rw : 0;
+    if (rh - 2 * n > 240) rd.style.maxHeight = Math.floor(rh - 2 * n) + 'px'; else if (rh > 240) rd.style.maxHeight = '240px';
+    n = need(false); if (n <= 0.5) return;
+    hdr = parseFloat(getComputedStyle($('#cv')).getPropertyValue('--hdr')) || 66;
+    s = Math.min(Math.ceil(n), frOff(vis, fr).y - (hdr + 14)); if (s > 0.5) vis.style.top = -Math.round(s) + 'px';
+  }
   /* компьютер, цены и вопросы (ред. FR-SITE211; владелец 04.12, ночь: «Там, где прайс, тоже, короче, не по центру это все выровнено»,
      «FAQ тоже… Надо там по центру»): левая колонка — где стояла, карточка цен и список вопросов — по центру правой части экрана, как
      рисунки других экранов (между правым краем текста и правым краем экрана). Заходит на кружок справа внизу — встаёт левее ровно на
@@ -2019,7 +2073,7 @@
      Сцена заходит на кружок справа внизу — она поднимается (deskBub); ниже её не делаем: высота сцены и так по содержимому (FR-SITE247) */
   function deskVts(list) {
     var path = [], rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, dx = null, th = 0;
-    list.forEach(function (a) { if (a[2].querySelector('.sc')) path.push(a); else deskVt(a[0], a[1], a[2]); });
+    list.forEach(function (a) { if (a[2].querySelector('.sc')) path.push(a); else { deskVt(a[0], a[1], a[2]); radClear(a[2]); } });
     if (!path.length) return;
     path.forEach(function (a) { th = Math.max(th, a[1].offsetHeight); });
     path.forEach(function (a) { a[1].style.minHeight = th + 'px'; });
@@ -2252,6 +2306,8 @@
         /* компьютер: видимый левый край рисунка — ровно у начала колонки, у середины экрана; карточка-коробка с .vis-mid пару
            «текст + рисунок» тоже центрует — иначе её правый край уходит под кружок */
         if (!fill || vis.classList.contains('vis-mid')) { var vb0 = visBox(vis), vl = vb0.l; if (!fill && Math.abs(vl) > 1) vis.style.left = Math.round(-vl) + 'px'; deskCenter(sp, txt, vis, vb0); }
+        /* радар лендинга ИИ-стратегии (экран без .vt) — так же: шкала и подпись не под кружком (FR-SITE280) */
+        radClear(vis);
         return;
       }
       /* телефон и планшет: отступ сверху считаем сами — автоматический (планшет: margin: auto) сбивал середину вдвое */
@@ -2459,7 +2515,7 @@
      вакансий и т. д. — они серые приходят»); подпись — до 16 знаков: на телефоне 320 px она под значком слева от ИИ-сотрудника */
   var PBX = [
     { k: 'mgmt', ic: 'fa-sitemap', lay: 'T', g: [[0], [1], [2], [3, 4]],
-      y: [['fa-video', 'Zoom', 'Zoom', 'fa-circle-play', 'Запись', 'Recording'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'Письмо', 'Email'], ['fa-calendar-days', 'Календарь', 'Calendar', 'fa-calendar-check', 'Встреча', 'Meeting'],
+      y: [['fa-video', 'Zoom', 'Zoom', 'fa-circle-play', 'Запись', 'Recording'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'Письмо', 'Email'], ['fa-calendar-days', 'Календарь', 'Calendar', 'fa-bell', 'Напоминание', 'Reminder'],
           ['fa-list-check', 'Трекер задач', 'Task tracker', 'fa-square-check', 'Задача', 'Task']],
       s: [0, 3, 1, 2],
       nc: ['fa-calendar-check', 'Спорная встреча', 'Heated meeting'],
@@ -2473,7 +2529,7 @@
             b: 'AI Executive Assistant' } },
     { k: 'hr', ic: 'fa-user-plus', lay: 'F', g: [[0], [1, 2, 3], [], [4]],
       y: [['fa-id-card', 'ATS', 'ATS', 'fa-user-check', 'Кандидат', 'Candidate'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'Отклик', 'Application'], ['fa-calendar-days', 'Календарь', 'Calendar', 'fa-calendar-check', 'Интервью', 'Interview'], ['fa-file-lines', 'Документы', 'Docs', 'fa-file-pen', 'Вакансия', 'Job post']],
-      s: [3, 0, 1, 2],
+      s: [3, 1, 0, 2],
       nc: ['fa-user-check', 'Сложный кандидат', 'Tricky candidate'],
       ru: { n: 'HR', p: 'Найм', say: '«Пишем вакансию, отклики приходят в ATS и на почту, отбираем резюме — подходящих нет, переписываем вакансию, — и проводим интервью»',
             a: [['Пишем вакансию', 'Написать вакансию', 'h'], ['приходят в ATS', 'Принять отклики', 's', 'fa-id-card'], ['на почту', 'Собрать письма', 's', 'fa-envelope'], ['отбираем резюме', 'Отобрать резюме', 'h'], ['проводим интервью', 'Провести интервью', 'h']],
@@ -2486,11 +2542,11 @@
     { k: 'sales', ic: 'fa-handshake', lay: 'T', g: [[0], [1], [2], [3, 4]],
       y: [['fa-address-book', 'CRM', 'CRM', 'fa-handshake', 'Сделка', 'Deal'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'КП', 'Proposal'], ['fa-phone', 'Телефония', 'Phone', 'fa-phone-volume', 'Звонок', 'Call'],
           ['fa-comments', 'Мессенджеры', 'Messengers', 'fa-comment', 'Сообщение', 'Message'], ['fa-calendar-days', 'Календарь', 'Calendar', 'fa-calendar-check', 'Встреча', 'Meeting']],
-      s: [2, 0, 1, 3],
+      s: [2, 1, 0, 3],
       nc: ['fa-handshake', 'Крупная сделка', 'Large deal'],
       ru: { n: 'Продажи', p: 'Обработка заявки', say: '«Заявки падают с сайта в CRM, менеджер собирает КП вручную, согласует цену с руководителем — не прошло, переделывает, — отправляет КП и дожимает клиента»',
             a: [['с сайта в CRM', 'Принять заявку', 's', 'fa-address-book'], ['собирает КП вручную', 'Собрать КП', 'h'], ['согласует цену', 'Согласовать цену', 'h'], ['отправляет КП', 'Отправить КП', 'h'], ['дожимает клиента', 'Дожать клиента', 'h']],
-            t: [['Квалифицировать лид', 'a', 'fa-filter'], ['Составить КП', 'a', 'fa-file-invoice'], ['Утвердить цену', 'h', 'fa-user-check'], ['Отправить и дожать', 'a', 'fa-paper-plane']],
+            t: [['Оценить лид', 'a', 'fa-filter'], ['Составить КП', 'a', 'fa-file-invoice'], ['Утвердить цену', 'h', 'fa-user-check'], ['Отправить и дожать', 'a', 'fa-paper-plane']],
             b: 'ИИ-менеджер продаж' },
       en: { n: 'Sales', p: 'Lead handling', say: '“Leads land in the CRM from the website, a manager builds the proposal by hand, agrees the price with the boss — if it fails, redoes it — sends the proposal and follows up”',
             a: [['in the CRM', 'Receive the lead', 's', 'fa-address-book'], ['builds the proposal by hand', 'Build the proposal', 'h'], ['agrees the price', 'Agree the price', 'h'], ['sends the proposal', 'Send the proposal', 'h'], ['follows up', 'Follow up', 'h']],
@@ -2508,11 +2564,11 @@
       en: { n: 'Support', p: 'Customer requests', say: '“Questions come into chat and email, we dig through old threads for the answer, reply to the client — if it didn’t help, we dig again — and close the request”',
             a: [['into chat', 'Take chat requests', 's', 'fa-comments'], ['and email', 'Take emails', 's', 'fa-envelope'], ['dig through old threads', 'Find the answer', 'h'], ['reply to the client', 'Reply to the client', 'h'], ['close the request', 'Close the request', 'h']],
             t: [['Collect requests', 'a', 'fa-inbox'], ['Draft the answer', 'a', 'fa-reply'], ['Check the answer', 'h', 'fa-user-check'], ['Reply to the client', 'a', 'fa-paper-plane']],
-            b: 'AI Support Agent' } },
+            b: 'AI Support Rep' } },
     { k: 'smm', ic: 'fa-hashtag', lay: 'T', g: [[0], [1], [2], [3, 4]],
       y: [['fa-book-open', 'Notion', 'Notion', 'fa-lightbulb', 'Идея', 'Idea'], ['fa-brands fa-instagram', 'Instagram', 'Instagram', 'fa-heart', 'Комментарий', 'Comment'], ['fa-brands fa-telegram', 'Telegram', 'Telegram', 'fa-paper-plane', 'Пост', 'Post'],
           ['fa-calendar-days', 'Планировщик', 'Scheduler', 'fa-clock', 'Расписание', 'Schedule']],
-      s: [0, 3, 2, 1],
+      s: [0, 2, 3, 1],
       nc: ['fa-comment', 'Резкий отзыв', 'Harsh comment'],
       ru: { n: 'SMM', p: 'Контент-план', say: '«Собираем идеи в Notion, пишем посты, согласуем с руководителем — не понравилось, переписываем, — публикуем в соцсетях и отвечаем на комментарии»',
             a: [['идеи в Notion', 'Собрать идеи', 's', 'fa-book-open'], ['пишем посты', 'Написать посты', 'h'], ['согласуем с руководителем', 'Согласовать пост', 'h'], ['публикуем в соцсетях', 'Опубликовать посты', 's', 'fa-brands fa-instagram'], ['отвечаем на комментарии', 'Ответить на комментарии', 'h']],
@@ -2525,27 +2581,27 @@
     { k: 'marketing', ic: 'fa-bullhorn', lay: 'T', g: [[0], [1], [2], [3, 4]],
       y: [['fa-address-book', 'CRM', 'CRM', 'fa-users', 'Аудитория', 'Audience'], ['fa-bullhorn', 'Рекламный кабинет', 'Ads manager', 'fa-rectangle-ad', 'Объявление', 'Ad'], ['fa-chart-line', 'Веб-аналитика', 'Web analytics', 'fa-chart-simple', 'Конверсии', 'Conversions'],
           ['fa-table', 'Таблицы', 'Sheets', 'fa-table-cells', 'Отчёт', 'Report']],
-      s: [0, 1, 3, 2],
+      s: [0, 1, 2, 3],
       nc: ['fa-users', 'Узкая аудитория', 'Niche audience'],
       ru: { n: 'Маркетинг', p: 'Рекламные кампании', say: '«Выгружаем аудитории из CRM, запускаем рекламу, проверяем окупаемость — не окупается, перезапускаем, — масштабируем лучшие кампании и пишем отчёт»',
-            a: [['аудитории из CRM', 'Выгрузить аудитории', 's', 'fa-address-book'], ['запускаем рекламу', 'Запустить рекламу', 'h'], ['проверяем окупаемость', 'Проверить окупаемость', 'h'], ['масштабируем лучшие кампании', 'Масштабировать лучшее', 'h'], ['пишем отчёт', 'Написать отчёт', 'h']],
-            t: [['Собрать аудитории', 'a', 'fa-users'], ['Запустить кампании', 'a', 'fa-bullhorn'], ['Утвердить бюджет', 'h', 'fa-user-check'], ['Масштабировать и отчитаться', 'a', 'fa-chart-line']],
+            a: [['аудитории из CRM', 'Выгрузить аудитории', 's', 'fa-address-book'], ['запускаем рекламу', 'Запустить рекламу', 'h'], ['проверяем окупаемость', 'Проверить окупаемость', 'h'], ['масштабируем лучшие кампании', 'Усилить лучшее', 'h'], ['пишем отчёт', 'Написать отчёт', 'h']],
+            t: [['Собрать аудитории', 'a', 'fa-users'], ['Запустить кампании', 'a', 'fa-bullhorn'], ['Утвердить бюджет', 'h', 'fa-user-check'], ['Усилить и отчитаться', 'a', 'fa-chart-line']],
             b: 'ИИ-маркетолог' },
       en: { n: 'Marketing', p: 'Ad campaigns', say: '“We export audiences from the CRM, launch the ads, check the payback — if it doesn’t pay, we relaunch — scale the best campaigns and write the report”',
             a: [['audiences from the CRM', 'Export audiences', 's', 'fa-address-book'], ['launch the ads', 'Launch the ads', 'h'], ['check the payback', 'Check the payback', 'h'], ['scale the best campaigns', 'Scale the best', 'h'], ['write the report', 'Write the report', 'h']],
             t: [['Build audiences', 'a', 'fa-users'], ['Run campaigns', 'a', 'fa-bullhorn'], ['Approve the budget', 'h', 'fa-user-check'], ['Scale and report', 'a', 'fa-chart-line']],
             b: 'AI Marketer' } },
     { k: 'analytics', ic: 'fa-chart-line', lay: 'M', g: [[0, 1], [2], [3], [4]],
-      y: [['fa-database', '1С', 'ERP', 'fa-file-invoice', 'Выгрузка', 'Export'], ['fa-address-book', 'CRM', 'CRM', 'fa-users', 'Клиенты', 'Customers'], ['fa-table', 'Таблицы', 'Sheets', 'fa-table-cells', 'Сводка', 'Summary'],
-          ['fa-chart-pie', 'BI', 'BI', 'fa-chart-pie', 'Дашборд', 'Dashboard'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'Отчёт', 'Report']],
-      s: [0, 3, 2, 4],
+      y: [['fa-database', '1С', 'ERP', 'fa-file-invoice', 'Выгрузка', 'Export'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'Отчёт', 'Report'], ['fa-table', 'Таблицы', 'Sheets', 'fa-table-cells', 'Сводка', 'Summary'],
+          ['fa-chart-pie', 'BI', 'BI', 'fa-chart-pie', 'Дашборд', 'Dashboard']],
+      s: [0, 3, 2, 1],
       nc: ['fa-chart-simple', 'Странные цифры', 'Strange numbers'],
-      ru: { n: 'Аналитика', p: 'Отчёт руководителю', say: '«Выгружаем данные из 1С и CRM, сводим всё в Excel, проверяем цифры — не сходится, сводим заново, — и отправляем отчёт руководителю»',
-            a: [['из 1С', 'Выгрузить из 1С', 's', 'fa-database'], ['и CRM', 'Выгрузить из CRM', 's', 'fa-address-book'], ['сводим всё в Excel', 'Свести в Excel', 'h'], ['проверяем цифры', 'Проверить цифры', 'h'], ['отправляем отчёт', 'Отправить отчёт', 'h']],
+      ru: { n: 'Аналитика', p: 'Отчёт руководителю', say: '«Выгружаем данные из 1С, отчёты отделов приходят на почту, сводим всё в Excel, проверяем цифры — не сходится, сводим заново, — и отправляем отчёт»',
+            a: [['из 1С', 'Выгрузить из 1С', 's', 'fa-database'], ['на почту', 'Принять отчёты', 's', 'fa-envelope'], ['сводим всё в Excel', 'Свести в Excel', 'h'], ['проверяем цифры', 'Проверить цифры', 'h'], ['отправляем отчёт', 'Отправить отчёт', 'h']],
             t: [['Собрать данные', 'a', 'fa-database'], ['Построить отчёт', 'a', 'fa-chart-pie'], ['Проверить выводы', 'h', 'fa-user-check'], ['Разослать отчёт', 'a', 'fa-paper-plane']],
             b: 'ИИ-аналитик' },
-      en: { n: 'Analytics', p: 'Management report', say: '“We export data from the ERP and the CRM, merge it all in Excel, check the numbers — if they don’t add up, merge again — and send the report to the boss”',
-            a: [['from the ERP', 'Export from the ERP', 's', 'fa-database'], ['and the CRM', 'Export from the CRM', 's', 'fa-address-book'], ['merge it all in Excel', 'Merge in Excel', 'h'], ['check the numbers', 'Check the numbers', 'h'], ['send the report', 'Send the report', 'h']],
+      en: { n: 'Analytics', p: 'Management report', say: '“We export data from the ERP, department reports arrive by email, we merge it all in Excel, check the numbers — if they don’t add up, merge again — and send the report”',
+            a: [['from the ERP', 'Export from the ERP', 's', 'fa-database'], ['by email', 'Receive reports', 's', 'fa-envelope'], ['merge it all in Excel', 'Merge in Excel', 'h'], ['check the numbers', 'Check the numbers', 'h'], ['send the report', 'Send the report', 'h']],
             t: [['Collect the data', 'a', 'fa-database'], ['Build the report', 'a', 'fa-chart-pie'], ['Check the insights', 'h', 'fa-user-check'], ['Send the report', 'a', 'fa-paper-plane']],
             b: 'AI Analyst' } },
     { k: 'design', ic: 'fa-pen-nib', lay: 'F', g: [[0], [1, 2], [3], [4]],
@@ -2574,9 +2630,9 @@
             t: [['Break down the ticket', 'a', 'fa-clipboard-list'], ['Write the code', 'a', 'fa-code'], ['Review the code', 'h', 'fa-user-check'], ['Ship the release', 'a', 'fa-rocket']],
             b: 'AI Developer' } },
     { k: 'eng', ic: 'fa-server', lay: 'M', g: [[0, 1], [2], [3], [4]],
-      y: [['fa-chart-line', 'Мониторинг', 'Monitoring', 'fa-bell', 'Алерт', 'Alert'], ['fa-headset', 'Хелпдеск', 'Help desk', 'fa-ticket', 'Жалоба', 'Complaint'], ['fa-scroll', 'Логи', 'Logs', 'fa-magnifying-glass', 'Причина', 'Root cause'],
-          ['fa-server', 'Серверы', 'Servers', 'fa-arrows-rotate', 'Перезапуск', 'Restart'], ['fa-book', 'База знаний', 'Knowledge base', 'fa-file-lines', 'Разбор', 'Postmortem']],
-      s: [0, 2, 3, 4],
+      y: [['fa-chart-line', 'Мониторинг', 'Monitoring', 'fa-bell', 'Алерт', 'Alert'], ['fa-headset', 'Хелпдеск', 'Help desk', 'fa-ticket', 'Инцидент', 'Incident'], ['fa-scroll', 'Логи', 'Logs', 'fa-magnifying-glass', 'Причина', 'Root cause'],
+          ['fa-book', 'База знаний', 'Knowledge base', 'fa-file-lines', 'Разбор', 'Postmortem']],
+      s: [0, 2, 1, 3],
       nc: ['fa-bell', 'Незнакомый алерт', 'Unfamiliar alert'],
       ru: { n: 'Инжиниринг', p: 'Инциденты', say: '«Алерты приходят из мониторинга, жалобы — из поддержки, ищем причину по логам, чиним и проверяем — не помогло, ищем дальше, — и пишем разбор инцидента»',
             a: [['из мониторинга', 'Поднять алерт', 's', 'fa-chart-line'], ['из поддержки', 'Принять жалобу', 's', 'fa-headset'], ['ищем причину', 'Найти причину', 'h'], ['чиним и проверяем', 'Починить и проверить', 'h'], ['пишем разбор', 'Написать разбор', 'h']],
@@ -2691,6 +2747,16 @@
   }
   /* схема целиком: карточки (значок и глагол, цвет — кто делает), связи под ними — цвета карточки, из которой выходят; on — сразу
      собранной, без анимации */
+  /* подпись карточки не влезает в две строки или слово шире карточки (узкий телефон, FR-SITE279; владелец 07.12: «финально проверь что
+     на всех любых размерах все ок отображается» — на 320 и 360 px обрезались «Опубликовать посты», «Сделать макет постов», «Receive
+     applications») — кегль этой карточки меньше по 0,5 px, но не меньше 9,5 px. Карточки значком над словами (.vt) — свои правила */
+  function pbxNmFit(box) {
+    if (!box) return;
+    $$('.pbx-nd:not(.vt) .nm', box).forEach(function (n) {
+      n.style.fontSize = ''; var fs = parseFloat(getComputedStyle(n).fontSize), g = 0;
+      while ((n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 1) && fs > 9.5 && g++ < 6) { fs -= 0.5; n.style.fontSize = fs + 'px'; }
+    });
+  }
   function pbxMap(G, items, edges, on) {
     var h = '', sv = '', lb = '', o1 = on ? ' on' : '';
     edges.forEach(function (e, j) {
@@ -2731,6 +2797,7 @@
     var d = PBX[pbxI], L = d[state.lang], S = pbxStage(), tx = pq('.pbx-txt'), ops = pq('.pbx-ops'), tb = pq('.pbx-tb'), bot = pq('.pbx-bot');
     ops.innerHTML = pbxMap(pbxGeo(S.W, S.H, pbxLay(d)), L.a.map(function (a) { return [a[1], a[2], a[3]]; }), pbxLay(d).e, k);
     if (tb) tb.innerHTML = pbxMap(pbxGeo(S.W, S.H, LAY.B), L.t, LAY.B.e);
+    pbxNmFit(ops); pbxNmFit(tb);
     if (bot) bot.innerHTML = '';
     PB.classList.remove('heard');
     /* место под весь рассказ — сразу, чтобы строки не прыгали, пока он печатается */
@@ -2864,8 +2931,10 @@
   }
   /* карточка на телефоне встаёт значком над словами (.vt): слова гаснут, пока она едет на место, и проступают уже в новом виде */
   function agVt(nd, now) {
-    if (now) { nd.classList.add('vt'); return; }
-    nd.classList.add('vf'); pbxLater(function () { nd.classList.add('vt'); nd.classList.remove('vf'); }, 650);
+    /* у значка над словами свой кегль и перенос (.vt) — подгонка по прежней ширине (pbxNmFit) снимается */
+    var n = nd.querySelector('.nm'), go = function () { nd.classList.add('vt'); if (n) n.style.fontSize = ''; };
+    if (now) { go(); return; }
+    nd.classList.add('vf'); pbxLater(function () { go(); nd.classList.remove('vf'); }, 650);
   }
   /* кольцо ИИ-сотрудника (FR-SITE223, ред. FR-SITE231): оранжевое — узкой дугой по линии к карточке человека (угол по часовой стрелке
      от «12 часов»); карточки человека нет — к третьей. Место навыков общее у трёх сцен — и сторона одна. agHq — какая карточка */
@@ -3031,7 +3100,7 @@
       en = '<svg class="pbx-eg dpx-en" viewBox="0 0 ' + fx(S.W) + ' ' + fx(S.H) + '" aria-hidden="true" focusable="false">' + en + '</svg>';
     }
     S.st.innerHTML = en + dpSys(d, g, S.W, S.H, false) + tb + agHTML(L, 'dpx-ag' + (k ? ' on' : ' hg'), '100%', g);
-    agAll(pq('.dpx-ag'));
+    agAll(pq('.dpx-ag')); pbxNmFit(S.st);
   }
   /* ИИ-сотрудник проявляется слева, системы справа — серые */
   function dpS0() {
@@ -3923,7 +3992,7 @@
   }
   function fitPricing() {
     var fr = $('#pricing .frame'), inn = fr && fr.firstElementChild; if (!inn) return;
-    inn.style.zoom = ''; inn.style.marginTop = ''; fitPrices();
+    inn._z0 = ''; prOff(inn); inn.style.marginTop = ''; fitPrices();
     /* телефон: не мельче 0,9 (владелец 02.12: «всё мелко, ничего не видно») — если и так не влезает, экран цен листается */
     var cs = getComputedStyle(fr), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), zmin = SW() < 768 ? 0.9 : 0.5;
     for (var i = 0; i < 3; i++) {
@@ -3932,7 +4001,66 @@
       inn.style.zoom = Math.max(zmin, z * room / now * 0.995).toFixed(4);
       if (z <= zmin) break;
     }
-    prMid(fr, inn);
+    inn._z0 = inn.style.zoom; prLift(fr, inn); prMid(fr, inn);
+  }
+  /* цены, телефон (FR-SITE278): кнопка «Начать ИИ-трансформацию» и кольцо кружка — в координатах холста. Кнопка — по раскладке
+     (offsetTop/offsetLeft от рамки, рамка — во весь холст), а не по экрану: при первом показе карточка ещё въезжает (.st) — по экрану
+     она ниже на 20 с лишним px, и подъём выходил больше нужного. Внутри ужатой (zoom) карточки offset-координаты — в её собственных
+     px, на холсте они меньше в zoom раз. null — кружка нет, не телефон, другая страница */
+  function prGeo(fr) {
+    var a = $('#pb-go'), pr = $('#bubble-probe'), inn = fr && fr.firstElementChild;
+    if (!a || !inn || !pr || !pr.offsetWidth || !a.offsetWidth || !CTAV || !CV().m || SW() >= 768 || bubTop($('#pricing')) == null) return null;
+    var z = parseFloat(inn.style.zoom) || 1, o = frOff(a, fr), b = rr(pr);
+    return { z: z, x: o.x * z, y: o.y * z, w: a.offsetWidth * z, rc: a.offsetHeight * z / 2, top: inn.offsetTop * z,
+      bx: b.left + b.width / 2, by: b.top + b.height / 2, R: b.width / 2 + RINGP + 8 };
+  }
+  /* на сколько кнопке подняться, чтобы её скруглённый край был не ближе 8 px к кольцу кружка (как ctaNeed у кнопки под рисунком), со
+     знаком: меньше нуля — запас (по нему prLift считает долю поджатия; без знака запас терялся, и окно 700×700 поджималось целиком
+     вместо половины). Кружка нет или он не на высоте кнопки — -1e9 */
+  function prNeed(fr) {
+    var q = prGeo(fr); if (!q) return -1e9;
+    var d = q.R + q.rc, dx = q.bx - Math.max(q.x + q.rc, Math.min(q.x + q.w - q.rc, q.bx));
+    return Math.abs(dx) < d ? q.y + q.rc - (q.by - Math.sqrt(d * d - dx * dx)) : -1e9;
+  }
+  /* поджатие цен снято: отступы из стилей, масштаб — тот, что подобрал fitPricing (_z0), кнопка во всю ширину */
+  function prOff(inn) {
+    var sl = $('#pricing'), a = $('#pb-go');
+    if (sl) sl.style.removeProperty('--pq');
+    if (a) { a.classList.remove('pq-x'); a.style.width = ''; a.style.removeProperty('--ck'); }
+    inn.style.zoom = inn._z0 || '';
+  }
+  /* цены, невысокий телефон (FR-SITE278; владелец 07.12: «финально проверь что на всех любых размерах все ок отображается»): кружок
+     закрывал правую часть кнопки (390×664, 393×659, 375×667, 360×640, 320×568 — на 62–71 px). Как под рисунком (FR-SITE232), кнопка
+     остаётся во всю ширину карточки, а группа над ней поднимается — по шагам и ровно на нужное:
+     1) отступы и зазоры цен плотнее (--pq до 1: надзаголовок, заголовок → карточка, поля карточки, цена, ползунок, пункты) — это
+        поднимает кнопку на 52–63 px; доля — по прямой, потом замером;
+     2) не хватило — мельче, но не мельче 0,9 (владелец 02.12: «всё мелко, ничего не видно»);
+     3) не хватило и так (375×548 — iPhone SE в Safari с панелями) — кнопка короче: от левого края карточки до кольца кружка, надпись
+        по её середине; не помещается — плотнее (--ck); не помещается и так — во всю ширину, как было (кружок не прячется, FR-SITE217).
+     Сброс и пересчёт — при каждой раскладке и движении ползунка (fitPricing) и когда карточка меняет высоту (значки и шрифт пришли) */
+  function prLift(fr, inn) {
+    prOff(inn);
+    var sl = $('#pricing'), a = $('#pb-go'), nd = prNeed(fr); if (nd <= 0) return;
+    sl.style.setProperty('--pq', '1');
+    var n1 = prNeed(fr);
+    if (n1 <= 0) {
+      var q = Math.max(0.02, Math.min(1, Math.ceil(nd / (nd - n1) * 100) / 100));
+      for (;;) { sl.style.setProperty('--pq', q.toFixed(2)); if (q >= 1 || prNeed(fr) <= 0) return; q = Math.min(1, q + 0.02); }
+    }
+    var z = parseFloat(inn.style.zoom) || 1;
+    for (var i = 0; i < 4 && n1 > 0 && z > 0.9; i++) {
+      var g = prGeo(fr), h = g.y + 2 * g.rc - g.top;
+      z = Math.max(0.9, z * (h - Math.ceil(n1)) / h); inn.style.zoom = z.toFixed(4); n1 = prNeed(fr);
+    }
+    if (n1 <= 0) return;
+    var e = prGeo(fr), d = e.R + e.rc, dy = Math.abs(e.y + e.rc - e.by), x1 = dy < d ? e.bx - Math.sqrt(d * d - dy * dy) + e.rc : e.x + e.w,
+        fits = function () { return a.scrollWidth <= a.clientWidth + 0.5; };
+    a.classList.add('pq-x'); a.style.width = Math.floor((x1 - e.x) / e.z) + 'px';
+    if (fits()) return;
+    a.style.setProperty('--ck', '1');
+    if (!fits()) { a.classList.remove('pq-x'); a.style.width = ''; a.style.removeProperty('--ck'); return; }
+    for (var c = 0.1; c < 1; c += 0.1) { a.style.setProperty('--ck', c.toFixed(1)); if (fits()) return; }
+    a.style.setProperty('--ck', '1');
   }
   /* телефон (FR-SITE276; владелец 07.12 к экрану цен: «тут можно чуть ниже поставить элементы все»): заголовок и карточка цен — не
      под самой шапкой, а по середине места между шапкой и кружком справа внизу, как группы других экранов (mobLayout): карточка во
@@ -3949,8 +4077,14 @@
   }
   /* значки и шрифты приходят позже и прибавляют карточке 4–6 px — без перерасчёта она стояла ниже середины, а после первого движения
      ползунка вставала на место. Отступ сверху размер блока не меняет — наблюдатель сам себя не будит */
+  var prRaf = 0;
   if (window.ResizeObserver && $('#pricing .frame > .inner')) new ResizeObserver(function () {
     var fr = $('#pricing .frame'), inn = fr.firstElementChild; inn.style.marginTop = ''; prMid(fr, inn);
+    /* …и подъём кнопки над кружком (FR-SITE278): карточка выросла — кнопка снова задевала кольцо на те же 4–6 px, и масштаб, подобранный
+       до значков, уже не тот — всё считается заново (fitPricing), но в следующем кадре: поджатие меняет высоту блока, а менять размер
+       наблюдаемого блока в его же обработчике нельзя (браузер ругается «ResizeObserver loop»). Расчёт идёт с нуля, поэтому при той же
+       карточке даёт тот же размер — наблюдатель будит себя не больше одного раза */
+    if (prNeed(fr) > 0 || $('#pricing').style.getPropertyValue('--pq')) { cancelAnimationFrame(prRaf); prRaf = requestAnimationFrame(fitPricing); }
   }).observe($('#pricing .frame > .inner'));
   if ($('#emp-n')) {
     /* цена меняется во время перетаскивания — событие input; число можно набрать: от 251 — «251+» и «По запросу» (FR-SITE214, FR-SITE265) */

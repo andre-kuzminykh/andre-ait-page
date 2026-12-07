@@ -73,6 +73,25 @@ def test_automation_ru_hero_four_lines():
     assert "container-type:inline-size" in html and "100cqi / 17.6" in html
 
 
+def test_automation_en_hero_fits_phone_width():
+    """FR-SITE281 (владелец 07.12: «финально проверь что на всех любых размерах все ок отображается»): неразрывная строка
+    «business process automation» (≈ 15,66em в JetBrains Mono 800) была шире колонки телефона — /automation/ уезжала вбок
+    (390 px — на 21 px, 360 — на 51, 320 — на 91). Кегль — прежний, но не больше ширины колонки / 15,9; с 768 px — как был."""
+    with open(os.path.join(_ROOT, "automation/index.html"), encoding="utf-8") as f:
+        html = f.read()
+    assert '<div class="hero-fit"><h1 class="hero" id="hero-h">' in html
+    assert ".hero-fit{container-type:inline-size}" in html
+    assert ".hero{font-size:min(clamp(1.55rem,5vw,3.3rem),calc((100vw - 46px) / 15.9))}" in html
+    assert "@supports (font-size:1cqi){ .hero{font-size:min(clamp(1.55rem,5vw,3.3rem),calc(100cqi / 15.9))} }" in html
+    assert ".hero .plum,.hero .flame{white-space:nowrap}" in html, "строка по-прежнему неразрывная"
+    # модель: колонка = окно − 45 px; строка 15,66em влезает на любом телефоне, а с 768 px кегль — прежний (5vw / 3,3rem)
+    for w in (320, 360, 375, 390, 414, 430):
+        fs = min(max(1.55 * 16, 0.05 * w), 3.3 * 16, (w - 45) / 15.9)
+        assert 15.66 * fs <= w - 45, w
+    for w in (768, 1024, 1440):
+        assert (w - 45) / 15.9 >= min(max(1.55 * 16, 0.05 * w), 3.3 * 16), w
+
+
 # ── FR-SITE6: без теней за иконками-плитками героя ────────────────────────
 
 def test_no_tile_shadows():

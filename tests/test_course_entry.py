@@ -81,7 +81,8 @@ def test_pages_are_structurally_identical():
             ["course", "roles", "skills"]
     style = lambda h: h[h.index("<style>"):h.index("</style>")]          # noqa: E731
     # FR-SITE80/81: у русской страницы свой шрифт (Montserrat) и подгонка
-    # заголовка под ширину — владелец просил только /automation_ru/; всё
+    # заголовка под ширину — владелец просил только /automation_ru/; у
+    # английской своя подгонка — строка не шире телефона (FR-SITE281); всё
     # остальное в стилях общее
     def typo(h, c):
         s = style(h).replace(c["font_family"], "@")

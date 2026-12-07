@@ -711,11 +711,13 @@ def test_pricing_controls_and_cards():
     assert "var row = $('#pb-row'); row.classList.toggle('req', !S);" in js and ".t-pr .req .num {" in html
     assert ".t-pr .ask" not in html and "row.classList.toggle('free'" not in js
     # телефон: «Сотрудников» и число строкой, ползунок под ними во всю ширину; ужатие не мельче 0,9; на невысоком — без строки-повтора
-    assert ".emp { flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.5rem; margin-top: 0.9rem; }" in css
-    assert ".emp .rng { order: 1; flex: 1 1 100%; height: 40px; }" in css
+    # отступы телефона — с поджатием над кружком (--pq, FR-SITE278): без него — прежние 0.9rem, 40 px, 0.45rem, 0.75rem, 34 px
+    assert ".emp { flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.5rem; margin-top: calc(0.9rem - 0.4rem * var(--pq, 0)); }" in css
+    assert ".emp .rng { order: 1; flex: 1 1 100%; height: calc(40px - 12px * var(--pq, 0)); }" in css
     assert ("@container stage (max-width:767px) and (max-height:700px) {\n    /* строка «Файлы для внедрения ИИ-сотрудников» со значками "
             "(FR-SITE214, FR-SITE236, FR-SITE253): пункты чуть плотнее,") in html
-    assert "#pricing .pb-inc { gap: 0.45rem; padding-top: 0.75rem; } #pricing .emp .rng { height: 34px; } }" in css
+    assert ("#pricing .pb-inc { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); padding-top: calc(0.75rem - 0.25rem * var(--pq, 0)); }\n"
+            "    #pricing .emp .rng { height: calc(34px - 6px * var(--pq, 0)); } }") in css
     assert "zmin = SW() < 768 ? 0.9 : 0.5" in js
     # телефон: пункты — 12 px, длинный переносится под свой текст, а не мельчит весь список (владелец: «не мельчи сильно»)
     assert ".pb-inc li { gap: 0.5rem; font-size: 12px; }\n" in css and "--pbk" not in css
@@ -756,7 +758,7 @@ def test_price_fit_has_no_transitions_to_wait_for():
     assert "#pkgs .t-pr, #pkgs .t-pr *, #pricing .frame > .inner { transition: none !important; }" in html
     js = _calc_js()
     assert "$$('#pkgs .pr-row').forEach(function (r) { shrink(r, $('.num', r), 0.55); });" in js
-    assert "inn.style.zoom = ''; inn.style.marginTop = ''; fitPrices();" in js
+    assert "inn._z0 = ''; prOff(inn); inn.style.marginTop = ''; fitPrices();" in js and "inn.style.zoom = inn._z0 || '';" in js
     assert "var f = function () { placeLang(); mobLayout(); buildPath(); fitPricing(); fitOne(); pinFaq(); };" in html
     assert "document.fonts.ready.then(fontLay);" in html
 
@@ -771,7 +773,7 @@ def test_phone_pricing_sits_in_the_middle_above_the_bubble():
     html = _html()
     fp = html[html.index("  function fitPricing() {"):]
     fp = fp[:fp.index("\n  }\n") + 4]
-    assert "inn.style.zoom = ''; inn.style.marginTop = ''; fitPrices();" in fp
+    assert "inn._z0 = ''; prOff(inn); inn.style.marginTop = ''; fitPrices();" in fp, "с нуля: без поджатия FR-SITE278 и прежнего отступа"
     assert "if (now <= room + 0.5) break;" in fp and "if (z <= zmin) break;" in fp and "prMid(fr, inn);\n  }" in fp, "сначала ужатие, потом середина"
     pm = html[html.index("  function prMid(fr, inn) {"):]
     pm = pm[:pm.index("\n  }\n") + 4]
@@ -779,8 +781,9 @@ def test_phone_pricing_sits_in_the_middle_above_the_bubble():
     assert "k = fb.height / fr.offsetHeight || 1" in pm and "CV().k" not in pm, "масштаб — по рамке, со сдвигом скрытого экрана"
     assert "sh = Math.floor(Math.max(0, bt - b) / 2)" in pm, "по середине места над кружком, как mobLayout"
     assert "if (sh > 0) inn.style.marginTop = (sh / z).toFixed(2) + 'px';" in pm, "отступ — в единицах ужатого блока"
-    assert ("new ResizeObserver(function () {\n    var fr = $('#pricing .frame'), inn = fr.firstElementChild; inn.style.marginTop = ''; "
-            "prMid(fr, inn);\n  }).observe($('#pricing .frame > .inner'));") in html
+    ro = html[html.index("  if (window.ResizeObserver && $('#pricing .frame > .inner')) new ResizeObserver(function () {"):]
+    ro = ro[:ro.index("}).observe($('#pricing .frame > .inner'));")]
+    assert "var fr = $('#pricing .frame'), inn = fr.firstElementChild; inn.style.marginTop = ''; prMid(fr, inn);" in ro
     fo = html[html.index("  function fitOne() {"):html.index("  function fitPricing() {")]
     assert fo.rstrip().endswith("fitPricing();\n  }"), "после кеглей заголовков — заново"
     # телефон: блок по-прежнему без автоматического отступа (его ставит prMid), у нижнего края — место под конверт
@@ -792,6 +795,113 @@ def test_phone_pricing_sits_in_the_middle_above_the_bubble():
     assert sh == 31 and (bt + 10) - (top + sh + h) >= 32
     # 360 × 640 — места нет: блок не двигается
     assert max(0, (640 - 23 - 120 - 10) - (79 + 491)) // 2 == 0
+
+
+
+def test_phone_pricing_button_clears_the_bubble():
+    """FR-SITE278 (владелец 07.12: «финально проверь что на всех любых размерах все ок отображается»). На невысоком телефоне (390×664 и
+    393×659 — iPhone в Safari с панелями, 375×667, 360×640, 320×568, 700×700) кружок справа внизу закрывал правую часть кнопки «Начать
+    ИИ-трансформацию» в карточке цен — на 62–71 px. Как под рисунком (FR-SITE232), кнопка остаётся во всю ширину карточки, а группа над ней
+    поднимается — по шагам и ровно на нужное: отступы и зазоры цен плотнее (--pq), не хватило — мельче, но не мельче 0,9; не хватило и
+    так (375×548 — iPhone SE в Safari) — кнопка короче, до кольца кружка, надпись по её середине (плотнее на --ck). Кнопка меряется по
+    раскладке (offset от рамки × масштаб карточки): при первом показе карточка ещё въезжает, по экрану она ниже на 20 с лишним px."""
+    html = _html()
+    # стили: --pq сужает только отступы и зазоры; 0 — как было
+    for rule in ("#pricing .kicker { margin-bottom: calc(0.7rem - 0.25rem * var(--pq, 0)); }",
+                 ".pr-split { gap: calc(1rem - 0.5rem * var(--pq, 0)); }",
+                 ".pb-card { --nf: calc(46px - 4px * var(--pq, 0)); padding: calc(1.15rem - 0.3rem * var(--pq, 0)) 1.1rem 1rem;",
+                 ".t-pr { margin-top: calc(0.85rem - 0.35rem * var(--pq, 0)); }",
+                 ".pb-sk { margin-top: calc(0.45rem - 0.2rem * var(--pq, 0)); font-size: 13px; }",
+                 "margin-top: calc(0.9rem - 0.4rem * var(--pq, 0)); }",
+                 ".emp .rng { order: 1; flex: 1 1 100%; height: calc(40px - 12px * var(--pq, 0)); }",
+                 "gap: calc(0.6rem - 0.35rem * var(--pq, 0)); }",
+                 "#pricing .pb-inc { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); padding-top: calc(0.75rem - 0.25rem * var(--pq, 0)); }",
+                 "#pricing .emp .rng { height: calc(34px - 6px * var(--pq, 0)); }",
+                 "#pricing .pb-card .t-go.pq-x { padding: 0 calc(1.3rem - 0.8rem * var(--ck, 0)); font-size: calc(12px - 1.5px * var(--ck, 0));"):
+        assert rule in html, rule
+    assert ".pb-card .t-go { height: 46px; font-size: 12px; }" in html, "высота кнопки — прежняя: под палец"
+
+    def fn(name):
+        f = html[html.index("  function " + name + "("):]
+        return f[:f.index("\n  }\n") + 4]
+    geo, need, lift, off, fit = fn("prGeo"), fn("prNeed"), fn("prLift"), fn("prOff"), fn("fitPricing")
+    assert "o = frOff(a, fr)" in geo and "x: o.x * z, y: o.y * z" in geo and "getBoundingClientRect" not in geo, "по раскладке, не по экрану"
+    assert "SW() >= 768" in geo and "bubTop($('#pricing')) == null" in geo and "R: b.width / 2 + RINGP + 8" in geo, "8 px до кольца, только телефон"
+    assert "q.y + q.rc - (q.by - Math.sqrt(d * d - dx * dx)) : -1e9" in need and "Math.max(0" not in need, "со знаком: запас нужен для доли"
+    assert "sl.style.removeProperty('--pq')" in off and "inn.style.zoom = inn._z0 || '';" in off
+    assert lift.index("prOff(inn);") < lift.index("sl.style.setProperty('--pq', '1');"), "с нуля"
+    assert "Math.ceil(nd / (nd - n1) * 100) / 100" in lift and "q = Math.min(1, q + 0.02)" in lift, "доля по прямой, потом замером"
+    assert "z = Math.max(0.9, z * (h - Math.ceil(n1)) / h)" in lift, "мельче — не мельче 0,9 (владелец 02.12)"
+    assert "a.classList.add('pq-x'); a.style.width = Math.floor((x1 - e.x) / e.z) + 'px';" in lift and "a.style.setProperty('--ck', '1');" in lift
+    assert "inn._z0 = inn.style.zoom; prLift(fr, inn); prMid(fr, inn);" in fit, "ужатие по рамке → подъём → середина"
+    ro = html[html.index("  if (window.ResizeObserver && $('#pricing .frame > .inner')) new ResizeObserver(function () {"):]
+    ro = ro[:ro.index("}).observe($('#pricing .frame > .inner'));")]
+    assert "prRaf = requestAnimationFrame(fitPricing);" in ro and "prLift" not in ro, "высоту блока меняем в следующем кадре, не в обработчике"
+    # модель: 390 × 664 — кружок 120 в (307, 581), кнопка 34…356 × 533…579 (высота 46): подняться на 71 px; после подъёма низ — 508
+    import math
+
+    def lift_need(x, w, y, h, bx=307, by=581, rad=60):
+        rc = h / 2; d = rad + 5 + 8 + rc; dx = bx - max(x + rc, min(x + w - rc, bx))
+        return y + rc - (by - math.sqrt(d * d - dx * dx)) if abs(dx) < d else -1e9
+    assert round(lift_need(34, 322, 533, 46)) == 71
+    assert lift_need(34, 322, 533 - 71, 46) <= 0 < lift_need(34, 322, 533 - 70, 46)
+    # 390 × 844 — кнопке хватает места (cм. FR-SITE276): подъёма нет
+    assert lift_need(35, 321, 596, 46, by=761) < 0
+
+
+def test_maturity_scale_clears_the_bubble():
+    """FR-SITE280 (владелец 07.12: «финально проверь что на всех любых размерах все ок отображается»). Диагностика на компьютере:
+    радар стоит по середине высоты (FR-SITE264), но на невысоком окне (1024×600…1280×720, 1366×657, телефон боком) правый край шкалы
+    уровней и подпись под ней уходили под кружок справа внизу — на 1024×640 на 43 px шкалы и 41 px подписи. Теперь шкала и подпись (каждая
+    из пяти — по своему тексту) держат от кольца кружка 8 px, как кнопки: радар левее ровно на нужное, не ближе отступа колонок к тексту;
+    не хватило — рисунок ниже ростом (группа остаётся по середине, не ниже 240 px); остаток — вверх, не выше шапки. Так же — радар
+    лендинга ИИ-стратегии (экран без .vt). На 1180×820, 1280×800, 1366×768, 1440×900, 1920×1080 ничего не меняется."""
+    html = _html()
+    f = html[html.index("  function radClear("):]
+    f = f[:f.index("\n  }\n") + 4]
+    assert "R = b.width / 2 + RINGP + 8" in f, "8 px до кольца, как у кнопок (FR-SITE232)"
+    assert "$$('.lvbar span, .rd-cap span', vis)" in f and "g.selectNodeContents(e)" in f, "шкала и каждая подпись — по тексту"
+    assert "var p = frOff(e, fr)" in f, "по раскладке: экран у соседних слайдов сдвинут анимацией смены"
+    assert "if ((nx - cx) * (nx - cx) + (ny - cy) * (ny - cy) >= R * R) return;" in f, "двигаем только то, что заходит в круг"
+    assert "u = h ? ny - cy : nx - cx; u = Math.sqrt(R * R - u * u);" in f
+    i1, i2, i3 = f.index("vis.style.left ="), f.index("rd.style.maxHeight ="), f.index("vis.style.top =")
+    assert i1 < i2 < i3, "левее → ниже ростом → вверх"
+    assert "(frOff(txt, fr).x + txt.offsetWidth + (parseFloat(getComputedStyle(vis.parentNode).columnGap) || 0))" in f, \
+        "левее — не ближе отступа колонок к тексту"
+    assert "if (rh - 2 * n > 240) rd.style.maxHeight = Math.floor(rh - 2 * n) + 'px'; else if (rh > 240) rd.style.maxHeight = '240px';" in f
+    assert "rd.offsetHeight" not in f and "rd.parentNode.offsetWidth / rw" in f, "у SVG нет offsetHeight — высота по рамке"
+    assert "frOff(vis, fr).y - (hdr + 14)" in f, "вверх — не выше шапки"
+    # вызовы: главная (.vt — вместе со сценами пути) и лендинг ИИ-стратегии (без .vt)
+    assert "else { deskVt(a[0], a[1], a[2]); radClear(a[2]); }" in html
+    assert ("deskCenter(sp, txt, vis, vb0); }\n        /* радар лендинга ИИ-стратегии (экран без .vt) — так же: шкала и подпись не под "
+            "кружком (FR-SITE280) */\n        radClear(vis);\n        return;") in html
+    # перед каждой раскладкой высота радара — из стилей, сдвиги рисунка сброшены
+    assert "if (rd) rd.style.maxHeight = ''; }" in html and "vis.style.left = ''; vis.style.top = '';" in html
+    # модель: 1024×640 — кружок 170 в (830, 446), шкала 532…952 × 480…484, самая длинная подпись («ИИ используют точечно, без системы»)
+    # 615…869 × 495…512, до текста слева — 13 px
+    import math
+
+    def need(q, h, cx, cy, R):
+        x1, x2, y1, y2 = q
+        nx, ny = max(x1, min(cx, x2)), max(y1, min(cy, y2))
+        if (nx - cx) ** 2 + (ny - cy) ** 2 >= R * R:
+            return 0
+        u = ny - cy if h else nx - cx
+        u = math.sqrt(R * R - u * u)
+        return x2 - (cx - u) if h else y2 - (cy - u)
+
+    def sh(q, dx=0, dy=0):
+        return (q[0] - dx, q[1] - dx, q[2] - dy, q[3] - dy)
+    c = dict(cx=915, cy=531, R=85 + 5 + 8)
+    bar, cap = (532, 952, 480, 484), (615, 869, 495, 512)
+    assert round(max(need(bar, True, **c), need(cap, True, **c))) == 123, "левее нужно 123 px, а места — 13"
+    assert round(max(need(sh(bar, 13), False, **c), need(sh(cap, 13), False, **c))) == 59, "после сдвига на 13 — выше на 59"
+    # радар 254 → 240 (не ниже): группа по середине, её низ выше на 7; остаток — 53 px вверх, и шкала с подписью свободны
+    assert all(need(sh(q, 13, 7 + 53), False, **c) <= 0 for q in (bar, cap))
+    assert need(sh(cap, 13, 7 + 52), False, **c) > 0, "ровно на нужное"
+    # 1440×900: кружок 196 в (1222, 682), шкала 785…1205 × 653…657, подпись 867…1122 × 668…685 — свободны: всё как было (FR-SITE264)
+    c2 = dict(cx=1320, cy=780, R=98 + 5 + 8)
+    assert need((785, 1205, 653, 657), True, **c2) == 0 and need((867, 1122, 668, 685), False, **c2) == 0
 
 
 def test_faq_is_one_list_of_questions():
@@ -1588,8 +1698,10 @@ def test_ai_employee_keeps_one_place_in_the_middle():
     assert ("        var y = g.ay + (j - (Q.length - 1) / 2) * g.sc, x = g.ax + k * Math.max(R + 6 + lm + cw / 2, D - cw / 2), ex = x - k * (cw / 2 + 4), vx = ex - g.ax, vy = y - g.ay,\n"
             "            l = Math.sqrt(vx * vx + vy * vy) || 1;\n"
             "        g.C[q] = { x: x, y: y, ex: ex, ey: y, rx: g.ax + vx / l * (R + 5), ry: g.ay + vy / l * (R + 5), sd: k };\n      });") in js
-    assert ("    if (now) { nd.classList.add('vt'); return; }\n"
-            "    nd.classList.add('vf'); pbxLater(function () { nd.classList.add('vt'); nd.classList.remove('vf'); }, 650);") in js
+    # значок над словами — сразу или после того, как слова погасли (подгонку кегля по прежней ширине снимает go, FR-SITE279)
+    assert ("    var n = nd.querySelector('.nm'), go = function () { nd.classList.add('vt'); if (n) n.style.fontSize = ''; };\n"
+            "    if (now) { go(); return; }\n"
+            "    nd.classList.add('vf'); pbxLater(function () { go(); nd.classList.remove('vf'); }, 650);") in js
     assert ".pbx-nd.vt { flex-direction: column; justify-content: center; gap: 3px; padding: 0 0.35rem; text-align: center; }" in css
     assert ".pbx .pbx-nd.vf > i, .pbx .pbx-nd.vf .nm { opacity: 0 !important; transition: opacity 0.25s ease !important; }" in css
     assert "tb += '<div class=\"pbx-nd ' + o[1] + ' dpx-tb on' + (g.vt ? ' vt' : '') + '\"' + box + '>" in js, "«Установка» с «Плейбука» — те же карточки"
@@ -1939,8 +2051,8 @@ def test_deploy_and_support_scenes():
         # у каждой задачи «как будет» — своя система (FR-SITE240): s — номера систем по задачам, без повторов
         assert len(d["s"]) == len(d["ru"]["t"]) == 4 and len(set(d["s"])) == 4 and all(0 <= i < len(d["y"]) for i in d["s"]), d["k"]
     sy = {d["k"]: [(y[1], y[3]) for y in d["y"]] for d in data}
-    assert sy["mgmt"] == [("Zoom", "fa-circle-play"), ("Почта", "fa-envelope"), ("Календарь", "fa-calendar-check"), ("Трекер задач", "fa-square-check")], \
-        "встречи, письма, Zoom, задачи «сделано»"
+    assert sy["mgmt"] == [("Zoom", "fa-circle-play"), ("Почта", "fa-envelope"), ("Календарь", "fa-bell"), ("Трекер задач", "fa-square-check")], \
+        "записи, письма, напоминания о сроках (FR-SITE277), задачи «сделано»"
     task_sys = {d["k"]: [(t[0], d["y"][i][1]) for t, i in zip(d["ru"]["t"], d["s"])] for d in data}
     assert task_sys["mgmt"] == [("Составить протокол", "Zoom"), ("Выделить задачи", "Трекер задач"), ("Утвердить итоги", "Почта"),
                                 ("Разослать и напомнить", "Календарь")], "система — по смыслу задачи"
@@ -2166,6 +2278,102 @@ def test_deploy_and_support_scenes():
         assert html.count("%s: '" % k) == 2 and 'data-i18n-aria="%s"' % k in html, k
     assert "scdp: 'ИИ-сотрудник подключается к рабочим системам'" in html and "scdp: 'The AI employee connects to your work systems'" in html
     assert "scsp: 'The AI employee learns from your data: speed, quality and cost improve'" in html
+
+
+def test_ten_functions_hold_together_end_to_end():
+    """FR-SITE277 (владелец 07.12: «проверь что кейсы все реально правильные и четкие и там все в них сквозному прям по системам по
+    ASIS TOBE что это действительно там все четко»). Каждая из десяти функций — один сквозной кейс через четыре экрана пути: рассказ →
+    карта «как есть» (Маппинг) → «как будет» (Плейбук) → системы задач (Внедрение) → артефакты и новый случай (Сопровождение).
+    1. Слова рассказа идут в том же порядке, что и карточки «как есть» (подсветка бежит по рассказу слева направо).
+    2. Каждая карточка «как есть» перетекает ровно в одну карточку «как будет» (g); решение человека «как будет» — из решения «как
+       есть» или новое.
+    3. Каждая система из «как есть» (серые карточки) есть и во «Внедрении» — ни одна не пропадает по дороге (было: у «Аналитики» CRM,
+       у «Инжиниринга» хелпдеск).
+    4. У каждой задачи — своя система, и артефакт этой системы — то, что получается в задаче: «Составить КП» — КП, а не «Сделка»;
+       «Написать посты» — пост, а не расписание; «Разослать и напомнить» — напоминание, а не встреча."""
+    data = _pbx()
+    assert [d["k"] for d in data] == ["mgmt", "hr", "sales", "support", "smm", "marketing", "analytics", "design", "dev", "eng"]
+    lay = _lay()
+    for d in data:
+        L0 = lay[d["lay"]]
+        dec = [e[0] for e in L0["e"] if len(e) > 2][0]
+        flat = [j for grp in d["g"] for j in grp]
+        assert sorted(flat) == list(range(len(L0["p"]))), ("каждая карточка «как есть» — ровно в одну «как будет»", d["k"])
+        assert all(grp == sorted(grp) for grp in d["g"]) and len(d["g"]) == 4, d["k"]
+        assert d["ru"]["t"][2][1] == "h" and d["g"][2] in ([], [dec]), ("решение человека — из решения «как есть» или новое", d["k"])
+        for lang in ("ru", "en"):
+            L = d[lang]
+            pos = [L["say"].index(a[0]) for a in L["a"]]
+            assert pos == sorted(pos), ("слова рассказа — по порядку карточек", d["k"], lang)
+            assert [t[1] for t in L["t"]] == [t[1] for t in d["ru"]["t"]] and [a[2] for a in L["a"]] == [a[2] for a in d["ru"]["a"]], d["k"]
+            assert [a[3] for a in L["a"] if a[2] == "s"] == [a[3] for a in d["ru"]["a"] if a[2] == "s"], d["k"]
+        asis = [a[3] for a in d["ru"]["a"] if a[2] == "s"]
+        deploy = [d["y"][i][0] for i in d["s"]]
+        assert all(x in deploy for x in asis), ("система «как есть» есть и во «Внедрении»", d["k"], asis, deploy)
+    flow = {d["k"]: [(t[0], d["y"][i][1], d["y"][i][4]) for t, i in zip(d["ru"]["t"], d["s"])] for d in data}
+    assert flow == {
+        "mgmt": [("Составить протокол", "Zoom", "Запись"), ("Выделить задачи", "Трекер задач", "Задача"), ("Утвердить итоги", "Почта", "Письмо"),
+                 ("Разослать и напомнить", "Календарь", "Напоминание")],
+        "hr": [("Написать вакансию", "Документы", "Вакансия"), ("Отобрать резюме", "Почта", "Отклик"), ("Утвердить кандидатов", "ATS", "Кандидат"),
+               ("Назначить интервью", "Календарь", "Интервью")],
+        "sales": [("Оценить лид", "Телефония", "Звонок"), ("Составить КП", "Почта", "КП"), ("Утвердить цену", "CRM", "Сделка"),
+                  ("Отправить и дожать", "Мессенджеры", "Сообщение")],
+        "support": [("Собрать обращения", "Чат", "Вопрос"), ("Подготовить ответ", "База знаний", "Статья"), ("Проверить ответ", "Хелпдеск", "Тикет"),
+                    ("Ответить клиенту", "Почта", "Письмо")],
+        "smm": [("Предложить темы", "Notion", "Идея"), ("Написать посты", "Telegram", "Пост"), ("Утвердить посты", "Планировщик", "Расписание"),
+                ("Опубликовать и ответить", "Instagram", "Комментарий")],
+        "marketing": [("Собрать аудитории", "CRM", "Аудитория"), ("Запустить кампании", "Рекламный кабинет", "Объявление"),
+                      ("Утвердить бюджет", "Веб-аналитика", "Конверсии"), ("Усилить и отчитаться", "Таблицы", "Отчёт")],
+        "analytics": [("Собрать данные", "1С", "Выгрузка"), ("Построить отчёт", "BI", "Дашборд"), ("Проверить выводы", "Таблицы", "Сводка"),
+                      ("Разослать отчёт", "Почта", "Отчёт")],
+        "design": [("Разобрать ТЗ", "Трекер задач", "ТЗ"), ("Сделать варианты", "Figma", "Макет"), ("Выбрать вариант", "Мессенджер", "Выбор"),
+                   ("Подготовить форматы", "Диск", "Исходники")],
+        "dev": [("Разобрать задачу", "Jira", "Задача"), ("Написать код", "Редактор кода", "Код"), ("Проверить код", "GitHub", "Пул-реквест"),
+                ("Выкатить релиз", "CI/CD", "Сборка")],
+        "eng": [("Собрать алерты", "Мониторинг", "Алерт"), ("Найти причину", "Логи", "Причина"), ("Утвердить исправление", "Хелпдеск", "Инцидент"),
+                ("Написать разбор", "База знаний", "Разбор")]}
+    # «Аналитика»: второй вход — отчёты отделов на почту (почта — и вход, и рассылка отчёта, как у «Поддержки»); «Инжиниринг»: исправление
+    # человек утверждает в инциденте хелпдеска; по-английски артефакты — те же
+    an = {d["k"]: d for d in data}
+    assert an["analytics"]["ru"]["say"] == ("«Выгружаем данные из 1С, отчёты отделов приходят на почту, сводим всё в Excel, проверяем цифры — не "
+                                            "сходится, сводим заново, — и отправляем отчёт»")
+    assert an["analytics"]["en"]["a"][1] == ["by email", "Receive reports", "s", "fa-envelope"] and "CRM" not in str(an["analytics"])
+    assert "Серверы" not in str(an["eng"]) and [y[5] for y in an["eng"]["y"]] == ["Alert", "Incident", "Root cause", "Postmortem"]
+    assert an["mgmt"]["y"][2][3:] == ["fa-bell", "Напоминание", "Reminder"]
+    # по-английски ИИ-сотрудник поддержки — как «AI Sales Rep», без «agent» (на сайте «агентов» нет)
+    assert an["support"]["en"]["b"] == "AI Support Rep" and all("agent" not in d["en"]["b"].lower() for d in data)
+
+
+
+def test_path_card_labels_fit_narrow_phones():
+    """FR-SITE279 (владелец 07.12: «финально проверь что на всех любых размерах все ок отображается»). На телефоне 320 и 360 px карточка
+    схемы — 96 px, подпись — 72 px: обрезались «Опубликовать посты», «Масштабировать лучшее», «Квалифицировать лид», «Сделать макет
+    постов» (третьей строкой) и «Receive applications». Теперь на узком телефоне поля карточки и зазор у значка меньше — подпись на 5 px
+    шире; слова длиннее любого места заменены («Оценить лид», «Усилить лучшее», «Усилить и отчитаться»); не влезает и так — кегль этой
+    карточки меньше по 0,5 px, но не меньше 9,5 px (pbxNmFit). Карточки значком над словами (.vt) — свои правила."""
+    html = _html()
+    assert ".pbx-nd { gap: 0.32rem; padding: 0 0.4rem; } }" in html
+    nm = html[html.index("  function pbxNmFit(box) {"):]
+    nm = nm[:nm.index("\n  }\n") + 4]
+    assert "$$('.pbx-nd:not(.vt) .nm', box)" in nm and "fs > 9.5" in nm and "fs -= 0.5" in nm
+    assert "pbxNmFit(ops); pbxNmFit(tb);" in html and "agAll(pq('.dpx-ag')); pbxNmFit(S.st);" in html
+    vt = html[html.index("  function agVt(nd, now) {"):]
+    vt = vt[:vt.index("\n  }\n")]
+    assert "n.style.fontSize = ''" in vt, "значок над словами — свой кегль"
+    # данные: подпись — не больше двух строк по 12 знаков (12 знаков JetBrains Mono 10,5 px — 75,6 px при месте 76,8 px)
+    def lines(text, width=12):
+        out, cur = [], ""
+        for w in text.split():
+            assert len(w) <= width, ("слово шире карточки на узком телефоне", text)
+            cur = w if not cur else (cur + " " + w if len(cur) + 1 + len(w) <= width else (out.append(cur) or w))
+        return out + [cur]
+    for d in _pbx():
+        for lang in ("ru", "en"):
+            for label in [a[1] for a in d[lang]["a"]] + [t[0] for t in d[lang]["t"]]:
+                assert len(lines(label)) <= 2, ("подпись карточки — в две строки", d["k"], lang, label)
+    rus = {d["k"]: d["ru"] for d in _pbx()}
+    assert rus["sales"]["t"][0][0] == "Оценить лид" and rus["marketing"]["a"][3][1] == "Усилить лучшее"
+    assert rus["marketing"]["t"][3][0] == "Усилить и отчитаться"
 
 
 def test_scene_captions_say_what_happens():
@@ -3225,8 +3433,9 @@ def test_owner_revision_06_12_evening():
     assert '<span data-i18n="cta.diag"><span class="pv">ИИ-трансформация</span></span>' in hdr and "ИИ-диагностика" not in hdr
     assert "'cta.diag': '<span class=\"pv\">AI Transformation</span>'," in html and "'cta.diag': 'Free" not in html
     assert 'class="btn cta" href="https://maturity.andre.technology/?lang=ru"' in hdr, "кнопка ведёт в диагностику, как раньше"
-    # диагностика: на компьютере радар не поднимается над кружком (deskBub — только у сцен пути), на телефоне — середина без кружка
-    assert "list.forEach(function (a) { if (a[2].querySelector('.sc')) path.push(a); else deskVt(a[0], a[1], a[2]); });" in html
+    # диагностика: на компьютере радар не поднимается над кружком по рамке (deskBub — только у сцен пути); шкалу и подпись из-под
+    # кружка на невысоком окне убирает radClear (FR-SITE280), на 1024×768…1920×1080 он ничего не трогает; на телефоне — середина без кружка
+    assert "list.forEach(function (a) { if (a[2].querySelector('.sc')) path.push(a); else { deskVt(a[0], a[1], a[2]); radClear(a[2]); } });" in html
     assert "deskBub(a[2], a[2].querySelector('.radar') || a[2])" not in html
     assert "bt0 = sl && sl.id === 'maturity' ? null : bubTop(sl)" in html
     assert "if (sh0 > 0) { var nd1 = ctaNeed(sl, cv0); if (nd1 > 0) sp.style.marginTop = Math.max(0, (parseFloat(sp.style.marginTop) || 0) - nd1) + 'px'; }" in html, \
