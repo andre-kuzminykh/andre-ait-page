@@ -1419,10 +1419,26 @@ def test_playbook_turns_the_map_into_an_ai_employee():
     # ред. 06.12, ночь (FR-SITE231; владелец: «оранжевый только третий, а ты второй тоже оранжевый градиент сделал, там градиент должен
     # быть только где оранж»): оранжевое — узкой дугой по линии карточки человека: чистое ±12°, к ±23° уходит в фиолетовый (линии соседних
     # карточек — дальше 29°: на 1440×900 — 75° и 139° при 105°); цвет дуги — --hc, по умолчанию оранжевый
-    assert ("background: conic-gradient(from calc(var(--ho) + 180deg), #8854F3 0deg, #8854F3 157deg, var(--hc) 168deg, var(--hc) 192deg, "
-            "#8854F3 203deg, #8854F3 360deg);") in ring
+    # ширина дуги — --hp (чистое оранжевое) и --hf (где уже чистый фиолетовый): в «Плейбуке» 12° и 23° (было 157…203° от противоположной
+    # стороны — то же самое)
+    assert ("background: conic-gradient(from calc(var(--ho) + 180deg), #8854F3 0deg, #8854F3 calc(180deg - var(--hf)), var(--hc) calc(180deg - var(--hp)),\n"
+            "      var(--hc) calc(180deg + var(--hp)), #8854F3 calc(180deg + var(--hf)), #8854F3 360deg);") in ring
     assert "#F97316 150deg" not in css and "#8854F3 60deg" not in css
-    assert ".pbx-ag { --f1: 0deg; --f2: 0deg; --f3: 0deg; --f4: 0deg; --ho: 135deg; --hc: #F97316;" in css
+    assert ".pbx-ag { --f1: 0deg; --f2: 0deg; --f3: 0deg; --f4: 0deg; --ho: 135deg; --hc: #F97316; --hp: 12deg; --hf: 23deg;" in css
+    # FR-SITE269 (владелец 07.12: «после плейбука когда фиолетовый и оранжевый слева и справа, то при переходе на внедрение — все это
+    # ГРАДИЕНТ ФИОЛЕТОВО ОРАНЖЕВЫЙ, НО ОРАНЖЕВЫЙ СЛЕВА… ТАМ ГДЕ СИСТЕМЫ ИЛИ ОПЕРАЦИИ ЧТО-ТО ОТ ЧЕЛОВЕКА»): в «Установке» и «Сопровождении»
+    # (.hg) — весь круг градиентом: чистое оранжевое ±25° на стороне человека, к ±155° — чистый фиолетовый на стороне систем ИИ; из
+    # «Плейбука» узкая дуга расходится в градиент плавно — --hp и --hf объявлены через @property и переходят за 1,2 с
+    assert "  @property --hp { syntax: '<angle>'; inherits: true; initial-value: 12deg; }" in css
+    assert "  @property --hf { syntax: '<angle>'; inherits: true; initial-value: 23deg; }" in css
+    assert "transition: opacity 0.7s ease, transform 1s cubic-bezier(0.22,1,0.36,1), --hp 1.2s ease, --hf 1.2s ease; }" in css
+    assert "  .pbx-ag.hg { --hp: 25deg; --hf: 155deg; }" in css
+    assert "agHTML(L, 'dpx-ag' + (k ? ' on' : ' hg'), '100%', g);" in js, "«Установка» с нуля — сразу градиент; продолжает «Плейбук» — его дуга"
+    assert ("pbxLater(function () { pqa('.dpx-tb, .dpx-en .pbx-en').forEach(function (e) { e.classList.add('out'); }); pq('.dpx-ag').classList.add('hg'); }, 250);"
+            in js), "навыки растворяются — дуга расходится в градиент"
+    assert "pq('.dpx-ag').classList.add('on'); pq('.dpx-ag').classList.add('hg');" in js, "итог «Установки» без анимации — градиент"
+    assert "agHTML(L, 'spx-ag hg' + (k ? ' on' : ''), k ? '100%' : 'v1.0', g);" in js, "«Сопровождение» — градиент"
+    assert css.count("classList.add('hg')") == 0 and js.count("classList.add('hg')") == 2
     # дуга загорается, когда до кольца дошла энергия карточки человека, а не со своей четвертью соседней (её линия — в той же четверти);
     # сразу собранный («Установка», «Сопровождение», заход без анимации) — дуга оранжевая
     assert "function agHq(L) { var q = -1; L.t.forEach(function (o, j) { if (q < 0 && o[1] === 'h') q = j; }); return q < 0 ? 2 : q; }" in js
@@ -1449,8 +1465,9 @@ def test_playbook_turns_the_map_into_an_ai_employee():
     for d in _pbx():
         for lang in ("ru", "en"):
             assert [t[1] for t in d[lang]["t"]].index("h") == 2, ("карточка человека — третья в столбике: оранжевое — справа, чуть ниже", d["k"], lang)
-    # ИИ-сотрудник не переезжает (FR-SITE227): у круга — только проявление; сдвига translate нет ни в стилях, ни в скрипте
-    assert "opacity: 0; transform: scale(0.72); transition: opacity 0.7s ease, transform 1s cubic-bezier(0.22,1,0.36,1); }" in css
+    # ИИ-сотрудник не переезжает (FR-SITE227): у круга — только проявление (и ширина оранжевой дуги, FR-SITE269); сдвига translate нет
+    # ни в стилях, ни в скрипте
+    assert "opacity: 0; transform: scale(0.72); transition: opacity 0.7s ease, transform 1s cubic-bezier(0.22,1,0.36,1), --hp 1.2s ease, --hf 1.2s ease; }" in css
     assert "translate 1.1s" not in css and "style.translate" not in js and "';translate:'" not in js
     assert ".pbx-en.a { stroke: #a071ff; } .pbx-en.h { stroke: #ff8a33; }" in css and ".pbx-en.on { opacity: 1; animation: pbxFlow 0.7s linear infinite; }" in css
     # вкладка в фоне — значение всё равно встаёт; кадры гасятся вместе с таймерами
@@ -1933,9 +1950,9 @@ def test_deploy_and_support_scenes():
     assert ".dpx-ar { position: absolute; z-index: 3; font-size: var(--af); line-height: 1; color: #b08cff; opacity: 0;" in css and ".dpx-ar.o { color: #ff9d5c; }" in css
     assert ".dpx-ar.bu { animation: dpxBu 1.5s cubic-bezier(0.22,1,0.36,1) both; }" in css and ".dpx-ar.lp { animation: dpxLp 5.6s ease-out infinite; }" in css
     # ИИ-сотрудник — слева, уже собран; с «Плейбука» — из центра плавным переездом (translate), карточки и энергия гаснут
-    assert "S.st.innerHTML = en + dpSys(d, g, S.W, S.H, false) + tb + agHTML(L, 'dpx-ag' + (k ? ' on' : ''), '100%', g);\n    agAll(pq('.dpx-ag'));" in js
+    assert "S.st.innerHTML = en + dpSys(d, g, S.W, S.H, false) + tb + agHTML(L, 'dpx-ag' + (k ? ' on' : ' hg'), '100%', g);\n    agAll(pq('.dpx-ag'));" in js
     assert "var p = g.C[q], box = ' style=\"left:' + fx(p.x - g.cw / 2) + 'px;top:' + fx(p.y - g.rh / 2) + 'px;width:' + fx(g.cw) + 'px;height:' + fx(g.rh) + 'px\"';" in js
-    assert "pbxLater(function () { pqa('.dpx-tb, .dpx-en .pbx-en').forEach(function (e) { e.classList.add('out'); }); }, 250);" in js
+    assert "pbxLater(function () { pqa('.dpx-tb, .dpx-en .pbx-en').forEach(function (e) { e.classList.add('out'); }); pq('.dpx-ag').classList.add('hg'); }, 250);" in js
     assert "ag.style.translate" not in js and "';translate:'" not in js, "ИИ-сотрудник не переезжает (FR-SITE227)"
     assert "pqa('.dpx-sy').forEach(function (y, q) { pbxLater(function () { y.classList.add('on'); }, 750 + q * 110); });" in js
     # энергия «Плейбука» в начале «Установки» — с той же фазы (общие часы)
@@ -1967,7 +1984,7 @@ def test_deploy_and_support_scenes():
     for gone in ("Рекомендации от Andre AI", "Recommendations from Andre AI", "spx-rc", "spx-cap", "spx-t ", ".spx-t", "L.r.forEach"):
         assert gone not in html, gone
     # ИИ-сотрудник — на том же месте (общее место g); показатели — справа, без пунктиров к кольцу (FR-SITE228)
-    assert "agHTML(L, 'spx-ag' + (k ? ' on' : ''), k ? '100%' : 'v1.0', g)" in js
+    assert "agHTML(L, 'spx-ag hg' + (k ? ' on' : ''), k ? '100%' : 'v1.0', g)" in js
     assert ("'<div class=\"spx-m' + (g.mc ? ' c' : '') + '\" style=\"left:' + g.mx + 'px;top:' + fx(g.ay - g.R) + 'px;width:' + g.mw + "
             "'px;height:' + fx(2 * g.R) + 'px\">' +") in js
     assert ".spx-m { position: absolute; display: flex; flex-direction: column; justify-content: space-between; }" in css

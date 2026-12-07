@@ -1077,15 +1077,25 @@
      (FR-SITE222). Ред. 06.12, ночь (FR-SITE231; владелец: «оранжевый только третий, а ты второй тоже оранжевый градиент сделал, там
      градиент должен быть только где оранж»): кольцо фиолетовое, оранжевое — только узкой дугой там, куда входит линия карточки
      человека: чистое — ±12° от неё, к ±23° уходит в фиолетовый (линии соседних карточек — дальше 29°, они на фиолетовом). Цвет дуги —
-     --hc: оранжевый, а в «Плейбуке» до прихода энергии карточки человека — фиолетовый (agHc) */
+     --hc: оранжевый, а в «Плейбуке» до прихода энергии карточки человека — фиолетовый (agHc). Ширина дуги — --hp (чистое оранжевое в
+     каждую сторону) и --hf (где уже чистый фиолетовый).
+     Ред. 07.12 (FR-SITE269; владелец: «после плейбука когда фиолетовый и оранжевый слева и справа, то при переходе на внедрение — все
+     это ГРАДИЕНТ ФИОЛЕТОВО ОРАНЖЕВЫЙ, НО ОРАНЖЕВЫЙ СЛЕВА… ТАМ ГДЕ СИСТЕМЫ ИЛИ ОПЕРАЦИИ ЧТО-ТО ОТ ЧЕЛОВЕКА»): в «Установке» и
+     «Сопровождении» (.hg) кольцо — весь круг градиентом: оранжевое на стороне задачи и системы человека (слева), через верх и низ
+     плавно уходит в фиолетовый на стороне систем ИИ (справа). Из «Плейбука» узкая дуга расходится в градиент плавно: --hp и --hf
+     объявлены через @property — их значения переходят (без @property — сразу, без перехода) */
+  @property --hp { syntax: '<angle>'; inherits: true; initial-value: 12deg; }
+  @property --hf { syntax: '<angle>'; inherits: true; initial-value: 23deg; }
   .pbx-bot { position: absolute; inset: 0; pointer-events: none; }
-  .pbx-ag { --f1: 0deg; --f2: 0deg; --f3: 0deg; --f4: 0deg; --ho: 135deg; --hc: #F97316; --e: rgba(136,84,243,0.22); --rw: 2.5px;
+  .pbx-ag { --f1: 0deg; --f2: 0deg; --f3: 0deg; --f4: 0deg; --ho: 135deg; --hc: #F97316; --hp: 12deg; --hf: 23deg; --e: rgba(136,84,243,0.22); --rw: 2.5px;
     position: absolute; z-index: 2; left: 50%; top: 50%; width: var(--tw); height: var(--tw); margin: calc(var(--tw) / -2) 0 0 calc(var(--tw) / -2);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.42rem; padding: 0.6rem; border-radius: 50%;
     border: var(--rw) solid var(--e); text-align: center; background: none;
-    opacity: 0; transform: scale(0.72); transition: opacity 0.7s ease, transform 1s cubic-bezier(0.22,1,0.36,1); }
+    opacity: 0; transform: scale(0.72); transition: opacity 0.7s ease, transform 1s cubic-bezier(0.22,1,0.36,1), --hp 1.2s ease, --hf 1.2s ease; }
+  .pbx-ag.hg { --hp: 25deg; --hf: 155deg; }
   .pbx-ag::before { content: ''; position: absolute; inset: calc(var(--rw) * -1); z-index: -1; border-radius: 50%;
-    background: conic-gradient(from calc(var(--ho) + 180deg), #8854F3 0deg, #8854F3 157deg, var(--hc) 168deg, var(--hc) 192deg, #8854F3 203deg, #8854F3 360deg);
+    background: conic-gradient(from calc(var(--ho) + 180deg), #8854F3 0deg, #8854F3 calc(180deg - var(--hf)), var(--hc) calc(180deg - var(--hp)),
+      var(--hc) calc(180deg + var(--hp)), #8854F3 calc(180deg + var(--hf)), #8854F3 360deg);
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw))),
       conic-gradient(from 0deg, #000 0 var(--f1), transparent 0 90deg, #000 90deg calc(90deg + var(--f2)), transparent 0 180deg,
         #000 180deg calc(180deg + var(--f3)), transparent 0 270deg, #000 270deg calc(270deg + var(--f4)), transparent 0 360deg);
@@ -3008,7 +3018,8 @@
   /* Установка (FR-SITE224, ред. FR-SITE227; ред. FR-SITE203, FR-SITE208, FR-SITE218): ИИ-сотрудник — на том же месте, что в «Плейбуке»
      (agGeo), кольцо фиолетово-оранжевое, внутри прозрачно; справа дугой — рабочие системы процесса, серые цилиндры со значком и
      подписью. k — сцена продолжает «Плейбук» (FR-SITE207): сначала на ней его итог — тот же ИИ-сотрудник, навыки столбиком справа и
-     пунктиры энергии; ИИ-сотрудник не двигается */
+     пунктиры энергии; ИИ-сотрудник не двигается. Кольцо — градиентом (.hg, FR-SITE269); продолжает «Плейбук» — сначала его узкая
+     дуга, в градиент её разводит dpK */
   function dpBuild(k) {
     var d = PBX[pbxI], L = d[state.lang], S = pbxStage(), g = dpGeo(S.W, S.H), en = '', tb = '';
     if (k) {
@@ -3020,7 +3031,7 @@
       });
       en = '<svg class="pbx-eg dpx-en" viewBox="0 0 ' + fx(S.W) + ' ' + fx(S.H) + '" aria-hidden="true" focusable="false">' + en + '</svg>';
     }
-    S.st.innerHTML = en + dpSys(d, g, S.W, S.H, false) + tb + agHTML(L, 'dpx-ag' + (k ? ' on' : ''), '100%', g);
+    S.st.innerHTML = en + dpSys(d, g, S.W, S.H, false) + tb + agHTML(L, 'dpx-ag' + (k ? ' on' : ' hg'), '100%', g);
     agAll(pq('.dpx-ag'));
   }
   /* ИИ-сотрудник проявляется слева, системы справа — серые */
@@ -3032,10 +3043,11 @@
     return 1300;
   }
   /* «Установка» продолжает «Плейбук»: ИИ-сотрудник стоит на месте (владелец 06.12: «чтобы не перемещать ии сотрудника и на одном месте
-     оставалось»); навыки и их энергия растворяются, на их месте справа проступают системы */
+     оставалось»); навыки и их энергия растворяются, на их месте справа проступают системы; с ними узкая оранжевая дуга кольца
+     расходится в градиент — оранжевый слева, у системы человека, фиолетовый справа (FR-SITE269) */
   function dpK() {
     pbxCap('d0');
-    pbxLater(function () { pqa('.dpx-tb, .dpx-en .pbx-en').forEach(function (e) { e.classList.add('out'); }); }, 250);
+    pbxLater(function () { pqa('.dpx-tb, .dpx-en .pbx-en').forEach(function (e) { e.classList.add('out'); }); pq('.dpx-ag').classList.add('hg'); }, 250);
     pqa('.dpx-sy').forEach(function (y, q) { pbxLater(function () { y.classList.add('on'); }, 750 + q * 110); });
     return 1350;
   }
@@ -3061,7 +3073,7 @@
   }
   function dpEnd() {
     pbxCap('d1');
-    pq('.dpx-ag').classList.add('on');
+    pq('.dpx-ag').classList.add('on'); pq('.dpx-ag').classList.add('hg');
     pqa('.dpx-sy').forEach(function (e) { e.classList.add('on'); e.classList.add('ok'); });
     pqa('.dpx-ln path').forEach(function (p) { p.classList.add('on'); pbxPh(p, 800); });
     pqa('.dpx-l').forEach(dpLoop);
@@ -3135,7 +3147,7 @@
          S.m.map(function (m, j) {
            return '<div class="spx-r"><span class="k">' + pbxEsc(m) + '</span><b class="v"><span>' + spFmt(j, V[j][0]) + '</span></b><i class="d"></i>' +
                   '<span class="bar"><i style="transform:scaleX(' + spBar(j, V[j][0]) + ')"></i></span></div>';
-         }).join('') + '</div>' + ar + agHTML(L, 'spx-ag' + (k ? ' on' : ''), k ? '100%' : 'v1.0', g);
+         }).join('') + '</div>' + ar + agHTML(L, 'spx-ag hg' + (k ? ' on' : ''), k ? '100%' : 'v1.0', g);
     st.st.innerHTML = h;
     spNear(g);
     agAll(pq('.spx-ag'));
