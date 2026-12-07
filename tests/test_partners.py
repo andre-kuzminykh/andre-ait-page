@@ -20,7 +20,8 @@ FR-SITE139 — русский и английский по правилу гла
 NFR-SITE106…110 — клавиатура, телефон, движение, качество, хостинг.
 FR-SITE143…148, NFR-SITE111…113 — партнёры через продукт: каталог сначала из продукта
             (/api/partners/public), запасной — partners.json; заявки — POST в продукт, при
-            сбое — прежнее письмо FormSubmit; ступень после заявки в партнёры; промокод
+            сбое — письмо команде через ретранслятор (FR-SITE283: Telegram, с ключом Resend — почта);
+            ступень после заявки в партнёры; промокод
             партнёра и «Пригласить клиента». Продукт на столе — заглушка tools/api_stub.py
             (CORS как у продукта), адрес подставляется строкой window.AIT_API.
 """
@@ -45,7 +46,7 @@ except ImportError:  # запуск без pytest: python3 tests/test_partners.p
 
 NIKA, LUKAS, ARUZHAN = "example-nika-vetrova", "example-lukas-brenner", "example-aruzhan-seitova"
 BEST = [NIKA, LUKAS, ARUZHAN]
-ENDPOINT = "https://formsubmit.co/ajax/admin@andre.technology"
+RELAY_TEST = "https://relay.test"  # FR-SITE283: адрес ретранслятора на стенде (window.AIT_RELAY)
 LOGO_URL = "https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png"
 
 
@@ -348,13 +349,17 @@ def test_linkedin_is_required_and_opens_in_a_new_tab():
     assert all(p["linkedin"].startswith("https://www.linkedin.com/in/") for p in _data())
 
 
-def test_forms_post_to_formsubmit_like_the_main_page():
-    """FR-SITE133/136: тот же канал, что у заявок главной — FormSubmit на
-    admin@andre.technology, ловушка _honey, очередь ait_lead_queue при сбое сети;
-    в заявке консультанту — slug партнёра."""
+def test_forms_post_to_the_relay_like_the_main_page():
+    """FR-SITE133/136 (ред. FR-SITE283): тот же канал, что у форм главной — ретранслятор
+    tools/contact-relay (Telegram, с ключом Resend — почта; FormSubmit с ноября отвечает 521),
+    адрес — тот же RELAY; ловушка _honey, очередь ait_lead_queue при сбое; в заявке
+    консультанту — slug партнёра."""
     js, html, main = _js(), _html(), _read("index.html")
-    assert "var ENDPOINT = '%s';" % ENDPOINT in js and "var LEAD_ENDPOINT = '%s';" % ENDPOINT in main
-    assert "headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }" in js
+    relay = re.search(r"var RELAY = '([^']*)';", main).group(1)
+    assert "var RELAY = '%s';" % relay in js, "ретранслятор — тот же, что у главной"
+    assert "formsubmit.co" not in js and "formsubmit.co" not in main
+    assert "return fetch(u + '/message', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })" in js
+    assert "if (d && d.ok === false) throw new Error('relay refused');" in js
     assert "sget('ait_lead_queue')" in js and "sget('ait_lead_queue')" in main
     assert "_template: 'table', _captcha: 'false'" in js
     assert html.count('name="_honey"') == 2
@@ -371,9 +376,9 @@ def test_message_envelope_like_the_main_page():
     однотонная и вырастает из конверта (FR-SITE191)."""
     html, mail, main = _html(), _read("partners/mail.js"), _read("index.html")
     assert re.search(r'<script src="mail\.js\?v=[0-9a-f]{8}" defer></script>', html)
-    assert "var MAIL = '%s';" % ENDPOINT in mail and "var LEAD_ENDPOINT = '%s';" % ENDPOINT in main
     relay = re.search(r"var RELAY = '([^']*)';", main).group(1)
     assert "var RELAY = '%s';" % relay in mail, "ретранслятор — тот же, что у главной"
+    assert "formsubmit.co" not in mail, "FR-SITE283: только ретранслятор"
     assert ".amw{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));" in mail
     assert "background:rgba(38,38,42,.72)" in mail and "rgba(38,38,42,0.72)" in main, "серый конверт, как на главной"
     assert "@keyframes amwGrow" in mail and "background:#151518" in mail, "однотонная карточка вырастает из конверта"
@@ -504,7 +509,7 @@ def test_catalog_order_is_product_then_file_then_inline_copy():
 
 
 def test_request_and_application_bodies_follow_the_contract():
-    """FR-SITE144/145: в продукт — ровно поля договорённости §3; письмо FormSubmit — прежнее;
+    """FR-SITE144/145: в продукт — ровно поля договорённости §3; письмо команде (через ретранслятор, FR-SITE283) — прежнее;
     у примера профиля — сразу письмо."""
     js = _js()
     assert ("var body = p.example ? null : { partner_slug: p.slug, name: n.value.trim(), email: em.value.trim(), company: company, "
@@ -515,7 +520,7 @@ def test_request_and_application_bodies_follow_the_contract():
     assert "if (j && j.ok === false) throw new Error('not accepted'); return 'product';" in js
     assert ("toProduct(path, body).catch(function () { return send(payload).then(function () { return 'mail'; }, "
             "function () { queue(payload); return 'queue'; }); })") in js, "продукт не принял — письмо, письмо не ушло — очередь"
-    assert "company: company || '—', message: msg || '—'" in js, "письмо FormSubmit — как прежде"
+    assert "company: company || '—', message: msg || '—'" in js, "письмо команде — как прежде"
 
 
 def test_application_stage_is_shown_only_when_the_product_accepted():
@@ -945,22 +950,26 @@ def test_render_prices_in_the_card_follow_the_policy():
     ctx.close()
 
 
-def _capture_formsubmit(pg):
+def _capture_relay(pg):
+    """FR-SITE283: заявки письмом команде уходят в ретранслятор — на стенде его адрес даёт window.AIT_RELAY
+    (читается при отправке: и для открытой страницы, и для следующих переходов)."""
     sent = []
 
     def handle(route):
         sent.append(json.loads(route.request.post_data or "{}"))
-        route.fulfill(status=200, content_type="application/json", body='{"success":"true"}')
-    pg.route(ENDPOINT, handle)
+        route.fulfill(status=200, content_type="application/json", body='{"ok":true,"telegram":true,"email":true}')
+    pg.add_init_script("window.AIT_RELAY = %s;" % json.dumps(RELAY_TEST))
+    pg.evaluate("window.AIT_RELAY = %s;" % json.dumps(RELAY_TEST))
+    pg.route(RELAY_TEST + "/message", handle)
     return sent
 
 
 def test_render_request_form_validates_and_sends_the_slug():
     """FR-SITE133: «Выбрать консультанта» → форма; пустые поля — подсказки и ничего не
-    уходит; верные — заявка на FormSubmit со slug партнёра; Esc закрывает только форму."""
+    уходит; верные — заявка в ретранслятор (FR-SITE283) со slug партнёра; Esc закрывает только форму."""
     for size in SIZES:
         ctx, pg = _page(size, touch=size[0] < 600)
-        sent = _capture_formsubmit(pg)
+        sent = _capture_relay(pg)
         pg.click('#grid .pc[data-slug="%s"]' % LUKAS)
         pg.click("#profile [data-choose]")
         pg.wait_for_selector("#req:not([hidden])")
@@ -1018,9 +1027,9 @@ def test_render_become_a_partner():
 
 def test_render_application_form_validates():
     """FR-SITE136: заявка в партнёры — имя, email, LinkedIn, опыт, ставка 50…300;
-    ошибки у полей, верная — на FormSubmit; LinkedIn без https:// дописывается."""
+    ошибки у полей, верная — в ретранслятор (FR-SITE283); LinkedIn без https:// дописывается."""
     ctx, pg = _page((390, 844), touch=True)
-    sent = _capture_formsubmit(pg)
+    sent = _capture_relay(pg)
     pg.evaluate("document.querySelector('#become').scrollIntoView()")
     pg.click("#apply")
     pg.wait_for_selector("#app:not([hidden])")
@@ -1359,25 +1368,25 @@ def test_render_catalog_falls_back_to_the_examples_when_the_product_fails():
     ctx.close()
 
 
-def _fill_request(pg, company="Форма", msg="Нужна проверка схем"):
+def _fill_request(pg, company="Форма", msg="Нужна проверка схем", done="#req-done:not([hidden])"):
     pg.fill("#req-name", "Наталья")
     pg.fill("#req-email", "natalia@example.com")
     pg.fill("#req-company", company)
     pg.fill("#req-msg", msg)
     pg.click("#req-btn")
-    pg.wait_for_selector("#req-done:not([hidden])", timeout=15000)
+    pg.wait_for_selector(done, timeout=15000)
 
 
 def test_render_request_goes_to_the_product_then_to_mail():
     """FR-SITE144: «Выбрать консультанта» → POST /api/partners/requests с полями договорённости;
-    продукт не принял (500, 404 без флага, {ok: false}) — прежнее письмо FormSubmit; у примера
+    продукт не принял (500, 404 без флага, {ok: false}) — прежнее письмо команде (через ретранслятор, FR-SITE283); у примера
     профиля — сразу письмо, продукт не спрашиваем."""
     st = _stub()
     st.partners = _product_partners()
     for post_mode, company, msg in (("ok", "Форма", "Нужна проверка схем"), ("error", "", ""), ("off", "Форма", "Буткемп"), ("notok", "Форма", "Буткемп")):
         st.reset("ok", post_mode)
         ctx, pg = _api_page(query="?p=nika-vetrova")
-        sent = _capture_formsubmit(pg)
+        sent = _capture_relay(pg)
         pg.wait_for_selector("#profile:not([hidden])")
         pg.click("#profile [data-choose]")
         pg.wait_for_selector("#req:not([hidden])")
@@ -1399,7 +1408,7 @@ def test_render_request_goes_to_the_product_then_to_mail():
     # пример профиля (продукт отдал пустой список) — сразу письмом
     st.reset("empty", "ok")
     ctx, pg = _api_page(query="?p=" + LUKAS)
-    sent = _capture_formsubmit(pg)
+    sent = _capture_relay(pg)
     pg.click("#profile [data-choose]")
     pg.wait_for_selector("#req:not([hidden])")
     assert pg.is_visible("#req-ex")
@@ -1431,7 +1440,7 @@ def test_render_application_goes_to_the_product_and_shows_the_next_stage():
     for size, lang in (((390, 844), "ru"), ((1440, 900), "en")):
         st.reset("empty", "ok")
         ctx, pg = _api_page(size, lang, touch=size[0] < 600)
-        sent = _capture_formsubmit(pg)
+        sent = _capture_relay(pg)
         _fill_application(pg, lang)
         assert st.posts("/api/partners/applications") == [dict(body, lang=lang)], st.posts()
         assert sent == [] and pg.is_visible("#app-stage") and pg.is_hidden("#app-ok-p")
@@ -1446,7 +1455,7 @@ def test_render_application_goes_to_the_product_and_shows_the_next_stage():
         ctx.close()
     st.reset("empty", "error")
     ctx, pg = _api_page()
-    sent = _capture_formsubmit(pg)
+    sent = _capture_relay(pg)
     _fill_application(pg)
     assert len(st.posts("/api/partners/applications")) == 1 and len(sent) == 1 and sent[0]["type"] == "partner_application"
     assert pg.is_hidden("#app-stage") and pg.inner_text("#app-ok-p").startswith("Спасибо! Ответим на почту")
@@ -1461,7 +1470,8 @@ def test_render_application_goes_to_the_product_and_shows_the_next_stage():
 def test_render_real_cors_preflight_and_the_queue():
     """NFR-SITE111/113: без перехвата запросов браузер сам шлёт продукту предзапрос CORS (POST с
     JSON) — открыт: заявка в продукте; закрыт: до продукта она не доходит, уходит письмом, а без
-    сети — в очередь ait_lead_queue (уйдёт при следующем заходе, как у главной)."""
+    сети — в очередь ait_lead_queue (уйдёт при следующем заходе, как у главной), и человек видит
+    честное «Не отправилось» и письмо с данными заявки, а не «Заявка отправлена» (FR-SITE282)."""
     e, st = _env(), _stub()
     st.partners = _product_partners()
     for post_mode in ("ok", "nocors"):
@@ -1475,7 +1485,7 @@ def test_render_real_cors_preflight_and_the_queue():
         pg.wait_for_selector("#profile:not([hidden])")
         pg.click("#profile [data-choose]")
         pg.wait_for_selector("#req:not([hidden])")
-        _fill_request(pg)
+        _fill_request(pg, done="#req-done:not([hidden])" if post_mode == "ok" else "#req .m-fail:not([hidden])")
         assert [x[:2] for x in st.preflights] == [("/api/partners/requests", e["base2"])], st.preflights
         assert "content-type" in (st.preflights[0][2] or "").lower()
         queued = pg.evaluate("JSON.parse(localStorage.getItem('ait_lead_queue') || '[]')")
@@ -1485,6 +1495,9 @@ def test_render_real_cors_preflight_and_the_queue():
             assert st.posts() == [], "закрытый CORS: POST до продукта не доходит"
             assert pg.evaluate("window.AndrePartners.sent") == "queue"
             assert len(queued) == 1 and queued[0]["type"] == "consultant_request" and queued[0]["partner"] == "nika-vetrova"
+            assert pg.is_hidden("#req-done"), "не «Заявка отправлена»"
+            href = pg.get_attribute("#req .m-fail a", "href")
+            assert href.startswith("mailto:admin@andre.technology?subject=") and "nika-vetrova" in href, href
         ctx.close()
 
 
