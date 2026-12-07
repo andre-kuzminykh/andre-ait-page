@@ -18,7 +18,9 @@
 - `assets/cases/{ru,en}.json` и ленты кейсов на главной — `python3 tools/build_cases.py` из базы сценариев
   Нейрония (репозиторий nr-page рядом, `src/data/content`, схема — nr-page/docs/CONTENT-GUIDE.md).
 - `tools/contact-relay/` — ретранслятор сообщений «Написать» в Telegram (и почту): Cloudflare Worker, развёртывание —
-  его README; адрес — `RELAY` в `index.html`.
+  его README; адрес — `RELAY` в `index.html` (и `partners/mail.js`). Не ушло ни одним путём (ни ретранслятор, ни FormSubmit —
+  его отказ с кодом 200 и `success: "false"` тоже не ушло) — формы честно пишут «Не отправилось» и дают письмо `mailto:` с тем же
+  текстом, а не «Отправлено» (FR-SITE282).
 - `VIDEO-SCRIPTS.md` — тексты роликов главной и лендинга ИИ-стратегии.
 - `assets/heads/<ru|en>/NN-<экран>.mp4` — ролик-кружок каждого экрана главной; режет из записей владельца
   (`assets/ru.mp4`, `en1–en3.mp4`) и пишет субтитры (`HEADS` между `/* heads:start */ … /* heads:end */` в `index.html`)

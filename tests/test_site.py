@@ -405,18 +405,85 @@ def test_badge_has_sound_on_the_left():
 
 def test_message_envelope_bottom_right_goes_to_telegram_and_email():
     """FR-SITE155. «Письмо справа внизу, как в Нейронии» на каждом экране; сообщения — «в Телеграм и на почту»:
-    FormSubmit (почта) и ретранслятор tools/contact-relay (Telegram) одновременно; не ушло — ждёт в очереди."""
+    FormSubmit (почта) и ретранслятор tools/contact-relay (Telegram) одновременно; не ушло — ждёт в очереди, а посетитель видит
+    честное «Не отправилось» и письмо с тем же текстом (FR-SITE282)."""
     html = _html()
     assert '<div class="mw" id="mw">' in html and 'id="mw-l"' in html and 'fa-regular fa-envelope' in html
     assert ".mw { position: fixed; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + var(--safe-b, env(safe-area-inset-bottom, 0px)));" in html
     assert "var RELAY = '';" in html and "RELAY.replace(/\\/$/, '') + '/message'" in html
     assert "var jobs = [send(payload)];" in html, "почта — всегда"
-    assert "sendMsg(payload).catch(function () { queue(payload); })" in html
+    assert "sendMsg(payload).then(function () {" in html and "function () { queue(payload); sb.disabled = false;" in html
     assert "msg-btn" not in html and "news-form" not in html, "ни кнопки под кружком, ни подписки в подвале"
     relay = _read("tools/contact-relay/worker.js")
     assert "api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage" in relay and "TG_CHAT_ID" in relay
     assert "if (b && b.website) return json({ ok: true }, 200, origin)" in relay, "ловушка для ботов"
     assert "/^(\\d+\\.){3}\\d+$/.test(h)" in relay, "чтение сайта — без IP-адресов"
+
+
+def test_failed_send_is_honest_and_offers_email():
+    """FR-SITE282. Владелец 07.12: «у нас отправка писем и прочее всё работает? можем хостить наконец?» — FormSubmit с ноября отвечает
+    521, ретранслятор не подключён, а формы всё равно писали «Отправлено» / «Спасибо!»: сообщение тихо ложилось в очередь браузера
+    посетителя. Теперь FormSubmit верим по полю success (отказ он отдаёт с кодом 200); не ушло ни одним путём — честное «Не
+    отправилось», адрес почты в тексте и кнопка «Открыть письмо» (mailto с той же темой и текстом), текст в форме остаётся, очередь —
+    как была. Так же — заявка 251+, конверт и заявки сайта партнёров."""
+    import shutil
+    import subprocess
+    html = _html()
+    # FormSubmit: отказ с кодом 200 — тоже отказ
+    assert ("return r.json().then(function (d) { if (d && String(d.success) === 'false') throw new Error('send refused'); return r; }, "
+            "function () { return r; }); }); }") in html
+    assert ("function mailto(subj, body) { return 'mailto:admin@andre.technology?subject=' + encodeURIComponent(subj) + '&body=' + "
+            "encodeURIComponent(String(body).slice(0, 1800)); }") in html
+    # «Написать»: успех — «Отправлено», сбой — «Не отправилось» и письмо; ложного «Отправлено» после сбоя нет
+    assert ".catch(function () { queue(payload); }).then(" not in html
+    assert ("sendMsg(payload).then(function () { sb.disabled = false; f.hidden = true; $('#mw-done').hidden = false; f.reset(); },\n"
+            "        function () { queue(payload); sb.disabled = false; f.hidden = true; $('#mw-mail').href = mailto(state.lang === 'ru' ? payload._subject : 'Message to Andre — andre.technology', m + '\\n\\n' + c); "
+            "$('#mw-fail').hidden = false; cover(); });") in html
+    assert '<div class="mw-done" id="mw-fail" hidden role="alert">' in html and 'id="mw-mail" href="mailto:admin@andre.technology"' in html
+    assert "$('#mw-back').addEventListener('click', function () { $('#mw-fail').hidden = true; f.hidden = false;" in html, "назад — к тому же тексту"
+    assert "$('#mw-done').hidden = true; $('#mw-fail').hidden = true; f.hidden = false; open(); };" in html
+    # заявка 251+
+    assert "send(payload).then(function () { done(gen); }, function () { queue(payload); failed(gen, payload); });" in html
+    assert '<div id="lead-fail" hidden role="alert">' in html and 'id="lead-mail" href="mailto:admin@andre.technology"' in html
+    assert "$('#lead-done').hidden = true; $('#lead-fail').hidden = true;" in html
+    # тексты на обоих языках, адрес почты виден в тексте
+    for k in ("mw.fail", "mw.mail", "mw.back", "lead.fail", "lead.fails", "lead.mail"):
+        assert 'data-i18n="%s"' % k in html and "'%s': '" % k in html, k
+    assert "Напишите на admin@andre.technology" in html and "Email admin@andre.technology" in html
+    # лендинг и «Обо мне» собраны из главной — с тем же
+    for rel, txt in (("ai-strategy/index.html", "Not sent: the sending service"), ("ai-strategy/ru/index.html", "Не отправилось: сервис отправки"),
+                     ("about/index.html", "Not sent: the sending service"), ("about/ru/index.html", "Не отправилось: сервис отправки")):
+        assert txt in _read(rel), rel
+    # сайт партнёров: конверт ждёт ответа, заявки — тот же честный сбой
+    mail = _read("partners/mail.js")
+    assert "f.hidden = true; done.hidden = false; f.reset();\n      };" not in mail, "«Отправлено» — по ответу, не сразу"
+    assert "if (ok) { f.hidden = true; done.hidden = false; f.reset(); return; }" in mail
+    assert "if (d && String(d.success) === 'false') throw new Error('mail refused');" in mail
+    assert "localStorage.setItem('ait_lead_queue', JSON.stringify(q));" in mail and "f.hidden = true; fl.hidden = false;" in mail
+    pj = _read("partners/partners.js")
+    assert "if (via === 'queue') { failView(step, payload); return; }" in pj
+    assert "var mf = $('.m-fail', ov); if (mf) mf.hidden = true;" in pj
+    assert '"fail.h": "Not sent"' in pj and '"fail.h": "Не отправилось"' in pj
+    # поведение send()/sendMsg() на ответах FormSubmit: 200 + success "true" — ушло; 200 + success "false" (форма не активирована),
+    # 521 (сервис лежит) — не ушло; 200 без JSON — ушло (код важнее)
+    node = shutil.which("node")
+    if not node:
+        _skip("нет node — поведение send() не проверено")
+    src = html[html.index("  function send(payload) {"):html.index("  /* не ушло ни одним путём — говорим честно")]
+    src += html[html.index("  var RELAY = '';"):html.index("  /* список языков")]
+    js = ("globalThis.window = globalThis; var LEAD_ENDPOINT = 'x';\n" + src + "\n"
+          "var R = [[{ ok: true, json: function () { return Promise.resolve({ success: 'true' }); } }, true],\n"
+          "         [{ ok: true, json: function () { return Promise.resolve({ success: 'false', message: 'This form needs Activation.' }); } }, false],\n"
+          "         [{ ok: false, status: 521, json: function () { return Promise.resolve({}); } }, false],\n"
+          "         [{ ok: true, json: function () { return Promise.reject(new Error('html')); } }, true]], out = [];\n"
+          "R.reduce(function (p, c) { return p.then(function () { globalThis.fetch = function () { return Promise.resolve(c[0]); };\n"
+          "  return Promise.all([send({}).then(function () { return true; }, function () { return false; }),\n"
+          "                      sendMsg({}).then(function () { return true; }, function () { return false; })])\n"
+          "    .then(function (v) { out.push([v[0] === c[1], v[1] === c[1]]); }); }); }, Promise.resolve())\n"
+          "  .then(function () { console.log(JSON.stringify(out)); });\n")
+    r = subprocess.run([node, "-e", js], capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0, r.stderr
+    assert json.loads(r.stdout) == [[True, True]] * 4, r.stdout
 
 
 def test_message_card_grows_from_envelope_and_is_plain():

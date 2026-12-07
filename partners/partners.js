@@ -159,6 +159,9 @@
       "pf.note": "Service price = rate × hours ÷ 0.70: the consultant gets 70%, Andre AI 30%. The final amount is shown in the order before payment.",
       "req.sub": "%name · rate %rate",
       "sending": "Sending…",
+      "fail.h": "Not sent",
+      "fail.p": "The sending service isn’t responding. Email admin@andre.technology — the button opens a message with your details.",
+      "fail.mail": "Open email",
       "app.stage": "Next step — the Academy. An email is on its way to %email",
       "calc.l.client": "Client:",
       "calc.l.you": "You:",
@@ -254,6 +257,9 @@
       "pf.note": "Цена услуги = ставка × часы ÷ 0,70: 70 % получает консультант, 30 % — Andre AI. Итоговая сумма — в заказе до оплаты.",
       "req.sub": "%name · ставка %rate",
       "sending": "Отправляем…",
+      "fail.h": "Не отправилось",
+      "fail.p": "Сервис отправки сейчас не отвечает. Напишите на admin@andre.technology — кнопка откроет письмо с вашими данными.",
+      "fail.mail": "Открыть письмо",
       "app.stage": "Следующий шаг — Академия. Письмо придёт на %email",
       "calc.l.client": "Клиент:",
       "calc.l.you": "Вам:",
@@ -705,6 +711,7 @@
   function openDlg(ov, opener, focusEl) {
     if (!stack.length) lockScroll(true);
     stack.push({ ov: ov, opener: opener || null });
+    var mf = $('.m-fail', ov); if (mf) mf.hidden = true;  /* окно заявки открывается заново — без прежнего «Не отправилось» (FR-SITE282) */
     ov.hidden = false; inertAll();
     var f = focusEl || ov.firstElementChild;
     try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); }
@@ -888,10 +895,22 @@
       btn.disabled = false; btn.innerHTML = keep;
       API.sent = via;
       if (gen !== getGen() || ov.hidden) return;
+      /* FR-SITE282: ни продукт, ни почта не приняли — заявка ждёт в очереди, а человек видит честное «Не отправилось» и письмо
+         с теми же данными, не «Заявка отправлена» */
+      if (via === 'queue') { failView(step, payload); return; }
       if (onDone) onDone(via);
       step.hidden = true; doneEl.hidden = false;
       var b = $('[data-close]', doneEl); if (b) b.focus();
     });
+  }
+  function failView(step, p) {
+    var box = step.parentNode, f = $('.m-fail', box), a, lines = [];
+    if (!f) { f = D.createElement('div'); f.className = 'm-done m-fail'; f.setAttribute('role', 'alert');
+      f.innerHTML = '<h3 class="m-h"></h3><p class="m-sub"></p><a class="btn"></a>'; box.appendChild(f); }
+    for (var k in p) if (own(p, k) && k.charAt(0) !== '_' && !/^(page|submitted_at|lang|type)$/.test(k)) lines.push(k + ': ' + p[k]);
+    $('.m-h', f).textContent = tx('fail.h'); $('.m-sub', f).textContent = tx('fail.p'); a = $('a', f); a.textContent = tx('fail.mail');
+    a.href = 'mailto:admin@andre.technology?subject=' + encodeURIComponent(p._subject) + '&body=' + encodeURIComponent(lines.join('\n').slice(0, 1800));
+    step.hidden = true; f.hidden = false; try { a.focus(); } catch (e) {}
   }
   function stamp(extra) {
     var o = { _template: 'table', _captcha: 'false', lang: state.lang, page: location.href, submitted_at: new Date().toISOString() };

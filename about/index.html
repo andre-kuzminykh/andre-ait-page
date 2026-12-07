@@ -353,6 +353,7 @@
   .mw-tg .fa-telegram { font-size: 13px; } .mw-tg:hover { color: #fff; }
   .mw-done { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.85); }
   .mw-tick { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: rgba(255,255,255,0.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
+  .mw-mail { align-self: stretch; padding: 0 18px; }
   .mw-again { padding: 0; border: 0; border-bottom: 1px solid rgba(255,255,255,0.25); background: none; color: rgba(255,255,255,0.6); cursor: pointer; font: 10.5px var(--fm); letter-spacing: 0.14em; text-transform: uppercase; }
   .mw .hp { position: absolute; left: -5000px; width: 1px; height: 1px; opacity: 0; }
   @container stage (max-width:600px) { #cv { --mwc: 35px; } .mw { right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + var(--safe-b, env(safe-area-inset-bottom, 0px))); --mwb: 42px; } .mw-l { padding: 0 12px; }
@@ -1541,6 +1542,13 @@
       <p class="sub" data-i18n="lead.thxs">We’ll contact you soon.</p>
       <button class="btn" type="button" data-lead-close style="width: 100%;">OK</button>
     </div>
+    <!-- FR-SITE282: сервис отправки не принял заявку — честно и с письмом, где уже стоят данные -->
+    <div id="lead-fail" hidden role="alert">
+      <div class="done-i"><i class="fa-solid fa-exclamation"></i></div>
+      <h3 data-i18n="lead.fail">Not sent</h3>
+      <p class="sub" data-i18n="lead.fails">The sending service isn’t responding. Email admin@andre.technology — the button opens a message with your details.</p>
+      <a class="btn" id="lead-mail" href="mailto:admin@andre.technology" style="width: 100%;" data-i18n="lead.mail">Open email</a>
+    </div>
   </div>
 </div>
 
@@ -1580,6 +1588,8 @@
       <button class="mw-send" type="submit" id="mw-send"><span data-i18n="mw.send">Send</span><i class="fa-solid fa-arrow-up"></i></button>
     </form>
     <div class="mw-done" id="mw-done" hidden role="status"><span class="mw-tick"><i class="fa-solid fa-check"></i></span><p data-i18n="mw.ok">Sent. I’ll reply personally.</p><button class="mw-again" type="button" id="mw-again" data-i18n="mw.again">Write another</button></div>
+    <!-- FR-SITE282: не ушло ни одним путём — честно, с письмом, где уже стоит текст; текст в форме остаётся -->
+    <div class="mw-done" id="mw-fail" hidden role="alert"><span class="mw-tick"><i class="fa-solid fa-exclamation"></i></span><p data-i18n="mw.fail">Not sent: the sending service isn’t responding. Email admin@andre.technology — the button opens a message with your text.</p><a class="mw-send mw-mail" id="mw-mail" href="mailto:admin@andre.technology"><span data-i18n="mw.mail">Open email</span><i class="fa-regular fa-envelope"></i></a><button class="mw-again" type="button" id="mw-back" data-i18n="mw.back">Back to the text</button></div>
     <a class="mw-tg" href="https://t.me/andre_ai_bot" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><span data-i18n="mw.tg">Or straight to Telegram</span></a>
   </div>
   <button class="mw-l" type="button" id="mw-l" aria-expanded="false" aria-controls="mw-c" aria-label="Message Andre" data-i18n-aria="write"><i class="fa-regular fa-envelope"></i><span data-i18n="mw.l">Message</span></button>
@@ -1738,8 +1748,10 @@
     's10.l1': 'Scale <span class="go">your business</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.cta': 'Start <span class="pv">AI transformation</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
     'ph.name': 'Your name', 'ph.email': 'Your email *', 'lead.err': 'Please enter a valid email.', 'lead.btn': 'Contact me', 'lead.thx': 'Thank you!', 'lead.thxs': 'We’ll contact you soon.',
+    'lead.fail': 'Not sent', 'lead.fails': 'The sending service isn’t responding. Email admin@andre.technology — the button opens a message with your details.', 'lead.mail': 'Open email',
     'mw.t': 'Message Andre', 'mw.c': 'Telegram or email', 'mw.cph': '@username or you@company.com',
-    'mw.m': 'Message', 'mw.mph': 'Tell me about your task', 'mw.send': 'Send', 'mw.ok': 'Sent. I’ll reply personally.', 'mw.again': 'Write another', 'mw.tg': 'Or straight to Telegram', 'mw.l': 'Message'
+    'mw.m': 'Message', 'mw.mph': 'Tell me about your task', 'mw.send': 'Send', 'mw.ok': 'Sent. I’ll reply personally.', 'mw.again': 'Write another', 'mw.tg': 'Or straight to Telegram',
+    'mw.fail': 'Not sent: the sending service isn’t responding. Email admin@andre.technology — the button opens a message with your text.', 'mw.mail': 'Open email', 'mw.back': 'Back to the text', 'mw.l': 'Message'
   };
   /* английские заголовки лент кейсов — пишет tools/build_cases.py */
   /* cases:mq-en:start */
@@ -4104,7 +4116,12 @@
   var ov = $('#lead'), lf = $('#lead-form'), le = $('#lead-email'), ln = $('#lead-name'), lerr = $('#lead-err'), lbtn = $('#lead-btn');
   function send(payload) { if (!window.fetch) return Promise.reject(new Error('no fetch'));
     return fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
-      .then(function (r) { if (!r.ok) throw new Error('send ' + r.status); return r; }); }
+      .then(function (r) { if (!r.ok) throw new Error('send ' + r.status);
+        /* FormSubmit и отказ (форма не активирована, фильтр) отдаёт с кодом 200 и success: "false" — верим полю, а не только коду:
+           иначе посетитель увидит «Отправлено», а письма не будет (FR-SITE282) */
+        return r.json().then(function (d) { if (d && String(d.success) === 'false') throw new Error('send refused'); return r; }, function () { return r; }); }); }
+  /* не ушло ни одним путём — говорим честно и даём то же письмом: mailto с темой и текстом, адрес виден в тексте (FR-SITE282) */
+  function mailto(subj, body) { return 'mailto:admin@andre.technology?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(String(body).slice(0, 1800)); }
   function queue(payload) { try { var q = JSON.parse(sget('ait_lead_queue') || '[]'); q.push(payload); sset('ait_lead_queue', JSON.stringify(q)); } catch (e) {} }
   function flushQueue() { try { var q = JSON.parse(sget('ait_lead_queue') || '[]'); if (!q.length) return; var h = q[0];
       send(h).then(function () { var f = JSON.parse(sget('ait_lead_queue') || '[]').filter(function (l) { return l.submitted_at !== h.submitted_at; }); sset('ait_lead_queue', JSON.stringify(f)); flushQueue(); }).catch(function () {});
@@ -4113,7 +4130,7 @@
   function openLead(source, kind) {
     closeMenu(); state.leadOpen = true; state.leadGen++; state.lead = source || 'General'; state.opener = document.activeElement;
     var tx2 = LEAD_TXT[state.lang][kind || 'base']; $('#lead-h').textContent = tx2[0]; $('#lead-sub').textContent = tx2[1];
-    lf.reset(); lerr.hidden = true; le.classList.remove('bad'); $('#lead-form-step').hidden = false; $('#lead-done').hidden = true;
+    lf.reset(); lerr.hidden = true; le.classList.remove('bad'); $('#lead-form-step').hidden = false; $('#lead-done').hidden = true; $('#lead-fail').hidden = true;
     lbtn.disabled = false; lbtn.textContent = t('lead.btn'); ov.hidden = false;
     setTimeout(function () { try { le.focus(); } catch (e) {} }, 80);
   }
@@ -4126,9 +4143,12 @@
     lerr.hidden = true; le.classList.remove('bad');
     var payload = { name: (ln.value || '').trim() || '—', email: em, interested_in: state.lead, page: location.href, submitted_at: new Date().toISOString(), _subject: 'New lead — andre.technology', _template: 'table', _captcha: 'false' };
     var gen = state.leadGen; lbtn.disabled = true; lbtn.textContent = LEAD_TXT[state.lang].sending;
-    send(payload).catch(function () { queue(payload); }).then(function () { done(gen); });
+    /* не ушло — заявка ждёт в очереди, а посетитель видит «Не отправилось» и письмо с теми же данными, не ложное «Спасибо!» (FR-SITE282) */
+    send(payload).then(function () { done(gen); }, function () { queue(payload); failed(gen, payload); });
   });
   function done(gen) { if (gen !== state.leadGen || !state.leadOpen) return; $('#lead-form-step').hidden = true; $('#lead-done').hidden = false; }
+  function failed(gen, p) { if (gen !== state.leadGen || !state.leadOpen) return; $('#lead-mail').href = mailto(p._subject, [p.interested_in, p.name, p.email].join('\n'));
+    $('#lead-form-step').hidden = true; $('#lead-fail').hidden = false; }
   ov.addEventListener('click', function (e) { if (e.target === ov) closeLead(); });
 
 
@@ -4383,7 +4403,7 @@
     function open() { askClose(); card.hidden = false; mw.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); state.mwOpen = true; cover();
       try { (ci.value ? ti : ci).focus({ preventScroll: true }); } catch (e) {} }
     function close() { if (card.hidden) return; card.hidden = true; mw.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); state.mwOpen = false; cover(); }
-    openMsg = function (text) { if (text && !ti.value) ti.value = text; $('#mw-done').hidden = true; f.hidden = false; open(); };
+    openMsg = function (text) { if (text && !ti.value) ti.value = text; $('#mw-done').hidden = true; $('#mw-fail').hidden = true; f.hidden = false; open(); };
     btn.addEventListener('click', function (e) { e.stopPropagation(); if (card.hidden) open(); else close(); });
     $('#mw-x').addEventListener('click', close);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
@@ -4400,9 +4420,12 @@
       var payload = { site: 'andre.technology', kind: 'message', _subject: 'Сообщение Андрею с сайта', contact: c, message: m, lang: state.lang, page: location.href,
                       submitted_at: new Date().toISOString(), _template: 'table', _captcha: 'false' }, sb = $('#mw-send');
       sb.disabled = true;
-      sendMsg(payload).catch(function () { queue(payload); }).then(function () { sb.disabled = false; f.hidden = true; $('#mw-done').hidden = false; f.reset(); });
+      /* не ушло ни одним путём — ждёт в очереди, а посетитель видит «Не отправилось» и письмо с тем же текстом (FR-SITE282) */
+      sendMsg(payload).then(function () { sb.disabled = false; f.hidden = true; $('#mw-done').hidden = false; f.reset(); },
+        function () { queue(payload); sb.disabled = false; f.hidden = true; $('#mw-mail').href = mailto(state.lang === 'ru' ? payload._subject : 'Message to Andre — andre.technology', m + '\n\n' + c); $('#mw-fail').hidden = false; cover(); });
     });
     $('#mw-again').addEventListener('click', function () { $('#mw-done').hidden = true; f.hidden = false; try { ti.focus(); } catch (e) {} });
+    $('#mw-back').addEventListener('click', function () { $('#mw-fail').hidden = true; f.hidden = false; try { ti.focus(); } catch (e) {} });
   })();
 
   /* ---------- кейсы: своя задача, кейсы по сайту (владелец 30.11) ---------- */
