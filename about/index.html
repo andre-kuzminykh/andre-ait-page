@@ -4497,11 +4497,14 @@
   }
   /* карточка — значок функции и заголовок, ничего больше (владелец 07.12: «вот так хрень полная, это нейрослоп, надо просто иконку
      и тайтл и никаких фильтров и т. д., только поиск») */
+  /* карточка — ссылка на страницу кейса (FR-SITE287): её можно открыть в новой вкладке и переслать; обычное нажатие — кейс здесь же */
+  function cxPage(id) { return '/cases/' + (state.lang === 'ru' ? 'ru/' : '') + id + '/'; }
+  function cxPlain(e) { return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button); }
   function cxCard(c, d) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'cx-it'; b.setAttribute('data-id', c[0]);
+    var b = document.createElement('a');
+    b.href = cxPage(c[0]); b.className = 'cx-it'; b.setAttribute('data-id', c[0]);
     b.innerHTML = '<i class="fa-solid ' + d.fnBy[c[1]][3] + '" aria-hidden="true"></i><b></b>'; b.lastChild.textContent = c[2];
-    b.addEventListener('click', function () { cxShow(c[0]); });
+    b.addEventListener('click', function (e) { if (!cxPlain(e)) return; e.preventDefault(); cxShow(c[0]); });
     return b;
   }
   function cxRender() {
@@ -4577,8 +4580,13 @@
     $('#cs-in').addEventListener('focus', function () { var v = this.value; this.blur(); cxOpen(v); });
   }
   /* карточки на слайде открывают свой кейс */
-  document.addEventListener('click', function (e) { var m = e.target.closest && e.target.closest('.mc[data-case]'); if (!m) return; e.preventDefault();
+  document.addEventListener('click', function (e) { var m = e.target.closest && e.target.closest('.mc[data-case]'); if (!m || !cxPlain(e)) return; e.preventDefault();
     var id = m.getAttribute('data-case'), p = cxOpen(''); if (id && p) p.then(function () { cxShow(id); }); });
+  /* со страницы кейса (FR-SITE287): «Обсудить такой процесс» — /?ask=<кейс>, письмо Андрею с готовым текстом; «Написать» из поиска по
+     оглавлению — /?ask=1, пустое письмо. Адрес читается до первого показа: тот переписывает его на ?lang=… */
+  var ASK = (/[?&]ask=([a-z]{1,2}\d\d-\d\d|1)(?=&|#|$)/.exec(window.AIT_Q || location.search) || [])[1];
+  if (ASK === '1') setTimeout(function () { openMsg(''); }, 0);
+  else if (ASK) cxLoad().then(function (d) { var c = d.byId[ASK]; openMsg(c ? TXT[state.lang].cs.ask(c[2]) : ''); });
 
   /* ---------- меню и ссылки ---------- */
   var menu = $('#menu'), burger = $('#burger');

@@ -20,13 +20,17 @@
     Подсегмент — id до «-», сегмент — подсегмент без цифр. Порядок кейсов — вперемешку: первый сценарий каждого подсегмента,
     второй и т. д., сегменты чередуются, — без запроса список начинается с разных бизнесов.
   index.html — ленты задач на слайде «Кейсы» между <!-- cases:mq:start --> и <!-- cases:mq:end -->, английские тексты лент —
-    между /* cases:mq-en:start */ и /* cases:mq-en:end */.
+    между /* cases:mq-en:start */ и /* cases:mq-en:end */; карточка ленты ведёт на страницу своего кейса.
+  cases/, sitemap.xml, robots.txt — страницы кейсов для поисковиков (FR-SITE287): в конце сборки tools/build_case_pages.py.
 
 Запуск: python3 tools/build_cases.py [--src ../andre-ai-cases/facts]
 Проверка: python3 tools/build_cases.py --check (ничего не пишет; падает, если индекс, ленты или переводы разошлись с базой).
 Компании в сценариях — собирательные профили, цифры — оценка; сайт так и подписывает кейс.
 """
 import argparse, ast, hashlib, html, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_case_pages  # noqa: E402 — страницы кейсов для поисковиков (FR-SITE287)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EN_DIR = os.path.join(ROOT, 'tools', 'cases', 'en')
@@ -182,8 +186,10 @@ def marquee(data, en):
         cards = []
         for s in part:
             k = picks.index(s) + 1
-            cards.append('          <a class="mc" href="#cases" data-case="%s"><i class="fa-solid %s" aria-hidden="true"></i><span data-i18n="mq.%d">%s</span></a>'
-                         % (s['id'], FUNC_ICON[s['func']], k, html.escape(s['title'], quote=False)))
+            # ссылка — на страницу кейса (FR-SITE287): поисковик идёт по ней с главной; нажатие на главной открывает кейс в оверлее
+            cards.append('          <a class="mc" href="/cases/ru/%s/" data-href-ru="/cases/ru/%s/" data-href-en="/cases/%s/" data-case="%s">'
+                         '<i class="fa-solid %s" aria-hidden="true"></i><span data-i18n="mq.%d">%s</span></a>'
+                         % (s['id'], s['id'], s['id'], s['id'], FUNC_ICON[s['func']], k, html.escape(s['title'], quote=False)))
             mq_en.append("'mq.%d': %s" % (k, json.dumps(tr[s['id']]['title'], ensure_ascii=False)))
         rows.append('        <div class="mq-row%s"><div class="mq-track">\n%s\n        </div></div>' % (' rev' if r else '', '\n'.join(cards)))
     return '\n' + '\n'.join(rows) + '\n', '\n  var MQ_EN = { ' + ', '.join(mq_en) + ' };\n  '
@@ -249,12 +255,17 @@ def main():
         for name, xs in (('no translation', missing), ('stale translation (retranslate, then --stamp)', stale), ('Cyrillic in translation', bad)):
             if xs:
                 problems.append('%s: %s' % (name, ', '.join(xs[:12]) + (' …' if len(xs) > 12 else '')))
+        if not problems:
+            # страницы кейсов сверяются с индексом, который только что совпал с базой
+            pp, _ = build_case_pages.build(check=True)
+            problems += ['case pages: ' + ', '.join(pp[:6]) + (' …' if len(pp) > 6 else '')] if pp else []
         if problems:
             sys.exit('✗ out of date (run python3 tools/build_cases.py): ' + '; '.join(problems))
-        print('CASES OK — %d scenarios, %d subsegments, %s' % (n, len(data), tr))
+        print('CASES OK — %d scenarios, %d subsegments, %s, case pages in sync' % (n, len(data), tr))
         return
     open(page, 'w', encoding='utf-8').write(new)
-    print('✓ %d scenarios → assets/cases/{ru,en}.json, task marquee in index.html; %s' % (n, tr))
+    _, pages = build_case_pages.build()
+    print('✓ %d scenarios → assets/cases/{ru,en}.json, task marquee in index.html, %d case pages, sitemap.xml; %s' % (n, pages, tr))
 
 
 if __name__ == '__main__':

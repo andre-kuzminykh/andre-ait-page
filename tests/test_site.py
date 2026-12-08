@@ -45,6 +45,7 @@ FR-SITE150…164 (владелец 30.11, озвучка) — главная б�
             вопросы справа; финал «Масштабируйте бизнес без роста штата» и путь на чёрном; поиск кейсов по задаче и по
             сайту; лендинг ИИ-стратегии и «Обо мне» собираются из главной; лицо не обрезается на широких экранах.
 """
+import html as html_lib
 import json
 import os
 import re
@@ -1404,6 +1405,65 @@ def test_cases_are_1000_scenarios_in_ru_and_en():
         assert got[k] and got[k][0].split("-")[0] in ("m09", "sm05", "md01", "lg08"), (k, got[k])
     for k in ("ru2", "en2"):
         assert got[k] and got[k][0].split("-")[0] in ("m14", "md02"), (k, got[k])  # кофейня; сеть кафе и кофеен
+
+
+def test_case_pages_for_search_engines():
+    """FR-SITE287 (владелец 07.12: «как сделать, чтобы эти все кейсы индексировались»): у каждого из 1000 кейсов — статическая страница
+    на двух языках с полным текстом, своим title, описанием, canonical и hreflang; оглавления ссылаются на все кейсы; карта сайта и
+    robots.txt; ленты и карточки главной — ссылки на страницы кейсов."""
+    import subprocess
+    r = subprocess.run(["python3", os.path.join(_ROOT, "tools", "build_case_pages.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    site = "https://andre.technology"
+    robots = _read("robots.txt")
+    assert "Sitemap: %s/sitemap.xml" % site in robots and "User-agent: *" in robots
+    for need in ("/assets/", "/cases/", "/about/", "/ai-strategy/"):
+        assert "Disallow: %s" % need not in robots, need
+    locs = re.findall(r"<loc>([^<]+)</loc>", _read("sitemap.xml"))
+    assert len(locs) == len(set(locs)) and locs[0] == site + "/", "карта без повторов, первой — главная"
+    for u in locs:
+        rel = u[len(site):].strip("/")
+        assert u.startswith(site + "/") and u.endswith("/") and os.path.exists(os.path.join(_ROOT, rel, "index.html")), u
+    for lang, base in (("ru", "/cases/ru/"), ("en", "/cases/")):
+        d = json.loads(_read("assets/cases/%s.json" % lang))
+        hub = _read(base.strip("/") + "/index.html")
+        assert '<link rel="canonical" href="%s%s">' % (site, base) in hub and "<html lang=\"%s\">" % lang in hub
+        hrefs = set(re.findall(r'<a href="(%s[a-z]{1,2}\d\d-\d\d/)">' % re.escape(base), hub))
+        assert hrefs == {base + c[0] + "/" for c in d["cases"]}, "оглавление ссылается на каждый кейс"
+        assert sum(1 for u in locs if re.fullmatch(re.escape(site + base) + r"[a-z]{1,2}\d\d-\d\d/", u)) == 1000, lang
+        assert 'id="cq" type="search"' in hub and "<script>" in hub, "в оглавлении — только поиск, как на главной (FR-SITE286)"
+        for c in d["cases"][::97] + [d["cases"][-1]]:
+            p = _read((base + c[0]).strip("/") + "/index.html")
+            other = ("/cases/" if lang == "ru" else "/cases/ru/") + c[0] + "/"
+            assert '<link rel="canonical" href="%s%s%s/">' % (site, base, c[0]) in p, c[0]
+            assert ('<link rel="alternate" hreflang="%s" href="%s%s">' % ("en" if lang == "ru" else "ru", site, other)) in p, c[0]
+            assert "<html lang=\"%s\">" % lang in p and '<meta name="robots" content="index, follow' in p
+            t = re.search(r"<title>([^<]+)</title>", p).group(1)
+            assert t.startswith(html_lib.escape(c[2])), (c[0], t)
+            assert '<meta name="description" content="%s">' % html_lib.escape(c[15]) in p, "описание — хук кейса"
+            assert "<h1>%s</h1>" % html_lib.escape(c[2]) in p
+            main = p[p.index("<main"):p.index("</main>")]
+            for text in [c[3], c[4], c[6], c[7], c[8], c[10], c[11], c[12], c[13]] + c[9]:
+                assert html_lib.escape(text) in main, (c[0], text[:40])
+            assert "ask=%s#cases" % c[0] in main, "«Обсудить такой процесс» — письмо Андрею на главной"
+            if lang == "en":
+                assert not re.search("[А-Яа-яЁё]", main + t), c[0]
+            graph = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', p).group(1))["@graph"]
+            assert {g["@type"] for g in graph} == {"BreadcrumbList", "Article"} and graph[1]["headline"] == c[2]
+            rel = set(re.findall(r'<a href="(%s[a-z]{1,2}\d\d-\d\d/)">' % re.escape(base), main))
+            sib = {base + x[0] + "/" for x in d["cases"] if x[0].split("-")[0] == c[0].split("-")[0] and x[0] != c[0]}
+            assert rel == sib, "внизу — остальные кейсы этого бизнеса"
+    # главная: ленты и карточки поиска — ссылки на страницы кейсов, обычное нажатие по-прежнему открывает кейс в оверлее
+    html = _html()
+    mq = html[html.index("<!-- cases:mq:start -->"):html.index("<!-- cases:mq:end -->")]
+    for cid, a, b, c in re.findall(r'<a class="mc" href="/cases/ru/([^"/]+)/" data-href-ru="/cases/ru/([^"/]+)/" data-href-en="/cases/([^"/]+)/" data-case="([^"]+)">', mq):
+        assert cid == a == b == c and os.path.exists(os.path.join(_ROOT, "cases", cid, "index.html")), cid
+    assert mq.count('class="mc"') == len(re.findall(r'class="mc" href="/cases/ru/', mq)) > 0
+    assert "function cxPage(id) { return '/cases/' + (state.lang === 'ru' ? 'ru/' : '') + id + '/'; }" in html
+    assert "var b = document.createElement('a');\n    b.href = cxPage(c[0]);" in html
+    assert "if (!cxPlain(e)) return; e.preventDefault(); cxShow(c[0]);" in html, "Ctrl/Cmd-клик — страница кейса в новой вкладке"
+    assert "closest('.mc[data-case]'); if (!m || !cxPlain(e)) return;" in html
+    assert "var ASK = (/[?&]ask=([a-z]{1,2}\\d\\d-\\d\\d|1)(?=&|#|$)/.exec(window.AIT_Q || location.search) || [])[1];" in html
 
 
 def test_hero_kicker_growth_without_headcount():
@@ -3223,7 +3283,7 @@ def test_case_cards_show_results_not_problems():
     sec = html[html.index('<section class="slide" id="cases"'):html.index('<section class="slide" id="pricing"')]
     assert "cs-card" not in html and "cs-tag" not in html and "Реальная история" not in sec and "cs.real" not in html
     assert sec.count('<div class="mq-row') == 2 and sec.count('<div class="mq-row rev">') == 1 and sec.count('<div class="mq-track">') == 2
-    cards = re.findall(r'<a class="mc" href="#cases" data-case="([^"]+)"><i class="fa-solid (fa-[a-z-]+)" aria-hidden="true"></i><span data-i18n="mq\.(\d+)">([^<]+)</span></a>', sec)
+    cards = re.findall(r'<a class="mc" href="/cases/ru/[^"]+" data-href-ru="[^"]+" data-href-en="[^"]+" data-case="([^"]+)"><i class="fa-solid (fa-[a-z-]+)" aria-hidden="true"></i><span data-i18n="mq\.(\d+)">([^<]+)</span></a>', sec)
     assert 20 <= len(cards) <= 30 and len(cards) == sec.count('class="mc"'), len(cards)
     d = json.loads(_read("assets/cases/ru.json"))
     by = {c[0]: c for c in d["cases"]}
