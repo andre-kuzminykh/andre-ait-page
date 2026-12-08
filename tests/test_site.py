@@ -1283,6 +1283,9 @@ def test_cases_index_matches_the_scenario_base():
         _skip("нет базы сценариев andre-ai-cases рядом")
     r = subprocess.run(["python3", os.path.join(_ROOT, "tools", "build_cases.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+    # переводы — по правилам tools/cases/TRANSLATE.md: без кириллицы, те же числа в «было / стало» и заголовке
+    r = subprocess.run(["python3", os.path.join(_ROOT, "tools", "cases", "check_en.py"), "all"], capture_output=True, text=True)
+    assert r.returncode == 0, "\n".join(l for l in r.stdout.splitlines() if "ERROR" in l)[:2000] + r.stderr
 
 
 def test_landing_and_about_are_built_from_the_home_page():
