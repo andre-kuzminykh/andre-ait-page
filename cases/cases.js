@@ -1,0 +1,69 @@
+/* FR-SITE287: поиск по кейсам и стрелки ленты «Похожие кейсы»; собрано tools/build_case_pages.py — правьте там, не здесь */
+(function () {
+  var L = document.documentElement.lang === 'ru' ? 'ru' : 'en', base = L === 'ru' ? '/cases/ru/' : '/cases/';
+  function norm(s) { return (s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^0-9a-zа-я%]+/g, ' ').trim(); }
+  /* окончание не мешает: «стоматологии» находит «стоматология» — сравниваем начало слова без последних букв */
+  function words(q) { return norm(q).split(' ').filter(function (w) { return w.length > 1; })
+    .map(function (w) { return ' ' + (w.length > 5 ? w.slice(0, w.length - 2) : w); }); }
+  /* стрелки ленты — для мыши; пальцем и тачпадом лента листается сама */
+  [].forEach.call(document.querySelectorAll('.strip'), function (s) {
+    var row = s.querySelector('.row');
+    [].forEach.call(s.querySelectorAll('[data-d]'), function (b) {
+      b.addEventListener('click', function () { row.scrollBy({ left: +b.getAttribute('data-d') * row.clientWidth * 0.8, behavior: 'smooth' }); });
+    });
+  });
+  var inp = document.getElementById('cq'), none = document.getElementById('cnone');
+  if (!inp) return;
+  var subs = [].slice.call(document.querySelectorAll('.cs-sub')), t = 0, run;
+  if (subs.length) {
+    /* оглавление: прячем кейсы без слов запроса */
+    subs.forEach(function (s) { s._k = ' ' + norm(s.getAttribute('data-k'));
+      [].forEach.call(s.querySelectorAll('li'), function (li) { li._t = ' ' + norm(li.textContent); }); });
+    run = function () {
+      var ws = words(inp.value), any = false;
+      subs.forEach(function (s) {
+        var n = 0;
+        [].forEach.call(s.querySelectorAll('li'), function (li) {
+          var ok = ws.every(function (w) { return li._t.indexOf(w) >= 0 || s._k.indexOf(w) >= 0; });
+          li.hidden = !ok; if (ok) n++;
+        });
+        s.hidden = !n; if (n) any = true;
+      });
+      none.hidden = any;
+    };
+    var q = /[?&]q=([^&#]*)/.exec(location.search);
+    if (q) { try { inp.value = decodeURIComponent(q[1].replace(/\+/g, ' ')); } catch (e) {} run(); }
+  } else {
+    /* страница кейса: найденное — списком вместо кейса; пустой запрос — снова кейс */
+    var res = document.getElementById('cres'), art = document.getElementById('case'), idx = null, wait = null;
+    var load = function () {
+      if (!wait) wait = fetch(base + 'search.json').then(function (r) { return r.json(); }).then(function (d) {
+        idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]) }; });
+      });
+      return wait;
+    };
+    run = function () {
+      var ws = words(inp.value);
+      if (!ws.length) { res.hidden = true; none.hidden = true; art.hidden = false; return; }
+      load().then(function () {
+        var hits = [];
+        idx.forEach(function (o, i) {
+          var s = 0;
+          for (var j = 0; j < ws.length; j++) { if (o.t.indexOf(ws[j]) >= 0) s += 2; else if (o.k.indexOf(ws[j]) >= 0) s += 1; else return; }
+          hits.push([s, i, o.x]);
+        });
+        hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+        res.innerHTML = '';
+        hits.slice(0, 40).forEach(function (h) {
+          var li = document.createElement('li'), a = document.createElement('a');
+          a.href = base + h[2][0] + '/'; a.innerHTML = '<i class="fa-solid ' + h[2][1] + '" aria-hidden="true"></i><span></span>';
+          a.lastChild.textContent = h[2][2]; li.appendChild(a); res.appendChild(li);
+        });
+        res.hidden = !hits.length; none.hidden = !!hits.length; art.hidden = true;
+      }, function () { inp.form.submit(); });
+    };
+    inp.addEventListener('focus', load);
+  }
+  inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(run, 90); });
+  inp.form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+})();

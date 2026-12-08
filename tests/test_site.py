@@ -1380,9 +1380,9 @@ def test_cases_are_1000_scenarios_in_ru_and_en():
     assert "$('#cx-n').textContent = '';" in js and ".cx-n:empty { display: none; }" in html, "счётчика над списком нет"
     assert ".cx-it > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }" in html, "значок белый, без подложки"
     assert "neuronium" not in js and not re.search(r"cx-emp\b", html) and "cx-steps" not in html
-    assert "add('p', 'cx-note', P.note + ' ' + f[2] + '.');" in js
-    assert "note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса. Функция —'," in html
-    assert "note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business. Function:'," in html
+    assert "add('p', 'cx-note', P.note);" in js
+    assert "note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.'," in html
+    assert "note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.'," in html
     assert "a2.addEventListener('click', function () { cxClose(); openMsg(P.ask(c[2])); });" in js, "«Обсудить такой процесс» — письмо Андрею"
     # поиск в node: по виду бизнеса и по задаче — на обоих языках
     node = shutil.which("node")
@@ -1411,6 +1411,7 @@ def test_case_pages_for_search_engines():
     """FR-SITE287 (владелец 07.12: «как сделать, чтобы эти все кейсы индексировались»): у каждого из 1000 кейсов — статическая страница
     на двух языках с полным текстом, своим title, описанием, canonical и hreflang; оглавления ссылаются на все кейсы; карта сайта и
     robots.txt; ленты и карточки главной — ссылки на страницы кейсов."""
+    import shutil
     import subprocess
     r = subprocess.run(["python3", os.path.join(_ROOT, "tools", "build_case_pages.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
@@ -1431,7 +1432,7 @@ def test_case_pages_for_search_engines():
         hrefs = set(re.findall(r'<a href="(%s[a-z]{1,2}\d\d-\d\d/)">' % re.escape(base), hub))
         assert hrefs == {base + c[0] + "/" for c in d["cases"]}, "оглавление ссылается на каждый кейс"
         assert sum(1 for u in locs if re.fullmatch(re.escape(site + base) + r"[a-z]{1,2}\d\d-\d\d/", u)) == 1000, lang
-        assert 'id="cq" type="search"' in hub and "<script>" in hub, "в оглавлении — только поиск, как на главной (FR-SITE286)"
+        assert 'id="cq" name="q" type="search"' in hub and '<script src="/cases/cases.js" defer></script>' in hub, "сверху — поиск по кейсам"
         for c in d["cases"][::97] + [d["cases"][-1]]:
             p = _read((base + c[0]).strip("/") + "/index.html")
             other = ("/cases/" if lang == "ru" else "/cases/ru/") + c[0] + "/"
@@ -1450,9 +1451,20 @@ def test_case_pages_for_search_engines():
                 assert not re.search("[А-Яа-яЁё]", main + t), c[0]
             graph = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', p).group(1))["@graph"]
             assert {g["@type"] for g in graph} == {"BreadcrumbList", "Article"} and graph[1]["headline"] == c[2]
-            rel = set(re.findall(r'<a href="(%s[a-z]{1,2}\d\d-\d\d/)">' % re.escape(base), main))
-            sib = {base + x[0] + "/" for x in d["cases"] if x[0].split("-")[0] == c[0].split("-")[0] and x[0] != c[0]}
-            assert rel == sib, "внизу — остальные кейсы этого бизнеса"
+            # минимально (владелец 08.12): без крошек, строки «размер · люди · бизнес», ссылок в шапке и подвала; сверху — поиск
+            assert 'class="crumbs"' not in p and 'class="who"' not in p and "<footer" not in p and 'class="hdr-r"' not in p, c[0]
+            assert main.index('id="cq"') < main.index("<h1>"), "поиск — сверху"
+            # в конце, перед кнопками, — лента похожих вбок: сначала весь этот бизнес, дальше та же функция у бизнеса близкого размера
+            strip = main[main.index('<section class="strip">'):main.index("</section>")]
+            assert main.index('<section class="strip">') < main.index('<div class="act">'), "лента — до оффера"
+            rel = re.findall(r'<a href="%s([a-z]{1,2}\d\d-\d\d)/">' % re.escape(base), strip)
+            sub = c[0].split("-")[0]
+            seg = re.sub(r"\d", "", sub)
+            by = {x[0]: x for x in d["cases"]}
+            assert len(rel) == 24 and len(set(rel)) == 24 and c[0] not in rel, c[0]
+            assert [r.split("-")[0] for r in rel[:9]] == [sub] * 9, "сначала — этот же бизнес"
+            assert all(by[r][1] == c[1] for r in rel[9:]), "дальше — та же функция"
+            assert re.sub(r"\d", "", rel[9].split("-")[0]) == seg, "сначала того же размера"
     # главная: ленты и карточки поиска — ссылки на страницы кейсов, обычное нажатие по-прежнему открывает кейс в оверлее
     html = _html()
     mq = html[html.index("<!-- cases:mq:start -->"):html.index("<!-- cases:mq:end -->")]
@@ -1463,6 +1475,25 @@ def test_case_pages_for_search_engines():
     assert "var b = document.createElement('a');\n    b.href = cxPage(c[0]);" in html
     assert "if (!cxPlain(e)) return; e.preventDefault(); cxShow(c[0]);" in html, "Ctrl/Cmd-клик — страница кейса в новой вкладке"
     assert "closest('.mc[data-case]'); if (!m || !cxPlain(e)) return;" in html
+    js = html[html.index("/* ---------- кейсы: своя задача"):html.index("/* ---------- меню и ссылки")]
+    assert "cx-who" not in html and "add('p', 'cx-h', P.rel, rh);" in js, "в оверлее — без строки «размер · люди · бизнес»"
+    assert "rg = add('div', 'cx-rel'); cxSimilar(d, c).forEach(function (x) { rg.appendChild(cxCard(x, d)); });" in js
+    assert js.index("cxSimilar(d, c).forEach") < js.index("var act = add('div', 'cx-act')"), "лента похожих — до кнопок"
+    assert ".cx-rel { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory;" in html, "лента листается вбок"
+    assert "rel: 'Похожие кейсы'," in html and "rel: 'Similar cases'," in html
+    node = shutil.which("node")
+    if node:
+        # лента в оверлее — та же, что на странице кейса
+        fns = js[js.index("  function norm(s)"):js.index("  /* «было → стало»")] + js[js.index("  function cxSimilar"):js.index("  function cxShow")]
+        probe = fns + """
+        var fs = require('fs'), d = JSON.parse(fs.readFileSync('assets/cases/ru.json', 'utf8')); cxIndex(d);
+        console.log(JSON.stringify(['m09-03', 's01-01', 'lg20-10'].map(function (id) { return cxSimilar(d, d.byId[id]).map(function (x) { return x[0]; }); })));"""
+        r = subprocess.run([node, "-e", probe], capture_output=True, text=True, timeout=60, cwd=_ROOT)
+        assert r.returncode == 0, r.stderr
+        for cid, ids in zip(["m09-03", "s01-01", "lg20-10"], json.loads(r.stdout)):
+            p = _read("cases/ru/%s/index.html" % cid)
+            strip = p[p.index('<section class="strip">'):p.index("</section>")]
+            assert ids == re.findall(r'<a href="/cases/ru/([a-z]{1,2}\d\d-\d\d)/">', strip), cid
     assert "var ASK = (/[?&]ask=([a-z]{1,2}\\d\\d-\\d\\d|1)(?=&|#|$)/.exec(window.AIT_Q || location.search) || [])[1];" in html
 
 

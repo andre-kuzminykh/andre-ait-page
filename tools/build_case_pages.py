@@ -6,59 +6,64 @@
 описание, canonical, hreflang, разметка schema.org; у каждого языка — оглавление со ссылками на все кейсы; на весь сайт — карта
 sitemap.xml и robots.txt со ссылкой на неё.
 
+Страница минимальная (владелец 08.12 о хлебных крошках «Home / Cases / …»: «вот это не надо и всё остальное подобное не надо — это
+нейрослоп — надо минималистично, и чтобы на каждой странице с кейсами можно было листать другие кейсы, в том числе похожие сначала,
+в конце до оффера, горизонтально, и поиск сверху оставь по кейсам»): шапка — логотип и EN | RU; сверху — поиск по кейсам; кейс; в конце
+перед кнопками — лента других кейсов вбок, сначала похожие (similar). Без крошек, строки «размер · люди · бизнес», подписей капсом,
+ссылок в шапке и подвала.
+
     python3 tools/build_case_pages.py           # пишет cases/, sitemap.xml, robots.txt
     python3 tools/build_case_pages.py --check   # ничего не пишет; падает, если страницы разошлись с assets/cases/*.json
 
 Источник — assets/cases/{ru,en}.json (их собирает tools/build_cases.py из andre-ai-cases и в конце вызывает этот скрипт), так что
 страницы пересобираются и без репозитория сценариев. Адреса — как у биографии и юридических страниц: английский в корне раздела,
 русский — в ru/:
-  /cases/                 /cases/ru/                 — оглавление: сегмент → вид бизнеса → значок и заголовок кейса;
-  /cases/<id>/            /cases/ru/<id>/            — кейс (id — m09-03: вид бизнеса m09, сценарий 03).
+  /cases/                 /cases/ru/                 — оглавление: вид бизнеса → значок и заголовок кейса; поиск (?q= — с запросом);
+  /cases/<id>/            /cases/ru/<id>/            — кейс (id — m09-03: вид бизнеса m09, сценарий 03);
+  /cases/search.json      /cases/ru/search.json      — маленький индекс для поиска со страницы кейса;
+  /cases/cases.css, /cases/cases.js                  — общие стили и скрипт (поиск, стрелки ленты).
 Страницы руками не правятся: тексты кейсов — в andre-ai-cases и tools/cases/en, подписи и вёрстка — здесь.
 """
 import argparse, html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://andre.technology'
-EMAIL = 'admin@andre.technology'
 LOGO = 'https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png'
 OG = SITE + '/assets/og/andre-ai-technologies.png'
 DIAG = {'ru': 'https://maturity.andre.technology/?lang=ru', 'en': 'https://maturity.andre.technology/'}
 CASE_ID = re.compile(r'^(?:s|m|sm|md|lg)\d{2}-\d{2}$')
+SEGS = ['s', 'm', 'sm', 'md', 'lg']
+STRIP = 24  # кейсов в ленте «Похожие кейсы»: весь этот бизнес (9), дальше — та же задача у бизнеса близкого размера
 # карта сайта: собранные страницы, у которых свой адрес и canonical на себя; главная — одна (у неё язык в ?lang=)
 PAGES = ['/', '/about/', '/about/ru/', '/ai-strategy/', '/ai-strategy/ru/', '/privacy/', '/privacy/ru/', '/terms/', '/terms/ru/']
 
 UI = {
     'ru': {
-        'home': 'На главную', 'cases': 'Кейсы', 'crumb_home': 'Главная',
         'title': '{t} — кейс ИИ-трансформации | Andre AI',
         'hub_title': '1000 кейсов ИИ-трансформации для бизнеса | Andre AI Technologies',
         'hub_h1': '1000 кейсов ИИ-трансформации',
-        'hub_lead': 'Как бизнес передаёт рутину ИИ-агентам и растёт без роста штата: 100 видов бизнеса — от одного человека до '
+        'hub_desc': 'Как бизнес передаёт рутину ИИ-агентам и растёт без роста штата: 100 видов бизнеса — от одного человека до '
                     'крупных компаний, по 10 сценариев на каждый. Компании — собирательные примеры, цифры — оценка для такого бизнеса.',
         'ph': 'Опишите вашу задачу', 'search': 'Поиск кейсов',
         'none': 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', 'write': 'Написать',
         'how': 'Как это делают ИИ-агенты', 'hum': 'Что остаётся человеку', 'was': 'Как было', 'sys': 'Системы',
-        'note': 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса. Функция —',
+        'note': 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.',
         'cta': 'Начать с бесплатной диагностики', 'talk': 'Обсудить такой процесс',
-        'rel': 'Ещё для этого бизнеса', 'all': 'Все 1000 кейсов',
-        'copy': '2026 © Andre AI Technologies LTD', 'privacy': 'Политика конфиденциальности', 'terms': 'Условия использования',
+        'rel': 'Похожие кейсы', 'prev': 'Назад', 'next': 'Дальше',
     },
     'en': {
-        'home': 'Home', 'cases': 'Cases', 'crumb_home': 'Home',
         'title': '{t} — AI transformation case | Andre AI',
         'hub_title': '1,000 AI transformation cases for business | Andre AI Technologies',
         'hub_h1': '1,000 AI transformation cases',
-        'hub_lead': 'How businesses hand routine work to AI agents and grow without growing headcount: 100 kinds of business — from '
+        'hub_desc': 'How businesses hand routine work to AI agents and grow without growing headcount: 100 kinds of business — from '
                     'one-person to large companies, 10 scenarios each. The companies are composite examples, the numbers are '
                     'estimates for this kind of business.',
         'ph': 'Describe your task', 'search': 'Search cases',
         'none': 'No such case yet — message Andre and we’ll work through your task.', 'write': 'Write',
         'how': 'How AI agents do it', 'hum': 'What stays with people', 'was': 'How it was', 'sys': 'Systems',
-        'note': 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business. Function:',
+        'note': 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.',
         'cta': 'Start with the free assessment', 'talk': 'Discuss this process',
-        'rel': 'More for this business', 'all': 'All 1,000 cases',
-        'copy': '2026 © Andre AI Technologies LTD', 'privacy': 'Privacy Policy', 'terms': 'Terms of Use',
+        'rel': 'Similar cases', 'prev': 'Back', 'next': 'Next',
     },
 }
 
@@ -69,10 +74,6 @@ def hub(lang):
 
 def path(lang, cid):
     return hub(lang) + cid + '/'
-
-
-def legal(lang, kind):
-    return '/%s/%s' % (kind, 'ru/' if lang == 'ru' else '')
 
 
 def home(lang):
@@ -126,59 +127,98 @@ HEAD = """<!DOCTYPE html>
 <body>
 <header class="hdr">
   <a class="logo" href="{home}" aria-label="Andre AI Technologies"><img src="{logo}" alt="AIT" width="42" height="42"></a>
-  <nav class="hdr-r">
-    <a href="{hub}"{hub_on}>{ui_cases}</a>
-    <a href="{home}">{ui_home}</a>
-    <span class="lang-switch"><a class="{en_on}" data-lang="en" href="{path_en}" hreflang="en">EN</a><span>|</span><a class="{ru_on}" data-lang="ru" href="{path_ru}" hreflang="ru">RU</a></span>
-  </nav>
+  <span class="lang"><a class="{en_on}" href="{path_en}" hreflang="en">EN</a><span>|</span><a class="{ru_on}" href="{path_ru}" hreflang="ru">RU</a></span>
 </header>
 """
 
-FOOT = """<footer class="foot">
-  <span>{copy}</span>
-  <a href="{privacy_href}">{privacy}</a>
-  <a href="{terms_href}">{terms}</a>
-  <a href="mailto:{email}">{email}</a>
-</footer>
+SEARCH = """  <form class="cform" id="cform" role="search" action="{hub}"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="{ph}" aria-label="{label}"></form>
+  <p class="cnone" id="cnone" hidden>{none} <a href="/?lang={lang}&amp;ask=1#cases">{write}</a></p>"""
+
+TAIL = """<script src="/cases/cases.js" defer></script>
 <script>
   /* язык страницы запоминается для главной, биографии и курса — общий ключ ait_lang (как у юридических страниц, FR-SITE96) */
   try {{ localStorage.setItem('ait_lang', '{lang}'); }} catch (e) {{}}
-</script>{script}
+</script>
 </body>
 </html>
 """
 
-# поиск по оглавлению: каждое слово запроса — начало слова в заголовке или в названии и примерах вида бизнеса
-SEARCH_JS = """
-<script>
+# поиск: каждое слово запроса — начало слова в заголовке (весит больше), в компании или в названии и примерах вида бизнеса.
+# В оглавлении скрывает лишнее; на странице кейса показывает найденное вместо кейса (индекс — search.json, грузится при первом вводе).
+JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты «Похожие кейсы»; собрано tools/build_case_pages.py — правьте там, не здесь */
 (function () {
-  var inp = document.getElementById('cq'), none = document.getElementById('cnone'), subs = [].slice.call(document.querySelectorAll('.cs-sub')),
-      segs = [].slice.call(document.querySelectorAll('.cs-seg'));
+  var L = document.documentElement.lang === 'ru' ? 'ru' : 'en', base = L === 'ru' ? '/cases/ru/' : '/cases/';
   function norm(s) { return (s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^0-9a-zа-я%]+/g, ' ').trim(); }
-  subs.forEach(function (s) { s._k = ' ' + norm(s.getAttribute('data-k')); [].forEach.call(s.querySelectorAll('li'), function (li) { li._t = ' ' + norm(li.textContent); }); });
-  function run() {
-    var ws = norm(inp.value).split(' ').filter(function (w) { return w.length > 1; }), any = false;
-    /* окончание не мешает: «стоматологии» находит «стоматология» — сравниваем начало слова без последних букв */
-    ws = ws.map(function (w) { return ' ' + (w.length > 5 ? w.slice(0, w.length - 2) : w); });
-    subs.forEach(function (s) {
-      var n = 0;
-      [].forEach.call(s.querySelectorAll('li'), function (li) {
-        var ok = ws.every(function (w) { return li._t.indexOf(w) >= 0 || s._k.indexOf(w) >= 0; });
-        li.hidden = !ok; if (ok) n++;
-      });
-      s.hidden = !n; if (n) any = true;
+  /* окончание не мешает: «стоматологии» находит «стоматология» — сравниваем начало слова без последних букв */
+  function words(q) { return norm(q).split(' ').filter(function (w) { return w.length > 1; })
+    .map(function (w) { return ' ' + (w.length > 5 ? w.slice(0, w.length - 2) : w); }); }
+  /* стрелки ленты — для мыши; пальцем и тачпадом лента листается сама */
+  [].forEach.call(document.querySelectorAll('.strip'), function (s) {
+    var row = s.querySelector('.row');
+    [].forEach.call(s.querySelectorAll('[data-d]'), function (b) {
+      b.addEventListener('click', function () { row.scrollBy({ left: +b.getAttribute('data-d') * row.clientWidth * 0.8, behavior: 'smooth' }); });
     });
-    segs.forEach(function (g) { g.hidden = !g.querySelector('.cs-sub:not([hidden])'); });
-    none.hidden = any;
+  });
+  var inp = document.getElementById('cq'), none = document.getElementById('cnone');
+  if (!inp) return;
+  var subs = [].slice.call(document.querySelectorAll('.cs-sub')), t = 0, run;
+  if (subs.length) {
+    /* оглавление: прячем кейсы без слов запроса */
+    subs.forEach(function (s) { s._k = ' ' + norm(s.getAttribute('data-k'));
+      [].forEach.call(s.querySelectorAll('li'), function (li) { li._t = ' ' + norm(li.textContent); }); });
+    run = function () {
+      var ws = words(inp.value), any = false;
+      subs.forEach(function (s) {
+        var n = 0;
+        [].forEach.call(s.querySelectorAll('li'), function (li) {
+          var ok = ws.every(function (w) { return li._t.indexOf(w) >= 0 || s._k.indexOf(w) >= 0; });
+          li.hidden = !ok; if (ok) n++;
+        });
+        s.hidden = !n; if (n) any = true;
+      });
+      none.hidden = any;
+    };
+    var q = /[?&]q=([^&#]*)/.exec(location.search);
+    if (q) { try { inp.value = decodeURIComponent(q[1].replace(/\\+/g, ' ')); } catch (e) {} run(); }
+  } else {
+    /* страница кейса: найденное — списком вместо кейса; пустой запрос — снова кейс */
+    var res = document.getElementById('cres'), art = document.getElementById('case'), idx = null, wait = null;
+    var load = function () {
+      if (!wait) wait = fetch(base + 'search.json').then(function (r) { return r.json(); }).then(function (d) {
+        idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]) }; });
+      });
+      return wait;
+    };
+    run = function () {
+      var ws = words(inp.value);
+      if (!ws.length) { res.hidden = true; none.hidden = true; art.hidden = false; return; }
+      load().then(function () {
+        var hits = [];
+        idx.forEach(function (o, i) {
+          var s = 0;
+          for (var j = 0; j < ws.length; j++) { if (o.t.indexOf(ws[j]) >= 0) s += 2; else if (o.k.indexOf(ws[j]) >= 0) s += 1; else return; }
+          hits.push([s, i, o.x]);
+        });
+        hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+        res.innerHTML = '';
+        hits.slice(0, 40).forEach(function (h) {
+          var li = document.createElement('li'), a = document.createElement('a');
+          a.href = base + h[2][0] + '/'; a.innerHTML = '<i class="fa-solid ' + h[2][1] + '" aria-hidden="true"></i><span></span>';
+          a.lastChild.textContent = h[2][2]; li.appendChild(a); res.appendChild(li);
+        });
+        res.hidden = !hits.length; none.hidden = !!hits.length; art.hidden = true;
+      }, function () { inp.form.submit(); });
+    };
+    inp.addEventListener('focus', load);
   }
-  var t = 0;
   inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(run, 90); });
-  document.getElementById('cform').addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+  inp.form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
 })();
-</script>"""
+"""
 
 CSS = """/* FR-SITE287: страницы кейсов и оглавление; собрано tools/build_case_pages.py — правьте там, не здесь.
-   Цвета, шрифт, шапка и подвал — как у юридических страниц (FR-SITE96), карточка кейса — как кейс в оверлее главной (FR-SITE286). */
+   Минимально (владелец 08.12: крошки и всё подобное — «нейрослоп»): шапка — логотип и язык, сверху поиск, кейс, лента похожих, кнопки.
+   Цвета и шрифт — как у главной; карточка кейса — как кейс в оверлее главной (FR-SITE286). */
 :root { --bg: #050505; --tx: #E5E7EB; --tx2: #cbd5e1; --tx3: #94a3b8; --line: rgba(255,255,255,0.12); --p: #8854F3; --p2: #a071ff; --o: #F97316; --o2: #ff8a33; }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -186,25 +226,27 @@ body { margin: 0; background: var(--bg); color: var(--tx); font: 15px/1.7 'JetBr
 a { color: var(--p2); text-decoration: none; } a:hover { color: #fff; }
 ::selection { background: var(--p); color: #fff; }
 [hidden] { display: none !important; }
-.hdr { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem clamp(16px, 4vw, 48px);
-  background: rgba(5,5,5,0.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.hdr { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem clamp(16px, 4vw, 48px); }
 .logo img { display: block; width: 2.6rem; height: 2.6rem; object-fit: contain; }
-.hdr-r { display: flex; align-items: center; gap: clamp(0.8rem, 3vw, 1.4rem); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
-.hdr-r a { color: var(--tx3); } .hdr-r a:hover, .hdr-r a.on { color: #fff; }
-.lang-switch { display: flex; gap: 0.35rem; align-items: center; } .lang-switch span { color: rgba(255,255,255,0.25); }
-main { max-width: 46rem; margin: 0 auto; padding: clamp(1.6rem, 6vw, 3.6rem) clamp(16px, 4vw, 24px) 3rem; }
-.crumbs { margin: 0 0 1.4rem; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx3); }
-.crumbs a { color: var(--tx3); } .crumbs a:hover { color: #fff; } .crumbs span { margin: 0 0.45rem; color: rgba(255,255,255,0.25); }
-h1 { margin: 0.5rem 0 0.7rem; font-size: clamp(24px, 4.6vw, 34px); line-height: 1.2; font-weight: 800; color: #fff; text-wrap: balance; }
-.who { margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tx3); }
-.co { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tx2); }
-.kpi { display: flex; flex-direction: column; gap: 0.35rem; margin: 1.1rem 0 0.2rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); }
-.kl { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx3); }
+.lang { display: flex; gap: 0.35rem; align-items: center; font-size: 12px; letter-spacing: 0.08em; }
+.lang a { color: var(--tx3); } .lang a:hover, .lang a.on { color: #fff; } .lang span { color: rgba(255,255,255,0.25); }
+main { max-width: 46rem; margin: 0 auto; padding: clamp(0.6rem, 3vw, 1.6rem) clamp(16px, 4vw, 24px) 4rem; }
+.cform { margin: 0 0 clamp(1.6rem, 5vw, 2.6rem); }
+.hub .cform { position: sticky; top: 0; z-index: 4; margin-bottom: 1rem; padding: 0.6rem 0; background: var(--bg); }
+.cform input { width: 100%; padding: 0.9rem 1.1rem 0.9rem 2.8rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04) no-repeat 1.1rem 50% / 1rem
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
+  color: #fff; font: 15px 'JetBrains Mono', ui-monospace, monospace; outline: none; }
+.cform input:focus { border-color: rgba(160,113,255,0.7); }
+.cnone { color: var(--tx2); }
+h1 { margin: 0 0 0.6rem; font-size: clamp(24px, 4.6vw, 34px); line-height: 1.2; font-weight: 800; color: #fff; text-wrap: balance; }
+.co { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tx3); }
+.kpi { display: flex; flex-direction: column; gap: 0.3rem; margin: 1.2rem 0 0.2rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); }
+.kl { font-size: 13px; line-height: 1.45; color: var(--tx3); }
 .vv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; font-size: clamp(20px, 3.6vw, 26px); font-weight: 800; color: #fff; }
 .vv s { font-weight: 600; color: var(--tx3); text-decoration-color: rgba(148,163,184,0.6); }
 .vv i { font-size: 0.75em; color: var(--tx3); }
 .vv em { font-style: normal; color: var(--o2); }
-h2 { margin: 1.8rem 0 0.7rem; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--p2); }
+h2 { margin: 2rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700; color: #fff; }
 .out { margin: 0; padding: 1rem 1.1rem; border-radius: 14px; border-left: 2px solid var(--o2); background: rgba(249,115,22,0.07); font-size: 15px; line-height: 1.6; color: #fff; }
 .ag { list-style: none; margin: 0.7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .ag li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid rgba(136,84,243,0.45); background: rgba(136,84,243,0.12); font-size: 13px; line-height: 1.3; color: #fff; }
@@ -213,33 +255,34 @@ h2 { margin: 1.8rem 0 0.7rem; font-size: 11px; font-weight: 500; letter-spacing:
 .prob { margin: 0 0 1rem; font-size: 16px; line-height: 1.65; color: var(--tx2); }
 .qq { margin: 0 0 0.6rem; font-size: 16px; line-height: 1.55; font-weight: 600; color: #fff; }
 .note { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.6; color: var(--tx3); }
-.act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 1.8rem; }
+.list, .row { list-style: none; margin: 0; padding: 0; }
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+.list a, .row a { display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1.1rem; border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.012)); color: #fff; font-size: 14px; line-height: 1.4; transition: border-color 0.2s; }
+.list a:hover, .row a:hover { border-color: rgba(160,113,255,0.6); }
+.list i, .row i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 16px; color: #fff; }
+.strip { margin-top: 2.6rem; }
+.strip-h { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.strip-h h2 { margin: 0 0 0.8rem; }
+.arr { display: none; gap: 0.4rem; margin-bottom: 0.8rem; }
+@media (hover: hover) and (pointer: fine) { .arr { display: flex; } }
+.arr button { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--tx2); cursor: pointer; font-size: 12px; }
+.arr button:hover { border-color: rgba(160,113,255,0.6); color: #fff; }
+/* лента листается вбок; на телефоне — до краёв экрана */
+.row { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  margin: 0 calc(-1 * clamp(16px, 4vw, 24px)); padding: 0 clamp(16px, 4vw, 24px) 0.2rem; scroll-padding: 0 clamp(16px, 4vw, 24px); }
+.row::-webkit-scrollbar { display: none; }
+.row li { flex: 0 0 min(16.5rem, 74vw); scroll-snap-align: start; display: flex; }
+.row a { flex: 1 1 auto; align-items: flex-start; min-height: 6.2rem; }
+.row i { margin-top: 0.15rem; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 2.4rem; }
 .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.4rem; border-radius: 999px; background: #fff; color: #050505; font-size: 13px; font-weight: 700;
   transition: background-color 0.2s, box-shadow 0.2s; }
 .btn:hover { color: #050505; box-shadow: 0 0 0 3px rgba(160,113,255,0.45); }
 .link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 12px; color: var(--tx2); }
-.list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-.list a { display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1.1rem; border-radius: 16px; border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.012)); color: #fff; font-size: 14px; line-height: 1.4; transition: border-color 0.2s; }
-.list a:hover { border-color: rgba(160,113,255,0.6); }
-.list i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 16px; color: #fff; }
-.more { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.4rem; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
-.hub-h1 { margin: 0 0 0.8rem; font-size: clamp(26px, 5vw, 40px); line-height: 1.15; text-transform: uppercase; letter-spacing: -0.01em;
-  background: linear-gradient(100deg, #ff8a33 0%, #a071ff 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { margin: 0 0 1.6rem; font-size: 15px; color: var(--tx2); }
-.cform { position: sticky; top: 4.6rem; z-index: 4; margin: 0 0 1.4rem; padding: 0.4rem 0; background: var(--bg); }
-.cform input { width: 100%; padding: 0.9rem 1.1rem 0.9rem 2.8rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04) no-repeat 1.1rem 50% / 1rem
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
-  color: #fff; font: 15px 'JetBrains Mono', ui-monospace, monospace; outline: none; }
-.cform input:focus { border-color: rgba(160,113,255,0.7); }
-.cs-seg > h2 { margin: 2.4rem 0 0.2rem; font-size: 13px; color: #fff; font-weight: 800; }
-.cs-sub h3 { margin: 1.4rem 0 0.2rem; font-size: 15px; line-height: 1.4; color: #fff; }
-.cs-sub .ex { margin: 0 0 0.7rem; font-size: 12px; line-height: 1.55; color: var(--tx3); }
-.cnone { color: var(--tx2); } .cnone a { margin-left: 0.4rem; }
-.foot { max-width: 46rem; margin: 0 auto; padding: 1.6rem clamp(16px, 4vw, 24px) 2.6rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem;
-  font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx3); }
-.foot a { color: var(--tx3); } .foot a:hover { color: #fff; }
-@media (prefers-reduced-motion: reduce) { .btn, .list a { transition: none; } }
+.hub h1 { margin-bottom: 1rem; }
+.cs-sub h2 { margin: 1.8rem 0 0.6rem; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .btn, .list a, .row a { transition: none; } }
 """
 
 
@@ -248,8 +291,6 @@ def load():
     for lang in ('ru', 'en'):
         d = json.load(open(os.path.join(ROOT, 'assets', 'cases', lang + '.json'), encoding='utf-8'))
         d['fnBy'] = {f[0]: f for f in d['funcs']}
-        d['segBy'] = {g[0]: g for g in d['segs']}
-        d['byId'] = {c[0]: c for c in d['cases']}
         out[lang] = d
     return out
 
@@ -262,19 +303,31 @@ def seg_of(cid):
     return re.sub(r'\d', '', sub_of(cid))
 
 
-def head(lang, title, desc, p_en, p_ru, og_type, ld_obj, hub_on=False, og_title=None):
-    ui = UI[lang]
+def similar(d, c, n=STRIP):
+    """Похожие сначала: весь этот вид бизнеса, дальше — та же функция у бизнеса того же размера, потом соседних размеров;
+    при равенстве — порядок индекса (вперемешку по видам бизнеса). Тот же порядок — у ленты в оверлее главной (cxSimilar)."""
+    si = SEGS.index(seg_of(c[0]))
+
+    def tier(x):
+        if sub_of(x[0]) == sub_of(c[0]):
+            return 0
+        if x[1] == c[1]:
+            return 1 + abs(SEGS.index(seg_of(x[0])) - si)
+        return 9
+    ranked = sorted(((tier(x), i, x) for i, x in enumerate(d['cases']) if x[0] != c[0]), key=lambda t: (t[0], t[1]))
+    return [x for _, _, x in ranked[:n]]
+
+
+def head(lang, title, desc, p_en, p_ru, og_type, ld_obj, og_title=None):
     return HEAD.format(
         lang=lang, title=e(title), desc=e(desc), site=SITE, path=p_ru if lang == 'ru' else p_en, path_en=p_en, path_ru=p_ru,
         og_type=og_type, locale='ru_RU' if lang == 'ru' else 'en_US', og_title=e(og_title or title), og=OG, ld=ld(ld_obj),
-        home=home(lang), logo=LOGO, hub=hub(lang), hub_on=' class="on"' if hub_on else '', ui_cases=ui['cases'], ui_home=ui['home'],
-        en_on='on' if lang == 'en' else '', ru_on='on' if lang == 'ru' else '')
+        home=home(lang), logo=LOGO, en_on='on' if lang == 'en' else '', ru_on='on' if lang == 'ru' else '')
 
 
-def foot(lang, script=''):
+def search(lang):
     ui = UI[lang]
-    return FOOT.format(copy=ui['copy'], privacy_href=legal(lang, 'privacy'), privacy=ui['privacy'], terms_href=legal(lang, 'terms'),
-                       terms=ui['terms'], email=EMAIL, lang=lang, script=script)
+    return SEARCH.format(hub=hub(lang), ph=e(ui['ph']), label=e(ui['search']), none=e(ui['none']), lang=lang, write=ui['write'])
 
 
 def card(lang, d, c):
@@ -282,29 +335,28 @@ def card(lang, d, c):
             % (path(lang, c[0]), d['fnBy'][c[1]][3], e(c[2])))
 
 
-def crumbs_ld(lang, items):
+def crumbs_ld(items):
     return {'@type': 'BreadcrumbList', 'itemListElement': [
         dict({'@type': 'ListItem', 'position': i + 1, 'name': n}, **({'item': SITE + u} if u else {})) for i, (n, u) in enumerate(items)]}
 
 
 def case_page(lang, d, c):
     ui, cid = UI[lang], c[0]
-    f, g, sb = d['fnBy'][c[1]], d['segBy'][seg_of(cid)], d['subs'][sub_of(cid)]
+    sb = d['subs'][sub_of(cid)]
     url = SITE + path(lang, cid)
+    # крошки — только в разметке для поисковика (вид в выдаче), на странице их нет
     graph = {'@context': 'https://schema.org', '@graph': [
-        crumbs_ld(lang, [('Andre AI Technologies', '/'), (ui['cases'], hub(lang)), (sb[0], hub(lang) + '#' + sub_of(cid)), (c[2], None)]),
+        crumbs_ld([('Andre AI Technologies', '/'), (ui['hub_h1'], hub(lang)), (c[2], None)]),
         {'@type': 'Article', 'headline': c[2], 'description': c[15], 'inLanguage': lang, 'url': url, 'mainEntityOfPage': url,
          'image': OG, 'articleSection': sb[0],
          'author': {'@type': 'Person', 'name': 'Andre Kuzminykh', 'url': SITE + '/about/' + ('ru/' if lang == 'ru' else '')},
          'publisher': {'@type': 'Organization', 'name': 'Andre AI Technologies', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}},
     ]}
-    rel = [x for x in d['cases'] if sub_of(x[0]) == sub_of(cid) and x[0] != cid]
-    rel.sort(key=lambda x: x[0])
     body = [
         '<main class="case">',
-        '  <nav class="crumbs" aria-label="breadcrumbs"><a href="%s">%s</a><span>/</span><a href="%s">%s</a><span>/</span><a href="%s#%s">%s</a></nav>'
-        % (home(lang), ui['crumb_home'], hub(lang), ui['cases'], hub(lang), sub_of(cid), e(sb[0])),
-        '  <p class="who">%s · %s · %s</p>' % (e(g[1]), e(g[2]), e(sb[0])),
+        search(lang),
+        '  <ul class="list" id="cres" hidden></ul>',
+        '  <article id="case">',
         '  <h1>%s</h1>' % e(c[2]),
         '  <p class="co">%s · %s</p>' % (e(c[4]), e(c[5])),
         '  <div class="kpi"><span class="kl">%s</span><div class="vv"><s>%s</s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em>%s</em></div></div>'
@@ -318,51 +370,47 @@ def case_page(lang, d, c):
         '  <h2>%s</h2>' % ui['was'],
         '  <p class="qq">%s</p>' % e(c[3]),
         '  <p class="prob">%s</p>' % e(c[6]),
-        '  <p class="note">%s %s.</p>' % (e(ui['note']), e(f[2])),
+        '  <p class="note">%s</p>' % e(ui['note']),
+        '  <section class="strip">',
+        '  <div class="strip-h"><h2>%s</h2><span class="arr"><button type="button" data-d="-1" aria-label="%s"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>'
+        '<button type="button" data-d="1" aria-label="%s"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></span></div>'
+        % (ui['rel'], ui['prev'], ui['next']),
+        '  <ul class="row">\n%s\n  </ul>' % '\n'.join(card(lang, d, x) for x in similar(d, c)),
+        '  </section>',
         '  <div class="act"><a class="btn" href="%s"><span>%s</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>'
         '<a class="link" href="/?lang=%s&amp;ask=%s#cases"><span>%s</span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></a></div>'
         % (DIAG[lang], ui['cta'], lang, cid, ui['talk']),
+        '  </article>',
+        '</main>',
     ]
-    if rel:
-        body += ['  <h2>%s</h2>' % ui['rel'], '  <ul class="list">', '\n'.join(card(lang, d, x) for x in rel), '  </ul>']
-    body += ['  <a class="more" href="%s">%s <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>' % (hub(lang), ui['all']), '</main>']
     return (head(lang, ui['title'].format(t=c[2]), c[15], path('en', cid), path('ru', cid), 'article', graph, og_title=c[2])
-            + '\n'.join(body) + '\n' + foot(lang))
+            + '\n'.join(body) + '\n' + TAIL.format(lang=lang))
 
 
 def hub_page(lang, d):
     ui = UI[lang]
     graph = {'@context': 'https://schema.org', '@graph': [
-        crumbs_ld(lang, [('Andre AI Technologies', '/'), (ui['cases'], None)]),
-        {'@type': 'CollectionPage', 'name': ui['hub_h1'], 'description': ui['hub_lead'], 'inLanguage': lang, 'url': SITE + hub(lang)},
+        crumbs_ld([('Andre AI Technologies', '/'), (ui['hub_h1'], None)]),
+        {'@type': 'CollectionPage', 'name': ui['hub_h1'], 'description': ui['hub_desc'], 'inLanguage': lang, 'url': SITE + hub(lang)},
     ]}
     by_sub = {}
     for c in d['cases']:
         by_sub.setdefault(sub_of(c[0]), []).append(c)
-    body = [
-        '<main class="hub">',
-        '  <h1 class="hub-h1">%s</h1>' % ui['hub_h1'],
-        '  <p class="lead">%s</p>' % e(ui['hub_lead']),
-        '  <form class="cform" id="cform" role="search"><input id="cq" type="search" autocomplete="off" enterkeyhint="search" placeholder="%s" aria-label="%s"></form>'
-        % (e(ui['ph']), e(ui['search'])),
-        '  <p class="cnone" id="cnone" hidden>%s<a href="/?lang=%s&amp;ask=1#cases">%s</a></p>' % (e(ui['none']), lang, ui['write']),
-    ]
-    for g in d['segs']:
-        codes = sorted(k for k in by_sub if seg_of(k + '-') == g[0])
-        if not codes:
-            continue
-        body.append('  <section class="cs-seg" id="seg-%s">' % g[0])
-        body.append('  <h2>%s · %s</h2>' % (e(g[1]), e(g[2])))
-        for code in codes:
-            name, ex = d['subs'][code]
-            body.append('  <section class="cs-sub" id="%s" data-k="%s">' % (code, e(name + ' ' + ex)))
-            body.append('  <h3>%s</h3>' % e(name))
-            body.append('  <p class="ex">%s</p>' % e(ex))
-            body.append('  <ul class="list">\n%s\n  </ul>' % '\n'.join(card(lang, d, c) for c in sorted(by_sub[code], key=lambda c: c[0])))
-            body.append('  </section>')
+    body = ['<main class="hub">', '  <h1>%s</h1>' % ui['hub_h1'], search(lang)]
+    for code in sorted(by_sub, key=lambda k: (SEGS.index(seg_of(k + '-')), k)):
+        name, ex = d['subs'][code]
+        body.append('  <section class="cs-sub" id="%s" data-k="%s">' % (code, e(name + ' ' + ex)))
+        body.append('  <h2>%s</h2>' % e(name))
+        body.append('  <ul class="list">\n%s\n  </ul>' % '\n'.join(card(lang, d, c) for c in sorted(by_sub[code], key=lambda c: c[0])))
         body.append('  </section>')
     body.append('</main>')
-    return head(lang, ui['hub_title'], ui['hub_lead'], hub('en'), hub('ru'), 'website', graph, hub_on=True) + '\n'.join(body) + '\n' + foot(lang, SEARCH_JS)
+    return head(lang, ui['hub_title'], ui['hub_desc'], hub('en'), hub('ru'), 'website', graph) + '\n'.join(body) + '\n' + TAIL.format(lang=lang)
+
+
+def search_index(d):
+    """Индекс поиска со страницы кейса: вид бизнеса (название и примеры) и кейсы — id, значок, заголовок, компания."""
+    return json.dumps({'subs': {k: v[0] + ' ' + v[1] for k, v in d['subs'].items()},
+                       'c': [[c[0], d['fnBy'][c[1]][3], c[2], c[4]] for c in d['cases']]}, ensure_ascii=False, separators=(',', ':'))
 
 
 def sitemap(data):
@@ -388,9 +436,10 @@ Sitemap: %s/sitemap.xml
 
 def outputs():
     data = load()
-    out = {'cases/cases.css': CSS, 'sitemap.xml': sitemap(data), 'robots.txt': ROBOTS}
+    out = {'cases/cases.css': CSS, 'cases/cases.js': JS, 'sitemap.xml': sitemap(data), 'robots.txt': ROBOTS}
     for lang, d in data.items():
         out[hub(lang).strip('/') + '/index.html'] = hub_page(lang, d)
+        out[hub(lang).strip('/') + '/search.json'] = search_index(d)
         for c in d['cases']:
             out[path(lang, c[0]).strip('/') + '/index.html'] = case_page(lang, d, c)
     return out
@@ -442,9 +491,9 @@ def main():
         if problems:
             sys.exit('✗ case pages out of date (run python3 tools/build_case_pages.py): %s'
                      % ', '.join(problems[:12]) + (' …' if len(problems) > 12 else ''))
-        print('CASE PAGES OK — %d case pages, 2 hubs, sitemap.xml, robots.txt' % n)
+        print('CASE PAGES OK — %d case pages, 2 hubs, search index, sitemap.xml, robots.txt' % n)
         return
-    print('✓ %d case pages → cases/, hubs, sitemap.xml, robots.txt' % n)
+    print('✓ %d case pages → cases/, hubs, search index, sitemap.xml, robots.txt' % n)
 
 
 if __name__ == '__main__':
