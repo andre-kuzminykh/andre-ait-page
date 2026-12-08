@@ -961,16 +961,16 @@
   .cx-empty { padding: 2rem 0; text-align: center; color: var(--tx3); font-size: 14px; }
   .cx-more { grid-column: 1 / -1; justify-self: center; margin-top: 0.4rem; height: 40px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--line2); background: none; color: #fff; cursor: pointer; font: 600 11px var(--fm); letter-spacing: 0.12em; text-transform: uppercase; }
   .cx-case { max-width: 46rem; }
-  .cx-back { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0 1.2rem; padding: 0; border: 0; background: none; color: var(--tx3); cursor: pointer; font: 11px var(--fm); letter-spacing: 0.12em; text-transform: uppercase; }
+  .cx-back { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0 1.2rem; padding: 0; border: 0; background: none; color: var(--tx3); cursor: pointer; font: 13px var(--fm); }
   .cx-back:hover { color: #fff; }
   .cx-case h3 { margin: 0.5rem 0 0.6rem; font-size: clamp(22px, 2.6cqw, 30px); line-height: 1.2; font-weight: 800; color: #fff; text-wrap: balance; }
-  .cx-who { margin: 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tx3); }
   .cx-prob { margin: 0 0 1.4rem; font-size: 16px; line-height: 1.65; color: var(--tx2); }
-  .cx-h { margin: 1.4rem 0 0.7rem; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--p2); }
+  /* подписи разделов — обычным текстом, без капса (владелец 08.12: подписи капсом, крошки и т. п. — «нейрослоп», FR-SITE287) */
+  .cx-h { margin: 1.8rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700; color: #fff; }
   .cx-out { margin: 0; padding: 1rem 1.1rem; border-radius: 14px; border-left: 2px solid var(--o2); background: rgba(249,115,22,0.07); font-size: 15px; line-height: 1.6; color: #fff; }
-  .cx-co { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tx2); }
+  .cx-co { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tx3); }
   .cx-kpi { display: flex; flex-direction: column; gap: 0.35rem; margin: 1.1rem 0 0.2rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); }
-  .cx-kl { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx3); }
+  .cx-kl { font-size: 13px; line-height: 1.45; color: var(--tx3); }
   .cx-vv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; font-size: clamp(20px, 2.2cqw, 26px); font-weight: 800; color: #fff; }
   .cx-vv s { font-weight: 600; }
   .cx-vv em { font-style: normal; color: var(--o2); }
@@ -980,10 +980,19 @@
   .cx-sys { margin: 0.7rem 0 0; font-size: 13px; line-height: 1.6; color: var(--tx3); }
   .cx-qq { margin: 0 0 0.6rem; font-size: 16px; line-height: 1.55; font-weight: 600; color: #fff; }
   .cx-note { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.6; color: var(--tx3); }
-  .cx-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 1.8rem; }
+  .cx-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 2.4rem; }
   .cx-act .link { font-size: 12px; font-family: var(--fm); }
-  .cx-rel { margin-top: 2.2rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-  @container stage (max-width:700px) { .cx-rel { grid-template-columns: minmax(0, 1fr); } }
+  /* похожие кейсы — лентой вбок перед кнопками, сначала этот же бизнес (FR-SITE287); стрелки — для мыши */
+  .cx-rh { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.6rem; }
+  .cx-rh .cx-h { margin: 0 0 0.8rem; }
+  .cx-arr { display: none; gap: 0.4rem; margin-bottom: 0.8rem; }
+  @media (hover:hover) and (pointer:fine) { .cx-arr { display: flex; } }
+  .cx-arr button { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--tx2); cursor: pointer; font-size: 12px; }
+  .cx-arr button:hover { border-color: rgba(160,113,255,0.6); color: #fff; }
+  .cx-rel { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 0.2rem; }
+  .cx-rel::-webkit-scrollbar { display: none; }
+  .cx-rel .cx-it { flex: 0 0 min(16.5rem, 74%); align-items: flex-start; min-height: 6.2rem; scroll-snap-align: start; }
+  .cx-rel .cx-it > i { margin-top: 0.15rem; }
 
   /* ===== цены 30.11: число сотрудников ползунком или цифрами ===== */
   .emp-in { flex: 0 0 auto; width: 4.2em; height: 32px; margin: 0; padding: 0 0.6rem; border-radius: 10px; border: 1px solid var(--line2); background: rgba(255,255,255,0.03); color: #fff;
@@ -1592,33 +1601,33 @@
         <div class="mq" role="list" aria-label="Tasks AI employees solve" data-i18n-aria="mq">
 <!-- cases:mq:start -->
         <div class="mq-row"><div class="mq-track">
-          <a class="mc" href="#cases" data-case="s02-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.1">How to get 40% more inquiries to a consultation</span></a>
-          <a class="mc" href="#cases" data-case="m03-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.2">How to launch an AI automation pilot in 1 week instead of 2</span></a>
-          <a class="mc" href="#cases" data-case="sm07-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.3">How to confirm a table booking in 1 minute instead of 40</span></a>
-          <a class="mc" href="#cases" data-case="md05-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.4">How to plan pharmacy restocking 2x faster</span></a>
-          <a class="mc" href="#cases" data-case="lg14-01"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.5">How to cut monthly subscriber churn by 20%</span></a>
-          <a class="mc" href="#cases" data-case="s13-03"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.6">How to do 5 assemblies a day instead of 4 through routing</span></a>
-          <a class="mc" href="#cases" data-case="m14-04"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.7">How to cut pizzeria food cost by 4 percentage points</span></a>
-          <a class="mc" href="#cases" data-case="sm14-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.8">How to cut ready-food write-offs by 40%</span></a>
-          <a class="mc" href="#cases" data-case="md14-07"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.9">How to cut the cost of hiring an operator by 40%</span></a>
-          <a class="mc" href="#cases" data-case="lg06-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.10">How to publish seller listings 6 times faster</span></a>
-          <a class="mc" href="#cases" data-case="s03-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.11">How to sell a package after diagnostics 35% more often</span></a>
-          <a class="mc" href="#cases" data-case="m08-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.12">How to book a salon client in 8 minutes instead of 20</span></a>
-          <a class="mc" href="#cases" data-case="sm16-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.13">How to run out of fast-moving products 2.5x less often</span></a>
+          <a class="mc" href="/cases/s02-01/" data-href-ru="/cases/ru/s02-01/" data-href-en="/cases/s02-01/" data-case="s02-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.1">How to get 40% more inquiries to a consultation</span></a>
+          <a class="mc" href="/cases/m03-01/" data-href-ru="/cases/ru/m03-01/" data-href-en="/cases/m03-01/" data-case="m03-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.2">How to launch an AI automation pilot in 1 week instead of 2</span></a>
+          <a class="mc" href="/cases/sm07-01/" data-href-ru="/cases/ru/sm07-01/" data-href-en="/cases/sm07-01/" data-case="sm07-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.3">How to confirm a table booking in 1 minute instead of 40</span></a>
+          <a class="mc" href="/cases/md05-01/" data-href-ru="/cases/ru/md05-01/" data-href-en="/cases/md05-01/" data-case="md05-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.4">How to plan pharmacy restocking 2x faster</span></a>
+          <a class="mc" href="/cases/lg14-01/" data-href-ru="/cases/ru/lg14-01/" data-href-en="/cases/lg14-01/" data-case="lg14-01"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.5">How to cut monthly subscriber churn by 20%</span></a>
+          <a class="mc" href="/cases/s13-03/" data-href-ru="/cases/ru/s13-03/" data-href-en="/cases/s13-03/" data-case="s13-03"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.6">How to do 5 assemblies a day instead of 4 through routing</span></a>
+          <a class="mc" href="/cases/m14-04/" data-href-ru="/cases/ru/m14-04/" data-href-en="/cases/m14-04/" data-case="m14-04"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.7">How to cut pizzeria food cost by 4 percentage points</span></a>
+          <a class="mc" href="/cases/sm14-02/" data-href-ru="/cases/ru/sm14-02/" data-href-en="/cases/sm14-02/" data-case="sm14-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.8">How to cut ready-food write-offs by 40%</span></a>
+          <a class="mc" href="/cases/md14-07/" data-href-ru="/cases/ru/md14-07/" data-href-en="/cases/md14-07/" data-case="md14-07"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.9">How to cut the cost of hiring an operator by 40%</span></a>
+          <a class="mc" href="/cases/lg06-01/" data-href-ru="/cases/ru/lg06-01/" data-href-en="/cases/lg06-01/" data-case="lg06-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.10">How to publish seller listings 6 times faster</span></a>
+          <a class="mc" href="/cases/s03-01/" data-href-ru="/cases/ru/s03-01/" data-href-en="/cases/s03-01/" data-case="s03-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.11">How to sell a package after diagnostics 35% more often</span></a>
+          <a class="mc" href="/cases/m08-01/" data-href-ru="/cases/ru/m08-01/" data-href-en="/cases/m08-01/" data-case="m08-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.12">How to book a salon client in 8 minutes instead of 20</span></a>
+          <a class="mc" href="/cases/sm16-01/" data-href-ru="/cases/ru/sm16-01/" data-href-en="/cases/sm16-01/" data-case="sm16-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.13">How to run out of fast-moving products 2.5x less often</span></a>
         </div></div>
         <div class="mq-row rev"><div class="mq-track">
-          <a class="mc" href="#cases" data-case="md18-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.14">How to wrap up an A/B test in 2 days instead of 5</span></a>
-          <a class="mc" href="#cases" data-case="lg03-02"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.15">How to win 40% more chargeback disputes</span></a>
-          <a class="mc" href="#cases" data-case="s11-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.16">How to cut clients’ wasted ad budget 2x</span></a>
-          <a class="mc" href="#cases" data-case="m18-03"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.17">How to raise visits per technician from 4 to 5 a day</span></a>
-          <a class="mc" href="#cases" data-case="sm03-04"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.18">How to get 40% more applicants to an interview</span></a>
-          <a class="mc" href="#cases" data-case="md01-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.19">How to prepare a scheduled doctor visit 2x faster</span></a>
-          <a class="mc" href="#cases" data-case="lg17-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.20">How to answer passengers in 1 minute instead of 25</span></a>
-          <a class="mc" href="#cases" data-case="s05-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.21">How to turn 30% more parent inquiries into students</span></a>
-          <a class="mc" href="#cases" data-case="m11-05"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.22">How to calculate teacher pay in 3 hours instead of 12</span></a>
-          <a class="mc" href="#cases" data-case="sm17-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.23">How to cut empty shelves in chain stores 2x</span></a>
-          <a class="mc" href="#cases" data-case="md02-04"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.24">How to spot a location's slump 3x faster</span></a>
-          <a class="mc" href="#cases" data-case="lg04-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.25">How to cut promotions that lose the chain money by 40%</span></a>
+          <a class="mc" href="/cases/md18-02/" data-href-ru="/cases/ru/md18-02/" data-href-en="/cases/md18-02/" data-case="md18-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.14">How to wrap up an A/B test in 2 days instead of 5</span></a>
+          <a class="mc" href="/cases/lg03-02/" data-href-ru="/cases/ru/lg03-02/" data-href-en="/cases/lg03-02/" data-case="lg03-02"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.15">How to win 40% more chargeback disputes</span></a>
+          <a class="mc" href="/cases/s11-02/" data-href-ru="/cases/ru/s11-02/" data-href-en="/cases/s11-02/" data-case="s11-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.16">How to cut clients’ wasted ad budget 2x</span></a>
+          <a class="mc" href="/cases/m18-03/" data-href-ru="/cases/ru/m18-03/" data-href-en="/cases/m18-03/" data-case="m18-03"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.17">How to raise visits per technician from 4 to 5 a day</span></a>
+          <a class="mc" href="/cases/sm03-04/" data-href-ru="/cases/ru/sm03-04/" data-href-en="/cases/sm03-04/" data-case="sm03-04"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.18">How to get 40% more applicants to an interview</span></a>
+          <a class="mc" href="/cases/md01-01/" data-href-ru="/cases/ru/md01-01/" data-href-en="/cases/md01-01/" data-case="md01-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.19">How to prepare a scheduled doctor visit 2x faster</span></a>
+          <a class="mc" href="/cases/lg17-01/" data-href-ru="/cases/ru/lg17-01/" data-href-en="/cases/lg17-01/" data-case="lg17-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.20">How to answer passengers in 1 minute instead of 25</span></a>
+          <a class="mc" href="/cases/s05-01/" data-href-ru="/cases/ru/s05-01/" data-href-en="/cases/s05-01/" data-case="s05-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.21">How to turn 30% more parent inquiries into students</span></a>
+          <a class="mc" href="/cases/m11-05/" data-href-ru="/cases/ru/m11-05/" data-href-en="/cases/m11-05/" data-case="m11-05"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.22">How to calculate teacher pay in 3 hours instead of 12</span></a>
+          <a class="mc" href="/cases/sm17-01/" data-href-ru="/cases/ru/sm17-01/" data-href-en="/cases/sm17-01/" data-case="sm17-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.23">How to cut empty shelves in chain stores 2x</span></a>
+          <a class="mc" href="/cases/md02-04/" data-href-ru="/cases/ru/md02-04/" data-href-en="/cases/md02-04/" data-case="md02-04"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.24">How to spot a location's slump 3x faster</span></a>
+          <a class="mc" href="/cases/lg04-02/" data-href-ru="/cases/ru/lg04-02/" data-href-en="/cases/lg04-02/" data-case="lg04-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.25">How to cut promotions that lose the chain money by 40%</span></a>
         </div></div>
 <!-- cases:mq:end -->
         </div>
@@ -1849,9 +1858,9 @@
                  map: ['Сначала бесплатная ИИ-диагностика?', 'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью'] },
           cs: { none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', more: 'Показать ещё', back: 'Все кейсы',
                 how: 'Как это делают ИИ-агенты', hum: 'Что остаётся человеку', was: 'Как было', sys: 'Системы',
-                note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса. Функция —',
+                note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.',
                 cta: 'Начать с бесплатной диагностики', talk: 'Обсудить такой процесс',
-                ask: function (t) { return 'Интересует сценарий «' + t + '». Как сделать это у нас?'; }, rel: 'Ещё для этого бизнеса',
+                ask: function (t) { return 'Интересует сценарий «' + t + '». Как сделать это у нас?'; }, rel: 'Похожие кейсы', prev: 'Назад', next: 'Дальше',
                 loading: 'Загружаем кейсы…', fail: 'Кейсы не загрузились. Обновите страницу.', write: 'Написать Андрею' },
           path: { pick: 'ваш выбор', note: function (s, n) { return 'Вы выбрали: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'продолжить' },
           mw: { bad: 'Укажите Telegram (@username) или email' } },
@@ -1862,9 +1871,9 @@
                  map: ['Start with the free AI assessment?', 'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview'] },
           cs: { none: 'No such case yet — message Andre and we’ll work through your task.', more: 'Show more', back: 'All cases',
                 how: 'How AI agents do it', hum: 'What stays with people', was: 'How it was', sys: 'Systems',
-                note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business. Function:',
+                note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.',
                 cta: 'Start with the free assessment', talk: 'Discuss this process',
-                ask: function (t) { return 'I’m interested in the scenario “' + t + '”. How could we do this at our company?'; }, rel: 'More for this business',
+                ask: function (t) { return 'I’m interested in the scenario “' + t + '”. How could we do this at our company?'; }, rel: 'Similar cases', prev: 'Back', next: 'Next',
                 loading: 'Loading cases…', fail: 'Cases didn’t load. Refresh the page.', write: 'Message Andre' },
           path: { pick: 'your choice', note: function (s, n) { return 'You picked: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'continue' },
           mw: { bad: 'Enter your Telegram (@username) or email' } }
@@ -4645,11 +4654,14 @@
   }
   /* карточка — значок функции и заголовок, ничего больше (владелец 07.12: «вот так хрень полная, это нейрослоп, надо просто иконку
      и тайтл и никаких фильтров и т. д., только поиск») */
+  /* карточка — ссылка на страницу кейса (FR-SITE287): её можно открыть в новой вкладке и переслать; обычное нажатие — кейс здесь же */
+  function cxPage(id) { return '/cases/' + (state.lang === 'ru' ? 'ru/' : '') + id + '/'; }
+  function cxPlain(e) { return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button); }
   function cxCard(c, d) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'cx-it'; b.setAttribute('data-id', c[0]);
+    var b = document.createElement('a');
+    b.href = cxPage(c[0]); b.className = 'cx-it'; b.setAttribute('data-id', c[0]);
     b.innerHTML = '<i class="fa-solid ' + d.fnBy[c[1]][3] + '" aria-hidden="true"></i><b></b>'; b.lastChild.textContent = c[2];
-    b.addEventListener('click', function () { cxShow(c[0]); });
+    b.addEventListener('click', function (e) { if (!cxPlain(e)) return; e.preventDefault(); cxShow(c[0]); });
     return b;
   }
   function cxRender() {
@@ -4673,27 +4685,40 @@
       m.addEventListener('click', function () { CX.shown += 24; cxRender(); }); box.appendChild(m); }
   }
   function cxList() { if (!cxEl) return; $('#cx-case').hidden = true; $('#cx-case').removeAttribute('data-id'); $('#cx-list').hidden = false; $('#cx-n').hidden = false; }
+  /* похожие сначала: весь этот вид бизнеса, дальше — та же функция у бизнеса того же размера, потом соседних; при равенстве — порядок индекса */
+  function cxSimilar(d, c) {
+    var S = d.segs.map(function (g) { return g[0]; }), si = S.indexOf(c._s);
+    return d.cases.map(function (x, i) { return [x._u === c._u ? 0 : x[1] === c[1] ? 1 + Math.abs(S.indexOf(x._s) - si) : 9, i, x]; })
+      .filter(function (t) { return t[2] !== c; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; })
+      .slice(0, 24).map(function (t) { return t[2]; });
+  }
   function cxShow(id) {
     var d = CX.data[state.lang], c = d && d.byId[id]; if (!c) return;
-    var P = TXT[state.lang].cs, f = d.fnBy[c[1]], g = d.segBy[c._s], sb = d.subs[c._u] || [''], el = $('#cx-case');
+    var P = TXT[state.lang].cs, el = $('#cx-case');
     el.innerHTML = ''; el.setAttribute('data-id', id);
     function add(tag, cls, text, to) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; (to || el).appendChild(n); return n; }
     var back = add('button', 'cx-back'); back.type = 'button'; back.innerHTML = '<i class="fa-solid fa-arrow-left"></i>'; add('span', '', P.back, back); back.addEventListener('click', cxList);
     /* сначала — что получается (заголовок и метрика), потом как это делают агенты и что у человека, потом — как было (владелец 01.12) */
-    add('p', 'cx-who', g[1] + ' · ' + g[2] + ' · ' + sb[0]); add('h3', 'cx-res', c[2]); add('p', 'cx-co', c[4] + ' · ' + c[5]);
+    add('h3', 'cx-res', c[2]); add('p', 'cx-co', c[4] + ' · ' + c[5]);
     var kp = add('div', 'cx-kpi'); add('span', 'cx-kl', c[11], kp); cxKV(c, kp);
     add('p', 'cx-h', P.how); add('p', 'cx-out', c[7]);
     var ag = add('ul', 'cx-ag'); c[9].forEach(function (a) { var li = add('li', '', null, ag); li.innerHTML = '<i class="fa-solid fa-robot" aria-hidden="true"></i>'; add('span', '', a, li); });
     add('p', 'cx-sys', P.sys + ': ' + c[10]);
     add('p', 'cx-h', P.hum); add('p', 'cx-prob', c[8]);
     add('p', 'cx-h', P.was); add('p', 'cx-qq', c[3]); add('p', 'cx-prob', c[6]);
-    add('p', 'cx-note', P.note + ' ' + f[2] + '.');
+    add('p', 'cx-note', P.note);
+    /* в конце, перед кнопками, — лента похожих кейсов вбок (владелец 08.12: «листать другие кейсы, в том числе похожие сначала,
+       в конце до оффера, горизонтально»); тот же порядок — на страницах кейсов (tools/build_case_pages.py, similar) */
+    var rh = add('div', 'cx-rh'), rg; add('p', 'cx-h', P.rel, rh);
+    var arr = add('span', 'cx-arr', null, rh);
+    [[-1, 'left', P.prev], [1, 'right', P.next]].forEach(function (a) { var bt = add('button', '', null, arr); bt.type = 'button'; bt.setAttribute('aria-label', a[2]);
+      bt.innerHTML = '<i class="fa-solid fa-arrow-' + a[1] + '" aria-hidden="true"></i>';
+      bt.addEventListener('click', function () { rg.scrollBy({ left: a[0] * rg.clientWidth * 0.8, behavior: 'smooth' }); }); });
+    rg = add('div', 'cx-rel'); cxSimilar(d, c).forEach(function (x) { rg.appendChild(cxCard(x, d)); });
     var act = add('div', 'cx-act'), a1 = add('a', 'btn btn-s', null, act), a2 = add('button', 'link', null, act);
     a1.href = diagUrl(); add('span', '', P.cta, a1); a1.insertAdjacentHTML('beforeend', '<i class="fa-solid fa-arrow-right"></i>');
     a2.type = 'button'; add('span', '', P.talk, a2); a2.insertAdjacentHTML('beforeend', '<i class="fa-regular fa-paper-plane"></i>');
     a2.addEventListener('click', function () { cxClose(); openMsg(P.ask(c[2])); });
-    var rel = d.cases.filter(function (x) { return x._u === c._u && x[0] !== c[0]; }).slice(0, 3);
-    if (rel.length) { add('p', 'cx-h', P.rel); var rg = add('div', 'cx-rel'); rel.forEach(function (x) { rg.appendChild(cxCard(x, d)); }); }
     $('#cx-list').hidden = true; $('#cx-n').hidden = true; el.hidden = false; cxEl.scrollTop = 0;
   }
   function cxQuery(q) {
@@ -4725,8 +4750,13 @@
     $('#cs-in').addEventListener('focus', function () { var v = this.value; this.blur(); cxOpen(v); });
   }
   /* карточки на слайде открывают свой кейс */
-  document.addEventListener('click', function (e) { var m = e.target.closest && e.target.closest('.mc[data-case]'); if (!m) return; e.preventDefault();
+  document.addEventListener('click', function (e) { var m = e.target.closest && e.target.closest('.mc[data-case]'); if (!m || !cxPlain(e)) return; e.preventDefault();
     var id = m.getAttribute('data-case'), p = cxOpen(''); if (id && p) p.then(function () { cxShow(id); }); });
+  /* со страницы кейса (FR-SITE287): «Обсудить такой процесс» — /?ask=<кейс>, письмо Андрею с готовым текстом; «Написать» из поиска по
+     оглавлению — /?ask=1, пустое письмо. Адрес читается до первого показа: тот переписывает его на ?lang=… */
+  var ASK = (/[?&]ask=([a-z]{1,2}\d\d-\d\d|1)(?=&|#|$)/.exec(window.AIT_Q || location.search) || [])[1];
+  if (ASK === '1') setTimeout(function () { openMsg(''); }, 0);
+  else if (ASK) cxLoad().then(function (d) { var c = d.byId[ASK]; openMsg(c ? TXT[state.lang].cs.ask(c[2]) : ''); });
 
   /* ---------- меню и ссылки ---------- */
   var menu = $('#menu'), burger = $('#burger');
