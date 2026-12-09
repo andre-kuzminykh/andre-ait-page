@@ -109,6 +109,7 @@ def test_scrolly_assets_match_sources():
     # карточек, без пустого хвоста и растворения статьи перед финалом, финал — по содержимому, без пятен свечения
     assert "fitCover" not in js and ".intro .panel" not in js + css and "--fin" not in js + css
     assert ".lead .s{display:inline}" in css and ".ko:empty{display:none}" in css and "justify-content:center;padding:.85rem" in css
+    assert ".row a{flex:1 1 auto;display:flex;align-items:center;" in css, "название в карточке похожих — по середине по высоте (владелец 09.12)"
     assert "min-height:100svh;\n  padding:calc(var(--hdt) + 2.5rem)" not in css and ".offer::before" not in css and ".of-cw::before" not in css
     assert "seen.observe(offer);" in js and "new IntersectionObserver((es) => es.forEach((e) => {\n    if (e.intersectionRatio" not in js
     # «Итог» одним абзацем — на веб-схеме все строки итога сразу
@@ -337,7 +338,9 @@ def test_render_no_black_voids():
                 gaps: [first.t - act.b, strip.t - last, oh.t - strip.b], tail: document.querySelector('.tail').offsetHeight,
                 offH: off.h, below: off.b - card.b, kp: Math.max(...kp), byX: (by.left + by.right) / 2 - innerWidth / 2,
                 byY: (by.top + by.bottom) / 2 - (up.top + up.bottom) / 2, byHitsUp: by.right > up.left - 4,
-                glow: getComputedStyle(document.querySelector('.offer'), '::before').content, panelIn: document.querySelector('.pl').classList.contains('in') };
+                glow: getComputedStyle(document.querySelector('.offer'), '::before').content, panelIn: document.querySelector('.pl').classList.contains('in'),
+                cards: [...document.querySelectorAll('.rel .row a')].map((a) => { const q = a.getBoundingClientRect(), t = document.createRange(); t.selectNodeContents(a);
+                  const c = t.getBoundingClientRect(); return { d: Math.abs((c.top - q.top) - (q.bottom - c.bottom)), two: c.height > 1.6 * parseFloat(getComputedStyle(a).lineHeight) }; }) };
             }""")
             assert r["tail"] == 0 and max(r["gaps"]) < 160, (where, r)
             assert r["wide"] or r["introH"] <= r["vh"], (where, r)
@@ -345,6 +348,8 @@ def test_render_no_black_voids():
             assert r["kp"] <= 3, (where, "итоги — по центру карточек", r)
             assert abs(r["byX"]) <= 2 and abs(r["byY"]) <= 2 and not r["byHitsUp"], (where, "копирайт — по центру, на линии стрелки", r)
             assert not r["panelIn"], (where, "панель схемы в конце уходит", r)
+            # владелец 09.12: «где по 2 строки кейс — посередине» — название в карточке похожих по центру по высоте, в одну строку и в две
+            assert r["cards"] and max(c["d"] for c in r["cards"]) <= 2 and any(c["two"] for c in r["cards"]), (where, "название — по середине карточки", r["cards"])
             # лента похожих — стрелками клавиатуры
             pg.focus(".rel .row")
             x0 = pg.evaluate("() => document.querySelector('.rel .row').scrollLeft")

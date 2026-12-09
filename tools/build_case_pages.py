@@ -313,8 +313,8 @@ h2 { margin: 2rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700;
   margin: 0 calc(-1 * clamp(16px, 4vw, 24px)); padding: 0 clamp(16px, 4vw, 24px) 0.2rem; scroll-padding: 0 clamp(16px, 4vw, 24px); }
 .row::-webkit-scrollbar { display: none; }
 .row li { flex: 0 0 min(16.5rem, 74vw); scroll-snap-align: start; display: flex; }
-.row a { flex: 1 1 auto; align-items: flex-start; min-height: 6.2rem; }
-.row i { margin-top: 0.15rem; }
+/* название — по середине карточки по высоте, а не у верха над пустым низом (владелец 09.12) */
+.row a { flex: 1 1 auto; min-height: 6.2rem; }
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 2.4rem; }
 .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.4rem; border-radius: 999px; background: #fff; color: #050505; font-size: 13px; font-weight: 700;
   transition: background-color 0.2s, box-shadow 0.2s; }
