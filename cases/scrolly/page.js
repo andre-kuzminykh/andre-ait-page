@@ -197,25 +197,48 @@
       jump(from, () => run(from, end, 1));
     }
   }
-  // телефон: титул — на один экран, кнопка и «Читать кейс» видны сразу (хуки и заголовки кейсов разной длины): схема под цифрами
-  // ниже ровно на нужное, но не ниже 72 px; не влезает и так — схемы на титуле нет, процесс сразу покажет панель под шапкой.
-  // Сдвиг считаем без transform (offsetTop): строки титула ещё поднимаются анимацией
-  const act = intro.querySelector(".actions");
+  // телефон: титул — отдельный первый экран, ровно 100svh (владелец 09.12: «титул — страница отдельная, хорошо выровненная»).
+  // Схема под цифрами берёт всё свободное место (не больше половины экрана), её окно — по высоте самого общего плана (без пустоты
+  // внутри), остаток — поровну над содержимым и под ним (CSS: по центру). Не влезает и 72 px (320 × 568) — схемы на титуле нет,
+  // процесс сразу покажет панель под шапкой. Высоты — без transform (offsetHeight): строки титула ещё поднимаются анимацией
+  const inC = intro.querySelector(".in-c");
   function fitCover() {
     const vp = cvp.querySelector(".vp");
     if (!vp) return;
     vp.style.height = ""; cvp.style.display = "";
     if (wideQ.matches) return;
-    let y = act.offsetHeight;
-    for (let el = act; el; el = el.offsetParent) y += el.offsetTop;
-    const over = y - innerHeight + 10;
-    if (over <= 0) return;
-    if (vp.offsetHeight - over >= 72) vp.style.height = vp.offsetHeight - over + "px";
-    else cvp.style.display = "none";
+    const cs = getComputedStyle(intro), room = parseFloat(cs.minHeight) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const h = Math.min(vp.offsetHeight + room - inC.offsetHeight - 4, room * 0.5);
+    if (h < 72) cvp.style.display = "none";
+    else vp.style.height = Math.floor(h) + "px";
+  }
+  function trimCover() {   // после раскладки: окно схемы — по её общему плану, лишнее уходит в поля титула
+    const vp = cvp.querySelector(".vp"), svg = cvp.querySelector(".ph.act svg");
+    if (wideQ.matches || !vp || !svg || !cvp.offsetHeight) return;
+    const used = Math.ceil(svg.getBoundingClientRect().height) + 12;
+    if (vp.clientHeight - used > 10) { vp.style.height = used + "px"; cv.relayout(); }
   }
   const later = () => { if (!raf) raf = requestAnimationFrame(update); };
-  const relayout = () => { loadReel(); fitCover(); dg.relayout(); cv.relayout(); measure(); sentT = null; send(cur); later(); };
+  const relayout = () => { loadReel(); fitCover(); dg.relayout(); cv.relayout(); trimCover(); measure(); sentT = null; send(cur); later(); };
   const glide = (top) => scrollTo({ top: top, behavior: calm.matches ? "auto" : "smooth" });
+  // начало статьи: первый блок — у верха (на ноутбуке под шапкой, на телефоне сразу под выехавшей панелью со схемой), титул ушёл
+  // целиком — без его полупрозрачного следа над статьёй; схема — уже на первом блоке, но ещё не на втором
+  const first = () => {
+    const hh = hdr.offsetHeight, want = wideQ.matches ? tops[0] - hh - 48 : Math.max(showAt, tops[0] - hh - pl.offsetHeight - 20);
+    return Math.ceil(Math.max(th[0] + 2, Math.min(th.length > 1 ? th[1] - 2 : Infinity, want)));
+  };
+  // титул — отдельный экран (владелец 09.12: «титул — страница отдельная, хорошо выровненная, потом её листать начинаем
+  // красиво»): между титулом и статьёй не останавливаемся — прокрутка, что кончилась посередине, плавно доезжает туда, куда шла:
+  // вниз — к началу статьи (туда же ведёт «Читать кейс»), вверх — на титул. Пока палец на экране — не вмешиваемся
+  let lastY = scrollY, dir = 1, touching = false, settleT = 0;
+  function settle() {
+    const y = scrollY, a = first();
+    if (!touching && y > 2 && y < a - 2) glide(dir > 0 ? a : 0);
+  }
+  const soon = () => { clearTimeout(settleT); settleT = setTimeout(settle, 160); };
+  addEventListener("scroll", () => { const y = scrollY; if (y !== lastY) dir = y > lastY ? 1 : -1; lastY = y; soon(); }, { passive: true });
+  addEventListener("touchstart", () => { touching = true; clearTimeout(settleT); }, { passive: true });
+  for (const k of ["touchend", "touchcancel"]) addEventListener(k, () => { touching = false; soon(); }, { passive: true });
 
   addEventListener("scroll", later, { passive: true });
   addEventListener("resize", relayout);
@@ -232,9 +255,9 @@
   // «Читать кейс» — к первому блоку статьи: на ноутбуке он на линии чтения, на телефоне — сразу под панелью
   document.querySelector(".more").addEventListener("click", (e) => {
     e.preventDefault();
-    glide(Math.ceil(wideQ.matches ? th[0] + 2 : Math.max(showAt, th[0] + 2)));
+    glide(first());
   });
   up.addEventListener("click", () => glide(0));
   if (document.fonts) document.fonts.ready.then(relayout);
-  loadReel(); fitCover(); dg.relayout(); cv.set(-1); cv.relayout(); measure(); later();
+  loadReel(); fitCover(); dg.relayout(); cv.set(-1); cv.relayout(); trimCover(); measure(); later();
 }

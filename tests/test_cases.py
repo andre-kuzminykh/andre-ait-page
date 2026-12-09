@@ -110,6 +110,8 @@ def test_scrolly_assets_match_sources():
     # вернул («схему всегда видать и с первого блока, как и было, только стрелки норм»): весь процесс общим планом, по месту на экране
     assert "fitCover" in js and "cv.set(-1)" in js and ".intro .panel{display:none}" in css and "--fin" not in js + css
     assert "if (!wide && cvp.offsetHeight) showAt = Math.max(1, Math.min(showAt, absTop(cvp) - hh));" in js
+    # титул — отдельный первый экран, по центру; между титулом и статьёй прокрутка не останавливается (владелец 09.12)
+    assert ".intro{min-height:100svh;justify-content:center;" in css and "function settle()" in js and "function trimCover()" in js
     assert ".lead .s{display:inline}" in css and ".ko:empty{display:none}" in css and "justify-content:center;padding:.85rem" in css
     assert ".row a{flex:1 1 auto;display:flex;align-items:center;" in css, "название в карточке похожих — по середине по высоте (владелец 09.12)"
     assert "min-height:100svh;\n  padding:calc(var(--hdt) + 2.5rem)" not in css and ".offer::before" not in css and ".of-cw::before" not in css
@@ -418,7 +420,7 @@ def test_render_diagram_always_visible():
             }""")
             assert r["actB"] <= r["vh"], (where, "кнопка и «Читать кейс» — на первом экране", r)
             if size != (320, 568):
-                assert r["shown"] and r["cvH"] >= 72 and not r["gaps"], (where, "схема на титуле и без пропуска до панели", r)
+                assert r["shown"] and r["cvH"] >= 56 and not r["gaps"], (where, "схема на титуле и без пропуска до панели", r)
             assert not r["gaps"] or min(r["gaps"]) > 60, (where, "с первого блока схема уже видна", r)
             _clean(pg, where)
         finally:
@@ -429,6 +431,47 @@ def test_render_diagram_always_visible():
             pg.evaluate("() => document.fonts.ready")
             r = pg.evaluate(_BORDER_JS)
             assert r["n"] >= 4 and not r["bad"], (cid, "связь общего плана идёт по рамке этапа", r)
+        finally:
+            ctx.close()
+
+
+def test_render_cover_is_own_screen():
+    """FR-SITE288 (владелец 09.12: «титул — страница отдельная, хорошо выровненная, потом её листать начинаем красиво»): титул — ровно
+    первый экран, статьи на нём нет; содержимое — посередине между шапкой и низом (на телефоне схема берёт свободное место); прокрутка
+    не останавливается между титулом и статьёй — доезжает вниз к началу статьи (первый блок у верха: на телефоне сразу под панелью
+    со схемой, на ноутбуке под шапкой, титул ушёл целиком) или вверх на титул; дальше по статье листается свободно."""
+    for lang, cid, size in (("ru", "m09-03", (512, 1057)), ("en", "m09-02", (390, 844)), ("ru", "m09-08", (375, 667)), ("en", "m09-05", (320, 568)),
+                            ("ru", "m09-01", (1440, 900)), ("en", "m09-03", (1024, 768))):
+        ctx, pg = _open(lang, cid, size)
+        where = (lang, cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            pg.wait_for_timeout(1800)
+            r = pg.evaluate("""() => { const hb = document.getElementById('hdr').getBoundingClientRect().bottom;
+              return { top: document.querySelector('.kicker').getBoundingClientRect().top - hb, bottom: innerHeight - document.querySelector('.more').getBoundingClientRect().bottom,
+                intro: document.querySelector('.intro').offsetHeight, step: document.querySelector('.step').getBoundingClientRect().top, vh: innerHeight }; }""")
+            assert abs(r["intro"] - r["vh"]) <= 1 and r["step"] >= r["vh"] - 1, (where, "титул — ровно первый экран, статья — со второго", r)
+            assert abs(r["top"] - r["bottom"]) <= 8, (where, "содержимое титула — посередине", r)
+            land = """() => { const st = document.querySelector('.step').getBoundingClientRect().top, pl = document.querySelector('.pl');
+              return { y: scrollY, step: st, pl: pl.getBoundingClientRect().bottom, pin: pl.classList.contains('in'), hb: document.getElementById('hdr').getBoundingClientRect().bottom,
+                out: +getComputedStyle(document.querySelector('.intro')).getPropertyValue('--out'), wide: matchMedia('(min-width: 860px), (min-width: 560px) and (min-aspect-ratio: 5/4)').matches }; }"""
+            pg.mouse.move(size[0] / 2, size[1] / 2)
+            pg.mouse.wheel(0, 120)
+            pg.wait_for_timeout(1500)
+            a = pg.evaluate(land)
+            if a["wide"]:
+                assert 30 <= a["step"] - a["hb"] <= 70 and a["out"] >= 0.999, (where, "ноутбук: к началу статьи, титул ушёл целиком", a)
+            else:
+                assert a["pin"] and 10 <= a["step"] - a["pl"] <= 40, (where, "телефон: первый блок — сразу под панелью", a)
+            pg.mouse.wheel(0, -150)
+            pg.wait_for_timeout(1500)
+            assert pg.evaluate("() => scrollY") == 0, (where, "вверх — снова на титул")
+            y3 = pg.evaluate("() => { scrollTo(0, document.querySelectorAll('.step')[3].getBoundingClientRect().top + scrollY - 200); return scrollY; }")
+            pg.wait_for_timeout(600)
+            pg.mouse.wheel(0, 100)
+            pg.wait_for_timeout(900)
+            assert abs(pg.evaluate("() => scrollY") - y3 - 100) <= 12, (where, "по статье листается свободно", y3)
+            _clean(pg, where)
         finally:
             ctx.close()
 

@@ -96,7 +96,8 @@ a{color:inherit;text-decoration:none}
 
 /* ── титул кейса: первый экран, по центру колонки (как вступление теста ИИ-диагностики); справа — схема ── */
 .wrap{display:grid;grid-template-columns:minmax(0,var(--col)) var(--fw);grid-template-rows:auto auto;justify-content:center;column-gap:var(--gap);padding:0 var(--pad)}
-.intro{grid-column:1;grid-row:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding:calc(var(--hdt) + 1.2rem) 0 3rem;text-align:center}
+.intro{grid-column:1;grid-row:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding:calc(var(--hdt) + 1.2rem) 0 1.2rem;text-align:center}
+/* титул — отдельный первый экран, содержимое ровно посередине между шапкой и низом экрана (владелец 09.12: «хорошо выровненная») */
 /* уход титула при прокрутке — как смена экрана в тесте: вверх, в прозрачность и размытие */
 .in-c{display:flex;flex-direction:column;align-items:center;width:100%;opacity:calc(1 - var(--out));transform:translateY(calc(var(--out) * -28px));
   filter:blur(calc(var(--out) * 6px))}
@@ -247,9 +248,10 @@ a{color:inherit;text-decoration:none}
   .cres,.cnone{position:fixed;left:14px;right:14px;top:calc(var(--hdt) + 2px);width:auto}
   .cres a{font-size:13px}
   .wrap{display:block;padding:0 16px}
-  /* титул не растягивается на экран — по содержимому, статья сразу под ним (владелец 09.12: чёрных пустот нет); схема на нём
-     есть — весь процесс общим планом под цифрами («схему всегда видать и с первого блока, как и было») */
-  .intro{min-height:0;padding:calc(var(--hdt) + 28px) 0 8px}
+  /* титул — отдельный первый экран (владелец 09.12: «титул — страница отдельная, хорошо выровненная, потом её листать начинаем
+     красиво»): ровно на экран, содержимое — по центру между шапкой и низом; пустот нет — схему (весь процесс общим планом) скрипт
+     растягивает на свободное место, остаток — поровну сверху и снизу. Статья — со второго экрана */
+  .intro{min-height:100svh;justify-content:center;padding:calc(var(--hdt) + 16px) 0 18px}
   .kicker{margin-bottom:.7rem;font-size:11.5px}
   .h1{font-size:min(30px,calc((100vw - 32px) / 13))}
   .lead{margin-top:.8rem;max-width:30rem;font-size:14px;line-height:1.55}
@@ -305,7 +307,7 @@ a{color:inherit;text-decoration:none}
   .of-card{padding-left:.75rem;padding-right:.75rem}.of-card .btn{padding:.82rem .95rem;gap:.45rem;letter-spacing:.08em}}
 /* невысокий телефон (SE, 375 × 667): титул плотнее — кнопка и «Читать кейс» на первом экране */
 @media (max-width:859px) and (max-aspect-ratio:5/4) and (max-height:740px),(max-width:559px) and (max-height:740px){
-  .intro{padding:calc(var(--hdt) + 16px) 0 4px}
+  .intro{padding:calc(var(--hdt) + 10px) 0 12px}
   .kicker{margin-bottom:.45rem}
   .lead{margin-top:.55rem;font-size:13px;line-height:1.5}
   .kpis{margin-top:.9rem;gap:7px}
@@ -325,7 +327,6 @@ a{color:inherit;text-decoration:none}
 }
 /* невысокий ноутбук (1366 × 768, 1280 × 720): титул плотнее */
 @media (min-width:860px) and (max-height:820px),(min-width:560px) and (min-aspect-ratio:5/4) and (max-height:820px){
-  .intro{padding-bottom:1.6rem}
   .kicker{margin-bottom:.7rem}
   .lead{margin-top:.8rem}
   .kpis{margin-top:1.3rem}
