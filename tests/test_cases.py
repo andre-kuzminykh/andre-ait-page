@@ -105,7 +105,14 @@ def test_scrolly_assets_match_sources():
     # класс лица карточки .fa совпадает с классом Font Awesome главной — шрифт карточки сбрасывается
     assert ".panel .fa{font-family:inherit" in css
     assert 't.replace("/*CASE-DATA*/", () => CJ)' in js and "createObjectURL" in js
-    assert "function fitCover()" in js and "loadReel(); fitCover();" in js
+    # владелец 09.12 (так же в шаблоне andre-ai-cases, 161b2a0): на титуле телефона схемы нет, хук — описанием, итоги — по центру
+    # карточек, без пустого хвоста и растворения статьи перед финалом, финал — по содержимому, без пятен свечения
+    assert "fitCover" not in js and ".intro .panel" not in js + css and "--fin" not in js + css
+    assert ".lead .s{display:inline}" in css and ".ko:empty{display:none}" in css and "justify-content:center;padding:.85rem" in css
+    assert "min-height:100svh;\n  padding:calc(var(--hdt) + 2.5rem)" not in css and ".offer::before" not in css and ".of-cw::before" not in css
+    assert "seen.observe(offer);" in js and "new IntersectionObserver((es) => es.forEach((e) => {\n    if (e.intersectionRatio" not in js
+    # «Итог» одним абзацем — на веб-схеме все строки итога сразу
+    assert 'S.board >= brs.length ? "all"' in _read("cases/scrolly/diagram.js")
     assert "DiagramFmt" in _read("cases/scrolly/diagram.js")
 
 
@@ -126,6 +133,8 @@ def test_scrolly_case_pages():
             # шапка: поиск и язык — в шапке, до заголовка
             hdr = p[p.index('<header class="hdr"'):p.index("</header>")]
             assert 'id="cq"' in hdr and 'id="lang"' in hdr and 'class="btn cta"' in hdr, where
+            intro = p[p.index('<section class="intro"'):p.index('</section>', p.index('<section class="intro"'))]
+            assert 'class="panel"' not in intro, (where, "на титуле схемы нет (владелец 09.12)")
             # заголовок — две строки из данных схемы
             h1 = re.search(r'<h1[^>]*><span class="l">(.*?)</span> <span class="l go">(.*?)</span></h1>', p)
             t1, _, t2 = f["title"][li].partition(" / ")
@@ -148,7 +157,7 @@ def test_scrolly_case_pages():
             # данные страницы: шаги статьи ↔ отрезки ролика ↔ состояния веб-схемы
             D, M, CJ = _json(p, "data"), _json(p, "model"), _json(p, "case-js")
             assert D["lead"] == 1 and len(D["steps"]) == len(got) == len(M["states"]), where
-            assert M["states"][0] == {"k": "hero", "n": -1}, where
+            assert M["states"][0] == {"k": "hero", "n": -1} and M["states"][-1] == {"k": "totals", "n": 4}, where
             for (a0, a1), (b0, _) in zip(D["steps"][1:], D["steps"][2:]):
                 assert a0 <= a1 <= D["poster"] and a0 <= b0, (where, D["steps"])
             assert M["kpi"] == [c[12], c[13]] and M["SA"]["days"] == 0 and M["SB"]["days"] == 1, where
@@ -158,6 +167,7 @@ def test_scrolly_case_pages():
             # убран (владелец 09.12)
             off = main[main.index('<section class="offer"'):]
             assert 0 < main.index('class="rel"') < main.index('<section class="offer"'), where
+            assert '<ul class="row" tabindex="0"' in main, (where, "лента похожих — и с клавиатуры")
             assert 'class="by of-r"' in off and off.count('class="btn"') == 1, where
             assert "ask=" not in off and 'class="link"' not in off, (where, "«Обсудить такой процесс» убран")
             # вывод — всегда две строки (владелец 09.12): верхняя — что берёт агент (оранжевым), нижняя — что остаётся человеку
@@ -298,6 +308,52 @@ def test_render_conclusion_two_lines():
                 _clean(pg, where)
             finally:
                 ctx.close()
+
+
+def test_render_no_black_voids():
+    """FR-SITE288 (владелец 09.12: «черных пустот быть вообще не должно»): титул телефона — по содержимому, статья сразу под ним, хвоста
+    нет, лента похожих и финал — следом; итоги по центру карточек; копирайт по центру на линии стрелки; панель схемы в конце уходит;
+    лента похожих листается стрелками клавиатуры."""
+    for lang, cid, size in (("ru", "m09-03", (512, 1057)), ("en", "m09-02", (390, 844)), ("ru", "m09-08", (320, 568)), ("ru", "m09-01", (1440, 900))):
+        ctx, pg = _open(lang, cid, size)
+        where = (lang, cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            pg.wait_for_timeout(2600)   # цифры титула докрутились
+            H = pg.evaluate("() => document.documentElement.scrollHeight")
+            for y in range(0, H + 1, int(size[1] * 0.6)):
+                pg.evaluate("(y) => scrollTo(0, y)", y)
+                pg.wait_for_timeout(40)
+            pg.evaluate("() => scrollTo(0, document.documentElement.scrollHeight)")
+            pg.wait_for_timeout(900)
+            r = pg.evaluate("""() => {
+              const R = (s) => { const q = document.querySelector(s).getBoundingClientRect(); return { t: q.top + scrollY, b: q.bottom + scrollY, h: q.height }; };
+              const steps = [...document.querySelectorAll('.step')], first = R('.step'), last = steps[steps.length - 1].getBoundingClientRect().bottom + scrollY;
+              const act = R('.intro .actions'), strip = R('.rel .row'), oh = R('.of-h'), off = R('.offer'), card = R('.of-card');
+              const kp = [...document.querySelectorAll('.kpi')].map((k) => { const q = k.getBoundingClientRect(), c = [...k.children].filter((x) => x.offsetHeight);
+                return Math.abs((Math.min(...c.map((x) => x.getBoundingClientRect().top)) - q.top) - (q.bottom - Math.max(...c.map((x) => x.getBoundingClientRect().bottom)))); });
+              const g = document.createRange(); g.selectNodeContents(document.querySelector('.by')); const by = g.getBoundingClientRect(), up = document.querySelector('.up').getBoundingClientRect();
+              return { wide: matchMedia('(min-width: 860px), (min-width: 560px) and (min-aspect-ratio: 5/4)').matches, introH: R('.intro').h, vh: innerHeight,
+                gaps: [first.t - act.b, strip.t - last, oh.t - strip.b], tail: document.querySelector('.tail').offsetHeight,
+                offH: off.h, below: off.b - card.b, kp: Math.max(...kp), byX: (by.left + by.right) / 2 - innerWidth / 2,
+                byY: (by.top + by.bottom) / 2 - (up.top + up.bottom) / 2, byHitsUp: by.right > up.left - 4,
+                glow: getComputedStyle(document.querySelector('.offer'), '::before').content, panelIn: document.querySelector('.pl').classList.contains('in') };
+            }""")
+            assert r["tail"] == 0 and max(r["gaps"]) < 160, (where, r)
+            assert r["wide"] or r["introH"] <= r["vh"], (where, r)
+            assert r["offH"] <= r["vh"] and r["below"] < 110 and r["glow"] in ("none", "normal"), (where, r)
+            assert r["kp"] <= 3, (where, "итоги — по центру карточек", r)
+            assert abs(r["byX"]) <= 2 and abs(r["byY"]) <= 2 and not r["byHitsUp"], (where, "копирайт — по центру, на линии стрелки", r)
+            assert not r["panelIn"], (where, "панель схемы в конце уходит", r)
+            # лента похожих — стрелками клавиатуры
+            pg.focus(".rel .row")
+            x0 = pg.evaluate("() => document.querySelector('.rel .row').scrollLeft")
+            pg.keyboard.press("ArrowRight")
+            pg.wait_for_timeout(700)
+            assert pg.evaluate("() => document.querySelector('.rel .row').scrollLeft") > x0 + 100, (where, "стрелка вправо листает ленту")
+            _clean(pg, where)
+        finally:
+            ctx.close()
 
 
 def test_render_scrolly_phone():

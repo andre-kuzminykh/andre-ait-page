@@ -11,6 +11,13 @@
     [].forEach.call(s.querySelectorAll('[data-d]'), function (b) {
       b.addEventListener('click', function () { row.scrollBy({ left: +b.getAttribute('data-d') * row.clientWidth * 0.8, behavior: 'smooth' }); });
     });
+    /* с клавиатуры — стрелками влево-вправо по карточке (владелец 09.12: «листать влево-вправо свайпом… клавишами тоже») */
+    row.addEventListener('keydown', function (ev) {
+      var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0, li = row.querySelector('li');
+      if (!d || !li) return;
+      ev.preventDefault();
+      row.scrollBy({ left: d * (li.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0)), behavior: 'smooth' });
+    });
   });
   var inp = document.getElementById('cq'), none = document.getElementById('cnone');
   if (!inp) return;

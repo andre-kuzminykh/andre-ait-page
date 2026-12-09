@@ -475,7 +475,7 @@ function Diagram(panel, M, opts) {
     bar.classList.toggle("off", bd);
     bar.classList.toggle("old", !!S.old);
     brs.forEach((b, k) => {
-      const st = !bd ? "wait" : k < S.board ? "done" : k === S.board ? "cur" : "wait";
+      const st = !bd ? "wait" : S.board >= brs.length ? "all" : k < S.board ? "done" : k === S.board ? "cur" : "wait";
       b.el.className = "br " + st;
       if (st !== "wait" && !b.shown) countUp(b, k);
       b.shown = st !== "wait";

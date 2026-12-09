@@ -184,6 +184,13 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
     [].forEach.call(s.querySelectorAll('[data-d]'), function (b) {
       b.addEventListener('click', function () { row.scrollBy({ left: +b.getAttribute('data-d') * row.clientWidth * 0.8, behavior: 'smooth' }); });
     });
+    /* с клавиатуры — стрелками влево-вправо по карточке (владелец 09.12: «листать влево-вправо свайпом… клавишами тоже») */
+    row.addEventListener('keydown', function (ev) {
+      var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0, li = row.querySelector('li');
+      if (!d || !li) return;
+      ev.preventDefault();
+      row.scrollBy({ left: d * (li.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0)), behavior: 'smooth' });
+    });
   });
   var inp = document.getElementById('cq'), none = document.getElementById('cnone');
   if (!inp) return;
@@ -394,7 +401,7 @@ def strip(lang, d, c, ind='  '):
         ind + '<div class="strip-h"><h2>%s</h2><span class="arr"><button type="button" data-d="-1" aria-label="%s"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>'
         '<button type="button" data-d="1" aria-label="%s"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></span></div>'
         % (ui['rel'], ui['prev'], ui['next']),
-        ind + '<ul class="row">\n%s\n%s</ul>' % ('\n'.join(card(lang, d, x) for x in similar(d, c)), ind),
+        ind + '<ul class="row" tabindex="0" aria-label="%s">\n%s\n%s</ul>' % (e(ui['rel']), '\n'.join(card(lang, d, x) for x in similar(d, c)), ind),
         ind + '</section>',
     ]
 
@@ -546,6 +553,8 @@ def scrolly_page(lang, d, c, x):
 
     def state(a):
         k, _, n = a.partition(':')
+        if k == 'totals':   # «Итог» — один абзац про все цифры: на веб-схеме все строки итога сразу (diagram.js, строка за последней)
+            return {'k': k, 'n': len(x['mets'])}
         return {'k': 'hero', 'n': -1} if k == 'start' else {'k': k, 'n': int(n)} if n else {'k': k, 'n': -1}
     model = dict(BF.kpi_model(x['model']), mets=x['mets'], states=[state(b[0]) for b in blocks])
     t1, _, t2 = f['title'][0 if lang == 'ru' else 1].partition(' / ')
@@ -581,7 +590,6 @@ def scrolly_page(lang, d, c, x):
         '    <h1 class="h1 rise" id="h1" style="--d:1"><span class="l">%s</span> <span class="l go">%s</span></h1>' % (accent(t1), accent(t2)),
         '    <p class="lead rise" style="--d:2">%s</p>' % ' '.join('<span class="s">%s</span>' % e(t) for t in sentences(c[15])),
         '    <div class="kpis">%s</div>' % kpis_html(x['mets']),
-        '    <div class="panel" aria-hidden="true"></div>',
         '    <div class="actions rise" style="--d:7">',
         '      <a class="btn" href="%s">%s%s</a>' % (DIAG[lang], ui['go'], ARROW),
         '      <a class="link more" href="#story">%s%s</a>' % (ui['read'], DOWN),

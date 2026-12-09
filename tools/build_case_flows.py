@@ -97,7 +97,11 @@ DIAG_FMT = r'''function DiagramFmt(M) {   // FR-SITE288: язык страниц
 }
 '''
 DIAG_PATCH = [("board.innerHTML = '<p class=\"bh\">Итог</p>' +",
-               "board.innerHTML = '<p class=\"bh\">' + (M.lang === \"en\" ? \"Result\" : \"Итог\") + '</p>' +")]
+               "board.innerHTML = '<p class=\"bh\">' + (M.lang === \"en\" ? \"Result\" : \"Итог\") + '</p>' +"),
+              # «Итог» на странице — одним абзацем про все четыре цифры (в шаблоне по абзацу на строку): номер строки за последней —
+              # все строки сразу, ни одна не приглушена
+              ('const st = !bd ? "wait" : k < S.board ? "done" : k === S.board ? "cur" : "wait";',
+               'const st = !bd ? "wait" : S.board >= brs.length ? "all" : k < S.board ? "done" : k === S.board ? "cur" : "wait";')]
 
 
 def fingerprint(obj):

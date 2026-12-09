@@ -10,13 +10,11 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const pp = document.querySelector(".pl .panel"), dg = Diagram(pp, M, { horizontal: () => true });
   const S0 = M.states.push({ k: "start", n: -1 }) - 1;   // контур процесса «Было» — только для перехода, не блок статьи
-  // титул: весь процесс издалека — «Стало» целиком, без строки цифр (цифры — крупно над ним)
-  const cv = Diagram(document.querySelector(".intro .panel"), M, { horizontal: () => true });
   const fr = document.getElementById("reel"), pl = document.querySelector(".pl"), box = document.querySelector(".frame");
-  const hdr = document.getElementById("hdr"), intro = document.querySelector(".intro"), offer = document.getElementById("offer"), txt = document.getElementById("story");
+  const hdr = document.getElementById("hdr"), intro = document.querySelector(".intro"), offer = document.getElementById("offer");
   const up = document.getElementById("up"), bar = document.querySelector(".progress"), glow = bar.querySelector("b");
-  const steps = [...document.querySelectorAll(".step")];
-  let ready = false, loading = false, line = 0, tops = [], th = [], raf = 0, idx = -2, showAt = 0, hideAt = Infinity, outH = 1, maxY = 1, oT = Infinity, finV = "";
+  const steps = [...document.querySelectorAll(".step")], tail = document.querySelector(".tail");
+  let ready = false, loading = false, line = 0, tops = [], th = [], raf = 0, idx = -2, showAt = 0, hideAt = Infinity, outH = 1, maxY = 1;
   let cur = D.poster, goal = D.poster, speed = 1, play = 0, lastTs = 0, sentT = null, sentM = null, cutT = 0, pidx = -2, pT = 0;
 
   // итоги титула: число докручивается от «было» к «стало», старое зачёркивается — теми же словами, что в схеме; первая цифра — метрика
@@ -55,13 +53,7 @@
     if (e.isIntersecting) { e.target.classList.add("on"); seen.unobserve(e.target); }
   }), { rootMargin: "0px 0px -8% 0px" });
   steps.forEach((s) => seen.observe(s));
-  // финал — как следующий экран теста: проявляется, когда его треть уже на экране (статья к этому времени почти ушла);
-  // листаешь назад, и он ушёл за низ — снова скрыт, чтобы прийти тем же переходом
-  const fin = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.intersectionRatio >= 0.34) offer.classList.add("on");
-    else if (!e.isIntersecting && e.boundingClientRect.top > 0) offer.classList.remove("on");
-  }), { threshold: [0, 0.35] });
-  fin.observe(offer);
+  seen.observe(offer);   // финал — так же, как только дошёл до экрана (владелец 09.12: без растворения статьи перед ним)
 
   // схема проявляется снизу из размытия, когда кадр рилса готов (или если он так и не ответил)
   function reveal() {
@@ -95,12 +87,24 @@
     // телефон: панель выезжает, когда от титула осталась полоса чуть выше самой панели — она её и закрывает, а первая
     // строка статьи уже ниже затемнения под панелью
     showAt = wide ? 0 : Math.max(1, ib - hh - ph - 44);
-    // хвост после последнего блока: он доходит до линии чтения и схема ещё целиком на экране; дальше — финал
-    const E = steps[steps.length - 1].getBoundingClientRect().bottom + scrollY, hold = innerHeight * 0.12, thL = th[th.length - 1];
-    root.style.setProperty("--tail", Math.max(48, Math.ceil(wide ? innerHeight + thL + hold - E : thL + hold + innerHeight * 0.72 - E)) + "px");
-    oT = absTop(offer);
-    // телефон: панель уезжает, когда снизу пришла лента «Похожие кейсы» (за ней — финал)
-    hideAt = wide ? Infinity : absTop(document.querySelector(".rel") || offer) - innerHeight * 0.72;
+    // без пустого хвоста после статьи (владелец 09.12: чёрных пустот нет нигде; так же в шаблоне andre-ai-cases). Ноутбук: схема
+    // прилипла справа, пока низ статьи не дошёл до низа экрана, — последние блоки включаются по очереди раньше линии чтения, пока
+    // схема ещё на месте; телефон: место дочитать дают лента похожих и финал — хвост, только если их не хватает
+    const E = steps[steps.length - 1].getBoundingClientRect().bottom + scrollY, rel = document.querySelector(".rel") || offer;
+    if (wide) {
+      const lim = E - innerHeight - 24, a = lim - innerHeight * 0.5, last = th[th.length - 1];
+      if (last > lim) th = th.map((t) => (t > a ? a + (t - a) * (lim - a) / (last - a) : t));
+    }
+    // телефон: панель уезжает, когда лента «Похожие кейсы» дошла до неё снизу (за лентой — финал). На высоком экране лента и финал
+    // могут не дать столько прокрутки — тогда финал выше ровно на недостающее, иначе панель так и висела бы над концом статьи
+    hideAt = wide ? Infinity : absTop(rel) - hh - ph - 16;
+    offer.style.minHeight = "";
+    if (!wide) {
+      const short = innerHeight - hh - ph - 16 + 2 - (root.scrollHeight - tail.offsetHeight - absTop(rel));
+      if (short > 0) offer.style.minHeight = offer.offsetHeight + short + "px";
+    }
+    const thL = th[th.length - 1], rest = root.scrollHeight - E - tail.offsetHeight;
+    root.style.setProperty("--tail", (wide ? 0 : Math.max(0, Math.ceil(thL + innerHeight - E - rest))) + "px");
     maxY = Math.max(1, root.scrollHeight - innerHeight);
   }
   function send(t) {
@@ -165,11 +169,9 @@
     hdr.classList.toggle("sc", y > 8);
     // титул уходит, как экран теста: вверх, в прозрачность и размытие
     intro.style.setProperty("--out", calm.matches ? "0" : Math.min(1, Math.max(0, y / outH)).toFixed(3));
-    // и в финал так же: пока он поднимается до 45 % экрана, последние блоки и схема уходят, а его свечение разгорается
-    const f = calm.matches ? "0" : Math.min(1, Math.max(0, (innerHeight - oT + y) / (innerHeight * 0.55))).toFixed(3);
-    if (f !== finV) { finV = f; for (const el of [txt, pl, offer]) el.style.setProperty("--fin", f); }
     up.classList.toggle("on", wide ? y > innerHeight * 0.6 : y >= showAt);   // телефон — вместе с панелью
-    if (!wide) pl.classList.toggle("in", y >= showAt && y < hideAt);
+    // и в самом низу страницы — даже если замер разошёлся на пиксели (титул чуть выше, пока докручиваются цифры)
+    if (!wide) pl.classList.toggle("in", y >= showAt && y < hideAt && y < root.scrollHeight - innerHeight - 2);
     // ноутбук: на титуле схема издалека — приближается, пока листаешь до первого блока статьи
     else pl.style.setProperty("--near", calm.matches ? "1" : Math.min(1, Math.max(0, y / Math.max(1, th[0]))).toFixed(3));
     const i = activeIdx();
@@ -190,25 +192,8 @@
       jump(from, () => run(from, end, 1));
     }
   }
-  // телефон: титул — на один экран, кнопка и «Читать кейс» видны сразу (у шаблона так на кейсе-образце, а хуки и заголовки кейсов
-  // разной длины): лента процесса под цифрами становится ниже ровно на нужное, но не ниже 72 px; не влезает и так (320 × 568) —
-  // ленты на титуле нет, процесс покажет панель под шапкой. Сдвиг считаем без transform (offsetTop): строки титула ещё
-  // поднимаются анимацией
-  const cvp = intro.querySelector(".panel"), act = intro.querySelector(".actions");
-  function fitCover() {
-    const vp = cvp.querySelector(".vp");
-    if (!vp) return;
-    vp.style.height = ""; cvp.style.display = "";
-    if (wideQ.matches) return;
-    let y = act.offsetHeight;
-    for (let el = act; el; el = el.offsetParent) y += el.offsetTop;
-    const over = y - innerHeight + 10;
-    if (over <= 0) return;
-    if (vp.offsetHeight - over >= 72) vp.style.height = vp.offsetHeight - over + "px";
-    else cvp.style.display = "none";
-  }
   const later = () => { if (!raf) raf = requestAnimationFrame(update); };
-  const relayout = () => { loadReel(); fitCover(); dg.relayout(); cv.relayout(); measure(); sentT = null; send(cur); later(); };
+  const relayout = () => { loadReel(); dg.relayout(); measure(); sentT = null; send(cur); later(); };
   const glide = (top) => scrollTo({ top: top, behavior: calm.matches ? "auto" : "smooth" });
 
   addEventListener("scroll", later, { passive: true });
@@ -230,5 +215,5 @@
   });
   up.addEventListener("click", () => glide(0));
   if (document.fonts) document.fonts.ready.then(relayout);
-  loadReel(); fitCover(); dg.relayout(); cv.set(-1); cv.relayout(); measure(); later();
+  loadReel(); dg.relayout(); measure(); later();
 }

@@ -104,26 +104,24 @@ a{color:inherit;text-decoration:none}
 .h1{margin:0;font-size:clamp(1.6rem,2.9vw,2.5rem);line-height:1.15;letter-spacing:-.01em;font-weight:800;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5);text-wrap:balance}
 .h1 .l{display:block}
 .lead{margin:1.1rem auto 0;max-width:40rem;font-size:1rem;line-height:1.6;color:var(--ink2);text-wrap:pretty}
-.lead .s{display:block}
+.lead .s{display:inline}   /* хук — описанием по центру, без переносов по фразам (владелец 09.12) */
 .lead:empty{display:none}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;width:100%;max-width:36rem;margin-top:1.9rem}
-.kpi{position:relative;display:flex;flex-direction:column;align-items:center;padding:.85rem .9rem .9rem;border:1px solid var(--line-c);border-radius:18px;
+.kpi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.85rem .9rem .9rem;border:1px solid var(--line-c);border-radius:18px;
   background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008)) #08080c}
 .ko{position:relative;height:1.3rem;font-size:.8rem;font-weight:600;line-height:1.3rem;color:var(--ink3);text-decoration:none;white-space:nowrap}
 .ko::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:var(--orange);transform-origin:0 50%}
-.ko:empty::after{display:none}
+.ko:empty{display:none}   /* «3 из 5» без «было» — по центру карточки, как остальные (владелец 09.12) */
 .kn{display:block;font-size:clamp(1.45rem,2.2vw,2.1rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
 .kpi:last-child .kn{color:var(--o2)}
 .kc{display:block;margin-top:.4rem;font-size:.625rem;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 /* весь процесс издалека лентой (веб-схема) — только на телефоне; на ноутбуке его показывает кадр рилса справа */
-.intro .panel{display:none}
 /* кнопка по центру, «Читать кейс» — под ней (как «Начать тест» и ссылка под ним в тесте) */
 .actions{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin-top:1.9rem}
 /* появление титула: строки поднимаются по очереди, итоги докручивает скрипт */
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .js .rise{animation:rise .9s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms + 80ms)}
 .js .kpi{animation:rise .9s var(--ease) both;animation-delay:calc(330ms + var(--i,0) * 80ms)}
-.js .intro .panel{animation:rise .9s var(--ease) both;animation-delay:640ms}
 .js .kpi .ko::after{transform:scaleX(0)}
 .kpi.go .ko::after{transform:scaleX(1);transition:transform .55s var(--ease)}
 
@@ -134,10 +132,7 @@ a{color:inherit;text-decoration:none}
 .js .step.on>*:nth-child(2){transition-delay:.08s}
 .js .step.on>*:nth-child(3){transition-delay:.16s}
 .js .offer.on .of-r{transition-delay:calc(var(--d,0) * 120ms)}
-/* в финал — тем же переходом, что с титула в статью: статья и схема уходят вверх в прозрачность и размытие (за прокруткой,
-   --fin; статья — целиком: на телефоне из-под уехавшей панели иначе проступают прошлые блоки), финал проявляется снизу
-   из размытия; листаешь назад — всё обратно */
-.txt,.pl{opacity:calc(1 - var(--fin,0));filter:blur(calc(var(--fin,0) * 6px));translate:0 calc(var(--fin,0) * -28px)}
+/* финал проявляется, как блоки статьи, — как только дошёл до экрана; статья перед ним не растворяется (без чёрной пустоты) */
 
 /* ── статья ── */
 .txt{grid-column:1;grid-row:2}
@@ -175,13 +170,9 @@ a{color:inherit;text-decoration:none}
    шрифт значков, и на телефоне название шага рисуется чужими буквами */
 .panel .fa{font-family:inherit;font-weight:inherit;font-style:inherit;font-variant:inherit;line-height:inherit;-webkit-font-smoothing:inherit;-moz-osx-font-smoothing:inherit}
 
-/* ── финал: на весь экран, без схемы — вывод кейса и предложение, как оффер на одну страницу ── */
-.offer{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;
-  padding:calc(var(--hdt) + 2.5rem) var(--pad) 4.5rem;text-align:center;container-type:inline-size}
-/* свечение финала разгорается, пока статья и схема уходят (--fin — как --out титула) */
-.offer::before,.offer::after{content:"";position:absolute;z-index:-1;aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:var(--fin,0)}
-.offer::before{width:min(80vw,58rem);left:50%;top:50%;transform:translate(-78%,-38%);background:radial-gradient(closest-side,rgba(136,84,243,.26),transparent 72%)}
-.offer::after{width:min(70vw,50rem);left:50%;top:50%;transform:translate(-18%,-66%);background:radial-gradient(closest-side,rgba(249,115,22,.17),transparent 72%)}
+/* ── финал: вывод кейса и предложение сразу после ленты похожих — без пустого экрана вокруг и без пятен свечения (владелец 09.12) ── */
+.offer{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(3rem,9svh,6rem) var(--pad) calc(18px + 46px + 2.6rem + env(safe-area-inset-bottom,0px));text-align:center;container-type:inline-size}
 /* вывод — всегда две строки (агенту / человеку, FR-SITE288): строка не переносится, кегль — по самой длинной: --n знаков по .6em
    моноширинного шрифта во всю ширину финала (100cqi) */
 .of-h{margin:0;font-size:min(clamp(1.9rem,4.1vw,3.4rem),calc(100cqi / var(--n,20) / .6));line-height:1.1;letter-spacing:-.015em;font-weight:800;text-transform:uppercase;color:#fff}
@@ -189,9 +180,6 @@ a{color:inherit;text-decoration:none}
 .of-h em{font-style:normal}
 .of-h:empty{display:none}
 .of-cw{position:relative;width:100%;max-width:44rem;margin-top:clamp(2rem,5svh,3.2rem)}
-/* свечение под карточкой — градиентом, не тенью: большая размытая тень на экране ×3 рисуется полосами (ступенька фона) */
-.of-cw::before{content:"";position:absolute;z-index:-1;left:-14%;right:-14%;top:8%;bottom:-34%;pointer-events:none;
-  background:radial-gradient(closest-side at 34% 62%,rgba(136,84,243,.3),rgba(136,84,243,.1) 55%,transparent),radial-gradient(closest-side at 70% 58%,rgba(249,115,22,.2),transparent)}
 .of-card{position:relative;padding:clamp(1.6rem,3.2vw,2.4rem) clamp(1.2rem,3.4vw,2.6rem);border-radius:28px;border:1px solid transparent;
   background:linear-gradient(180deg,rgba(18,16,26,.94),rgba(9,9,13,.94)) padding-box,linear-gradient(120deg,rgba(160,113,255,.75),rgba(255,255,255,.08) 45%,rgba(255,138,51,.7)) border-box}
 .of-t{margin:0;font-size:clamp(1.15rem,1.9vw,1.55rem);line-height:1.25;letter-spacing:.01em;font-weight:800;text-transform:uppercase;color:#fff;text-wrap:balance}
@@ -217,8 +205,9 @@ a{color:inherit;text-decoration:none}
   background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008)) #08080c;font-size:.8rem;line-height:1.5;color:#fff;transition:border-color .2s}
 .row i{flex:none;width:1.15rem;margin-top:.15rem;text-align:center;font-size:.9rem;color:var(--p2)}
 @media (hover:hover){.row a:hover{border-color:rgba(160,113,255,.6)}}
-/* копирайт — в самом низу сайта, как подвал главной (по центру; стрелка «наверх» — в правом углу) */
-.by{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));margin:0;font-size:.75rem;line-height:1.4;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+/* копирайт — в самом низу по центру, на одной линии со стрелкой «наверх» (та же высота и отступ снизу, что у стрелки; владелец 09.12) */
+.by{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));height:46px;margin:0;display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
 
 /* ── наверх (как конверт «Написать» на главной: серый круг, на наведении выезжает подпись) и лента прогресса ── */
 .up{position:fixed;z-index:20;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;gap:0;
@@ -255,7 +244,8 @@ a{color:inherit;text-decoration:none}
   .cres,.cnone{position:fixed;left:14px;right:14px;top:calc(var(--hdt) + 2px);width:auto}
   .cres a{font-size:13px}
   .wrap{display:block;padding:0 16px}
-  .intro{padding:calc(var(--hdt) + 10px) 0 24px}
+  /* титул не растягивается на экран, схемы на нём нет (мелкая лента выглядела плохо) — статья сразу под ним (владелец 09.12) */
+  .intro{min-height:0;padding:calc(var(--hdt) + 28px) 0 8px}
   .kicker{margin-bottom:.7rem;font-size:11.5px}
   .h1{font-size:min(30px,calc((100vw - 32px) / 13))}
   .lead{margin-top:.8rem;max-width:30rem;font-size:14px;line-height:1.55}
@@ -264,9 +254,6 @@ a{color:inherit;text-decoration:none}
   .ko{height:18px;font-size:11.5px;line-height:18px}
   .kn{font-size:min(26px,6.7vw)}
   .kc{margin-top:.25rem;font-size:9.5px;letter-spacing:.1em}
-  .intro .panel{display:flex;flex:none;width:100%;max-width:30rem;height:auto;margin-top:12px}
-  .intro .panel .bar{display:none}
-  .intro .panel.hz .vp{height:clamp(124px,25svh,230px)}
   .actions{gap:.4rem;margin-top:1.1rem}
   .actions .btn{padding:.82rem 1.4rem}
   .txt{max-width:40rem;margin:0 auto}
@@ -289,7 +276,7 @@ a{color:inherit;text-decoration:none}
   .pl .fr{transition-duration:1.4s,1.4s,1.4s,.5s}
   /* цифры над лентой — в постоянных колонках (в веб-схеме они по ширине числа и ёрзают, пока число докручивается); деньгам — шире */
   .pl .panel.hz .bar{grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,.95fr);column-gap:8px}
-  .offer{padding:calc(var(--hdt) + 28px) 18px calc(88px + env(safe-area-inset-bottom,0px))}
+  .offer{padding:2.6rem 18px calc(14px + 42px + 2rem + env(safe-area-inset-bottom,0px))}
   .of-h{font-size:min(34px,calc(100cqi / var(--n,20) / .6))}
   .of-cw{margin-top:1.8rem}
   .of-card{padding:1.5rem 1.1rem 1.4rem;border-radius:22px}
@@ -299,30 +286,31 @@ a{color:inherit;text-decoration:none}
   .rel{padding:2.4rem 16px 1rem}
   .row{margin:0 -16px;padding:0 16px .3rem;scroll-padding:0 16px}
   .row a{font-size:13px}
-  /* телефон: строка подвала — копирайт слева, стрелка «наверх» справа, на одной высоте */
-  .by{left:18px;right:auto;bottom:calc(33px + env(safe-area-inset-bottom,0px));font-size:11px;letter-spacing:.12em;text-align:left}
+  /* телефон: копирайт по центру, на одной линии со стрелкой «наверх» */
+  .by{bottom:calc(14px + env(safe-area-inset-bottom,0px));height:42px;font-size:11px;letter-spacing:.12em}
   .up{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));height:42px;min-width:42px;padding:0 12px}
 }
 @media (max-width:380px){.cta svg{display:none}.cta{padding:0 .75rem}
+  .by{font-size:10px;letter-spacing:.08em}
   /* подписи цифр над лентой — до трёх строк: «people hours a month» в узкой колонке иначе обрезается */
   .pl .panel.hz .mc{-webkit-line-clamp:3}
   /* финал на самом узком телефоне: кнопка в карточке целиком */
   .of-card{padding-left:.75rem;padding-right:.75rem}.of-card .btn{padding:.82rem .95rem;gap:.45rem;letter-spacing:.08em}}
 /* невысокий телефон (SE, 375 × 667): титул плотнее — кнопка и «Читать кейс» на первом экране */
 @media (max-width:859px) and (max-aspect-ratio:5/4) and (max-height:740px),(max-width:559px) and (max-height:740px){
-  .intro{padding:calc(var(--hdt) + 4px) 0 16px}
+  .intro{padding:calc(var(--hdt) + 16px) 0 4px}
   .kicker{margin-bottom:.45rem}
   .lead{margin-top:.55rem;font-size:13px;line-height:1.5}
   .kpis{margin-top:.9rem;gap:7px}
   .kpi{padding:.42rem .55rem .52rem}
-  .intro .panel{margin-top:8px}
-  .intro .panel.hz .vp{height:clamp(104px,17svh,140px)}
   .actions{gap:.2rem;margin-top:.8rem}
 }
-/* самый маленький телефон (320 × 568): заголовок «Как …» — в три строки, лента процесса ниже — и «Читать кейс» на первом экране */
+/* самый маленький телефон (320 × 568): у длинных английских заголовков кнопка и «Читать кейс» — всё равно на первом экране */
 @media (max-width:559px) and (max-height:600px){
-  .kpis{margin-top:.6rem}
-  .intro .panel.hz .vp{height:80px}
+  .intro{padding-top:calc(var(--hdt) + 6px)}
+  .kicker{margin-bottom:.3rem}
+  .kpis{margin-top:.55rem}
+  .actions{margin-top:.5rem}
 }
 /* невысокий ноутбук (1366 × 768, 1280 × 720): титул плотнее */
 @media (min-width:860px) and (max-height:820px),(min-width:560px) and (min-aspect-ratio:5/4) and (max-height:820px){
@@ -334,10 +322,9 @@ a{color:inherit;text-decoration:none}
   .actions{margin-top:1.1rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .js .rise,.js .kpi,.js .intro .panel{animation:none}
+  .js .rise,.js .kpi{animation:none}
   .link svg{animation:none}
   .in-c,.txt,.pl{opacity:1;transform:none;filter:none;translate:none}
-  .offer::before,.offer::after{opacity:1}
   .js .step>*,.js .offer .of-r,.js .pl:not(.on) .frame,.frame{opacity:1;transform:none;filter:none;transition:none}
   .row a,.arr button{transition:none}
 }
