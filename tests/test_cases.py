@@ -154,16 +154,38 @@ def test_scrolly_case_pages():
             assert M["kpi"] == [c[12], c[13]] and M["SA"]["days"] == 0 and M["SB"]["days"] == 1, where
             assert M["lang"] == lang and len(M["mets"]) == 4, where
             assert 'var LANG0 = "%s";' % lang in CJ and "var KPI = %s;" % json.dumps([c[12], c[13]], ensure_ascii=False) in CJ, where
-            # похожие кейсы — в конце до финала (владелец 08.12); финал: вывод кейса, оффер, «Обсудить», подпись
+            # похожие кейсы — в конце до финала (владелец 08.12); финал: вывод кейса, оффер, кнопка, подпись; «Обсудить такой процесс»
+            # убран (владелец 09.12)
             off = main[main.index('<section class="offer"'):]
             assert 0 < main.index('class="rel"') < main.index('<section class="offer"'), where
-            assert "ask=%s#cases" % cid in off and 'class="by of-r"' in off and 'class="btn"' in off, where
-            punch = re.search(r'<h2 class="of-h[^>]*>(.*?)</h2>', off).group(1)
+            assert 'class="by of-r"' in off and off.count('class="btn"') == 1, where
+            assert "ask=" not in off and 'class="link"' not in off, (where, "«Обсудить такой процесс» убран")
+            # вывод — всегда две строки (владелец 09.12): верхняя — что берёт агент (оранжевым), нижняя — что остаётся человеку
+            # (фиолетовым); кегль — по самой длинной строке (--n)
+            n, punch = re.search(r'<h2 class="of-h[^"]*" id="of-h" style="--d:0;--n:(\d+)">(.*?)</h2>', off).groups()
+            lines = re.findall(r'<span class="ln">(.*?)</span>', punch)
+            assert len(lines) == 2 and '<em class="go">' in lines[0] and '<em class="pv">' in lines[1], (where, lines)
+            assert int(n) == max(len(_text(x)) for x in lines) <= BF.END_MAX, (where, n)
             assert re.sub(r"\W+", "", _text(punch)) == re.sub(r"\W+", "", f["end"][li]), where
             assert not re.search(r"\.(</em>)?</span>", punch), (where, "точка в конце строки вывода")
             if lang == "en":   # английская страница — без кириллицы: шапка, статья, данные схемы и ролика
                 for part in (hdr, main, json.dumps(M, ensure_ascii=False), CJ):
                     assert not CYR.search(_text(part) if part is main or part is hdr else part), (where, CYR.findall(part)[:5])
+
+
+def test_case_conclusion_is_agent_then_human():
+    """FR-SITE288: вывод кейса — две фразы «… — агенту. … — человеку.» на обоих языках, строка не длиннее END_MAX; иначе схема устарела
+    и у кейса остаётся прежняя страница."""
+    import copy
+    import build_case_flows as BF
+    idx, f = _index(), BF.load_flows()["m09-03"]
+    assert not BF.problems_of("m09-03", f, idx)
+    for li, end in ((0, "План лечения — врачу. Напоминания — агенту."), (0, "Напоминания — агенту."),
+                    (1, "Reminders — to the agent. Plan — to the doctor. More — to the nurse."),
+                    (1, "Reminders and answers to every question — to the agent. Plan — to the doctor.")):
+        g = copy.deepcopy(f)
+        g["end"][li] = end
+        assert any("end[%d]" % li in b for b in BF.problems_of("m09-03", g, idx)), end
 
 
 def test_case_without_flow_keeps_old_page():
@@ -249,6 +271,33 @@ def test_render_scrolly_laptop():
             _clean(pg, (lang, cid, size))
         finally:
             ctx.close()
+
+
+def test_render_conclusion_two_lines():
+    """FR-SITE288: на финале вывод — ровно две строки и не шире экрана: от ноутбука до телефона 320 px, на самой длинной строке пилота."""
+    import build_case_flows as BF
+    flows = BF.load_flows()
+    longest = max(((lang, cid) for cid in PILOT for lang in ("ru", "en")),
+                  key=lambda k: max(len(x) for x in flows[k[1]]["end"][0 if k[0] == "ru" else 1].split(". ")))
+    for size in ((1440, 900), (1024, 768), (390, 844), (320, 568)):
+        for lang, cid in (longest, ("ru", "m09-03")):
+            ctx, pg = _open(lang, cid, size)
+            try:
+                pg.evaluate("() => document.fonts.ready")
+                r = pg.evaluate("""() => {
+                  const h = document.querySelector('.of-h'), of = document.querySelector('.offer'), cs = getComputedStyle(of);
+                  const box = of.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+                  const w = [...h.querySelectorAll('.ln')].map((l) => { const g = document.createRange(); g.selectNodeContents(l);
+                    return g.getBoundingClientRect().width; });
+                  return { n: w.length, w: Math.max(...w), box, h: h.getBoundingClientRect().height,
+                           lh: parseFloat(getComputedStyle(h).lineHeight), link: !!of.querySelector('.link') };
+                }""")
+                where = (lang, cid, size)
+                assert r["n"] == 2 and r["h"] <= 2 * r["lh"] + 2, (where, r)
+                assert r["w"] <= r["box"] + 0.5 and not r["link"], (where, r)
+                _clean(pg, where)
+            finally:
+                ctx.close()
 
 
 def test_render_scrolly_phone():

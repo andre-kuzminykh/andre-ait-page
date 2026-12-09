@@ -446,8 +446,6 @@ UP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="cur
       'stroke-linejoin="round" d="M12 19.5v-14M6.2 11 12 5.2 17.8 11"/></svg>')
 CARET = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" '
          'stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg>')
-PLANE = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" '
-         'd="M21 3 3 10.5l7 2.5 2.5 7L21 3Zm-11 10 5-5"/></svg>')
 SENT = re.compile(r'(?<=[.!?…])\s+')
 
 
@@ -462,17 +460,19 @@ def accent(t):
 
 
 def punch_html(t):
-    """Вывод кейса на финальном экране — по фразе в строке, без точек; после тире — цветом: первая фраза (агенты) оранжевым, дальше (люди) —
-    фиолетовым (как punch_html шаблона)."""
-    out = []
+    """Вывод кейса на финальном экране — всегда две строки, без точек: верхняя — что берёт агент (после тире — оранжевым), нижняя — что
+    остаётся человеку (фиолетовым); владелец 09.12: «это две строчки всегда и всегда верхняя что-то кому-то и нижняя человеку». Строка не
+    переносится: кегль считает CSS по самой длинной (--n знаков моноширинного шрифта). Форму вывода проверяет build_case_flows."""
+    out, n = [], 0
     for k, x in enumerate(sentences(t)):
         x = x[:-1] if x.endswith('.') and not x.endswith('..') else x
         a, dash, b = x.partition(' — ')
+        n = max(n, len(x))
         cl = 'go' if k == 0 else 'pv'
-        # тире — с неразрывным пробелом перед ним: на телефоне строка не начинается с «—»
+        # тире — с неразрывным пробелом перед ним: строка не начинается с «—»
         out.append('<span class="ln">%s\u00a0— <em class="%s">%s</em></span>' % (e(a), cl, e(b)) if dash
                    else '<span class="ln"><em class="%s">%s</em></span>' % (cl, e(x)))
-    return ''.join(out)
+    return ''.join(out), n
 
 
 def offer_html(t):
@@ -549,6 +549,7 @@ def scrolly_page(lang, d, c, x):
         return {'k': 'hero', 'n': -1} if k == 'start' else {'k': k, 'n': int(n)} if n else {'k': k, 'n': -1}
     model = dict(BF.kpi_model(x['model']), mets=x['mets'], states=[state(b[0]) for b in blocks])
     t1, _, t2 = f['title'][0 if lang == 'ru' else 1].partition(' / ')
+    punch, pn = punch_html(f['end'][0 if lang == 'ru' else 1])
     other = path('ru' if lang == 'en' else 'en', cid)
     langs = ('<a href="%s" hreflang="ru" lang="ru">RU</a>' % other, '<button type="button" class="on" aria-current="true">EN</button>') if lang == 'en' else \
         ('<a href="%s" hreflang="en" lang="en">EN</a>' % other, '<button type="button" class="on" aria-current="true">RU</button>')
@@ -601,11 +602,10 @@ def scrolly_page(lang, d, c, x):
     ] + strip(lang, d, c) + [
         '</div>',
         '<section class="offer" id="offer" aria-labelledby="of-h">',
-        '  <h2 class="of-h of-r" id="of-h" style="--d:0">%s</h2>' % punch_html(f['end'][0 if lang == 'ru' else 1]),
+        '  <h2 class="of-h of-r" id="of-h" style="--d:0;--n:%d">%s</h2>' % (pn, punch),
         '  <div class="of-cw of-r" style="--d:1"><div class="of-card">',
         '    ' + offer_html(ui['offer']),
         '    <a class="btn" href="%s">%s%s</a>' % (DIAG[lang], ui['go'], ARROW),
-        '    <a class="link" href="/?lang=%s&amp;ask=%s#cases">%s%s</a>' % (lang, cid, ui['talk'], PLANE),
         '  </div></div>',
         '  <p class="by of-r" style="--d:2">%s</p>' % ui['by'],
         '</section>',

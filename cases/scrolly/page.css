@@ -177,13 +177,15 @@ a{color:inherit;text-decoration:none}
 
 /* ── финал: на весь экран, без схемы — вывод кейса и предложение, как оффер на одну страницу ── */
 .offer{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;
-  padding:calc(var(--hdt) + 2.5rem) var(--pad) 4.5rem;text-align:center}
+  padding:calc(var(--hdt) + 2.5rem) var(--pad) 4.5rem;text-align:center;container-type:inline-size}
 /* свечение финала разгорается, пока статья и схема уходят (--fin — как --out титула) */
 .offer::before,.offer::after{content:"";position:absolute;z-index:-1;aspect-ratio:1;border-radius:50%;pointer-events:none;opacity:var(--fin,0)}
 .offer::before{width:min(80vw,58rem);left:50%;top:50%;transform:translate(-78%,-38%);background:radial-gradient(closest-side,rgba(136,84,243,.26),transparent 72%)}
 .offer::after{width:min(70vw,50rem);left:50%;top:50%;transform:translate(-18%,-66%);background:radial-gradient(closest-side,rgba(249,115,22,.17),transparent 72%)}
-.of-h{margin:0;font-size:clamp(1.9rem,4.1vw,3.4rem);line-height:1.1;letter-spacing:-.015em;font-weight:800;text-transform:uppercase;color:#fff;text-wrap:balance}
-.of-h .ln{display:block}
+/* вывод — всегда две строки (агенту / человеку, FR-SITE288): строка не переносится, кегль — по самой длинной: --n знаков по .6em
+   моноширинного шрифта во всю ширину финала (100cqi) */
+.of-h{margin:0;font-size:min(clamp(1.9rem,4.1vw,3.4rem),calc(100cqi / var(--n,20) / .6));line-height:1.1;letter-spacing:-.015em;font-weight:800;text-transform:uppercase;color:#fff}
+.of-h .ln{display:block;white-space:nowrap}
 .of-h em{font-style:normal}
 .of-h:empty{display:none}
 .of-cw{position:relative;width:100%;max-width:44rem;margin-top:clamp(2rem,5svh,3.2rem)}
@@ -197,8 +199,6 @@ a{color:inherit;text-decoration:none}
 .of-s:empty{display:none}
 .nw{white-space:nowrap}
 .of-card .btn{margin-top:1.6rem}
-.of-card .link{display:flex;width:fit-content;margin:.75rem auto 0}
-.of-card .link svg{animation:none}
 /* лента «Похожие кейсы» (FR-SITE287) — после статьи, до финала (владелец 08.12: «в конце до оффера»), по сетке страницы: сначала этот же
    бизнес, дальше та же задача у бизнеса близкого размера */
 .rel{max-width:calc(var(--col) + var(--gap) + var(--fw) + 2 * var(--pad));margin:0 auto;padding:clamp(2.5rem,7svh,4.5rem) var(--pad) clamp(1rem,4svh,2.5rem)}
@@ -290,7 +290,7 @@ a{color:inherit;text-decoration:none}
   /* цифры над лентой — в постоянных колонках (в веб-схеме они по ширине числа и ёрзают, пока число докручивается); деньгам — шире */
   .pl .panel.hz .bar{grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,.95fr);column-gap:8px}
   .offer{padding:calc(var(--hdt) + 28px) 18px calc(88px + env(safe-area-inset-bottom,0px))}
-  .of-h{font-size:min(34px,calc((100vw - 36px) / 11))}
+  .of-h{font-size:min(34px,calc(100cqi / var(--n,20) / .6))}
   .of-cw{margin-top:1.8rem}
   .of-card{padding:1.5rem 1.1rem 1.4rem;border-radius:22px}
   .of-t{font-size:17px}

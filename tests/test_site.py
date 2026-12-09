@@ -1450,7 +1450,8 @@ def test_case_pages_for_search_engines():
             main = p[p.index("<main"):p.index("</main>")]
             for text in [c[3], c[4], c[6], c[7], c[8], c[10], c[11], c[12], c[13]] + c[9]:
                 assert html_lib.escape(text) in main, (c[0], text[:40])
-            assert "ask=%s#cases" % c[0] in main, "«Обсудить такой процесс» — письмо Андрею на главной"
+            # «Обсудить такой процесс» — письмо Андрею на главной; на странице-скроллителлинге его нет (владелец 09.12, FR-SITE288)
+            assert ("ask=%s#cases" % c[0] in main) != sc, c[0]
             if lang == "en":
                 assert not re.search("[А-Яа-яЁё]", main + t), c[0]
             graph = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', p).group(1))["@graph"]
