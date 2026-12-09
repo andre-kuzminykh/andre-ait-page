@@ -590,6 +590,9 @@ def scrolly_page(lang, d, c, x):
         '    <h1 class="h1 rise" id="h1" style="--d:1"><span class="l">%s</span> <span class="l go">%s</span></h1>' % (accent(t1), accent(t2)),
         '    <p class="lead rise" style="--d:2">%s</p>' % ' '.join('<span class="s">%s</span>' % e(t) for t in sentences(c[15])),
         '    <div class="kpis">%s</div>' % kpis_html(x['mets']),
+        # телефон: схема видна с титула — весь процесс «Стало» общим планом, дальше её подхватывает панель под шапкой (владелец 09.12:
+        # «схему всегда видать и с первого блока, как и было, только стрелки норм»)
+        '    <div class="panel" aria-hidden="true"></div>',
         '    <div class="actions rise" style="--d:7">',
         '      <a class="btn" href="%s">%s%s</a>' % (DIAG[lang], ui['go'], ARROW),
         '      <a class="link more" href="#story">%s%s</a>' % (ui['read'], DOWN),

@@ -158,12 +158,12 @@ function Diagram(panel, M, opts) {
   // лента целиком: та же лента, порезанная на строки по ширине окна (цикл со своим шагом не разрывается);
   // масштаб — самый крупный, при котором все строки помещаются в окно
   function wrapAt(ph, lw) {
-    const S = lay[ph], items = ph ? M.B : M.A, rows = ph ? M.rowsB : M.rowsA, gap = 22, lh = S.h;
+    const S = lay[ph], items = ph ? M.B : M.A, rows = ph ? M.rowsB : M.rowsA, gap = 34, lh = S.h;
     const units = [];
     rows.forEach((row, r) => {
       const x = S.pos[row[0]].x;
-      if (r && items[row[0]].loop) { const u = units[units.length - 1]; u.push(r); u.r = x + G.CW + 26; }
-      else { const u = [r]; u.l = x - 28; u.r = x + G.CW + 26; units.push(u); }
+      if (r && items[row[0]].loop) { const u = units[units.length - 1]; u.push(r); u.r = x + G.CW + 36; }
+      else { const u = [r]; u.l = x - 36; u.r = x + G.CW + 36; units.push(u); }
     });
     const lines = [];
     units.forEach((u) => {
@@ -206,9 +206,22 @@ function Diagram(panel, M, opts) {
     const head = (x, y, dir) => (dir === "d" ? [[x - a, y - b], [x + a, y - b], [x, y]] : dir === "r" ? [[x - b, y - a], [x - b, y + a], [x, y]]
       : [[x + b, y - a], [x + b, y + a], [x, y]]);
     const line = (d, ah, j) => g(j, '<path class="bs" d="' + d + '"/><path class="hi" pathLength="1" d="' + d + '"/><polygon class="ah" points="' + pts(ah) + '"/>');
+    // общий план: углы ломаной — дугами (радиус не больше половины соседних отрезков, короткие изломы развилок остаются)
+    const R = wr ? 18 : 0, xy = (q) => q[0].toFixed(1) + " " + q[1].toFixed(1);
+    const path = (p) => {
+      let d = "M" + xy(p[0]);
+      for (let k = 1; k < p.length - 1; k++) {
+        const a = p[k - 1], b = p[k], c = p[k + 1], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]);
+        const r = Math.min(R, l1 / 2, l2 / 2);
+        if (r < 1) { d += " L" + xy(b); continue; }
+        d += " L" + xy([b[0] - (b[0] - a[0]) / l1 * r, b[1] - (b[1] - a[1]) / l1 * r]) + " Q" + xy(b) + " " +
+          xy([b[0] + (c[0] - b[0]) / l2 * r, b[1] + (c[1] - b[1]) / l2 * r]);
+      }
+      return d + (p.length > 1 ? " L" + xy(p[p.length - 1]) : "");
+    };
     const edge = (p, j, dir) => {
       const last = p[p.length - 1];
-      line("M" + p.map((q) => q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" L"), head(last[0], last[1], dir), j);
+      line(path(p), head(last[0], last[1], dir), j);
     };
     const diamond = (x, y, j) => g(j, '<rect class="dm" x="' + (x - a) + '" y="' + (y - a) + '" width="' + 2 * a + '" height="' + 2 * a + '" transform="rotate(45 ' + x + " " + y + ')"/>');
     if (wr) L.segs.forEach((f) => out.push('<rect class="frw" x="' + f.x + '" y="' + f.y + '" width="' + f.w + '" height="' + f.h + '" rx="18"/>'));
@@ -243,7 +256,7 @@ function Diagram(panel, M, opts) {
       } else {
         const SY = first.y + G.IY, mid = prev ? (right(prev[0]) + first.x) / 2 : first.x - 14;
         if (prev && first.x < right(prev[0])) {   // перенос строки: из конца строки вниз, под строкой влево, в начало следующей
-          const SYp = L.pos[prev[0]].y + G.IY, ex = right(prev[0]) + 12, en = first.x - 14, yb = L.pos[prev[0]].y - G.TOP + L.lh + L.gap / 2;
+          const SYp = L.pos[prev[0]].y + G.IY, ex = right(prev[0]) + 28, en = first.x - 28, yb = L.pos[prev[0]].y - G.TOP + L.lh + L.gap / 2;
           const outs = prev.filter((i) => !items[i].alt).map((i) => (i === prev[0] ? [[right(i), SYp], [ex, SYp]] : [[right(i), L.pos[i].y + G.IY], [ex, L.pos[i].y + G.IY]]));
           row.forEach((j, k) => {
             const p = L.pos[j], into = !k ? [[en, SY], [p.x - 1, SY]] : [[en, p.y + G.IY], [p.x - 1, p.y + G.IY]];

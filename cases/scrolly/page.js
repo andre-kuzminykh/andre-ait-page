@@ -10,6 +10,9 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const pp = document.querySelector(".pl .panel"), dg = Diagram(pp, M, { horizontal: () => true });
   const S0 = M.states.push({ k: "start", n: -1 }) - 1;   // контур процесса «Было» — только для перехода, не блок статьи
+  // титул телефона: весь процесс издалека — «Стало» целиком, без строки цифр (цифры — крупно над ним); владелец 09.12: «схему
+  // всегда видать и с первого блока, как и было, только стрелки норм» — связи общего плана правит build_case_flows (DIAG_PATCH)
+  const cvp = document.querySelector(".intro .panel"), cv = Diagram(cvp, M, { horizontal: () => true });
   const fr = document.getElementById("reel"), pl = document.querySelector(".pl"), box = document.querySelector(".frame");
   const hdr = document.getElementById("hdr"), intro = document.querySelector(".intro"), offer = document.getElementById("offer");
   const up = document.getElementById("up"), bar = document.querySelector(".progress"), glow = bar.querySelector("b");
@@ -87,6 +90,8 @@
     // телефон: панель выезжает, когда от титула осталась полоса чуть выше самой панели — она её и закрывает, а первая
     // строка статьи уже ниже затемнения под панелью
     showAt = wide ? 0 : Math.max(1, ib - hh - ph - 44);
+    // и не позже, чем схема титула начала уходить под шапку: схему видно всё время, панель её подхватывает (владелец 09.12)
+    if (!wide && cvp.offsetHeight) showAt = Math.max(1, Math.min(showAt, absTop(cvp) - hh));
     // без пустого хвоста после статьи (владелец 09.12: чёрных пустот нет нигде; так же в шаблоне andre-ai-cases). Ноутбук: схема
     // прилипла справа, пока низ статьи не дошёл до низа экрана, — последние блоки включаются по очереди раньше линии чтения, пока
     // схема ещё на месте; телефон: место дочитать дают лента похожих и финал — хвост, только если их не хватает
@@ -192,8 +197,24 @@
       jump(from, () => run(from, end, 1));
     }
   }
+  // телефон: титул — на один экран, кнопка и «Читать кейс» видны сразу (хуки и заголовки кейсов разной длины): схема под цифрами
+  // ниже ровно на нужное, но не ниже 72 px; не влезает и так — схемы на титуле нет, процесс сразу покажет панель под шапкой.
+  // Сдвиг считаем без transform (offsetTop): строки титула ещё поднимаются анимацией
+  const act = intro.querySelector(".actions");
+  function fitCover() {
+    const vp = cvp.querySelector(".vp");
+    if (!vp) return;
+    vp.style.height = ""; cvp.style.display = "";
+    if (wideQ.matches) return;
+    let y = act.offsetHeight;
+    for (let el = act; el; el = el.offsetParent) y += el.offsetTop;
+    const over = y - innerHeight + 10;
+    if (over <= 0) return;
+    if (vp.offsetHeight - over >= 72) vp.style.height = vp.offsetHeight - over + "px";
+    else cvp.style.display = "none";
+  }
   const later = () => { if (!raf) raf = requestAnimationFrame(update); };
-  const relayout = () => { loadReel(); dg.relayout(); measure(); sentT = null; send(cur); later(); };
+  const relayout = () => { loadReel(); fitCover(); dg.relayout(); cv.relayout(); measure(); sentT = null; send(cur); later(); };
   const glide = (top) => scrollTo({ top: top, behavior: calm.matches ? "auto" : "smooth" });
 
   addEventListener("scroll", later, { passive: true });
@@ -215,5 +236,5 @@
   });
   up.addEventListener("click", () => glide(0));
   if (document.fonts) document.fonts.ready.then(relayout);
-  loadReel(); dg.relayout(); measure(); later();
+  loadReel(); fitCover(); dg.relayout(); cv.set(-1); cv.relayout(); measure(); later();
 }

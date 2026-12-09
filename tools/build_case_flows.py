@@ -101,7 +101,31 @@ DIAG_PATCH = [("board.innerHTML = '<p class=\"bh\">Итог</p>' +",
               # «Итог» на странице — одним абзацем про все четыре цифры (в шаблоне по абзацу на строку): номер строки за последней —
               # все строки сразу, ни одна не приглушена
               ('const st = !bd ? "wait" : k < S.board ? "done" : k === S.board ? "cur" : "wait";',
-               'const st = !bd ? "wait" : S.board >= brs.length ? "all" : k < S.board ? "done" : k === S.board ? "cur" : "wait";')]
+               'const st = !bd ? "wait" : S.board >= brs.length ? "all" : k < S.board ? "done" : k === S.board ? "cur" : "wait";'),
+              # общий план лентой по строкам (титул телефона и обзоры в панели; владелец 09.12: «только стрелки норм»): перенос строки
+              # шёл ровно по рамкам этапов — вниз по правой рамке, влево по щели, вниз по левой, ромб и наконечник на самой рамке.
+              # Теперь он — снаружи рамок, в своём поле (14 единиц от рамки), щель между строками шире, углы связей скруглены
+              ('rows = ph ? M.rowsB : M.rowsA, gap = 22, lh = S.h;', 'rows = ph ? M.rowsB : M.rowsA, gap = 34, lh = S.h;'),
+              ('u.push(r); u.r = x + G.CW + 26; }', 'u.push(r); u.r = x + G.CW + 36; }'),
+              ('u.l = x - 28; u.r = x + G.CW + 26; units.push(u);', 'u.l = x - 36; u.r = x + G.CW + 36; units.push(u);'),
+              ('ex = right(prev[0]) + 12, en = first.x - 14,', 'ex = right(prev[0]) + 28, en = first.x - 28,'),
+              ('    const edge = (p, j, dir) => {\n',
+               '    // общий план: углы ломаной — дугами (радиус не больше половины соседних отрезков, короткие изломы развилок остаются)\n'
+               '    const R = wr ? 18 : 0, xy = (q) => q[0].toFixed(1) + " " + q[1].toFixed(1);\n'
+               '    const path = (p) => {\n'
+               '      let d = "M" + xy(p[0]);\n'
+               '      for (let k = 1; k < p.length - 1; k++) {\n'
+               '        const a = p[k - 1], b = p[k], c = p[k + 1], l1 = Math.hypot(b[0] - a[0], b[1] - a[1]), l2 = Math.hypot(c[0] - b[0], c[1] - b[1]);\n'
+               '        const r = Math.min(R, l1 / 2, l2 / 2);\n'
+               '        if (r < 1) { d += " L" + xy(b); continue; }\n'
+               '        d += " L" + xy([b[0] - (b[0] - a[0]) / l1 * r, b[1] - (b[1] - a[1]) / l1 * r]) + " Q" + xy(b) + " " +\n'
+               '          xy([b[0] + (c[0] - b[0]) / l2 * r, b[1] + (c[1] - b[1]) / l2 * r]);\n'
+               '      }\n'
+               '      return d + (p.length > 1 ? " L" + xy(p[p.length - 1]) : "");\n'
+               '    };\n'
+               '    const edge = (p, j, dir) => {\n'),
+              ('line("M" + p.map((q) => q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" L"), head(last[0], last[1], dir), j);',
+               'line(path(p), head(last[0], last[1], dir), j);')]
 
 
 def fingerprint(obj):

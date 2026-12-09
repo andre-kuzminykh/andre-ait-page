@@ -116,12 +116,14 @@ a{color:inherit;text-decoration:none}
 .kpi:last-child .kn{color:var(--o2)}
 .kc{display:block;margin-top:.4rem;font-size:.625rem;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 /* весь процесс издалека лентой (веб-схема) — только на телефоне; на ноутбуке его показывает кадр рилса справа */
+.intro .panel{display:none}
 /* кнопка по центру, «Читать кейс» — под ней (как «Начать тест» и ссылка под ним в тесте) */
 .actions{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin-top:1.9rem}
 /* появление титула: строки поднимаются по очереди, итоги докручивает скрипт */
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .js .rise{animation:rise .9s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms + 80ms)}
 .js .kpi{animation:rise .9s var(--ease) both;animation-delay:calc(330ms + var(--i,0) * 80ms)}
+.js .intro .panel{animation:rise .9s var(--ease) both;animation-delay:640ms}
 .js .kpi .ko::after{transform:scaleX(0)}
 .kpi.go .ko::after{transform:scaleX(1);transition:transform .55s var(--ease)}
 
@@ -245,7 +247,8 @@ a{color:inherit;text-decoration:none}
   .cres,.cnone{position:fixed;left:14px;right:14px;top:calc(var(--hdt) + 2px);width:auto}
   .cres a{font-size:13px}
   .wrap{display:block;padding:0 16px}
-  /* титул не растягивается на экран, схемы на нём нет (мелкая лента выглядела плохо) — статья сразу под ним (владелец 09.12) */
+  /* титул не растягивается на экран — по содержимому, статья сразу под ним (владелец 09.12: чёрных пустот нет); схема на нём
+     есть — весь процесс общим планом под цифрами («схему всегда видать и с первого блока, как и было») */
   .intro{min-height:0;padding:calc(var(--hdt) + 28px) 0 8px}
   .kicker{margin-bottom:.7rem;font-size:11.5px}
   .h1{font-size:min(30px,calc((100vw - 32px) / 13))}
@@ -255,6 +258,9 @@ a{color:inherit;text-decoration:none}
   .ko{height:18px;font-size:11.5px;line-height:18px}
   .kn{font-size:min(26px,6.7vw)}
   .kc{margin-top:.25rem;font-size:9.5px;letter-spacing:.1em}
+  .intro .panel{display:flex;flex:none;width:100%;max-width:30rem;height:auto;margin-top:12px}
+  .intro .panel .bar{display:none}
+  .intro .panel.hz .vp{height:clamp(124px,25svh,230px)}
   .actions{gap:.4rem;margin-top:1.1rem}
   .actions .btn{padding:.82rem 1.4rem}
   .txt{max-width:40rem;margin:0 auto}
@@ -304,6 +310,8 @@ a{color:inherit;text-decoration:none}
   .lead{margin-top:.55rem;font-size:13px;line-height:1.5}
   .kpis{margin-top:.9rem;gap:7px}
   .kpi{padding:.42rem .55rem .52rem}
+  .intro .panel{margin-top:8px}
+  .intro .panel.hz .vp{height:clamp(104px,17svh,140px)}
   .actions{gap:.2rem;margin-top:.8rem}
 }
 /* самый маленький телефон (320 × 568): у длинных английских заголовков кнопка и «Читать кейс» — всё равно на первом экране */
@@ -311,6 +319,8 @@ a{color:inherit;text-decoration:none}
   .intro{padding-top:calc(var(--hdt) + 6px)}
   .kicker{margin-bottom:.3rem}
   .kpis{margin-top:.55rem}
+  .intro .panel{margin-top:6px}
+  .intro .panel.hz .vp{height:96px}
   .actions{margin-top:.5rem}
 }
 /* невысокий ноутбук (1366 × 768, 1280 × 720): титул плотнее */
@@ -323,7 +333,7 @@ a{color:inherit;text-decoration:none}
   .actions{margin-top:1.1rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .js .rise,.js .kpi{animation:none}
+  .js .rise,.js .kpi,.js .intro .panel{animation:none}
   .link svg{animation:none}
   .in-c,.txt,.pl{opacity:1;transform:none;filter:none;translate:none}
   .js .step>*,.js .offer .of-r,.js .pl:not(.on) .frame,.frame{opacity:1;transform:none;filter:none;transition:none}
