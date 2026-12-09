@@ -1,0 +1,234 @@
+/* FR-SITE288: страница кейса — скроллителлинг по шаблону andre-ai-cases (reels/scrolly/page.html, v1): титул уходит с размытием, блок
+   статьи, дошедший до линии чтения, проигрывает свой кусок схемы (ноутбук — кадр движка рилса, телефон — веб-схема лентой), в конце —
+   экран-оффер. Источник — tools/cases/scrolly/page.js; tools/build_case_pages.py копирует его в cases/scrolly/ — правьте источник. */
+{
+  const J = (id) => JSON.parse(document.getElementById(id).textContent);
+  // данные кейса: тайминг блоков статьи (D), модель веб-схемы (M) и данные ролика (CJ) — их страница вставляет в общий движок
+  const D = J("data"), M = J("model"), CJ = J("case-js");
+  const root = document.documentElement;
+  const wideQ = matchMedia("(min-width: 860px), (min-width: 560px) and (min-aspect-ratio: 5/4)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const pp = document.querySelector(".pl .panel"), dg = Diagram(pp, M, { horizontal: () => true });
+  const S0 = M.states.push({ k: "start", n: -1 }) - 1;   // контур процесса «Было» — только для перехода, не блок статьи
+  // титул: весь процесс издалека — «Стало» целиком, без строки цифр (цифры — крупно над ним)
+  const cv = Diagram(document.querySelector(".intro .panel"), M, { horizontal: () => true });
+  const fr = document.getElementById("reel"), pl = document.querySelector(".pl"), box = document.querySelector(".frame");
+  const hdr = document.getElementById("hdr"), intro = document.querySelector(".intro"), offer = document.getElementById("offer"), txt = document.getElementById("story");
+  const up = document.getElementById("up"), bar = document.querySelector(".progress"), glow = bar.querySelector("b");
+  const steps = [...document.querySelectorAll(".step")];
+  let ready = false, loading = false, line = 0, tops = [], th = [], raf = 0, idx = -2, showAt = 0, hideAt = Infinity, outH = 1, maxY = 1, oT = Infinity, finV = "";
+  let cur = D.poster, goal = D.poster, speed = 1, play = 0, lastTs = 0, sentT = null, sentM = null, cutT = 0, pidx = -2, pT = 0;
+
+  // итоги титула: число докручивается от «было» к «стало», старое зачёркивается — теми же словами, что в схеме; первая цифра — метрика
+  // кейса (модель ведёт её от 0 к 1, DiagramFmt докручивает 14% → 8%)
+  {
+    const FM = DiagramFmt(M), A0 = [M.SA.days, M.SA.h, M.SA.usd, 0], A1 = [M.SB.days, M.SB.h, M.SB.usd, M.SB.auto];
+    document.querySelectorAll(".kpi").forEach((el, k) => {
+      const n = el.querySelector(".kn"), fin = n.textContent;
+      if (calm.matches || !FM[k] || !isFinite(A0[k]) || !isFinite(A1[k])) { el.classList.add("go"); return; }
+      n.textContent = FM[k](A0[k]);
+      setTimeout(() => {
+        el.classList.add("go");
+        const s0 = performance.now();
+        const tick = (now) => {
+          const q = Math.min(1, (now - s0) / 1400), e = 1 - Math.pow(1 - q, 3);
+          n.textContent = q < 1 ? FM[k](A0[k] + (A1[k] - A0[k]) * e) : fin;
+          if (q < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, 760 + k * 150);
+    });
+  }
+
+  // язык — список у кнопки, как на главной
+  {
+    const lb = document.getElementById("lang-b"), lm = document.getElementById("lang-m");
+    const open = (o) => { lm.hidden = !o; lb.setAttribute("aria-expanded", String(o)); };
+    lb.addEventListener("click", (e) => { e.stopPropagation(); open(lm.hidden); });
+    lm.querySelector("button").addEventListener("click", () => open(false));
+    document.addEventListener("click", (e) => { if (!lm.hidden && !e.target.closest("#lang")) open(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") open(false); });
+  }
+
+  // проявление блоков статьи и финала — как экраны теста: снизу из размытия, один раз
+  const seen = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("on"); seen.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  steps.forEach((s) => seen.observe(s));
+  // финал — как следующий экран теста: проявляется, когда его треть уже на экране (статья к этому времени почти ушла);
+  // листаешь назад, и он ушёл за низ — снова скрыт, чтобы прийти тем же переходом
+  const fin = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.intersectionRatio >= 0.34) offer.classList.add("on");
+    else if (!e.isIntersecting && e.boundingClientRect.top > 0) offer.classList.remove("on");
+  }), { threshold: [0, 0.35] });
+  fin.observe(offer);
+
+  // схема проявляется снизу из размытия, когда кадр рилса готов (или если он так и не ответил)
+  function reveal() {
+    if (pl.classList.contains("on")) return;
+    pl.classList.add("boot", "on");
+    setTimeout(() => pl.classList.remove("boot"), 1100);   // дальше без перехода: приближение идёт ровно за прокруткой
+  }
+  setTimeout(reveal, 3500);
+  // кадр рилса нужен только на ноутбуке — на телефоне его не грузим. Движок один на все кейсы (cases/scrolly/reel.html): данные кейса
+  // встают на место /*CASE-DATA*/, и кадр открывается из blob — как одиночный файл шаблона
+  function loadReel() {
+    if (!wideQ.matches || fr.hasAttribute("src") || loading) return;
+    loading = true;
+    fetch(fr.dataset.src).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((t) => {
+      fr.src = URL.createObjectURL(new Blob([t.replace("/*CASE-DATA*/", () => CJ)], { type: "text/html" }));
+    }, () => { loading = false; reveal(); });
+  }
+  const absTop = (el) => el.getBoundingClientRect().top + scrollY;
+  function measure() {   // линия чтения: блок, который её пересёк, ведёт схему
+    const wide = wideQ.matches, hh = hdr.offsetHeight, ph = wide ? 0 : pl.offsetHeight;   // телефон: панель со схемой под шапкой
+    root.style.setProperty("--ph", ph + "px");
+    line = Math.round(wide ? innerHeight * 0.45 : hh + ph + (innerHeight - hh - ph) * 0.32);
+    root.style.setProperty("--line", line + "px");
+    tops = steps.map(absTop);
+    // порог блока — когда он дошёл до линии чтения; блоки, что сразу под титулом и уже выше линии,
+    // включаются по очереди с первых пикселей прокрутки: без пустого экрана под шапкой
+    const t0 = tops[0] - line, R = innerHeight * 0.5;
+    th = tops.map((t) => (t0 < 30 && t - line < R ? 30 + (t - line - t0) * (R - 30) / (R - t0) : t - line));
+    const ib = intro.getBoundingClientRect().bottom + scrollY;
+    outH = Math.max(1, ib * 0.6);   // титул растворяется за первые 60 % своей высоты
+    // телефон: панель выезжает, когда от титула осталась полоса чуть выше самой панели — она её и закрывает, а первая
+    // строка статьи уже ниже затемнения под панелью
+    showAt = wide ? 0 : Math.max(1, ib - hh - ph - 44);
+    // хвост после последнего блока: он доходит до линии чтения и схема ещё целиком на экране; дальше — финал
+    const E = steps[steps.length - 1].getBoundingClientRect().bottom + scrollY, hold = innerHeight * 0.12, thL = th[th.length - 1];
+    root.style.setProperty("--tail", Math.max(48, Math.ceil(wide ? innerHeight + thL + hold - E : thL + hold + innerHeight * 0.72 - E)) + "px");
+    oT = absTop(offer);
+    // телефон: панель уезжает, когда снизу пришла лента «Похожие кейсы» (за ней — финал)
+    hideAt = wide ? Infinity : absTop(document.querySelector(".rel") || offer) - innerHeight * 0.72;
+    maxY = Math.max(1, root.scrollHeight - innerHeight);
+  }
+  function send(t) {
+    if (!wideQ.matches) return;   // на телефоне кадр рилса не показывается
+    const m = 0;
+    t = Math.round(t * 1000) / 1000;
+    if (ready && (t !== sentT || m !== sentM)) {
+      fr.contentWindow.postMessage({ k: "t", t: t, m: m, w: box.clientWidth, h: box.clientHeight }, "*");
+      sentT = t; sentM = m;
+    }
+  }
+  // схема играет сама, в темпе ролика: от того места, где стоит, до конца куска активного блока
+  function tick(ts) {
+    const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0;
+    lastTs = ts;
+    cur = Math.min(goal, cur + dt * speed);
+    send(cur);
+    play = cur < goal ? requestAnimationFrame(tick) : 0;
+  }
+  function run(from, to, sp) {
+    cur = from; goal = to; speed = sp;
+    send(cur);
+    if (!play) { lastTs = 0; play = requestAnimationFrame(tick); }
+  }
+  function stop(t) { cancelAnimationFrame(play); play = 0; cur = goal = t; send(t); }
+  // скачок по времени ролика: кадр растворяется, схема встаёт на новое место и проявляется — без резкого наезда
+  function jump(t, fn) {
+    clearTimeout(cutT);
+    if (calm.matches || (Math.abs(t - cur) < 0.35 && !box.classList.contains("cut"))) { box.classList.remove("cut"); return fn(); }
+    cancelAnimationFrame(play); play = 0;
+    box.classList.add("cut");
+    cutT = setTimeout(() => { fn(); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove("cut"))); }, 320);
+  }
+  // телефон: состояние веб-схемы по блоку; с общего плана в шаги и обратно — растворение, а в шаги — ещё и с контура процесса,
+  // откуда камера сама плавно наезжает на первый шаг (как в кадре рилса на ноутбуке)
+  const lead = (i) => i < D.lead;
+  function phone(i) {
+    if (i === pidx) return;
+    const was = pidx;
+    pidx = i;
+    clearTimeout(pT);
+    if (calm.matches || was === -2 || lead(was) === lead(i)) { pp.classList.remove("cut"); return dg.set(i); }
+    pp.classList.add("cut");
+    pT = setTimeout(() => {
+      pp.classList.add("nt");
+      dg.set(lead(i) ? i : S0, true);
+      void pp.offsetWidth;
+      pp.classList.remove("nt", "cut");
+      if (!lead(i)) pT = setTimeout(() => dg.set(i), 450);
+    }, 300);
+  }
+  function activeIdx() {
+    let i = -1;
+    for (let k = 0; k < th.length; k++) if (scrollY >= th[k]) i = k;
+    return i;
+  }
+  function update() {
+    raf = 0;
+    const y = scrollY, wide = wideQ.matches, p = Math.min(1, Math.max(0, y / maxY));
+    bar.style.setProperty("--p", p.toFixed(4));
+    glow.style.transform = "translateX(" + (p * root.clientWidth).toFixed(1) + "px)";
+    hdr.classList.toggle("sc", y > 8);
+    // титул уходит, как экран теста: вверх, в прозрачность и размытие
+    intro.style.setProperty("--out", calm.matches ? "0" : Math.min(1, Math.max(0, y / outH)).toFixed(3));
+    // и в финал так же: пока он поднимается до 45 % экрана, последние блоки и схема уходят, а его свечение разгорается
+    const f = calm.matches ? "0" : Math.min(1, Math.max(0, (innerHeight - oT + y) / (innerHeight * 0.55))).toFixed(3);
+    if (f !== finV) { finV = f; for (const el of [txt, pl, offer]) el.style.setProperty("--fin", f); }
+    up.classList.toggle("on", wide ? y > innerHeight * 0.6 : y >= showAt);   // телефон — вместе с панелью
+    if (!wide) pl.classList.toggle("in", y >= showAt && y < hideAt);
+    // ноутбук: на титуле схема издалека — приближается, пока листаешь до первого блока статьи
+    else pl.style.setProperty("--near", calm.matches ? "1" : Math.min(1, Math.max(0, y / Math.max(1, th[0]))).toFixed(3));
+    const i = activeIdx();
+    if (!wide) { idx = -2; return phone(i); }   // телефон: состояние веб-схемы по блоку
+    pidx = -2;
+    if (i === idx) return;
+    idx = i;
+    // титул и вступление статьи — итоговый кадр, общий план; схема собирается с «Как было», с первого шага
+    if (i < 0 || D.steps[i][0] >= D.poster) return jump(D.poster, () => stop(D.poster));
+    const a = D.steps[i][0], end = Math.max(a, D.steps[i][1] - 0.4);   // до наезда на следующий шаг
+    if (calm.matches) return stop(end);
+    clearTimeout(cutT); box.classList.remove("cut");
+    if (cur >= a - 0.6 && cur <= end) run(cur, end, 1);                  // дочитали прошлый блок — схема идёт дальше
+    else if (cur < a) run(cur, end, Math.max(1, (end - cur) / 2.5));     // перескочили вперёд — догоняет быстрее
+    else {                                                              // назад или с общего плана — кусок блока с начала
+      // первый блок после вступления: с контура процесса — камера сама плавно наезжает на первый шаг
+      const from = i === D.lead && cur >= D.poster - 0.05 ? Math.min(D.s0, a) : a;
+      jump(from, () => run(from, end, 1));
+    }
+  }
+  // телефон: титул — на один экран, кнопка и «Читать кейс» видны сразу (у шаблона так на кейсе-образце, а хуки и заголовки кейсов
+  // разной длины): лента процесса под цифрами становится ниже ровно на нужное, но не ниже 72 px; не влезает и так (320 × 568) —
+  // ленты на титуле нет, процесс покажет панель под шапкой. Сдвиг считаем без transform (offsetTop): строки титула ещё
+  // поднимаются анимацией
+  const cvp = intro.querySelector(".panel"), act = intro.querySelector(".actions");
+  function fitCover() {
+    const vp = cvp.querySelector(".vp");
+    if (!vp) return;
+    vp.style.height = ""; cvp.style.display = "";
+    if (wideQ.matches) return;
+    let y = act.offsetHeight;
+    for (let el = act; el; el = el.offsetParent) y += el.offsetTop;
+    const over = y - innerHeight + 10;
+    if (over <= 0) return;
+    if (vp.offsetHeight - over >= 72) vp.style.height = vp.offsetHeight - over + "px";
+    else cvp.style.display = "none";
+  }
+  const later = () => { if (!raf) raf = requestAnimationFrame(update); };
+  const relayout = () => { loadReel(); fitCover(); dg.relayout(); cv.relayout(); measure(); sentT = null; send(cur); later(); };
+  const glide = (top) => scrollTo({ top: top, behavior: calm.matches ? "auto" : "smooth" });
+
+  addEventListener("scroll", later, { passive: true });
+  addEventListener("resize", relayout);
+  wideQ.addEventListener("change", relayout);
+  const obs = new ResizeObserver(relayout);
+  obs.observe(intro);
+  obs.observe(box);
+  obs.observe(pl);
+  addEventListener("message", (e) => {
+    if (e.source !== fr.contentWindow || !e.data || e.data.k !== "ready") return;
+    ready = true; relayout();
+    requestAnimationFrame(() => requestAnimationFrame(reveal));
+  });
+  // «Читать кейс» — к первому блоку статьи: на ноутбуке он на линии чтения, на телефоне — сразу под панелью
+  document.querySelector(".more").addEventListener("click", (e) => {
+    e.preventDefault();
+    glide(Math.ceil(wideQ.matches ? th[0] + 2 : Math.max(showAt, th[0] + 2)));
+  });
+  up.addEventListener("click", () => glide(0));
+  if (document.fonts) document.fonts.ready.then(relayout);
+  loadReel(); fitCover(); dg.relayout(); cv.set(-1); cv.relayout(); measure(); later();
+}

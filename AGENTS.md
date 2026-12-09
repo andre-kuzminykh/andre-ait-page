@@ -20,6 +20,11 @@
   английский — переводы `tools/cases/en/<подсегмент>.json` с отпечатком русского текста (устарел — перевести заново и `--stamp`), FR-SITE286.
   Страницы кейсов для поисковиков `cases/<id>/`, `cases/ru/<id>/`, оглавления, `sitemap.xml` и `robots.txt` — `python3 tools/build_case_pages.py`
   (его же вызывает `build_cases.py`), руками не правятся, FR-SITE287.
+  Кейс с пошаговыми данными схемы (`tools/cases/flow/<подсегмент>.json`, пилот — 10 сценариев `m09`) — страница-скроллителлинг
+  по шаблону andre-ai-cases `reels/scrolly` (его ветка `claude/relaxed-meitner-m15wmv`): статья слева, кадр движка рилса справа, финал
+  с оффером, FR-SITE288. Движок `cases/scrolly/reel.html` (один на все кейсы, место `/*CASE-DATA*/`), веб-схема `cases/scrolly/diagram.*`
+  и тайминг кейсов `tools/cases/flow/out/` собирает `python3 tools/build_case_flows.py` (Chromium + Node Playwright; пересобирает и
+  страницы); стили и скрипт страницы правятся в `tools/cases/scrolly/page.{css,js}`. Кейсы без данных схемы — прежняя страница.
 - `tools/contact-relay/` — ретранслятор всех форм сайта в Telegram (и почту через Resend): Cloudflare Worker, развёртывание —
   его README; адрес — `RELAY`, один и тот же в `index.html`, `partners/mail.js` и `partners/partners.js` (FR-SITE283; FormSubmit
   с 07.12 не используется). Токен бота и ключ почты — только секретами воркера в Cloudflare, в репозиторий (он открыт) — никогда.
@@ -72,7 +77,9 @@
    python3 tests/test_lectures.py
    python3 tests/test_partners.py   # сайт партнёров; проверки в Chromium — если есть Playwright
    python3 tests/test_pages.py      # лендинг ИИ-стратегии и «Обо мне» (собраны из главной)
+   python3 tests/test_cases.py      # страницы кейсов со схемой (FR-SITE288); Node и Chromium — если есть
    python3 tools/build_pages.py --check && python3 tools/build_cases.py --check && python3 tools/build_case_pages.py --check
+   python3 tools/build_case_flows.py --check   # схемы кейсов пересчитаны (без andre-ai-cases — без сравнения движка)
    python3 tools/cut_heads.py --check   # ролики экранов на месте, субтитры совпадают с расшифровкой
    ```
 5. **Вёрстку проверяй в реальном браузере** (Playwright/Chromium): десктоп

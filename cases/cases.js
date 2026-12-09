@@ -42,9 +42,11 @@
       });
       return wait;
     };
+    /* страница-скроллителлинг (FR-SITE288): кейса-блока нет — найденное списком под строкой в шапке, кейс остаётся на месте */
+    var hide = function () { res.hidden = true; none.hidden = true; if (art) art.hidden = false; };
     run = function () {
       var ws = words(inp.value);
-      if (!ws.length) { res.hidden = true; none.hidden = true; art.hidden = false; return; }
+      if (!ws.length) return hide();
       load().then(function () {
         var hits = [];
         idx.forEach(function (o, i) {
@@ -59,10 +61,15 @@
           a.href = base + h[2][0] + '/'; a.innerHTML = '<i class="fa-solid ' + h[2][1] + '" aria-hidden="true"></i><span></span>';
           a.lastChild.textContent = h[2][2]; li.appendChild(a); res.appendChild(li);
         });
-        res.hidden = !hits.length; none.hidden = !!hits.length; art.hidden = true;
+        res.hidden = !hits.length; none.hidden = !!hits.length; if (art) art.hidden = true;
       }, function () { inp.form.submit(); });
     };
     inp.addEventListener('focus', load);
+    if (!art) {
+      inp.addEventListener('focus', function () { if (inp.value) run(); });
+      document.addEventListener('click', function (ev) { if (!ev.target.closest('.cs')) { res.hidden = true; none.hidden = true; } });
+      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { inp.value = ''; hide(); inp.blur(); } });
+    }
   }
   inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(run, 90); });
   inp.form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });

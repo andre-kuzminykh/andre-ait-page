@@ -1,0 +1,289 @@
+# -*- coding: utf-8 -*-
+"""Тесты страниц кейсов со схемой — FR-SITE288 (скроллителлинг по шаблону andre-ai-cases/reels/scrolly).
+
+Запуск: `python3 tests/test_cases.py` или через pytest. Строковые проверки — без зависимостей; формат веб-схемы проверяется
+в Node (нет node — пропуск), страница целиком — в Chromium через Playwright (имя test_render_*; нет их — пропуск).
+
+Страницы собирает `python3 tools/build_case_flows.py` (схема: движок рилса в Chromium по tools/cases/flow/*.json) и
+`python3 tools/build_case_pages.py` (страницы). Общие проверки страниц кейсов (FR-SITE287) — в tests/test_site.py.
+"""
+import atexit
+import html as html_lib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(_ROOT, "tools"))
+
+try:
+    import pytest
+except ImportError:  # запуск без pytest: python3 tests/test_cases.py
+    pytest = None
+
+PILOT = ["m09-%02d" % i for i in range(1, 11)]   # пилот: 10 сценариев m09 — схема есть у них; у остальных пока прежняя страница
+CYR = re.compile("[А-Яа-яЁё]")
+
+
+class Skip(Exception):
+    pass
+
+
+def _skip(msg):
+    if pytest is not None:
+        pytest.skip(msg)
+    raise Skip(msg)
+
+
+def _read(rel):
+    with open(os.path.join(_ROOT, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+def _page(lang, cid):
+    return _read(("cases/ru/%s/index.html" if lang == "ru" else "cases/%s/index.html") % cid)
+
+
+def _index():
+    import build_case_flows as BF
+    return BF.load_index()
+
+
+def _json(page, sid):
+    m = re.search(r'<script id="%s" type="application/json">(.*?)</script>' % sid, page, re.S)
+    assert m, "нет <script id=%s>" % sid
+    return json.loads(m.group(1).replace("<\\/", "</"))
+
+
+def _text(h):
+    return html_lib.unescape(re.sub(r"<[^>]+>", "", h)).replace("\u00a0", " ")
+
+
+# ── сборка и данные ─────────────────────────────────────────────────────────
+
+def test_case_flows_build_is_fresh():
+    """FR-SITE288: схемы и движок собраны из текущих данных (отпечатки сходятся) — как build_case_pages.py --check у страниц."""
+    r = subprocess.run([sys.executable, os.path.join(_ROOT, "tools", "build_case_flows.py"), "--check"],
+                       capture_output=True, text=True, cwd=_ROOT)
+    assert r.returncode == 0, (r.stdout + r.stderr)[-1500:]
+
+
+def test_pilot_cases_have_flows():
+    """FR-SITE288: у всех десяти кейсов пилота есть пошаговые данные, они целы и пересчитаны на обоих языках."""
+    import build_case_flows as BF
+    flows = BF.load_flows()
+    assert set(PILOT) <= set(flows), sorted(set(PILOT) - set(flows))
+    ready, stale = BF.scrolly_cases()
+    assert not stale, stale[:10]
+    for cid in PILOT:
+        assert set(ready.get(cid, {})) == {"ru", "en"}, cid
+        f = flows[cid]
+        assert f["ops"] and f["tobe"] and f["end"][0] and f["end"][1], cid
+        for s in f["ops"] + f["tobe"]:
+            assert s["t"][0] and s["t"][1] and not CYR.search(s["t"][1] + s["n"][1]), (cid, s["n"])
+
+
+def test_reel_engine_is_shared_and_patched():
+    """FR-SITE288: один движок на все кейсы — место для данных, метрика кейса, рубли, камера и мост шаблона; сам не играет."""
+    t = _read("cases/scrolly/reel.html")
+    assert t.count("/*CASE-DATA*/") == 1
+    assert 'if (typeof KPI !== "undefined") { mets[0].oldV.textContent = KPI[0]' in t
+    assert 'kpi: typeof KPI !== "undefined" ? KPI : null' in t
+    assert '+ "\\u00a0₽"' in t and 'typeof LANG0 !== "undefined"' in t
+    assert "SCROLLY_CAM" in t and "window.__MODEL" in t and 'm.k !== "t"' in t
+    assert "autoplay" not in t
+
+
+def test_scrolly_assets_match_sources():
+    """FR-SITE288: page.css и page.js — копии исходников из tools/cases/scrolly (руками в cases/ не правятся)."""
+    for name in ("page.css", "page.js"):
+        assert _read("cases/scrolly/" + name) == _read("tools/cases/scrolly/" + name), name
+    css, js = _read("cases/scrolly/page.css"), _read("cases/scrolly/page.js")
+    # класс лица карточки .fa совпадает с классом Font Awesome главной — шрифт карточки сбрасывается
+    assert ".panel .fa{font-family:inherit" in css
+    assert 't.replace("/*CASE-DATA*/", () => CJ)' in js and "createObjectURL" in js
+    assert "function fitCover()" in js and "loadReel(); fitCover();" in js
+    assert "DiagramFmt" in _read("cases/scrolly/diagram.js")
+
+
+# ── страница кейса ──────────────────────────────────────────────────────────
+
+def test_scrolly_case_pages():
+    """FR-SITE288: титул (заголовок, хук, четыре цифры), статья по шагам схемы, похожие кейсы до финала, финал с оффером."""
+    import build_case_flows as BF
+    idx, flows = _index(), BF.load_flows()
+    for cid in PILOT:
+        f = flows[cid]
+        for lang in ("ru", "en"):
+            li, c, p = (0 if lang == "ru" else 1), idx[lang][cid], _page(lang, cid)
+            where = "%s/%s" % (lang, cid)
+            assert '<main class="sc">' in p, where
+            for ref in ("/cases/scrolly/diagram.css", "/cases/scrolly/page.css", "/cases/scrolly/diagram.js", "/cases/scrolly/page.js"):
+                assert ref in p, (where, ref)
+            # шапка: поиск и язык — в шапке, до заголовка
+            hdr = p[p.index('<header class="hdr"'):p.index("</header>")]
+            assert 'id="cq"' in hdr and 'id="lang"' in hdr and 'class="btn cta"' in hdr, where
+            # заголовок — две строки из данных схемы
+            h1 = re.search(r'<h1[^>]*><span class="l">(.*?)</span> <span class="l go">(.*?)</span></h1>', p)
+            t1, _, t2 = f["title"][li].partition(" / ")
+            assert h1 and _text(h1.group(1)) == t1 and _text(h1.group(2)) == t2, where
+            # четыре цифры: метрика сценария, часы людей, стоимость труда, шаги агентов
+            kp = re.findall(r'<div class="kpi" style="--i:\d"><s class="ko"[^>]*>(.*?)</s><b class="kn">(.*?)</b><span class="kc">(.*?)</span></div>', p)
+            assert len(kp) == 4, (where, kp)
+            assert (_text(kp[0][0]), _text(kp[0][1]), _text(kp[0][2])) == (c[12], c[13], f["kc"][li]), (where, kp[0])
+            assert re.search(r"\d", kp[1][1]) and re.search(r"\d", kp[2][1]) and re.search(r"\d", kp[3][1]), where
+            # статья: блоки по порядку схемы, тексты всех шагов на месте
+            main = p[p.index('<main class="sc">'):p.index("</main>")]
+            got = re.findall(r'<section class="step" data-a="([^"]+)">', main)
+            want = (["start"] + ["ops:%d" % i for i in range(len(f["ops"]))] + ["overview", "switch"]
+                    + ["tobe:%d" % j for j in range(len(f["tobe"]))] + ["human", "totals"])
+            it = iter(want)
+            assert got[0] == "start" and all(a in it for a in got), (where, got)
+            assert {"switch", "human", "totals"} <= set(got), (where, got)
+            for s in f["ops"] + f["tobe"]:
+                assert html_lib.escape(s["t"][li], quote=False) in main, (where, s["n"][li])
+            # данные страницы: шаги статьи ↔ отрезки ролика ↔ состояния веб-схемы
+            D, M, CJ = _json(p, "data"), _json(p, "model"), _json(p, "case-js")
+            assert D["lead"] == 1 and len(D["steps"]) == len(got) == len(M["states"]), where
+            assert M["states"][0] == {"k": "hero", "n": -1}, where
+            for (a0, a1), (b0, _) in zip(D["steps"][1:], D["steps"][2:]):
+                assert a0 <= a1 <= D["poster"] and a0 <= b0, (where, D["steps"])
+            assert M["kpi"] == [c[12], c[13]] and M["SA"]["days"] == 0 and M["SB"]["days"] == 1, where
+            assert M["lang"] == lang and len(M["mets"]) == 4, where
+            assert 'var LANG0 = "%s";' % lang in CJ and "var KPI = %s;" % json.dumps([c[12], c[13]], ensure_ascii=False) in CJ, where
+            # похожие кейсы — в конце до финала (владелец 08.12); финал: вывод кейса, оффер, «Обсудить», подпись
+            off = main[main.index('<section class="offer"'):]
+            assert 0 < main.index('class="rel"') < main.index('<section class="offer"'), where
+            assert "ask=%s#cases" % cid in off and 'class="by of-r"' in off and 'class="btn"' in off, where
+            punch = re.search(r'<h2 class="of-h[^>]*>(.*?)</h2>', off).group(1)
+            assert re.sub(r"\W+", "", _text(punch)) == re.sub(r"\W+", "", f["end"][li]), where
+            assert not re.search(r"\.(</em>)?</span>", punch), (where, "точка в конце строки вывода")
+            if lang == "en":   # английская страница — без кириллицы: шапка, статья, данные схемы и ролика
+                for part in (hdr, main, json.dumps(M, ensure_ascii=False), CJ):
+                    assert not CYR.search(_text(part) if part is main or part is hdr else part), (where, CYR.findall(part)[:5])
+
+
+def test_case_without_flow_keeps_old_page():
+    """FR-SITE288: пока у кейса нет пошаговых данных — прежняя страница FR-SITE287."""
+    import build_case_flows as BF
+    flows = BF.load_flows()
+    cid = next(c for c in sorted(_index()["ru"]) if c not in flows)
+    for lang in ("ru", "en"):
+        p = _page(lang, cid)
+        assert '<main class="sc">' not in p and "/cases/scrolly/" not in p and "/cases/cases.css" in p, (lang, cid)
+
+
+def test_web_diagram_formats_kpi():
+    """FR-SITE288: веб-схема на телефоне докручивает метрику кейса (14% → 11% → 8%), деньги — в рублях, язык — страницы."""
+    node = shutil.which("node")
+    if not node:
+        _skip("нет node")
+    probe = r"""
+var M = { kpi: ['14%', '8%'], lang: 'ru', unit: 'hour', of: ' из ', SB: { n: 6 } }, F = DiagramFmt(M),
+    E = DiagramFmt(Object.assign({}, M, { lang: 'en', kpi: ['3 days', '1 day'] }));
+console.log(JSON.stringify([F[0](0), F[0](0.5), F[0](1), F[2](55200), E[0](0.3), E[0](1), E[2](55200)]));
+"""
+    r = subprocess.run([node, "-e", _read("cases/scrolly/diagram.js") + probe], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-800:]
+    assert json.loads(r.stdout) == ["14%", "11%", "8%", "55\u00a0200\u00a0₽", "3 days", "1 day", "₽55,200"], r.stdout
+
+
+# ── в браузере ──────────────────────────────────────────────────────────────
+
+_B = {}
+
+
+def _env():
+    if "browser" in _B:
+        return _B
+    try:
+        import playwright.sync_api  # noqa: F401
+    except ImportError:
+        _skip("нет Playwright")
+    import partners_check as C
+    from tg_miniapp_check import serve
+    if not os.path.exists(C.CHROMIUM):
+        _skip("нет Chromium: " + C.CHROMIUM)
+    srv, base = serve(_ROOT)
+    browser = C.launch(C.playwright())
+    _B.update(C=C, browser=browser, base=base)
+
+    def close():
+        try:
+            browser.close()
+        finally:
+            srv.shutdown()
+    atexit.register(close)
+    return _B
+
+
+def _open(lang, cid, size):
+    e = _env()
+    ctx, pg = e["C"].new_page(e["browser"], size, lang=lang)
+    pg.goto(e["base"] + ("/cases/ru/%s/" if lang == "ru" else "/cases/%s/") % cid, wait_until="load")
+    pg.wait_for_timeout(600)
+    return ctx, pg
+
+
+def _clean(pg, where):
+    over = pg.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    assert over <= 0, (where, "переполнение по ширине", over)
+    assert not pg.errors and not pg.bad, (where, pg.errors[:3], pg.bad[:3])
+
+
+def test_render_scrolly_laptop():
+    """FR-SITE288: на ноутбуке кадр рилса — из общего движка через blob, с данными и метрикой кейса."""
+    idx = _index()
+    for lang, cid, size in (("ru", "m09-01", (1440, 900)), ("en", "m09-03", (1024, 768))):
+        ctx, pg = _open(lang, cid, size)
+        try:
+            pg.wait_for_function("() => { const w = document.getElementById('reel').contentWindow; return w && w.ANIM && w.__MODEL; }",
+                                 timeout=15000)
+            src, kpi = pg.evaluate("() => { const f = document.getElementById('reel'); return [f.src, f.contentWindow.__MODEL.kpi]; }")
+            c = idx[lang][cid]
+            assert src.startswith("blob:") and kpi == [c[12], c[13]], (lang, cid, src[:20], kpi)
+            pg.wait_for_selector(".pl.on", timeout=6000)
+            _clean(pg, (lang, cid, size))
+        finally:
+            ctx.close()
+
+
+def test_render_scrolly_phone():
+    """FR-SITE288: на телефоне титул — один экран (кнопка видна сразу), схема — веб-панель под шапкой со своим шрифтом карточек,
+    кадр рилса не грузится."""
+    for lang, cid, size in (("ru", "m09-06", (390, 844)), ("en", "m09-02", (320, 568))):
+        ctx, pg = _open(lang, cid, size)
+        try:
+            # шрифт Font Awesome главной не перехватывает карточки схемы (класс .fa) — подложим его правило
+            pg.add_style_tag(content=".fa{font-family:FontAwesome;font-weight:400;font-style:normal}")
+            bottom = pg.evaluate("() => document.querySelector('.intro .actions').getBoundingClientRect().bottom")
+            assert bottom <= size[1], (lang, cid, "кнопка титула ниже экрана", bottom)
+            assert pg.evaluate("() => !document.getElementById('reel').hasAttribute('src')"), (lang, cid)
+            y = pg.evaluate("() => document.querySelector('.step[data-a=\"ops:1\"]').getBoundingClientRect().top + scrollY")
+            pg.evaluate("(y) => scrollTo(0, y)", y - size[1] / 2)
+            pg.wait_for_selector(".pl.in", timeout=4000)
+            fam = pg.evaluate("() => getComputedStyle(document.querySelector('.pl .panel .nm')).fontFamily")
+            assert "JetBrains Mono" in fam, (lang, cid, fam)
+            _clean(pg, (lang, cid, size))
+        finally:
+            ctx.close()
+
+
+if __name__ == "__main__":
+    failed = skipped = 0
+    for name, fn in sorted(globals().items(), key=lambda kv: (kv[0].startswith("test_render"), kv[0])):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print("ok   %s" % name)
+            except Skip as e:
+                skipped += 1
+                print("skip %s: %s" % (name, e))
+            except Exception as e:  # AssertionError и любые сбои
+                failed += 1
+                print("FAIL %s: %s: %s" % (name, type(e).__name__, e))
+    print("\nСтраницы кейсов со схемой: %s, пропущено %d" % ("ПРОВАЛОВ %d" % failed if failed else "все тесты пройдены", skipped))
+    raise SystemExit(1 if failed else 0)
