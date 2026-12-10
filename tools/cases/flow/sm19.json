@@ -1,0 +1,3114 @@
+{
+  "sm19-01": {
+    "ru": "37a698ee06",
+    "unit": "day",
+    "title": [
+      "Как готовить сравнение полисов для клиента / за 1 день вместо 2",
+      "How to prepare a policy comparison for a client / in 1 day instead of 2"
+    ],
+    "kc": [
+      "срок сравнения",
+      "comparison time"
+    ],
+    "stages": [
+      [
+        "Анкета",
+        "Questionnaire"
+      ],
+      [
+        "Котировки",
+        "Quotes"
+      ],
+      [
+        "Сравнение",
+        "Comparison"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать данные клиента",
+          "Collect client details"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.3,
+          120
+        ],
+        "t": [
+          "Данные клиента брокер собирал по телефону и в переписке: около 120 запросов в месяц, по часу на каждый.",
+          "The broker gathered client details by phone and in chats: about 120 requests a month, an hour each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разослать запросы",
+          "Send quote requests"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Запросы страховщикам рассылал вручную — письмами и через кабинеты, по полчаса на клиента.",
+          "He sent requests to insurers by hand — by email and through their portals, half an hour per client."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Дождаться котировок",
+          "Chase the quotes"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.8,
+          36
+        ],
+        "loop": [
+          "не прислали — напомнить",
+          "no quote — chase again"
+        ],
+        "t": [
+          "Котировки приходили не сразу: брокер напоминал страховщикам и ждал почти день.",
+          "Quotes did not come at once: the broker chased the insurers and waited for almost a day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Свести условия в таблицу",
+          "Build a comparison table"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.5,
+          180
+        ],
+        "t": [
+          "Лимиты, франшизы и исключения трёх предложений сводил в таблицу вручную — по полтора часа на запрос.",
+          "He put the limits, deductibles and exclusions of three offers into a table by hand — an hour and a half per request."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Объяснить разницу",
+          "Explain the differences"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Разницу в исключениях и франшизах объяснял клиенту на словах, и на один запрос уходило 2 рабочих дня.",
+          "He explained the differences in exclusions and deductibles verbally, and one request took 2 business days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать пакет",
+          "Assemble the package"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.2,
+          60
+        ],
+        "t": [
+          "Когда клиент выбирал полис, брокер сам собирал документы для оформления у страховщика.",
+          "Once the client chose a policy, the broker put together the issuance documents for the insurer himself."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать анкету",
+          "Collect the client form"
+        ],
+        "w": [
+          "Агент анкеты клиента",
+          "Client questionnaire agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент анкеты клиента сам собирает данные в Telegram и WhatsApp и заносит анкету в amoCRM. Брокер только просматривает её.",
+          "The client questionnaire agent collects the details in Telegram and WhatsApp itself and enters the questionnaire into amoCRM. The broker only reviews it."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Выяснить реальные риски",
+          "Find out the real risks"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.1,
+          44
+        ],
+        "t": [
+          "Брокер созванивается с клиентом и выясняет реальные риски — то, чего не видно из анкеты.",
+          "The broker calls the client and finds out the real risks — what the questionnaire does not show."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Запросить котировки",
+          "Request quotes"
+        ],
+        "w": [
+          "Агент сравнения полисов",
+          "Policy comparison agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.6,
+          2
+        ],
+        "t": [
+          "Агент сравнения полисов рассылает запросы страховщикам по почте и через их кабинеты и сам напоминает тем, кто молчит.",
+          "The policy comparison agent sends requests to insurers by email and through their portals and chases those who stay silent."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сравнить три предложения",
+          "Compare three offers"
+        ],
+        "w": [
+          "Агент сравнения полисов",
+          "Policy comparison agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Тот же агент сравнивает актуальные условия, лимиты, франшизы и исключения трёх лучших предложений и готовит понятную таблицу.",
+          "The same agent compares the current terms, limits, deductibles and exclusions of the three best offers and prepares a clear table."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить и объяснить",
+          "Check and explain"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.1,
+          50
+        ],
+        "t": [
+          "Брокер проверяет, что подбор соответствует потребности, объясняет существенные исключения и согласует оформление.",
+          "The broker checks that the selection fits the need, explains material exclusions and agrees on issuance."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Собрать пакет",
+          "Assemble the package"
+        ],
+        "w": [
+          "Агент оформления и продления",
+          "Issuance and renewal agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент оформления и продления собирает пакет документов для страховщика — сравнение и пакет готовы за день.",
+          "The issuance and renewal agent assembles the document package for the insurer — the comparison and package are ready within a day."
+        ]
+      }
+    ],
+    "end": [
+      "Анкеты и сравнение — агентам. Риски клиента — брокеру.",
+      "Forms and comparison — to the agents. Client risks — to the broker."
+    ]
+  },
+  "sm19-02": {
+    "ru": "43de48e0fc",
+    "unit": "day",
+    "title": [
+      "Как продлевать / на 25% больше полисов",
+      "How to renew / 25% more policies"
+    ],
+    "kc": [
+      "продлено полисов",
+      "policies renewed"
+    ],
+    "stages": [
+      [
+        "Срок полиса",
+        "Policy expiry"
+      ],
+      [
+        "Котировки",
+        "Quotes"
+      ],
+      [
+        "Продление",
+        "Renewal"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Найти сроки в Excel",
+          "Find expiries in Excel"
+        ],
+        "w": [
+          "Менеджер",
+          "Account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Сроки окончания полисов — около 100 в месяц — вели в Excel, и менеджеры вспоминали о них за пару недель.",
+          "Expiry dates — about 100 policies a month — were kept in Excel, and the managers remembered them only a couple of weeks ahead."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выяснить изменения",
+          "Find out the changes"
+        ],
+        "w": [
+          "Менеджер",
+          "Account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          4,
+          150
+        ],
+        "t": [
+          "Изменения у клиента — новые машины, площади, убытки за год — выясняли в спешке, звонками и письмами, по полтора часа на полис.",
+          "Changes on the client’s side — new vehicles, premises, the year’s losses — were found out in a rush by calls and emails, an hour and a half per policy."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить котировки",
+          "Request quotes"
+        ],
+        "w": [
+          "Менеджер",
+          "Account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          6,
+          150
+        ],
+        "loop": [
+          "не прислали — напомнить",
+          "no quote — chase again"
+        ],
+        "t": [
+          "Котировки у страховщиков запрашивали поздно — ещё полтора часа на полис, — и они приходили в последний день.",
+          "Quotes were requested from insurers late — another hour and a half per policy — and arrived on the last day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подготовить предложение",
+          "Prepare the offer"
+        ],
+        "w": [
+          "Менеджер",
+          "Account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          100
+        ],
+        "t": [
+          "Сравнение условий для предложения продления менеджер собирал вручную — по часу на полис.",
+          "The manager put together the comparison of terms for each renewal offer by hand — an hour per policy."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обсудить условия",
+          "Discuss the terms"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          2,
+          100
+        ],
+        "t": [
+          "Условия брокер обсуждал с клиентом, когда до конца полиса оставались дни, — а конкурент уже прислал своё предложение.",
+          "The broker discussed the terms with the client when only days were left on the policy — and a competitor had already sent an offer."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить счёт",
+          "Send the invoice"
+        ],
+        "w": [
+          "Менеджер",
+          "Account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          50
+        ],
+        "t": [
+          "Счёт и новый полис менеджер отслеживал вручную. Продлевалось 64% полисов.",
+          "The manager tracked the invoice and the new policy by hand. 64% of policies were renewed."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Начать за 60 дней",
+          "Start 60 days ahead"
+        ],
+        "w": [
+          "Агент сроков полисов",
+          "Policy expiry agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Агент сроков полисов следит за датами в amoCRM и запускает продление за 60 дней до окончания полиса.",
+          "The policy expiry agent watches the dates in amoCRM and starts the renewal 60 days before the policy ends."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Уточнить изменения",
+          "Check for changes"
+        ],
+        "w": [
+          "Агент изменений у клиента",
+          "Client changes agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          4,
+          2
+        ],
+        "t": [
+          "Агент изменений у клиента пишет в Telegram, WhatsApp или на почту и спокойно собирает новые машины, площади и убытки за год.",
+          "The client changes agent writes in Telegram, WhatsApp or by email and calmly collects new vehicles, premises and the year’s losses."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Запросить три котировки",
+          "Request three quotes"
+        ],
+        "w": [
+          "Агент котировок на продление",
+          "Renewal quote agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          5,
+          1
+        ],
+        "t": [
+          "Агент котировок на продление запрашивает цены у текущего и двух других страховщиков через их кабинеты.",
+          "The renewal quote agent requests prices from the current insurer and two others through their portals."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сравнить предложения",
+          "Compare the offers"
+        ],
+        "w": [
+          "Агент котировок на продление",
+          "Renewal quote agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Тот же агент сводит три котировки в сравнение — менеджер только проверяет его.",
+          "The same agent puts the three quotes into a comparison — the manager only checks it."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Выторговать скидку",
+          "Negotiate a discount"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          2,
+          100
+        ],
+        "t": [
+          "Брокер обсуждает условия с клиентом и торгуется со страховщиком за скидку — уже за месяц до срока, а не в последний день.",
+          "The broker discusses the terms with the client and bargains with the insurer for a discount — a month before expiry, not on the last day."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Крупный клиент?",
+          "A large client?"
+        ],
+        "n": [
+          "Провести переговоры",
+          "Lead the talks"
+        ],
+        "w": [
+          "Руководитель",
+          "Head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Крупных клиентов ведёт руководитель — сам договаривается об условиях продления.",
+          "Large clients are handled by the head, who agrees the renewal terms personally."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Выставить счёт",
+          "Send the invoice"
+        ],
+        "w": [
+          "Агент сроков полисов",
+          "Policy expiry agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Агент сроков полисов напоминает о сроке, присылает счёт и проверяет, что новый полис пришёл. Продлевается 80%.",
+          "The policy expiry agent reminds about the deadline, sends the invoice and checks that the new policy has arrived. 80% now renew."
+        ]
+      }
+    ],
+    "end": [
+      "Сроки и котировки — агентам. Торг о скидке — брокеру.",
+      "Deadlines and quotes — to the agents. Discount talks — to the broker."
+    ]
+  },
+  "sm19-03": {
+    "ru": "9ee604e0f0",
+    "unit": "day",
+    "title": [
+      "Как собирать документы на ипотеку / за 3 дня вместо 10",
+      "How to collect mortgage documents / in 3 days instead of 10"
+    ],
+    "kc": [
+      "срок пакета",
+      "package time"
+    ],
+    "stages": [
+      [
+        "Квалификация",
+        "Qualification"
+      ],
+      [
+        "Решение",
+        "Decision"
+      ],
+      [
+        "Документы",
+        "Documents"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выяснить доход и взнос",
+          "Check income and deposit"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          150
+        ],
+        "t": [
+          "Брокер перезванивал каждой из 300 заявок в месяц и полчаса выяснял доход, взнос и кредитную нагрузку.",
+          "The broker called back each of the 300 monthly leads and spent half an hour on income, deposit and existing debt."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, брать ли клиента",
+          "Decide on the client"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Половина заявок не подходила ни одному банку, но выяснялось это только после разговора.",
+          "Half the leads did not suit any bank, but that only became clear after the call."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перечислить документы",
+          "List the documents"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.2,
+          36
+        ],
+        "t": [
+          "Список документов брокер диктовал или писал в WhatsApp — общий, не под случай клиента.",
+          "The broker dictated or texted the document list in WhatsApp — a generic one, not tailored to the client."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принимать файлы частями",
+          "Take files piecemeal"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          5,
+          180
+        ],
+        "t": [
+          "Около 120 пакетов в месяц клиенты присылали частями в WhatsApp, и брокер раскладывал файлы по папкам — по полтора часа на пакет.",
+          "Clients sent about 120 packages a month piecemeal in WhatsApp, and the broker sorted the files into folders — an hour and a half per package."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Запросить недостающее",
+          "Ask for what’s missing"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          4,
+          120
+        ],
+        "loop": [
+          "не хватает — снова",
+          "still missing — ask again"
+        ],
+        "t": [
+          "Без справки о доходах, с просроченной выпиской — недостающее запрашивали снова и снова, и пакет собирался до 10 дней.",
+          "No income statement, an expired bank statement — missing pieces were requested again and again, and a package took up to 10 days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Квалифицировать заявку",
+          "Qualify the lead"
+        ],
+        "w": [
+          "Агент квалификации заявок",
+          "Application qualification agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент квалификации заявок отвечает за минуты, берёт согласие по 152-ФЗ, уточняет доход, взнос, нагрузку и объект и кладёт в amoCRM карточку с оценкой.",
+          "The application qualification agent replies within minutes, takes consent under the personal data law, checks income, deposit, debt and the property, and puts a scored card into amoCRM."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Решить по карточке",
+          "Decide from the card"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.3,
+          25
+        ],
+        "t": [
+          "Брокер решает, брать ли клиента, по готовой карточке — без получасового звонка каждой заявке.",
+          "The broker decides whether to take the client from the ready card — without a half-hour call to every lead."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Сложный доход?",
+          "Complex income?"
+        ],
+        "n": [
+          "Разобрать доходы",
+          "Review the income"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 800,
+        "t": [
+          "Сложные случаи с доходами — бизнес, самозанятость, несколько источников — брокер разбирает сам.",
+          "Complex income cases — business owners, self-employment, several sources — the broker reviews personally."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обсудить стратегию",
+          "Discuss the strategy"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.3,
+          36
+        ],
+        "t": [
+          "С подходящим клиентом брокер обсуждает стратегию подачи: в какие банки и с какими документами идти.",
+          "With a suitable client the broker discusses the filing strategy: which banks to apply to and with which documents."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Дать список под случай",
+          "Send a tailored list"
+        ],
+        "w": [
+          "Агент списка документов",
+          "Document list agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "После одобрения брокера агент списка документов присылает список под случай клиента и ссылку на защищённую папку на Яндекс Диске.",
+          "Once the broker approves, the document list agent sends a list tailored to the client and a link to a secure folder on Yandex Disk."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Собрать файлы в папке",
+          "Gather files in a folder"
+        ],
+        "w": [
+          "Агент списка документов",
+          "Document list agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          1.5,
+          1
+        ],
+        "t": [
+          "Клиент загружает документы в папку, а не в чат, и агент сам раскладывает их по списку.",
+          "The client uploads documents to the folder rather than the chat, and the agent sorts them against the list itself."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить комплектность",
+          "Check completeness"
+        ],
+        "w": [
+          "Агент проверки комплектности",
+          "Completeness check agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.8,
+          2
+        ],
+        "t": [
+          "Агент проверки комплектности смотрит, всё ли на месте и свежие ли выписки, и сразу просит недостающее — пакет готов за 3 дня.",
+          "The completeness check agent checks that everything is there and no statement has expired, and asks for anything missing at once — the package is ready in 3 days."
+        ]
+      }
+    ],
+    "end": [
+      "Квалификация и документы — агентам. Решение — брокеру.",
+      "Screening and documents — to the agents. The decision — to the broker."
+    ]
+  },
+  "sm19-04": {
+    "ru": "19edf7d001",
+    "unit": "day",
+    "title": [
+      "Как получать одобрение банка / на 40% чаще",
+      "How to get bank approval / 40% more often"
+    ],
+    "kc": [
+      "одобрено заявок",
+      "approval rate"
+    ],
+    "stages": [
+      [
+        "Анализ клиента",
+        "Client analysis"
+      ],
+      [
+        "Подбор банков",
+        "Bank selection"
+      ],
+      [
+        "Заявки",
+        "Applications"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать отчётность",
+          "Review the financials"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          135
+        ],
+        "t": [
+          "Отчётность и выписки по 90 заявкам в месяц брокер разбирал сам — по полтора часа на клиента.",
+          "The broker went through the financials and statements of 90 applications a month himself — an hour and a half per client."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Смотреть историю бегло",
+          "Skim the credit history"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          45
+        ],
+        "t": [
+          "Кредитную историю смотрели бегло, если клиент её приносил. Стоп-факторы находил уже банк.",
+          "The credit history got a quick look if the client brought one. Red flags were found by the bank."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать банки по памяти",
+          "Pick banks from memory"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.5,
+          45
+        ],
+        "t": [
+          "Банки выбирали по памяти о требованиях, а требования 25 банков менялись каждый месяц.",
+          "Banks were picked from memory of their requirements, while the requirements of 25 banks changed every month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подать в 5–7 банков",
+          "Apply to 5–7 banks"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          2,
+          405
+        ],
+        "t": [
+          "Клиента подавали в 5–7 банков наугад: в каждом кабинете своя анкета, по 45 минут на заявку.",
+          "The client was submitted to 5–7 banks at random: each portal had its own form, 45 minutes per application."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разбирать отказы",
+          "Handle refusals"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          7,
+          90
+        ],
+        "loop": [
+          "отказ — подать в следующий",
+          "refused — try the next bank"
+        ],
+        "t": [
+          "Отказы приходили через неделю: обороты, кредитная история, налоговая нагрузка. Одобряли 30% заявок, брокер оставался без комиссии.",
+          "Refusals came a week later: turnover, credit history, tax burden. 30% of applications were approved, and the broker went without a commission."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать обороты",
+          "Calculate turnover"
+        ],
+        "w": [
+          "Агент разбора кредитной истории",
+          "Credit history analysis agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент разбора кредитной истории разбирает отчётность и выписки и считает обороты и долговую нагрузку. Брокер просматривает итог.",
+          "The credit history analysis agent goes through the financials and statements and calculates turnover and debt load. The broker reviews the result."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Найти стоп-факторы",
+          "Find red flags"
+        ],
+        "w": [
+          "Агент разбора кредитной истории",
+          "Credit history analysis agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "С согласия клиента агент запрашивает кредитную историю в НБКИ, смотрит Контур.Фокус и находит просрочки, суды и блокировки счетов.",
+          "With the client’s consent the agent requests the credit history from NBKI, checks Kontur.Focus and finds overdue payments, lawsuits and account freezes."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с 25 банками",
+          "Match against 25 banks"
+        ],
+        "w": [
+          "Агент требований банков",
+          "Bank requirements agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент требований банков сверяет профиль клиента с актуальными требованиями всех 25 банков-партнёров.",
+          "The bank requirements agent matches the client’s profile against the current requirements of all 25 partner banks."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Предложить 2–3 банка",
+          "Suggest 2–3 banks"
+        ],
+        "w": [
+          "Агент подбора банков",
+          "Bank selection agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент подбора банков предлагает брокеру 2–3 банка с наибольшими шансами и поясняет, почему именно они.",
+          "The bank selection agent suggests to the broker 2–3 banks with the best chances and explains why."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обсудить подачу",
+          "Agree on the pitch"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.5,
+          75
+        ],
+        "t": [
+          "Брокер выбирает банки и обсуждает с клиентом, как подать сложные моменты.",
+          "The broker chooses the banks and discusses with the client how to present the difficult points."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подать в 2–3 банка",
+          "Apply to 2–3 banks"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          170
+        ],
+        "t": [
+          "Заявки уходят только в 2–3 банка — анкет в кабинетах банков в 2,5 раза меньше.",
+          "Applications go to only 2–3 banks — 2.5 times fewer forms in the bank portals."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Договориться с банком",
+          "Negotiate with the bank"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          5,
+          60
+        ],
+        "t": [
+          "С кредитными менеджерами переговоры ведёт брокер. Одобряют 42% заявок.",
+          "The broker negotiates with the banks’ credit managers. 42% of applications are approved."
+        ]
+      }
+    ],
+    "end": [
+      "Подбор банков — агентам. Переговоры с банком — брокеру.",
+      "Bank matching — to the agents. Bank talks — to the broker."
+    ]
+  },
+  "sm19-05": {
+    "ru": "d6b213a25a",
+    "unit": "day",
+    "title": [
+      "Как в 2 раза реже терять / одобренную ипотеку до сделки",
+      "How to lose approved mortgages / before closing 2x less often"
+    ],
+    "kc": [
+      "сгорело одобрений",
+      "expired approvals"
+    ],
+    "stages": [
+      [
+        "Рассмотрение",
+        "Bank review"
+      ],
+      [
+        "Одобрение",
+        "Approval"
+      ],
+      [
+        "До сделки",
+        "Pre-closing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверять статусы вручную",
+          "Check statuses by hand"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          176
+        ],
+        "t": [
+          "Около 200 заявок брокеры отслеживали в кабинетах семи банков и в Excel — по часу в день у каждого из восьми.",
+          "The brokers tracked about 200 applications in seven bank portals and Excel — an hour a day for each of the eight."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Отвечать на звонки",
+          "Answer client calls"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          67
+        ],
+        "t": [
+          "Клиенты звонили узнать, что с заявкой. Брокер отвечал между делами, а что банк затягивает рассмотрение, замечал поздно.",
+          "Clients called to ask about their application. The broker answered between other tasks and noticed late when a bank was dragging its feet."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объяснить, что дальше",
+          "Explain what’s next"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          50
+        ],
+        "t": [
+          "После одобрения клиент не знал, что делать дальше, пока брокер не находил время объяснить.",
+          "After approval the client did not know what to do next until the broker found time to explain."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заказать оценку",
+          "Order the appraisal"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          5,
+          150
+        ],
+        "t": [
+          "Оценку и страховку заказывали в последний момент, и брокер по полтора часа на сделку согласовывал оценщика, страховщика и документы по объекту.",
+          "Appraisal and insurance were ordered at the last moment, and the broker spent an hour and a half per deal coordinating the appraiser, the insurer and the property papers."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать дату сделки",
+          "Set the closing date"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          3,
+          100
+        ],
+        "t": [
+          "Дату сделки брокер согласовывал с банком, продавцом и нотариусом.",
+          "The broker agreed the closing date with the bank, the seller and the notary."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Следить за одобрением",
+          "Watch approval expiry"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "За сроком одобрения следили по Excel, и треть одобрений сгорала или уходила к другому брокеру.",
+          "Approval expiry was tracked in Excel, and a third of approvals expired or went to another broker."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверять статусы",
+          "Check statuses"
+        ],
+        "w": [
+          "Агент статусов заявок",
+          "Application status agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент статусов заявок каждые полчаса сверяет статусы во всех кабинетах банков и обновляет amoCRM.",
+          "The application status agent checks statuses in all bank portals every half hour and updates amoCRM."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Писать клиенту статус",
+          "Text the client a status"
+        ],
+        "w": [
+          "Агент статусов заявок",
+          "Application status agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Тот же агент пишет клиенту в Telegram понятный статус и следующий шаг — звонков «что там с заявкой» почти нет.",
+          "The same agent texts the client a clear status and next step in Telegram — calls asking about the application have almost stopped."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Договориться с банком",
+          "Push the bank"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          2,
+          30
+        ],
+        "t": [
+          "Если банк держит заявку дольше нормы, агент сроков банков предупреждает брокера, и тот договаривается с банком о сроках.",
+          "If a bank holds an application longer than usual, the bank deadline agent warns the broker, who then agrees the timing with the bank."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Дать чек-лист до сделки",
+          "Send the checklist"
+        ],
+        "w": [
+          "Агент чек-листа до сделки",
+          "Pre-closing checklist agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Сразу после одобрения агент чек-листа до сделки присылает клиенту, что делать дальше: объект, оценка, страховка, дата у нотариуса.",
+          "Right after approval the pre-closing checklist agent sends the client what to do next: property, appraisal, insurance, notary date."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Вести оценку и страховку",
+          "Track the appraisal"
+        ],
+        "w": [
+          "Агент чек-листа до сделки",
+          "Pre-closing checklist agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          2,
+          2
+        ],
+        "t": [
+          "Агент ведёт чек-лист: напоминает заказать оценку и страховку заранее и отмечает, что готово.",
+          "The agent keeps the checklist: it reminds the client to order the appraisal and insurance early and marks what is done."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать дату сделки",
+          "Set the closing date"
+        ],
+        "w": [
+          "Брокер",
+          "Broker"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          2,
+          90
+        ],
+        "t": [
+          "Брокер договаривается с банком и продавцом о дате, решает проблемы с объектом и сопровождает клиента на сделке.",
+          "The broker agrees the date with the bank and the seller, solves property problems and accompanies the client at closing."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Напомнить о сроке",
+          "Remind of the expiry"
+        ],
+        "w": [
+          "Агент сроков банков",
+          "Bank deadline agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент сроков банков напоминает брокеру и клиенту, сколько дней осталось у одобрения. Сгорает 15% одобрений вместо 30%.",
+          "The bank deadline agent reminds the broker and the client how many days the approval has left. 15% of approvals expire instead of 30%."
+        ]
+      }
+    ],
+    "end": [
+      "Статусы и чек-лист — агентам. Банк и продавец — брокеру.",
+      "Statuses and checklist — to the agents. Bank and seller — to the broker."
+    ]
+  },
+  "sm19-06": {
+    "ru": "f669bd0bfa",
+    "unit": "hour",
+    "title": [
+      "Как в 2 раза реже продавать / невыкупленный залог в убыток",
+      "How to sell unredeemed collateral / at a loss 2x less often"
+    ],
+    "kc": [
+      "продано в убыток",
+      "sold at a loss"
+    ],
+    "stages": [
+      [
+        "Приём вещи",
+        "Item intake"
+      ],
+      [
+        "Цена на рынке",
+        "Market price"
+      ],
+      [
+        "Сумма займа",
+        "Loan amount"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Осмотреть вещь",
+          "Inspect the item"
+        ],
+        "w": [
+          "Товаровед",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          0.1,
+          167
+        ],
+        "t": [
+          "Товаровед осматривал каждую вещь: около 2 000 залогов в месяц на шести точках, по пять минут на осмотр.",
+          "The appraiser inspected every item: about 2,000 pledges a month across six outlets, five minutes per inspection."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Определить модель",
+          "Identify the model"
+        ],
+        "w": [
+          "Товаровед",
+          "Appraiser"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.05,
+          100
+        ],
+        "t": [
+          "Модель и комплектацию смартфона или перфоратора определял сам — по наклейкам и по памяти.",
+          "He identified the model and kit of a smartphone or hammer drill himself — from the labels and from memory."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Глянуть пару объявлений",
+          "Check a few listings"
+        ],
+        "w": [
+          "Товаровед",
+          "Appraiser"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          167
+        ],
+        "t": [
+          "Цену прикидывал по памяти и паре объявлений на Авито: ходовую технику недооценивал, и клиент уходил к соседям.",
+          "He estimated the price from memory and a couple of Avito listings: popular items were undervalued, and the client went to a competitor."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Назвать сумму займа",
+          "Set the loan amount"
+        ],
+        "w": [
+          "Товаровед",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          0.05,
+          67
+        ],
+        "t": [
+          "Неликвид переоценивал: при невыкупе вещь месяцами лежала на витрине, и 14% таких залогов продавали дешевле выданного займа.",
+          "Slow sellers were overvalued: when not redeemed, the item sat on the shelf for months, and 14% of such pledges sold for less than the loan."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Осмотреть вещь",
+          "Inspect the item"
+        ],
+        "w": [
+          "Товаровед",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.1,
+          167
+        ],
+        "t": [
+          "Товаровед по-прежнему осматривает вещь и проверяет подлинность, а затем фотографирует её для агента.",
+          "The appraiser still inspects the item and checks it is genuine, then photographs it for the agent."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Распознать по фото",
+          "Recognise from a photo"
+        ],
+        "w": [
+          "Агент распознавания вещи",
+          "Item recognition agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "Агент распознавания вещи по фото и модели определяет вещь и комплектацию за секунды.",
+          "The item recognition agent identifies the item and its kit from the photo and model in seconds."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Проверить IMEI",
+          "Check the IMEI"
+        ],
+        "w": [
+          "Агент проверки IMEI",
+          "IMEI check agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент проверки IMEI смотрит, не заблокирован ли телефон и снята ли привязка к учётной записи.",
+          "At the same time the IMEI check agent checks whether the phone is blocked and whether it has been unlinked from its account."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Найти цены и спрос",
+          "Find prices and demand"
+        ],
+        "w": [
+          "Агент рыночной цены",
+          "Market price agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент рыночной цены находит похожие объявления на Авито и цены в магазинах и учитывает износ, спрос и срок продажи на витрине сети.",
+          "The market price agent finds similar Avito listings and store prices and allows for wear, demand and how long such items take to sell in the chain."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить сумму займа",
+          "Suggest a loan amount"
+        ],
+        "w": [
+          "Агент рыночной цены",
+          "Market price agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Тот же агент предлагает товароведу сумму займа с запасом на продажу, если вещь не выкупят.",
+          "The same agent suggests a loan amount to the appraiser, with a margin for selling the item if it is not redeemed."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить сумму займа",
+          "Decide the loan amount"
+        ],
+        "w": [
+          "Товаровед",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.03,
+          40
+        ],
+        "t": [
+          "Сумму займа решает товаровед, видя подсказку агента в учётной системе. В убыток продаётся 7% невыкупленных залогов.",
+          "The appraiser decides the loan amount with the agent’s suggestion in the pawnshop’s system. 7% of unredeemed pledges now sell at a loss."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Спорная вещь?",
+          "A disputed item?"
+        ],
+        "n": [
+          "Согласовать с управляющим",
+          "Agree with the manager"
+        ],
+        "w": [
+          "Управляющий",
+          "Branch manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "t": [
+          "Спорные вещи товаровед согласует с управляющим.",
+          "The appraiser agrees disputed items with the branch manager."
+        ]
+      }
+    ],
+    "end": [
+      "Цена и проверка IMEI — агентам. Сумма займа — товароведу.",
+      "Pricing and IMEI checks — to the agents. Loan amount — to the appraiser."
+    ]
+  },
+  "sm19-07": {
+    "ru": "5bd28432c3",
+    "unit": "day",
+    "title": [
+      "Как продавать невыкупленные вещи / за 18 дней вместо 45",
+      "How to sell unredeemed items / in 18 days instead of 45"
+    ],
+    "kc": [
+      "срок продажи",
+      "time to sell"
+    ],
+    "stages": [
+      [
+        "Объявление",
+        "Listing"
+      ],
+      [
+        "Цена",
+        "Pricing"
+      ],
+      [
+        "Продажа",
+        "Sale"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сфотографировать вещь",
+          "Photograph the item"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          2,
+          50
+        ],
+        "t": [
+          "Около 300 невыкупленных вещей в месяц шли на витрину. Продавец фотографировал их между покупателями, и фото выходили тёмными.",
+          "About 300 unredeemed items a month went on the shelf. The salesperson photographed them between customers, and the photos came out dark."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Выставить на Авито",
+          "List on Avito"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          10,
+          75
+        ],
+        "t": [
+          "Объявления на Авито делали, когда было время: описание в две строки, по 15 минут на вещь.",
+          "Avito listings were made when there was time: a two-line description, 15 minutes per item."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Уценить, если вспомнят",
+          "Mark down, if remembered"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          30,
+          10
+        ],
+        "t": [
+          "Цена месяцами не менялась: уценивали от случая к случаю, если вещь попадалась на глаза.",
+          "Prices stayed the same for months: items were marked down now and then, when someone happened to notice them."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отвечать в чате",
+          "Answer the chat"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          2,
+          50
+        ],
+        "t": [
+          "Вопросы покупателей в чате Авито оставались без ответа по дню и больше, и покупатель уходил.",
+          "Buyers’ questions in the Avito chat went unanswered for a day or more, and the buyer moved on."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Показать и продать",
+          "Show and sell"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          1,
+          100
+        ],
+        "t": [
+          "Показ и продажу продавец вёл сам, по 20 минут на вещь. В среднем вещь продавалась за 45 дней, и деньги стояли в витрине.",
+          "The salesperson handled the viewing and sale, 20 minutes per item. An item took 45 days to sell on average, with the cash tied up on the shelf."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сфотографировать вещь",
+          "Photograph the item"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          1,
+          50
+        ],
+        "t": [
+          "Продавец фотографирует вещь, как и раньше, — дальше работает агент.",
+          "The salesperson photographs the item as before — the agent takes it from there."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Описать и выставить",
+          "Describe and list"
+        ],
+        "w": [
+          "Агент объявлений",
+          "Listing agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент объявлений по фото и данным оценки из учётной системы пишет описание и выставляет вещь на Авито и сайт.",
+          "The listing agent writes a description from the photos and appraisal data in the pawnshop’s system and lists the item on Avito and the website."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить правила уценки",
+          "Approve markdown rules"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.1,
+          4
+        ],
+        "t": [
+          "Правила цен и уценки утверждает управляющий: на сколько и через сколько дней снижать цену.",
+          "The manager approves the pricing and markdown rules: by how much and after how many days to cut the price."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Снижать цену по правилам",
+          "Mark down by the rules"
+        ],
+        "w": [
+          "Агент уценки",
+          "Markdown agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          15.5,
+          1
+        ],
+        "t": [
+          "Агент уценки следит за просмотрами и снижает цену по правилам, если вещь не продаётся.",
+          "The markdown agent watches the views and lowers the price by the rules if the item is not selling."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Ответить и отложить",
+          "Reply and reserve"
+        ],
+        "w": [
+          "Агент ответов покупателям",
+          "Buyer reply agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "Агент ответов покупателям сразу отвечает в чате о состоянии и комплектации, резервирует вещь и зовёт в ближайшую точку.",
+          "The buyer reply agent answers chat questions about condition and kit at once, reserves the item and invites the buyer to the nearest outlet."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Показать и продать",
+          "Show and sell"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          1,
+          100
+        ],
+        "t": [
+          "Продавец показывает вещь и проводит продажу. Невыкупленная вещь продаётся за 18 дней вместо 45.",
+          "The salesperson shows the item and completes the sale. An unredeemed item now sells in 18 days instead of 45."
+        ]
+      }
+    ],
+    "end": [
+      "Объявления и уценка — агентам. Показ и продажа — продавцу.",
+      "Listings and markdowns — to the agents. Viewing and sale — to the salesperson."
+    ]
+  },
+  "sm19-08": {
+    "ru": "83d91dc117",
+    "unit": "day",
+    "title": [
+      "Как на 40% сократить / просрочку по займам в ломбарде",
+      "How to cut pawnshop loan delinquency / by 40%"
+    ],
+    "kc": [
+      "просрочка",
+      "missed deadlines"
+    ],
+    "stages": [
+      [
+        "Срок займа",
+        "Loan due date"
+      ],
+      [
+        "Выкуп или продление",
+        "Redeem or extend"
+      ],
+      [
+        "Льготный период",
+        "Grace period"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выписать сроки на день",
+          "List the day’s due dates"
+        ],
+        "w": [
+          "Сотрудник точки",
+          "Outlet clerk"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.5,
+          58
+        ],
+        "t": [
+          "Сроки по 7 000 действующих займов сотрудники девяти точек каждый день выписывали из учётной системы.",
+          "Every day staff at the nine outlets pulled due dates for 7,000 active loans from the pawnshop system."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обзвонить по сроку",
+          "Call about the due date"
+        ],
+        "w": [
+          "Сотрудник точки",
+          "Outlet clerk"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          2,
+          330
+        ],
+        "t": [
+          "Клиентов обзванивали, когда было время между посетителями: около 5 000 сроков в месяц, по четыре минуты на звонок.",
+          "Clients were called whenever there was a gap between customers: about 5,000 due dates a month, four minutes per call."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перезвонить недозвонившимся",
+          "Call back the unreached"
+        ],
+        "w": [
+          "Сотрудник точки",
+          "Outlet clerk"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          2,
+          125
+        ],
+        "loop": [
+          "не взяли трубку — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Половина не брала трубку — набирали снова, и о сроке клиент часто так и не узнавал.",
+          "Half did not pick up — staff called again, and often the client never heard about the deadline."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Принять проценты в кассе",
+          "Take payment at the till"
+        ],
+        "w": [
+          "Сотрудник точки",
+          "Outlet clerk"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          167
+        ],
+        "t": [
+          "Продлить заём можно было только в кассе: около 2 000 продлений в месяц, по пять минут на каждое.",
+          "A loan could only be extended at the till: about 2,000 extensions a month, five minutes each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Звонить в льготный месяц",
+          "Call in the grace month"
+        ],
+        "w": [
+          "Сотрудник точки",
+          "Outlet clerk"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          15,
+          125
+        ],
+        "t": [
+          "В льготный месяц звонили ещё раз, но клиент часто вспоминал о вещи, когда срок уже прошёл. Срок пропускали 30% займов.",
+          "In the grace month staff called again, but clients often remembered the item only after the deadline. 30% of loans missed it."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о реализации",
+          "Decide on the sale"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          2,
+          50
+        ],
+        "t": [
+          "По каждому просроченному займу управляющий решал, отправлять ли вещь на реализацию, — ломбард терял и клиента, и проценты.",
+          "For each overdue loan the manager decided whether to put the item up for sale — and the pawnshop lost both the client and the interest."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Следить за сроками",
+          "Track due dates"
+        ],
+        "w": [
+          "Агент сроков займов",
+          "Loan deadline agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Агент сроков займов сам берёт сроки по залоговым билетам из учётной системы ломбарда.",
+          "The loan deadline agent takes due dates from the pawn tickets in the pawnshop’s system on its own."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить за 3 дня",
+          "Remind 3 days ahead"
+        ],
+        "w": [
+          "Агент напоминаний о выкупе",
+          "Redemption reminder agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          3,
+          2
+        ],
+        "t": [
+          "За 3 дня до срока и в день срока агент напоминаний о выкупе пишет в WhatsApp, Telegram или СМС: сумма выкупа, проценты и ссылка на оплату.",
+          "3 days before and on the due date the redemption reminder agent writes in WhatsApp, Telegram or by SMS: redemption amount, interest and a payment link."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Продлить онлайн",
+          "Extend online"
+        ],
+        "w": [
+          "Агент онлайн-продления",
+          "Online extension agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент онлайн-продления отвечает на вопросы о продлении и частичном погашении, а проценты клиент платит по ссылке ЮKassa.",
+          "The online extension agent answers questions about extension and partial repayment, and the client pays the interest via a YooKassa link."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать спорные случаи",
+          "Handle disputed cases"
+        ],
+        "w": [
+          "Сотрудник точки",
+          "Outlet clerk"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Сотрудники точек звонят только в спорных случаях — когда клиент не согласен с суммой или просит особых условий.",
+          "Outlet staff call only in disputed cases — when the client disagrees with the amount or asks for special terms."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Предупредить о продаже",
+          "Warn about the sale"
+        ],
+        "w": [
+          "Агент напоминаний о выкупе",
+          "Redemption reminder agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "В льготный месяц агент напоминает ещё раз и предупреждает, когда вещь уйдёт на реализацию.",
+          "In the grace month the agent reminds the client again and warns when the item will go up for sale."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Просит отсрочку?",
+          "Asks for a deferral?"
+        ],
+        "n": [
+          "Решить об отсрочке",
+          "Decide on a deferral"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "t": [
+          "Отсрочки и индивидуальные условия агент не обещает: решает управляющий.",
+          "The agent does not promise deferrals or special terms: the manager decides."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить о реализации",
+          "Decide on the sale"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          2,
+          30
+        ],
+        "t": [
+          "О реализации залога решает управляющий. Срок пропускают 18% займов вместо 30%.",
+          "The manager decides on selling the collateral. 18% of loans now miss the deadline instead of 30%."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и продление — агентам. Отсрочки — управляющему.",
+      "Reminders and extensions — to the agents. Deferrals — to the manager."
+    ]
+  },
+  "sm19-09": {
+    "ru": "f6ebbf8a49",
+    "unit": "day",
+    "title": [
+      "Как в 2,5 раза сократить комиссию, / которую недоплачивают партнёры",
+      "How to cut commission underpaid by partners / 2.5x"
+    ],
+    "kc": [
+      "недоплата за квартал",
+      "underpaid a quarter"
+    ],
+    "stages": [
+      [
+        "Акты-отчёты",
+        "Statements"
+      ],
+      [
+        "Сверка",
+        "Reconciliation"
+      ],
+      [
+        "Претензии",
+        "Claims"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать акты партнёров",
+          "Collect the statements"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          8
+        ],
+        "t": [
+          "Раз в квартал бухгалтер собирал акты-отчёты 30 страховщиков и банков из почты и кабинетов партнёров.",
+          "Once a quarter the accountant collected statements from 30 insurers and banks from email and partner portals."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить строки в Excel",
+          "Match lines in Excel"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          10,
+          20
+        ],
+        "t": [
+          "Строки актов сверял с выгрузкой из CRM в Excel — около 900 договоров за квартал, и договоры терялись в отчётах.",
+          "He matched statement lines against a CRM export in Excel — about 900 contracts a quarter, and contracts got lost in the statements."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить часть ставок",
+          "Spot-check the rates"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          10
+        ],
+        "t": [
+          "Ставки и удержания при расторжении проверял выборочно: сверить всё не успевал.",
+          "Rates and clawbacks on cancelled contracts were spot-checked: there was no time to check everything."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать партнёру",
+          "Write to the partner"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          5
+        ],
+        "t": [
+          "По найденным расхождениям бухгалтер писал партнёру письмо с перечнем договоров.",
+          "For the discrepancies he found, the accountant wrote to the partner with a list of contracts."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить спорные суммы",
+          "Settle disputed sums"
+        ],
+        "w": [
+          "Руководитель",
+          "Head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          10,
+          4
+        ],
+        "t": [
+          "Спорные суммы руководитель обсуждал с партнёрами сам.",
+          "The head discussed disputed sums with the partners personally."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить доплату",
+          "Check the top-up"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          30,
+          3
+        ],
+        "t": [
+          "За доплатой следили от случая к случаю, и до 400 тысяч рублей комиссии в квартал оставалось у партнёров.",
+          "Top-ups were followed up now and then, and up to ₽400k of commission a quarter stayed with the partners."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать акты-отчёты",
+          "Pull the statements"
+        ],
+        "w": [
+          "Агент сбора актов-отчётов",
+          "Commission statement collection agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          0.5
+        ],
+        "t": [
+          "Каждый месяц агент сбора актов-отчётов забирает акты из почты, кабинетов партнёров и Контур.Диадока и распознаёт строки.",
+          "Every month the commission statement collection agent pulls statements from email, partner portals and Kontur.Diadoc and reads the lines."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с договорами CRM",
+          "Match to CRM contracts"
+        ],
+        "w": [
+          "Агент сверки комиссий",
+          "Commission reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент сверки комиссий проверяет каждую строку по amoCRM: есть ли договор и не потерялся ли он в отчёте.",
+          "The commission reconciliation agent checks every line against amoCRM: whether the contract exists and whether the statement left it out."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить ставки",
+          "Check the rates"
+        ],
+        "w": [
+          "Агент сверки комиссий",
+          "Commission reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Тот же агент сверяет ставку с договорной и проверяет удержания при расторжении — двойное удержание теперь не пропустить.",
+          "The same agent checks each rate against the contract and the clawbacks on cancellations — a double clawback no longer slips through."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить расхождения",
+          "Review discrepancies"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          2,
+          12
+        ],
+        "t": [
+          "Бухгалтер проверяет найденные расхождения по 1С:Бухгалтерии и подписывает акты.",
+          "The accountant reviews the discrepancies found against 1C:Accounting and signs the statements."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Написать партнёру",
+          "Write to the partner"
+        ],
+        "w": [
+          "Агент претензий партнёрам",
+          "Partner claim agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент претензий партнёрам готовит письмо с перечнем договоров и суммами по каждому расхождению.",
+          "The partner claim agent drafts a letter listing the contracts and amounts for each discrepancy."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить спорные суммы",
+          "Settle disputed sums"
+        ],
+        "w": [
+          "Руководитель",
+          "Head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          7,
+          4
+        ],
+        "t": [
+          "Спорные суммы руководитель решает с партнёрами — теперь с полным перечнем на руках.",
+          "The head settles disputed sums with partners — now with the full list in hand."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Следить за доплатой",
+          "Track the top-up"
+        ],
+        "w": [
+          "Агент претензий партнёрам",
+          "Partner claim agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          30,
+          0.5
+        ],
+        "loop": [
+          "не доплатили — напомнить",
+          "not paid — remind again"
+        ],
+        "t": [
+          "Агент следит за доплатой и напоминает партнёру. Недополученной комиссии — 160 тысяч рублей за квартал вместо 400.",
+          "The agent tracks the top-up and reminds the partner. Unpaid commission is down to ₽160k a quarter from ₽400k."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и претензии — агентам. Спорные суммы — руководителю.",
+      "Checks and claims — to the agents. Disputed sums — to the head."
+    ]
+  },
+  "sm19-10": {
+    "ru": "fd34af9713",
+    "unit": "day",
+    "title": [
+      "Как на 55% сократить возвраты / отчётов об оценке машин из банков",
+      "How to cut bank returns of car appraisal reports / by 55%"
+    ],
+    "kc": [
+      "возвраты отчётов",
+      "reports returned"
+    ],
+    "stages": [
+      [
+        "Документы и осмотр",
+        "Docs & inspection"
+      ],
+      [
+        "Расчёт",
+        "Valuation"
+      ],
+      [
+        "Отчёт",
+        "Report"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать документы",
+          "Sort the documents"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.2,
+          117
+        ],
+        "t": [
+          "Около 350 отчётов в месяц. Документы по машине оценщик разбирал и переписывал вручную — по 20 минут на заявку.",
+          "About 350 reports a month. The appraiser went through each car’s documents and retyped them by hand — 20 minutes per order."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Осмотреть с фото",
+          "Inspect and photograph"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.5,
+          350
+        ],
+        "t": [
+          "Осмотр машины с фотографиями занимал около часа.",
+          "An inspection of the car with photos took about an hour."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать аналоги",
+          "Pick comparables by hand"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.4,
+          350
+        ],
+        "t": [
+          "Аналоги на Авито и Авто.ру оценщик подбирал вручную и делал скриншоты — ещё час на отчёт.",
+          "The appraiser picked comparables on Avito and Auto.ru by hand and took screenshots — another hour per report."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Скорректировать в Excel",
+          "Adjust prices in Excel"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.3,
+          175
+        ],
+        "t": [
+          "Цены аналогов корректировал на пробег и комплектацию в Excel — полчаса на отчёт.",
+          "He adjusted the comparables’ prices for mileage and trim in Excel — half an hour per report."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перенести в шаблон",
+          "Copy into the template"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.6,
+          350
+        ],
+        "t": [
+          "Всё переносил в шаблон Word ещё за час, и отчёт был готов через 2 дня.",
+          "Copying everything into a Word template took another hour, and the report was ready in 2 days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Доработать по замечаниям",
+          "Fix the bank’s remarks"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          3,
+          105
+        ],
+        "loop": [
+          "банк вернул — доработать",
+          "returned — rework"
+        ],
+        "t": [
+          "Банк возвращал на доработку каждый пятый отчёт за мелкие несоответствия — около 70 отчётов в месяц.",
+          "The bank sent every fifth report back for rework over minor mismatches — about 70 reports a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проверить ПТС и VIN",
+          "Check papers and VIN"
+        ],
+        "w": [
+          "Агент документов и VIN",
+          "Documents and VIN agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент документов и VIN разбирает документы заявки и проверяет VIN по базам ГИБДД и истории машины.",
+          "The documents and VIN agent sorts the order’s documents and checks the VIN against traffic police records and the car’s history."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Осмотреть машину",
+          "Inspect the car"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.5,
+          350
+        ],
+        "t": [
+          "Машину по-прежнему осматривает оценщик, а фото осмотра сразу уходят агенту.",
+          "The appraiser still inspects the car, and the inspection photos go straight to the agent."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать аналоги",
+          "Select comparables"
+        ],
+        "w": [
+          "Агент подбора аналогов",
+          "Comparable selection agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент подбора аналогов находит аналоги на Авито и Авто.ру и сам делает скриншоты.",
+          "The comparable selection agent finds comparables on Avito and Auto.ru and takes the screenshots itself."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать корректировки",
+          "Calculate adjustments"
+        ],
+        "w": [
+          "Агент подбора аналогов",
+          "Comparable selection agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Тот же агент считает корректировки на пробег и комплектацию.",
+          "The same agent calculates the adjustments for mileage and trim."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Собрать черновик отчёта",
+          "Draft the report"
+        ],
+        "w": [
+          "Агент черновика отчёта",
+          "Draft report agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент черновика отчёта готовит черновик в Word по стандартам оценки и требованиям конкретного банка.",
+          "The draft report agent prepares a Word draft to valuation standards and the specific bank’s requirements."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить и подписать",
+          "Check and sign"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.3,
+          263
+        ],
+        "t": [
+          "Оценщик проверяет расчёт и выводы, подписывает отчёт и отвечает за стоимость — около 45 минут на отчёт.",
+          "The appraiser checks the calculation and conclusions, signs the report and is responsible for the value — about 45 minutes per report."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Доработать по замечаниям",
+          "Fix the bank’s remarks"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          2,
+          47
+        ],
+        "t": [
+          "На доработку банк возвращает 9% отчётов вместо 20% — около 30 в месяц.",
+          "The bank now returns 9% of reports for rework instead of 20% — about 30 a month."
+        ]
+      }
+    ],
+    "end": [
+      "Аналоги и черновик — агентам. Стоимость — оценщику.",
+      "Comparables and draft — to the agents. The value — to the appraiser."
+    ]
+  }
+}

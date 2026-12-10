@@ -1,0 +1,3022 @@
+{
+  "md03-01": {
+    "ru": "6b4201adbb",
+    "unit": "hour",
+    "title": [
+      "Как поднять конверсию заявок на путёвки / с 22% до 29%",
+      "How to raise voucher inquiry conversion / from 22% to 29%"
+    ],
+    "kc": [
+      "конверсия в бронь",
+      "booking conversion"
+    ],
+    "stages": [
+      [
+        "Заявка",
+        "Inquiry"
+      ],
+      [
+        "Подбор и расчёт",
+        "Program and price"
+      ],
+      [
+        "Бронь",
+        "Booking"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ответить на заявку",
+          "Reply to the inquiry"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Booking manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          14,
+          175
+        ],
+        "t": [
+          "Менеджеры отдела бронирования отвечали на 70 заявок в день по очереди, а вечерние и выходные заявки ждали до понедельника.",
+          "Booking managers answered 70 inquiries a day in turn, while evening and weekend inquiries waited until Monday."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать программу",
+          "Pick a program"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Booking manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          3,
+          150
+        ],
+        "t": [
+          "Программу лечения под показания гостя менеджер подбирал по памяти — около 900 подборов в месяц.",
+          "The manager picked a treatment program for the guest’s conditions from memory — about 900 selections a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Рассчитать путёвку",
+          "Price the voucher"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Booking manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          2,
+          450
+        ],
+        "loop": [
+          "другие даты — пересчёт",
+          "new dates — reprice"
+        ],
+        "t": [
+          "На расчёт путёвки с процедурами уходило до часа, а если гость менял даты, считали заново. Не дождавшись, гость бронировал соседний санаторий.",
+          "Pricing a voucher with procedures took up to an hour, and if the guest changed dates it started over. Tired of waiting, the guest booked the sanatorium next door."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать скидку",
+          "Approve a discount"
+        ],
+        "w": [
+          "Руководитель продаж",
+          "Sales head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          4,
+          10
+        ],
+        "t": [
+          "Скидки менеджер согласовывал с руководителем продаж, и гость ждал ещё полдня.",
+          "The manager cleared discounts with the sales head, and the guest waited another half day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить счёт",
+          "Send an invoice"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Booking manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          4,
+          60
+        ],
+        "t": [
+          "Счёт на предоплату выставляли вручную — в бронь доходили 22% заявок.",
+          "The prepayment invoice was issued by hand — 22% of inquiries ended in a booking."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вести групповой заезд",
+          "Handle a group arrival"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Booking manager"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          48,
+          40
+        ],
+        "t": [
+          "Групповые заезды менеджер вёл между обычными заявками, и очередь из одиночных гостей росла.",
+          "The manager handled group arrivals in between ordinary inquiries, and the queue of individual guests grew."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ответить за минуты",
+          "Reply within minutes"
+        ],
+        "w": [
+          "Агент ответов на заявки",
+          "Inquiry reply agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент ответов на заявки отвечает в WhatsApp, Telegram и на сайте за минуты — и вечером, и в выходные — и уточняет показания, даты и состав гостей.",
+          "The inquiry reply agent answers in WhatsApp, Telegram and on the website within minutes — evenings and weekends too — and asks about conditions, dates and who is coming."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать программу и номер",
+          "Match program and room"
+        ],
+        "w": [
+          "Агент подбора программы и номера",
+          "Program and room selection agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент подбора программы и номера предлагает программу лечения под показания и номер по свободным местам в TravelLine.",
+          "The program and room selection agent offers a treatment program for the guest’s conditions and a room from free availability in TravelLine."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Есть противопоказания?",
+          "Any contraindications?"
+        ],
+        "n": [
+          "Разобрать противопоказания",
+          "Review contraindications"
+        ],
+        "w": [
+          "Врач",
+          "Doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Вопросы о противопоказаниях агент не решает: их получает врач санатория и отвечает гостю сам.",
+          "The agent does not handle questions about contraindications: they go to the sanatorium doctor, who answers the guest personally."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Рассчитать путёвку",
+          "Price the voucher"
+        ],
+        "w": [
+          "Агент расчёта путёвки",
+          "Voucher pricing agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент расчёта путёвки считает стоимость с процедурами за минуту, а не за час; новые даты — сразу новый расчёт.",
+          "The voucher pricing agent prices the stay with procedures in a minute rather than an hour; new dates mean an instant new quote."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить скидку",
+          "Approve a discount"
+        ],
+        "w": [
+          "Руководитель продаж",
+          "Sales head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          8
+        ],
+        "t": [
+          "Скидки по-прежнему утверждает руководитель продаж — агент только передаёт ему запрос гостя с готовым расчётом.",
+          "Discounts are still approved by the sales head — the agent just passes on the guest’s request with the quote ready."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Прислать ссылку",
+          "Send a payment link"
+        ],
+        "w": [
+          "Агент расчёта путёвки",
+          "Voucher pricing agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Тот же агент присылает ссылку на предоплату, и в бронь доходят 29% заявок вместо 22%.",
+          "The same agent sends a prepayment link, and 29% of inquiries now end in a booking instead of 22%."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Вести групповой заезд",
+          "Handle a group arrival"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Booking manager"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          48,
+          36
+        ],
+        "t": [
+          "Сложные и групповые заезды агент передаёт менеджеру — теперь у него есть на них время.",
+          "The agent hands complex and group arrivals to a manager, who now has time for them."
+        ]
+      }
+    ],
+    "end": [
+      "Ответы и расчёт путёвок — агентам. Противопоказания — врачу.",
+      "Replies and pricing — to the agents. Contraindications — to the doctor."
+    ]
+  },
+  "md03-02": {
+    "ru": "c18c08f89a",
+    "unit": "hour",
+    "title": [
+      "Как поднять загрузку лечебных кабинетов / с 65% до 80%",
+      "How to raise treatment room utilization / from 65% to 80%"
+    ],
+    "kc": [
+      "загрузка кабинетов",
+      "room utilization"
+    ],
+    "stages": [
+      [
+        "Назначения",
+        "Prescriptions"
+      ],
+      [
+        "Расписание",
+        "Schedule"
+      ],
+      [
+        "Переносы и отмены",
+        "Reschedules"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Назначить процедуры",
+          "Prescribe procedures"
+        ],
+        "w": [
+          "Лечащий врач",
+          "Attending doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Лечащий врач назначал процедуры на первом приёме — около 30 новых гостей в день.",
+          "The attending doctor prescribed procedures at the first appointment — about 30 new guests a day."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Проверить совместимость",
+          "Check compatibility"
+        ],
+        "w": [
+          "Медсестра процедурного поста",
+          "Treatment desk nurse"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          4,
+          150
+        ],
+        "t": [
+          "Медсестра процедурного поста вручную проверяла, какие процедуры совместимы и какие интервалы нужны между ними.",
+          "The treatment desk nurse checked by hand which procedures were compatible and what intervals they needed."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Расписать по кабинетам",
+          "Assign rooms and times"
+        ],
+        "w": [
+          "Медсестра процедурного поста",
+          "Treatment desk nurse"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          20,
+          450
+        ],
+        "t": [
+          "Назначения расписывали по кабинетам вручную, по полчаса на гостя, и санаторную книжку гость получал только на второй день.",
+          "Prescriptions were assigned to rooms by hand, half an hour per guest, and the guest only got the treatment book on the second day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перенести процедуру",
+          "Move a procedure"
+        ],
+        "w": [
+          "Медсестра процедурного поста",
+          "Treatment desk nurse"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2,
+          100
+        ],
+        "t": [
+          "Переносы медсестра правила в расписании сама, а утром в грязелечебнице всё равно стояла очередь.",
+          "The nurse fixed reschedules in the timetable herself, and there was still a morning queue at the mud therapy unit."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вычеркнуть отмену",
+          "Strike a cancellation"
+        ],
+        "w": [
+          "Медсестра процедурного поста",
+          "Treatment desk nurse"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          8,
+          40
+        ],
+        "t": [
+          "Отменённую процедуру только вычёркивали: окно никому не отдавали, и после обеда кабинеты пустовали.",
+          "A cancelled procedure was simply struck out: no one got the slot, and the rooms stood empty after lunch."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать накладки",
+          "Sort out clashes"
+        ],
+        "w": [
+          "Заведующий отделением",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          2,
+          20
+        ],
+        "t": [
+          "Конфликты расписания заведующий отделением разбирал на ходу — загрузка кабинетов держалась на 65%.",
+          "The department head sorted out schedule conflicts on the fly — room utilization stayed at 65%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Назначить процедуры",
+          "Prescribe procedures"
+        ],
+        "w": [
+          "Лечащий врач",
+          "Attending doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Процедуры по-прежнему назначает и меняет лечащий врач — агент берёт назначения из медкарты.",
+          "The attending doctor still prescribes and changes procedures — the agent takes the prescriptions from the medical record."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Проверить совместимость",
+          "Check compatibility"
+        ],
+        "w": [
+          "Агент расписания процедур",
+          "Procedure scheduling agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент расписания процедур проверяет совместимость и интервалы между процедурами по медицинской системе санатория.",
+          "The procedure scheduling agent checks compatibility and intervals between procedures in the sanatorium’s medical system."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Решить о процедуре",
+          "Decide on the procedure"
+        ],
+        "w": [
+          "Лечащий врач",
+          "Attending doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          25
+        ],
+        "t": [
+          "Вопросы о противопоказаниях агент передаёт лечащему врачу — их около десяти в день, на каждый у врача уходит минут пять.",
+          "The agent passes questions about contraindications to the attending doctor — about ten a day, five minutes or so each."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Разложить по окнам",
+          "Fit into free slots"
+        ],
+        "w": [
+          "Агент расписания процедур",
+          "Procedure scheduling agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Тот же агент раскладывает процедуры по свободным окнам кабинетов и в тот же день присылает гостю расписание в Telegram.",
+          "The same agent fits procedures into free room slots and sends the guest a schedule in Telegram the same day."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Перенести процедуру",
+          "Move a procedure"
+        ],
+        "w": [
+          "Агент переносов и отмен",
+          "Rescheduling and cancellation agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "При переносе агент переносов и отмен сдвигает расписание гостя, не нарушая интервалы между процедурами.",
+          "When something moves, the rescheduling and cancellation agent shifts the guest’s schedule without breaking the intervals between procedures."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отдать окно другому",
+          "Reassign the slot"
+        ],
+        "w": [
+          "Агент загрузки кабинетов",
+          "Room utilization agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Освободившееся окно агент загрузки кабинетов сразу отдаёт другому гостю и заполняет пустые часы после обеда — загрузка 80% вместо 65%.",
+          "The room utilization agent gives a freed slot to another guest at once and fills the empty afternoon hours — utilization is 80% instead of 65%."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить конфликт",
+          "Resolve a conflict"
+        ],
+        "w": [
+          "Заведующий отделением",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          10
+        ],
+        "t": [
+          "Конфликты расписания, которые агент не может развести, решает заведующий отделением.",
+          "Schedule conflicts the agent cannot untangle are resolved by the department head."
+        ]
+      }
+    ],
+    "end": [
+      "Расписание и окна — агентам. Назначения — врачу.",
+      "Schedules and slots — to the agents. Prescriptions — to the doctor."
+    ]
+  },
+  "md03-03": {
+    "ru": "4a18786bdb",
+    "unit": "day",
+    "title": [
+      "Как поднять долю повторных курсов лечения / с 24% до 31%",
+      "How to raise the repeat treatment course rate / from 24% to 31%"
+    ],
+    "kc": [
+      "повторные курсы",
+      "repeat courses"
+    ],
+    "stages": [
+      [
+        "Выписка",
+        "Discharge"
+      ],
+      [
+        "Напоминание",
+        "Reminder"
+      ],
+      [
+        "Бронь",
+        "Booking"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Написать выписку",
+          "Write the discharge"
+        ],
+        "w": [
+          "Врач",
+          "Doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          83
+        ],
+        "t": [
+          "Врач писал в выписке «повторный курс через 6–12 месяцев» — около 500 выписок в месяц.",
+          "The doctor wrote “repeat course in 6–12 months” in the discharge summary — about 500 summaries a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сделать общую рассылку",
+          "Send a mass mailing"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          90,
+          16
+        ],
+        "t": [
+          "Дальше рекомендацией никто не занимался: раз в квартал отдел продаж делал общую рассылку по всей базе.",
+          "After that nobody acted on the recommendation: once a quarter the sales team sent one mailing to the whole base."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить на вопросы",
+          "Answer questions"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          30
+        ],
+        "t": [
+          "На ответы на рассылку менеджеры отвечали вручную, а медицинские вопросы пересылали врачу и ждали.",
+          "Managers answered replies to the mailing by hand and forwarded medical questions to the doctor, then waited."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оформить бронь",
+          "Make the booking"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          40
+        ],
+        "t": [
+          "Даты, номер и окна в кабинетах подбирали вручную, но гость к этому времени часто уже купил путёвку в соседний санаторий — возвращались 24%.",
+          "Dates, room and treatment slots were found by hand, but by then the guest had often bought a stay at the sanatorium next door — 24% came back."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Написать выписку",
+          "Write the discharge"
+        ],
+        "w": [
+          "Врач",
+          "Doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          83
+        ],
+        "t": [
+          "Выписку по-прежнему пишет врач — с программой и сроком повторного курса.",
+          "The doctor still writes the discharge summary, with the program and the timing of a repeat course."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Взять срок из выписки",
+          "Read the recommendation"
+        ],
+        "w": [
+          "Агент рекомендаций из выписок",
+          "Discharge recommendation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент рекомендаций из выписок берёт из выписки программу и рекомендованный срок — раньше их никто не отслеживал.",
+          "The discharge recommendation agent takes the program and the recommended timing from the summary — no one used to track them."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Написать за 2 месяца",
+          "Write 2 months ahead"
+        ],
+        "w": [
+          "Агент повторного бронирования",
+          "Repeat booking agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "За 2 месяца до срока агент повторного бронирования пишет гостю в WhatsApp: какие процедуры назначил врач, на какие даты есть номера и окна в кабинетах.",
+          "Two months before the date the repeat booking agent writes to the guest in WhatsApp: which procedures the doctor prescribed and which dates have rooms and treatment slots."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Ответить на вопросы",
+          "Answer questions"
+        ],
+        "w": [
+          "Агент ответов гостям",
+          "Guest reply agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент ответов гостям сразу отвечает на вопросы о проживании, процедурах и дороге.",
+          "The guest reply agent answers questions about the stay, procedures and travel at once."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Вопрос медицинский?",
+          "A medical question?"
+        ],
+        "n": [
+          "Ответить на медвопрос",
+          "Answer a medical query"
+        ],
+        "w": [
+          "Врач",
+          "Doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Медицинские вопросы агент передаёт врачу: он отвечает сам и при необходимости меняет программу.",
+          "The agent passes medical questions to the doctor, who answers personally and changes the program if needed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить цену для своих",
+          "Approve loyalty prices"
+        ],
+        "w": [
+          "Руководитель отдела продаж",
+          "Head of sales"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          5,
+          3
+        ],
+        "t": [
+          "Цены раннего бронирования для постоянных гостей утверждает руководитель отдела продаж — агент называет только их.",
+          "The head of sales approves early-booking prices for returning guests, and the agent quotes only those."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Забронировать с предоплатой",
+          "Book with prepayment"
+        ],
+        "w": [
+          "Агент повторного бронирования",
+          "Repeat booking agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент бронирует номер в 1С:Санаторий и присылает ссылку на предоплату через ЮKassa — на повторный курс возвращается 31% гостей.",
+          "The agent books a room in 1C:Sanatorium and sends a prepayment link via YooKassa — 31% of guests now come back for a repeat course."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и бронь — агентам. Программа лечения — врачу.",
+      "Reminders and booking — to the agents. The treatment program — to the doctor."
+    ]
+  },
+  "md03-04": {
+    "ru": "efa65bf247",
+    "unit": "day",
+    "title": [
+      "Как поднять загрузку санатория зимой / с 45% до 55% за счёт компаний",
+      "How to raise winter sanatorium occupancy / from 45% to 55% through companies"
+    ],
+    "kc": [
+      "загрузка зимой",
+      "winter occupancy"
+    ],
+    "stages": [
+      [
+        "Поиск компаний",
+        "Finding companies"
+      ],
+      [
+        "Предложение",
+        "Offer"
+      ],
+      [
+        "Сделка",
+        "Deal"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Обзвонить наугад",
+          "Cold-call at random"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          40
+        ],
+        "t": [
+          "Зимой отдел продаж в основном ждал входящих заявок, а компании обзванивал от случая к случаю: общего списка не было.",
+          "In winter the sales team mostly waited for inbound inquiries and called companies only now and then: there was no shared list."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Искать контакты профкома",
+          "Hunt for union contacts"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          30
+        ],
+        "t": [
+          "Контакты кадровой службы и профкома искали каждый раз заново — по сайтам и через секретарей.",
+          "HR and union contacts were looked up from scratch every time — on websites and through receptionists."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отправить одно КП всем",
+          "Send one offer to all"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          15
+        ],
+        "t": [
+          "Коммерческое предложение было одно на всех — одинаковое для завода, школы и банка.",
+          "There was one commercial offer for everyone — the same for a factory, a school and a bank."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить о себе",
+          "Follow up"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          14,
+          20
+        ],
+        "loop": [
+          "нет ответа — снова",
+          "no reply — try again"
+        ],
+        "t": [
+          "Кому что предлагали, не записывали: о повторном звонке вспоминали через пару недель или не вспоминали вовсе.",
+          "Nobody recorded who had been offered what: a follow-up call came a couple of weeks later or never."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Рассчитать заезд",
+          "Price the group stay"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          20
+        ],
+        "t": [
+          "Расчёт группового заезда менеджер делал вручную по свободным номерам.",
+          "The manager priced each group stay by hand against free rooms."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Договориться и подписать",
+          "Negotiate and sign"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          5,
+          30
+        ],
+        "t": [
+          "Переговоры начинали со скидки — других доводов не было, и загрузка с ноября по март оставалась 45%.",
+          "Talks opened with a discount at the first meeting — there was nothing else to offer, and occupancy from November to March stayed at 45%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать компании региона",
+          "List regional companies"
+        ],
+        "w": [
+          "Агент поиска компаний",
+          "Company search agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Агент поиска компаний собирает крупные предприятия, госучреждения и профсоюзы региона в amoCRM по данным Контур.Компаса.",
+          "The company search agent gathers the region’s large employers, public bodies and trade unions into amoCRM using Kontur.Kompas data."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Найти кадры и профком",
+          "Find HR and union contacts"
+        ],
+        "w": [
+          "Агент поиска компаний",
+          "Company search agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Тот же агент находит контакты кадровой службы и профкома каждой компании.",
+          "The same agent finds the HR and trade union contacts at each company."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать предложение",
+          "Write a tailored offer"
+        ],
+        "w": [
+          "Агент предложений для компаний",
+          "Corporate offer agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент предложений для компаний пишет каждой своё предложение под её сотрудников: профилактика, реабилитация или корпоративный заезд.",
+          "The corporate offer agent writes each company its own offer for its staff: prevention, rehabilitation or a corporate stay."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Вести касания и ответы",
+          "Follow up and reply"
+        ],
+        "w": [
+          "Агент касаний и ответов",
+          "Follow-up and reply agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          7,
+          2
+        ],
+        "t": [
+          "Агент касаний и ответов ведёт переписку по почте, в WhatsApp и Telegram, отвечает на вопросы и сам напоминает о себе.",
+          "The follow-up and reply agent runs the correspondence by email, WhatsApp and Telegram, answers questions and follows up on its own."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Рассчитать заезд",
+          "Price the group stay"
+        ],
+        "w": [
+          "Агент касаний и ответов",
+          "Follow-up and reply agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Тот же агент считает заезд по свободным номерам в 1С:Санаторий и передаёт тёплую компанию менеджеру.",
+          "The same agent prices the stay against free rooms in 1C:Sanatorium and hands the warm lead to a manager."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить цены для групп",
+          "Approve group prices"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          4
+        ],
+        "t": [
+          "Цены для групп в межсезонье утверждает коммерческий директор — скидки больше не раздают наугад.",
+          "The commercial director approves off-season group prices — discounts are no longer handed out at random."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Договориться и подписать",
+          "Negotiate and sign"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          5,
+          30
+        ],
+        "t": [
+          "Переговоры ведёт и договор подписывает менеджер по корпоративным продажам — уже с тёплыми клиентами, и загрузка зимой растёт до 55%.",
+          "The corporate sales manager negotiates and signs — now with warm leads, and winter occupancy rises to 55%."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск и касания — агентам. Переговоры — менеджеру.",
+      "Search and follow-ups — to the agents. Negotiations — to the manager."
+    ]
+  },
+  "md03-05": {
+    "ru": "e5c8673054",
+    "unit": "day",
+    "title": [
+      "Как сократить заезды без санаторно-курортной карты / с 28% до 14%",
+      "How to cut arrivals without a spa card / from 28% to 14%"
+    ],
+    "kc": [
+      "без курортной карты",
+      "no spa card"
+    ],
+    "stages": [
+      [
+        "Перед заездом",
+        "Before arrival"
+      ],
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Первый день",
+        "First day"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Оформить бронь и договор",
+          "Book and send contract"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Booking manager"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          1,
+          100
+        ],
+        "t": [
+          "Менеджер оформлял бронь и высылал договор — требования к документам гость видел там мелким шрифтом.",
+          "The manager made the booking and sent the contract — the guest saw the document requirements there in small print."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Ответить про документы",
+          "Explain the documents"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Booking manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2,
+          30
+        ],
+        "t": [
+          "Кто догадывался спросить про документы, тому объясняли по телефону — около 180 звонков в месяц.",
+          "Those who thought to ask about documents got an explanation by phone — about 180 calls a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить карту на приёме",
+          "Check card on arrival"
+        ],
+        "w": [
+          "Врач приёмного отделения",
+          "Admission doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          0.2,
+          100
+        ],
+        "t": [
+          "Санаторно-курортную карту врач приёмного отделения впервые видел в день заезда — исправить что-то было уже поздно.",
+          "The admission doctor first saw the spa card on arrival day, when it was too late to fix anything."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Принять гостя без карты",
+          "Admit without a card"
+        ],
+        "w": [
+          "Врач приёмного отделения",
+          "Admission doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          2,
+          84
+        ],
+        "t": [
+          "28% гостей приезжали без карты или свежих анализов: платный приём и анализы на месте — ещё полчаса врача на каждого.",
+          "28% of guests arrived without a card or recent tests: a paid consultation and tests on site — another half hour of doctor time each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Расписать процедуры",
+          "Schedule procedures"
+        ],
+        "w": [
+          "Медсестра процедурного поста",
+          "Treatment desk nurse"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2,
+          100
+        ],
+        "t": [
+          "Расписание составляли только после приёма, процедуры начинались на второй-третий день, и гость был недоволен ещё до лечения.",
+          "The schedule was drawn up only after admission, procedures started on day two or three, and the guest was unhappy before treatment began."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Оформить бронь и договор",
+          "Book and send contract"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Booking manager"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          1,
+          100
+        ],
+        "t": [
+          "Бронь в TravelLine и договор оформляют как раньше.",
+          "Bookings in TravelLine and contracts are made as before."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Написать за 14 дней",
+          "Write 14 days ahead"
+        ],
+        "w": [
+          "Агент сообщений перед заездом",
+          "Pre-arrival messaging agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "За 14 дней агент сообщений перед заездом пишет гостю в WhatsApp, какие документы и анализы нужны для его программы, где оформить карту по полису и как заказать трансфер.",
+          "Fourteen days ahead the pre-arrival messaging agent tells the guest in WhatsApp which documents and tests the program needs, where to get a card under their policy and how to book a transfer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Попросить фото карты",
+          "Ask for a card photo"
+        ],
+        "w": [
+          "Агент проверки документов",
+          "Document check agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "За 3 дня агент проверки документов напоминает, просит прислать фото карты и проверяет, все ли анализы на месте.",
+          "Three days ahead the document check agent sends a reminder, asks for a photo of the card and checks that all tests are there."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Позвонить неответившим",
+          "Call non-responders"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          1,
+          15
+        ],
+        "t": [
+          "Тем, кто не ответил на сообщения, звонит администратор — это около 60 гостей в месяц.",
+          "An administrator calls the guests who did not answer the messages — about 60 a month."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посмотреть карту заранее",
+          "Review the card early"
+        ],
+        "w": [
+          "Врач приёмного отделения",
+          "Admission doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          70
+        ],
+        "t": [
+          "Врач приёмного отделения смотрит карту заранее и решает о противопоказаниях до приезда гостя.",
+          "The admission doctor reviews the card in advance and decides on contraindications before the guest arrives."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Принять гостя без карты",
+          "Admit without a card"
+        ],
+        "w": [
+          "Врач приёмного отделения",
+          "Admission doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          42
+        ],
+        "t": [
+          "Без карты теперь приезжают 14% гостей вместо 28% — платных приёмов на месте вдвое меньше.",
+          "Now 14% of guests arrive without a card instead of 28% — half as many paid on-site consultations."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Прислать расписание",
+          "Send the schedule"
+        ],
+        "w": [
+          "Агент расписания первого дня",
+          "First-day schedule agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "В день заезда агент расписания первого дня присылает расписание первых процедур — лечение начинается сразу.",
+          "On arrival day the first-day schedule agent sends the schedule of the first procedures, so treatment starts at once."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и карты — агентам. Противопоказания — врачу.",
+      "Reminders and cards — to the agents. Contraindications — to the doctor."
+    ]
+  },
+  "md03-06": {
+    "ru": "cc63ec2992",
+    "unit": "day",
+    "title": [
+      "Как сократить непроданные места в блоках / с 9% до 5%",
+      "How to cut unsold seats in blocks / from 9% to 5%"
+    ],
+    "kc": [
+      "непроданные места",
+      "unsold seats"
+    ],
+    "stages": [
+      [
+        "Темп продаж",
+        "Sales pace"
+      ],
+      [
+        "Подборки",
+        "Offers"
+      ],
+      [
+        "Ответы и бронь",
+        "Replies and booking"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Смотреть остатки",
+          "Check remaining seats"
+        ],
+        "w": [
+          "Менеджер направления",
+          "Destination manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Менеджеры раз в день смотрели остатки по вылетам в Мастер-Туре — около 20 вылетов в неделю, блоки по 150 мест.",
+          "Managers checked remaining seats per flight in Master-Tour once a day — about 20 flights a week, blocks of 150 seats."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Снизить цену",
+          "Cut the price"
+        ],
+        "w": [
+          "Руководитель направления",
+          "Destination head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Цену на отстающие вылеты руководитель направления снижал в последний момент — места продавались в ноль.",
+          "The destination head cut prices on lagging flights at the last moment — seats sold at break-even."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разослать горящие места",
+          "Blast last-minute seats"
+        ],
+        "w": [
+          "Менеджер направления",
+          "Destination manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          20
+        ],
+        "t": [
+          "Горящие места рассылали всем 1500 агентствам разом — за 5 дней до вылета, когда продать их было уже трудно.",
+          "Last-minute seats went out to all 1,500 agencies at once — 5 days before departure, when they were already hard to sell."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить агентам",
+          "Reply to agents"
+        ],
+        "w": [
+          "Менеджер направления",
+          "Destination manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.2,
+          125
+        ],
+        "loop": [
+          "нет ответа — снова",
+          "no answer — again"
+        ],
+        "t": [
+          "Агенты писали и звонили с вопросами о наличии, ждали ответа часами — и писали снова.",
+          "Travel agents wrote and called with availability questions, waited hours for an answer — and wrote again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Забронировать тур",
+          "Book the tour"
+        ],
+        "w": [
+          "Менеджер направления",
+          "Destination manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Брони менеджеры вносили вручную, и 9% мест в блоках улетали пустыми.",
+          "Managers entered bookings by hand, and 9% of block seats flew empty."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Считать темп продаж",
+          "Track the sales pace"
+        ],
+        "w": [
+          "Агент темпа продаж",
+          "Sales pace agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент темпа продаж каждый день считает темп по вылетам и отелям и за 2–3 недели находит отстающие блоки.",
+          "The sales pace agent tracks sales by flight and hotel every day and spots lagging blocks 2–3 weeks ahead."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Утвердить скидку",
+          "Approve a discount"
+        ],
+        "w": [
+          "Руководитель направления",
+          "Destination head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          6
+        ],
+        "t": [
+          "О снижении цен и спецпредложениях решает руководитель направления — агент рассылает только утверждённые скидки.",
+          "The destination head decides on price cuts and special offers — the agent only sends approved discounts."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать подборки туров",
+          "Build tour selections"
+        ],
+        "w": [
+          "Агент подборок для агентств",
+          "Agency selection agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент подборок для агентств готовит подборки туров с условиями для тех агентств, которые продают это направление, и рассылает в Telegram и на почту.",
+          "The agency selection agent builds tour selections with terms for the agencies that sell this destination and sends them by Telegram and email."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Ответить агентам",
+          "Reply to agents"
+        ],
+        "w": [
+          "Агент ответов агентам",
+          "Agency reply agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "Агент ответов агентам круглосуточно отвечает о наличии мест и ценах — ждать менеджера не нужно.",
+          "The agency reply agent answers about availability and prices around the clock — no waiting for a manager."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Забронировать тур",
+          "Book the tour"
+        ],
+        "w": [
+          "Агент ответов агентам",
+          "Agency reply agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Тот же агент бронирует тур в Мастер-Туре, и пустыми улетают 5% мест вместо 9%.",
+          "The same agent books the tour in Master-Tour, and 5% of seats fly empty instead of 9%."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Сложная бронь?",
+          "A complex booking?"
+        ],
+        "n": [
+          "Передать менеджеру",
+          "Hand to a manager"
+        ],
+        "w": [
+          "Менеджер направления",
+          "Destination manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Ключевые агентства и сложные брони агент передаёт менеджеру — их он ведёт сам.",
+          "The agent passes key agencies and complex bookings to a manager, who handles them personally."
+        ]
+      }
+    ],
+    "end": [
+      "Темп продаж и ответы — агентам. Скидки — руководителю.",
+      "Sales pace and replies — to the agents. Discounts — to the destination head."
+    ]
+  },
+  "md03-07": {
+    "ru": "f376d52c2b",
+    "unit": "hour",
+    "title": [
+      "Как сократить ошибки в документах туристов / в 2,5 раза",
+      "How to cut tourist document errors / 2.5x"
+    ],
+    "kc": [
+      "ошибки в документах",
+      "document errors"
+    ],
+    "stages": [
+      [
+        "Проверка данных",
+        "Data check"
+      ],
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Отправка",
+        "Delivery"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Перенести данные заявки",
+          "Re-key request data"
+        ],
+        "w": [
+          "Менеджер бронирования",
+          "Booking manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.15,
+          600
+        ],
+        "t": [
+          "Менеджеры бронирования вручную переносили данные из заявок агентств в Мастер-Тур — до 250 заявок в день в сезон.",
+          "Booking managers re-keyed data from agency requests into Master-Tour by hand — up to 250 requests a day in season."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Сверить сканы паспортов",
+          "Check scanned passports"
+        ],
+        "w": [
+          "Менеджер бронирования",
+          "Booking manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.15,
+          450
+        ],
+        "t": [
+          "Паспорта сверяли по сканам на глаз: латиницу, срок действия, даты тура.",
+          "Passports were checked from scans by eye: Latin spelling, expiry date, tour dates."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать пакет документов",
+          "Assemble the documents"
+        ],
+        "w": [
+          "Менеджер бронирования",
+          "Booking manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.25,
+          450
+        ],
+        "t": [
+          "Ваучер, страховку и билеты менеджер собирал в пакет сам — заявка проходила за 40 минут.",
+          "The manager put the voucher, insurance and tickets together himself — each request took 40 minutes."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переделать пакет",
+          "Redo the package"
+        ],
+        "w": [
+          "Менеджер бронирования",
+          "Booking manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          2,
+          180
+        ],
+        "loop": [
+          "ошибка — заново",
+          "error — redo"
+        ],
+        "t": [
+          "В 5% пакетов находили ошибки — латиница не как в загранпаспорте, истекающий паспорт, не те даты страховки — и пакет переделывали.",
+          "5% of packages had errors — Latin spelling not as in the passport, an expiring passport, wrong insurance dates — and the package was redone."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить пакет",
+          "Send the package"
+        ],
+        "w": [
+          "Менеджер бронирования",
+          "Booking manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.1,
+          150
+        ],
+        "t": [
+          "Готовый пакет отправляли агентству на почту — туристу он доходил через агентство.",
+          "The finished package was emailed to the agency — the tourist got it through the agency."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать претензию",
+          "Handle a claim"
+        ],
+        "w": [
+          "Руководитель отдела",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          24,
+          30
+        ],
+        "t": [
+          "Если ошибку находили в аэропорту или в отеле, претензию разбирал руководитель отдела.",
+          "If an error surfaced at the airport or the hotel, the department head handled the claim."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Распознать сканы",
+          "Read the scans"
+        ],
+        "w": [
+          "Агент проверки паспортных данных",
+          "Passport data check agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент проверки паспортных данных распознаёт сканы паспортов — данные больше не переносят руками.",
+          "The passport data check agent reads the passport scans — no one re-keys data by hand any more."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Сверить латиницу и даты",
+          "Check spelling and dates"
+        ],
+        "w": [
+          "Агент проверки паспортных данных",
+          "Passport data check agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Тот же агент сверяет фамилии в латинице, сроки действия и даты тура с заявкой и до выписки билетов отмечает расхождения менеджеру агентства.",
+          "The same agent checks Latin spelling, expiry and tour dates against the request and flags mismatches to the agency’s manager before tickets are issued."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 0,
+        "n": [
+          "Проверить спорную заявку",
+          "Check a disputed request"
+        ],
+        "w": [
+          "Менеджер бронирования",
+          "Booking manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          1,
+          60
+        ],
+        "t": [
+          "Спорные заявки проверяет менеджер бронирования — до выпуска документов, а не после.",
+          "The booking manager reviews disputed requests — before the documents are issued, not after."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Выпустить ваучер и полис",
+          "Issue voucher and policy"
+        ],
+        "w": [
+          "Агент выпуска документов",
+          "Document issuing agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент выпуска документов формирует ваучер, полис и памятку по направлению в Мастер-Туре.",
+          "The document issuing agent produces the voucher, insurance policy and destination guide in Master-Tour."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отправить пакет",
+          "Send the package"
+        ],
+        "w": [
+          "Агент отправки пакетов",
+          "Package delivery agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент отправки пакетов отправляет пакет агентству и туристу на почту или в Telegram — ошибок в пакетах 2% вместо 5%.",
+          "The package delivery agent sends the package to the agency and the tourist by email or Telegram — errors fall to 2% from 5%."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать претензию",
+          "Handle a claim"
+        ],
+        "w": [
+          "Руководитель отдела",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          24,
+          12
+        ],
+        "t": [
+          "Претензии по-прежнему разбирает руководитель отдела — вместе с ошибками их стало меньше.",
+          "The department head still handles claims — there are fewer of them now that errors are rarer."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и выпуск документов — агентам. Спорные заявки — менеджеру.",
+      "Checks and documents — to the agents. Disputed requests — to the manager."
+    ]
+  },
+  "md03-08": {
+    "ru": "619afe38f9",
+    "unit": "hour",
+    "title": [
+      "Как сообщать туристам о переносе вылета / за 20 минут вместо 4 часов",
+      "How to notify tourists of a flight change / in 20 minutes instead of 4 hours"
+    ],
+    "kc": [
+      "время до сообщения",
+      "time to notify"
+    ],
+    "stages": [
+      [
+        "Перенос рейса",
+        "Flight change"
+      ],
+      [
+        "Трансфер",
+        "Transfer"
+      ],
+      [
+        "Оповещение",
+        "Notification"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Прочитать письмо",
+          "Read the airline email"
+        ],
+        "w": [
+          "Менеджер сопровождения",
+          "Support manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Письмо авиакомпании о переносе читали в отделе сопровождения — около 30 изменений рейсов в неделю в сезон.",
+          "The support team read the airline’s change email — about 30 flight changes a week in season."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти заявки на рейсе",
+          "Find affected bookings"
+        ],
+        "w": [
+          "Менеджер сопровождения",
+          "Support manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          130
+        ],
+        "t": [
+          "Заявки и туристов на рейсе искали в Мастер-Туре вручную — до 180 человек на рейсе.",
+          "Bookings and tourists on the flight were looked up in Master-Tour by hand — up to 180 people per flight."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пересчитать трансфер",
+          "Recalculate the transfer"
+        ],
+        "w": [
+          "Менеджер сопровождения",
+          "Support manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.5,
+          65
+        ],
+        "t": [
+          "Новое время трансфера и выезда из отеля пересчитывали вручную и писали гидам.",
+          "The new transfer and hotel checkout times were recalculated by hand and sent to the guides."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обзвонить агентства",
+          "Phone the agencies"
+        ],
+        "w": [
+          "Менеджер сопровождения",
+          "Support manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          260
+        ],
+        "loop": [
+          "не дозвонились — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Потом обзванивали агентства — на один рейс уходило до 4 часов, и часть туристов узнавала о переносе в аэропорту.",
+          "Then the agencies were phoned — up to 4 hours per flight, and some tourists learned of the change at the airport."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить спорный случай",
+          "Settle a disputed case"
+        ],
+        "w": [
+          "Дежурный менеджер",
+          "Duty manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          40
+        ],
+        "t": [
+          "Поздний выезд, компенсацию и пересадку решали уже по жалобам тех, кто опоздал на новый трансфер.",
+          "Late checkout, compensation and rebooking were settled only after complaints from those who missed the new transfer."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Прочитать письмо",
+          "Read the airline email"
+        ],
+        "w": [
+          "Агент изменений расписания",
+          "Schedule change agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Агент изменений расписания читает письма авиакомпаний, как только они приходят.",
+          "The schedule change agent reads airline emails as soon as they arrive."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Найти туристов на рейсе",
+          "Find affected tourists"
+        ],
+        "w": [
+          "Агент изменений расписания",
+          "Schedule change agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Тот же агент находит в Мастер-Туре все заявки и туристов на рейсе.",
+          "The same agent finds all bookings and tourists on the flight in Master-Tour."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Пересчитать трансфер",
+          "Recalculate the transfer"
+        ],
+        "w": [
+          "Агент трансферов",
+          "Transfer agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент трансферов пересчитывает время трансфера и выезда из отеля и отправляет его принимающей стороне.",
+          "The transfer agent recalculates the transfer and checkout times and sends them to the receiving party."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сообщить туристам",
+          "Notify the tourists"
+        ],
+        "w": [
+          "Агент уведомлений туристам",
+          "Tourist notification agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент уведомлений туристам пишет туристу в WhatsApp, агентству — в личный кабинет и на почту: через 20 минут после письма авиакомпании.",
+          "The tourist notification agent messages the tourist in WhatsApp and the agency in its account and by email — 20 minutes after the airline’s email."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обзвонить неподтвердивших",
+          "Call the unconfirmed"
+        ],
+        "w": [
+          "Дежурный менеджер",
+          "Duty manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          30
+        ],
+        "t": [
+          "Кто не подтвердил получение, тех агент передаёт дежурному менеджеру — он звонит только им.",
+          "Those who did not confirm are passed to the duty manager, who calls only them."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить спорный случай",
+          "Settle a disputed case"
+        ],
+        "w": [
+          "Дежурный менеджер",
+          "Duty manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          25
+        ],
+        "t": [
+          "Поздний выезд, компенсацию и пересадку на другой рейс решает дежурный менеджер — заранее, а не по жалобам.",
+          "The duty manager decides on late checkout, compensation and rebooking — in advance, not after complaints."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск туристов и сообщения — агентам. Спорные случаи — дежурному менеджеру.",
+      "Finding and notifying — to the agents. Disputed cases — to the duty manager."
+    ]
+  },
+  "md03-09": {
+    "ru": "8980aa41e5",
+    "unit": "day",
+    "title": [
+      "Как закрывать сверку с агентствами / за 3 дня вместо 8",
+      "How to close agency reconciliation / in 3 days instead of 8"
+    ],
+    "kc": [
+      "срок сверки",
+      "reconciliation time"
+    ],
+    "stages": [
+      [
+        "Оплаты",
+        "Payments"
+      ],
+      [
+        "Комиссии",
+        "Commissions"
+      ],
+      [
+        "Акты сверки",
+        "Statements"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить брони с оплатами",
+          "Match bookings to payments"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          60
+        ],
+        "t": [
+          "Бухгалтер вручную сопоставлял около 350 броней агентств в месяц с платежами из банковской выписки.",
+          "The accountant manually matched about 350 agency bookings a month to payments in the bank statement."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать комиссию",
+          "Calculate commission"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          35
+        ],
+        "t": [
+          "Комиссию считали по разным договорам — у полутора сотен агентств условия свои.",
+          "Commission was calculated under different contracts — each of the 150 agencies had its own terms."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать аннуляции",
+          "Process cancellations"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          25
+        ],
+        "t": [
+          "Аннуляции и штрафы разбирали отдельно, по каждой брони.",
+          "Cancellations and penalties were worked through separately, booking by booking."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подготовить акты сверки",
+          "Prepare statements"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          40
+        ],
+        "loop": [
+          "не сошлось — пересчёт",
+          "mismatch — recount"
+        ],
+        "t": [
+          "Акты сверки готовили в конце месяца; если агентство не соглашалось, всё пересчитывали — сверка занимала 8 рабочих дней.",
+          "Statements were prepared at month-end; if an agency disagreed, everything was recalculated — reconciliation took 8 business days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить претензию",
+          "Raise a claim"
+        ],
+        "w": [
+          "Финансовый директор",
+          "Finance director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          5,
+          6
+        ],
+        "t": [
+          "Недоплаты агентств находили через квартал, когда претензию выставлять было уже поздно.",
+          "Agency underpayments surfaced a quarter later, when it was too late to raise a claim."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверять оплаты ежедневно",
+          "Match payments daily"
+        ],
+        "w": [
+          "Агент сопоставления оплат",
+          "Payment matching agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент сопоставления оплат каждый день сопоставляет брони агентств из TravelLine с поступлениями из банк-клиента.",
+          "The payment matching agent matches agency bookings from TravelLine with incoming bank payments every day."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать комиссию",
+          "Calculate commission"
+        ],
+        "w": [
+          "Агент расчёта комиссий",
+          "Commission calculation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент расчёта комиссий считает комиссию по условиям договора каждого агентства.",
+          "The commission calculation agent calculates commission under each agency’s contract terms."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Учесть аннуляции",
+          "Apply cancellations"
+        ],
+        "w": [
+          "Агент расчёта комиссий",
+          "Commission calculation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Тот же агент сразу учитывает аннуляции и штрафы по каждой брони.",
+          "The same agent factors in cancellations and penalties for each booking right away."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить акты",
+          "Prepare statements"
+        ],
+        "w": [
+          "Агент актов сверки",
+          "Reconciliation statement agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент актов сверки готовит акты по каждому агентству, а недоплаты и спорные суммы отдаёт бухгалтеру с расшифровкой.",
+          "The reconciliation statement agent prepares statements for each agency and passes underpayments and disputed amounts to the accountant with a breakdown."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить акты",
+          "Check the statements"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          2,
+          20
+        ],
+        "t": [
+          "Бухгалтер проверяет акты и спорные суммы, после чего акты уходят агентствам через Диадок — сверка закрыта за 3 рабочих дня.",
+          "The accountant checks statements and disputed amounts, then they go to agencies via Diadoc — reconciliation closes in 3 business days."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о претензии",
+          "Decide on a claim"
+        ],
+        "w": [
+          "Финансовый директор",
+          "Finance director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          4
+        ],
+        "t": [
+          "О претензиях и условиях для агентств решает финансовый директор — недоплаты видны в том же месяце.",
+          "The finance director decides on claims and agency terms — underpayments show up in the same month."
+        ]
+      }
+    ],
+    "end": [
+      "Оплаты, комиссии и акты — агентам. Спорные суммы — бухгалтеру.",
+      "Payments and statements — to the agents. Disputed amounts — to the accountant."
+    ]
+  },
+  "md03-10": {
+    "ru": "7396d39427",
+    "unit": "day",
+    "title": [
+      "Как продавать на 25% больше / допуслуг на одного гостя",
+      "How to sell 25% more / extra services per guest"
+    ],
+    "kc": [
+      "допуслуги на гостя",
+      "extras per guest"
+    ],
+    "stages": [
+      [
+        "Предложение",
+        "Offer"
+      ],
+      [
+        "Запись и оплата",
+        "Sign-up and payment"
+      ],
+      [
+        "Загрузка площадок",
+        "Venue utilization"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Рассказать на стойке",
+          "Mention it at the desk"
+        ],
+        "w": [
+          "Администратор ресепшен",
+          "Front desk administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          27
+        ],
+        "t": [
+          "О SPA, бане и экскурсиях гости узнавали из буклета в номере и от администратора на стойке — уже после заезда.",
+          "Guests learned about the SPA, bathhouse and excursions from a booklet in the room and from the front desk — only after check-in."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Записать по телефону",
+          "Book by phone"
+        ],
+        "w": [
+          "Администратор SPA",
+          "SPA administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          85
+        ],
+        "loop": [
+          "занято — другое время",
+          "taken — another time"
+        ],
+        "t": [
+          "Администраторы записывали по телефону в журнал, а окна на выходные разбирали в первый же вечер.",
+          "Administrators took bookings by phone into a logbook, and weekend slots were gone on the first evening."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Принять оплату",
+          "Take payment"
+        ],
+        "w": [
+          "Администратор SPA",
+          "SPA administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Оплату принимали на месте после процедуры — около тысячи записей в месяц.",
+          "Payment was taken on site after the treatment — about a thousand bookings a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать накладки",
+          "Sort out double bookings"
+        ],
+        "w": [
+          "Администратор SPA",
+          "SPA administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "Накладки из журнала всплывали каждую неделю, и их разбирали прямо при гостях.",
+          "Double bookings from the logbook surfaced every week and were sorted out right in front of guests."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заполнить будние окна",
+          "Fill weekday slots"
+        ],
+        "w": [
+          "Администратор SPA",
+          "SPA administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          2,
+          15
+        ],
+        "t": [
+          "В будни массажисты и банщики простаивали: гостям звонили, только когда выпадала свободная минута — допуслуг продавали на 2400 ₽ на гостя.",
+          "On weekdays massage therapists and bath attendants sat idle: guests got a call only when someone had a spare minute — extras came to ₽2,400 per guest."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Утвердить цены и пакеты",
+          "Approve prices and bundles"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          3,
+          4
+        ],
+        "t": [
+          "Цены и пакеты утверждает коммерческий директор — агент предлагает только их.",
+          "The commercial director approves prices and bundles — the agent offers only those."
+        ]
+      },
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Прислать подборку",
+          "Send a selection"
+        ],
+        "w": [
+          "Агент подборок допуслуг",
+          "Extra services selection agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "За 3 дня до заезда и в первый вечер агент подборок допуслуг присылает в WhatsApp или Telegram подборку под состав и повод: массаж для пары, детский клуб, баню с парильщиком.",
+          "Three days before arrival and on the first evening the extra services selection agent sends a selection to fit the party and occasion: a couples’ massage, the kids’ club, a bathhouse session."
+        ]
+      },
+      {
+        "s": 0,
+        "alt": [
+          "Есть противопоказания?",
+          "Any contraindications?"
+        ],
+        "n": [
+          "Спросить специалиста",
+          "Ask a specialist"
+        ],
+        "w": [
+          "Врач или мастер",
+          "Doctor or therapist"
+        ],
+        "x": "human",
+        "r": 1200,
+        "t": [
+          "О противопоказаниях гость говорит с врачом или мастером — агент таких советов не даёт.",
+          "For contraindications the guest talks to a doctor or therapist — the agent gives no such advice."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Записать в свободное окно",
+          "Book a free slot"
+        ],
+        "w": [
+          "Агент записи и оплаты",
+          "Booking and payment agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Агент записи и оплаты показывает только свободные окна из расписания SPA и записывает гостя — без журнала.",
+          "The booking and payment agent shows only free slots from the SPA schedule and books the guest — no logbook."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Принять оплату по ссылке",
+          "Take payment by link"
+        ],
+        "w": [
+          "Агент записи и оплаты",
+          "Booking and payment agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Тот же агент принимает оплату по ссылке через ЮKassa — до процедуры.",
+          "The same agent takes payment by link via YooKassa — before the treatment."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить накладку",
+          "Resolve a double booking"
+        ],
+        "w": [
+          "Администратор SPA",
+          "SPA administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          1,
+          5
+        ],
+        "t": [
+          "Администраторы SPA и бани ведут гостей на месте и решают редкие накладки.",
+          "SPA and bathhouse administrators look after guests on site and resolve the rare double booking."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Предложить пакеты на будни",
+          "Offer weekday bundles"
+        ],
+        "w": [
+          "Агент загрузки площадок",
+          "Venue utilization agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "На пустые будние часы агент загрузки площадок предлагает пакеты — выручка допуслуг 3000 ₽ на гостя вместо 2400 ₽.",
+          "For empty weekday hours the venue utilization agent offers bundles — extras revenue is ₽3,000 per guest instead of ₽2,400."
+        ]
+      }
+    ],
+    "end": [
+      "Подборки и запись — агентам. Цены и пакеты — директору.",
+      "Offers and booking — to the agents. Prices and bundles — to the director."
+    ]
+  }
+}

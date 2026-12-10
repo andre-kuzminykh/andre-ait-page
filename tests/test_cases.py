@@ -24,7 +24,7 @@ try:
 except ImportError:  # запуск без pytest: python3 tests/test_cases.py
     pytest = None
 
-PILOT = ["m09-%02d" % i for i in range(1, 11)]   # пилот: 10 сценариев m09 — схема есть у них; у остальных пока прежняя страница
+PILOT = ["m09-%02d" % i for i in range(1, 11)]   # пилот FR-SITE288: 10 сценариев m09, на них — проверки вёрстки; схема — у всех (FR-SITE292)
 CYR = re.compile("[А-Яа-яЁё]")
 
 
@@ -86,6 +86,37 @@ def test_pilot_cases_have_flows():
             assert s["t"][0] and s["t"][1] and not CYR.search(s["t"][1] + s["n"][1]), (cid, s["n"])
 
 
+def test_all_cases_have_flows():
+    """FR-SITE292: схема — у всех 1000 кейсов (по файлу на подсегмент), данные целы и пересчитаны на обоих языках; форма — как у
+    принятого пилота: три этапа, 4–6 шагов «Было» и 4–7 «Стало», агенты и в «Было», и в «Стало», людям «Стало» — меньше часов, развилки —
+    в этапе шага над ними, цикл — не у развилки (иначе дуга ляжет на её линии), не больше одной развилки-исключения и одного цикла."""
+    import build_case_flows as BF
+    idx, flows = _index(), BF.load_flows()
+    assert set(flows) == set(idx["ru"]), sorted(set(idx["ru"]) - set(flows))[:20]
+    files = sorted(f for f in os.listdir(os.path.join(_ROOT, "tools", "cases", "flow")) if f.endswith(".json"))
+    assert files == sorted({c.split("-")[0] + ".json" for c in idx["ru"]}), "по файлу на подсегмент"
+    ready, stale = BF.scrolly_cases(idx)
+    assert not stale and set(ready) == set(flows), stale[:10]
+    for cid, f in flows.items():
+        assert len(f["stages"]) == 3 and 4 <= len(f["ops"]) <= 6 and 4 <= len(f["tobe"]) <= 7, cid
+        assert any(s["x"] == "ai" for s in f["ops"]) and any(s["x"] == "ai" for s in f["tobe"]), cid
+        (h0, _), (h1, _) = BF.totals(f)
+        assert h1 < h0, (cid, "людям «Стало» — меньше часов", h0, h1)
+        alts = loops = 0
+        for steps in (f["ops"], f["tobe"]):
+            for j, s in enumerate(steps):
+                fork = lambda i: 0 <= i < len(steps) and (steps[i].get("par") or steps[i].get("alt"))  # noqa: E731
+                if s.get("par") or s.get("alt"):
+                    assert j and steps[j - 1]["s"] == s["s"] and not (s.get("par") and s.get("alt")), (cid, s["n"][0])
+                if s.get("loop"):
+                    assert j and not (fork(j) or fork(j - 1) or fork(j + 1)), (cid, "цикл у развилки", s["n"][0])
+                if s.get("ns"):
+                    assert not (s.get("a") or s.get("b")), (cid, s["n"][0])
+                alts += bool(s.get("alt"))
+                loops += bool(s.get("loop"))
+        assert alts <= 1 and loops <= 1, cid
+
+
 def test_reel_engine_is_shared_and_patched():
     """FR-SITE288: один движок на все кейсы — место для данных, метрика кейса, рубли, камера и мост шаблона; сам не играет."""
     t = _read("cases/scrolly/reel.html")
@@ -95,6 +126,13 @@ def test_reel_engine_is_shared_and_patched():
     assert '+ "\\u00a0₽"' in t and 'typeof LANG0 !== "undefined"' in t
     assert "SCROLLY_CAM" in t and "window.__MODEL" in t and 'm.k !== "t"' in t
     assert "autoplay" not in t
+    # FR-SITE292: длинная метрика кейса ужимается по ширине своей колонки итогов (и в веб-схеме телефона — колонки по значениям)
+    assert "function fitKpi() {" in t and "  function fitText() {\n    fitKpi();\n" in t
+    d = _read("cases/scrolly/diagram.js")
+    assert "const fitBar = () => {" in d and "  function setBar(T) {\n    fitBar();\n" in d
+    # FR-SITE292: длинное слово в названии шага уменьшает кегль своей карточки — до замера её высоты
+    assert "const fitNm = (e) => {" in d and '      e.el.style.transform = "none";\n      fitNm(e);\n' in d
+    assert 'bar.style.gridTemplateColumns = L.map((s) => "minmax(0," + Math.max(7, s.length) + "fr)").join(" ");' in d
 
 
 def test_scrolly_assets_match_sources():
@@ -215,13 +253,17 @@ def test_case_conclusion_is_agent_then_human():
 
 
 def test_case_without_flow_keeps_old_page():
-    """FR-SITE288: пока у кейса нет пошаговых данных — прежняя страница FR-SITE287."""
+    """FR-SITE288: пока у кейса нет пошаговых данных (или они устарели) — прежняя страница FR-SITE287. С FR-SITE292 схема есть у всех
+    1000 кейсов, поэтому запасную страницу собираем сами — сборка должна уметь её и дальше (новый сценарий в каталоге без схемы)."""
     import build_case_flows as BF
-    flows = BF.load_flows()
-    cid = next(c for c in sorted(_index()["ru"]) if c not in flows)
+    import build_case_pages as BP
+    flows, data = BF.load_flows(), BP.load()
+    cid = next((c for c in sorted(_index()["ru"]) if c not in flows), "s01-01")
     for lang in ("ru", "en"):
-        p = _page(lang, cid)
+        c = next(x for x in data[lang]["cases"] if x[0] == cid)
+        p = _page(lang, cid) if cid not in flows else BP.case_page(lang, data[lang], c, None)
         assert '<main class="sc">' not in p and "/cases/scrolly/" not in p and "/cases/cases.css" in p, (lang, cid)
+        assert "<h1>%s</h1>" % html_lib.escape(c[2]) in p and "ask=%s#cases" % cid in p, (lang, cid)
 
 
 def _jpeg_size(path):
@@ -605,6 +647,68 @@ def test_render_search_cards_and_header():
             top = pg.evaluate("() => document.querySelector('.hdr').getBoundingClientRect().top")
             assert r["n"] >= 10 and r["img"] and r["sw"] <= 0 and abs(top) < 1, (size, r, top)
             assert not pg.errors, (size, pg.errors[:3])
+        finally:
+            ctx.close()
+
+
+def test_render_long_kpi_fits():
+    """FR-SITE292: самая длинная метрика кейса («10 business days») не наезжает на соседнюю цифру — ни в строке счётчиков над
+    схемой на телефоне (320 и 390 px), ни в итогах кадра рилса на ноутбуке."""
+    idx = _index()
+    import build_case_flows as BF
+    flows = BF.load_flows()
+    cid = max((c for c in flows), key=lambda c: (max(len(idx["en"][c][12]), len(idx["en"][c][13])), c))
+    for size in ((320, 568), (390, 844), (1440, 900)):
+        ctx, pg = _open("en", cid, size)
+        where = (cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            if size[0] > 1000:
+                pg.wait_for_function("() => { const w = document.getElementById('reel').contentWindow; return w && w.ANIM && w.__MODEL; }",
+                                     timeout=15000)
+                pg.wait_for_timeout(800)
+                r = pg.evaluate("""() => { const d = document.getElementById('reel').contentDocument;
+                  return [...d.querySelectorAll('.metric')].slice(0, 1).flatMap((m) => [...m.querySelectorAll('.m-now, .m-to, .m-old')])
+                    .map((e) => [e.textContent, e.scrollWidth, e.clientWidth]); }""")
+            else:
+                y = pg.evaluate("() => document.querySelector('.step[data-a=\"ops:1\"]').getBoundingClientRect().top + scrollY")
+                pg.evaluate("(y) => scrollTo(0, y)", y - size[1] / 2)
+                pg.wait_for_selector(".pl.in", timeout=4000)
+                pg.wait_for_timeout(1200)
+                r = pg.evaluate("() => [...document.querySelectorAll('.pl .panel .bar .mv')].map((v) => [v.textContent, v.scrollWidth, v.clientWidth])")
+            assert r and all(sw <= cw + 1 for _, sw, cw in r), (where, "цифра шире своей колонки", r)
+            _clean(pg, where)
+        finally:
+            ctx.close()
+
+
+def test_render_long_word_fits_card():
+    """FR-SITE292: название шага с самым длинным словом (``Проконсультировать``, ``contraindications``) на самом узком телефоне
+    (320 px) — внутри своей карточки ленты: кегль этой карточки меньше, у остальных — прежний."""
+    import build_case_flows as BF
+    flows = BF.load_flows()
+    best = {}
+    for cid, f in flows.items():
+        for st in f["ops"] + f["tobe"]:
+            for k, lang in enumerate(("ru", "en")):
+                w = max(st["n"][k].split(), key=len)
+                if len(w) > len(best.get(lang, ("", ""))[1]):
+                    best[lang] = (cid, w)
+    for lang, (cid, word) in sorted(best.items()):
+        ctx, pg = _open(lang, cid, (320, 568))
+        where = (lang, cid, word)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            y = pg.evaluate("() => document.querySelector('.step[data-a=\"ops:1\"]').getBoundingClientRect().top + scrollY")
+            pg.evaluate("(y) => scrollTo(0, y)", y - 284)
+            pg.wait_for_selector(".pl.in", timeout=4000)
+            pg.wait_for_timeout(800)
+            r = pg.evaluate("""() => [...document.querySelectorAll('.pl .panel .nm')].filter((n) => n.offsetParent)
+              .map((n) => [n.textContent, n.scrollWidth, n.clientWidth, parseFloat(getComputedStyle(n).fontSize)])""")
+            assert r and all(sw <= cw + 1 for _, sw, cw, _f in r), (where, "название шире карточки", r)
+            assert any(word in t for t, *_x in r), (where, "нет карточки с этим словом", r)
+            assert min(fs for *_x, fs in r) >= 10, (where, r)
+            _clean(pg, where)
         finally:
             ctx.close()
 

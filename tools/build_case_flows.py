@@ -3,7 +3,8 @@
 reels/scrolly: «у всех должно быть так и может чуть получше выровнено»).
 
 Схему рисует HTML-движок рилса (andre-ai-cases, reels/reel_engine.html) по пошаговым данным процесса: шаги «Было» и «Стало», кто их
-делает, срок, часы людей и ставка, что забирают ИИ-агенты. У 1000 сценариев таких данных нет — их пишут сюда:
+делает, срок, часы людей и ставка, что забирают ИИ-агенты. В сценариях каталога таких данных нет — их пишут сюда (с FR-SITE292 — у всех
+1000 сценариев, по файлу на подсегмент):
 
   tools/cases/flow/<подсегмент>.json — {id: данные}; строки — парами [по-русски, по-английски]:
     ru      — отпечаток русского текста сценария (как у переводов tools/cases/en): сценарий поменяли — схема устарела;
@@ -60,6 +61,28 @@ ENGINE_PATCH = [
      '    mets[0].now.textContent = typeof KPI !== "undefined" ? KPI[0] : C.dur(Math.max(0, fbDays - cDays));'),
     ('    unit: D_UNIT, stages: C.stages,',
      '    unit: D_UNIT, lang: LANG, kpi: typeof KPI !== "undefined" ? KPI : null, stages: C.stages,'),
+    # FR-SITE292: метрика кейса бывает длинной («5 раб. дн.», «10 business days» — до 18 знаков, у пилота — до 10), часы и деньги
+    # крупных компаний — тоже («₽7,400,000»): в своей колонке итогов цифра наезжала на соседнюю. Шрифт цифры ужимается по ширине колонки
+    # (было и стало — одним кеглем; счётчик меряется по самому длинному из двух значений)
+    ('  function fitText() {\n',
+     '  function fitKpi() {\n'
+     '    var fit = function (e) {\n'
+     '      e.style.removeProperty("font-size");\n'
+     '      var f = parseFloat(getComputedStyle(e).fontSize), lo = f / 2;\n'
+     '      while (f > lo && e.scrollWidth > e.clientWidth + 1) { f -= 1; e.style.setProperty("font-size", f + "px", "important"); }\n'
+     '      return f;\n'
+     '    };\n'
+     '    mets.slice(0, 3).forEach(function (m) {\n'
+     '      var keep = m.now.textContent, a = m.oldV.textContent, b = m.to.textContent;\n'
+     '      m.now.textContent = a.length > b.length ? a : b;\n'
+     '      var f = Math.min(fit(m.now), fit(m.to));\n'
+     '      m.now.textContent = keep;\n'
+     '      [m.now, m.to].forEach(function (e) { e.style.setProperty("font-size", f + "px", "important"); });\n'
+     '      fit(m.old);\n'
+     '    });\n'
+     '  }\n'
+     '  function fitText() {\n'
+     '    fitKpi();\n'),
 ]
 # деньги — в рублях: кейсы про российский бизнес (и в английском переводе — ₽350k)
 MONEY = re.compile(r'money: function \(v\) \{ return "\$" \+ .*? \}\n')
@@ -125,7 +148,49 @@ DIAG_PATCH = [("board.innerHTML = '<p class=\"bh\">Итог</p>' +",
                '    };\n'
                '    const edge = (p, j, dir) => {\n'),
               ('line("M" + p.map((q) => q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" L"), head(last[0], last[1], dir), j);',
-               'line(path(p), head(last[0], last[1], dir), j);')]
+               'line(path(p), head(last[0], last[1], dir), j);'),
+              # FR-SITE292: длинное слово в названии шага («Проконсультировать», «contraindications») на самом узком телефоне (320)
+              # не влезало в карточку ленты — у этой карточки кегль названия меньше, пока слово не встанет (не мельче 10 px);
+              # до замера высоты — карточка ниже не станет выше рамки
+              ('  function relayout() {\n',
+               '  const fitNm = (e) => {\n'
+               '    e.el.style.width = Math.min(e.a >= 0 ? wOf(0, e.a) : 1e4, e.b >= 0 ? wOf(1, e.b) : 1e4) + "px";\n'
+               '    e.el.querySelectorAll(".nm").forEach((n) => {\n'
+               '      n.style.fontSize = "";\n'
+               '      let f = parseFloat(getComputedStyle(n).fontSize);\n'
+               '      while (f > 10 && n.scrollWidth > n.clientWidth + 0.5) { f -= 0.5; n.style.fontSize = f + "px"; }\n'
+               '    });\n'
+               '  };\n'
+               '  function relayout() {\n'),
+              ('      e.el.style.transform = "none";\n      if (e.a >= 0) {',
+               '      e.el.style.transform = "none";\n      fitNm(e);\n      if (e.a >= 0) {'),
+              # FR-SITE292: длинная метрика кейса («5 раб. дн.», «10 business days» — до 18 знаков, у пилота — до 10) в постоянной колонке
+              # строки счётчиков наезжала на соседнюю цифру. Колонки — постоянные (цифры не ёрзают, пока докручиваются), но по самым
+              # длинным значениям кейса (было, стало, итог, половинки по пути; не уже 7 знаков — подписи в две строки); не влезло и так — кегль
+              # цифр меньше.
+              # Один раз на ширину панели (и после загрузки шрифта)
+              ('  function setBar(T) {\n',
+               '  let fitW = 0;\n'
+               '  const fitBar = () => {\n'
+               '    const W = bar.clientWidth;\n'
+               '    if (!W || W === fitW) return;\n'
+               '    fitW = W;\n'
+               '    const keep = mts.map((m) => m.v.textContent);\n'
+               # пока число докручивается, бывают и половинки («1078,5 ч») — длиннее итогов: их тоже в расчёт
+               '    const L = mts.map((m, k) => (k < 3 ? [SAv[k], SBv[k]].flatMap((x) => [FMT[k](x), FMT[k](Math.floor(x) + 0.5)]) : [])\n'
+               '      .concat([M.mets[k].now || "", M.mets[k].old || ""])\n'
+               '      .reduce((a, b) => (b.length > a.length ? b : a), ""));\n'
+               '    bar.style.gridTemplateColumns = L.map((s) => "minmax(0," + Math.max(7, s.length) + "fr)").join(" ");\n'
+               '    mts.forEach((m, k) => { m.v.textContent = L[k]; m.v.style.fontSize = ""; });\n'
+               '    let f = parseFloat(getComputedStyle(mts[0].v).fontSize);\n'
+               '    while (f > 9 && mts.some((m) => m.v.scrollWidth > m.v.clientWidth + 0.5)) {\n'
+               '      f -= 0.5; mts.forEach((m) => { m.v.style.fontSize = f + "px"; });\n'
+               '    }\n'
+               '    mts.forEach((m, k) => { m.v.textContent = keep[k]; });\n'
+               '  };\n'
+               '  if (document.fonts) document.fonts.ready.then(() => { fitW = 0; fitBar(); });\n'
+               '  function setBar(T) {\n'
+               '    fitBar();\n')]
 
 
 def fingerprint(obj):

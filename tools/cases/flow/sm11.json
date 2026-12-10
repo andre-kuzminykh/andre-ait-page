@@ -1,0 +1,2921 @@
+{
+  "sm11-01": {
+    "ru": "d19bff9a63",
+    "unit": "day",
+    "title": [
+      "Как выполнять заявки жителей / в 2 раза быстрее",
+      "How to complete resident requests / 2x faster"
+    ],
+    "kc": [
+      "срок заявки",
+      "request time"
+    ],
+    "stages": [
+      [
+        "Приём заявки",
+        "Intake"
+      ],
+      [
+        "Наряд",
+        "Work order"
+      ],
+      [
+        "Выполнение",
+        "Completion"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять звонок или чат",
+          "Take a call or message"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          158
+        ],
+        "t": [
+          "Диспетчер принимал звонки и сообщения из домовых чатов — около 1 900 заявок в месяц, по пять минут на каждую.",
+          "The dispatcher took calls and messages from building chats — about 1,900 requests a month, five minutes each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Записать в журнал",
+          "Write it in the log"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.2,
+          63
+        ],
+        "t": [
+          "Заявку записывали в бумажный журнал со слов жителя — без фото, а часть записей потом просто не находили.",
+          "Requests went into a paper log from the resident’s words — no photos, and some entries were never found again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Раздать мастерам",
+          "Hand out to foremen"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          95
+        ],
+        "t": [
+          "Мастерам участков заявки раздавали по телефону раз-два в день, поэтому наряд часто уходил только назавтра.",
+          "Requests were passed to the area foremen by phone once or twice a day, so a job often went out only the next day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выполнить работу",
+          "Do the work"
+        ],
+        "w": [
+          "Мастер участка",
+          "Area foreman"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Мастер делал работу, когда доходили руки: срок нигде не стоял, и неаварийная заявка закрывалась в среднем за 4 дня.",
+          "The foreman did the work when he got round to it: no deadline was set anywhere, and a non-emergency request took 4 days on average."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять повторный звонок",
+          "Take a repeat call"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          2.5,
+          100
+        ],
+        "loop": [
+          "не сделали — звонят снова",
+          "not done — they call again"
+        ],
+        "t": [
+          "Жители звонили по два-три раза: диспетчер искал заявку в журнале и звонил мастеру. Около ста часов в месяц, а часть жалоб уходила в ГЖИ.",
+          "Residents called two or three times; the dispatcher looked for the request in the log and phoned the foreman. About a hundred hours a month, and some complaints went to the housing inspectorate."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Принять заявку в чате",
+          "Take the request in chat"
+        ],
+        "w": [
+          "Агент приёма заявок жителей",
+          "Resident request intake agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.02,
+          4
+        ],
+        "t": [
+          "Агент приёма заявок жителей круглосуточно принимает заявки в WhatsApp и Telegram, уточняет адрес, квартиру и фото, определяет вид работ и срочность.",
+          "The resident request intake agent takes requests around the clock in WhatsApp and Telegram, checks the address, flat and photos, and sets the type of work and urgency."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Вести аварийные звонки",
+          "Handle emergency calls"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 400,
+        "par": 1,
+        "b": [
+          0.02,
+          40
+        ],
+        "t": [
+          "Аварийные звонки — потоп, нет света, запах газа — диспетчер по-прежнему ведёт голосом, и на них теперь хватает времени.",
+          "Emergency calls — flooding, power cuts, a smell of gas — are still handled by the dispatcher by voice, and now there is time for them."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Создать наряд мастеру",
+          "Create a work order"
+        ],
+        "w": [
+          "Агент нарядов и сроков",
+          "Work order and deadline agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент нарядов и сроков сразу создаёт наряд мастеру участка в 1С:ЖКХ и сообщает жителю номер заявки и срок.",
+          "The work order and deadline agent immediately creates a work order for the area foreman in 1C:Housing Utilities and gives the resident the request number and deadline."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Распределить сложные работы",
+          "Assign complex work"
+        ],
+        "w": [
+          "Инженер",
+          "Engineer"
+        ],
+        "x": "human",
+        "r": 1300,
+        "b": [
+          0.3,
+          12
+        ],
+        "t": [
+          "Сложные работы — кровлю, стояки, подрядчиков — распределяет инженер, он же решает спорные заявки с жителями.",
+          "Complex jobs — roofs, risers, contractors — are assigned by the engineer, who also settles disputed requests with residents."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Выполнить работу",
+          "Do the work"
+        ],
+        "w": [
+          "Мастер участка",
+          "Area foreman"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Работу выполняет мастер участка — теперь по наряду со сроком, точным адресом и фото.",
+          "The area foreman does the work — now from a work order with a deadline, an exact address and photos."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Поднять просрочку инженеру",
+          "Escalate overdue orders"
+        ],
+        "w": [
+          "Агент нарядов и сроков",
+          "Work order and deadline agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          3
+        ],
+        "t": [
+          "Просроченные наряды агент поднимает инженеру, а жителю сам пишет статус — звонить и спрашивать, где мастер, больше не нужно.",
+          "The agent escalates overdue orders to the engineer and sends the resident a status update itself — no more calls to ask where the foreman is."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Попросить оценку",
+          "Ask for a rating"
+        ],
+        "w": [
+          "Агент оценки выполнения",
+          "Completion rating agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "После закрытия агент оценки выполнения присылает жителю фото работы и просит оценку. Заявку теперь закрывают за 2 дня вместо 4.",
+          "After closing, the completion rating agent sends the resident photos of the work and asks for a rating. Requests now close in 2 days instead of 4."
+        ]
+      }
+    ],
+    "end": [
+      "Приём и наряды — агентам. Аварии — диспетчеру.",
+      "Intake and orders — to the agents. Emergencies — to the dispatcher."
+    ]
+  },
+  "sm11-02": {
+    "ru": "da79e5437a",
+    "unit": "day",
+    "title": [
+      "Как на 40% сократить / просрочку арендной платы",
+      "How to cut late rent payments / by 40%"
+    ],
+    "kc": [
+      "просрочка аренды",
+      "overdue rent"
+    ],
+    "stages": [
+      [
+        "Счёт и сверка",
+        "Invoice, check"
+      ],
+      [
+        "Напоминания",
+        "Reminders"
+      ],
+      [
+        "Взыскание",
+        "Collection"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить выписку с 1С",
+          "Match the statement to 1C"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          16
+        ],
+        "t": [
+          "Раз в неделю бухгалтер сверял выписку банка с начислениями в 1С по 160 договорам — по четыре часа на сверку.",
+          "Once a week the accountant matched the bank statement against charges in 1C for 160 leases — four hours each time."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Переслать список должников",
+          "Forward the debtor list"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Список должников бухгалтер пересылал управляющему по почте — без истории платежей и обещанных дат.",
+          "The accountant emailed the debtor list to the manager — with no payment history and no promised dates."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обзвонить арендаторов",
+          "Phone the tenants"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2200,
+        "a": [
+          3,
+          20
+        ],
+        "t": [
+          "Управляющий сам обзванивал должников — по 30–40 арендаторов в месяц, двадцать часов его времени.",
+          "The manager phoned the debtors himself — 30 to 40 tenants a month, twenty hours of his time."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перезвонить, кто обещал",
+          "Chase promised payments"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2200,
+        "a": [
+          7,
+          8
+        ],
+        "loop": [
+          "не заплатил — снова звонок",
+          "unpaid — another call"
+        ],
+        "t": [
+          "Обещанные даты никто не записывал: управляющий звонил снова, когда вспоминал, и к концу месяца в просрочке оставалось 10% начислений.",
+          "Nobody recorded the promised dates: the manager called again when he remembered, and by month end 10% of charges were still overdue."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить по претензии",
+          "Decide on a claim"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2200,
+        "a": [
+          5,
+          4
+        ],
+        "t": [
+          "По крупным и повторным долгам управляющий решал, слать ли претензию и удерживать ли обеспечительный платёж, — и каждый раз заново собирал историю.",
+          "For large and repeat debts the manager decided whether to send a claim and withhold the deposit — each time piecing the history together again."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Сверять оплаты утром",
+          "Match payments daily"
+        ],
+        "w": [
+          "Агент сверки поступлений",
+          "Payment reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент сверки поступлений каждое утро сверяет выписку из банк-клиента с начислениями в 1С:Аренда — должники видны в тот же день.",
+          "Every morning the payment reconciliation agent matches the online banking statement to charges in 1C:Rental — debtors show up the same day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить за 3 дня",
+          "Remind 3 days ahead"
+        ],
+        "w": [
+          "Агент напоминаний об оплате",
+          "Payment reminder agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "За три дня до срока агент напоминаний об оплате пишет арендатору на почту и в Telegram. Раньше до срока не напоминал никто.",
+          "Three days before the due date the payment reminder agent writes to the tenant by email and Telegram. Before, nobody reminded anyone ahead of time."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Письма и обещанные даты",
+          "Letters and promised dates"
+        ],
+        "w": [
+          "Агент напоминаний об оплате",
+          "Payment reminder agent"
+        ],
+        "x": "ai",
+        "r": 2200,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "После срока тот же агент шлёт письма от мягкого к жёсткому, записывает обещанные даты и проверяет, пришла ли оплата.",
+          "After the due date the same agent sends letters from gentle to firm, records promised dates and checks whether the payment arrived."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Передать крупные долги",
+          "Escalate large debts"
+        ],
+        "w": [
+          "Агент сводки по собираемости",
+          "Collection summary agent"
+        ],
+        "x": "ai",
+        "r": 2200,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Повторные и крупные долги агент сводки по собираемости передаёт управляющему с историей платежей, а по понедельникам присылает сводку.",
+          "The collection summary agent passes repeat and large debts to the manager with the payment history and sends a summary every Monday."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Рассрочка или претензия",
+          "Installments or a claim"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2200,
+        "b": [
+          2,
+          3
+        ],
+        "t": [
+          "Управляющий договаривается о рассрочке с ключевыми арендаторами и решает, когда слать претензию и удерживать обеспечительный платёж. Просрочка — 6% вместо 10%.",
+          "The manager agrees installments with key tenants and decides when to send a claim and withhold the deposit. Overdue rent is 6% instead of 10%."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и напоминания — агентам. Претензии — управляющему.",
+      "Matching and reminders — to the agents. Claims — to the manager."
+    ]
+  },
+  "sm11-03": {
+    "ru": "7568c9fb0f",
+    "unit": "day",
+    "title": [
+      "Как оформлять акт осмотра дома / за 1 день вместо 3",
+      "How to issue a building inspection report / in 1 day instead of 3"
+    ],
+    "kc": [
+      "срок акта",
+      "report time"
+    ],
+    "stages": [
+      [
+        "Обход",
+        "Walk-through"
+      ],
+      [
+        "Акт и ведомость",
+        "Report and list"
+      ],
+      [
+        "План ремонта",
+        "Repair plan"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Обойти дом с чек-листом",
+          "Walk round with a checklist"
+        ],
+        "w": [
+          "Техник",
+          "Technician"
+        ],
+        "x": "human",
+        "r": 550,
+        "a": [
+          0.25,
+          140
+        ],
+        "t": [
+          "Техник обходил подвалы, кровли и подъезды с бумажным чек-листом — около 70 обходов в месяц, по два часа на каждый.",
+          "The technician walked basements, roofs and stairwells with a paper checklist — about 70 walk-throughs a month, two hours each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переписать замечания в Word",
+          "Retype notes in Word"
+        ],
+        "w": [
+          "Техник",
+          "Technician"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          1.5,
+          70
+        ],
+        "t": [
+          "Вечером техник переписывал замечания в Word — по часу на обход, а иногда только через день-два.",
+          "In the evening the technician retyped his notes in Word — an hour per walk-through, sometimes only a day or two later."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разложить фото по папкам",
+          "Sort photos into folders"
+        ],
+        "w": [
+          "Техник",
+          "Technician"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          1.25,
+          35
+        ],
+        "t": [
+          "Фото раскладывали по папкам вручную и подписывали по памяти. Готовый акт появлялся через 3 дня после обхода.",
+          "Photos were sorted into folders by hand and labelled from memory. The finished report appeared 3 days after the walk-through."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Свести план ремонта",
+          "Compile the repair plan"
+        ],
+        "w": [
+          "Инженер",
+          "Engineer"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "a": [
+          5,
+          16
+        ],
+        "t": [
+          "План текущего ремонта инженер сводил из актов в таблицу сам — около 16 часов в месяц, и часть дефектов в него не попадала.",
+          "The engineer compiled the routine repair plan from the reports by hand — about 16 hours a month, and some defects never made it in."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать паспорт к зиме",
+          "Sign the certificate"
+        ],
+        "w": [
+          "Инженер",
+          "Engineer"
+        ],
+        "x": "human",
+        "r": 1300,
+        "a": [
+          2,
+          8
+        ],
+        "t": [
+          "Перед отопительным сезоном инженер перебирал акты за год, чтобы подписать паспорт готовности, — часть дефектов к этому времени терялась.",
+          "Before the heating season the engineer went through the year’s reports to sign the readiness certificate — by then some defects had been lost."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Обойти и надиктовать",
+          "Walk round and dictate"
+        ],
+        "w": [
+          "Техник",
+          "Technician"
+        ],
+        "x": "human",
+        "r": 550,
+        "b": [
+          0.25,
+          130
+        ],
+        "t": [
+          "Техник по-прежнему обходит дом, но дефекты сразу фотографирует и надиктовывает замечания в Telegram — без бумаги.",
+          "The technician still walks the building, but photographs defects on the spot and dictates notes into Telegram — no paper."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Составить акт осмотра",
+          "Draft the report"
+        ],
+        "w": [
+          "Агент актов осмотра",
+          "Inspection report agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент актов осмотра разносит замечания и фото по конструктивам и чек-листу и составляет акт — на следующий день после обхода.",
+          "The inspection report agent sorts the notes and photos by building element and checklist and drafts the report — the day after the walk-through."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать дефектную ведомость",
+          "Build the defect list"
+        ],
+        "w": [
+          "Агент дефектных ведомостей",
+          "Defect list agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "par": 1,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент дефектных ведомостей собирает ведомость в Яндекс Таблицах и сравнивает её с прошлым осмотром: что починили, что осталось.",
+          "The defect list agent builds the list in Yandex Sheets and compares it with the last inspection: what was fixed and what is left."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить акт",
+          "Check the report"
+        ],
+        "w": [
+          "Инженер",
+          "Engineer"
+        ],
+        "x": "human",
+        "r": 1300,
+        "b": [
+          0.2,
+          12
+        ],
+        "t": [
+          "Инженер проверяет акты и ведомости и решает, что чинить сразу, а что выносить на общее собрание.",
+          "The engineer checks the reports and lists and decides what to fix right away and what to take to the general meeting."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Собрать план ремонта",
+          "Build the repair plan"
+        ],
+        "w": [
+          "Агент плана текущего ремонта",
+          "Routine repair plan agent"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент плана текущего ремонта собирает план с приоритетами в 1С:ЖКХ и до отопительного сезона напоминает инженеру о невыполненном.",
+          "The routine repair plan agent builds a prioritised plan in 1C:Housing Utilities and reminds the engineer of unfinished work before the heating season."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подписать паспорт к зиме",
+          "Sign the certificate"
+        ],
+        "w": [
+          "Инженер",
+          "Engineer"
+        ],
+        "x": "human",
+        "r": 1300,
+        "b": [
+          1,
+          4
+        ],
+        "t": [
+          "Паспорт готовности к зиме инженер подписывает по списку, где уже видно, что сделано, — дефекты больше не теряются между сезонами.",
+          "The engineer signs the winter readiness certificate from a list that already shows what was done — defects no longer get lost between seasons."
+        ]
+      }
+    ],
+    "end": [
+      "Акты и ведомости — агентам. Ремонт — инженеру.",
+      "Reports and lists — to the agents. Repairs — to the engineer."
+    ]
+  },
+  "sm11-04": {
+    "ru": "e87a401bd2",
+    "unit": "day",
+    "title": [
+      "Как в 2 раза сократить потери / от пропущенной индексации аренды",
+      "How to cut losses / from missed rent indexation 2x"
+    ],
+    "kc": [
+      "потери на индексации",
+      "indexation losses"
+    ],
+    "stages": [
+      [
+        "Реестр договоров",
+        "Lease register"
+      ],
+      [
+        "Индексация",
+        "Indexation"
+      ],
+      [
+        "Ставки и сроки",
+        "Rates and terms"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Вести сроки в Excel",
+          "Track dates in Excel"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          6
+        ],
+        "t": [
+          "Сроки индексации, окончания договоров и обеспечительных платежей юрист держал в Excel по 120 договорам и обновлял вручную.",
+          "The lawyer kept indexation dates, lease end dates and security deposits for 120 leases in Excel and updated them by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вспомнить об индексации",
+          "Remember the indexation"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          30,
+          4
+        ],
+        "t": [
+          "Об индексации вспоминали, когда арендатор уже месяц-другой платил по старой ставке.",
+          "The indexation came to mind only after a tenant had been paying the old rate for a month or two."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подготовить уведомление",
+          "Prepare the notice"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          10
+        ],
+        "t": [
+          "Новую ставку юрист считал по договору и готовил уведомление — около часа на каждую из 10 индексаций в месяц, но уже с опозданием.",
+          "The lawyer calculated the new rate from the lease and prepared the notice — about an hour for each of the 10 indexations a month, but already late."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить допсоглашение",
+          "Draft the supplement"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          10
+        ],
+        "t": [
+          "Допсоглашение составляли отдельно, и часть арендаторов отказывалась доплачивать за прошлые месяцы — так терялось 2,4 млн ₽ в год.",
+          "The supplementary agreement was drafted separately, and some tenants refused to pay extra for past months — ₽2.4M was lost that way every year."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поменять ставку в 1С",
+          "Change the rate in 1C"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          3
+        ],
+        "t": [
+          "После подписания бухгалтер вручную менял ставку в начислениях 1С — иногда ещё через месяц.",
+          "After signing, the accountant changed the rate in the 1C charges by hand — sometimes a month later."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Договориться о продлении",
+          "Negotiate a renewal"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2200,
+        "a": [
+          20,
+          6
+        ],
+        "t": [
+          "О съезде крупного арендатора узнавали за месяц, и на переговоры о продлении у управляющего почти не оставалось времени.",
+          "The departure of a large tenant became known a month ahead, leaving the manager almost no time to negotiate a renewal."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Внести договор в реестр",
+          "Add the lease to the register"
+        ],
+        "w": [
+          "Агент реестра договоров",
+          "Lease register agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент реестра договоров вносит договоры и допсоглашения в реестр: порядок индексации, срок окончания, обеспечительный платёж, страховку.",
+          "The lease register agent enters leases and supplements in the register: indexation terms, end date, security deposit and insurance."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Ставка и допсоглашение",
+          "New rate and supplement"
+        ],
+        "w": [
+          "Агент индексации ставок",
+          "Rate indexation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "За 45 дней до индексации агент индексации ставок считает новую ставку по договору и готовит уведомление и допсоглашение.",
+          "Forty-five days before indexation the rate indexation agent calculates the new rate under the lease and prepares the notice and the supplement."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить документы",
+          "Check the documents"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          5
+        ],
+        "t": [
+          "Юрист проверяет уведомления и допсоглашения — полчаса на документ вместо того, чтобы составлять каждый с нуля.",
+          "The lawyer checks the notices and supplements — half an hour per document instead of writing each one from scratch."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Рискуем арендатором?",
+          "Risking the tenant?"
+        ],
+        "n": [
+          "Решить без индексации",
+          "Decide to skip indexing"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2200,
+        "t": [
+          "Если индексация может увести ценного арендатора, решает управляющий — иногда ставку оставляют ради удержания.",
+          "If indexation could drive away a valuable tenant, the manager decides — sometimes the rate stays the same to keep them."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Поменять ставку в 1С",
+          "Update the rate in 1C"
+        ],
+        "w": [
+          "Агент индексации ставок",
+          "Rate indexation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "После подписания в Контур.Диадоке агент сам меняет ставку в 1С:Аренда — начисления идут по новой ставке с первого месяца.",
+          "Once signed in Kontur.Diadoc, the agent updates the rate in 1C:Rental itself — charges use the new rate from the first month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Напомнить за полгода",
+          "Remind 6 months ahead"
+        ],
+        "w": [
+          "Агент сроков договоров",
+          "Lease deadline agent"
+        ],
+        "x": "ai",
+        "r": 2200,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "За полгода до конца договора агент сроков договоров ставит управляющему задачу в Битрикс24 — начать переговоры.",
+          "Six months before a lease ends, the lease deadline agent sets the manager a task in Bitrix24 to start negotiations."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Договориться о продлении",
+          "Negotiate a renewal"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2200,
+        "b": [
+          20,
+          6
+        ],
+        "t": [
+          "Переговоры о продлении управляющий начинает за полгода, а не за месяц. Потери от пропущенной индексации — 1,2 млн ₽ в год вместо 2,4.",
+          "The manager starts renewal talks six months ahead instead of one. Losses from missed indexation are ₽1.2M a year instead of ₽2.4M."
+        ]
+      }
+    ],
+    "end": [
+      "Реестр и индексация — агентам. Переговоры — управляющему.",
+      "Register and indexation — to the agents. Talks — to the manager."
+    ]
+  },
+  "sm11-05": {
+    "ru": "cc12d87628",
+    "unit": "hour",
+    "title": [
+      "Как поднять конверсию заявок в аренду бокса / на 33%",
+      "How to raise the lead-to-rental conversion for storage units / by 33%"
+    ],
+    "kc": [
+      "конверсия в аренду",
+      "lead-to-rental"
+    ],
+    "stages": [
+      [
+        "Заявка",
+        "Inquiry"
+      ],
+      [
+        "Подбор и бронь",
+        "Pick and book"
+      ],
+      [
+        "Договор и доступ",
+        "Contract, access"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать заявку",
+          "Sort an inquiry"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          3,
+          38
+        ],
+        "t": [
+          "Заявки с сайта и Авито менеджер разбирал между показами — около 450 в месяц — и перезванивал через несколько часов.",
+          "The manager went through inquiries from the website and Avito between viewings — about 450 a month — and called back hours later."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Перезвонить клиенту",
+          "Call the client back"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          2,
+          75
+        ],
+        "loop": [
+          "не дозвонились — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Дозвониться удавалось не с первого раза, а клиент за это время уже писал соседям.",
+          "It often took more than one call to get through, and by then the client had already written to competitors next door."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать размер бокса",
+          "Pick the unit size"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.2,
+          38
+        ],
+        "t": [
+          "Клиент не понимал, какой бокс ему нужен, и менеджер подбирал размер на словах — по описанию вещей.",
+          "The client did not know which unit they needed, so the manager guessed the size from a verbal description of their things."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Забронировать по телефону",
+          "Reserve by phone"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.1,
+          15
+        ],
+        "t": [
+          "Цену и бронь согласовывали по телефону, а скидку за срок вспоминали не всегда.",
+          "Price and reservation were agreed by phone, and the discount for a longer term was not always mentioned."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать на площадке",
+          "Sign on site"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          24,
+          40
+        ],
+        "t": [
+          "Договор подписывали только на площадке: клиенту нужно было приехать, и многие уходили к соседям. Из 100 заявок бокс снимали 18.",
+          "The contract could only be signed on site: the client had to come over, and many went to competitors instead. Out of 100 inquiries, 18 rented a unit."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выдать код доступа",
+          "Issue the access code"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.1,
+          7
+        ],
+        "t": [
+          "Код доступа и правила менеджер выдавал на месте, после оплаты.",
+          "The manager handed over the access code and the rules on site, after payment."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Ответить за минуту",
+          "Reply within a minute"
+        ],
+        "w": [
+          "Агент ответов на заявки",
+          "Inquiry response agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент ответов на заявки отвечает за минуту в WhatsApp, Telegram и на Авито — перезванивать и догонять клиента больше не нужно.",
+          "The inquiry response agent replies within a minute in WhatsApp, Telegram and on Avito — no more calling back and chasing the client."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать бокс по фото",
+          "Pick a unit from photos"
+        ],
+        "w": [
+          "Агент подбора бокса",
+          "Unit selection agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент подбора бокса по списку вещей или фото подбирает размер и показывает свободные ячейки, цену и скидку за срок.",
+          "The unit selection agent picks the size from a list of things or photos and shows free units, the price and the discount for a longer term."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Забронировать бокс",
+          "Reserve the unit"
+        ],
+        "w": [
+          "Агент подбора бокса",
+          "Unit selection agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Тот же агент бронирует выбранный бокс в amoCRM, чтобы его не отдали другому клиенту.",
+          "The same agent reserves the chosen unit in amoCRM so it is not given to another client."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Показать бокс",
+          "Show the unit"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          1,
+          25
+        ],
+        "t": [
+          "Кто хочет посмотреть бокс вживую, тому показывает менеджер; он же решает по корпоративным клиентам и нестандартным срокам.",
+          "The manager shows units to those who want to see them in person and decides on corporate clients and non-standard terms."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Договор по коду из СМС",
+          "Contract via SMS code"
+        ],
+        "w": [
+          "Агент онлайн-договора и оплаты",
+          "Online contract and payment agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.3,
+          2
+        ],
+        "t": [
+          "Агент онлайн-договора и оплаты отправляет договор на подпись по коду из СМС и ссылку на оплату через ЮKassa — ехать на площадку не нужно.",
+          "The online contract and payment agent sends the contract for signing by SMS code and a YooKassa payment link — no trip to the site needed."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Выдать код доступа",
+          "Issue the access code"
+        ],
+        "w": [
+          "Агент онлайн-договора и оплаты",
+          "Online contract and payment agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "После оплаты агент выдаёт код доступа и инструкцию. Из 100 заявок бокс арендуют 24 вместо 18.",
+          "After payment the agent issues the access code and instructions. Out of 100 inquiries, 24 now rent a unit instead of 18."
+        ]
+      }
+    ],
+    "end": [
+      "Заявки и договоры — агентам. Показы — менеджеру.",
+      "Inquiries and contracts — to the agents. Viewings — to the manager."
+    ]
+  },
+  "sm11-06": {
+    "ru": "d0ad409990",
+    "unit": "day",
+    "title": [
+      "Как продлевать абонементы коворкинга / на 20% чаще",
+      "How to renew coworking memberships / 20% more often"
+    ],
+    "kc": [
+      "продлили",
+      "renewed"
+    ],
+    "stages": [
+      [
+        "Конец абонемента",
+        "Membership ends"
+      ],
+      [
+        "Подбор тарифа",
+        "Plan choice"
+      ],
+      [
+        "Оплата и доступ",
+        "Payment, access"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобраться у турникета",
+          "Sort it out at the gate"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          25
+        ],
+        "t": [
+          "Что абонемент закончился, администратор узнавал, когда карта резидента не проходила турникет, — около 150 раз в месяц.",
+          "The administrator learned a membership had expired when the resident’s card failed at the turnstile — about 150 times a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Предложить тот же тариф",
+          "Offer the same plan"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.5,
+          25
+        ],
+        "t": [
+          "Продление предлагали тем же тарифом: посещаемость по СКУД никто не смотрел.",
+          "Renewal was offered on the same plan: nobody looked at attendance in the access control system."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оформить уход резидента",
+          "Process a resident leaving"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.2,
+          9
+        ],
+        "t": [
+          "Кто ходил два дня в неделю, переплачивал за фикс-стол и уходил, а администратор просто закрывал доступ. Продлевали 65%.",
+          "Those who came two days a week overpaid for a fixed desk and left, and the administrator simply closed their access. 65% renewed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить счёт",
+          "Issue an invoice"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          25
+        ],
+        "t": [
+          "Счёт на продление администратор выставлял вручную и ждал оплату по реквизитам.",
+          "The administrator issued the renewal invoice by hand and waited for a bank transfer."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Продлить доступ в СКУД",
+          "Extend access by hand"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.5,
+          13
+        ],
+        "t": [
+          "После оплаты доступ в СКУД продлевали руками — иногда на следующий день, и резидент снова стоял у турникета.",
+          "After payment, access was extended by hand — sometimes the next day, and the resident was stuck at the turnstile again."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Предупредить за 7 дней",
+          "Alert 7 days ahead"
+        ],
+        "w": [
+          "Агент продления абонементов",
+          "Membership renewal agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "За 7 дней до конца абонемента агент продления абонементов пишет резиденту в Telegram или WhatsApp — турникет больше не сюрприз.",
+          "Seven days before a membership ends, the membership renewal agent writes to the resident in Telegram or WhatsApp — no more surprises at the turnstile."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать тариф по СКУД",
+          "Match a plan to visits"
+        ],
+        "w": [
+          "Агент подбора тарифа",
+          "Plan selection agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент подбора тарифа сверяет посещения по СКУД и брони переговорных и предлагает тариф под график: гибкие дни, фикс-стол или офис на команду.",
+          "The plan selection agent checks visits in the access control system and meeting room bookings and offers a plan that fits: flexible days, a fixed desk or a team office."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Передать риск ухода",
+          "Flag churn risk"
+        ],
+        "w": [
+          "Агент рисков ухода резидентов",
+          "Resident churn risk agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "par": 1,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент рисков ухода резидентов заранее передаёт менеджеру тех, кто стал ходить реже, — до того, как они решат уйти.",
+          "The resident churn risk agent passes those who come less often to the manager in advance — before they decide to leave."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поговорить с командой",
+          "Talk to the team"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          12
+        ],
+        "t": [
+          "Менеджер говорит с командами и офисными резидентами и решает о скидках и индивидуальных условиях.",
+          "The manager talks to teams and office residents and decides on discounts and individual terms."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Отправить ссылку на оплату",
+          "Send a payment link"
+        ],
+        "w": [
+          "Агент продления абонементов",
+          "Membership renewal agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент продления отправляет ссылку на оплату через ЮKassa — без счетов и ожидания перевода.",
+          "The renewal agent sends a YooKassa payment link — no invoices and no waiting for a transfer."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Продлить доступ",
+          "Extend access"
+        ],
+        "w": [
+          "Агент продления абонементов",
+          "Membership renewal agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "После оплаты агент сам продлевает доступ в СКУД. Продлевают 78% резидентов вместо 65%.",
+          "After payment the agent extends access in the access control system itself. 78% of residents renew instead of 65%."
+        ]
+      }
+    ],
+    "end": [
+      "Продления и тарифы — агентам. Скидки — менеджеру.",
+      "Renewals and plans — to the agents. Discounts — to the manager."
+    ]
+  },
+  "sm11-07": {
+    "ru": "3105390951",
+    "unit": "day",
+    "title": [
+      "Как выставлять арендаторам счета за коммуналку / за 1 день вместо 3",
+      "How to invoice tenants for utilities / in 1 day instead of 3"
+    ],
+    "kc": [
+      "срок счетов",
+      "invoicing time"
+    ],
+    "stages": [
+      [
+        "Показания",
+        "Readings"
+      ],
+      [
+        "Расчёт",
+        "Calculation"
+      ],
+      [
+        "Счета и ЭДО",
+        "Invoices and EDI"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Переписать показания",
+          "Copy down the readings"
+        ],
+        "w": [
+          "Техник",
+          "Technician"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          12
+        ],
+        "t": [
+          "Техник обходил 180 субсчётчиков и переписывал показания в тетрадь — около 12 часов в месяц.",
+          "The technician went round 180 submeters and copied the readings into a notebook — about 12 hours a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Перенести в Excel",
+          "Enter them in Excel"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          6
+        ],
+        "t": [
+          "Бухгалтер переносил показания из тетради в Excel — с ошибками в цифрах, которые никто не проверял.",
+          "The accountant typed the readings from the notebook into Excel — with errors in the figures that nobody checked."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать возмещение",
+          "Calculate reimbursement"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          16
+        ],
+        "t": [
+          "Возмещение электричества и воды бухгалтер считал в Excel по тарифам и долям общих площадей — около двух рабочих дней.",
+          "The accountant calculated electricity and water reimbursement in Excel by tariffs and shares of common areas — about two working days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить счета и акты",
+          "Issue invoices and acts"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          8
+        ],
+        "t": [
+          "Счета и акты на 95 арендаторов бухгалтер готовил в 1С и отправлял — на всё уходило 3 рабочих дня.",
+          "The accountant prepared invoices and acts for 95 tenants in 1C and sent them out — the whole job took 3 working days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать спор",
+          "Settle a dispute"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          3,
+          6
+        ],
+        "loop": [
+          "ошибка — пересчитать",
+          "error — recalculate"
+        ],
+        "t": [
+          "Ошибки в показаниях всплывали в спорах с арендаторами: управляющий разбирался, а бухгалтер пересчитывал и выставлял счёт заново.",
+          "Reading errors surfaced in disputes with tenants: the manager looked into them, and the accountant recalculated and reissued the invoice."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Сфотографировать счётчики",
+          "Photograph the meters"
+        ],
+        "w": [
+          "Техник",
+          "Technician"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Счётчики вне АСКУЭ техник просто фотографирует и отправляет в Telegram — тетрадь больше не нужна.",
+          "Meters outside the automated metering system the technician simply photographs and sends to Telegram — no more notebook."
+        ]
+      },
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Распознать показания",
+          "Recognise the readings"
+        ],
+        "w": [
+          "Агент распознавания показаний",
+          "Meter reading recognition agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент распознавания показаний забирает данные из АСКУЭ здания и с фото техника и сверяет их с прошлым месяцем.",
+          "The meter reading recognition agent takes data from the building’s metering system and the technician’s photos and compares it with last month."
+        ]
+      },
+      {
+        "s": 0,
+        "alt": [
+          "Скачок или ошибка?",
+          "A spike or an error?"
+        ],
+        "n": [
+          "Проверить отклонение",
+          "Check the deviation"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Скачки и явные ошибки агент отмечает, и их проверяет бухгалтер — до счёта, а не в споре с арендатором.",
+          "The agent flags spikes and obvious errors, and the accountant checks them — before invoicing, not in a dispute with the tenant."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать возмещение",
+          "Calculate reimbursement"
+        ],
+        "w": [
+          "Агент расчёта возмещения",
+          "Reimbursement calculation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент расчёта возмещения считает электричество и воду по тарифам ресурсоснабжающих организаций и долям общих площадей.",
+          "The reimbursement calculation agent calculates electricity and water by the utilities’ tariffs and shares of common areas."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить счета и акты",
+          "Prepare invoices and acts"
+        ],
+        "w": [
+          "Агент счетов и актов",
+          "Invoice and act agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент счетов и актов готовит счета и акты в 1С:Аренда с расшифровкой показаний по каждому арендатору.",
+          "The invoice and act agent prepares invoices and acts in 1C:Rental with a breakdown of readings for each tenant."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать счета",
+          "Sign the invoices"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.2,
+          3
+        ],
+        "t": [
+          "Бухгалтер подписывает счета, и агент отправляет их по Контур.Диадоку. Всё выставление занимает рабочий день вместо трёх.",
+          "The accountant signs the invoices, and the agent sends them via Kontur.Diadoc. Invoicing takes one working day instead of three."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить спорное начисление",
+          "Resolve a disputed charge"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Спорные начисления с арендаторами решает управляющий — их стало меньше: в расшифровке видно каждое показание.",
+          "The manager resolves disputed charges with tenants — there are fewer of them now, since the breakdown shows every reading."
+        ]
+      }
+    ],
+    "end": [
+      "Показания и счета — агентам. Споры — управляющему.",
+      "Readings and invoices — to the agents. Disputes — to the manager."
+    ]
+  },
+  "sm11-08": {
+    "ru": "13aa99e5a8",
+    "unit": "day",
+    "title": [
+      "Как набирать кворум на собраниях собственников / на 40% чаще",
+      "How to reach quorum at owners' meetings / 40% more often"
+    ],
+    "kc": [
+      "кворум с 1-го раза",
+      "first-time quorum"
+    ],
+    "stages": [
+      [
+        "Уведомление",
+        "Notice"
+      ],
+      [
+        "Голосование",
+        "Voting"
+      ],
+      [
+        "Протокол",
+        "Minutes"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Подготовить уведомления",
+          "Prepare the notices"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          5,
+          12
+        ],
+        "t": [
+          "Юрист готовил повестку, сообщения о собрании и бюллетени — около десяти часов на каждое из 15 собраний в год.",
+          "The lawyer prepared the agenda, meeting notices and ballots — about ten hours for each of the 15 meetings a year."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Разнести бюллетени",
+          "Deliver the ballots"
+        ],
+        "w": [
+          "Техник",
+          "Technician"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          5,
+          30
+        ],
+        "t": [
+          "Техники разносили бюллетени по квартирам — до 600 собственников в доме, и многих не заставали дома.",
+          "Technicians delivered ballots door to door — up to 600 owners per building, and many were not at home."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать бюллетени",
+          "Collect the ballots"
+        ],
+        "w": [
+          "Техник",
+          "Technician"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          10,
+          20
+        ],
+        "t": [
+          "Заполненные бюллетени собирали по квартирам, а кто ещё не голосовал, никто не знал до конца срока.",
+          "Completed ballots were collected flat by flat, and nobody knew who had not voted yet until the deadline."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать голоса в Excel",
+          "Count votes in Excel"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          20
+        ],
+        "t": [
+          "Голоса считали в Excel по выписке ЕГРН и путались в долях и площадях.",
+          "Votes were counted in Excel from the property register extract, with shares and floor areas getting mixed up."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переделать протокол",
+          "Redo the minutes"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          10
+        ],
+        "loop": [
+          "ошибка в долях — заново",
+          "share error — redo"
+        ],
+        "t": [
+          "Протокол переделывали из-за ошибок в долях, а каждое второе собрание так и не набирало кворум.",
+          "The minutes were redone because of share errors, and every second meeting failed to reach quorum."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Уведомление и бюллетени",
+          "Notice and ballots"
+        ],
+        "w": [
+          "Агент уведомлений и бюллетеней",
+          "Notice and ballot agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент уведомлений и бюллетеней готовит уведомление и бюллетени по повестке, которую утвердил юрист.",
+          "The notice and ballot agent prepares the notice and ballots from the agenda the lawyer approved."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Разослать в чаты и ГИС ЖКХ",
+          "Send to chats and GIS ZhKH"
+        ],
+        "w": [
+          "Агент уведомлений и бюллетеней",
+          "Notice and ballot agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Тот же агент рассылает уведомление в чатах домов в Telegram и WhatsApp и через ГИС ЖКХ — голосовать можно через Госуслуги.",
+          "The same agent sends the notice to building chats in Telegram and WhatsApp and through GIS ZhKH — owners can vote via Gosuslugi."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить не голосовавшим",
+          "Remind non-voters"
+        ],
+        "w": [
+          "Агент уведомлений и бюллетеней",
+          "Notice and ballot agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Тем, кто ещё не голосовал, агент напоминает, и ход кворума виден каждый день, а не в последний вечер.",
+          "The agent reminds those who have not voted yet, and quorum progress is visible every day, not on the last evening."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выступить на очной части",
+          "Speak at the meeting"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.2,
+          3
+        ],
+        "t": [
+          "Управляющий выступает на очной части собрания и отвечает собственникам на вопросы.",
+          "The manager speaks at the in-person part of the meeting and answers owners’ questions."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Посчитать голоса",
+          "Count the votes"
+        ],
+        "w": [
+          "Агент подсчёта голосов",
+          "Vote counting agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент подсчёта голосов сверяет бюллетени с реестром собственников и считает голоса по площадям и долям.",
+          "The vote counting agent checks ballots against the register of owners and counts votes by floor area and share."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Протокол и пакет для ГЖИ",
+          "Minutes and filing pack"
+        ],
+        "w": [
+          "Агент протокола собрания",
+          "Meeting minutes agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.2,
+          0.5
+        ],
+        "t": [
+          "Агент протокола собрания готовит протокол и пакет документов для передачи в ГЖИ.",
+          "The meeting minutes agent prepares the minutes and the document pack for the housing inspectorate."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить протокол",
+          "Check the minutes"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "Юрист проверяет протокол и спорные бюллетени. Кворум с первого раза теперь набирают 7 собраний из 10.",
+          "The lawyer checks the minutes and disputed ballots. Seven meetings in ten now reach quorum the first time."
+        ]
+      }
+    ],
+    "end": [
+      "Рассылки и подсчёт — агентам. Протокол — юристу.",
+      "Notices and counting — to the agents. Minutes — to the lawyer."
+    ]
+  },
+  "sm11-09": {
+    "ru": "ac76905803",
+    "unit": "day",
+    "title": [
+      "Как сдавать отчёт собственнику объекта / на 7 дней раньше",
+      "How to deliver the owner's report / 7 days earlier"
+    ],
+    "kc": [
+      "срок отчёта",
+      "report time"
+    ],
+    "stages": [
+      [
+        "Выгрузка данных",
+        "Data export"
+      ],
+      [
+        "Показатели",
+        "Metrics"
+      ],
+      [
+        "Отчёт",
+        "Report"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить данные",
+          "Export the data"
+        ],
+        "w": [
+          "Финансист",
+          "Finance officer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          3,
+          14
+        ],
+        "t": [
+          "После закрытия месяца финансист выгружал начисления, оплаты и расходы по каждому из 7 объектов — по два часа на объект.",
+          "After month close the finance officer exported charges, payments and expenses for each of the 7 properties — two hours per property."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести в Excel",
+          "Compile in Excel"
+        ],
+        "w": [
+          "Финансист",
+          "Finance officer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          3,
+          21
+        ],
+        "t": [
+          "Данные сводили в Excel вручную: заполняемость, ставки и собираемость считали формулами, которые то и дело ломались.",
+          "The data was compiled in Excel by hand: occupancy, rates and collection were calculated with formulas that kept breaking."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать комментарии",
+          "Write the comments"
+        ],
+        "w": [
+          "Финансист",
+          "Finance officer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          2,
+          14
+        ],
+        "t": [
+          "Отклонения от бюджета финансист объяснял комментариями сам — отчёт уходил собственнику на 10-й рабочий день.",
+          "The finance officer explained budget variances in his own comments — the report reached the owner on the 10th working day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на вопросы",
+          "Answer questions"
+        ],
+        "w": [
+          "Финансист",
+          "Finance officer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          5,
+          10
+        ],
+        "loop": [
+          "новый вопрос — снова",
+          "new question — again"
+        ],
+        "t": [
+          "Вопросы собственника по цифрам решали ещё неделю — письмами и перевыгрузками.",
+          "The owner’s questions about the figures took another week — emails and re-exports."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Встретиться с собственником",
+          "Meet the owner"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          1,
+          7
+        ],
+        "t": [
+          "Управляющий встречался с собственником по каждому объекту, часто без готовых ответов на вопросы.",
+          "The manager met the owner for each property, often without ready answers to their questions."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать данные по объекту",
+          "Collect property data"
+        ],
+        "w": [
+          "Агент сбора данных по объекту",
+          "Property data collection agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Агент сбора данных по объекту забирает начисления, оплаты, расходы на эксплуатацию и заявки из 1С:Аренда и банк-клиента.",
+          "The property data collection agent pulls charges, payments, operating expenses and requests from 1C:Rental and online banking."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать показатели",
+          "Calculate the metrics"
+        ],
+        "w": [
+          "Агент расчёта показателей",
+          "Metrics calculation agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Агент расчёта показателей считает заполняемость, среднюю ставку, собираемость и операционный доход и сравнивает с бюджетом и прошлым месяцем.",
+          "The metrics calculation agent calculates occupancy, average rate, collection and operating income and compares them with the budget and last month."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Объяснить отклонения",
+          "Explain the variances"
+        ],
+        "w": [
+          "Агент отчёта собственнику",
+          "Owner report agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент отчёта собственнику объясняет отклонения и собирает черновик отчёта с графиками — к третьему рабочему дню.",
+          "The owner report agent explains the variances and assembles a draft report with charts — by the third working day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить выводы",
+          "Check the conclusions"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Управляющий проверяет выводы и добавляет планы по свободным площадям — то, чего агент знать не может.",
+          "The manager checks the conclusions and adds plans for vacant space — things the agent cannot know."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на вопросы",
+          "Answer questions"
+        ],
+        "w": [
+          "Финансист",
+          "Finance officer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "Вопросов по цифрам стало меньше: отклонения объяснены в отчёте, и на оставшиеся финансист отвечает за день.",
+          "There are fewer questions about the figures: variances are explained in the report, and the finance officer answers the rest within a day."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Встретиться с собственником",
+          "Meet the owner"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          7
+        ],
+        "t": [
+          "Встречу с собственником управляющий проводит по отчёту, который готов на 3-й рабочий день вместо 10-го.",
+          "The manager meets the owner with a report that is ready on the 3rd working day instead of the 10th."
+        ]
+      }
+    ],
+    "end": [
+      "Сбор и расчёт — агентам. Выводы — управляющему.",
+      "Data and metrics — to the agents. Conclusions — to the manager."
+    ]
+  },
+  "sm11-10": {
+    "ru": "71769a92d3",
+    "unit": "day",
+    "title": [
+      "Как в 2 раза реже нарушать срок / ответа на обращения жителей",
+      "How to miss resident reply deadlines / 2x less often"
+    ],
+    "kc": [
+      "просрочка ответов",
+      "late replies"
+    ],
+    "stages": [
+      [
+        "Регистрация",
+        "Registration"
+      ],
+      [
+        "Сбор данных",
+        "Data gathering"
+      ],
+      [
+        "Ответ",
+        "Reply"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Внести в журнал",
+          "Enter in the log"
+        ],
+        "w": [
+          "Секретарь",
+          "Secretary"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          29
+        ],
+        "t": [
+          "Обращения приходили через ГИС ЖКХ, почту и приёмную, и секретарь вносила их в журнал — около 350 в месяц.",
+          "Appeals came in through GIS ZhKH, email and the front office, and the secretary entered them in a log — about 350 a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить данные у мастера",
+          "Ask the foreman for data"
+        ],
+        "w": [
+          "Секретарь",
+          "Secretary"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          5,
+          58
+        ],
+        "loop": [
+          "не прислали — напомнить",
+          "nothing sent — chase again"
+        ],
+        "t": [
+          "Акты и сведения у мастеров собирали звонками — ответа ждали днями, и приходилось напоминать снова.",
+          "Reports and details were gathered from foremen by phone — answers took days, and they had to be chased again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти начисления",
+          "Find the charges"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          33
+        ],
+        "t": [
+          "Бухгалтер искал начисления и перерасчёты в 1С:ЖКХ между своими задачами, и обращения ждали в очереди.",
+          "The accountant looked up charges and recalculations in 1C:Housing Utilities between other tasks, and appeals waited in the queue."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать ответ",
+          "Write the reply"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1400,
+        "a": [
+          5,
+          88
+        ],
+        "t": [
+          "Ответ писали с нуля: юрист собирал документы и формулировки — по 15 минут на обращение.",
+          "Replies were written from scratch: the lawyer gathered documents and wording — 15 minutes per appeal."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать у директора",
+          "Get the director to sign"
+        ],
+        "w": [
+          "Директор",
+          "Director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          3,
+          12
+        ],
+        "t": [
+          "Ответ подписывал директор. Сроки никто не отслеживал: каждый четвёртый ответ опаздывал, и жители шли в ГЖИ.",
+          "The director signed the reply. Nobody tracked deadlines: every fourth reply was late, and residents went to the housing inspectorate."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Зарегистрировать обращение",
+          "Register the appeal"
+        ],
+        "w": [
+          "Агент регистрации обращений",
+          "Appeal registration agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент регистрации обращений забирает обращения из ГИС ЖКХ, Яндекс Почты и сканов приёмной, регистрирует их и ставит срок по типу обращения.",
+          "The appeal registration agent collects appeals from GIS ZhKH, Yandex Mail and front-office scans, registers them and sets a deadline by type."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Запросить акты и начисления",
+          "Request reports and charges"
+        ],
+        "w": [
+          "Агент сбора данных для ответа",
+          "Response data collection agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент сбора данных для ответа запрашивает у мастера или бухгалтерии в Битрикс24 нужное: акты, начисления, перерасчёты.",
+          "The response data collection agent asks the foreman or the accounts team in Bitrix24 for what is needed: reports, charges, recalculations."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить до срока",
+          "Remind before the deadline"
+        ],
+        "w": [
+          "Агент контроля сроков",
+          "Deadline control agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "par": 1,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент контроля сроков следит за каждым обращением и напоминает ответственным до истечения срока.",
+          "The deadline control agent tracks every appeal and reminds those responsible before the deadline runs out."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить проект ответа",
+          "Draft the reply"
+        ],
+        "w": [
+          "Агент сбора данных для ответа",
+          "Response data collection agent"
+        ],
+        "x": "ai",
+        "r": 1400,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент сбора данных готовит проект ответа со ссылками на документы — юристу не нужно писать с нуля.",
+          "The data collection agent drafts the reply with references to documents — the lawyer no longer writes from scratch."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить спорные ответы",
+          "Check disputed replies"
+        ],
+        "w": [
+          "Юрист + главный инженер",
+          "Lawyer + chief engineer"
+        ],
+        "x": "human",
+        "r": 1600,
+        "b": [
+          0.5,
+          17
+        ],
+        "t": [
+          "Ответы по спорным начислениям и качеству услуг проверяют юрист и главный инженер — около 100 в месяц, по десять минут.",
+          "Replies on disputed charges and service quality are checked by the lawyer and the chief engineer — about 100 a month, ten minutes each."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подписать ответ",
+          "Sign the reply"
+        ],
+        "w": [
+          "Директор",
+          "Director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          1,
+          12
+        ],
+        "t": [
+          "Директор подписывает ответ вовремя: опаздывают 12% ответов вместо 24%.",
+          "The director signs the reply on time: 12% of replies are late instead of 24%."
+        ]
+      }
+    ],
+    "end": [
+      "Сроки и черновики — агентам. Подпись — директору.",
+      "Deadlines and drafts — to the agents. Signing — to the director."
+    ]
+  }
+}

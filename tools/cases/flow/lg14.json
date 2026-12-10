@@ -1,0 +1,2968 @@
+{
+  "lg14-01": {
+    "ru": "2a40fbe84c",
+    "unit": "day",
+    "title": [
+      "Как снизить месячный отток абонентов / на 20%",
+      "How to cut monthly subscriber churn / by 20%"
+    ],
+    "kc": [
+      "месячный отток",
+      "monthly churn"
+    ],
+    "stages": [
+      [
+        "Риск ухода",
+        "Churn risk"
+      ],
+      [
+        "Предложение",
+        "Offer"
+      ],
+      [
+        "Контакт и итог",
+        "Contact and result"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Пересчитать модель оттока",
+          "Rerun the churn model"
+        ],
+        "w": [
+          "Аналитик данных",
+          "Data analyst"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          30,
+          640
+        ],
+        "t": [
+          "Аналитики пересчитывали модель оттока раз в месяц на хранилище данных — четыре человека почти целиком.",
+          "Analysts reran the churn model once a month on the data warehouse — almost the full time of four people."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить списки",
+          "Export retention lists"
+        ],
+        "w": [
+          "Аналитик данных",
+          "Data analyst"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          5,
+          160
+        ],
+        "t": [
+          "Списки на удержание уходили в колл-центр с опозданием — часть абонентов к этому времени уже переносила номер.",
+          "Retention lists reached the call center late — by then some subscribers were already porting their number."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Дать всем одну скидку",
+          "Give everyone one discount"
+        ],
+        "w": [
+          "Менеджер удержания",
+          "Retention manager"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          300
+        ],
+        "t": [
+          "Предложение было одно на всех: скидка доставалась и тем, кто ушёл бы и так, а тем, у кого дома плохая связь, не предлагали ничего.",
+          "There was one offer for everyone: the discount went to those who would leave anyway, and those with poor coverage at home got nothing."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обзвонить по списку",
+          "Call down the list"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          5,
+          9000
+        ],
+        "t": [
+          "Колл-центр обзванивал всех из списка подряд — около 90 тыс. звонков в месяц.",
+          "The call center phoned everyone on the list in turn — about 90,000 calls a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перезвонить недозвонившимся",
+          "Call back the unreached"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          3,
+          4000
+        ],
+        "loop": [
+          "не взяли трубку — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Тем, кто не брал трубку, звонили снова и снова. Каждый месяц всё равно уходили 2% абонентов.",
+          "Those who did not pick up were called again and again. Still, 2% of subscribers left every month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подвести итоги кампании",
+          "Review campaign results"
+        ],
+        "w": [
+          "Менеджер удержания",
+          "Retention manager"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          10,
+          120
+        ],
+        "t": [
+          "Итоги кампании сводили вручную через месяц, и понять, что сработало, было трудно.",
+          "Campaign results were compiled by hand a month later, and it was hard to tell what had worked."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать риск каждую ночь",
+          "Score risk every night"
+        ],
+        "w": [
+          "Агент оценки риска ухода",
+          "Churn risk scoring agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          0.5,
+          80
+        ],
+        "t": [
+          "Агент оценки риска ухода каждую ночь пересчитывает риск по каждому из 4,5 млн абонентов: падение трафика, жалобы на связь, вопросы о переносе номера.",
+          "Every night the churn risk scoring agent rescores each of the 4.5 million subscribers: falling traffic, coverage complaints, questions about porting the number."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать предложение",
+          "Pick an offer"
+        ],
+        "w": [
+          "Агент подбора предложения",
+          "Offer selection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Агент подбора предложения определяет вероятную причину и подбирает своё: тариф, пакет или решение проблемы со связью.",
+          "The offer selection agent identifies the likely reason and picks a fitting offer: a plan, a bundle or a fix for the coverage problem."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить правила и бюджет",
+          "Approve rules and budget"
+        ],
+        "w": [
+          "Руководитель удержания",
+          "Head of retention"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          5,
+          40
+        ],
+        "t": [
+          "Руководитель удержания утверждает правила предложений и бюджет скидок — агент работает только в их рамках.",
+          "The head of retention approves the offer rules and the discount budget — the agent works only within them."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отправить SMS или пуш",
+          "Send SMS or push"
+        ],
+        "w": [
+          "Агент запуска кампаний",
+          "Campaign launch agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент запуска кампаний сам отправляет SMS или пуш в приложении — без обзвона всех подряд.",
+          "The campaign launch agent sends an SMS or an in-app push itself — no calling everyone in turn."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Позвонить ценным абонентам",
+          "Call high-value subscribers"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          2,
+          3000
+        ],
+        "t": [
+          "Операторы звонят только ценным абонентам с высоким риском ухода — 3 тыс. часов в месяц вместо 13 тыс.",
+          "Operators call only high-value subscribers at high risk of leaving — 3,000 hours a month instead of 13,000."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Проверить результат",
+          "Check the result"
+        ],
+        "w": [
+          "Агент запуска кампаний",
+          "Campaign launch agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          7,
+          20
+        ],
+        "t": [
+          "Тот же агент следит, кто остался, и передаёт итоги в модель риска. Отток снизился с 2% до 1,6% в месяц.",
+          "The same agent tracks who stayed and feeds the results back into the risk model. Churn fell from 2% to 1.6% a month."
+        ]
+      }
+    ],
+    "end": [
+      "Риск и предложения — агентам. Скидки — руководителю.",
+      "Risk and offers — to the agents. Discounts — to the head of retention."
+    ]
+  },
+  "lg14-02": {
+    "ru": "d997e77e91",
+    "unit": "day",
+    "title": [
+      "Как поднять долю абонентов с пакетом услуг / с 22% до 30%",
+      "How to raise the share of subscribers on a bundle / from 22% to 30%"
+    ],
+    "kc": [
+      "доля с пакетом",
+      "on a bundle"
+    ],
+    "stages": [
+      [
+        "Профиль",
+        "Profile"
+      ],
+      [
+        "Предложение",
+        "Offer"
+      ],
+      [
+        "Оформление",
+        "Sign-up"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Составить списки обзвона",
+          "Build call lists"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          10,
+          320
+        ],
+        "t": [
+          "Маркетологи раз в месяц выгружали из биллинга и CRM списки для обзвона — по всей базе, без профиля домохозяйства.",
+          "Once a month marketers exported call lists from billing and the CRM — for the whole base, with no household profile."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обзвонить по одному скрипту",
+          "Call with one script"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          3,
+          11000
+        ],
+        "t": [
+          "Колл-центр обзванивал базу с одним скриптом для всех — около 200 тыс. звонков в месяц, конверсия ниже процента. Абоненты жаловались.",
+          "The call center phoned the base with one script for all — about 200,000 calls a month at under 1% conversion. Subscribers complained."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перезвонить по интересу",
+          "Call back the interested"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          7,
+          1500
+        ],
+        "loop": [
+          "не готов — позже снова",
+          "not now — again later"
+        ],
+        "t": [
+          "Тем, кто просил подумать, перезванивали через неделю-другую, а удобный момент — переезд, новый телефон — к тому времени проходил.",
+          "Those who asked for time to think were called back a week or two later, by which point the right moment — a move, a new phone — had passed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обсудить условия",
+          "Discuss terms"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          2,
+          1500
+        ],
+        "t": [
+          "Тем, кто хотел обсудить цену и состав пакета, оператор отвечал по скрипту, без расчёта выгоды.",
+          "Those who wanted to discuss the price and contents of a bundle got answers from a script, with no benefit calculation."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оформить заявку",
+          "Fill in the request"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          1000
+        ],
+        "t": [
+          "Заявку на подключение оператор заполнял в CRM вручную, по 10 минут на каждую.",
+          "The operator filled in the connection request in the CRM by hand, 10 minutes each."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Задать пакеты и правила",
+          "Set bundles and rules"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          10,
+          160
+        ],
+        "t": [
+          "Маркетолог задаёт пакеты, цены и правила контакта: когда и как часто можно что-то предлагать.",
+          "The marketer sets the bundles, prices and contact rules: when and how often an offer may be made."
+        ]
+      },
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать выгоду пакета",
+          "Calculate bundle benefit"
+        ],
+        "w": [
+          "Агент расчёта выгоды пакета",
+          "Bundle benefit calculation agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Агент расчёта выгоды пакета для каждого из 1,1 млн домохозяйств сравнивает пакет с тем, что оно платит сейчас.",
+          "For each of the 1.1 million households the bundle benefit calculation agent compares a bundle with what it pays now."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Поймать момент и предложить",
+          "Catch the moment and offer"
+        ],
+        "w": [
+          "Агент поиска момента",
+          "Moment detection agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          1,
+          60
+        ],
+        "t": [
+          "Агент поиска момента ловит переезд, второе устройство, удачно решённое обращение и предлагает пакет в приложении, чате или по SMS.",
+          "The moment detection agent catches a move, a second device or a well-solved support request and offers the bundle in the app, in chat or by SMS."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Обсудить условия",
+          "Discuss terms"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          1,
+          1300
+        ],
+        "t": [
+          "Оператор говорит с теми, кто сам хочет обсудить условия, — уже с расчётом выгоды от агента.",
+          "The operator talks to those who want to discuss terms — now with the agent’s benefit calculation in hand."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Оформить заявку",
+          "Fill in the request"
+        ],
+        "w": [
+          "Агент оформления заявки",
+          "Request creation agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Агент оформления заявки сам заводит заявку на подключение в CRM — в том же чате. Пакет у 30% абонентов вместо 22%.",
+          "The request creation agent files the connection request in the CRM itself — in the same chat. 30% of subscribers have a bundle instead of 22%."
+        ]
+      }
+    ],
+    "end": [
+      "Выгода и момент — агентам. Пакеты и цены — маркетологу.",
+      "Benefit and timing — to the agents. Bundles and prices — to the marketer."
+    ]
+  },
+  "lg14-03": {
+    "ru": "6e37c98b21",
+    "unit": "hour",
+    "title": [
+      "Как восстанавливать базовые станции / за 2,5 часа вместо 4,5",
+      "How to restore base stations / in 2.5 hours instead of 4.5"
+    ],
+    "kc": [
+      "время восстановления",
+      "restoration time"
+    ],
+    "stages": [
+      [
+        "Сигналы",
+        "Alarms"
+      ],
+      [
+        "Причина",
+        "Cause"
+      ],
+      [
+        "Выезд",
+        "Field visit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать поток сигналов",
+          "Sift the alarm stream"
+        ],
+        "w": [
+          "Дежурный инженер ЦУС",
+          "NOC duty engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          5800
+        ],
+        "t": [
+          "Дежурные центра управления сетью вручную разбирали около 40 тыс. сигналов в сутки: одно отключение питания давало сотни сообщений.",
+          "Network operations center staff sifted about 40,000 alarms a day by hand: one power cut produced hundreds of messages."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать причину по звонкам",
+          "Find the cause by phone"
+        ],
+        "w": [
+          "Дежурный инженер ЦУС",
+          "NOC duty engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          6000
+        ],
+        "t": [
+          "Причину — питание, транспорт или оборудование — искали по схемам и звонкам, по 20 минут на каждый из 600 инцидентов в сутки.",
+          "The cause — power, transport link or equipment — was traced from diagrams and phone calls, 20 minutes for each of 600 incidents a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Расставить приоритеты",
+          "Set priorities"
+        ],
+        "w": [
+          "Дежурный инженер ЦУС",
+          "NOC duty engineer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          0.3,
+          3000
+        ],
+        "t": [
+          "Какую станцию поднимать первой, решали на глаз, — станции на аккумуляторах тем временем отключались.",
+          "Which station to restore first was decided by eye — meanwhile stations running on batteries shut down."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выписать наряд бригаде",
+          "Issue a crew order"
+        ],
+        "w": [
+          "Дежурный инженер ЦУС",
+          "NOC duty engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.3,
+          3000
+        ],
+        "t": [
+          "Наряд в Service Desk писали вручную, и бригада ехала без нужных запчастей.",
+          "Work orders were written in the Service Desk by hand, and the crew set off without the right parts."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вернуться за запчастями",
+          "Go back for parts"
+        ],
+        "w": [
+          "Выездная бригада",
+          "Field crew"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          5400
+        ],
+        "loop": [
+          "не та запчасть — снова",
+          "wrong part — again"
+        ],
+        "t": [
+          "Примерно каждый седьмой выезд заканчивался поездкой обратно на склад за нужным блоком или аккумулятором.",
+          "About one visit in seven ended with a trip back to the warehouse for the right unit or battery."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Восстановить станцию",
+          "Restore the station"
+        ],
+        "w": [
+          "Бригадир",
+          "Crew lead"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "На месте бригадир решал, как восстановить станцию. Среднее время восстановления — 4,5 часа.",
+          "On site the crew lead decided how to restore the station. Average restoration time was 4.5 hours."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сгруппировать сигналы",
+          "Group alarms"
+        ],
+        "w": [
+          "Агент группировки сигналов",
+          "Alarm grouping agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.02,
+          1500
+        ],
+        "t": [
+          "Агент группировки сигналов объединяет сигналы в инциденты по топологии сети: вместо сотен сообщений дежурный видит одно.",
+          "The alarm grouping agent merges alarms into incidents by network topology: the duty engineer sees one item instead of hundreds."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Определить причину",
+          "Find the cause"
+        ],
+        "w": [
+          "Агент причины аварии",
+          "Outage cause agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          300
+        ],
+        "t": [
+          "Агент причины аварии определяет вероятную причину — электричество, транспортная линия, оборудование — и считает, сколько продержатся аккумуляторы.",
+          "The outage cause agent identifies the likely cause — power, transport link or equipment — and estimates how long the batteries will last."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подтвердить причину",
+          "Confirm cause and priority"
+        ],
+        "w": [
+          "Дежурный инженер ЦУС",
+          "NOC duty engineer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.1,
+          2500
+        ],
+        "t": [
+          "Дежурный инженер подтверждает причину и приоритет по числу абонентов — за минуты, а не за полчаса.",
+          "The duty engineer confirms the cause and priority by the number of subscribers — in minutes rather than half an hour."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Массовая авария?",
+          "A mass outage?"
+        ],
+        "n": [
+          "Распределить ресурсы",
+          "Allocate resources"
+        ],
+        "w": [
+          "Руководитель ЦУС",
+          "NOC head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "При массовой аварии бригады и генераторы между станциями распределяет руководитель центра.",
+          "In a mass outage the head of the center allocates crews and generators between stations."
+        ]
+      },
+      {
+        "from": [
+          3,
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить наряд",
+          "Prepare the work order"
+        ],
+        "w": [
+          "Агент нарядов выездным бригадам",
+          "Field crew work order agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          200
+        ],
+        "t": [
+          "Агент нарядов выездным бригадам готовит наряд в Service Desk и приложение бригады с нужным оборудованием — за запчастями больше не возвращаются.",
+          "The field crew work order agent prepares the order in the Service Desk and the crew app with the right equipment — no more trips back for parts."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Восстановить станцию",
+          "Restore the station"
+        ],
+        "w": [
+          "Бригадир",
+          "Crew lead"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "На месте решает бригадир. Станции восстанавливают за 2,5 часа вместо 4,5.",
+          "On site the crew lead decides. Stations are restored in 2.5 hours instead of 4.5."
+        ]
+      }
+    ],
+    "end": [
+      "Сигналы и наряды — агентам. Приоритет — дежурному.",
+      "Alarms and orders — to the agents. Priority — to the duty engineer."
+    ]
+  },
+  "lg14-04": {
+    "ru": "d394432686",
+    "unit": "hour",
+    "title": [
+      "Как решать без оператора / 55% обращений вместо 20%",
+      "How to resolve 55% of requests / without an operator instead of 20%"
+    ],
+    "kc": [
+      "без оператора",
+      "without an operator"
+    ],
+    "stages": [
+      [
+        "Обращение",
+        "Request"
+      ],
+      [
+        "Решение",
+        "Resolution"
+      ],
+      [
+        "Оператор",
+        "Operator"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Узнать абонента",
+          "Identify the subscriber"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.2,
+          24000
+        ],
+        "t": [
+          "Из 120 тыс. обращений в сутки восемь из десяти шли к оператору. В пик ждали 10–15 минут, потом оператор узнавал абонента по номеру.",
+          "Of 120,000 requests a day, eight in ten went to an operator. At peak people waited 10–15 minutes before the operator identified them by number."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объяснить списания",
+          "Explain charges"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          42000
+        ],
+        "t": [
+          "Чаще всего спрашивали о списаниях: оператор открывал детализацию в биллинге и объяснял по строкам.",
+          "The most common question was about charges: the operator opened the statement in billing and explained it line by line."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сменить тариф, роуминг",
+          "Change plan, roaming"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          36000
+        ],
+        "loop": [
+          "не решили — звонит снова",
+          "not solved — calls again"
+        ],
+        "t": [
+          "Смену тарифа, роуминг, пакеты и блокировку SIM оператор делал в биллинге вручную, хотя вопросы шли одни и те же.",
+          "The operator changed plans, roaming, bundles and SIM blocks in billing by hand, although the questions were always the same."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить сложное обращение",
+          "Handle complex requests"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          0.3,
+          120000
+        ],
+        "t": [
+          "Сложные и конфликтные обращения, замену SIM и перенос номера оператор вёл с нуля, без истории прошлых контактов.",
+          "The operator handled complex and conflict requests, SIM replacement and number porting from scratch, with no history of past contacts."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить качество",
+          "Check quality"
+        ],
+        "w": [
+          "Специалист по качеству",
+          "Quality specialist"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          24,
+          1500
+        ],
+        "t": [
+          "Специалисты по качеству выборочно слушали записи разговоров операторов.",
+          "Quality specialists listened to a sample of operators’ call recordings."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Узнать абонента",
+          "Identify the subscriber"
+        ],
+        "w": [
+          "Агент первой линии",
+          "First-line agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          600
+        ],
+        "t": [
+          "Агент первой линии отвечает в чате, приложении и голосом сразу, без ожидания, и узнаёт абонента по номеру и CRM.",
+          "The first-line agent answers in chat, in the app and by voice at once, with no wait, and identifies the subscriber by number and CRM."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Объяснить списания",
+          "Explain charges"
+        ],
+        "w": [
+          "Агент первой линии",
+          "First-line agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          900
+        ],
+        "t": [
+          "Списания агент объясняет по детализации из биллинга и базе знаний — простыми словами.",
+          "The agent explains charges from the billing statement and the knowledge base — in plain words."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сменить тариф, роуминг",
+          "Change plan, roaming"
+        ],
+        "w": [
+          "Агент действий в биллинге",
+          "Billing action agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          900
+        ],
+        "t": [
+          "Агент действий в биллинге сам подбирает и меняет тариф, подключает роуминг и пакеты, временно блокирует потерянную SIM.",
+          "The billing action agent picks and changes plans, turns on roaming and bundles, and temporarily blocks a lost SIM by itself."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Передать с черновиком",
+          "Hand over with a draft"
+        ],
+        "w": [
+          "Агент передачи оператору",
+          "Operator handoff agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          300
+        ],
+        "t": [
+          "Сложное, конфликтное и всё, где нужна проверка личности, агент передачи оператору отдаёт человеку с историей и черновиком решения.",
+          "Anything complex, conflict-laden or needing identity checks goes from the operator handoff agent to a person, with the history and a draft solution."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Нужна проверка личности?",
+          "Identity check needed?"
+        ],
+        "n": [
+          "Выпустить SIM или eSIM",
+          "Issue a SIM or eSIM"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "human",
+        "r": 500,
+        "t": [
+          "Замену SIM и выпуск eSIM оператор делает только после проверки личности.",
+          "The operator replaces a SIM or issues an eSIM only after verifying identity."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить сложное обращение",
+          "Handle complex requests"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.2,
+          102000
+        ],
+        "t": [
+          "Оператор берёт сложные и конфликтные обращения и деньги сверх правил — с готовым черновиком. Без оператора решается 55%.",
+          "The operator takes complex and conflict requests and money beyond the rules — with a ready draft. 55% are solved without an operator."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать ошибки агента",
+          "Review agent errors"
+        ],
+        "w": [
+          "Специалист по качеству",
+          "Quality specialist"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          24,
+          1200
+        ],
+        "t": [
+          "Специалист по качеству разбирает ошибки агента и правит базу знаний.",
+          "The quality specialist reviews the agent’s mistakes and updates the knowledge base."
+        ]
+      }
+    ],
+    "end": [
+      "Типовые вопросы — агентам. Сложные случаи — оператору.",
+      "Routine requests — to the agents. Hard cases — to the operator."
+    ]
+  },
+  "lg14-05": {
+    "ru": "144e4b5546",
+    "unit": "day",
+    "title": [
+      "Как отвечать на претензии по списаниям / за 3 дня вместо 10",
+      "How to answer billing complaints / in 3 days instead of 10"
+    ],
+    "kc": [
+      "срок ответа",
+      "answer time"
+    ],
+    "stages": [
+      [
+        "Претензия",
+        "Complaint"
+      ],
+      [
+        "Проверка списаний",
+        "Charge check"
+      ],
+      [
+        "Ответ и возврат",
+        "Answer and refund"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Зарегистрировать претензию",
+          "Register the complaint"
+        ],
+        "w": [
+          "Специалист бэк-офиса",
+          "Back-office specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          1,
+          1250
+        ],
+        "t": [
+          "Претензии по списаниям — около 25 тыс. в месяц — приходили по почте и в личный кабинет, их заводили в CRM вручную.",
+          "Billing complaints — about 25,000 a month — arrived by mail and through the personal account and were entered in the CRM by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поднять детализацию",
+          "Pull the charge statement"
+        ],
+        "w": [
+          "Специалист бэк-офиса",
+          "Back-office specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          3,
+          6250
+        ],
+        "t": [
+          "Специалист вручную поднимал детализацию и журналы подписок в биллинге и на платформе контент-услуг.",
+          "A specialist pulled the charge statement and subscription logs from billing and the content services platform by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить подтверждения",
+          "Request consent proof"
+        ],
+        "w": [
+          "Специалист бэк-офиса",
+          "Back-office specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          4,
+          4200
+        ],
+        "loop": [
+          "нет ответа — снова",
+          "no reply — ask again"
+        ],
+        "t": [
+          "Подтверждения согласия запрашивали у контент-провайдеров письмом и ждали ответа по нескольку дней.",
+          "Proof of consent was requested from content providers by letter, and replies took several days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать ответ",
+          "Write the answer"
+        ],
+        "w": [
+          "Специалист бэк-офиса",
+          "Back-office specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          2,
+          3750
+        ],
+        "t": [
+          "Ответ и решение о возврате писали вручную — 30–40 минут на претензию, ответ приходил через 10 дней.",
+          "The answer and refund decision were written by hand — 30–40 minutes per complaint, and the answer came after 10 days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить возврат",
+          "Approve the refund"
+        ],
+        "w": [
+          "Специалист бэк-офиса",
+          "Back-office specialist"
+        ],
+        "x": "human",
+        "r": 550,
+        "a": [
+          1,
+          2100
+        ],
+        "t": [
+          "Решение о возврате согласовывали с руководителем, а недовольные тем временем писали в Роскомнадзор и уходили.",
+          "Refund decisions were cleared with a manager, while unhappy subscribers wrote to the regulator and left."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Взыскать с провайдера",
+          "Claim from the provider"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          20,
+          160
+        ],
+        "t": [
+          "Юристы предъявляли претензии контент-провайдерам выборочно — доказательства по каждому случаю собирали заново.",
+          "Lawyers filed claims against content providers selectively — evidence for each case had to be gathered again."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Завести претензию в CRM",
+          "Log it in the CRM"
+        ],
+        "w": [
+          "CRM",
+          "CRM"
+        ],
+        "x": "system",
+        "r": 550,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Претензия из почты и личного кабинета сама заводится в CRM и сразу уходит агентам.",
+          "A complaint from mail or the personal account is logged in the CRM by itself and goes straight to the agents."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать детализацию",
+          "Gather the charge statement"
+        ],
+        "w": [
+          "Агент детализации списаний",
+          "Charge statement agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.05,
+          60
+        ],
+        "t": [
+          "Агент детализации списаний собирает детализацию и историю подписок и находит, за что именно списали деньги.",
+          "The charge statement agent gathers the statement and subscription history and finds exactly what the money was charged for."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить согласие",
+          "Check consent"
+        ],
+        "w": [
+          "Агент проверки согласия",
+          "Consent check agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Агент проверки согласия сверяет подтверждения на платформе контент-услуг с правилами провайдеров: было ли согласие и как его получили.",
+          "The consent check agent matches confirmations on the content platform against provider rules: was there consent and how was it obtained."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить ответ",
+          "Draft the answer"
+        ],
+        "w": [
+          "Агент ответов и возвратов",
+          "Answer and refund agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Агент ответов и возвратов готовит ответ и проект решения о возврате и предлагает абоненту запрет на платные подписки.",
+          "The answer and refund agent drafts the answer and refund decision and offers the subscriber a block on paid subscriptions."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить возврат",
+          "Approve the refund"
+        ],
+        "w": [
+          "Специалист бэк-офиса",
+          "Back-office specialist"
+        ],
+        "x": "human",
+        "r": 550,
+        "b": [
+          0.5,
+          1700
+        ],
+        "t": [
+          "Специалист утверждает каждое решение о возврате — по готовому проекту и доказательствам.",
+          "A specialist approves every refund decision — from a ready draft and evidence."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Спорный случай?",
+          "A disputed case?"
+        ],
+        "n": [
+          "Разобрать спор",
+          "Handle the dispute"
+        ],
+        "w": [
+          "Специалист бэк-офиса",
+          "Back-office specialist"
+        ],
+        "x": "human",
+        "r": 550,
+        "t": [
+          "Спорные случаи специалист разбирает сам, с доказательствами, которые собрал агент.",
+          "The specialist handles disputed cases personally, with the evidence the agent gathered."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Взыскать с провайдера",
+          "Claim from the provider"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          10,
+          120
+        ],
+        "t": [
+          "Юрист предъявляет претензии контент-провайдерам с готовым пакетом доказательств. Ответ абоненту — за 3 дня вместо 10.",
+          "The lawyer files claims against content providers with a ready evidence pack. The subscriber gets an answer in 3 days instead of 10."
+        ]
+      }
+    ],
+    "end": [
+      "Сбор доказательств — агентам. Возвраты — специалисту.",
+      "Evidence gathering — to the agents. Refunds — to the specialist."
+    ]
+  },
+  "lg14-06": {
+    "ru": "4bd0e6d81e",
+    "unit": "day",
+    "title": [
+      "Как отправлять КП на подключение офиса / за 2 дня вместо 5",
+      "How to send an office connection quote / in 2 days instead of 5"
+    ],
+    "kc": [
+      "срок до КП",
+      "time to quote"
+    ],
+    "stages": [
+      [
+        "Заявка",
+        "Request"
+      ],
+      [
+        "Техвозможность",
+        "Feasibility"
+      ],
+      [
+        "КП и договор",
+        "Quote and contract"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Переслать адрес в техотдел",
+          "Forward address to tech"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.5,
+          250
+        ],
+        "t": [
+          "Менеджер получал заявку компании и пересылал адрес в технический отдел — около 3 тыс. запросов в месяц.",
+          "The manager received a company’s request and forwarded the address to the technical department — about 3,000 requests a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить схемы и ёмкость",
+          "Check maps and capacity"
+        ],
+        "w": [
+          "Инженер",
+          "Engineer"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "a": [
+          2,
+          3000
+        ],
+        "t": [
+          "Инженер смотрел схемы сети и ёмкость ближайшего узла — по часу на адрес, очередь росла.",
+          "An engineer checked the network maps and the capacity of the nearest node — an hour per address, and the queue grew."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать стройку",
+          "Estimate construction"
+        ],
+        "w": [
+          "Инженер",
+          "Engineer"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "a": [
+          1,
+          1500
+        ],
+        "t": [
+          "Длину стройки и оборудование считал вручную, даже там, где сеть уже была в здании.",
+          "Construction length and equipment were calculated by hand, even where the network was already in the building."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать КП из прайса",
+          "Build a quote from prices"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          1500
+        ],
+        "t": [
+          "КП собирали вручную из прайса и правил скидок. Ответ приходил через 3–5 дней, клиент к этому времени подключался у конкурента.",
+          "Quotes were put together by hand from the price list and discount rules. They took 3–5 days, and by then the client had signed with a competitor."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать скидку",
+          "Approve a discount"
+        ],
+        "w": [
+          "Руководитель продаж",
+          "Head of sales"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          1,
+          100
+        ],
+        "loop": [
+          "не согласовали — пересчёт",
+          "not approved — recalc"
+        ],
+        "t": [
+          "Цену ниже прайса согласовывал руководитель продаж, и КП пересчитывали заново.",
+          "A price below the list had to be approved by the head of sales, and the quote was recalculated again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вести переговоры",
+          "Negotiate"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          3,
+          1500
+        ],
+        "t": [
+          "Переговоры менеджер часто начинал, когда у клиента уже было предложение конкурента.",
+          "The manager often started negotiating when the client already had a competitor’s offer."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять адрес",
+          "Take the address"
+        ],
+        "w": [
+          "Агент технической возможности",
+          "Technical feasibility agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.01,
+          10
+        ],
+        "t": [
+          "Заявку с адресом агент технической возможности берёт из CRM сразу, без пересылки в технический отдел.",
+          "The technical feasibility agent picks up the request with the address from the CRM at once, with no forwarding to the technical department."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти узел и ёмкость",
+          "Find node and capacity"
+        ],
+        "w": [
+          "Агент технической возможности",
+          "Technical feasibility agent"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "b": [
+          0.05,
+          30
+        ],
+        "t": [
+          "Агент находит в ГИС сети ближайший узел и свободную ёмкость.",
+          "The agent finds the nearest node and free capacity in the network GIS."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Оценить стройку",
+          "Estimate construction"
+        ],
+        "w": [
+          "Агент расчёта стоимости",
+          "Cost calculation agent"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "b": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Агент расчёта стоимости оценивает стройку и оборудование по типовым решениям и считает цену и срок по прайсу и правилам скидок.",
+          "The cost calculation agent estimates construction and equipment from standard designs and works out price and timing from the price list and discount rules."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подтвердить стройку",
+          "Confirm construction"
+        ],
+        "w": [
+          "Инженер",
+          "Engineer"
+        ],
+        "x": "human",
+        "r": 1300,
+        "b": [
+          1,
+          600
+        ],
+        "t": [
+          "Где нужна стройка или нестандартное решение, инженер подтверждает расчёт агента, — это около трети адресов.",
+          "Where construction or a non-standard design is needed, the engineer confirms the agent’s estimate — about a third of addresses."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить КП",
+          "Prepare the quote"
+        ],
+        "w": [
+          "Агент коммерческих предложений",
+          "Commercial proposal agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          20
+        ],
+        "t": [
+          "Агент коммерческих предложений собирает КП, и менеджер получает его готовым — по адресам с готовой сетью в день запроса.",
+          "The commercial proposal agent assembles the quote, and the manager gets it ready-made — the same day for addresses with network in place."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать скидку",
+          "Approve a discount"
+        ],
+        "w": [
+          "Руководитель продаж",
+          "Head of sales"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          0.5,
+          100
+        ],
+        "t": [
+          "Цены ниже прайса по-прежнему согласует руководитель продаж.",
+          "Prices below the list are still approved by the head of sales."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Вести переговоры",
+          "Negotiate"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          1200
+        ],
+        "t": [
+          "Менеджер ведёт переговоры, пока клиент ещё не ушёл к конкуренту. КП уходит в среднем за 2 дня вместо 5.",
+          "The manager negotiates before the client has gone to a competitor. A quote goes out in 2 days on average instead of 5."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёт и КП — агентам. Переговоры — менеджеру.",
+      "Costing and quotes — to the agents. Negotiation — to the manager."
+    ]
+  },
+  "lg14-07": {
+    "ru": "64e1c43481",
+    "unit": "day",
+    "title": [
+      "Как в 2,5 раза сократить станции / с истёкшей арендой площадки",
+      "How to cut stations with expired site leases / by 2.5x"
+    ],
+    "kc": [
+      "истёкшая аренда",
+      "expired leases"
+    ],
+    "stages": [
+      [
+        "Реестр и сроки",
+        "Register and dates"
+      ],
+      [
+        "Допсоглашение",
+        "Addendum"
+      ],
+      [
+        "Согласование",
+        "Approval"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Вести сроки в таблицах",
+          "Track dates in spreadsheets"
+        ],
+        "w": [
+          "Специалист по аренде",
+          "Lease specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          30,
+          800
+        ],
+        "t": [
+          "Сроки 16 тыс. договоров на крыши и участки вели в таблицах филиалов. О скором окончании вспоминали за месяц.",
+          "Dates for 16,000 roof and land leases were kept in branch spreadsheets. An upcoming expiry was noticed a month ahead."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Разобрать письма",
+          "Sort owners’ letters"
+        ],
+        "w": [
+          "Специалист по аренде",
+          "Lease specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          10,
+          600
+        ],
+        "t": [
+          "Письма собственников о повышении платы терялись в общей почте и всплывали, когда до окончания оставались недели.",
+          "Owners’ letters about rent increases got lost in the shared mailbox and surfaced when only weeks were left."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подготовить допсоглашение",
+          "Draft the addendum"
+        ],
+        "w": [
+          "Специалист по аренде",
+          "Lease specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          1050
+        ],
+        "t": [
+          "Допсоглашение готовили вручную по каждому из 350 договоров, которые заканчивались в этом месяце.",
+          "An addendum was drafted by hand for each of the 350 leases expiring that month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Договориться с собственником",
+          "Negotiate with the owner"
+        ],
+        "w": [
+          "Специалист по аренде",
+          "Lease specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          15,
+          2100
+        ],
+        "t": [
+          "Переговоры с собственником начинали в последний месяц, когда торговаться было уже поздно.",
+          "Negotiations with the owner started in the last month, when it was too late to bargain."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить с типовыми условиями",
+          "Check against standard terms"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          7,
+          700
+        ],
+        "loop": [
+          "замечания — на доработку",
+          "comments — back for rework"
+        ],
+        "t": [
+          "Юристы вручную сверяли каждый проект с типовыми условиями и возвращали с замечаниями. У 5% станций договор успевал истечь.",
+          "Lawyers checked every draft against the standard terms by hand and sent it back with comments. 5% of stations ended up with an expired lease."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать допсоглашение",
+          "Sign the addendum"
+        ],
+        "w": [
+          "Руководитель региона",
+          "Regional head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          5,
+          60
+        ],
+        "t": [
+          "Подписывал руководитель региона — он же решал, соглашаться ли на повышение ставки.",
+          "The regional head signed — and also decided whether to accept a rate increase."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Запустить продление",
+          "Start the renewal"
+        ],
+        "w": [
+          "Агент реестра договоров площадок",
+          "Site contract register agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент реестра договоров площадок ведёт единый реестр в СЭД и за 4 месяца до окончания сам запускает продление.",
+          "The site contract register agent keeps a single register in the EDMS and starts the renewal itself 4 months before expiry."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Проверить письма",
+          "Check owners’ letters"
+        ],
+        "w": [
+          "Агент проверки условий",
+          "Terms check agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Агент проверки условий читает письма собственников и отмечает рискованные условия: одностороннее расторжение, запрет доступа бригад, оплату электричества.",
+          "The terms check agent reads owners’ letters and flags risky terms: unilateral termination, no access for crews, electricity charges."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить допсоглашение",
+          "Draft the addendum"
+        ],
+        "w": [
+          "Агент допсоглашений",
+          "Addendum agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Агент допсоглашений готовит допсоглашение по типовой форме и сравнивает ставку с соседними площадками по ГИС сети.",
+          "The addendum agent drafts the addendum on the standard form and compares the rate with nearby sites in the network GIS."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Договориться с собственником",
+          "Negotiate with the owner"
+        ],
+        "w": [
+          "Специалист по аренде",
+          "Lease specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          15,
+          1800
+        ],
+        "t": [
+          "Переговоры ведёт специалист по аренде — теперь за несколько месяцев и со ставками соседних площадок на руках.",
+          "The lease specialist negotiates — now months in advance and with nearby sites’ rates in hand."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать нетиповые условия",
+          "Approve non-standard terms"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          3,
+          350
+        ],
+        "t": [
+          "Юрист смотрит только отмеченные агентом нетиповые условия, а не каждый проект целиком.",
+          "The lawyer reviews only the non-standard terms flagged by the agent, not every draft in full."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Ставка выше рынка?",
+          "Rate above market?"
+        ],
+        "n": [
+          "Решить о переносе станции",
+          "Decide to move the station"
+        ],
+        "w": [
+          "Руководитель региона",
+          "Regional head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Если собственник просит ставку выше рынка, руководитель региона решает: повысить плату или перенести станцию.",
+          "If the owner wants an above-market rate, the regional head decides whether to pay more or move the station."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Подписать допсоглашение",
+          "Sign the addendum"
+        ],
+        "w": [
+          "Руководитель региона",
+          "Regional head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          60
+        ],
+        "t": [
+          "Допсоглашение подписывают через ЭДО. Станций с истёкшей арендой — 2% вместо 5%.",
+          "The addendum is signed via EDI. Stations with expired leases are down to 2% from 5%."
+        ]
+      }
+    ],
+    "end": [
+      "Сроки и допсоглашения — агентам. Нетиповые условия — юристу.",
+      "Dates and addenda — to the agents. Non-standard terms — to the lawyer."
+    ]
+  },
+  "lg14-08": {
+    "ru": "10d2b80106",
+    "unit": "hour",
+    "title": [
+      "Как блокировать номера мошенников / за 3 часа вместо 2 дней",
+      "How to block fraudsters' numbers / in 3 hours instead of 2 days"
+    ],
+    "kc": [
+      "время до блокировки",
+      "time to block"
+    ],
+    "stages": [
+      [
+        "Вызовы",
+        "Calls"
+      ],
+      [
+        "Проверка",
+        "Check"
+      ],
+      [
+        "Блокировка",
+        "Blocking"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить по правилам",
+          "Export by rules"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Fraud analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          24,
+          300
+        ],
+        "t": [
+          "Раз в сутки аналитики выгружали подозрительные номера по правилам из системы учёта вызовов — а это около 50 млн вызовов в сутки.",
+          "Once a day analysts exported suspicious numbers by rules from the call records system — out of about 50 million calls a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить номер вручную",
+          "Check a number by hand"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Fraud analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          12,
+          4500
+        ],
+        "t": [
+          "Каждый номер проверяли вручную: много исходящих, мало входящих, одна базовая станция, новая SIM-карта.",
+          "Each number was checked by hand: many outgoing calls, few incoming, one base station, a new SIM card."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с жалобами",
+          "Match with complaints"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Fraud analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          6,
+          1500
+        ],
+        "t": [
+          "Жалобы абонентов на звонки мошенников приходили в CRM отдельно, и с номерами их сводили вручную.",
+          "Subscriber complaints about fraud calls arrived in the CRM separately and were matched to numbers by hand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о блокировке",
+          "Decide on blocking"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Fraud analyst"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          6,
+          2500
+        ],
+        "t": [
+          "Решение о блокировке аналитик принимал, когда номер уже успел сделать тысячи звонков, — в среднем через 2 дня.",
+          "The analyst decided on blocking when the number had already made thousands of calls — 2 days on average."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на запросы полиции",
+          "Answer police requests"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          48,
+          400
+        ],
+        "t": [
+          "Юристы отвечали на запросы правоохранительных органов, собирая данные о номерах заново.",
+          "Lawyers answered law enforcement requests, gathering data on the numbers all over again."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разбирать вызовы в потоке",
+          "Analyze calls in real time"
+        ],
+        "w": [
+          "Агент анализа вызовов",
+          "Call analysis agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          100
+        ],
+        "t": [
+          "Агент анализа вызовов в реальном времени ищет признаки массового обзвона, SIM-боксов и подмены номеров.",
+          "The call analysis agent looks for signs of mass dialing, SIM boxes and number spoofing in real time."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать карточку номера",
+          "Build a number card"
+        ],
+        "w": [
+          "Агент карточек подозрительных номеров",
+          "Suspicious number card agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.2,
+          150
+        ],
+        "t": [
+          "Агент карточек подозрительных номеров собирает по номеру карточку с доказательствами и ставит её в очередь по уровню риска.",
+          "The suspicious number card agent builds a card with evidence for each number and queues it by risk level."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "par": 1,
+        "n": [
+          "Сопоставить с жалобами",
+          "Match with complaints"
+        ],
+        "w": [
+          "Агент жалоб абонентов",
+          "Subscriber complaint agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Одновременно агент жалоб абонентов добавляет в карточку жалобы из CRM на звонки с этого номера.",
+          "At the same time the subscriber complaint agent adds CRM complaints about calls from that number to the card."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить и заблокировать",
+          "Check and block"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Fraud analyst"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1.5,
+          2200
+        ],
+        "t": [
+          "Аналитик проверяет карточку и решает о блокировке — от начала обзвона до блокировки 3 часа вместо 2 дней.",
+          "The analyst checks the card and decides on blocking — 3 hours from the start of mass dialing instead of 2 days."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на запросы полиции",
+          "Answer police requests"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          24,
+          300
+        ],
+        "t": [
+          "Юрист отвечает на запросы правоохранительных органов по готовым карточкам с доказательствами.",
+          "The lawyer answers law enforcement requests using the ready evidence cards."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск обзвона — агентам. Блокировка — аналитику.",
+      "Spotting mass dialing — to the agents. Blocking — to the analyst."
+    ]
+  },
+  "lg14-09": {
+    "ru": "d162f447db",
+    "unit": "day",
+    "title": [
+      "Как на 90 млн ₽ в год сократить / потери на взаиморасчётах с операторами",
+      "How to cut carrier settlement losses / by ₽90M a year"
+    ],
+    "kc": [
+      "потери на расчётах",
+      "settlement losses"
+    ],
+    "stages": [
+      [
+        "Сверка",
+        "Reconciliation"
+      ],
+      [
+        "Расхождения",
+        "Discrepancies"
+      ],
+      [
+        "Споры и акты",
+        "Disputes, sign-off"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Свести биллинг со счетами",
+          "Match billing to invoices"
+        ],
+        "w": [
+          "Специалист по взаиморасчётам",
+          "Settlement specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          10,
+          1200
+        ],
+        "t": [
+          "Специалисты вручную сводили в Excel выгрузки биллинга с отчётами и счетами 120 операторов — около 400 документов в месяц.",
+          "Specialists matched billing exports with reports and invoices from 120 carriers in Excel by hand — about 400 documents a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать расхождения выборочно",
+          "Spot-check discrepancies"
+        ],
+        "w": [
+          "Специалист по взаиморасчётам",
+          "Settlement specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          7,
+          800
+        ],
+        "t": [
+          "Расхождения в минутах, тарифах и курсах искали выборочно — по крупным направлениям, на остальные не хватало времени.",
+          "Discrepancies in minutes, rates and exchange rates were spot-checked — on the big routes only, with no time for the rest."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, что оспаривать",
+          "Decide what to dispute"
+        ],
+        "w": [
+          "Специалист по взаиморасчётам",
+          "Settlement specialist"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          3,
+          200
+        ],
+        "t": [
+          "Что оспаривать, специалист решал на глаз. Часть переплат и недополученной выручки просто списывали.",
+          "The specialist decided by eye what to dispute. Some overpayments and lost revenue were simply written off."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать пакет для спора",
+          "Build the dispute pack"
+        ],
+        "w": [
+          "Специалист по взаиморасчётам",
+          "Settlement specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          10,
+          400
+        ],
+        "loop": [
+          "оператор не согласен — снова",
+          "carrier disagrees — again"
+        ],
+        "t": [
+          "Пакет для спора собирали вручную, споры открывали с опозданием и теряли сроки по договорам.",
+          "Dispute packs were put together by hand, disputes were opened late, and contract deadlines were missed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать акты сверки",
+          "Sign reconciliation acts"
+        ],
+        "w": [
+          "Руководитель взаиморасчётов",
+          "Head of settlements"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          5,
+          60
+        ],
+        "t": [
+          "Руководитель подписывал акты сверки и договаривался с крупными операторами о спорных суммах. Потери — 150 млн ₽ в год.",
+          "The head signed reconciliation statements and negotiated disputed amounts with large carriers. Losses were ₽150M a year."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить трафик и счета",
+          "Reconcile traffic and bills"
+        ],
+        "w": [
+          "Агент сверки трафика",
+          "Traffic reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Агент сверки трафика каждый месяц сверяет трафик из биллинга со всеми счетами и отчётами операторов по направлениям, тарифам и периодам.",
+          "Every month the traffic reconciliation agent checks billing traffic against every carrier invoice and report by route, rate and period."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти и объяснить",
+          "Find and explain"
+        ],
+        "w": [
+          "Агент поиска расхождений",
+          "Discrepancy search agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Агент поиска расхождений находит все расхождения выше порога и объясняет причину: тариф, округление, пропущенные записи.",
+          "The discrepancy search agent finds every discrepancy above the threshold and explains the cause: rate, rounding, missing records."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Решить, что оспаривать",
+          "Decide what to dispute"
+        ],
+        "w": [
+          "Специалист по взаиморасчётам",
+          "Settlement specialist"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          2,
+          200
+        ],
+        "t": [
+          "Специалист решает, какие расхождения оспаривать, — теперь по каждому счёту, а не выборочно.",
+          "The specialist decides which discrepancies to dispute — now for every invoice, not a sample."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Собрать пакет и следить",
+          "Build pack, track deadlines"
+        ],
+        "w": [
+          "Агент споров с операторами",
+          "Carrier dispute agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Агент споров с операторами готовит пакет с детализацией и следит за сроками по договорам — споры открываются вовремя.",
+          "The carrier dispute agent prepares a pack with call details and tracks contract deadlines — disputes are opened on time."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подписать акты сверки",
+          "Sign reconciliation acts"
+        ],
+        "w": [
+          "Руководитель взаиморасчётов",
+          "Head of settlements"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          3,
+          60
+        ],
+        "t": [
+          "Акты сверки через ЭДО подписывает руководитель, он же договаривается с крупными операторами. Потери — 60 млн ₽ в год.",
+          "The head signs reconciliation statements via EDI and negotiates with large carriers. Losses are ₽60M a year."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и споры — агентам. Что оспаривать — специалисту.",
+      "Reconciliation — to the agents. What to dispute — to the specialist."
+    ]
+  },
+  "lg14-10": {
+    "ru": "17e52a4680",
+    "unit": "day",
+    "title": [
+      "Как сократить потери на перерасходе мощности стоек / на 9 млн ₽ в год",
+      "How to cut rack power overuse losses / by ₽9M a year"
+    ],
+    "kc": [
+      "недовыставлено",
+      "unbilled overuse"
+    ],
+    "stages": [
+      [
+        "Показания PDU",
+        "PDU readings"
+      ],
+      [
+        "Перерасход",
+        "Overuse"
+      ],
+      [
+        "Счёт и контроль",
+        "Invoice and control"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить данные PDU",
+          "Export PDU data"
+        ],
+        "w": [
+          "Инженер ЦОД",
+          "Data center engineer"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          90,
+          40
+        ],
+        "t": [
+          "Раз в квартал инженеры трёх ЦОД выгружали данные PDU по 4500 стойкам — до 110 тыс. показаний в сутки.",
+          "Once a quarter engineers at three data centers exported PDU data for 4,500 racks — up to 110,000 readings a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести с договорами в Excel",
+          "Match to contracts in Excel"
+        ],
+        "w": [
+          "Инженер ЦОД",
+          "Data center engineer"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          10,
+          500
+        ],
+        "t": [
+          "Показания сводили в Excel с договорной мощностью 300 клиентов вручную, перерасход считали выборочно.",
+          "Readings were matched by hand in Excel against the contracted power of 300 clients, and overuse was calculated selectively."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить перегрев ряда",
+          "Check row overheating"
+        ],
+        "w": [
+          "Инженер ЦОД",
+          "Data center engineer"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          5,
+          270
+        ],
+        "t": [
+          "Перегруженные стойки грели соседние, а риск перегрева ряда замечали на обходах или по датчикам.",
+          "Overloaded racks heated their neighbours, and the risk of a row overheating was noticed on walk-rounds or by sensors."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить перерасход",
+          "Bill the overuse"
+        ],
+        "w": [
+          "Менеджер по клиентам",
+          "Account manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          15,
+          60
+        ],
+        "t": [
+          "Перерасход выставляли выборочно и с опозданием на месяцы — за год ЦОД недосчитывался 15 млн ₽.",
+          "Overuse was billed selectively and months late — the data center missed out on ₽15M a year."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Спорить с клиентом",
+          "Argue with the client"
+        ],
+        "w": [
+          "Менеджер по клиентам",
+          "Account manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          20,
+          150
+        ],
+        "loop": [
+          "клиент не согласен — снова",
+          "client disagrees — again"
+        ],
+        "t": [
+          "Без детализации клиенты оспаривали счета, и споры тянулись неделями.",
+          "Without a breakdown clients disputed the invoices, and disputes dragged on for weeks."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать показания PDU",
+          "Collect PDU readings"
+        ],
+        "w": [
+          "Агент учёта мощности стоек",
+          "Rack power metering agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          1,
+          5
+        ],
+        "t": [
+          "Агент учёта мощности стоек каждый день собирает из DCIM показания PDU по каждой из 4500 стоек.",
+          "Every day the rack power metering agent collects PDU readings for each of the 4,500 racks from DCIM."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать перерасход",
+          "Calculate overuse"
+        ],
+        "w": [
+          "Агент расчёта перерасхода",
+          "Overuse calculation agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          1,
+          10
+        ],
+        "t": [
+          "Агент расчёта перерасхода сверяет показания с договорной мощностью и тарифом из 1С:ERP и считает перерасход по каждому клиенту.",
+          "The overuse calculation agent matches readings against contracted power and the tariff from 1C:ERP and calculates overuse for each client."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Оценить риск перегрева",
+          "Assess overheating risk"
+        ],
+        "w": [
+          "Агент расчёта перерасхода",
+          "Overuse calculation agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          1,
+          10
+        ],
+        "t": [
+          "Тот же агент считает риск перегрева ряда по нагрузке соседних стоек.",
+          "The same agent estimates the risk of a row overheating from the load on neighbouring racks."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Угроза перегрева?",
+          "Overheating risk?"
+        ],
+        "n": [
+          "Ограничить мощность",
+          "Limit power"
+        ],
+        "w": [
+          "Главный инженер",
+          "Chief engineer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "При угрозе перегрева решает главный инженер: ограничить мощность стойки или перенести нагрузку.",
+          "When overheating threatens, the chief engineer decides whether to limit a rack’s power or move the load."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить счёт и детали",
+          "Draft invoice and breakdown"
+        ],
+        "w": [
+          "Агент предложений клиентам",
+          "Client offer agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          1,
+          10
+        ],
+        "t": [
+          "Агент предложений клиентам готовит детализацию, проект счёта и предложение расширить мощность или переехать в зал с запасом охлаждения.",
+          "The client offer agent prepares the breakdown, a draft invoice and an offer to expand power or move to a hall with spare cooling."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать счёт с клиентом",
+          "Agree the invoice"
+        ],
+        "w": [
+          "Менеджер по клиентам",
+          "Account manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          5,
+          120
+        ],
+        "t": [
+          "Менеджер согласует счёт с клиентом и обсуждает расширение — с детализацией по дням спорить не о чем. Потери — 6 млн ₽ в год.",
+          "The manager agrees the invoice with the client and discusses expansion — with a daily breakdown there is little to argue about. Losses are ₽6M a year."
+        ]
+      }
+    ],
+    "end": [
+      "Учёт и расчёт мощности — агентам. Счета — менеджеру.",
+      "Metering and billing — to the agents. Invoices — to the manager."
+    ]
+  }
+}

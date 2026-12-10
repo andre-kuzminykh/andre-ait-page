@@ -33,39 +33,73 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
-<link rel="stylesheet" href="/cases/cases.css">
+<script>document.documentElement.className += " js top";</script>
+<link rel="stylesheet" href="/cases/scrolly/diagram.css">
+<link rel="stylesheet" href="/cases/scrolly/page.css">
+<link rel="preload" as="image" href="/assets/cases/img/md11-03.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Andre AI Technologies","item":"https://andre.technology/"},{"@type":"ListItem","position":2,"name":"1,000 AI transformation cases","item":"https://andre.technology/cases/"},{"@type":"ListItem","position":3,"name":"How to cut order picking failures from empty slots by 2.5x"}]},{"@type":"Article","headline":"How to cut order picking failures from empty slots by 2.5x","description":"Counting with a paper sheet was slow, and 1.5% of orders failed on an empty slot. Now the storekeeper dictates into Telegram, and failures are 0.6%.","inLanguage":"en","url":"https://andre.technology/cases/md11-03/","mainEntityOfPage":"https://andre.technology/cases/md11-03/","image":"https://andre.technology/assets/cases/img/md11-03.jpg","articleSection":"Warehouse, 3PL and fulfillment","author":{"@type":"Person","name":"Andre Kuzminykh","url":"https://andre.technology/about/"},"publisher":{"@type":"Organization","name":"Andre AI Technologies","url":"https://andre.technology/","logo":{"@type":"ImageObject","url":"https://andre.technology/icon-512.png"}}}]}</script>
 </head>
 <body>
-<header class="hdr">
-  <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="42" height="42"></a>
-  <div class="hdr-r">
-    <form class="cform" id="cform" role="search" action="/cases/"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"></form>
-    <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button><div class="lang-m" id="lang-m" hidden><button type="button" class="on" aria-current="true">EN</button><a href="/cases/ru/md11-03/" hreflang="ru" lang="ru">RU</a></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="44" height="44"></a>
+    <div class="hdr-r">
+      <div class="cs">
+      <form class="cform" id="cform" role="search" action="/cases/"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"></form>
+      <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Write</a></p>
+      <ul class="cres" id="cres" hidden></ul>
+      </div>
+      <div class="lang" id="lang">
+        <button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button>
+        <div class="lang-m" id="lang-m" hidden><a href="/cases/ru/md11-03/" hreflang="ru" lang="ru">RU</a><button type="button" class="on" aria-current="true">EN</button></div>
+      </div>
+      <a class="btn cta" href="https://maturity.andre.technology/">AI Assessment<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+    </div>
   </div>
 </header>
-<main class="case">
-  <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Write</a></p>
-  <ul class="list" id="cres" hidden></ul>
-  <article id="case">
+<main class="sc">
+<div class="wrap">
+<section class="intro im" id="top" aria-labelledby="h1">
   <div class="cov" aria-hidden="true"><img src="/assets/cases/img/md11-03.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div>
-  <h1>How to cut order picking failures from empty slots by 2.5x</h1>
-  <p class="co">Bailment storage complex, 35k pallet positions, 90 clients · ≈1,500 slots a week on the count schedule</p>
-  <div class="kpi"><span class="kl">Share of orders failed due to a slot discrepancy</span><div class="vv"><s>1.5%</s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em>0.6%</em></div></div>
-  <h2>How AI agents do it</h2>
-  <p class="out">In the morning the agent sends the storekeeper a route through the slots in Telegram. The storekeeper dictates the slot, item code and quantity by voice, the agent recognizes it, checks against the WMS and immediately asks for a recount if there is a discrepancy. At the end of the day it prepares a discrepancy report and draft adjustments.</p>
-  <ul class="ag">
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Count plan agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Voice count agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Discrepancy report agent</span></li>
-  </ul>
-  <p class="sys">Systems: Telegram, 1C:WMS, handheld terminals, email</p>
-  <h2>What stays with people</h2>
-  <p class="prob">The warehouse manager approves stock adjustments, sorts out mis-sorts and shortages, and decides how to tell the client about them.</p>
-  <h2>How it was</h2>
-  <p class="qq">How can we reconcile client stock more often without stopping the warehouse or hiring dedicated counters?</p>
-  <p class="prob">A storekeeper walks around with a printed sheet and writes quantities by hand, and in the evening an operator enters them into the WMS. Counting 100 slots takes 2.5 hours, so it is done rarely, and the picker finds an empty slot in 1.5% of orders.</p>
-  <p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p>
+  <div class="in-c">
+    <p class="kicker rise" style="--d:0">Case</p>
+    <h1 class="h1 rise" id="h1" style="--d:1"><span class="l">How to cut order picking failures</span> <span class="l go">from empty slots by 2.5x</span></h1>
+    <p class="lead rise" style="--d:2"><span class="s">Counting with a paper sheet was slow, and 1.5% of orders failed on an empty slot.</span> <span class="s">Now the storekeeper dictates into Telegram, and failures are 0.6%.</span></p>
+    <div class="kpis"><div class="kpi" style="--i:0"><s class="ko">1.5%</s><b class="kn">0.6%</b><span class="kc">slot failures</span></div><div class="kpi" style="--i:1"><s class="ko">387 h</s><b class="kn">136 h</b><span class="kc">people hours a month</span></div><div class="kpi" style="--i:2"><s class="ko">₽181,400</s><b class="kn">₽68,200</b><span class="kc">labour a month</span></div><div class="kpi" style="--i:3"><s class="ko" aria-hidden="true"></s><b class="kn">3 of 6</b><span class="kc">done by AI agents</span></div></div>
+    <div class="actions rise" style="--d:7">
+      <a class="btn" href="https://maturity.andre.technology/">Start AI transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+      <a class="link more" href="#story">Read the case<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v14M6.2 13 12 18.8 17.8 13"/></svg></a>
+    </div>
+  </div>
+</section>
+  <article class="txt" id="story">
+<section class="step" data-a="start"><p class="co">Bailment storage complex, 35k pallet positions, 90 clients · ≈1,500 slots a week on the count schedule</p><p class="q">How can we reconcile client stock more often without stopping the warehouse or hiring dedicated counters?</p><p>A storekeeper walks around with a printed sheet and writes quantities by hand, and in the evening an operator enters them into the WMS. Counting 100 slots takes 2.5 hours, so it is done rarely, and the picker finds an empty slot in 1.5% of orders.</p></section>
+<section class="step" data-a="ops:0"><h2>How it was</h2><p>The operator drew up the count plan by schedule and printed sheets — about 1,500 slots a week.</p></section>
+<section class="step" data-a="ops:1"><p>The storekeeper walked around with a printed sheet and wrote quantities by hand: 100 slots took 2.5 hours.</p></section>
+<section class="step" data-a="ops:2"><p>In the evening the operator typed the quantities into 1C:WMS — discrepancies surfaced only late at night.</p></section>
+<section class="step" data-a="ops:3"><p>Slots with a discrepancy were recounted the next day — the storekeeper crossed the whole warehouse again, and sometimes it still didn’t match.</p></section>
+<section class="step" data-a="ops:4"><p>The operator compiled the discrepancy report and adjustments in Excel by the end of the week.</p></section>
+<section class="step" data-a="ops:5"><p>The warehouse manager approved the adjustments, and while this cycle dragged on, pickers found an empty slot in 1.5% of orders.</p></section>
+<section class="step" data-a="overview"><p>In total — 387 h of people’s work and ₽181,400 of labour a month. Share of orders failed due to a slot discrepancy: 1.5%.</p></section>
+<section class="step" data-a="switch"><h2>How it works now</h2><p>In the morning the agent sends the storekeeper a route through the slots in Telegram. The storekeeper dictates the slot, item code and quantity by voice, the agent recognizes it, checks against the WMS and immediately asks for a recount if there is a discrepancy. At the end of the day it prepares a discrepancy report and draft adjustments.</p><ul class="ag"><li>Count plan agent</li><li>Voice count agent</li><li>Discrepancy report agent</li></ul><p class="sys">Systems: Telegram, 1C:WMS, handheld terminals, email</p></section>
+<section class="step" data-a="tobe:0"><p>In the morning the count plan agent sends the storekeeper a route through the slots in Telegram — no printouts.</p></section>
+<section class="step" data-a="tobe:1"><p>The storekeeper dictates the slot, item and quantity by voice — hands free, nothing to write down.</p></section>
+<section class="step" data-a="tobe:2"><p>The voice count agent transcribes the dictation and checks the quantity against 1C:WMS at once.</p></section>
+<section class="step" data-a="tobe:3"><p>If there is a discrepancy, the agent asks for a recount right away — the storekeeper is still at the slot, no need to walk back.</p></section>
+<section class="step" data-a="tobe:4"><p>At the end of the day the discrepancy report agent drafts the report and adjustments — the same evening, not at the end of the week.</p></section>
+<section class="step" data-a="tobe:5"><p>The warehouse manager approves the adjustments and sorts out mis-sorts and shortages. Picking failures at an empty slot are down to 0.6%.</p></section>
+<section class="step" data-a="tobe:6"><p>If a shortage or mis-sort is found, the warehouse manager decides how to tell the client.</p></section>
+<section class="step" data-a="human"><h2>What stays with people</h2><p>The warehouse manager approves stock adjustments, sorts out mis-sorts and shortages, and decides how to tell the client about them.</p></section>
+<section class="step" data-a="totals"><h2>Result</h2><p>Share of orders failed due to a slot discrepancy: 1.5% → 0.6%. People need 136 h a month instead of 387 h, labour costs ₽68,200 instead of ₽181,400. AI agents do 3 of 6 steps.</p><p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p></section>
+    <div class="tail"></div>
+  </article>
+  <aside class="pl" aria-label="Process diagram">
+    <div class="frame"><iframe id="reel" data-src="/cases/scrolly/reel.html" scrolling="no" title="Process diagram: before → after"></iframe></div>
+    <div class="panel"></div>
+  </aside>
+</div>
+<div class="rel">
   <section class="strip">
   <div class="strip-h"><h2>Similar cases</h2><span class="arr"><button type="button" data-d="-1" aria-label="Back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-d="1" aria-label="Next"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></span></div>
   <ul class="row" tabindex="0" aria-label="Similar cases">
@@ -95,9 +129,23 @@
     <li><a href="/cases/md10-09/"><img src="/assets/cases/thumb/md10-09.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to get 7% savings in contractor tenders instead of 4%</span></a></li>
   </ul>
   </section>
-  <div class="act"><a class="btn" href="https://maturity.andre.technology/"><span>Start with the free assessment</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="link" href="/?lang=en&amp;ask=md11-03#cases"><span>Discuss this process</span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></a></div>
-  </article>
+</div>
+<section class="offer" id="offer" aria-labelledby="of-h">
+  <h2 class="of-h of-r" id="of-h" style="--d:0;--n:38"><span class="ln">Routes and matching — <em class="go">to the agents</em></span><span class="ln">Adjustments — <em class="pv">to the warehouse manager</em></span></h2>
+  <div class="of-cw of-r" style="--d:1"><div class="of-card">
+    <p class="of-t">Build an <span class="nw"><span class="pv">AI</span>-First</span> company</p><p class="of-s">Start with an <span class="pv">AI</span> assessment and <span class="pv">AI</span> strategy for your business.</p>
+    <a class="btn" href="https://maturity.andre.technology/">Start AI transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+  </div></div>
+  <p class="by of-r" style="--d:2">2026 &copy; Andre AI Technologies</p>
+</section>
 </main>
+<button class="up" id="up" type="button" aria-label="Top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19.5v-14M6.2 11 12 5.2 17.8 11"/></svg><span>Top</span></button>
+<div class="progress" aria-hidden="true"><i></i><b></b></div>
+<script id="data" type="application/json">{"poster":50.021,"steps":[[50.021,50.021],[0.9,3.076],[3.076,5.251],[5.251,7.427],[7.427,9.602],[9.602,11.778],[11.778,14.453],[14.453,16.553],[16.553,20.303],[20.303,21.737],[21.737,23.171],[23.171,24.605],[24.605,26.039],[26.039,27.472],[27.472,27.997],[27.997,31.836],[31.836,40.779],[40.779,50.021]],"lead":1,"s0":0.0}</script>
+<script id="model" type="application/json">{"A":[{"alt":null,"auto":true,"carry":0,"chips":[["⏳","1 h"],["🧑‍💻","22 h"],["🪙","₽9,900"]],"days":0,"fuse":-1,"gone":false,"h":22,"loop":null,"ns":false,"par":false,"ru":"Print count sheets","stage":0,"usd":9900,"w":"WMS operator","x":"ai"},{"alt":null,"auto":false,"carry":1,"chips":[["⏳","2.5 h"],["🧑‍💻","160 h"],["🪙","₽64,000"]],"days":0,"fuse":-1,"gone":false,"h":160,"loop":null,"ns":false,"par":false,"ru":"Count with a paper sheet","stage":1,"usd":64000,"w":"Storekeeper","x":"human"},{"alt":null,"auto":true,"carry":2,"chips":[["⏳","4 h"],["🧑‍💻","110 h"],["🪙","₽49,500"]],"days":0,"fuse":-1,"gone":false,"h":110,"loop":null,"ns":false,"par":false,"ru":"Type it into WMS","stage":1,"usd":49500,"w":"WMS operator","x":"ai"},{"alt":null,"auto":false,"carry":3,"chips":[["⏳","24 h"],["🧑‍💻","35 h"],["🪙","₽14,000"]],"days":0,"fuse":-1,"gone":false,"h":35,"loop":"no match — count again","ns":false,"par":false,"ru":"Recount discrepancies","stage":1,"usd":14000,"w":"Storekeeper","x":"human"},{"alt":null,"auto":true,"carry":4,"chips":[["⏳","8 h"],["🧑‍💻","40 h"],["🪙","₽18,000"]],"days":0,"fuse":-1,"gone":false,"h":40,"loop":null,"ns":false,"par":false,"ru":"Compile discrepancy report","stage":2,"usd":18000,"w":"WMS operator","x":"ai"},{"alt":null,"auto":false,"carry":5,"chips":[["⏳","8 h"],["🧑‍💻","20 h"],["🪙","₽26,000"]],"days":0,"fuse":-1,"gone":false,"h":20,"loop":null,"ns":false,"par":false,"ru":"Approve adjustments","stage":2,"usd":26000,"w":"Warehouse manager","x":"human"}],"B":[{"alt":null,"auto":true,"chips":[["⚡","6 min"],["🔍","2 h"],["🪙","₽900"]],"dlt":{"days":-0.3333333333333333,"h":20,"usd":9000},"from":[0],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Send the route in Telegram","stage":0,"w":"Count plan agent","x":"ai"},{"alt":null,"auto":false,"chips":[["⚡","1.5 h"],["🤝","100 h"],["🪙","₽40,000"]],"dlt":{"days":0,"h":60,"usd":24000},"from":[1],"hum":true,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Count by voice","stage":1,"w":"Storekeeper","x":"human"},{"alt":null,"auto":true,"chips":[["⚡","1 min"],["🔍","2 h"],["🪙","₽900"]],"dlt":{"days":-0.3333333333333333,"h":108,"usd":48600},"from":[2],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Transcribe and match","stage":1,"w":"Voice count agent","x":"ai"},{"alt":null,"auto":false,"chips":[["⚡","6 min"],["🤝","15 h"],["🪙","₽6,000"]],"dlt":{"days":0,"h":20,"usd":8000},"from":[3],"hum":true,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Recount on the spot","stage":1,"w":"Storekeeper","x":"human"},{"alt":null,"auto":true,"chips":[["⚡","30 min"],["🔍","2 h"],["🪙","₽900"]],"dlt":{"days":-0.3333333333333333,"h":38,"usd":17100},"from":[4],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Draft report, adjustments","stage":2,"w":"Discrepancy report agent","x":"ai"},{"alt":null,"auto":false,"chips":[["⚡","2 h"],["🤝","15 h"],["🪙","₽19,500"]],"dlt":{"days":0,"h":5,"usd":6500},"from":[5],"hum":true,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Approve adjustments","stage":2,"w":"Warehouse manager","x":"human"},{"alt":"A client shortage?","auto":false,"chips":null,"dlt":{"days":0,"h":0,"usd":0},"from":[],"hum":true,"isNew":true,"loop":null,"merged":false,"ns":true,"par":false,"ru":"Decide how to tell","stage":2,"w":"Warehouse manager","x":"human"}],"SA":{"auto":3,"days":0,"h":387,"n":6,"usd":181400},"SB":{"auto":3,"days":1,"h":136,"n":6,"usd":68200},"added":"new step","caps":[["slot failures","slot failures"],["people hours a month","people hours a month"],["labour a month","labour a month"],["could go to AI","done by AI agents"]],"em":["⚡","🤝","🪙","🤖"],"goneD":{"days":0,"h":0,"usd":0},"kpi":["1.5%","0.6%"],"lang":"en","merged":"in 1","no":"no","of":" of ","par":"in parallel","rowsA":[[0],[1],[2],[3],[4],[5]],"rowsB":[[0],[1],[2],[3],[4],[5,6]],"stages":["Count plan","Counting","Adjustment"],"unit":"hour","yes":"yes","mets":[{"caps":["slot failures","slot failures"],"now":"0.6%","old":"1.5%"},{"caps":["people hours a month","people hours a month"],"now":"136 h","old":"387 h"},{"caps":["labour a month","labour a month"],"now":"₽68,200","old":"₽181,400"},{"caps":["could go to AI","done by AI agents"],"now":"3 of 6","old":""}],"states":[{"k":"hero","n":-1},{"k":"ops","n":0},{"k":"ops","n":1},{"k":"ops","n":2},{"k":"ops","n":3},{"k":"ops","n":4},{"k":"ops","n":5},{"k":"overview","n":-1},{"k":"switch","n":-1},{"k":"tobe","n":0},{"k":"tobe","n":1},{"k":"tobe","n":2},{"k":"tobe","n":3},{"k":"tobe","n":4},{"k":"tobe","n":5},{"k":"tobe","n":6},{"k":"human","n":-1},{"k":"totals","n":4}]}</script>
+<script id="case-js" type="application/json">"  var UNIT = \"hour\";\n  var LANG0 = \"en\";\n  var KPI = [\"1.5%\", \"0.6%\"];\n  var RATE = 400;\n  var OPS = [\n    {\"stage\": 0, \"ru\": \"Print count sheets\", \"en\": \"Print count sheets\", \"x\": \"ai\", \"r\": 450, \"w\": [\"WMS operator\", \"WMS operator\"], \"a\": [1, 22]},\n    {\"stage\": 1, \"ru\": \"Count with a paper sheet\", \"en\": \"Count with a paper sheet\", \"x\": \"human\", \"r\": 400, \"w\": [\"Storekeeper\", \"Storekeeper\"], \"a\": [2.5, 160]},\n    {\"stage\": 1, \"ru\": \"Type it into WMS\", \"en\": \"Type it into WMS\", \"x\": \"ai\", \"r\": 450, \"w\": [\"WMS operator\", \"WMS operator\"], \"a\": [4, 110]},\n    {\"stage\": 1, \"ru\": \"Recount discrepancies\", \"en\": \"Recount discrepancies\", \"x\": \"human\", \"r\": 400, \"w\": [\"Storekeeper\", \"Storekeeper\"], \"a\": [24, 35], \"loop\": \"no match — count again\"},\n    {\"stage\": 2, \"ru\": \"Compile discrepancy report\", \"en\": \"Compile discrepancy report\", \"x\": \"ai\", \"r\": 450, \"w\": [\"WMS operator\", \"WMS operator\"], \"a\": [8, 40]},\n    {\"stage\": 2, \"ru\": \"Approve adjustments\", \"en\": \"Approve adjustments\", \"x\": \"human\", \"r\": 1300, \"w\": [\"Warehouse manager\", \"Warehouse manager\"], \"a\": [8, 20]}\n  ];\n  var TOBE = [\n    {\"stage\": 0, \"ru\": \"Send the route in Telegram\", \"en\": \"Send the route in Telegram\", \"x\": \"ai\", \"r\": 450, \"w\": \"Count plan agent\", \"from\": [0], \"b\": [0.1, 2]},\n    {\"stage\": 1, \"ru\": \"Count by voice\", \"en\": \"Count by voice\", \"x\": \"human\", \"r\": 400, \"w\": \"Storekeeper\", \"from\": [1], \"b\": [1.5, 100]},\n    {\"stage\": 1, \"ru\": \"Transcribe and match\", \"en\": \"Transcribe and match\", \"x\": \"ai\", \"r\": 450, \"w\": \"Voice count agent\", \"from\": [2], \"b\": [0.01, 2]},\n    {\"stage\": 1, \"ru\": \"Recount on the spot\", \"en\": \"Recount on the spot\", \"x\": \"human\", \"r\": 400, \"w\": \"Storekeeper\", \"from\": [3], \"b\": [0.1, 15]},\n    {\"stage\": 2, \"ru\": \"Draft report, adjustments\", \"en\": \"Draft report, adjustments\", \"x\": \"ai\", \"r\": 450, \"w\": \"Discrepancy report agent\", \"from\": [4], \"b\": [0.5, 2]},\n    {\"stage\": 2, \"ru\": \"Approve adjustments\", \"en\": \"Approve adjustments\", \"x\": \"human\", \"r\": 1300, \"w\": \"Warehouse manager\", \"from\": [5], \"b\": [2, 15]},\n    {\"stage\": 2, \"ru\": \"Decide how to tell\", \"en\": \"Decide how to tell\", \"x\": \"human\", \"r\": 1300, \"w\": \"Warehouse manager\", \"alt\": \"A client shortage?\"}\n  ];\n  var COPY = { ru: {\"kicker\": \"\", \"title\": \"How to cut order picking failures from empty slots by 2.5x\", \"stages\": [\"Count plan\", \"Counting\", \"Adjustment\"], \"caps\": [[\"slot failures\", \"slot failures\"], [\"people hours a month\", \"people hours a month\"], [\"labour a month\", \"labour a month\"], [\"could go to AI\", \"done by AI agents\"]], \"outro1\": \"Routes and matching — to the agents.\", \"outro2\": \"Adjustments — to the warehouse manager.\"}, en: {\"kicker\": \"\", \"title\": \"How to cut order picking failures from empty slots by 2.5x\", \"stages\": [\"Count plan\", \"Counting\", \"Adjustment\"], \"caps\": [[\"slot failures\", \"slot failures\"], [\"people hours a month\", \"people hours a month\"], [\"labour a month\", \"labour a month\"], [\"could go to AI\", \"done by AI agents\"]], \"outro1\": \"Routes and matching — to the agents.\", \"outro2\": \"Adjustments — to the warehouse manager.\"} };\n  var EM = {\"time\": [\"⏳\", \"⚡\"], \"hour\": [\"🧑‍💻\", \"🔍\", \"🤝\"], \"cash\": [\"🪙\", \"🪙\"]};\n  var VOICE = {\"intro\": \"How to cut order picking failures from empty slots by 2.5x\", \"asis\": \"Print count sheets. Count with a paper sheet. Type it into WMS. Recount discrepancies. Compile discrepancy report. Approve adjustments.\", \"tobe\": \"Send the route in Telegram. Count by voice. Transcribe and match. Recount on the spot. Draft report, adjustments. Approve adjustments. Decide how to tell.\", \"human\": \"The warehouse manager approves stock adjustments, sorts out mis-sorts and shortages, and decides how to tell the client about them.\", \"totals\": \"Share of orders failed due to a slot discrepancy: 1.5% → 0.6%. People need 136 hours instead of 387.\", \"outro\": \"Routes and matching — to the agents. Adjustments — to the warehouse manager.\"};\n"</script>
+<script src="/cases/scrolly/diagram.js"></script>
+<script src="/cases/scrolly/page.js"></script>
 <script src="/cases/cases.js" defer></script>
 <script>
   /* язык страницы запоминается для главной, биографии и курса — общий ключ ait_lang (как у юридических страниц, FR-SITE96) */

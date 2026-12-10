@@ -20,7 +20,7 @@
   английский — переводы `tools/cases/en/<подсегмент>.json` с отпечатком русского текста (устарел — перевести заново и `--stamp`), FR-SITE286.
   Страницы кейсов для поисковиков `cases/<id>/`, `cases/ru/<id>/`, оглавления, `sitemap.xml` и `robots.txt` — `python3 tools/build_case_pages.py`
   (его же вызывает `build_cases.py`), руками не правятся, FR-SITE287.
-  Кейс с пошаговыми данными схемы (`tools/cases/flow/<подсегмент>.json`, пилот — 10 сценариев `m09`) — страница-скроллителлинг
+  Кейс с пошаговыми данными схемы (`tools/cases/flow/<подсегмент>.json`; с FR-SITE292 — все 1000, по файлу на подсегмент) — страница-скроллителлинг
   по шаблону andre-ai-cases `reels/scrolly` (его ветка `claude/relaxed-meitner-m15wmv`): статья слева, кадр движка рилса справа, финал
   с оффером, FR-SITE288. Движок `cases/scrolly/reel.html` (один на все кейсы, место `/*CASE-DATA*/`), веб-схема `cases/scrolly/diagram.*`
   и тайминг кейсов `tools/cases/flow/out/` собирает `python3 tools/build_case_flows.py` (Chromium + Node Playwright; пересобирает и

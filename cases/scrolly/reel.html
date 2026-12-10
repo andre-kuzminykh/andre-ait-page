@@ -581,7 +581,24 @@
     [chipsA, chipsB].forEach(function (arr) { arr.forEach(function (c) { if (c) [c.t, c.m, c.c].forEach(function (x) { x.w = x.L.offsetWidth; }); }); });
   }
   // длинное название или подпись сжимаются шрифтом, а не многоточием (до 20 и 16 px)
+  function fitKpi() {
+    var fit = function (e) {
+      e.style.removeProperty("font-size");
+      var f = parseFloat(getComputedStyle(e).fontSize), lo = f / 2;
+      while (f > lo && e.scrollWidth > e.clientWidth + 1) { f -= 1; e.style.setProperty("font-size", f + "px", "important"); }
+      return f;
+    };
+    mets.slice(0, 3).forEach(function (m) {
+      var keep = m.now.textContent, a = m.oldV.textContent, b = m.to.textContent;
+      m.now.textContent = a.length > b.length ? a : b;
+      var f = Math.min(fit(m.now), fit(m.to));
+      m.now.textContent = keep;
+      [m.now, m.to].forEach(function (e) { e.style.setProperty("font-size", f + "px", "important"); });
+      fit(m.old);
+    });
+  }
   function fitText() {
+    fitKpi();
     // строка с бизнесом: сначала плотнее буквы, потом мельче шрифт
     var k = $("kicker");
     k.style.letterSpacing = ""; k.style.fontSize = "";

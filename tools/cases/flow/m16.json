@@ -1,0 +1,2759 @@
+{
+  "m16-01": {
+    "ru": "50d74a4748",
+    "unit": "hour",
+    "title": [
+      "Как оформлять заказ из чата / за 8 минут вместо 30",
+      "How to process a chat order / in 8 minutes instead of 30"
+    ],
+    "kc": [
+      "время на заказ",
+      "time per order"
+    ],
+    "stages": [
+      [
+        "Подбор товара",
+        "Product match"
+      ],
+      [
+        "Оформление",
+        "Order entry"
+      ],
+      [
+        "Склад и доставка",
+        "Pick & ship"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ответить в чате",
+          "Reply in chat"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "Менеджер отвечал в WhatsApp и в чате сайта — через мессенджеры шла треть из 60 заказов в день, а вечерние сообщения ждали до утра.",
+          "The manager replied in WhatsApp and the site chat — a third of the 60 daily orders came through messengers, and evening messages waited until morning."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти товар в каталоге",
+          "Find it in the catalog"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.15,
+          80
+        ],
+        "t": [
+          "Товар он искал в каталоге InSales, о размерах и совместимости отвечал по описанию поставщика.",
+          "He searched the InSales catalog and answered questions on size and compatibility from the supplier’s description."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Уточнить наличие у склада",
+          "Ask the warehouse"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.5,
+          50
+        ],
+        "loop": [
+          "нет на складе — искать замену",
+          "out of stock — look again"
+        ],
+        "t": [
+          "Наличие уточнял у склада в мессенджере и ждал ответа. Если товара не было — искал замену и спрашивал снова.",
+          "He checked availability with the warehouse by message and waited for an answer. If the item was out, he looked for a substitute and asked again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Согласовать доставку",
+          "Agree delivery, payment"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Состав, адрес, доставку и способ оплаты согласовывал в переписке — по нескольку сообщений на заказ.",
+          "He agreed the contents, address, delivery and payment method in the chat — several messages per order."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Завести заказ в InSales",
+          "Enter the order in InSales"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.1,
+          50
+        ],
+        "t": [
+          "Заказ вручную заводил в InSales и пересылал сборщику. Один заказ отнимал около 30 минут.",
+          "He entered the order into InSales by hand and forwarded it to the picker. One order took about 30 minutes."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать и отправить",
+          "Pick and ship"
+        ],
+        "w": [
+          "Склад",
+          "Warehouse"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          4,
+          100
+        ],
+        "t": [
+          "Склад собирал и отправлял заказ — около 600 заказов из чатов в месяц, минут по десять на каждый.",
+          "The warehouse picked and shipped each order — about 600 chat orders a month, ten minutes apiece."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1,
+          2
+        ],
+        "s": 0,
+        "n": [
+          "Подобрать по остаткам",
+          "Match items in stock"
+        ],
+        "w": [
+          "Агент подбора товаров",
+          "Product selection agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          3
+        ],
+        "t": [
+          "Агент подбора товаров круглосуточно отвечает в WhatsApp, Telegram и чате сайта, подбирает товары по каталогу и остаткам и отвечает о размерах и совместимости.",
+          "The product selection agent replies around the clock in WhatsApp, Telegram and the site chat, matches items to the catalog and stock, and answers on size and compatibility."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Собрать адрес и оплату",
+          "Get address and payment"
+        ],
+        "w": [
+          "Агент оформления заказа",
+          "Order processing agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент оформления заказа собирает адрес и способ оплаты и согласует состав с покупателем.",
+          "The order processing agent collects the address and payment method and agrees the contents with the customer."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Оформить заказ в InSales",
+          "Create the InSales order"
+        ],
+        "w": [
+          "Агент оформления заказа",
+          "Order processing agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Согласованный заказ он сам оформляет в InSales и передаёт задание на сборку в МойСклад — 8 минут вместо 30.",
+          "It creates the agreed order in InSales itself and sends the picking task to MoySklad — 8 minutes instead of 30."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Собрать и отправить",
+          "Pick and ship"
+        ],
+        "w": [
+          "Склад",
+          "Warehouse"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          4,
+          100
+        ],
+        "t": [
+          "Склад собирает и отправляет заказы — задание приходит сразу, а не после пересылки менеджера.",
+          "The warehouse picks and ships the orders — the task arrives at once, not after the manager forwards it."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Следить за доставкой",
+          "Track the delivery"
+        ],
+        "w": [
+          "Агент доставки и возвратов",
+          "Delivery and returns agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент доставки и возвратов следит за доставкой и ведёт типовой возврат по правилам магазина.",
+          "The delivery and returns agent tracks the delivery and handles standard returns by the store’s rules."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Сложная претензия?",
+          "A complex claim?"
+        ],
+        "n": [
+          "Разобрать претензию",
+          "Handle the claim"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 500,
+        "t": [
+          "Сложные случаи агент отдаёт менеджеру — претензии решает он.",
+          "The agent hands complex cases to the manager, who resolves the claims."
+        ]
+      }
+    ],
+    "end": [
+      "Подбор и оформление — агентам. Сложные претензии — менеджеру.",
+      "Selection and checkout — to the agents. Complex claims — to the manager."
+    ]
+  },
+  "m16-02": {
+    "ru": "32efc71c65",
+    "unit": "day",
+    "title": [
+      "Как на 60% сократить / вопросы «где мой заказ»",
+      "How to cut “where is my order” / questions by 60%"
+    ],
+    "kc": [
+      "вопросы о статусе",
+      "status questions"
+    ],
+    "stages": [
+      [
+        "Вопрос",
+        "Question"
+      ],
+      [
+        "Поиск статуса",
+        "Status lookup"
+      ],
+      [
+        "Пункт выдачи",
+        "Pickup point"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять вопрос «где заказ»",
+          "Take “where is it?”"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.2,
+          30
+        ],
+        "t": [
+          "Покупатели писали в WhatsApp и звонили: где заказ, когда привезут. Спрашивали по каждому третьему заказу — около 600 вопросов в месяц.",
+          "Customers wrote in WhatsApp and called: where is my order, when will it arrive. Every third order got a question — about 600 a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти трек в кабинете",
+          "Look up the tracking"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          50
+        ],
+        "t": [
+          "Трек-номер менеджер искал в личном кабинете СДЭК или Почты России — при 80 отправках в день.",
+          "The manager looked up the tracking number in the CDEK or Russian Post account — with 80 parcels going out a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить вручную",
+          "Reply by hand"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.05,
+          30
+        ],
+        "loop": [
+          "спросил снова — искать опять",
+          "asked again — look again"
+        ],
+        "t": [
+          "Отвечал вручную, а через день тот же покупатель спрашивал снова, и трек искали опять.",
+          "He replied by hand, and a day later the same customer asked again, so the tracking was looked up again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать задержку",
+          "Chase a delay"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          2,
+          30
+        ],
+        "t": [
+          "Задержки и потерянные посылки менеджер выяснял со службой доставки сам.",
+          "The manager sorted out delays and lost parcels with the delivery service himself."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять невыкуп обратно",
+          "Process unclaimed parcels"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          14,
+          20
+        ],
+        "t": [
+          "Посылки, которые не забрали из пункта выдачи, ехали обратно: их принимали, расформировывали и возвращали деньги.",
+          "Parcels not collected from the pickup point came back: they were received, unpacked and refunded."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Написать о каждом статусе",
+          "Message every status"
+        ],
+        "w": [
+          "Агент статусов заказа",
+          "Order status agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Агент статусов заказа следит за InSales, СДЭК и Почтой России и сам пишет в WhatsApp или Telegram: заказ подтверждён, собран, передан в СДЭК с трек-номером, ждёт в пункте выдачи.",
+          "The order status agent watches InSales, CDEK and Russian Post and messages the customer: order confirmed, packed, handed to CDEK with a tracking number, waiting at the pickup point."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Ответить с трек-номером",
+          "Reply with the tracking"
+        ],
+        "w": [
+          "Агент статусов заказа",
+          "Order status agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Если покупатель всё же спрашивает — теперь по 12% заказов вместо 30%, — агент отвечает сразу, с трек-номером и статусом.",
+          "If a customer still asks — now on 12% of orders instead of 30% — the agent answers at once with the tracking number and status."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Разобрать задержку",
+          "Chase a delay"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          2,
+          25
+        ],
+        "t": [
+          "Задержки и потерянные посылки менеджер по-прежнему разбирает со службой доставки — но статус и историю видит сразу.",
+          "The manager still handles delays and lost parcels with the delivery service — but sees the status and history at once."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Посылка опоздала?",
+          "Parcel late?"
+        ],
+        "n": [
+          "Решить компенсацию",
+          "Decide on compensation"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 450,
+        "t": [
+          "Чем компенсировать опоздание или потерю, решает менеджер, а не агент.",
+          "The manager, not the agent, decides how to make up for a late or lost parcel."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Напомнить забрать посылку",
+          "Remind to pick it up"
+        ],
+        "w": [
+          "Агент напоминаний о хранении",
+          "Storage reminder agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "За два дня до конца хранения агент напоминаний о хранении пишет покупателю забрать посылку.",
+          "Two days before storage ends, the storage reminder agent tells the customer to collect the parcel."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Принять невыкуп обратно",
+          "Process unclaimed parcels"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          14,
+          10
+        ],
+        "t": [
+          "Невыкупленных посылок меньше — и меньше времени уходит на их приёмку и возврат денег.",
+          "There are fewer unclaimed parcels — and less time goes on receiving them and refunding."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать в журнал",
+          "Log every message"
+        ],
+        "w": [
+          "Яндекс Таблицы",
+          "Yandex Sheets"
+        ],
+        "x": "system",
+        "r": 450,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Каждое сообщение само пишется в журнал в Яндекс Таблицах — видно, кому, когда и что ушло.",
+          "Every message is logged in Yandex Sheets automatically — it’s clear what went to whom and when."
+        ]
+      }
+    ],
+    "end": [
+      "Статусы и напоминания — агентам. Задержки и потери — менеджеру.",
+      "Statuses and reminders — to the agents. Delays and losses — to the manager."
+    ]
+  },
+  "m16-03": {
+    "ru": "1769d29555",
+    "unit": "hour",
+    "title": [
+      "Как сократить ожидание ответа покупателя / с 3 часов до 5 минут",
+      "How to cut customer reply wait / from 3 hours to 5 minutes"
+    ],
+    "kc": [
+      "первый ответ",
+      "first reply"
+    ],
+    "stages": [
+      [
+        "Обращение",
+        "Inquiry"
+      ],
+      [
+        "Ответ",
+        "Reply"
+      ],
+      [
+        "Журнал и сводка",
+        "Log and summary"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать чат, VK и почту",
+          "Sort chat, VK and email"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          3,
+          40
+        ],
+        "t": [
+          "Два оператора с 9 до 18 разбирали чат сайта, VK и почту — около 150 обращений в день, а вечером и в выходные копились сотни сообщений.",
+          "Two operators worked through the site chat, VK and email from 9 to 6 — about 150 inquiries a day, while hundreds piled up in the evenings and at weekends."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить на типовой вопрос",
+          "Answer a routine question"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          190
+        ],
+        "t": [
+          "Вопросы о составе, сроках доставки и оплате повторялись, и каждый ответ оператор набирал заново. Ответа ждали в среднем 3 часа.",
+          "Questions about ingredients, delivery times and payment kept repeating, and the operator typed each answer from scratch. Customers waited 3 hours on average."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать жалобу",
+          "Handle a complaint"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Жалобы и вопросы о реакции на косметику ждали в той же очереди, что и типовые, — часть покупателей уходила к конкурентам.",
+          "Complaints and questions about reactions to cosmetics waited in the same queue as routine ones — and some customers left for competitors."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать итоги по памяти",
+          "Recap from memory"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          24,
+          6
+        ],
+        "t": [
+          "О чём спрашивают и на что жалуются, руководитель узнавал, только расспросив операторов: итоги собирали по памяти.",
+          "The manager learned what customers asked and complained about only by quizzing the operators: the recap was put together from memory."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать тему и срочность",
+          "Sort by topic and urgency"
+        ],
+        "w": [
+          "Агент разбора обращений",
+          "Inquiry triage agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Агент разбора обращений круглосуточно разбирает чат сайта, VK, Telegram и почту: тема, срочность, есть ли заказ в InSales.",
+          "The inquiry triage agent sorts the site chat, VK, Telegram and email around the clock: topic, urgency, whether there is an order in InSales."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Ответить по базе ответов",
+          "Reply from the answer base"
+        ],
+        "w": [
+          "Агент ответов по базе знаний",
+          "Knowledge base reply agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.08,
+          4
+        ],
+        "t": [
+          "Агент ответов по базе знаний отвечает о составе, доставке, оплате и статусе заказа строго по утверждённой базе — за 5 минут, и ночью тоже.",
+          "The knowledge base reply agent answers on ingredients, delivery, payment and order status strictly from the approved base — in 5 minutes, at night too."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Разобрать жалобу",
+          "Handle a complaint"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.5,
+          55
+        ],
+        "t": [
+          "Жалобы, реакции на косметику и нестандартные просьбы агент сразу отдаёт оператору с кратким резюме — переспрашивать не нужно.",
+          "Complaints, reactions to cosmetics and unusual requests go straight to an operator with a short summary — no need to ask again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить правила ответов",
+          "Approve answer rules"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          24,
+          4
+        ],
+        "t": [
+          "Правила и новые ответы в базе утверждает собственник — около часа в неделю.",
+          "The owner approves the rules and new answers in the base — about an hour a week."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прислать сводку за день",
+          "Send the daily summary"
+        ],
+        "w": [
+          "Агент сводки поддержки",
+          "Support summary agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Каждое обращение попадает в журнал в Яндекс Таблицах, а утром агент сводки поддержки присылает руководителю: сколько обращений, о чём, что ушло операторам.",
+          "Every inquiry goes into the log in Yandex Sheets, and each morning the support summary agent tells the manager how many came in, about what, and what went to operators."
+        ]
+      }
+    ],
+    "end": [
+      "Типовые ответы — агентам. Жалобы и реакции — операторам.",
+      "Routine replies — to the agents. Complaints and reactions — to operators."
+    ]
+  },
+  "m16-04": {
+    "ru": "b81dc306db",
+    "unit": "day",
+    "title": [
+      "Как на 40% чаще превращать / возврат обуви в обмен",
+      "How to turn 40% more / shoe returns into exchanges"
+    ],
+    "kc": [
+      "возвраты в обмен",
+      "returns to exchanges"
+    ],
+    "stages": [
+      [
+        "Заявка",
+        "Request"
+      ],
+      [
+        "Замена",
+        "Replacement"
+      ],
+      [
+        "Отправка и деньги",
+        "Shipping & refund"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Попросить фото пары",
+          "Ask for photos"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          10
+        ],
+        "t": [
+          "Покупатель писал о возврате, менеджер просил фото пары и ждал ответа — около 120 возвратов в месяц.",
+          "A customer wrote about a return, and the manager asked for photos of the pair and waited — about 120 returns a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Проверить срок и состояние",
+          "Check timing and condition"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.5,
+          10
+        ],
+        "t": [
+          "По фото менеджер проверял, не вышел ли срок и нет ли следов носки.",
+          "From the photos the manager checked whether the return period had passed and whether there were signs of wear."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поискать размер на складе",
+          "Look for the size in stock"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Обмен предлагали редко: искать нужный размер на складе было некогда, хотя две трети возвращали из-за размера.",
+          "An exchange was rarely offered: there was no time to look for the right size in stock, though two thirds of returns were about size."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оформить отправку в СДЭК",
+          "Book a CDEK return"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "Обратную отправку через СДЭК менеджер оформлял вручную — по десять минут на возврат.",
+          "The manager booked the CDEK return shipment by hand — ten minutes per return."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять пару на складе",
+          "Receive the pair"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          5,
+          20
+        ],
+        "t": [
+          "Пару принимал кладовщик: сверял с заявкой и проверял состояние.",
+          "The storekeeper received the pair, checked it against the request and inspected its condition."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вернуть деньги",
+          "Refund the money"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          3,
+          8
+        ],
+        "t": [
+          "После приёмки менеджер возвращал деньги. В обмен переходил лишь каждый пятый возврат.",
+          "After receipt the manager refunded the money. Only one return in five turned into an exchange."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Проверить по фото",
+          "Check by photo"
+        ],
+        "w": [
+          "Агент приёма возвратов",
+          "Return intake agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент приёма возвратов принимает заявку в WhatsApp и по фото проверяет срок и состояние пары.",
+          "The return intake agent takes the request in WhatsApp and checks the timing and the pair’s condition from photos."
+        ]
+      },
+      {
+        "s": 0,
+        "alt": [
+          "Брак или следы носки?",
+          "Defect or signs of wear?"
+        ],
+        "n": [
+          "Решить спорный возврат",
+          "Decide a disputed return"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 450,
+        "t": [
+          "Спорные случаи — брак, следы носки — агент передаёт менеджеру, решает он.",
+          "Disputed cases — defects, signs of wear — the agent passes to the manager, who decides."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить пару из наличия",
+          "Offer a pair from stock"
+        ],
+        "w": [
+          "Агент подбора замены",
+          "Replacement matching agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент подбора замены по таблице размеров и отзывам о посадке предлагает модель или размер из наличия в МойСклад и резервирует пару.",
+          "The replacement matching agent uses the size chart and fit reviews to offer a model or size in stock in MoySklad and reserves the pair."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Оформить отправку в СДЭК",
+          "Book a CDEK return"
+        ],
+        "w": [
+          "Агент обратной отправки",
+          "Return shipping agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент обратной отправки сам оформляет обратную отправку в СДЭК — покупателю остаётся отнести пару в пункт.",
+          "The return shipping agent books the CDEK return itself — the customer only has to drop the pair off."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Принять пару на складе",
+          "Receive the pair"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          5,
+          20
+        ],
+        "t": [
+          "Пару по-прежнему принимает и осматривает кладовщик на складе.",
+          "The storekeeper still receives and inspects the pair at the warehouse."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Отправить замену или деньги",
+          "Ship the swap or refund"
+        ],
+        "w": [
+          "Агент обратной отправки",
+          "Return shipping agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "После приёмки тот же агент запускает отправку замены или возврат денег через ЮKassa. В обмен переходят 28% возвратов вместо 20%.",
+          "After receipt the same agent starts shipping the replacement or a YooKassa refund. 28% of returns now become exchanges, up from 20%."
+        ]
+      }
+    ],
+    "end": [
+      "Приём и обмены — агентам. Спорные возвраты — менеджеру.",
+      "Intake and exchanges — to the agents. Disputed returns — to the manager."
+    ]
+  },
+  "m16-05": {
+    "ru": "6ec1b7d04f",
+    "unit": "day",
+    "title": [
+      "Как поднять выкуп одежды на маркетплейсе / на 15%",
+      "How to raise the marketplace clothing buyout rate / by 15%"
+    ],
+    "kc": [
+      "выкуп",
+      "buyout rate"
+    ],
+    "stages": [
+      [
+        "Отзывы и возвраты",
+        "Reviews & returns"
+      ],
+      [
+        "Выводы",
+        "Findings"
+      ],
+      [
+        "Карточки",
+        "Listings"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Читать отзывы урывками",
+          "Skim reviews now and then"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          7,
+          20
+        ],
+        "t": [
+          "Отзывы и вопросы по 400 артикулам на Wildberries и Ozon контент-менеджер читал урывками — сотни в месяц, и никто их не сводил.",
+          "The content manager skimmed reviews and questions for 400 SKUs on Wildberries and Ozon now and then — hundreds a month, and nobody pulled them together."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заметить проблему модели",
+          "Spot a problem model"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          30,
+          6
+        ],
+        "t": [
+          "Что модель маломерит или ткань просвечивает, собственник замечал через месяц — по падению выкупа, а не по жалобам.",
+          "The owner noticed a model ran small or the fabric was see-through a month later — from a drop in buyouts, not from complaints."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поправить карточку",
+          "Fix the listing"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          12
+        ],
+        "t": [
+          "Карточки заполняли по данным фабрики и правили редко, по одной: размерную сетку, описание.",
+          "Listings were filled in from factory data and rarely edited, one at a time: the size chart, the description."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Организовать пересъёмку",
+          "Arrange a reshoot"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          10,
+          10
+        ],
+        "t": [
+          "Пересъёмку контент-менеджер организовывал, когда проблема с фото становилась очевидной.",
+          "The content manager arranged a reshoot once a problem with the photos became obvious."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Смотреть выкуп в кабинетах",
+          "Check buyouts in accounts"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          7,
+          8
+        ],
+        "t": [
+          "Выкуп собственник смотрел в кабинетах и MPStats: 40%, и каждый возврат съедал логистику и место на складе площадки.",
+          "The owner checked the buyout rate in the seller accounts and MPStats: 40%, with every return eating up logistics and marketplace warehouse space."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Свести отзывы и возвраты",
+          "Pool reviews and returns"
+        ],
+        "w": [
+          "Агент анализа отзывов и возвратов",
+          "Review and return analysis agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Каждую неделю агент анализа отзывов и возвратов сводит отзывы, вопросы покупателей и причины возвратов по артикулам Wildberries и Ozon.",
+          "Every week the review and return analysis agent pulls together reviews, buyer questions and return reasons for each SKU on Wildberries and Ozon."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Предложить правку карточки",
+          "Propose listing edits"
+        ],
+        "w": [
+          "Агент анализа отзывов и возвратов",
+          "Review and return analysis agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.2,
+          0.5
+        ],
+        "t": [
+          "Он находит повторяющиеся жалобы на размер, ткань и цвет и предлагает правку размерной сетки, описания и фото.",
+          "It finds recurring complaints about size, fabric and color and proposes edits to the size chart, description and photos."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить правки",
+          "Approve the edits"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          8
+        ],
+        "t": [
+          "Контент-менеджер утверждает правки — пара часов в неделю вместо чтения отзывов урывками.",
+          "The content manager approves the edits — a couple of hours a week instead of skimming reviews."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Модель не спасти?",
+          "Model beyond saving?"
+        ],
+        "n": [
+          "Снять или отшить заново",
+          "Pull or re-sew"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Если правкой карточки модель не спасти, собственник решает, снять её или отшить заново.",
+          "If editing the listing won’t save a model, the owner decides whether to pull it or re-sew it."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Обновить карточки",
+          "Update the listings"
+        ],
+        "w": [
+          "Агент правки карточек",
+          "Listing editing agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент правки карточек обновляет карточки в личных кабинетах продавца на обеих площадках.",
+          "The listing editing agent updates the listings in the seller accounts on both marketplaces."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Организовать пересъёмку",
+          "Arrange a reshoot"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          10,
+          10
+        ],
+        "t": [
+          "Пересъёмку организует контент-менеджер — теперь по списку жалоб, а не наугад.",
+          "The content manager arranges reshoots — now from a list of complaints, not at random."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Следить за выкупом",
+          "Track the buyout rate"
+        ],
+        "w": [
+          "Агент контроля выкупа",
+          "Buyout rate control agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент контроля выкупа следит, как выкуп меняется после правок: в среднем он вырос с 40% до 46%.",
+          "The buyout rate control agent tracks how the buyout rate changes after edits: on average it rose from 40% to 46%."
+        ]
+      }
+    ],
+    "end": [
+      "Анализ и правки — агентам. Решения по моделям — собственнику.",
+      "Analysis and edits — to the agents. Model decisions — to the owner."
+    ]
+  },
+  "m16-06": {
+    "ru": "f75d6db193",
+    "unit": "hour",
+    "title": [
+      "Как на 60% сократить отмены / заказов из-за нехватки товара",
+      "How to cut order cancellations / from stock shortages by 60%"
+    ],
+    "kc": [
+      "отмены",
+      "cancellations"
+    ],
+    "stages": [
+      [
+        "Свободный остаток",
+        "Free stock"
+      ],
+      [
+        "Каналы продаж",
+        "Sales channels"
+      ],
+      [
+        "Расхождения",
+        "Discrepancies"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Свести остатки в таблицу",
+          "Pull stock into a sheet"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2,
+          15
+        ],
+        "t": [
+          "Свободный остаток по 1 200 артикулам менеджер раз в день сводил из МойСклад вручную — при 90 заказах в день в трёх каналах.",
+          "Once a day the manager pulled free stock for 1,200 SKUs from MoySklad by hand — with 90 orders a day across three channels."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выгрузить на Ozon и Маркет",
+          "Upload to Ozon and Market"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          24,
+          8
+        ],
+        "t": [
+          "Остатки выгружались на Ozon и Яндекс Маркет раз в день — между выгрузками площадки видели вчерашние цифры.",
+          "Stock was uploaded to Ozon and Yandex Market once a day — between uploads the marketplaces saw yesterday’s figures."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поправить остатки на сайте",
+          "Fix stock on the site"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          8,
+          25
+        ],
+        "t": [
+          "На сайте на 1С-Битрикс остатки правили вручную — когда доходили руки.",
+          "On the 1C-Bitrix website stock was corrected by hand — whenever someone got round to it."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отменить проданный дважды",
+          "Cancel a double sale"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          0.2,
+          22
+        ],
+        "t": [
+          "Последнюю упаковку корма продавали в двух каналах сразу, и один заказ приходилось отменять — 5% заказов, а Ozon штрафовал и снижал рейтинг.",
+          "The last bag of food sold in two channels at once and one order had to be canceled — 5% of orders, with Ozon fining the store and cutting its rating."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверять учёт еженедельно",
+          "Reconcile stock weekly"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          84,
+          16
+        ],
+        "t": [
+          "Расхождения учёта с полкой кладовщик искал раз в неделю — по полдня.",
+          "The storekeeper looked for gaps between the books and the shelves once a week — half a day each time."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Пересчитать полку",
+          "Recount the shelf"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          2,
+          10
+        ],
+        "t": [
+          "Найдя расхождение, он пересчитывал полку и правил учёт — через неделю после того, как оно появилось.",
+          "On finding a gap he recounted the shelf and fixed the records — a week after it appeared."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Пересчитать остаток",
+          "Recalculate free stock"
+        ],
+        "w": [
+          "Агент синхронизации остатков",
+          "Stock sync agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "После каждой продажи, возврата и приёмки агент синхронизации остатков пересчитывает свободный остаток в МойСклад и держит резерв на последние штуки.",
+          "After every sale, return and receipt the stock sync agent recalculates free stock in MoySklad and keeps a reserve on the last units."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Решить резерв по каналам",
+          "Set channel reserves"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          24,
+          2
+        ],
+        "t": [
+          "Какой резерв держать под каждый канал, решает собственник — раз в месяц и перед акциями площадок.",
+          "The owner decides what reserve to hold for each channel — once a month and before marketplace promotions."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Обновить все каналы",
+          "Update all channels"
+        ],
+        "w": [
+          "Агент синхронизации остатков",
+          "Stock sync agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          0.5
+        ],
+        "t": [
+          "Тот же агент сразу обновляет остаток на сайте, в Ozon и в Яндекс Маркете — за минуты, а не раз в день.",
+          "The same agent updates stock on the website, Ozon and Yandex Market at once — within minutes, not once a day."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Отменить заказ",
+          "Cancel the order"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.2,
+          9
+        ],
+        "t": [
+          "Отменять приходится реже: из-за нехватки отменяют 2% заказов вместо 5%, и штрафов Ozon меньше.",
+          "Cancellations are rarer: 2% of orders are canceled for lack of stock instead of 5%, and Ozon fines are fewer."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сверять учёт раз в час",
+          "Reconcile hourly"
+        ],
+        "w": [
+          "Агент поиска расхождений",
+          "Discrepancy search agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Агент поиска расхождений раз в час сверяет учёт с площадками и при расхождении ставит кладовщику задачу в Telegram.",
+          "Once an hour the discrepancy search agent checks the records against the marketplaces and, on a mismatch, gives the storekeeper a task in Telegram."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Пересчитать полку",
+          "Recount the shelf"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          1,
+          10
+        ],
+        "t": [
+          "Кладовщик пересчитывает спорную позицию по задаче агента — в тот же день, а не через неделю.",
+          "The storekeeper recounts the disputed item from the agent’s task — the same day, not a week later."
+        ]
+      }
+    ],
+    "end": [
+      "Остатки и сверка — агентам. Резерв по каналам — собственнику.",
+      "Stock and checks — to the agents. Channel reserves — to the owner."
+    ]
+  },
+  "m16-07": {
+    "ru": "3a84fe691a",
+    "unit": "day",
+    "title": [
+      "Как сократить списание цветов / с 20% до 12%",
+      "How to cut flower write-offs / from 20% to 12%"
+    ],
+    "kc": [
+      "списание",
+      "write-offs"
+    ],
+    "stages": [
+      [
+        "Прогноз спроса",
+        "Demand forecast"
+      ],
+      [
+        "Закупка",
+        "Purchasing"
+      ],
+      [
+        "Остатки",
+        "Leftovers"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Прикинуть спрос на глаз",
+          "Guess demand by eye"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.05,
+          12
+        ],
+        "t": [
+          "Сколько брать, флорист прикидывал на глаз: под праздник — с запасом, в будни угадывали. Около 1 500 букетов в месяц.",
+          "The florist estimated by eye how much to buy: extra before holidays, guesswork on weekdays. About 1,500 bouquets a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать заказ на базу",
+          "Draft the wholesale order"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.05,
+          8
+        ],
+        "t": [
+          "Заказ на цветочную базу составляли по памяти, без истории продаж и предзаказов.",
+          "The order for the wholesale base was drawn up from memory, without sales history or pre-orders."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить качество на базе",
+          "Check quality at the base"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Качество на базе флорист проверял на месте — по два часа за поездку, около 15 поездок в месяц.",
+          "The florist checked quality at the base in person — two hours a trip, about 15 trips a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать холодильник",
+          "Clear out the cooler"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Лишнее вяло в холодильнике, и каждое утро флорист разбирал его и списывал — каждый пятый закупленный цветок. А на 14 февраля популярных роз не хватало.",
+          "The surplus wilted in the cooler, and every morning the florist sorted it and wrote it off — one in five flowers bought. Yet before February 14 popular roses ran short."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Прогнозировать спрос",
+          "Forecast demand"
+        ],
+        "w": [
+          "Агент прогноза спроса",
+          "Demand forecast agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент прогноза спроса по истории продаж в Posiflora, предзаказам с сайта на Tilda и календарю праздников прогнозирует спрос по сортам на каждый день.",
+          "From Posiflora sales history, pre-orders on the Tilda website and the holiday calendar, the demand forecast agent forecasts demand by variety for each day."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить заказ на базу",
+          "Prepare the base order"
+        ],
+        "w": [
+          "Агент заказа на базу",
+          "Wholesale order agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент заказа на базу готовит заказ по прогнозу: сколько каких цветов взять, чтобы хватило и не завяло.",
+          "The wholesale order agent prepares the order from the forecast: how many of each flower to take so there is enough and nothing wilts."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Впереди праздник?",
+          "A holiday ahead?"
+        ],
+        "n": [
+          "Утвердить объём закупки",
+          "Approve purchase volume"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Объём закупки к 8 Марта и 14 февраля утверждает собственник — по прогнозу агента.",
+          "The owner approves purchase volumes for March 8 and February 14 — from the agent’s forecast."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить качество на базе",
+          "Check quality at the base"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Качество на базе по-прежнему проверяет флорист — этого агент не умеет.",
+          "The florist still checks quality at the base — that is not something the agent can do."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить «букет дня»",
+          "Offer a bouquet of the day"
+        ],
+        "w": [
+          "Агент «букета дня»",
+          "“Bouquet of the day” agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент «букета дня» следит за сроком каждой поставки и предлагает собрать букет дня со скидкой из цветов, которым осталось 1–2 дня.",
+          "The “bouquet of the day” agent tracks each delivery’s shelf life and suggests a discounted bouquet of the day from flowers with 1–2 days left."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать холодильник",
+          "Clear out the cooler"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          1,
+          10
+        ],
+        "t": [
+          "Разбирать холодильник приходится меньше: списывается 12% закупки вместо 20%.",
+          "There is less to clear out of the cooler: 12% of purchases are written off instead of 20%."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и заказ — агентам. Качество и букеты — флористу.",
+      "Forecast and orders — to the agents. Quality and bouquets — to the florist."
+    ]
+  },
+  "m16-08": {
+    "ru": "ae8ba2e263",
+    "unit": "hour",
+    "title": [
+      "Как возвращать к оплате / на 30% больше брошенных корзин",
+      "How to bring 30% more / abandoned carts to payment"
+    ],
+    "kc": [
+      "корзины до оплаты",
+      "carts to payment"
+    ],
+    "stages": [
+      [
+        "Брошенная корзина",
+        "Abandoned cart"
+      ],
+      [
+        "Напоминание",
+        "Reminder"
+      ],
+      [
+        "Оплата",
+        "Payment"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Посмотреть отчёт сайта",
+          "Check the site report"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          24,
+          4
+        ],
+        "t": [
+          "О брошенных корзинах знали только из отчёта 1С-Битрикс — около 1 200 в месяц, и по ним никто не писал.",
+          "Abandoned carts were known only from the 1C-Bitrix report — about 1,200 a month, and nobody followed them up."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разослать общее письмо",
+          "Send one generic email"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          24,
+          4
+        ],
+        "t": [
+          "На следующий день всем уходило одно общее письмо через Unisender — без ответа на вопросы и без замены.",
+          "The next day everyone got one generic email through Unisender — with no answers to questions and no substitutes."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обзвонить неоплаченные",
+          "Call unpaid orders"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          24,
+          25
+        ],
+        "t": [
+          "По 300 неоплаченным заказам в месяц менеджер раз в день выборочно звонил — до многих не доходил.",
+          "Once a day the manager phoned a selection of the 300 unpaid orders a month — many were never reached."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на вопрос о товаре",
+          "Answer a product question"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          4,
+          15
+        ],
+        "t": [
+          "На вопросы о вкусе, составе и доставке отвечал, когда доходили руки. До оплаты доходила каждая десятая брошенная корзина.",
+          "Questions about flavor, ingredients and delivery were answered when there was time. One abandoned cart in ten reached payment."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Найти брошенную корзину",
+          "Spot an abandoned cart"
+        ],
+        "w": [
+          "Агент брошенных корзин",
+          "Abandoned cart agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент брошенных корзин видит брошенную корзину в 1С-Битрикс сразу, а не из отчёта.",
+          "The abandoned cart agent sees an abandoned cart in 1C-Bitrix right away, not from a report."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Задать правила скидок",
+          "Set discount rules"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          24,
+          2
+        ],
+        "t": [
+          "Правила скидок и частоту напоминаний задаёт собственник — агент от них не отступает.",
+          "The owner sets the discount rules and reminder frequency — the agent sticks to them."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Написать через час",
+          "Message within an hour"
+        ],
+        "w": [
+          "Агент брошенных корзин",
+          "Abandoned cart agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Через час агент пишет покупателю в Telegram, WhatsApp или на почту — только тем, кто согласился на сообщения.",
+          "An hour later the agent writes to the customer in Telegram, WhatsApp or by email — only to those who agreed to messages."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить о неоплаченном",
+          "Chase unpaid orders"
+        ],
+        "w": [
+          "Агент неоплаченных заказов",
+          "Unpaid order agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "par": 1,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Одновременно агент неоплаченных заказов напоминает о каждом неоплаченном заказе и предлагает другой способ оплаты через ЮKassa.",
+          "Meanwhile the unpaid order agent follows up every unpaid order and offers another way to pay through YooKassa."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на вопросы",
+          "Answer questions"
+        ],
+        "w": [
+          "Агент ответов покупателю",
+          "Customer reply agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент ответов покупателю отвечает о вкусе, составе и доставке, предлагает замену, если товара нет, а скидку даёт только по правилам магазина.",
+          "The customer reply agent answers on flavor, ingredients and delivery, suggests a substitute if an item is out, and gives a discount only by the store’s rules."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обзвонить крупные корзины",
+          "Call large carts"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          2,
+          10
+        ],
+        "t": [
+          "Крупные корзины агент передаёт менеджеру, и тот звонит сам. До оплаты доходят 13% брошенных корзин вместо 10%.",
+          "The agent passes large carts to the manager, who calls in person. 13% of abandoned carts now reach payment instead of 10%."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и ответы — агентам. Крупные заказы — менеджеру.",
+      "Reminders and answers — to the agents. Large orders — to the manager."
+    ]
+  },
+  "m16-09": {
+    "ru": "55a4ac6135",
+    "unit": "hour",
+    "title": [
+      "Как реагировать на сбои по артикулам / за 2 часа вместо суток",
+      "How to react to SKU problems / in 2 hours instead of a day"
+    ],
+    "kc": [
+      "время реакции",
+      "reaction time"
+    ],
+    "stages": [
+      [
+        "Кабинеты",
+        "Dashboards"
+      ],
+      [
+        "Сбои и задачи",
+        "Problems & tasks"
+      ],
+      [
+        "Сводка",
+        "Summary"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Смотреть кабинеты",
+          "Check the dashboards"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          24,
+          60
+        ],
+        "t": [
+          "Собственник каждый день по два часа смотрел кабинеты Wildberries и Ozon: заказы, остатки, цены, рекламу и рейтинг по 600 артикулам.",
+          "Every day the owner spent two hours in the Wildberries and Ozon dashboards: orders, stock, prices, ads and ratings for 600 SKUs."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать в общий чат",
+          "Post to the group chat"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Сбои замечали на следующий день: цену в акции опустили ниже минимума, карточку скрыли, реклама встала. Задачу писали в общий чат.",
+          "Problems were spotted the next day: a promo pushed the price below the minimum, a listing was hidden, ads stopped. The task went into the group chat."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Исправить сбой",
+          "Fix the problem"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          4,
+          40
+        ],
+        "loop": [
+          "задача потерялась — писать снова",
+          "task lost — post again"
+        ],
+        "t": [
+          "Менеджеры исправляли сбои, но задачи терялись в общем чате, и собственник писал их снова.",
+          "Managers fixed the problems, but tasks got lost in the group chat and the owner had to post them again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Спросить, что исправлено",
+          "Ask what got fixed"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          8,
+          10
+        ],
+        "t": [
+          "Что исправлено, собственник выяснял в чате вручную — ещё по двадцать минут в день.",
+          "The owner found out what had been fixed by asking in the chat — another twenty minutes a day."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверять артикулы ежечасно",
+          "Check SKUs every hour"
+        ],
+        "w": [
+          "Агент мониторинга артикулов",
+          "SKU monitoring agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Агент мониторинга артикулов каждый час сверяет по каждому артикулу заказы, остатки, цены, рекламу и рейтинг с обычным уровнем.",
+          "Every hour the SKU monitoring agent compares each SKU’s orders, stock, prices, ads and rating with its usual level."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Поставить задачу",
+          "Assign a task"
+        ],
+        "w": [
+          "Агент задач команде",
+          "Team task agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Когда находится сбой — цена ниже минимума, скрытая карточка, остановленная кампания, нулевой остаток, — агент задач команде ставит задачу ответственному в Telegram.",
+          "When there’s a problem — a price below the minimum, a hidden listing, a stopped campaign, zero stock — the team task agent assigns it to the person responsible in Telegram."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить по цене и рекламе",
+          "Decide on price and ads"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          10
+        ],
+        "t": [
+          "Решения по цене, рекламе и ассортименту принимает собственник — минут по двадцать в день вместо двух часов в кабинетах.",
+          "The owner makes the calls on price, ads and assortment — twenty minutes a day instead of two hours in the dashboards."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Исправить сбой",
+          "Fix the problem"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          1,
+          33
+        ],
+        "t": [
+          "Менеджер исправляет сбой по задаче агента — в пределах 2 часов, а не на следующий день.",
+          "A manager fixes the problem from the agent’s task — within 2 hours, not the next day."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прислать утреннюю сводку",
+          "Send the morning summary"
+        ],
+        "w": [
+          "Агент утренней сводки",
+          "Morning summary agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Утром агент утренней сводки присылает собственнику, что случилось за сутки и что уже исправлено.",
+          "In the morning the morning summary agent sends the owner what happened over the past day and what has been fixed."
+        ]
+      }
+    ],
+    "end": [
+      "Мониторинг и задачи — агентам. Цена и реклама — собственнику.",
+      "Monitoring and tasks — to the agents. Prices and ads — to the owner."
+    ]
+  },
+  "m16-10": {
+    "ru": "3252bae96b",
+    "unit": "day",
+    "title": [
+      "Как получать из поиска Яндекса / на 40% больше заказов",
+      "How to get 40% more orders / from Yandex search"
+    ],
+    "kc": [
+      "заказы из поиска",
+      "search orders"
+    ],
+    "stages": [
+      [
+        "Запросы",
+        "Queries"
+      ],
+      [
+        "Страницы и тексты",
+        "Pages and texts"
+      ],
+      [
+        "Публикация",
+        "Publishing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Прочитать отчёт подрядчика",
+          "Read the ranking report"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          30,
+          2
+        ],
+        "t": [
+          "Что ищут покупатели, знали только из ежемесячного отчёта подрядчика о позициях — правки по нему вносить было некому.",
+          "What buyers searched for was known only from the contractor’s monthly ranking report — and nobody was there to make the fixes."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Залить описание поставщика",
+          "Paste the supplier’s text"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.05,
+          25
+        ],
+        "t": [
+          "Новые товары заливали в InSales с описаниями поставщика — одинаковыми на десятках сайтов. Страниц под запросы вроде «аккумуляторный шуруповёрт 18 В» не было.",
+          "New products went into InSales with supplier descriptions identical on dozens of sites. There were no pages for queries like “cordless screwdriver 18 V”."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вписать мета-теги шаблоном",
+          "Template the meta tags"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.02,
+          5
+        ],
+        "t": [
+          "Мета-теги заполняли по шаблону, и по этим запросам Яндекс показывал конкурентов.",
+          "Meta tags were filled in from a template, and for those queries Yandex showed competitors."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Опубликовать товар",
+          "Publish the product"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          0.05,
+          12
+        ],
+        "t": [
+          "Контент-менеджер публиковал около сотни новых товаров в месяц, а из поиска приходило 300 заказов.",
+          "The content manager published about a hundred new products a month, while search brought in 300 orders."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать запросы",
+          "Collect buyer queries"
+        ],
+        "w": [
+          "Агент запросов покупателей",
+          "Customer query agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Агент запросов покупателей собирает запросы из Вордстата и Яндекс Вебмастера и группирует их — например, «аккумуляторный шуруповёрт 18 В».",
+          "The customer query agent collects queries from Wordstat and Yandex Webmaster and groups them — for example, “cordless screwdriver 18 V”."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Предложить подборки",
+          "Propose collection pages"
+        ],
+        "w": [
+          "Агент страниц и подборок",
+          "Pages and collections agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Агент страниц и подборок предлагает страницы подборок по фильтрам: мощность, тип аккумулятора, бренд.",
+          "The pages and collections agent proposes collection pages by filter: power, battery type, brand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить структуру",
+          "Approve the structure"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          3,
+          4
+        ],
+        "t": [
+          "Структуру каталога и новые разделы утверждает собственник — по готовым предложениям агента.",
+          "The owner approves the catalog structure and new sections — from the agent’s ready proposals."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать тексты и теги",
+          "Write texts and tags"
+        ],
+        "w": [
+          "Агент текстов и мета-тегов",
+          "Texts and meta tags agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент текстов и мета-тегов пишет для категорий и новых товаров тексты и мета-теги по характеристикам — не копию поставщика.",
+          "The texts and meta tags agent writes texts and meta tags for categories and new products from their specifications — not the supplier’s copy."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить и опубликовать",
+          "Check and publish"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.5,
+          12
+        ],
+        "loop": [
+          "ошибка в характеристиках — переписать",
+          "wrong specs — rewrite"
+        ],
+        "t": [
+          "Контент-менеджер проверяет тексты и характеристики и публикует в InSales. Ошибку в характеристиках возвращает агенту на переписку.",
+          "The content manager checks texts and specifications and publishes in InSales. A spec error goes back to the agent for a rewrite."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Смотреть позиции и заказы",
+          "Track rankings and orders"
+        ],
+        "w": [
+          "Агент запросов покупателей",
+          "Customer query agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Раз в неделю агент запросов покупателей смотрит позиции и заказы из поиска в Яндекс Метрике и предлагает, что доработать. Из поиска — 420 заказов в месяц вместо 300.",
+          "Once a week the customer query agent reviews rankings and search orders in Yandex Metrica and suggests what to improve. Search now brings 420 orders a month, not 300."
+        ]
+      }
+    ],
+    "end": [
+      "Запросы и тексты — агентам. Структура каталога — собственнику.",
+      "Queries and texts — to the agents. Catalog structure — to the owner."
+    ]
+  }
+}

@@ -1,0 +1,3076 @@
+{
+  "md19-01": {
+    "ru": "2cd0062187",
+    "unit": "day",
+    "title": [
+      "Как готовить аналитический пакет по эмитенту / за 3 дня вместо 5",
+      "How to prepare an issuer analytics package / in 3 days instead of 5"
+    ],
+    "kc": [
+      "срок пакета",
+      "package time"
+    ],
+    "stages": [
+      [
+        "Данные",
+        "Data"
+      ],
+      [
+        "Модель",
+        "Model"
+      ],
+      [
+        "Комитет",
+        "Committee"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать отчётность МСФО",
+          "Collect IFRS reports"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          200
+        ],
+        "t": [
+          "Отчётность МСФО и существенные факты с сервера раскрытия аналитик собирал вручную — около 25 пакетов в месяц, по рабочему дню на каждый.",
+          "The analyst collected IFRS reports and material facts from the disclosure server by hand — about 25 packages a month, a working day for each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти новости и котировки",
+          "Find news and quotes"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.5,
+          100
+        ],
+        "t": [
+          "Новости и котировки Московской биржи искали отдельно и складывали в ту же папку — ещё полдня на компанию.",
+          "News and Moscow Exchange quotes were searched for separately and saved to the same folder — another half day per company."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перенести цифры в модель",
+          "Fill in the model"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1.5,
+          300
+        ],
+        "loop": [
+          "расхождение — к источнику",
+          "mismatch — back to source"
+        ],
+        "t": [
+          "Цифры переносили в модель Excel руками и искали расхождения между отчётами — полтора дня на эмитента.",
+          "Figures were typed into the Excel model by hand and checked for mismatches between reports — a day and a half per issuer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оценить влияние на портфель",
+          "Assess portfolio impact"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.5,
+          100
+        ],
+        "t": [
+          "Как бумага повлияет на позиции и лимиты, аналитик считал по выгрузке из QUIK — ещё полдня.",
+          "How the security would affect positions and limits the analyst worked out from a QUIK export — another half day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать материалы",
+          "Write the materials"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1.5,
+          300
+        ],
+        "t": [
+          "Материалы и вывод для инвестиционного комитета писал тот же аналитик. Пакет по одной компании занимал 5 рабочих дней.",
+          "The same analyst wrote the materials and conclusion for the investment committee. A package on one company took 5 business days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать данные и ссылки",
+          "Gather sourced data"
+        ],
+        "w": [
+          "Агент инвестиционных исследований",
+          "Investment research agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент инвестиционных исследований собирает отчётность МСФО, существенные факты и новости — у каждой цифры есть ссылка на источник.",
+          "The investment research agent gathers IFRS reports, material facts and news, with a link to the source for every figure."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать сценарии",
+          "Run the scenarios"
+        ],
+        "w": [
+          "Агент финансовых моделей",
+          "Financial model agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент финансовых моделей переносит данные в утверждённую модель Excel и считает сценарии, расхождения между отчётами отмечает сам.",
+          "The financial model agent loads the data into the approved Excel model and runs the scenarios, flagging mismatches between reports itself."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить допущения",
+          "Check the assumptions"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          200
+        ],
+        "t": [
+          "Аналитик проверяет допущения модели и сверяет цифры по ссылкам — день на эмитента вместо полутора на перенос.",
+          "The analyst checks the model’s assumptions and verifies figures via the links — a day per issuer instead of a day and a half of data entry."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Показать влияние на портфель",
+          "Show the portfolio impact"
+        ],
+        "w": [
+          "Агент наблюдения за портфелем",
+          "Portfolio monitoring agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент наблюдения за портфелем по данным QUIK показывает, как бумага повлияет на позиции и лимиты.",
+          "The portfolio monitoring agent uses QUIK data to show how the security would affect positions and limits."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Написать вывод",
+          "Write the conclusion"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1.5,
+          300
+        ],
+        "t": [
+          "Вывод и материалы к комитету пишет аналитик — по готовым данным и расчётам. Пакет готов за 3 рабочих дня.",
+          "The analyst writes the conclusion and committee materials from ready data and calculations. The package is ready in 3 business days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять решение",
+          "Make the decision"
+        ],
+        "w": [
+          "Инвестиционный комитет",
+          "Investment committee"
+        ],
+        "x": "human",
+        "r": 3000,
+        "ns": 1,
+        "t": [
+          "Решение по бумаге принимает инвестиционный комитет, сделку утверждает уполномоченный сотрудник.",
+          "The investment committee makes the decision on the security, and an authorized employee approves the deal."
+        ]
+      }
+    ],
+    "end": [
+      "Данные и расчёты — агентам. Выводы — аналитику.",
+      "Data and calculations — to the agents. Conclusions — to the analyst."
+    ]
+  },
+  "md19-02": {
+    "ru": "a4b9b430cc",
+    "unit": "day",
+    "title": [
+      "Как рассматривать лизинговую заявку / за 2 дня вместо 5",
+      "How to review a lease application / in 2 days instead of 5"
+    ],
+    "kc": [
+      "срок заявки",
+      "review time"
+    ],
+    "stages": [
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Анализ",
+        "Analysis"
+      ],
+      [
+        "Решение",
+        "Decision"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать сканы у клиента",
+          "Collect client scans"
+        ],
+        "w": [
+          "Менеджер филиала",
+          "Branch manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          450
+        ],
+        "t": [
+          "Менеджер филиала собирал у клиента сканы отчётности, выписок, уставных документов и паспортов — около 30 файлов на заявку и 900 заявок в месяц.",
+          "The branch manager collected scans of financials, bank statements, charter documents and passports — about 30 files per application and 900 applications a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Разложить файлы",
+          "Sort the files"
+        ],
+        "w": [
+          "Риск-аналитик",
+          "Risk analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          675
+        ],
+        "t": [
+          "Риск-аналитик вручную раскладывал файлы по папкам и проверял, всё ли на месте, — минут по 45 на заявку.",
+          "The risk analyst sorted the files into folders by hand and checked whether anything was missing — about 45 minutes per application."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Дозапросить недостающее",
+          "Request missing documents"
+        ],
+        "w": [
+          "Менеджер филиала",
+          "Branch manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1.5,
+          300
+        ],
+        "loop": [
+          "не хватает — запросить снова",
+          "still missing — ask again"
+        ],
+        "t": [
+          "Недостающие документы досылали неделями: аналитик писал менеджеру, менеджер — клиенту, и так по нескольку кругов.",
+          "Missing documents took weeks to arrive: the analyst wrote to the manager, the manager to the client, and so on for several rounds."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перенести баланс в модель",
+          "Enter the balance sheet"
+        ],
+        "w": [
+          "Риск-аналитик",
+          "Risk analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          1350
+        ],
+        "t": [
+          "Баланс и обороты по выпискам аналитик переносил в модель руками — полтора часа на заявку.",
+          "The analyst typed the balance sheet and statement turnover into the model by hand — an hour and a half per application."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить стороны сделки",
+          "Check the deal parties"
+        ],
+        "w": [
+          "Риск-аналитик",
+          "Risk analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          900
+        ],
+        "t": [
+          "Клиента, поручителей и поставщика проверяли по СПАРК и Контур.Фокусу, цену техники — по объявлениям и звонкам.",
+          "The client, guarantors and supplier were checked in SPARK and Kontur.Focus, the equipment price — through listings and phone calls."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать заключение",
+          "Write the conclusion"
+        ],
+        "w": [
+          "Риск-аналитик",
+          "Risk analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          900
+        ],
+        "t": [
+          "Заключение с условиями сделки аналитик писал с нуля. От подачи до решения проходило 5 рабочих дней.",
+          "The analyst wrote the conclusion with deal terms from scratch. From submission to decision took 5 business days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Загрузить пакет как есть",
+          "Upload the package as is"
+        ],
+        "w": [
+          "Менеджер филиала",
+          "Branch manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          300
+        ],
+        "t": [
+          "Менеджер филиала загружает пакет клиента в Битрикс24 как есть — раскладывать и пересылать файлы больше не нужно.",
+          "The branch manager uploads the client’s package to Bitrix24 as is — there is no more sorting or forwarding of files."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать и дозапросить",
+          "Sort and request missing"
+        ],
+        "w": [
+          "Агент распознавания документов",
+          "Document recognition agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент распознавания документов раскладывает 30 файлов по видам и в тот же день просит у клиента недостающие.",
+          "The document recognition agent sorts the 30 files by type and asks the client for missing ones the same day."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Перенести отчётность",
+          "Load the financials"
+        ],
+        "w": [
+          "Агент финансового анализа",
+          "Financial analysis agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент финансового анализа переносит отчётность из 1С:Бухгалтерии и обороты по выпискам в модель.",
+          "The financial analysis agent loads the 1C:Accounting financials and statement turnover into the model."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Проверить стороны сделки",
+          "Check the deal parties"
+        ],
+        "w": [
+          "Агент проверки клиента и поставщика",
+          "Client and supplier check agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          2
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент проверки клиента и поставщика проверяет всех по ЕГРЮЛ, судам и ФССП через СПАРК и сверяет цену техники с рынком.",
+          "At the same time the client and supplier check agent runs everyone through the company register, courts and bailiffs via SPARK and compares the equipment price with the market."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить черновик",
+          "Draft the conclusion"
+        ],
+        "w": [
+          "Агент финансового анализа",
+          "Financial analysis agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент финансового анализа готовит черновик заключения с условиями: аванс, срок, поручительство.",
+          "The financial analysis agent drafts the conclusion with terms: down payment, term, guarantee."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить заключение",
+          "Review the conclusion"
+        ],
+        "w": [
+          "Риск-менеджер",
+          "Risk manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          900
+        ],
+        "t": [
+          "Риск-менеджер проверяет заключение и выносит рекомендацию — час на заявку вместо трёх с половиной у аналитика.",
+          "The risk manager reviews the conclusion and makes a recommendation — an hour per application instead of three and a half for the analyst."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить на комитете",
+          "Decide at the committee"
+        ],
+        "w": [
+          "Кредитный комитет",
+          "Credit committee"
+        ],
+        "x": "human",
+        "r": 3000,
+        "ns": 1,
+        "t": [
+          "Решение принимает кредитный комитет, условия с клиентом обсуждает менеджер филиала. Ответ — через 2 рабочих дня.",
+          "The credit committee decides, and the branch manager discusses terms with the client. The answer comes in 2 business days."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор пакета — агентам. Рекомендация — риск-менеджеру.",
+      "Package review — to the agents. Recommendation — to the risk manager."
+    ]
+  },
+  "md19-03": {
+    "ru": "20f8fcfb4f",
+    "unit": "hour",
+    "title": [
+      "Как получать заявки по расчётам лизинга / на 33% чаще",
+      "How to get 33% more applications / from lease quotes"
+    ],
+    "kc": [
+      "заявки с расчётов",
+      "quote conversion"
+    ],
+    "stages": [
+      [
+        "Запрос",
+        "Request"
+      ],
+      [
+        "Расчёт и КП",
+        "Quote"
+      ],
+      [
+        "Заявка",
+        "Application"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять запрос в WhatsApp",
+          "Take a WhatsApp request"
+        ],
+        "w": [
+          "Куратор партнёров",
+          "Partner account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          500
+        ],
+        "t": [
+          "Менеджер автосалона писал своему куратору в WhatsApp — около 6000 запросов в месяц от 300 салонов, по пять минут на уточнения.",
+          "A dealership manager wrote to their account manager on WhatsApp — about 6,000 requests a month from 300 dealerships, five minutes of follow-up questions each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать график в Excel",
+          "Calculate the schedule"
+        ],
+        "w": [
+          "Куратор партнёров",
+          "Partner account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          2000
+        ],
+        "t": [
+          "Куратор считал график платежей и удорожание в калькуляторе лизинга и Excel — минут по двадцать на расчёт.",
+          "The account manager worked out the payment schedule and markup in the lease calculator and Excel — about twenty minutes per quote."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить акции",
+          "Check manufacturer promos"
+        ],
+        "w": [
+          "Куратор партнёров",
+          "Partner account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          1000
+        ],
+        "t": [
+          "Акции и субсидии производителей сверяли по рассылкам: условия менялись каждый месяц.",
+          "Manufacturer promotions and subsidies were checked against newsletters: the terms changed every month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отправить КП",
+          "Send the quote"
+        ],
+        "w": [
+          "Куратор партнёров",
+          "Partner account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          500
+        ],
+        "t": [
+          "КП собирали и отправляли в салон вручную. На расчёт уходило до 3 часов, вечером и в выходные — до утра, и клиент шёл за кредитом в банк.",
+          "The quote was put together and sent to the dealership by hand. It took up to 3 hours, or until morning in the evenings and at weekends, and the client went to a bank for a loan."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить клиента",
+          "Check the client"
+        ],
+        "w": [
+          "Куратор партнёров",
+          "Partner account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          180
+        ],
+        "t": [
+          "Клиента проверяли в Контур.Фокусе, только когда салон присылал заявку, — до неё доходили 18% расчётов.",
+          "The client was checked in Kontur.Focus only once the dealership sent an application — 18% of quotes got that far."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Завести заявку",
+          "Open the application"
+        ],
+        "w": [
+          "Куратор партнёров",
+          "Partner account manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          0.5,
+          540
+        ],
+        "t": [
+          "Заявку по готовому к сделке клиенту куратор заводил в Битрикс24 и вёл дальше.",
+          "For a client ready to sign, the account manager opened the application in Bitrix24 and took it from there."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Уточнить условия",
+          "Clarify the terms"
+        ],
+        "w": [
+          "Агент расчёта лизинга",
+          "Lease calculation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент расчёта лизинга принимает запрос в Telegram или WhatsApp и уточняет предмет, цену, аванс и срок.",
+          "The lease calculation agent takes the request in Telegram or WhatsApp and clarifies the asset, price, down payment and term."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать с субсидиями",
+          "Calculate with subsidies"
+        ],
+        "w": [
+          "Агент расчёта лизинга",
+          "Lease calculation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Тот же агент считает график платежей в калькуляторе лизинга с учётом субсидий и акций производителей.",
+          "The same agent calculates the payment schedule in the lease calculator, including subsidies and manufacturer promotions."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Отправить 3 варианта КП",
+          "Send a 3-option quote"
+        ],
+        "w": [
+          "Агент коммерческих предложений",
+          "Quote agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент коммерческих предложений отправляет салону КП с тремя вариантами — через 10 минут, пока клиент ещё в салоне.",
+          "The quote agent sends the dealership a quote with three options — in 10 minutes, while the client is still in the showroom."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Согласовать спецусловия",
+          "Agree special terms"
+        ],
+        "w": [
+          "Куратор партнёров",
+          "Partner account manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          150
+        ],
+        "t": [
+          "Нестандартные условия и спецпрограммы агент не обещает сам: их согласует куратор партнёров, он же решает спорные случаи.",
+          "The agent does not promise non-standard terms or special programs: the account manager agrees them and also decides disputed cases."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить клиента по ИНН",
+          "Check the client’s tax ID"
+        ],
+        "w": [
+          "Агент предварительной проверки",
+          "Preliminary check agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент предварительной проверки сразу проверяет клиента по ИНН в Контур.Фокусе — до того, как он уйдёт в банк.",
+          "The preliminary check agent checks the client by tax ID in Kontur.Focus straight away, before they leave for a bank."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Взять готовую заявку",
+          "Take the application"
+        ],
+        "w": [
+          "Куратор партнёров",
+          "Partner account manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.3,
+          480
+        ],
+        "t": [
+          "Готовые к сделке заявки куратор получает в Битрикс24 и ведёт ключевые салоны. Заявка приходит по 24% расчётов вместо 18%.",
+          "The account manager receives deal-ready applications in Bitrix24 and looks after key dealerships. 24% of quotes now lead to an application instead of 18%."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёты и КП — агентам. Спецусловия — куратору.",
+      "Calculations and quotes — to the agents. Special terms — to the manager."
+    ]
+  },
+  "md19-04": {
+    "ru": "cacd2abaaf",
+    "unit": "day",
+    "title": [
+      "Как на 25% реже доводить / раннюю просрочку займа до 30 дней",
+      "How to cut early delinquencies / reaching 30 days by 25%"
+    ],
+    "kc": [
+      "просрочка 30+ дней",
+      "reached 30 days"
+    ],
+    "stages": [
+      [
+        "Напоминание",
+        "Reminder"
+      ],
+      [
+        "Договорённость",
+        "Arrangement"
+      ],
+      [
+        "Контроль",
+        "Follow-up"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Обзвонить по выгрузке",
+          "Call down the list"
+        ],
+        "w": [
+          "Оператор взыскания",
+          "Collections operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2,
+          2250
+        ],
+        "t": [
+          "Операторы обзванивали должников подряд по выгрузке — около 9000 новых просрочек в месяц, по нескольку попыток на каждого.",
+          "Operators called debtors one after another from an export — about 9,000 new delinquencies a month, several attempts each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Вести лимиты в таблице",
+          "Track limits in a sheet"
+        ],
+        "w": [
+          "Оператор взыскания",
+          "Collections operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          225
+        ],
+        "t": [
+          "Лимиты 230-ФЗ на звонки и сообщения считали в таблице и иногда превышали.",
+          "The 230-FZ limits on calls and messages were tracked in a spreadsheet and sometimes exceeded."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Рассказать о пролонгации",
+          "Explain the extension"
+        ],
+        "w": [
+          "Оператор взыскания",
+          "Collections operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          14,
+          300
+        ],
+        "t": [
+          "О пролонгации заёмщик узнавал от оператора недели через две, когда до него наконец дозванивались.",
+          "The borrower heard about an extension from an operator about two weeks later, when someone finally got through to them."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить о новом графике",
+          "Decide on a new schedule"
+        ],
+        "w": [
+          "Кредитный специалист",
+          "Credit specialist"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          3,
+          150
+        ],
+        "t": [
+          "Просьбы о новом графике кредитный специалист разбирал по комментариям операторов — по нескольку дней на каждую.",
+          "The credit specialist worked through new schedule requests from operators’ comments — several days for each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить обещание",
+          "Check the promise"
+        ],
+        "w": [
+          "Оператор взыскания",
+          "Collections operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          5,
+          100
+        ],
+        "loop": [
+          "не заплатил — звонить снова",
+          "no payment — call again"
+        ],
+        "t": [
+          "Обещания заплатить писали в комментарий и проверяли от случая к случаю. За 30 дней просрочки уходили 4 займа из 10.",
+          "Promises to pay were noted in a comment and checked now and then. 4 loans in 10 went past 30 days of delinquency."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Написать в первый день",
+          "Write on day one"
+        ],
+        "w": [
+          "Агент ранних напоминаний",
+          "Early reminder agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент ранних напоминаний в первый же день просрочки пишет заёмщику в Telegram, WhatsApp и СМС и выясняет причину.",
+          "On the first day of delinquency the early reminder agent writes to the borrower via Telegram, WhatsApp and SMS and finds out why."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Вести лимиты 230-ФЗ",
+          "Track 230-FZ limits"
+        ],
+        "w": [
+          "Агент лимитов 230-ФЗ",
+          "230-FZ limits agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0,
+          1
+        ],
+        "par": 1,
+        "t": [
+          "Агент лимитов 230-ФЗ считает каждый звонок и сообщение и пускает их только в разрешённое время и в пределах лимитов.",
+          "The 230-FZ limits agent counts every call and message and lets them through only at permitted times and within the limits."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить пролонгацию",
+          "Offer an extension"
+        ],
+        "w": [
+          "Агент пролонгаций и обещаний",
+          "Extension and promise agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент пролонгаций и обещаний сразу предлагает пролонгацию по правилам компании — в тот же день, а не через две недели.",
+          "The extension and promise agent offers an extension under company rules straight away — the same day, not two weeks later."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Решить о новом графике",
+          "Decide on a new schedule"
+        ],
+        "w": [
+          "Кредитный специалист",
+          "Credit specialist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          150
+        ],
+        "t": [
+          "Просьбы о новом графике агент передаёт кредитному специалисту с причиной и историей платежей — решение за день.",
+          "The agent passes new schedule requests to the credit specialist with the reason and payment history — a decision within a day."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Реструктуризация или списание?",
+          "Restructuring or write-off?"
+        ],
+        "n": [
+          "Утвердить у руководителя",
+          "Get the head’s approval"
+        ],
+        "w": [
+          "Руководитель взыскания",
+          "Head of collections"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Реструктуризацию или списание агент не предлагает: их утверждает руководитель.",
+          "The agent does not offer restructuring or write-offs: the head of collections approves them."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить обещание",
+          "Check the promise"
+        ],
+        "w": [
+          "Агент пролонгаций и обещаний",
+          "Extension and promise agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Тот же агент фиксирует обещание платежа в системе учёта займов и в срок проверяет, пришли ли деньги.",
+          "The same agent records the promise to pay in the loan system and checks on the due date whether the money arrived."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Позвонить неотвечающим",
+          "Call non-responders"
+        ],
+        "w": [
+          "Специалист по взысканию",
+          "Collections specialist"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          2,
+          600
+        ],
+        "t": [
+          "Специалист по взысканию звонит только тем, кто не ответил агенту, и ведёт сложные разговоры. За 30 дней уходят 3 займа из 10.",
+          "The collections specialist calls only those who did not answer the agent and handles difficult conversations. 3 loans in 10 now pass 30 days."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и лимиты — агентам. Трудные разговоры — специалисту.",
+      "Reminders and limits — to the agents. Hard conversations — to the specialist."
+    ]
+  },
+  "md19-05": {
+    "ru": "35fdf9fd95",
+    "unit": "day",
+    "title": [
+      "Как в 2 раза сократить переплату / за штрафы по машинам в лизинге",
+      "How to cut overpayment / on leased-car fines 2x"
+    ],
+    "kc": [
+      "переплата за штрафы",
+      "fine overpayment"
+    ],
+    "stages": [
+      [
+        "Поиск договора",
+        "Contract lookup"
+      ],
+      [
+        "Уведомление",
+        "Notification"
+      ],
+      [
+        "Оплата и счёт",
+        "Payment, invoice"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать постановления",
+          "Sort the rulings"
+        ],
+        "w": [
+          "Специалист по штрафам",
+          "Fines specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          3,
+          230
+        ],
+        "t": [
+          "Постановления приходили компании как собственнику — около 7000 в месяц, их разбирали пачками раз в несколько дней.",
+          "Rulings came to the company as the owner — about 7,000 a month, and they were sorted in batches every few days."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти договор по госномеру",
+          "Find the contract by plate"
+        ],
+        "w": [
+          "Специалист по штрафам",
+          "Fines specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          1,
+          580
+        ],
+        "t": [
+          "Договор и лизингополучателя по госномеру искали вручную в учётной системе — минут по пять на штраф.",
+          "The contract and lessee were looked up by plate number in the accounting system by hand — about five minutes per fine."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переслать клиенту письмом",
+          "Forward to the client"
+        ],
+        "w": [
+          "Специалист по штрафам",
+          "Fines specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          1,
+          350
+        ],
+        "t": [
+          "Копию постановления пересылали клиенту обычным письмом, и клиент часто молчал.",
+          "A copy of the ruling was forwarded to the client by ordinary email, and the client often stayed silent."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оплатить полную сумму",
+          "Pay the full amount"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          20,
+          230
+        ],
+        "t": [
+          "Льготный срок проходил, и компания платила штраф полностью — переплата доходила до 1,4 млн ₽ в месяц.",
+          "The discount period ran out and the company paid the fine in full — overpayment reached ₽1.4M a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить счёт клиенту",
+          "Invoice the client"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          280
+        ],
+        "t": [
+          "Счёт на возмещение выставляли в 1С:Бухгалтерии отдельно, уже после оплаты, — по шесть минут на штраф.",
+          "The reimbursement invoice was issued separately in 1C:Accounting after payment — six minutes per fine."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Спорить о возмещении",
+          "Argue over reimbursement"
+        ],
+        "w": [
+          "Менеджер договора",
+          "Contract manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          10,
+          280
+        ],
+        "t": [
+          "Менеджер договора спорил с клиентами о возмещении звонками и письмами — иногда месяцами.",
+          "The contract manager argued with clients over reimbursement by phone and email — sometimes for months."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Забрать штрафы и договор",
+          "Fetch fines and contracts"
+        ],
+        "w": [
+          "Агент поиска штрафов",
+          "Fine search agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент поиска штрафов каждый день забирает новые штрафы по госномерам из ГИС ГМП и сам находит договор и лизингополучателя.",
+          "Every day the fine search agent pulls new fines by plate number from GIS GMP and finds the contract and lessee itself."
+        ]
+      },
+      {
+        "s": 0,
+        "alt": [
+          "Спорное постановление?",
+          "A disputed ruling?"
+        ],
+        "n": [
+          "Решить, оспаривать ли",
+          "Decide whether to contest"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Спорные постановления агент передаёт юристу: он решает, оспаривать ли штраф.",
+          "The agent passes disputed rulings to the lawyer, who decides whether to contest the fine."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать клиенту",
+          "Notify the client"
+        ],
+        "w": [
+          "Агент уведомлений лизингополучателей",
+          "Lessee notification agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент уведомлений лизингополучателей в тот же день пишет клиенту в личный кабинет и Telegram с копией постановления.",
+          "The same day the lessee notification agent writes to the client in their account and on Telegram with a copy of the ruling."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить оплату",
+          "Prepare the payment"
+        ],
+        "w": [
+          "Агент возмещения штрафов",
+          "Fine reimbursement agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Если клиент не оплатил за 10 дней, агент возмещения штрафов готовит оплату со скидкой — пока льготный срок не сгорел.",
+          "If the client has not paid within 10 days, the fine reimbursement agent prepares a discounted payment before the discount period runs out."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить оплату",
+          "Approve the payment"
+        ],
+        "w": [
+          "Финансист",
+          "Finance specialist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.5,
+          120
+        ],
+        "t": [
+          "Оплату за клиента утверждает финансист — пачкой, по списку, который собрал агент.",
+          "The finance specialist approves paying on the client’s behalf — in a batch, from a list the agent compiled."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Выставить счёт клиенту",
+          "Invoice the client"
+        ],
+        "w": [
+          "Агент возмещения штрафов",
+          "Fine reimbursement agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Сразу после оплаты тот же агент выставляет счёт на возмещение в 1С:Бухгалтерии и отправляет его через Диадок.",
+          "Right after payment the same agent issues the reimbursement invoice in 1C:Accounting and sends it via Diadoc."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Поговорить с должником",
+          "Talk to the debtor"
+        ],
+        "w": [
+          "Менеджер договора",
+          "Contract manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          5,
+          100
+        ],
+        "t": [
+          "С должниками говорит менеджер договора — споров меньше: счёт приходит сразу и с копией постановления. Переплата — 0,7 млн ₽.",
+          "The contract manager talks to debtors, and there are fewer disputes: the invoice arrives at once with a copy of the ruling. Overpayment is ₽0.7M."
+        ]
+      }
+    ],
+    "end": [
+      "Штрафы и счета — агентам. Оспаривание — юристу.",
+      "Fines and invoices — to the agents. Contesting — to the lawyer."
+    ]
+  },
+  "md19-06": {
+    "ru": "3000e5193d",
+    "unit": "hour",
+    "title": [
+      "Как финансировать поставку / за 5 часов вместо 2 дней",
+      "How to finance a delivery / in 5 hours instead of 2 days"
+    ],
+    "kc": [
+      "срок финансирования",
+      "time to financing"
+    ],
+    "stages": [
+      [
+        "Реестр",
+        "Register"
+      ],
+      [
+        "Проверка",
+        "Checks"
+      ],
+      [
+        "Финансирование",
+        "Financing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять реестр в Excel",
+          "Take the Excel register"
+        ],
+        "w": [
+          "Операционист",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          150
+        ],
+        "t": [
+          "Поставщики присылали реестры в Excel — около 25 тысяч поставок в месяц от 700 компаний.",
+          "Suppliers sent registers in Excel — about 25,000 deliveries a month from 700 companies."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Сверить построчно с УПД",
+          "Match lines with UPDs"
+        ],
+        "w": [
+          "Операционист",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          16,
+          2080
+        ],
+        "t": [
+          "Операционисты построчно сверяли каждую поставку с УПД в ЭДО — минут по пять на строку, больше двух тысяч часов в месяц.",
+          "Operators matched every delivery against its UPD in e-document exchange line by line — about five minutes a line, over two thousand hours a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить подтверждение",
+          "Ask the chain to confirm"
+        ],
+        "w": [
+          "Операционист",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          16,
+          400
+        ],
+        "loop": [
+          "нет ответа — письмо снова",
+          "no reply — write again"
+        ],
+        "t": [
+          "Подтверждения поставок у торговых сетей запрашивали письмами, и ответ часто ждали до следующего дня.",
+          "Delivery confirmations were requested from retail chains by email, and the reply often took until the next day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить лимиты",
+          "Check the limits"
+        ],
+        "w": [
+          "Операционист",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          4,
+          210
+        ],
+        "t": [
+          "Лимиты на поставщика и дебитора проверяли вручную по таблице в факторинговой системе.",
+          "Supplier and debtor limits were checked by hand against a table in the factoring system."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выплатить финансирование",
+          "Pay out the financing"
+        ],
+        "w": [
+          "Казначей",
+          "Treasurer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          4,
+          75
+        ],
+        "t": [
+          "Казначей проводил выплату в интернет-банке. Поставщик ждал денег 2 дня.",
+          "The treasurer made the payout in online banking. The supplier waited 2 days for the money."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Свести оплаты сетей",
+          "Match chain payments"
+        ],
+        "w": [
+          "Операционист",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          24,
+          400
+        ],
+        "t": [
+          "Расхождения в суммах и возвратах находили уже после выплаты, когда сеть платила меньше.",
+          "Discrepancies in amounts and returns were found only after the payout, when the chain paid less."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять реестр",
+          "Take the register"
+        ],
+        "w": [
+          "Агент сверки реестров с УПД",
+          "Register-to-UPD reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент сверки реестров с УПД принимает реестр поставщика в факторинговой системе в любом виде.",
+          "The register-to-UPD reconciliation agent takes the supplier’s register into the factoring system in any format."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить поставки с УПД",
+          "Match deliveries to UPDs"
+        ],
+        "w": [
+          "Агент сверки реестров с УПД",
+          "Register-to-UPD reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Тот же агент сверяет каждую поставку с УПД в Диадоке и СБИС по номеру, дате и сумме, с учётом возвратов и корректировок.",
+          "The same agent matches every delivery to its UPD in Diadoc and SBIS by number, date and amount, taking returns and adjustments into account."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать расхождения",
+          "Resolve discrepancies"
+        ],
+        "w": [
+          "Операционист",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          1,
+          300
+        ],
+        "t": [
+          "Расхождения и подозрительные поставки агент отдаёт операционисту с пояснением — разбирать нужно только их.",
+          "The agent hands discrepancies and suspicious deliveries to the operator with an explanation — only those need checking."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Проверить лимиты",
+          "Check the limits"
+        ],
+        "w": [
+          "Агент лимитов",
+          "Limits agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент лимитов проверяет лимиты на поставщика и дебитора и готовит финансирование.",
+          "The limits agent checks the supplier and debtor limits and prepares the financing."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Лимит превышен?",
+          "Limit exceeded?"
+        ],
+        "n": [
+          "Решить о превышении",
+          "Decide on the overrun"
+        ],
+        "w": [
+          "Риск-менеджер",
+          "Risk manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Если лимит превышен, решает не агент: риск-менеджер одобряет или урезает финансирование.",
+          "If a limit is exceeded, the agent does not decide: the risk manager approves or cuts the financing."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подтвердить выплату",
+          "Confirm the payout"
+        ],
+        "w": [
+          "Казначей",
+          "Treasurer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          2,
+          75
+        ],
+        "t": [
+          "Казначей подтверждает выплату в интернет-банке — деньги приходят через 5 часов после загрузки реестра.",
+          "The treasurer confirms the payout in online banking — the money arrives 5 hours after the register is uploaded."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Следить за оплатой сети",
+          "Track the chain’s payment"
+        ],
+        "w": [
+          "Агент контроля оплат дебиторов",
+          "Debtor payment control agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент контроля оплат дебиторов сверяет оплаты сетей с профинансированными поставками и сразу сообщает о недоплате.",
+          "The debtor payment control agent matches chain payments to financed deliveries and reports any shortfall at once."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и лимиты — агентам. Расхождения — операционисту.",
+      "Matching and limits — to the agents. Discrepancies — to the operator."
+    ]
+  },
+  "md19-07": {
+    "ru": "61634dfa59",
+    "unit": "day",
+    "title": [
+      "Как на 60% реже опаздывать / с публикациями на Федресурсе",
+      "How to be late with Fedresurs publications / 60% less often"
+    ],
+    "kc": [
+      "опоздания",
+      "late filings"
+    ],
+    "stages": [
+      [
+        "Событие",
+        "Event"
+      ],
+      [
+        "Сообщение",
+        "Message"
+      ],
+      [
+        "Публикация",
+        "Publication"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Узнать о договоре",
+          "Learn of a deal by email"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          55
+        ],
+        "t": [
+          "О подписанных договорах юристы узнавали из писем менеджеров — около 450 договоров и 200 изменений и расторжений в месяц.",
+          "Lawyers learned about signed contracts from managers’ emails — about 450 contracts and 200 amendments and terminations a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перенести данные в форму",
+          "Copy data into the form"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          220
+        ],
+        "t": [
+          "Данные о сторонах и предмете лизинга юрист переносил в форму Федресурса вручную — минут по двадцать на сообщение.",
+          "The lawyer copied data on the parties and leased assets into the Fedresurs form by hand — about twenty minutes per message."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить VIN и номера",
+          "Check VINs and serials"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.5,
+          110
+        ],
+        "loop": [
+          "ошибка в VIN — исправить",
+          "VIN error — fix it"
+        ],
+        "t": [
+          "VIN и заводские номера сверяли со спецификацией на глаз, ошибки находили уже после публикации.",
+          "VINs and serial numbers were checked against the specification by eye, and errors surfaced only after publication."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать и оплатить",
+          "Sign and pay"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          0.5,
+          55
+        ],
+        "t": [
+          "Юрист подписывал сообщение электронной подписью и оплачивал публикацию через СБИС.",
+          "The lawyer signed the message with an e-signature and paid for publication via SBIS."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отметить в договоре",
+          "Mark the contract"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          55
+        ],
+        "t": [
+          "Отметку о публикации ставили не всегда, об изменениях и расторжениях забывали — каждое десятое сообщение выходило позже срока.",
+          "The publication was not always marked, and amendments and terminations were forgotten — one message in ten came out late."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Поймать событие",
+          "Catch the contract event"
+        ],
+        "w": [
+          "Агент событий по договорам",
+          "Contract event agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент событий по договорам сам видит в учётной системе лизинга новые договоры, изменения и расторжения.",
+          "The contract event agent spots new contracts, amendments and terminations in the leasing system itself."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить сообщение",
+          "Draft the message"
+        ],
+        "w": [
+          "Агент сообщений для Федресурса",
+          "Fedresurs message agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сообщений для Федресурса готовит сообщение с данными сторон и предметов лизинга.",
+          "The Fedresurs message agent drafts the message with data on the parties and leased assets."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить VIN",
+          "Check the VINs"
+        ],
+        "w": [
+          "Агент сообщений для Федресурса",
+          "Fedresurs message agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Тот же агент сверяет VIN и заводские номера со спецификацией до публикации, а не после.",
+          "The same agent checks VINs and serial numbers against the specification before publication, not after."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить и подписать",
+          "Review and sign"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          110
+        ],
+        "t": [
+          "Юрист проверяет готовое сообщение и подписывает его электронной подписью — минут десять вместо получаса.",
+          "The lawyer reviews the finished message and signs it with an e-signature — ten minutes instead of half an hour."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Уступка или сублизинг?",
+          "Assignment or sublease?"
+        ],
+        "n": [
+          "Разобрать сложный случай",
+          "Handle the complex case"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Уступку прав, сублизинг и споры агент не оформляет сам: такие случаи юрист разбирает отдельно.",
+          "The agent does not handle assignment of rights, subleases or disputes on its own: the lawyer deals with them separately."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Следить за сроком",
+          "Watch the deadline"
+        ],
+        "w": [
+          "Агент контроля сроков публикаций",
+          "Publication deadline control agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент контроля сроков публикаций следит за сроком каждого сообщения и ставит отметку в договоре. Опозданий — 4%.",
+          "The publication deadline control agent tracks the deadline of every message and marks the contract. Late filings are down to 4%."
+        ]
+      }
+    ],
+    "end": [
+      "Сообщения и сроки — агентам. Подпись — юристу.",
+      "Messages and deadlines — to the agents. Signing — to the lawyer."
+    ]
+  },
+  "md19-08": {
+    "ru": "2b9eeea1e8",
+    "unit": "day",
+    "title": [
+      "Как сдавать отчётность в Банк России / за 2 дня вместо 6",
+      "How to file Bank of Russia reports / in 2 days instead of 6"
+    ],
+    "kc": [
+      "срок отчётности",
+      "reporting time"
+    ],
+    "stages": [
+      [
+        "Данные",
+        "Data"
+      ],
+      [
+        "Формы XBRL",
+        "XBRL forms"
+      ],
+      [
+        "Отправка",
+        "Filing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить данные займов",
+          "Export loan data"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          16
+        ],
+        "t": [
+          "Бухгалтер выгружал из системы учёта займов данные по 45 тысячам договоров: займы, резервы, проценты, платежи.",
+          "The accountant exported data on 45,000 contracts from the loan system: loans, provisions, interest, payments."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Свести с 1С в Excel",
+          "Reconcile with 1C in Excel"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          32
+        ],
+        "t": [
+          "Данные сводили с проводками 1С в Excel, расхождения в резервах и задолженности искали вручную — два дня.",
+          "The data was reconciled with 1C entries in Excel, and gaps in provisions and debt were hunted down by hand — two days."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перенести в формы XBRL",
+          "Copy into XBRL forms"
+        ],
+        "w": [
+          "Бухгалтер и юрист",
+          "Accountant and lawyer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          32
+        ],
+        "t": [
+          "Цифры переносили в формы XBRL вручную, вдвоём с юристом.",
+          "The figures were copied into the XBRL forms by hand, by the accountant together with the lawyer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить соотношения",
+          "Check control ratios"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          8
+        ],
+        "loop": [
+          "не сходится — к данным",
+          "doesn’t tally — back to data"
+        ],
+        "t": [
+          "Контрольные соотношения проверяли перед самой отправкой, и ошибки всплывали в последний вечер.",
+          "Control ratios were checked just before filing, and errors surfaced on the last evening."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать и отправить",
+          "Sign and file"
+        ],
+        "w": [
+          "Главный бухгалтер",
+          "Chief accountant"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Главный бухгалтер подписывал отчётность и отправлял её через личный кабинет Банка России на 6-й рабочий день.",
+          "The chief accountant signed the reports and filed them via the Bank of Russia portal on the 6th business day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить регулятору",
+          "Answer the regulator"
+        ],
+        "w": [
+          "Бухгалтер и юрист",
+          "Accountant and lawyer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          5,
+          16
+        ],
+        "t": [
+          "После отправки приходили запросы регулятора, и на ответы уходило ещё два дня работы бухгалтера и юриста.",
+          "After filing came queries from the regulator, and the answers took the accountant and lawyer another two days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать данные займов",
+          "Collect loan data"
+        ],
+        "w": [
+          "Агент сбора данных отчётности",
+          "Reporting data collection agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент сбора данных отчётности собирает данные о займах, резервах, процентах и просрочке из системы учёта займов.",
+          "The reporting data collection agent gathers data on loans, provisions, interest and arrears from the loan system."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Сверить с проводками 1С",
+          "Reconcile with 1C entries"
+        ],
+        "w": [
+          "Агент сверки с 1С",
+          "1C reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент сверки с 1С сверяет их с проводками 1С:Бухгалтерии и объясняет каждое расхождение: откуда оно взялось.",
+          "The 1C reconciliation agent checks them against 1C:Accounting entries and explains where each discrepancy comes from."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Разобрать расхождения",
+          "Resolve discrepancies"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.5,
+          8
+        ],
+        "t": [
+          "Бухгалтер исправляет только найденные расхождения по объяснениям агента — полдня вместо двух дней поисков.",
+          "The accountant fixes only the discrepancies found, using the agent’s explanations — half a day instead of two days of searching."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Заполнить формы XBRL",
+          "Fill in XBRL forms"
+        ],
+        "w": [
+          "Агент проверки форм XBRL",
+          "XBRL form check agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент проверки форм XBRL заполняет формы и проверяет контрольные соотношения заранее, а не в последний вечер.",
+          "The XBRL form check agent fills in the forms and checks the control ratios in advance, not on the last evening."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить и подписать",
+          "Review and sign"
+        ],
+        "w": [
+          "Главный бухгалтер",
+          "Chief accountant"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          12
+        ],
+        "t": [
+          "Главный бухгалтер проверяет и подписывает отчётность — она готова за 2 рабочих дня вместо 6.",
+          "The chief accountant reviews and signs the reports — they are ready in 2 business days instead of 6."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на запросы",
+          "Answer the queries"
+        ],
+        "w": [
+          "Директор",
+          "Director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          4
+        ],
+        "t": [
+          "На редкие теперь запросы Банка России агент готовит черновики ответов, а директор решает спорные трактовки и отвечает.",
+          "For the now rare Bank of Russia queries an agent drafts the answers, and the director decides disputed interpretations and replies."
+        ]
+      }
+    ],
+    "end": [
+      "Сбор и сверка — агентам. Подпись — главному бухгалтеру.",
+      "Collection and checks — to the agents. Signing — to the chief accountant."
+    ]
+  },
+  "md19-09": {
+    "ru": "11e3fc473c",
+    "unit": "day",
+    "title": [
+      "Как в 2,5 раза сократить звонки должникам / с нарушениями 230-ФЗ",
+      "How to cut debtor calls / violating the collection law (230-FZ) by 2.5x"
+    ],
+    "kc": [
+      "звонки с нарушениями",
+      "violating calls"
+    ],
+    "stages": [
+      [
+        "Запись",
+        "Recording"
+      ],
+      [
+        "Проверка",
+        "Review"
+      ],
+      [
+        "Разбор",
+        "Feedback"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выбрать записи наугад",
+          "Pick recordings at random"
+        ],
+        "w": [
+          "Контролёр",
+          "Quality controller"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          1,
+          22
+        ],
+        "t": [
+          "Отдел контроля выбирал записи наугад — 2% из 4000 звонков в день, около 80 записей.",
+          "The control team picked recordings at random — 2% of 4,000 calls a day, about 80 recordings."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прослушать 2% звонков",
+          "Listen to 2% of calls"
+        ],
+        "w": [
+          "Контролёр",
+          "Quality controller"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          1,
+          440
+        ],
+        "t": [
+          "Каждую запись контролёр слушал целиком и заполнял чек-лист по 230-ФЗ и скрипту — минут по пятнадцать на звонок.",
+          "The controller listened to each recording in full and filled in a 230-FZ and script checklist — about fifteen minutes per call."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить на жалобы",
+          "Answer complaints"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          10,
+          60
+        ],
+        "t": [
+          "О нарушениях чаще узнавали из жалоб должников в ФССП и Банк России, ответы на них готовил юрист.",
+          "Violations were mostly discovered from debtors’ complaints to the bailiffs and the Bank of Russia, which the lawyer answered."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать с оператором",
+          "Review with the operator"
+        ],
+        "w": [
+          "Руководитель группы",
+          "Team lead"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          5,
+          90
+        ],
+        "t": [
+          "Разборы с операторами проходили редко и без записей под рукой — операторы не знали, где ошиблись.",
+          "Reviews with operators were rare and without recordings at hand, so operators did not know where they went wrong."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать сводку",
+          "Compile a summary"
+        ],
+        "w": [
+          "Руководитель контроля",
+          "Head of control"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          5,
+          16
+        ],
+        "t": [
+          "Сводку по командам собирали раз в месяц в Excel, а штрафы и предписания платила компания. Нарушения были в 5% звонков.",
+          "A team summary was put together once a month in Excel, while the company paid fines and orders. 5% of calls had violations."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Расшифровать звонки",
+          "Transcribe all calls"
+        ],
+        "w": [
+          "Агент расшифровки звонков",
+          "Call transcription agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент расшифровки звонков забирает из телефонии все 4000 записей в день и расшифровывает каждую.",
+          "The call transcription agent pulls all 4,000 daily recordings from the phone system and transcribes each one."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Проверить по 230-ФЗ",
+          "Check against 230-FZ"
+        ],
+        "w": [
+          "Агент проверки по 230-ФЗ",
+          "230-FZ check agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент проверки по 230-ФЗ проверяет каждый звонок: представился ли оператор, нет ли давления, угроз и разговора с третьими лицами, соблюдены ли время и частота.",
+          "The 230-FZ check agent checks every call: did the operator introduce themselves, was there pressure, threats or talk with third parties, were time and frequency rules kept."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать спорные звонки",
+          "Review disputed calls"
+        ],
+        "w": [
+          "Руководитель контроля",
+          "Head of control"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          120
+        ],
+        "t": [
+          "Рискованные звонки агент помечает, а спорные слушает руководитель контроля — только их, а не случайные 2%.",
+          "The agent flags risky calls, and the head of control listens to the disputed ones — only those, not a random 2%."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Ответить на жалобы",
+          "Answer complaints"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          10,
+          30
+        ],
+        "t": [
+          "На жалобы по-прежнему отвечает юрист — их стало вдвое меньше.",
+          "The lawyer still answers complaints — there are half as many now."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить разбор",
+          "Prepare the feedback"
+        ],
+        "w": [
+          "Агент разборов для операторов",
+          "Operator review agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент разборов для операторов готовит каждому разбор с фрагментами записи: где ошибся и как сказать иначе.",
+          "The operator review agent prepares feedback for each operator with clips from the recording: what went wrong and how to say it differently."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Прислать сводку",
+          "Send the summary"
+        ],
+        "w": [
+          "Агент разборов для операторов",
+          "Operator review agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Сводку по командам тот же агент каждый день присылает руководителю в Битрикс24 и Telegram.",
+          "The same agent sends the head a daily team summary in Bitrix24 and Telegram."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обучить операторов",
+          "Train the operators"
+        ],
+        "w": [
+          "Руководитель контроля",
+          "Head of control"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          5,
+          40
+        ],
+        "t": [
+          "Руководитель контроля обучает операторов по разборам и решает о взысканиях. Нарушения — в 2% звонков вместо 5%.",
+          "The head of control trains operators using the feedback and decides on penalties. Violations are down to 2% of calls from 5%."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка звонков — агентам. Обучение — руководителю.",
+      "Call checks — to the agents. Training — to the head of control."
+    ]
+  },
+  "md19-10": {
+    "ru": "f5dcc1ff7e",
+    "unit": "day",
+    "title": [
+      "Как в 3 раза сократить часы / на отчёты клиентам ДУ",
+      "How to cut hours spent / on trust management client reports 3x"
+    ],
+    "kc": [
+      "часы на отчёты",
+      "report hours"
+    ],
+    "stages": [
+      [
+        "Данные портфеля",
+        "Portfolio data"
+      ],
+      [
+        "Доходность",
+        "Returns"
+      ],
+      [
+        "Отчёт клиенту",
+        "Client report"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить сделки",
+          "Export the trades"
+        ],
+        "w": [
+          "Сотрудник бэк-офиса",
+          "Back-office clerk"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          50
+        ],
+        "t": [
+          "Бэк-офис выгружал позиции, сделки и движения средств за месяц по 3000 клиентам доверительного управления.",
+          "The back office exported a month of positions, trades and cash movements for 3,000 trust management clients."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести доходность в Excel",
+          "Compile returns in Excel"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          2,
+          130
+        ],
+        "t": [
+          "Аналитики сводили в Excel доходность и структуру портфелей по каждой стратегии.",
+          "Analysts compiled portfolio returns and structure for every strategy in Excel."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сравнить с ориентиром",
+          "Compare with the benchmark"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Сравнение с ориентиром стратегии считали отдельно — ещё по таблице на каждую стратегию.",
+          "The comparison with each strategy’s benchmark was calculated separately — one more table per strategy."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать комментарии",
+          "Write the comments"
+        ],
+        "w": [
+          "Управляющий",
+          "Portfolio manager"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          3,
+          140
+        ],
+        "t": [
+          "Комментарии о сделках и рынке управляющие писали вручную — в сумме с расчётами 300 часов в месяц.",
+          "Portfolio managers wrote the comments on trades and markets by hand — 300 hours a month together with the calculations."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разослать отчёты",
+          "Send out the reports"
+        ],
+        "w": [
+          "Сотрудник бэк-офиса",
+          "Back-office clerk"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          25
+        ],
+        "t": [
+          "Отчёты загружали в личный кабинет и рассылали почтой к 5-му рабочему дню.",
+          "Reports were uploaded to the client portal and emailed by the 5th business day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на звонки",
+          "Answer client calls"
+        ],
+        "w": [
+          "Менеджер клиентов",
+          "Client manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "Потом клиенты звонили с вопросами, почему портфель в минусе, и менеджеры отвечали каждому.",
+          "Then clients called to ask why their portfolio was down, and managers answered each one."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать данные портфеля",
+          "Gather portfolio data"
+        ],
+        "w": [
+          "Агент данных портфеля",
+          "Portfolio data agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент данных портфеля собирает позиции, сделки и движения средств из бэк-офиса брокера и QUIK.",
+          "The portfolio data agent collects positions, trades and cash movements from the broker’s back office and QUIK."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать доходность",
+          "Calculate returns"
+        ],
+        "w": [
+          "Агент расчёта доходности",
+          "Return calculation agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.2,
+          0
+        ],
+        "t": [
+          "Агент расчёта доходности считает доходность, структуру и сравнение с ориентиром стратегии по каждому клиенту.",
+          "The return calculation agent works out returns, structure and the benchmark comparison for every client."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить расчёты",
+          "Check the calculations"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Аналитик выборочно сверяет расчёты по стратегиям — 40 часов в месяц вместо 160 на таблицы.",
+          "The analyst spot-checks the calculations by strategy — 40 hours a month instead of 160 on spreadsheets."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Написать черновик",
+          "Draft the commentary"
+        ],
+        "w": [
+          "Агент комментариев к отчёту",
+          "Report commentary agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.2,
+          0
+        ],
+        "t": [
+          "Агент комментариев к отчёту пишет черновик: что купили и продали, что повлияло на результат.",
+          "The report commentary agent writes a draft: what was bought and sold and what drove the result."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поправить комментарии",
+          "Edit the comments"
+        ],
+        "w": [
+          "Управляющий",
+          "Portfolio manager"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1.5,
+          60
+        ],
+        "t": [
+          "Управляющий правит черновики и отвечает за решения по портфелю, внутренний контроль проверяет формулировки.",
+          "The portfolio manager edits the drafts and is responsible for portfolio decisions; internal control checks the wording."
+        ]
+      },
+      {
+        "from": [
+          4,
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Разослать и ответить",
+          "Send and answer"
+        ],
+        "w": [
+          "Агент комментариев к отчёту",
+          "Report commentary agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Тот же агент рассылает отчёты в личный кабинет и отвечает на типовые вопросы. На отчёты уходит 100 часов вместо 300.",
+          "The same agent sends the reports to the client portal and answers typical questions. Reports now take 100 hours instead of 300."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Крупный клиент?",
+          "A large client?"
+        ],
+        "n": [
+          "Объяснить результат",
+          "Explain the result"
+        ],
+        "w": [
+          "Менеджер клиентов",
+          "Client manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "t": [
+          "Крупных клиентов ведёт менеджер: он сам объясняет им результат и отвечает на вопросы.",
+          "Large clients are looked after by a manager, who explains the result and answers their questions personally."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёты и черновики — агентам. Решения — управляющему.",
+      "Calculations and drafts — to the agents. Decisions — to the manager."
+    ]
+  }
+}

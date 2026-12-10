@@ -1,0 +1,2968 @@
+{
+  "lg05-01": {
+    "ru": "8dc4aa0284",
+    "unit": "day",
+    "title": [
+      "Как выводить новый товар на сайт и маркетплейсы / за 4 дня вместо 12",
+      "How to put a new product on the website and marketplaces / in 4 days instead of 12"
+    ],
+    "kc": [
+      "срок вывода",
+      "time to market"
+    ],
+    "stages": [
+      [
+        "Файл поставщика",
+        "Supplier file"
+      ],
+      [
+        "Карточка товара",
+        "Product card"
+      ],
+      [
+        "Площадки",
+        "Marketplaces"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать Excel поставщика",
+          "Parse the supplier’s Excel"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          3,
+          2000
+        ],
+        "t": [
+          "Поставщики присылали Excel с разными названиями характеристик — около 4 тысяч новых товаров в месяц, по полчаса только на то, чтобы понять, что где.",
+          "Suppliers sent Excel files with different names for the same characteristics — about 4,000 new products a month, half an hour each just to work out what was where."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перенести данные в PIM",
+          "Enter the data into PIM"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          3,
+          2700
+        ],
+        "t": [
+          "Контент-менеджеры вручную переносили характеристики в PIM и сводили их к справочнику — около 40 минут на товар.",
+          "Content managers moved the characteristics into PIM by hand and mapped them to the dictionary — about 40 minutes per product."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать описание",
+          "Write the description"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          2,
+          2000
+        ],
+        "t": [
+          "Описание писали с нуля, а фото не по стандарту отправляли поставщику переснимать.",
+          "Descriptions were written from scratch, and photos that missed the standard went back to the supplier for a reshoot."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подогнать под площадки",
+          "Fit marketplace rules"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          2,
+          1300
+        ],
+        "t": [
+          "Карточку отдельно правили под требования Ozon и Wildberries — у каждой площадки свои поля и ограничения.",
+          "Each card was reworked separately for Ozon and Wildberries — every marketplace has its own fields and limits."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Исправить ошибки площадок",
+          "Fix marketplace errors"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          2,
+          800
+        ],
+        "loop": [
+          "отклонили — снова править",
+          "rejected — fix again"
+        ],
+        "t": [
+          "Площадки отклоняли карточки с ошибками, их правили и отправляли заново. Новинка доходила до сайта за 12 дней.",
+          "Marketplaces rejected cards with errors, and they were fixed and resubmitted. A new product took 12 days to reach the website."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать файл поставщика",
+          "Parse the supplier file"
+        ],
+        "w": [
+          "Агент разбора файлов поставщиков",
+          "Supplier file parsing agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Агент разбора файлов поставщиков забирает Excel с портала поставщиков и сопоставляет названия характеристик со справочником.",
+          "The supplier file parsing agent picks up the Excel file from the supplier portal and matches characteristic names to the dictionary."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Привести к справочнику PIM",
+          "Map to the PIM dictionary"
+        ],
+        "w": [
+          "Агент характеристик",
+          "Characteristics agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Агент характеристик переносит данные в PIM, сверяет их с SAP и отмечает спорные значения.",
+          "The characteristics agent moves the data into PIM, checks it against SAP and flags disputed values."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Спорная характеристика?",
+          "A disputed value?"
+        ],
+        "n": [
+          "Проверить спорное",
+          "Check the disputed value"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "human",
+        "r": 650,
+        "t": [
+          "Спорные характеристики агент не решает: их проверяет контент-менеджер.",
+          "The agent does not settle disputed characteristics: the content manager checks them."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Описание и фото",
+          "Description and photos"
+        ],
+        "w": [
+          "Агент описаний",
+          "Descriptions agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Агент описаний пишет описание по стандарту сети, проверяет фото и сертификаты. Заявления о свойствах товара смотрит юрист.",
+          "The descriptions agent writes the description to the chain’s standard and checks photos and certificates. A lawyer reviews claims about product properties."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить для 4 площадок",
+          "Prepare for 4 marketplaces"
+        ],
+        "w": [
+          "Агент проверки площадок",
+          "Marketplace check agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Агент проверки площадок готовит карточку под требования сайта, Ozon, Wildberries и Яндекс Маркета.",
+          "The marketplace check agent prepares the card for the website, Ozon, Wildberries and Yandex Market requirements."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Исправить ошибки площадок",
+          "Fix marketplace errors"
+        ],
+        "w": [
+          "Агент проверки площадок",
+          "Marketplace check agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Если площадка всё же отклонила карточку, тот же агент сам исправляет ошибку и отправляет заново.",
+          "If a marketplace still rejects a card, the same agent fixes the error itself and resubmits."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить выборку карточек",
+          "Check a sample of cards"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          1.5,
+          600
+        ],
+        "t": [
+          "Контент-менеджер проверяет выборку карточек, категорийный менеджер утверждает ассортимент и цены. Товар в продаже через 4 дня.",
+          "The content manager checks a sample of cards, and the category manager approves range and prices. The product is on sale in 4 days."
+        ]
+      }
+    ],
+    "end": [
+      "Карточки товаров — агентам. Проверка выборки — контент-менеджеру.",
+      "Product cards — to the agents. Sample checks — to the content manager."
+    ]
+  },
+  "lg05-02": {
+    "ru": "5aab4f90ff",
+    "unit": "hour",
+    "title": [
+      "Как на 30% больше консультаций в чате / доводить до заказа",
+      "How to turn 30% more chat consultations / into orders"
+    ],
+    "kc": [
+      "конверсия в заказ",
+      "chat-to-order rate"
+    ],
+    "stages": [
+      [
+        "Вопрос",
+        "Question"
+      ],
+      [
+        "Подбор модели",
+        "Choosing a model"
+      ],
+      [
+        "Бронь и заказ",
+        "Reservation"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ответить по шаблону",
+          "Reply from a template"
+        ],
+        "w": [
+          "Оператор чата",
+          "Chat operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.17,
+          10000
+        ],
+        "t": [
+          "Около 20 тысяч консультаций в день: оператор чата отвечал по шаблону, ответа ждали 10 минут, вечером дольше.",
+          "About 20,000 consultations a day: the chat operator replied from templates, and customers waited 10 minutes for an answer, longer in the evening."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Дать ссылку на каталог",
+          "Send a catalog link"
+        ],
+        "w": [
+          "Оператор чата",
+          "Chat operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          15000
+        ],
+        "t": [
+          "Ассортимент операторы знали плохо: на вопрос «какой пылесос для шерсти» отправляли ссылку на каталог.",
+          "Operators knew the range poorly: asked “which vacuum is best for pet hair”, they sent a link to the catalog."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сравнить модели вручную",
+          "Compare models by hand"
+        ],
+        "w": [
+          "Оператор чата",
+          "Chat operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.15,
+          10000
+        ],
+        "t": [
+          "Если покупатель просил сравнить, оператор открывал карточки на сайте и переписывал характеристики в чат.",
+          "If a customer asked for a comparison, the operator opened product pages on the website and copied the specs into the chat."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить наличие",
+          "Check availability"
+        ],
+        "w": [
+          "Оператор чата",
+          "Chat operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          5000
+        ],
+        "t": [
+          "Наличие в магазинах оператор смотрел отдельно и бронь оформлял вручную. До заказа доходила каждая десятая консультация.",
+          "The operator checked store stock separately and made reservations by hand. Only one consultation in ten ended in an order."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Уточнить задачу",
+          "Clarify the need"
+        ],
+        "w": [
+          "Агент подбора товара",
+          "Product selection agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.03,
+          100
+        ],
+        "t": [
+          "Агент подбора товара отвечает сразу — в чате сайта, Telegram и приложении, понимает голосовые и уточняет, для чего покупателю техника.",
+          "The product selection agent answers at once — in the website chat, Telegram and the app — understands voice messages and asks what the appliance is for."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать 2–3 модели",
+          "Pick 2–3 models"
+        ],
+        "w": [
+          "Агент подбора товара",
+          "Product selection agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          100
+        ],
+        "t": [
+          "Тот же агент подбирает 2–3 модели из каталога по характеристикам и отзывам.",
+          "The same agent picks 2–3 models from the catalog by specs and reviews."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сравнить модели",
+          "Compare the models"
+        ],
+        "w": [
+          "Агент сравнения моделей",
+          "Model comparison agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          50
+        ],
+        "t": [
+          "Агент сравнения моделей показывает, чем они различаются: мощность, шум, ёмкость, цена.",
+          "The model comparison agent shows how they differ: power, noise, capacity, price."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать сложный вопрос",
+          "Handle a hard question"
+        ],
+        "w": [
+          "Эксперт категории",
+          "Category expert"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.02,
+          8000
+        ],
+        "t": [
+          "Сложные технические вопросы и жалобы агент передаёт эксперту категории вместе с перепиской.",
+          "The agent passes complex technical questions and complaints to the category expert along with the conversation."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Забронировать в магазине",
+          "Reserve in a store"
+        ],
+        "w": [
+          "Агент наличия и брони",
+          "Availability and reservation agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          100
+        ],
+        "t": [
+          "Агент наличия и брони проверяет остатки в SAP по ближайшим магазинам и бронирует товар, бронь попадает в CRM.",
+          "The availability and reservation agent checks SAP stock in nearby stores and reserves the item; the reservation goes into the CRM."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить аксессуары",
+          "Offer accessories"
+        ],
+        "w": [
+          "Агент аксессуаров и услуг",
+          "Accessories and services agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент аксессуаров и услуг предлагает к модели подходящие аксессуары и услуги.",
+          "Meanwhile the accessories and services agent suggests matching accessories and services for the model."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выдать бронь в магазине",
+          "Hand over the reservation"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Продавец в магазине выдаёт бронь и помогает с выбором вживую. До заказа доходят 13% консультаций.",
+          "In the store the salesperson hands over the reservation and helps choose in person. 13% of consultations now end in an order."
+        ]
+      }
+    ],
+    "end": [
+      "Подбор и бронь — агентам. Сложные вопросы — эксперту.",
+      "Selection and booking — to the agents. Hard questions — to the expert."
+    ]
+  },
+  "lg05-03": {
+    "ru": "80ba38c6cf",
+    "unit": "hour",
+    "title": [
+      "Как поднять долю смет строителей, ставших заказом, / с 20% до 26%",
+      "How to raise the share of builder estimates that become orders / from 20% to 26%"
+    ],
+    "kc": [
+      "сметы в заказ",
+      "estimates to orders"
+    ],
+    "stages": [
+      [
+        "Смета",
+        "Estimate"
+      ],
+      [
+        "Подбор и наличие",
+        "Items and stock"
+      ],
+      [
+        "Цена и КП",
+        "Price and quote"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сопоставить 150 строк",
+          "Match 150 lines"
+        ],
+        "w": [
+          "Менеджер отдела для профи",
+          "Pro desk manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          6,
+          7500
+        ],
+        "t": [
+          "Около 2,5 тысячи смет в месяц. Менеджер вручную сопоставлял 150 строк сметы из Excel или PDF с каталогом.",
+          "About 2,500 estimates a month. The manager matched each estimate’s 150 lines from Excel or PDF to the catalog by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти аналоги",
+          "Find analogs"
+        ],
+        "w": [
+          "Менеджер отдела для профи",
+          "Pro desk manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          2500
+        ],
+        "t": [
+          "Чего не было в каталоге, менеджер искал среди аналогов — по памяти и по каталогу.",
+          "Whatever was missing from the catalog, the manager looked for among analogs — from memory and from the catalog."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить остатки складов",
+          "Check warehouse stock"
+        ],
+        "w": [
+          "Менеджер отдела для профи",
+          "Pro desk manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          4,
+          2500
+        ],
+        "t": [
+          "Остатки по магазинам и складам проверял строку за строкой.",
+          "Stock in stores and warehouses was checked line by line."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посчитать цену по уровню",
+          "Price by client level"
+        ],
+        "w": [
+          "Менеджер отдела для профи",
+          "Pro desk manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          1250
+        ],
+        "t": [
+          "Цену считал по уровню клиента, доставку на объект — отдельно.",
+          "The price was calculated by client level, and delivery to the site separately."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить КП",
+          "Send the proposal"
+        ],
+        "w": [
+          "Менеджер отдела для профи",
+          "Pro desk manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          625
+        ],
+        "t": [
+          "КП уходило через 2 рабочих дня — прораб к этому времени уже заказывал у конкурента. Заказом становилась каждая пятая смета.",
+          "The proposal went out after 2 business days — by then the foreman had already ordered from a competitor. One estimate in five became an order."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать смету",
+          "Parse the estimate"
+        ],
+        "w": [
+          "Агент разбора смет",
+          "Estimate parsing agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          40
+        ],
+        "t": [
+          "Агент разбора смет принимает Excel или PDF из e-mail и Telegram и раскладывает смету на позиции.",
+          "The estimate parsing agent takes the Excel or PDF from e-mail or Telegram and breaks the estimate into line items."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать товары и аналоги",
+          "Match products and analogs"
+        ],
+        "w": [
+          "Агент подбора товаров и аналогов",
+          "Products and analogs agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          120
+        ],
+        "t": [
+          "Агент подбора товаров и аналогов находит каждую позицию в каталоге, а где точной нет — предлагает аналог с пометкой.",
+          "The products and analogs agent finds each item in the catalog and, where there is no exact match, suggests an analog with a note."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить остатки",
+          "Check stock"
+        ],
+        "w": [
+          "Агент остатков и цены",
+          "Stock and price agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          20
+        ],
+        "t": [
+          "Агент остатков и цены проверяет остатки в магазинах и на складе по SAP.",
+          "The stock and price agent checks stock in stores and at the warehouse in SAP."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Посчитать цену и доставку",
+          "Price and delivery"
+        ],
+        "w": [
+          "Агент остатков и цены",
+          "Stock and price agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          20
+        ],
+        "t": [
+          "Тот же агент считает цену по уровню клиента и доставку на объект.",
+          "The same agent calculates the price by client level and delivery to the site."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать КП с пометками",
+          "Build the proposal"
+        ],
+        "w": [
+          "Агент коммерческих предложений",
+          "Commercial proposals agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент коммерческих предложений собирает КП с пометками по заменам и дефицитным позициям.",
+          "The commercial proposals agent assembles the proposal with notes on substitutions and scarce items."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить и отправить КП",
+          "Check and send the quote"
+        ],
+        "w": [
+          "Менеджер отдела для профи",
+          "Pro desk manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.8,
+          1250
+        ],
+        "t": [
+          "Менеджер проверяет замены и дефицит и отправляет КП — через 2 часа после сметы. Заказом становятся 26% смет.",
+          "The manager checks substitutions and scarce items and sends the proposal 2 hours after the estimate arrives. 26% of estimates now become orders."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Скидка сверх уровня?",
+          "Discount beyond level?"
+        ],
+        "n": [
+          "Утвердить спеццену",
+          "Approve a special price"
+        ],
+        "w": [
+          "Руководитель отдела",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "О скидке сверх уровня менеджер договаривается с клиентом, а спеццену утверждает руководитель.",
+          "The manager negotiates any discount beyond the client’s level, and the head approves the special price."
+        ]
+      }
+    ],
+    "end": [
+      "Сметы и КП — агентам. Замены и скидки — менеджеру.",
+      "Estimates and proposals — to the agents. Swaps and discounts — to the manager."
+    ]
+  },
+  "lg05-04": {
+    "ru": "d67175517f",
+    "unit": "day",
+    "title": [
+      "Как на 40% сократить неустойки / по претензиям покупателей",
+      "How to cut penalties on customer claims / by 40%"
+    ],
+    "kc": [
+      "неустойки в год",
+      "penalties a year"
+    ],
+    "stages": [
+      [
+        "Приём претензии",
+        "Claim intake"
+      ],
+      [
+        "Сервисный центр",
+        "Service center"
+      ],
+      [
+        "Ответ покупателю",
+        "Customer response"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять претензию",
+          "Take a paper claim"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          0.5,
+          5000
+        ],
+        "t": [
+          "Около 15 тысяч претензий и гарантийных ремонтов в месяц. Продавец принимал претензию на бумаге — по 20 минут на каждую.",
+          "About 15,000 claims and warranty repairs a month. The salesperson took each claim on paper — 20 minutes apiece."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переписываться с сервисом",
+          "Email the service center"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          5,
+          7500
+        ],
+        "t": [
+          "Дальше шла переписка с 30 сервисными центрами-партнёрами: где товар, что с ним, когда будет готов.",
+          "Then came emails with 30 partner service centers: where the item was, what was wrong with it, when it would be ready."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отвечать, где товар",
+          "Answer status calls"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          5000
+        ],
+        "loop": [
+          "не знают — звонит снова",
+          "no news — calls again"
+        ],
+        "t": [
+          "Покупатель звонил узнать, где его товар. Оператор искал ответ в переписке, и через пару дней покупатель звонил снова.",
+          "The customer called to ask where their item was. The operator searched the emails for an answer, and a couple of days later the customer called again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подготовить ответ",
+          "Prepare the response"
+        ],
+        "w": [
+          "Специалист сервиса",
+          "Service specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          3750
+        ],
+        "t": [
+          "Ответ на претензию готовили, когда доходили руки: сроки ответа и ремонта по закону никто не считал.",
+          "Claim responses were prepared whenever someone got round to it: nobody tracked the legal deadlines for replies and repairs."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить: обмен или возврат",
+          "Decide: exchange or refund"
+        ],
+        "w": [
+          "Руководитель сервиса",
+          "Service head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          3,
+          750
+        ],
+        "t": [
+          "Об обмене или возврате денег руководитель сервиса решал часто уже после срока. Покупатель шёл в суд, сеть платила 50 млн ₽ неустоек и штрафов в год.",
+          "The service head often decided on exchange or refund after the deadline. Customers went to court, and the chain paid ₽50M a year in penalties and fines."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять товар",
+          "Take in the item"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.2,
+          2500
+        ],
+        "t": [
+          "Продавец по-прежнему принимает товар, но бумажный бланк не заполняет — 10 минут вместо 20.",
+          "The salesperson still takes the item but no longer fills in a paper form — 10 minutes instead of 20."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Зарегистрировать претензию",
+          "Register the claim"
+        ],
+        "w": [
+          "Агент приёма претензий",
+          "Claims intake agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          50
+        ],
+        "t": [
+          "Агент приёма претензий регистрирует претензию в CRM и проверяет по 1С:ERP дату покупки, гарантию и входит ли товар в перечень технически сложных.",
+          "The claims intake agent registers the claim in the CRM and checks in 1C:ERP the purchase date, the warranty and whether the item counts as technically complex."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Вести ремонт и статус",
+          "Track repair and status"
+        ],
+        "w": [
+          "Агент сервисных центров",
+          "Service centers agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          4,
+          150
+        ],
+        "t": [
+          "Агент сервисных центров передаёт товар в сервисный центр через портал, следит за ремонтом и сам пишет покупателю статус по СМС и e-mail.",
+          "The service centers agent sends the item to a service center via the portal, tracks the repair and texts and e-mails the customer status updates itself."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Считать сроки по закону",
+          "Track legal deadlines"
+        ],
+        "w": [
+          "Агент сроков по закону",
+          "Legal deadlines agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент сроков по закону считает сроки ответа и ремонта и заранее поднимает риск просрочки.",
+          "Meanwhile the legal deadlines agent counts the deadlines for reply and repair and flags the risk of delay in advance."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить проект ответа",
+          "Draft the response"
+        ],
+        "w": [
+          "Агент проекта ответа",
+          "Draft response agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          200
+        ],
+        "t": [
+          "Агент проекта ответа готовит ответ по документам из СЭД — юрист получает его готовым.",
+          "The draft response agent prepares the reply from the documents in the EDMS — the lawyer gets it ready-made."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить: обмен или возврат",
+          "Decide: exchange or refund"
+        ],
+        "w": [
+          "Руководитель сервиса",
+          "Service head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          750
+        ],
+        "t": [
+          "Об обмене или возврате денег решает руководитель сервиса — теперь в срок и по готовому делу.",
+          "The service head decides on exchange or refund — now on time and with the case file ready."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Претензия спорная?",
+          "A disputed claim?"
+        ],
+        "n": [
+          "Вести спор и суд",
+          "Handle dispute and court"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "t": [
+          "Спорные претензии и суды ведёт юрист. Неустоек и штрафов на 40% меньше — 30 млн ₽ в год.",
+          "A lawyer handles disputed claims and court cases. Penalties and fines are down 40%, to ₽30M a year."
+        ]
+      }
+    ],
+    "end": [
+      "Сроки и проекты ответов — агентам. Спорные претензии — юристу.",
+      "Deadlines and drafts — to the agents. Disputed claims — to the lawyer."
+    ]
+  },
+  "lg05-05": {
+    "ru": "4040e723f1",
+    "unit": "day",
+    "title": [
+      "Как на 12% поднять средний чек / после консультации в магазине",
+      "How to raise the average check by 12% / after an in-store consultation"
+    ],
+    "kc": [
+      "средний чек",
+      "average check"
+    ],
+    "stages": [
+      [
+        "Проверка",
+        "Monitoring"
+      ],
+      [
+        "Оценка",
+        "Scoring"
+      ],
+      [
+        "Разбор и обучение",
+        "Review and coaching"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Прийти тайным покупателем",
+          "Visit as a mystery shopper"
+        ],
+        "w": [
+          "Тайный покупатель",
+          "Mystery shopper"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          1100
+        ],
+        "t": [
+          "Консультации проверял тайный покупатель — раз в квартал, по визиту на каждый из 1 100 магазинов. А консультаций — 60 тысяч в день.",
+          "A mystery shopper checked consultations once a quarter, one visit to each of 1,100 stores — against 60,000 consultations a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оценить визит по анкете",
+          "Score the visit form"
+        ],
+        "w": [
+          "Тренер",
+          "Trainer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          10,
+          370
+        ],
+        "t": [
+          "Тренер центра обучения разбирал анкеты визитов — по одной консультации на магазин за квартал.",
+          "A training center trainer went through the visit forms — one consultation per store per quarter."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Наблюдать за залом",
+          "Watch the sales floor"
+        ],
+        "w": [
+          "Директор магазина",
+          "Store manager"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          5,
+          8800
+        ],
+        "t": [
+          "Директор не знал, кто выясняет задачу покупателя, а кто молча подаёт тюбик, — смотрел за залом по 8 часов в месяц и слышал малую часть разговоров.",
+          "The store manager did not know who asked about the customer’s needs and who silently handed over a tube, watching the floor 8 hours a month and hearing a fraction of the talks."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести общую тренировку",
+          "Run a general training"
+        ],
+        "w": [
+          "Директор магазина",
+          "Store manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          5,
+          4400
+        ],
+        "t": [
+          "Тренировку проводили для всех сразу, на общие темы. Уход в комплект предлагали в каждой пятой консультации, средний чек стоял на 2 500 ₽.",
+          "Training was run for everyone at once, on general topics. A matching care set was offered in one consultation in five, and the average check was stuck at ₽2,500."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о премиях",
+          "Decide on bonuses"
+        ],
+        "w": [
+          "Руководитель региона",
+          "Regional head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          3,
+          600
+        ],
+        "t": [
+          "Руководитель региона решал о премиях по выручке магазина: как консультируют, он не видел.",
+          "The regional head decided on bonuses by store revenue, with no view of how consultants actually advised customers."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Расшифровать записи",
+          "Transcribe recordings"
+        ],
+        "w": [
+          "Агент расшифровки разговоров",
+          "Conversation transcription agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент расшифровки разговоров каждый день расшифровывает записи с бейджей консультантов. О записи покупателей предупреждает табличка.",
+          "The conversation transcription agent transcribes recordings from consultants’ badges every day. A sign tells customers they are being recorded."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Оценить по стандарту",
+          "Score against the standard"
+        ],
+        "w": [
+          "Агент оценки по стандарту",
+          "Standard scoring agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          40
+        ],
+        "t": [
+          "Агент оценки по стандарту проверяет каждую консультацию: выяснили ли задачу, предложили ли уход в комплект и карту, как ответили на возражение.",
+          "The standard scoring agent checks every consultation: was the need identified, were a care set and a loyalty card offered, how was an objection handled."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Оценка спорная?",
+          "A disputed score?"
+        ],
+        "n": [
+          "Проверить оценку",
+          "Check the score"
+        ],
+        "w": [
+          "Тренер",
+          "Trainer"
+        ],
+        "x": "human",
+        "r": 900,
+        "t": [
+          "Спорные оценки проверяет тренер центра обучения.",
+          "A training center trainer checks disputed scores."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Прислать разбор",
+          "Send a review"
+        ],
+        "w": [
+          "Агент разборов для консультантов",
+          "Consultant review agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент разборов для консультантов присылает каждому разбор с примерами в мобильное приложение сотрудника, а директору — кому нужна тренировка.",
+          "The consultant review agent sends each consultant a review with examples in the employee app and tells the store manager who needs training."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Потренировать на записях",
+          "Train on the recordings"
+        ],
+        "w": [
+          "Директор магазина",
+          "Store manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          2,
+          4400
+        ],
+        "t": [
+          "Директор разбирает записи с консультантом и проводит тренировку — с теми, кому она нужна, и на их же разговорах.",
+          "The store manager reviews recordings with the consultant and runs training — with those who need it, using their own conversations."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать темы для обучения",
+          "Collect training topics"
+        ],
+        "w": [
+          "Агент тем для обучения",
+          "Training topics agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент тем для обучения собирает общие ошибки по сети для центра обучения и LMS.",
+          "Meanwhile the training topics agent collects common mistakes across the chain for the training center and the LMS."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о премиях",
+          "Decide on bonuses"
+        ],
+        "w": [
+          "Руководитель региона",
+          "Regional head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          600
+        ],
+        "t": [
+          "Руководитель региона решает о премиях с учётом качества консультаций. Средний чек вырос до 2 800 ₽.",
+          "The regional head decides on bonuses taking consultation quality into account. The average check has risen to ₽2,800."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор разговоров — агентам. Тренировки — директору магазина.",
+      "Conversation reviews — to the agents. Training — to the store manager."
+    ]
+  },
+  "lg05-06": {
+    "ru": "90cc1b7689",
+    "unit": "hour",
+    "title": [
+      "Как отвечать покупателю на вопрос о товаре / за 1 минуту вместо 7",
+      "How to answer a customer’s product question / in 1 minute instead of 7"
+    ],
+    "kc": [
+      "время ответа",
+      "answer time"
+    ],
+    "stages": [
+      [
+        "Вопрос",
+        "Question"
+      ],
+      [
+        "Товар и аналоги",
+        "Product and fit"
+      ],
+      [
+        "Наличие и ответ",
+        "Stock and answer"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выслушать покупателя",
+          "Listen to the customer"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Покупатель спрашивал продавца о товаре — таких вопросов около 150 тысяч в месяц на 250 магазинов.",
+          "Customers asked salespeople about products — about 150,000 such questions a month across 250 stores."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать в карточке на ТСД",
+          "Look it up on the handheld"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.04,
+          6000
+        ],
+        "t": [
+          "Продавец искал ответ в карточке товара на ТСД, а характеристик там часто не хватало.",
+          "The salesperson searched the product card on the handheld terminal, which often lacked the specs."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Позвонить старшему",
+          "Call the senior"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.03,
+          3000
+        ],
+        "t": [
+          "Не нашёл — звонил старшему продавцу. Путались оба: в размерах, совместимости креплений и аналогах.",
+          "If nothing turned up, they called the senior salesperson. Both got confused about sizes, binding compatibility and analogs."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сходить на склад",
+          "Walk to the stockroom"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.045,
+          4500
+        ],
+        "t": [
+          "Остаток проверяли ногами — шли на склад. Покупатель ждал 7 минут или уходил.",
+          "Stock was checked on foot, with a walk to the stockroom. The customer waited 7 minutes or left."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Выслушать покупателя",
+          "Listen to the customer"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Продавец разговаривает с покупателем и помогает с выбором — на это теперь остаётся время.",
+          "The salesperson talks to the customer and helps them choose — now there is time for that."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти ответ по каталогу",
+          "Search the catalog"
+        ],
+        "w": [
+          "Агент поиска по каталогу",
+          "Catalog search agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.0084,
+          800
+        ],
+        "t": [
+          "Продавец спрашивает агента голосом или текстом в ТСД. Агент поиска по каталогу ищет ответ в PIM, инструкциях и остатках.",
+          "The salesperson asks the agent by voice or text on the handheld. The catalog search agent looks for the answer in PIM, manuals and stock data."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить совместимость",
+          "Check compatibility"
+        ],
+        "w": [
+          "Агент совместимости и аналогов",
+          "Compatibility and analogs agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.0084,
+          20
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент совместимости и аналогов отвечает про размер, совместимость креплений и аналоги.",
+          "At the same time the compatibility and analogs agent answers about size, binding compatibility and analogs."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Показать наличие",
+          "Show availability"
+        ],
+        "w": [
+          "Агент наличия",
+          "Availability agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.0084,
+          10
+        ],
+        "t": [
+          "Агент наличия показывает остаток в зале, на складе и в соседних магазинах по SAP — идти на склад не нужно. Ответ — за минуту.",
+          "The availability agent shows stock on the floor, in the stockroom and in nearby stores from SAP — no walk needed. The answer takes a minute."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Агент не знает ответа?",
+          "Agent has no answer?"
+        ],
+        "n": [
+          "Ответить на сложный вопрос",
+          "Answer the hard one"
+        ],
+        "w": [
+          "Старший продавец",
+          "Senior salesperson"
+        ],
+        "x": "human",
+        "r": 450,
+        "t": [
+          "Сложные вопросы, на которые у агента нет ответа, решает старший продавец.",
+          "The senior salesperson handles hard questions the agent cannot answer."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать вопросы без ответа",
+          "Log unanswered questions"
+        ],
+        "w": [
+          "Агент пробелов базы знаний",
+          "Knowledge base gaps agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Такие вопросы агент пробелов базы знаний собирает для категорийного менеджера: тот дополняет базу, и в следующий раз агент отвечает сам.",
+          "The knowledge base gaps agent collects such questions for the category manager, who fills the gaps — so next time the agent answers itself."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск ответа — агентам. Разговор с покупателем — продавцу.",
+      "Finding answers — to the agents. Talking to buyers — to the salesperson."
+    ]
+  },
+  "lg05-07": {
+    "ru": "e1d59f17b0",
+    "unit": "day",
+    "title": [
+      "Как поднять NPS доставки и сборки мебели / на 13 пунктов",
+      "How to raise delivery and assembly NPS for furniture / by 13 points"
+    ],
+    "kc": [
+      "NPS доставки",
+      "delivery NPS"
+    ],
+    "stages": [
+      [
+        "Комплектность",
+        "Completeness"
+      ],
+      [
+        "Дата и бригада",
+        "Date and crew"
+      ],
+      [
+        "Сборка и оценка",
+        "Assembly and rating"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Отгрузить по накладной",
+          "Ship by the waybill"
+        ],
+        "w": [
+          "Кладовщик",
+          "Warehouse clerk"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          3000
+        ],
+        "t": [
+          "Около 18 тысяч доставок и сборок в месяц. Заказ отгружали по накладной, комплектность до отгрузки никто не сверял.",
+          "About 18,000 deliveries and assemblies a month. Orders were shipped against the waybill, and nobody checked completeness before shipping."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Согласовать дату звонком",
+          "Agree the date by phone"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          9000
+        ],
+        "t": [
+          "Логисты вручную согласовывали с клиентом дату по телефону — по нескольку звонков на заказ.",
+          "Logisticians agreed the date with each client by phone — several calls per order."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Раздать заказы бригадам",
+          "Hand orders to crews"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          3000
+        ],
+        "t": [
+          "Заказы раздавали бригадам сборщиков-подрядчиков вручную, не глядя на район и навыки.",
+          "Orders were handed out to contractor assembly crews by hand, regardless of district or skills."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Привезти и собрать",
+          "Deliver and assemble"
+        ],
+        "w": [
+          "Бригада сборщиков",
+          "Assembly crew"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Бригада привозила мебель и только на объекте обнаруживала недокомплект.",
+          "The crew brought the furniture and only on site found that parts were missing."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Довезти недостающее",
+          "Bring the missing parts"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          2700
+        ],
+        "loop": [
+          "недокомплект — снова выезд",
+          "parts missing — another trip"
+        ],
+        "t": [
+          "Сборщик уезжал, клиент брал новый отгул, логист заново назначал доставку и выезд бригады.",
+          "The assembler left, the client took another day off, and the logistician rescheduled the delivery and the crew."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать жалобу клиента",
+          "Handle the complaint"
+        ],
+        "w": [
+          "Руководитель сервиса",
+          "Service head"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          3,
+          900
+        ],
+        "t": [
+          "Жалобы руководитель сервиса разбирал, когда клиент уже был недоволен. NPS доставки и сборки — 32.",
+          "The service head dealt with complaints once the client was already unhappy. Delivery and assembly NPS stood at 32."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проверить комплект в WMS",
+          "Check the kit in WMS"
+        ],
+        "w": [
+          "Агент проверки комплектности",
+          "Completeness check agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.2,
+          100
+        ],
+        "t": [
+          "Агент проверки комплектности сверяет заказ с WMS до отгрузки. Чего не хватает, склад докомплектует заранее — он за это отвечает.",
+          "The completeness check agent checks the order against WMS before shipping. The warehouse, responsible for completeness, adds what is missing in advance."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Предложить окна в чате",
+          "Offer slots in chat"
+        ],
+        "w": [
+          "Агент согласования окон",
+          "Windows scheduling agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          200
+        ],
+        "t": [
+          "Агент согласования окон предлагает клиенту окна доставки и сборки в чате и напоминает за день — без обзвона.",
+          "The windows scheduling agent offers the client delivery and assembly slots in chat and sends a reminder the day before — no phone calls."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Назначить бригаду",
+          "Assign a crew"
+        ],
+        "w": [
+          "Агент назначения сборщиков",
+          "Assembler assignment agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          50
+        ],
+        "t": [
+          "Агент назначения сборщиков выбирает бригаду по району и навыкам и отправляет заказ в приложение сборщика.",
+          "The assembler assignment agent picks a crew by district and skills and sends the order to the assembler app."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить переносы",
+          "Handle reschedules"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.3,
+          900
+        ],
+        "t": [
+          "Переносы и сложные заказы решает логист — только их, а не каждый заказ.",
+          "The logistician handles reschedules and complex orders — only those, not every order."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Привезти и собрать",
+          "Deliver and assemble"
+        ],
+        "w": [
+          "Бригада сборщиков",
+          "Assembly crew"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Бригада привозит полный комплект и собирает мебель за один выезд.",
+          "The crew brings a complete set and assembles the furniture in one visit."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать оценку и фото",
+          "Collect rating and photos"
+        ],
+        "w": [
+          "Агент оценки сборки",
+          "Assembly rating agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          50
+        ],
+        "t": [
+          "После сборки агент оценки сборки собирает оценку и фото, о проблемах сразу сообщает логисту.",
+          "After assembly the assembly rating agent collects a rating and photos and reports any problem to the logistician at once."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать жалобу клиента",
+          "Handle the complaint"
+        ],
+        "w": [
+          "Руководитель сервиса",
+          "Service head"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          400
+        ],
+        "t": [
+          "Руководитель сервиса разбирает жалобы с бригадами-подрядчиками — по оценкам и фото. NPS вырос с 32 до 45.",
+          "The service head takes up complaints with the contractor crews, using ratings and photos. NPS has grown from 32 to 45."
+        ]
+      }
+    ],
+    "end": [
+      "Комплект и окна — агентам. Переносы и сложные заказы — логисту.",
+      "Kits and time slots — to the agents. Reschedules — to the logistician."
+    ]
+  },
+  "lg05-08": {
+    "ru": "f7692d0eaa",
+    "unit": "day",
+    "title": [
+      "Как вернуть 48 млн ₽ продаж, / сорванных на кассе из-за маркировки",
+      "How to recover ₽48M of sales / lost at the register because of labeling"
+    ],
+    "kc": [
+      "сорванные продажи",
+      "lost sales"
+    ],
+    "stages": [
+      [
+        "УПД и коды",
+        "UPD and codes"
+      ],
+      [
+        "Приёмка",
+        "Receiving"
+      ],
+      [
+        "Касса и претензии",
+        "Register, claims"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Подписать УПД в ЭДО",
+          "Sign the UPD in EDI"
+        ],
+        "w": [
+          "Товаровед",
+          "Merchandiser"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          1100
+        ],
+        "t": [
+          "Около 1,5 тысячи поставок с кодами маркировки в неделю. УПД подписывали в ЭДО, коды в нём с Честным ЗНАКом не сверяли.",
+          "About 1,500 deliveries with labeling codes a week. UPDs were signed in EDI without checking the codes against Chestny ZNAK."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Принять поставку целиком",
+          "Accept the whole delivery"
+        ],
+        "w": [
+          "Товаровед",
+          "Merchandiser"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          6500
+        ],
+        "t": [
+          "Магазин принимал поставку целиком: чужие, не введённые в оборот и задвоенные коды проходили незамеченными.",
+          "Stores accepted deliveries in full: codes owned by others, not in circulation or duplicated went unnoticed."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подтвердить приёмку",
+          "Confirm receiving"
+        ],
+        "w": [
+          "Товаровед",
+          "Merchandiser"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          0.5,
+          1100
+        ],
+        "t": [
+          "Приёмку подтверждали в Честном ЗНАКе вслепую, вместе с ошибками.",
+          "Receiving was confirmed in Chestny ZNAK blindly, errors and all."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разбирать ошибки на кассе",
+          "Sort out register errors"
+        ],
+        "w": [
+          "Специалист по маркировке",
+          "Labeling specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          10,
+          1400
+        ],
+        "t": [
+          "Ошибки всплывали на кассе: продажа блокировалась, покупатель уходил. Разбирали их неделями.",
+          "Errors surfaced at the register: the sale was blocked and the customer left. Sorting them out took weeks."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить претензию",
+          "File a supplier claim"
+        ],
+        "w": [
+          "Менеджер по закупкам",
+          "Purchasing manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          10,
+          400
+        ],
+        "t": [
+          "Претензии поставщикам выставляли редко и поздно. Сеть теряла 80 млн ₽ продаж в год.",
+          "Claims against suppliers were filed rarely and late. The chain lost ₽80M of sales a year."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проверить коды до приезда",
+          "Check codes before arrival"
+        ],
+        "w": [
+          "Агент проверки кодов в УПД",
+          "UPD code check agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.2,
+          50
+        ],
+        "t": [
+          "Агент проверки кодов в УПД ещё до приезда поставки проверяет каждый код по Честному ЗНАКу: статус, владелец, товарная группа, размер.",
+          "Before the delivery arrives, the UPD code check agent checks every code in Chestny ZNAK: status, owner, product group, size."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 0,
+        "n": [
+          "Вернуть расхождения",
+          "Send back mismatches"
+        ],
+        "w": [
+          "Агент претензий поставщикам",
+          "Supplier claims agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Расхождения агент претензий поставщикам возвращает поставщику через ЭДО до приёмки — с готовой претензией.",
+          "The supplier claims agent returns mismatches to the supplier via EDI before receiving — with a ready claim."
+        ]
+      },
+      {
+        "s": 0,
+        "alt": [
+          "Поставщик не согласен?",
+          "Supplier disagrees?"
+        ],
+        "n": [
+          "Решить с поставщиком",
+          "Settle with the supplier"
+        ],
+        "w": [
+          "Менеджер по закупкам",
+          "Purchasing manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "t": [
+          "Если поставщик не согласен, вопрос решает менеджер по закупкам.",
+          "If the supplier disagrees, the purchasing manager settles it."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Отсканировать поставку",
+          "Scan the delivery"
+        ],
+        "w": [
+          "Товаровед",
+          "Merchandiser"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.5,
+          3250
+        ],
+        "t": [
+          "В магазине товаровед сканирует поставку на ТСД — как раньше, но без ручной сверки.",
+          "In the store the merchandiser scans the delivery with a handheld terminal — as before, but without manual matching."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить сканы с УПД",
+          "Match scans to the UPD"
+        ],
+        "w": [
+          "Агент сверки при приёмке",
+          "Receiving reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.5,
+          20
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент сверки при приёмке сравнивает сканы ТСД с УПД и сразу показывает расхождения.",
+          "At the same time the receiving reconciliation agent compares the scans with the UPD and shows mismatches at once."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подтвердить спорные",
+          "Confirm disputed ones"
+        ],
+        "w": [
+          "Товаровед",
+          "Merchandiser"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.5,
+          300
+        ],
+        "t": [
+          "Чистые поставки принимаются в Честном ЗНАКе через ЭДО, товаровед подтверждает только спорные.",
+          "Clean deliveries are accepted in Chestny ZNAK via EDI; the merchandiser confirms only disputed ones."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать ошибку кассы",
+          "Fix register errors"
+        ],
+        "w": [
+          "Агент ошибок на кассе",
+          "Register errors agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          100
+        ],
+        "t": [
+          "Если ошибка всё же всплыла на кассе, агент ошибок на кассе разбирает её за день и готовит исправление. Сорвано продаж на 32 млн ₽ вместо 80.",
+          "If an error still surfaces at the register, the register errors agent sorts it out within a day and prepares a fix. Lost sales are ₽32M instead of ₽80M."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка кодов — агентам. Спорные поставки — товароведу.",
+      "Code checks — to the agents. Disputed receipts — to the merchandiser."
+    ]
+  },
+  "lg05-09": {
+    "ru": "88d74751c8",
+    "unit": "day",
+    "title": [
+      "Как снимать бракованную партию с продажи / за 5 дней вместо 3 недель",
+      "How to pull a defective batch from sale / in 5 days instead of 3 weeks"
+    ],
+    "kc": [
+      "срок снятия партии",
+      "time to pull batch"
+    ],
+    "stages": [
+      [
+        "Жалобы",
+        "Complaints"
+      ],
+      [
+        "Сигнал о браке",
+        "Defect signal"
+      ],
+      [
+        "Решение по партии",
+        "Batch decision"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Читать отзывы",
+          "Read the reviews"
+        ],
+        "w": [
+          "SMM-менеджер",
+          "SMM manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          2500
+        ],
+        "t": [
+          "Около 30 тысяч отзывов в месяц на сайте и маркетплейсах читал и отвечал на них SMM-менеджер.",
+          "An SMM manager read and answered about 30,000 reviews a month on the website and marketplaces."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Оформить возврат",
+          "Process a return"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          1,
+          2000
+        ],
+        "par": 1,
+        "t": [
+          "Возвраты — 12 тысяч в месяц — принимали магазины, причину писали в свободной форме.",
+          "Stores took the returns — 12,000 a month — and wrote down the reason in free form."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сводить жалобы вручную",
+          "Pull complaints together"
+        ],
+        "w": [
+          "Специалист по качеству",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          8,
+          800
+        ],
+        "t": [
+          "Отзывы, возвраты и звонки горячей линии никто не сводил вместе. Специалист по качеству собирал примеры, когда жалоб становилось слишком много.",
+          "Nobody brought reviews, returns and hotline calls together. The quality specialist gathered examples once complaints piled up."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать партию",
+          "Investigate the batch"
+        ],
+        "w": [
+          "Специалист по качеству",
+          "Quality specialist"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          3,
+          300
+        ],
+        "t": [
+          "О браке колясок или запахе игрушек узнавали из сотни плохих оценок, а партия продавалась ещё 3 недели.",
+          "Defective strollers or smelly toys came to light through a hundred bad ratings, while the batch stayed on sale for another 3 weeks."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать претензию",
+          "Write the supplier claim"
+        ],
+        "w": [
+          "Руководитель отдела качества",
+          "Head of quality"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          150
+        ],
+        "t": [
+          "Претензию поставщику руководитель отдела качества писал с нуля, собирая фото и продажи партии по крупицам.",
+          "The head of quality wrote the supplier claim from scratch, piecing together photos and batch sales."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ответить на отзыв",
+          "Reply to the review"
+        ],
+        "w": [
+          "Агент ответов на отзывы",
+          "Review replies agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          100
+        ],
+        "t": [
+          "Агент ответов на отзывы отвечает покупателям на сайте, Ozon, Wildberries и Яндекс Маркете.",
+          "The review replies agent answers customers on the website, Ozon, Wildberries and Yandex Market."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Оформить возврат",
+          "Process a return"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          1,
+          2000
+        ],
+        "par": 1,
+        "t": [
+          "Возвраты по-прежнему принимают магазины и оформляют в 1С:ERP.",
+          "Stores still take the returns and process them in 1C:ERP."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Привязать жалобу к партии",
+          "Link complaint to batch"
+        ],
+        "w": [
+          "Агент привязки жалоб к партии",
+          "Complaints to batch matching agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Агент привязки жалоб к партии связывает каждую жалобу из отзывов, возвратов и звонков горячей линии с товаром и партией в 1С:ERP.",
+          "The complaints to batch matching agent links every complaint from reviews, returns and hotline calls to a product and batch in 1C:ERP."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поднять сигнал о браке",
+          "Raise a defect signal"
+        ],
+        "w": [
+          "Агент сигналов о браке",
+          "Defect signals agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          10
+        ],
+        "t": [
+          "Когда жалоб на партию больше обычного, агент сигналов о браке собирает дело с примерами, фото и продажами партии.",
+          "When complaints about a batch exceed the norm, the defect signals agent builds a case file with examples, photos and batch sales."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить судьбу партии",
+          "Decide on the batch"
+        ],
+        "w": [
+          "Специалист по качеству",
+          "Quality specialist"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          2.5,
+          200
+        ],
+        "t": [
+          "Специалист по качеству решает по готовому делу, снять ли партию с продажи. От первых жалоб до решения — 5 дней.",
+          "The quality specialist uses the case file to decide whether to pull the batch. From first complaints to decision — 5 days."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Нужна экспертиза?",
+          "Expert check needed?"
+        ],
+        "n": [
+          "Отправить на экспертизу",
+          "Send for examination"
+        ],
+        "w": [
+          "Специалист по качеству",
+          "Quality specialist"
+        ],
+        "x": "human",
+        "r": 800,
+        "t": [
+          "Если нужно, специалист по качеству отправляет партию на экспертизу.",
+          "If needed, the quality specialist sends the batch for expert examination."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить претензию",
+          "Draft the supplier claim"
+        ],
+        "w": [
+          "Агент претензий поставщику",
+          "Supplier claims agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Агент претензий поставщику готовит черновик, а руководитель отдела качества предъявляет претензию поставщику.",
+          "The supplier claims agent drafts the claim, and the head of quality files it with the supplier."
+        ]
+      }
+    ],
+    "end": [
+      "Сбор жалоб по партиям — агентам. Снятие партии — специалисту по качеству.",
+      "Complaint tracking — to the agents. Batch decisions — to the QA specialist."
+    ]
+  },
+  "lg05-10": {
+    "ru": "30b8868e41",
+    "unit": "day",
+    "title": [
+      "Как выводить нового продавца на план / за 4 недели вместо 8",
+      "How to bring a new salesperson to target / in 4 weeks instead of 8"
+    ],
+    "kc": [
+      "выход на план",
+      "time to target"
+    ],
+    "stages": [
+      [
+        "План обучения",
+        "Training plan"
+      ],
+      [
+        "Уроки и практика",
+        "Lessons, practice"
+      ],
+      [
+        "Аттестация",
+        "Certification"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выдать регламенты и видео",
+          "Hand out manuals and videos"
+        ],
+        "w": [
+          "Директор магазина",
+          "Store manager"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          1500
+        ],
+        "t": [
+          "Около 1,5 тысячи новых продавцов в месяц. Новичку выдавали регламенты и видео, плана обучения не было.",
+          "About 1,500 new salespeople a month. Each newcomer got manuals and videos, with no training plan."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Читать регламенты неделю",
+          "Read manuals for a week"
+        ],
+        "w": [
+          "Новый продавец",
+          "New salesperson"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          5,
+          45000
+        ],
+        "t": [
+          "Первую неделю новичок читал регламенты и смотрел видео — около 30 часов, и многое к выходу в зал уже устаревало.",
+          "In the first week the newcomer read manuals and watched videos — about 30 hours, much of it outdated by the time they reached the floor."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Учиться у наставника",
+          "Learn from a mentor"
+        ],
+        "w": [
+          "Наставник",
+          "Mentor"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          25,
+          15000
+        ],
+        "t": [
+          "Дальше учил наставник — между своими продажами, по 10 часов на новичка. Новинки выходили каждый месяц, знания устаревали.",
+          "After that a mentor taught them between their own sales, about 10 hours per newcomer. New products came out every month, and knowledge went stale."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить знания",
+          "Check knowledge"
+        ],
+        "w": [
+          "Наставник",
+          "Mentor"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          1500
+        ],
+        "t": [
+          "Знания проверяли устно, когда у наставника находилось время.",
+          "Knowledge was tested orally whenever the mentor found the time."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести аттестацию",
+          "Run certification"
+        ],
+        "w": [
+          "Директор магазина",
+          "Store manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          4,
+          3000
+        ],
+        "loop": [
+          "не сдал — пересдача",
+          "failed — retake"
+        ],
+        "t": [
+          "На план продаж новичок выходил через 8 недель, многие увольнялись раньше.",
+          "A newcomer reached the sales target after 8 weeks, and many quit before that."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Составить план на 4 недели",
+          "Build a 4-week plan"
+        ],
+        "w": [
+          "Агент плана обучения",
+          "Training plan agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          50
+        ],
+        "t": [
+          "Агент плана обучения в первый день собирает новичку план на 4 недели — под его магазин и категории.",
+          "On day one the training plan agent builds the newcomer a 4-week plan for their store and categories."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прислать уроки по новинкам",
+          "Send new product lessons"
+        ],
+        "w": [
+          "Агент уроков по новинкам",
+          "New product lessons agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          3,
+          40
+        ],
+        "t": [
+          "Агент уроков по новинкам присылает короткие уроки по категориям и услугам в мобильное приложение сотрудника.",
+          "The new product lessons agent sends short lessons on categories and services to the employee app."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Учиться в приложении",
+          "Study in the app"
+        ],
+        "w": [
+          "Новый продавец",
+          "New salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          3,
+          18000
+        ],
+        "par": 1,
+        "t": [
+          "Новичок проходит уроки между сменами в зале — около 12 часов вместо недели над регламентами.",
+          "The newcomer takes the lessons between shifts on the floor — about 12 hours instead of a week of manuals."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Тренировать на тренажёре",
+          "Train on the simulator"
+        ],
+        "w": [
+          "Агент тренажёра продаж",
+          "Sales simulator agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          5,
+          60
+        ],
+        "t": [
+          "Агент тренажёра продаж играет покупателя и разбирает ошибки — разговор отрабатывают до зала, а не на живом покупателе.",
+          "The sales simulator agent plays the customer and reviews mistakes, so the conversation is practiced before the floor, not on a real customer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Показать работу в зале",
+          "Show the floor work"
+        ],
+        "w": [
+          "Наставник",
+          "Mentor"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          7,
+          6000
+        ],
+        "t": [
+          "Наставник показывает работу в зале и разбирает реальные продажи — по 4 часа на новичка, зная, где у него пробелы.",
+          "The mentor shows the work on the floor and reviews real sales — 4 hours per newcomer, knowing where their gaps are."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Оценить готовность",
+          "Assess readiness"
+        ],
+        "w": [
+          "Агент оценки готовности",
+          "Readiness assessment agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          30
+        ],
+        "t": [
+          "Агент оценки готовности проверяет тесты по новинкам и показывает директору, кто готов к аттестации.",
+          "The readiness assessment agent checks new product tests and shows the store manager who is ready for certification."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Провести аттестацию",
+          "Run certification"
+        ],
+        "w": [
+          "Директор магазина",
+          "Store manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          3,
+          3000
+        ],
+        "t": [
+          "Директор проводит аттестацию и решает о допуске к самостоятельной работе. На план новичок выходит за 4 недели.",
+          "The store manager runs certification and decides on clearance for independent work. Newcomers reach target in 4 weeks."
+        ]
+      }
+    ],
+    "end": [
+      "Уроки и тренажёр — агентам. Аттестация — директору магазина.",
+      "Lessons and practice — to the agents. Certification — to the store manager."
+    ]
+  }
+}

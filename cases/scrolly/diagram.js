@@ -286,6 +286,14 @@ function Diagram(panel, M, opts) {
     phs[ph + (wr ? 2 : 0)].innerHTML = '<svg width="' + L.w + '" height="' + L.h + '">' + out.join("") + "</svg>" + (wr ? "" : lbl.join(""));
   }
 
+  const fitNm = (e) => {
+    e.el.style.width = Math.min(e.a >= 0 ? wOf(0, e.a) : 1e4, e.b >= 0 ? wOf(1, e.b) : 1e4) + "px";
+    e.el.querySelectorAll(".nm").forEach((n) => {
+      n.style.fontSize = "";
+      let f = parseFloat(getComputedStyle(n).fontSize);
+      while (f > 10 && n.scrollWidth > n.clientWidth + 0.5) { f -= 0.5; n.style.fontSize = f + "px"; }
+    });
+  };
   function relayout() {
     hz = !!opts.horizontal();
     panel.classList.toggle("hz", hz);
@@ -297,6 +305,7 @@ function Diagram(panel, M, opts) {
     ents.forEach((e) => {   // высота карточки — по самому высокому лицу при её ширине в каждой схеме
       e.h = [0, 0];
       e.el.style.transform = "none";
+      fitNm(e);
       if (e.a >= 0) { e.el.style.width = wOf(0, e.a) + "px"; e.h[0] = e.el.offsetHeight; }
       if (e.b >= 0) { e.el.style.width = wOf(1, e.b) + "px"; e.h[1] = e.el.offsetHeight; }
     });
@@ -354,7 +363,26 @@ function Diagram(panel, M, opts) {
     });
     cnt = q < 1 ? requestAnimationFrame(countTick) : 0;
   }
+  let fitW = 0;
+  const fitBar = () => {
+    const W = bar.clientWidth;
+    if (!W || W === fitW) return;
+    fitW = W;
+    const keep = mts.map((m) => m.v.textContent);
+    const L = mts.map((m, k) => (k < 3 ? [SAv[k], SBv[k]].flatMap((x) => [FMT[k](x), FMT[k](Math.floor(x) + 0.5)]) : [])
+      .concat([M.mets[k].now || "", M.mets[k].old || ""])
+      .reduce((a, b) => (b.length > a.length ? b : a), ""));
+    bar.style.gridTemplateColumns = L.map((s) => "minmax(0," + Math.max(7, s.length) + "fr)").join(" ");
+    mts.forEach((m, k) => { m.v.textContent = L[k]; m.v.style.fontSize = ""; });
+    let f = parseFloat(getComputedStyle(mts[0].v).fontSize);
+    while (f > 9 && mts.some((m) => m.v.scrollWidth > m.v.clientWidth + 0.5)) {
+      f -= 0.5; mts.forEach((m) => { m.v.style.fontSize = f + "px"; });
+    }
+    mts.forEach((m, k) => { m.v.textContent = keep[k]; });
+  };
+  if (document.fonts) document.fonts.ready.then(() => { fitW = 0; fitBar(); });
   function setBar(T) {
+    fitBar();
     const nt = T ? T.v : [null, null, null, null];
     if (T) capI = T.cap;
     mts.forEach((m, k) => {

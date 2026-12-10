@@ -1,0 +1,2871 @@
+{
+  "s15-01": {
+    "ru": "c26605365f",
+    "unit": "day",
+    "title": [
+      "Как в 2,5 раза сократить дни без остатка / на складах WB",
+      "How to cut out-of-stock days / at WB warehouses 2.5x"
+    ],
+    "kc": [
+      "дни без остатка",
+      "out-of-stock days"
+    ],
+    "stages": [
+      [
+        "Остатки",
+        "Stock"
+      ],
+      [
+        "План поставки",
+        "Shipment plan"
+      ],
+      [
+        "Слот приёмки",
+        "Receiving slot"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить остатки",
+          "Export stock levels"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          4
+        ],
+        "t": [
+          "Раз в неделю селлер выгружал из кабинета WB остатки и продажи по 60 артикулам и четырём складам — между выгрузками цифры успевали устареть.",
+          "Once a week the seller exported stock and sales for 60 SKUs and four warehouses from the WB account — and between exports the figures went stale."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Заметить обнуление",
+          "Notice a stock-out"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          2
+        ],
+        "t": [
+          "О том, что товар кончился, селлер узнавал, когда карточка уже падала в выдаче: ходовые позиции обнулялись на Коледино раньше, чем приезжала поставка.",
+          "The seller learned an item had run out only when its listing had already dropped in search: bestsellers hit zero at Koledino before the shipment arrived."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прикинуть план в Excel",
+          "Plan by eye in Excel"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          6
+        ],
+        "t": [
+          "Что и на какой склад везти, он прикидывал в Excel на глаз — без скорости продаж и срока доставки. На других складах товар тем временем копил платное хранение.",
+          "He estimated in Excel by eye what to send to which warehouse — without sales velocity or delivery time. Meanwhile stock piled up paid storage at other warehouses."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, что дозаказать",
+          "Decide what to reorder"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Дозаказ у поставщика тоже решал по ощущениям — часто, когда ходовая позиция уже кончалась.",
+          "He also decided on supplier reorders by feel — often when a bestseller was already running out."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти слот приёмки",
+          "Find a receiving slot"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          3
+        ],
+        "loop": [
+          "слота нет — искать снова",
+          "no slot — search again"
+        ],
+        "t": [
+          "Слот приёмки искал в последний момент, свободные даты разбирали, и поставка раз в две недели сдвигалась на несколько дней. Дней без остатка — 10 в месяц.",
+          "He looked for a receiving slot at the last minute, free dates were taken, and the fortnightly shipment slipped by several days. Out-of-stock days: 10 a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать остатки по API",
+          "Pull stock via the API"
+        ],
+        "w": [
+          "Агент остатков по складам",
+          "Warehouse stock agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждое утро агент остатков по складам забирает через API WB остатки и продажи по каждому складу и считает скорость продаж.",
+          "Every morning the warehouse stock agent pulls stock and sales for each warehouse through the WB API and calculates sales velocity."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Предупредить о нуле",
+          "Warn of a stock-out"
+        ],
+        "w": [
+          "Агент остатков по складам",
+          "Warehouse stock agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Он же считает дни до нуля с учётом срока доставки до склада и заранее пишет в Telegram, где ходовой товар скоро кончится.",
+          "It also counts days to zero, allowing for delivery time to the warehouse, and warns in Telegram in advance where a bestseller will soon run out."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать план поставки",
+          "Draft the shipment plan"
+        ],
+        "w": [
+          "Агент плана поставок",
+          "Shipment plan agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент плана поставок готовит план: что и сколько везти на каждый из четырёх складов, — с остатками из МоегоСклада и в Яндекс Таблицах.",
+          "The shipment plan agent drafts the plan — what to send to each of the four warehouses and how much — using stock from MoySklad, in Yandex Sheets."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить план",
+          "Approve the plan"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Селлер просматривает план и утверждает его — полчаса на поставку вместо вечера в Excel.",
+          "The seller reviews and approves the plan — half an hour per shipment instead of an evening in Excel."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Решить о дозаказе",
+          "Decide on reorders"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Когда пора дозаказать у поставщика, подсказывает агент, а сколько брать и что выводить из ассортимента, решает селлер.",
+          "The agent flags when it is time to reorder from the supplier; how much to buy and what to drop from the range is the seller’s call."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Напомнить о слоте",
+          "Remind about the slot"
+        ],
+        "w": [
+          "Агент слотов приёмки",
+          "Receiving slot agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          0
+        ],
+        "t": [
+          "Агент слотов приёмки заранее напоминает в Telegram, на какие склады пора бронировать приёмку под следующую поставку.",
+          "The receiving slot agent reminds the seller in Telegram well ahead which warehouses need a receiving slot for the next shipment."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Забронировать слот",
+          "Book the slot"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.3,
+          1
+        ],
+        "t": [
+          "Слот бронирует сам селлер — за несколько дней до поставки, а не в последний момент. Дней без остатка стало 4 вместо 10.",
+          "The seller books the slot personally — days before the shipment, not at the last minute. Out-of-stock days fell from 10 to 4."
+        ]
+      }
+    ],
+    "end": [
+      "Остатки и план поставки — агентам. Слоты и дозаказ — селлеру.",
+      "Stock and shipment plans — to the agents. Slots and reorders — to the seller."
+    ]
+  },
+  "s15-02": {
+    "ru": "430b856957",
+    "unit": "hour",
+    "title": [
+      "Как в 2 раза реже покупать вещи, / которые не продаются с прибылью",
+      "How to buy items that do not sell at a profit / 2x less often"
+    ],
+    "kc": [
+      "неудачные закупки",
+      "bad purchases"
+    ],
+    "stages": [
+      [
+        "Находка",
+        "Find"
+      ],
+      [
+        "Цены и маржа",
+        "Prices, margin"
+      ],
+      [
+        "Решение",
+        "Decision"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Осмотреть вещь",
+          "Inspect the item"
+        ],
+        "w": [
+          "Ресейлер",
+          "Reseller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          0.1,
+          15
+        ],
+        "t": [
+          "В аутлете или на Poizon ресейлер осматривал вещь и проверял подлинность — около 150 находок в месяц, из них 40 закупок.",
+          "At the outlet or on Poizon the reseller inspected each item and checked authenticity — about 150 finds a month, 40 of them bought."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поискать цены на Авито",
+          "Search Avito prices"
+        ],
+        "w": [
+          "Ресейлер",
+          "Reseller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.1,
+          12
+        ],
+        "t": [
+          "Цену продажи прикидывал быстрым поиском на Авито прямо в магазине, на Wildberries и Ozon не смотрел.",
+          "He guessed the resale price with a quick Avito search right in the store, without looking at Wildberries or Ozon."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прикинуть маржу в уме",
+          "Guess the margin"
+        ],
+        "w": [
+          "Ресейлер",
+          "Reseller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.02,
+          3
+        ],
+        "t": [
+          "Маржу считал в уме: комиссии, доставку, возвраты и сколько вещь провисит в продаже, не учитывал.",
+          "He worked out the margin in his head, leaving out commissions, delivery, returns and how long the item would sit unsold."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить по ощущениям",
+          "Decide by gut feeling"
+        ],
+        "w": [
+          "Ресейлер",
+          "Reseller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          0.05,
+          5
+        ],
+        "t": [
+          "Брать или нет, решал по ощущениям — и каждая третья покупка продавалась в ноль или в минус либо висела месяцами, замораживая деньги.",
+          "He decided by gut feeling — and every third purchase sold at break-even or a loss, or hung for months, freezing his money."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вспомнить, что продалось",
+          "Recall what sold"
+        ],
+        "w": [
+          "Ресейлер",
+          "Reseller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Итоги продаж никто не сводил: какие модели окупаются, а какие висят, ресейлер помнил примерно.",
+          "Nobody kept track of sales results: the reseller only roughly remembered which models paid off and which got stuck."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Осмотреть вещь",
+          "Inspect the item"
+        ],
+        "w": [
+          "Ресейлер",
+          "Reseller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.1,
+          15
+        ],
+        "t": [
+          "Вещь по-прежнему осматривает ресейлер: подлинность и состояние проверяет он сам, а фото или ссылку присылает в Telegram.",
+          "The reseller still inspects the item and checks its authenticity and condition himself, then sends a photo or link to Telegram."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Проверить цены",
+          "Check prices"
+        ],
+        "w": [
+          "Агент проверки цен на площадках",
+          "Marketplace price check agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент проверки цен на площадках находит модель, смотрит цены на Авито, Wildberries и Ozon и сколько похожие вещи висят в продаже.",
+          "The marketplace price check agent identifies the model, checks prices on Avito, Wildberries and Ozon and how long similar items stay listed."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать маржу",
+          "Calculate the margin"
+        ],
+        "w": [
+          "Агент расчёта маржи",
+          "Margin calculation agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент расчёта маржи вычитает комиссии, доставку и возвраты и за минуту отвечает: «брать до 6500 ₽» или «пропустить» с причиной.",
+          "The margin calculation agent deducts commissions, delivery and returns and answers within a minute: “buy up to ₽6,500” or “skip”, with the reason."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Редкая модель?",
+          "A rare model?"
+        ],
+        "n": [
+          "Оценить спрос самому",
+          "Judge demand himself"
+        ],
+        "w": [
+          "Ресейлер",
+          "Reseller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Для редкой модели без истории продаж агент честно пишет, что данных мало, — тогда спрос оценивает сам ресейлер.",
+          "For a rare model with no sales history the agent says plainly that data is thin, and the reseller judges demand himself."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Поторговаться и решить",
+          "Haggle and decide"
+        ],
+        "w": [
+          "Ресейлер",
+          "Reseller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.05,
+          4
+        ],
+        "t": [
+          "Торгуется и решает ресейлер — но уже с цифрой на руках. Неудачных закупок стало 15% вместо 30%.",
+          "The reseller haggles and decides — but now with a number in hand. Bad purchases fell from 30% to 15%."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Вести журнал закупок",
+          "Keep the purchase log"
+        ],
+        "w": [
+          "Агент журнала закупок",
+          "Purchase log agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "Агент журнала закупок копит в Яндекс Таблицах все проверки и итоги продаж — видно, какие модели окупаются, а какие висят.",
+          "The purchase log agent keeps every check and sales result in Yandex Sheets, so it is clear which models pay off and which get stuck."
+        ]
+      }
+    ],
+    "end": [
+      "Цены и маржа — агентам. Подлинность и торг — ресейлеру.",
+      "Prices and margin — to the agents. Authenticity and haggling — to reseller."
+    ]
+  },
+  "s15-03": {
+    "ru": "d012790b18",
+    "unit": "day",
+    "title": [
+      "Как в 2 раза сократить долю товаров, / которые продаются в убыток",
+      "How to cut the share of products / sold at a loss 2x"
+    ],
+    "kc": [
+      "товары в убыток",
+      "loss-making items"
+    ],
+    "stages": [
+      [
+        "Отчёты",
+        "Reports"
+      ],
+      [
+        "Прибыль",
+        "Profit"
+      ],
+      [
+        "Решения",
+        "Decisions"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Скачать отчёты WB и Ozon",
+          "Download the reports"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          7,
+          3
+        ],
+        "t": [
+          "Селлер видел выручку и выплату, а отчёты о реализации WB и Ozon скачивал, только когда доходили руки, — около 3000 продаж в месяц.",
+          "The seller saw revenue and payouts, but downloaded the WB and Ozon sales reports only when he got round to it — about 3,000 sales a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти удержания",
+          "Find the deductions"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          4
+        ],
+        "t": [
+          "Комиссии, логистика, обратная доставка, платное хранение и штрафы лежали в разных отчётах — их приходилось искать по кабинетам.",
+          "Commissions, logistics, return shipping, paid storage and fines sat in different reports and had to be hunted down across the accounts."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести в Excel",
+          "Combine in Excel"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          7,
+          8
+        ],
+        "t": [
+          "Свести всё по 120 артикулам в Excel было некогда: сведение начиналось раз в месяц и бросалось на полпути.",
+          "There was no time to pull it all together in Excel for 120 SKUs: he started once a month and gave up halfway."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заметить убыточный товар",
+          "Spot a loss-maker"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          30,
+          1
+        ],
+        "t": [
+          "Часть товаров месяцами продавалась в минус под видом хитов — каждый пятый артикул.",
+          "Some products sold at a loss for months while looking like hits — every fifth SKU."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить, что делать",
+          "Decide what to do"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          2,
+          2
+        ],
+        "t": [
+          "Что делать с таким товаром, селлер решал наугад: без цифр было непонятно, в чём причина.",
+          "The seller decided what to do with such a product at random: without figures the cause was unclear."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Забрать все отчёты",
+          "Pull all the reports"
+        ],
+        "w": [
+          "Агент сбора отчётов площадок",
+          "Marketplace report collection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Каждую неделю агент сбора отчётов площадок забирает отчёты о реализации и детализацию удержаний WB и Ozon.",
+          "Every week the marketplace report collection agent pulls the WB and Ozon sales reports and the detailed deductions."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать прибыль",
+          "Calculate profit per SKU"
+        ],
+        "w": [
+          "Агент юнит-экономики по товарам",
+          "Product unit economics agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент юнит-экономики по товарам раскладывает расходы по артикулам, добавляет себестоимость из МоегоСклада и считает чистую прибыль и маржу.",
+          "The product unit economics agent splits costs by SKU, adds the unit cost from MoySklad and calculates net profit and margin."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить себестоимость",
+          "Check unit costs"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Селлер раз в месяц сверяет себестоимость в МоёмСкладе с последними закупками — от неё зависит весь расчёт.",
+          "Once a month the seller checks the unit costs in MoySklad against recent purchases — the whole calculation depends on them."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прислать сводку",
+          "Send the summary"
+        ],
+        "w": [
+          "Агент сводки прибыли",
+          "Profit summary agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент сводки прибыли присылает в Telegram, какие товары в минус и из-за чего — логистика, возвраты, хранение, — и что с ними сделать.",
+          "The profit summary agent reports in Telegram which products are losing money and why — logistics, returns, storage — and what to do about them."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить судьбу товара",
+          "Decide each item’s fate"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Поднять цену, поменять упаковку, вывести товар или оставить его ради трафика — решает селлер. Убыточных товаров стало 10% вместо 20%.",
+          "Raise the price, change the packaging, drop the product or keep it for traffic — the seller decides. Loss-making products fell from 20% to 10%."
+        ]
+      }
+    ],
+    "end": [
+      "Отчёты и прибыль — агентам. Цены и ассортимент — селлеру.",
+      "Reports and profit — to the agents. Prices and range — to the seller."
+    ]
+  },
+  "s15-04": {
+    "ru": "dd3137a27a",
+    "unit": "hour",
+    "title": [
+      "Как в 2,5 раза реже перепечатывать футболки / из-за ошибок в заказе",
+      "How to reprint T-shirts 2.5x less often / because of order errors"
+    ],
+    "kc": [
+      "перепечатки",
+      "reprints"
+    ],
+    "stages": [
+      [
+        "Заказы",
+        "Orders"
+      ],
+      [
+        "Очередь печати",
+        "Print queue"
+      ],
+      [
+        "Печать",
+        "Printing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Переписать заказы",
+          "Copy out the orders"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          15
+        ],
+        "t": [
+          "Каждое утро владелец выписывал новые заказы из трёх кабинетов — WB, Ozon и Telegram — в тетрадь: около 900 заказов в месяц.",
+          "Every morning the owner copied new orders from three accounts — WB, Ozon and Telegram — into a notebook: about 900 orders a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти файл принта",
+          "Find the print file"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          15
+        ],
+        "t": [
+          "Файл принта искал в папке среди 70 макетов, а названия моделей на площадках были разные — отсюда не тот размер или цвет почти каждый день.",
+          "He searched a folder of 70 designs for each print file, and the model names differed between platforms — hence the wrong size or colour almost daily."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить заготовки",
+          "Check the blanks"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Остаток 30 видов заготовок не считал: нужный цвет кончался внезапно, и заказ опаздывал к отгрузке.",
+          "He did not track stock of the 30 kinds of blanks: the right colour ran out suddenly, and the order missed its shipping date."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Напечатать и упаковать",
+          "Print and pack"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "ns": 1,
+        "t": [
+          "Печатал, упаковывал и клеил этикетки владелец сам.",
+          "The owner printed, packed and labelled every order himself."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перепечатать с ошибкой",
+          "Reprint a faulty one"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          24,
+          5
+        ],
+        "loop": [
+          "ошибка — перепечатать",
+          "error — reprint"
+        ],
+        "t": [
+          "Каждый тридцатый заказ печатали заново — не тот принт, размер или цвет: лишняя заготовка, время и сдвиг отгрузки.",
+          "One order in thirty was printed again — wrong design, size or colour: an extra blank, extra time and a delayed shipment."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать заказы в очередь",
+          "Queue up the orders"
+        ],
+        "w": [
+          "Агент очереди заказов",
+          "Order queue agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент очереди заказов собирает новые заказы с WB, Ozon и из Telegram-магазина в одну очередь и сортирует по сроку отгрузки.",
+          "The order queue agent gathers new orders from WB, Ozon and the Telegram shop into one queue and sorts them by shipping date."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать файл принта",
+          "Match the print file"
+        ],
+        "w": [
+          "Агент файлов печати",
+          "Print file agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент файлов печати находит для каждого заказа файл принта на Яндекс Диске, размер и цвет заготовки и группирует печать по цвету.",
+          "The print file agent finds each order’s print file on Yandex Disk plus the blank’s size and colour, and groups printing by colour."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить заготовки",
+          "Check blank stock"
+        ],
+        "w": [
+          "Агент остатков заготовок",
+          "Blank stock agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент остатков заготовок сверяет остаток в Яндекс Таблицах и заранее предлагает дозаказать ходовые цвета и размеры.",
+          "At the same time the blank stock agent checks stock in Yandex Sheets and suggests reordering popular colours and sizes in advance."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Одобрить дозаказ",
+          "Approve the reorder"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Заказ заготовок утверждает владелец — до того, как нужный цвет кончится.",
+          "The owner approves the blank order — before the right colour runs out."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Показать превью макета",
+          "Show a mockup preview"
+        ],
+        "w": [
+          "Агент файлов печати",
+          "Print file agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Перед печатью агент файлов печати показывает превью макета на изделии — ошибку видно до того, как испорчена заготовка.",
+          "Before printing the print file agent shows a preview of the design on the garment, so an error shows up before a blank is ruined."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Напечатать и проверить",
+          "Print and check"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "ns": 1,
+        "t": [
+          "Печатает и проверяет качество по-прежнему владелец — теперь по превью, а не по памяти.",
+          "The owner still prints and checks quality — now against the preview, not from memory."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить с браком",
+          "Handle defects"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          24,
+          2
+        ],
+        "t": [
+          "Что делать с бракованными изделиями, решает владелец. Перепечатывать приходится 1,2% заказов вместо 3%.",
+          "The owner decides what to do with defective items. Only 1.2% of orders need reprinting instead of 3%."
+        ]
+      }
+    ],
+    "end": [
+      "Очередь и файлы — агентам. Печать и качество — владельцу.",
+      "Queue and files — to the agents. Printing and quality — to the owner."
+    ]
+  },
+  "s15-05": {
+    "ru": "931fd83489",
+    "unit": "hour",
+    "title": [
+      "Как поднять конверсию карточек в заказ / на 20%",
+      "How to raise listing-to-order conversion / by 20%"
+    ],
+    "kc": [
+      "конверсия в заказ",
+      "order conversion"
+    ],
+    "stages": [
+      [
+        "Отзывы, вопросы",
+        "Reviews, Q&A"
+      ],
+      [
+        "Ответы",
+        "Replies"
+      ],
+      [
+        "Карточка",
+        "Listing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать отзывы вечером",
+          "Sort reviews at night"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          12,
+          5
+        ],
+        "t": [
+          "Отзывы и вопросы на WB и Ozon селлер разбирал по вечерам — около 300 отзывов и 150 вопросов в месяц.",
+          "The seller went through reviews and questions on WB and Ozon in the evenings — about 300 reviews and 150 questions a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить шаблоном",
+          "Reply with a template"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.05,
+          10
+        ],
+        "t": [
+          "На отзывы отвечал шаблонами — почти одинаковыми и на похвалу, и на жалобу.",
+          "He answered reviews with templates — nearly the same for praise and for complaints."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить на вопрос",
+          "Answer a question"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          24,
+          12
+        ],
+        "t": [
+          "На вопросы вроде «подойдёт ли для окрашенных волос» отвечал через день — покупатель за это время уходил к конкуренту.",
+          "Questions like “is it suitable for coloured hair?” got an answer a day later — by then the buyer had gone to a competitor."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать негатив",
+          "Handle negative reviews"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          24,
+          4
+        ],
+        "t": [
+          "Отзывы о браке селлер разбирал сам, когда находил их среди остальных.",
+          "The seller dealt with reviews about defects himself, whenever he found them among the rest."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заметить повтор жалоб",
+          "Spot repeat complaints"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          720,
+          1
+        ],
+        "t": [
+          "Одинаковые жалобы на дозатор повторялись месяцами, но до карточки и поставщика не доходили.",
+          "The same complaints about the dispenser kept coming for months but never reached the listing or the supplier."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забирать каждые полчаса",
+          "Pull every half hour"
+        ],
+        "w": [
+          "Агент ответов на отзывы",
+          "Review reply agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          0
+        ],
+        "t": [
+          "Каждые полчаса агент ответов на отзывы забирает новые отзывы и вопросы с WB и Ozon и разбирает тон и тему.",
+          "Every half hour the review reply agent pulls new reviews and questions from WB and Ozon and sorts them by tone and topic."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Ответить на отзыв",
+          "Reply to a review"
+        ],
+        "w": [
+          "Агент ответов на отзывы",
+          "Review reply agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Он отвечает по составу и инструкции товара живым языком, без шаблонов.",
+          "It replies in plain, natural language based on the product’s ingredients and instructions, without templates."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Ответить за час",
+          "Answer within an hour"
+        ],
+        "w": [
+          "Агент ответов на вопросы",
+          "Question reply agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Агент ответов на вопросы отвечает покупателю в течение часа — по базе знаний о товаре: составу, инструкции, типу волос.",
+          "The question reply agent answers the buyer within an hour from the product knowledge base: ingredients, instructions, hair type."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Ответить на негатив",
+          "Answer negative reviews"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          2,
+          2
+        ],
+        "t": [
+          "Негатив с браком агент передаёт селлеру с черновиком ответа — тот отвечает сам и решает вопрос с поставщиком.",
+          "Negative reviews about defects go to the seller with a draft reply — he answers himself and takes it up with the supplier."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Собрать темы жалоб",
+          "Collect complaint themes"
+        ],
+        "w": [
+          "Агент тем жалоб",
+          "Complaint theme agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          168,
+          0
+        ],
+        "t": [
+          "Раз в неделю агент тем жалоб присылает в Telegram, на что жалуются чаще всего, — например, на дозатор — и предлагает правки в карточку.",
+          "Once a week the complaint theme agent reports in Telegram what buyers complain about most — the dispenser, say — and suggests listing edits."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить правки",
+          "Approve listing edits"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          24,
+          1
+        ],
+        "t": [
+          "Правки в карточку утверждает селлер. Конверсия из просмотра в заказ выросла с 3,5 до 4,2%.",
+          "The seller approves the listing edits. Conversion from view to order rose from 3.5% to 4.2%."
+        ]
+      }
+    ],
+    "end": [
+      "Отзывы и вопросы — агентам. Сложный негатив — селлеру.",
+      "Reviews and questions — to the agents. Negative reviews — to the seller."
+    ]
+  },
+  "s15-06": {
+    "ru": "f7c8e5a6d4",
+    "unit": "day",
+    "title": [
+      "Как выводить карточку новинки на WB / за 1 день вместо 3",
+      "How to launch a new product listing on WB / in 1 day instead of 3"
+    ],
+    "kc": [
+      "срок карточки",
+      "listing time"
+    ],
+    "stages": [
+      [
+        "Ключи",
+        "Keywords"
+      ],
+      [
+        "Карточка",
+        "Listing"
+      ],
+      [
+        "Позиции",
+        "Rankings"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать ключи вручную",
+          "Collect keywords by hand"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          24
+        ],
+        "t": [
+          "Ключи для каждой новинки селлер собирал вручную из подсказок поиска WB — 10–15 новинок в месяц, по паре часов на каждую.",
+          "For each new product the seller collected keywords by hand from WB search suggestions — 10–15 new products a month, a couple of hours each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать описание",
+          "Write the description"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          18
+        ],
+        "t": [
+          "Название и описание писал сам, подглядывая в карточки конкурентов.",
+          "He wrote the title and description himself, peeking at competitors’ listings."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заполнить характеристики",
+          "Fill in 40 attributes"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          12
+        ],
+        "t": [
+          "Сорок характеристик заполнял вручную, и ошибка в составе или размере выкидывала карточку из фильтров.",
+          "He filled in forty attributes by hand, and a mistake in fabric or size knocked the listing out of the filters."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объяснить инфографику",
+          "Brief the designer"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          6
+        ],
+        "loop": [
+          "правки — снова дизайнеру",
+          "edits — back to the designer"
+        ],
+        "t": [
+          "Дизайнеру инфографику объяснял в переписке, по нескольку правок на каждую, — новинка ждала ещё день.",
+          "He explained the infographics to the designer in a chat, with several rounds of edits each, and the new product waited another day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Загрузить карточку",
+          "Upload the listing"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          0.5,
+          6
+        ],
+        "t": [
+          "Карточку загружал сам; от образца до продажи проходило три дня, а позиции по ключам потом почти не смотрел.",
+          "He uploaded the listing himself; it took three days from sample to sale, and he hardly checked keyword rankings afterwards."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать ключи ниши",
+          "Collect niche keywords"
+        ],
+        "w": [
+          "Агент ключевых запросов",
+          "Keyword agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент ключевых запросов по фото и данным образца собирает запросы ниши в MPSTATS и смотрит карточки конкурентов из топа.",
+          "From the sample’s photos and details the keyword agent gathers niche queries in MPSTATS and studies the top competitors’ listings."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать текст карточки",
+          "Write the listing text"
+        ],
+        "w": [
+          "Агент текстов карточек",
+          "Listing text agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент текстов карточек пишет название, описание и характеристики под требования WB и сверяет их с размерной сеткой и составом.",
+          "The listing text agent writes the title, description and attributes to WB’s requirements and checks them against the size chart and fabric."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить ТЗ дизайнеру",
+          "Brief the designer"
+        ],
+        "w": [
+          "Агент текстов карточек",
+          "Listing text agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Он же готовит ТЗ на инфографику — дизайнеру больше не нужно объяснять в переписке.",
+          "It also drafts the infographics brief, so nothing has to be explained to the designer in a chat."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить текст и фото",
+          "Check text and photos"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.3,
+          6
+        ],
+        "t": [
+          "Селлер проверяет точность текста, выбирает фото и утверждает инфографику.",
+          "The seller checks the text for accuracy, chooses the photos and approves the infographics."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Загрузить карточку",
+          "Upload the listing"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Карточка уходит в продажу на следующий день после образца, а не через три.",
+          "The listing goes on sale the day after the sample arrives, not three days later."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить позиции",
+          "Check rankings"
+        ],
+        "w": [
+          "Агент проверки позиций",
+          "Position check agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          7,
+          0
+        ],
+        "t": [
+          "Через неделю агент проверки позиций смотрит, где карточка стоит по ключам, и предлагает правки.",
+          "A week later the position check agent looks at where the listing ranks for its keywords and suggests edits."
+        ]
+      }
+    ],
+    "end": [
+      "Ключи и тексты — агентам. Фото и инфографика — селлеру.",
+      "Keywords and texts — to the agents. Photos and infographics — to the seller."
+    ]
+  },
+  "s15-07": {
+    "ru": "0febb8cf0a",
+    "unit": "day",
+    "title": [
+      "Как поднять маржу с 18 до 22% / за счёт цен и акций",
+      "How to raise margin from 18% to 22% / through prices and promotions"
+    ],
+    "kc": [
+      "средняя маржа",
+      "average margin"
+    ],
+    "stages": [
+      [
+        "Цены рынка",
+        "Market prices"
+      ],
+      [
+        "Своя цена",
+        "Own price"
+      ],
+      [
+        "Акции",
+        "Promotions"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Глянуть цены конкурентов",
+          "Glance at rivals’ prices"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          7,
+          6
+        ],
+        "t": [
+          "Раз в неделю селлер смотрел цены пары конкурентов — все 80 артикулов проверить не успевал. О росте цен у них узнавал поздно.",
+          "Once a week the seller looked at a couple of competitors’ prices — he could not check all 80 SKUs, and learned late when they raised prices."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пересчитать цены на глаз",
+          "Reprice by eye"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          5
+        ],
+        "t": [
+          "Цены правил на глаз: минимальную цену с комиссией, логистикой и эквайрингом не считал.",
+          "He adjusted prices by eye, without working out a floor price that covered commission, logistics and acquiring."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обновить цены в кабинете",
+          "Update prices in Ozon"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          0.5,
+          3
+        ],
+        "t": [
+          "Новые цены вносил в кабинет Ozon вручную раз в неделю.",
+          "He entered the new prices in the Ozon account by hand once a week."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разбирать акции поздно",
+          "Review promos too late"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          4
+        ],
+        "t": [
+          "В акции Ozon — 10–15 в месяц — товары попадали автоматически, и разбирался с ними селлер уже после старта.",
+          "Products were enrolled in Ozon promotions — 10–15 a month — automatically, and the seller only looked at them after they started."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выйти из убыточной акции",
+          "Leave a losing promo"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          2,
+          2
+        ],
+        "t": [
+          "Из убыточных акций выходил, когда часть товаров уже продалась со скидкой ниже себестоимости. Средняя маржа — 18%.",
+          "He left losing promotions after some products had already sold below cost. The average margin was 18%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать цены конкурентов",
+          "Collect rivals’ prices"
+        ],
+        "w": [
+          "Агент цен конкурентов",
+          "Competitor price agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждый день агент цен конкурентов собирает цены конкурентов по каждому из 80 артикулов.",
+          "Every day the competitor price agent collects competitors’ prices for each of the 80 SKUs."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать нижнюю цену",
+          "Work out the floor price"
+        ],
+        "w": [
+          "Агент минимальной цены",
+          "Minimum price agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент минимальной цены считает нижнюю границу с комиссией, логистикой и эквайрингом по себестоимости из МоегоСклада и предлагает цену в пределах правил селлера.",
+          "The minimum price agent works out the floor price with commission, logistics and acquiring from MoySklad unit costs and proposes a price within the seller’s rules."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Утвердить новые цены",
+          "Approve new prices"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.3,
+          2
+        ],
+        "t": [
+          "Селлер задаёт правила и минимальную маржу и утверждает изменения — новые цены попадают в кабинет в тот же день.",
+          "The seller sets the rules and minimum margin and approves the changes — the new prices reach the account the same day."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить маржу в акции",
+          "Check promo margin"
+        ],
+        "w": [
+          "Агент проверки акций",
+          "Promotion check agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Перед каждой акцией агент проверки акций считает маржу по товарам и советует, где участвовать, а где выйти.",
+          "Before every promotion the promotion check agent calculates the margin per product and advises where to join and where to opt out."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Крупная акция?",
+          "A major promotion?"
+        ],
+        "n": [
+          "Решить об участии",
+          "Decide on taking part"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Участие в крупных акциях площадки селлер решает сам — с расчётом маржи от агента.",
+          "The seller decides on major platform promotions himself — with the agent’s margin calculation in hand."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подтвердить выход",
+          "Confirm opting out"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Выход из невыгодных акций селлер подтверждает заранее. Средняя маржа выросла с 18 до 22%.",
+          "The seller confirms opting out of unprofitable promotions in advance. The average margin rose from 18% to 22%."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёт цен и акций — агентам. Правила и маржа — селлеру.",
+      "Price and promo checks — to the agents. Rules and margin — to the seller."
+    ]
+  },
+  "s15-08": {
+    "ru": "e6e393162f",
+    "unit": "day",
+    "title": [
+      "Как снизить долю рекламных расходов / с 18 до 12%",
+      "How to cut the advertising cost ratio / from 18% to 12%"
+    ],
+    "kc": [
+      "ДРР",
+      "ad cost ratio"
+    ],
+    "stages": [
+      [
+        "Статистика",
+        "Statistics"
+      ],
+      [
+        "Ставки и фразы",
+        "Bids, keywords"
+      ],
+      [
+        "Бюджет",
+        "Budget"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Открыть статистику",
+          "Open the statistics"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          8
+        ],
+        "t": [
+          "Статистику 30 кампаний в поиске и каталоге селлер смотрел раз в несколько дней — по паре часов за раз, при рекламе на 250 тысяч в месяц.",
+          "The seller checked the statistics of 30 search and catalogue campaigns every few days — a couple of hours each time, on ₽250k of ads a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поменять ставки руками",
+          "Change bids by hand"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          10
+        ],
+        "t": [
+          "Ставки менял вручную раз в несколько дней, по ощущению от позиций.",
+          "He changed bids by hand every few days, going by how the positions felt."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Добавить минус-фразы",
+          "Add negative keywords"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          7,
+          3
+        ],
+        "t": [
+          "Минус-фразы добавлял редко: половина бюджета уходила на широкие запросы, по которым покупали товары конкурентов.",
+          "He rarely added negative keywords: half the budget went on broad queries where people bought competitors’ products."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Пополнить бюджет",
+          "Top up the budget"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          2
+        ],
+        "loop": [
+          "бюджет кончился — снова",
+          "budget ran out — again"
+        ],
+        "t": [
+          "Кампании по ходовым товарам выключались, когда кончался дневной бюджет, и селлер пополнял их, когда замечал.",
+          "Campaigns for bestsellers switched off when the daily budget ran out, and the seller topped them up whenever he noticed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о новых кампаниях",
+          "Decide on new campaigns"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          7,
+          2
+        ],
+        "t": [
+          "Новые кампании запускал по наитию — без разбора, что приносит заказы. ДРР — 18%.",
+          "He launched new campaigns on instinct, without knowing what brought in orders. The ad cost ratio was 18%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать статистику",
+          "Pull the statistics"
+        ],
+        "w": [
+          "Агент статистики кампаний",
+          "Campaign statistics agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Несколько раз в день агент статистики кампаний забирает данные WB по запросам и считает ДРР и цену заказа.",
+          "Several times a day the campaign statistics agent pulls WB query data and calculates the ad cost ratio and cost per order."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Предложить ставки",
+          "Propose bids"
+        ],
+        "w": [
+          "Агент ставок и бюджетов",
+          "Bid and budget agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент ставок и бюджетов предлагает ставки по позициям, а мелкие правки делает сам в пределах правил селлера.",
+          "The bid and budget agent proposes bids by position and makes small changes itself within the seller’s rules."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Добавить минус-фразы",
+          "Add negative keywords"
+        ],
+        "w": [
+          "Агент минус-фраз",
+          "Negative keyword agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент минус-фраз добавляет нерелевантные запросы в минус-фразы — бюджет больше не уходит на чужие товары.",
+          "At the same time the negative keyword agent adds irrelevant queries as negatives, so the budget no longer goes on others’ products."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Пополнить бюджет",
+          "Top up the budget"
+        ],
+        "w": [
+          "Агент ставок и бюджетов",
+          "Bid and budget agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент ставок и бюджетов пополняет бюджет ходовым кампаниям в пределах лимита — они больше не выключаются к вечеру.",
+          "The bid and budget agent tops up bestseller campaigns within the limit, so they no longer switch off by evening."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Выше лимита?",
+          "Over the limit?"
+        ],
+        "n": [
+          "Поднять лимит",
+          "Raise the limit"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Если ходовой кампании не хватает лимита, агент спрашивает селлера, поднимать ли его.",
+          "If a bestseller campaign needs more than the limit, the agent asks the seller whether to raise it."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Прислать разбор недели",
+          "Send the weekly review"
+        ],
+        "w": [
+          "Агент статистики кампаний",
+          "Campaign statistics agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          7,
+          0
+        ],
+        "t": [
+          "Раз в неделю агент статистики кампаний присылает в Telegram разбор: что приносит заказы, что выключить.",
+          "Once a week the campaign statistics agent sends a review in Telegram: what brings orders and what to switch off."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить новые кампании",
+          "Approve new campaigns"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Лимиты бюджета, целевую ДРР и запуск новых кампаний утверждает селлер. ДРР снизилась с 18 до 12%.",
+          "The seller approves budget limits, the target ratio and new campaign launches. The ad cost ratio fell from 18% to 12%."
+        ]
+      }
+    ],
+    "end": [
+      "Ставки и минус-фразы — агентам. Лимиты и запуски — селлеру.",
+      "Bids and negatives — to the agents. Limits and launches — to the seller."
+    ]
+  },
+  "s15-09": {
+    "ru": "2d507bb9a9",
+    "unit": "hour",
+    "title": [
+      "Как в 2 раза сократить штрафы Ozon / за опоздание с отгрузкой",
+      "How to cut Ozon fines / for late shipping 2x"
+    ],
+    "kc": [
+      "штрафы за опоздание",
+      "late-shipping fines"
+    ],
+    "stages": [
+      [
+        "Отправления",
+        "Shipments"
+      ],
+      [
+        "Сборка",
+        "Picking"
+      ],
+      [
+        "Отгрузка",
+        "Handover"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Зайти в кабинет утром",
+          "Check Ozon each morning"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          4,
+          8
+        ],
+        "t": [
+          "Новые отправления селлер смотрел утром в кабинете Ozon — 40–60 в день, а заказы после обеда видел, только когда возвращался в гараж.",
+          "The seller checked new shipments in the Ozon account in the morning — 40–60 a day — and saw afternoon orders only when he got back to the garage."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Распечатать этикетки",
+          "Print the labels"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          10
+        ],
+        "t": [
+          "Этикетки печатал по одной на каждое отправление.",
+          "He printed labels one at a time for every shipment."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать заказы",
+          "Pick the orders"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          1.5,
+          50
+        ],
+        "t": [
+          "Товар искал по полкам гаража по памяти — списка ячеек не было.",
+          "He searched the garage shelves for items from memory — there was no list of storage cells."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Следить за временем",
+          "Watch the clock"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          3
+        ],
+        "t": [
+          "За временем до отгрузки следил сам и, уехав за товаром, часть отправлений не успевал сдать: Ozon штрафовал на 8 тысяч рублей в месяц.",
+          "He kept track of shipping deadlines himself, and when he went out for stock some shipments missed the cut-off: Ozon fined him ₽8k a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить акт",
+          "Check the act"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          24,
+          4
+        ],
+        "t": [
+          "Акт приёма-передачи сверял не всегда, и неотсканированные отправления всплывали отменами — заказы пропадали, рейтинг падал.",
+          "He did not always check the handover act, and unscanned shipments turned up as cancellations — orders were lost and the rating fell."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Следить за отправлениями",
+          "Watch new shipments"
+        ],
+        "w": [
+          "Агент сборочных заданий",
+          "Picking task agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент сборочных заданий следит за новыми отправлениями в Ozon весь день, а не только утром.",
+          "The picking task agent watches for new Ozon shipments all day, not just in the morning."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать лист и этикетки",
+          "Prepare list and labels"
+        ],
+        "w": [
+          "Агент сборочных заданий",
+          "Picking task agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Он собирает лист сборки по ячейкам гаража и печатает этикетки пачкой на принтере этикеток.",
+          "It builds a picking list by garage storage cell and prints the labels in one batch on the label printer."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать и упаковать",
+          "Pick and pack"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Собирает и упаковывает заказы селлер — по листу с ячейками это быстрее, чем по памяти.",
+          "The seller picks and packs the orders — with a list of cells it is faster than going from memory."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Пиковый день?",
+          "A peak day?"
+        ],
+        "n": [
+          "Позвать помощника",
+          "Call in a helper"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "В пиковые дни селлер решает, звать ли помощника, — агент заранее видит, сколько отправлений набирается.",
+          "On peak days the seller decides whether to call in a helper — the agent sees early how many shipments are piling up."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Напомнить за 2 часа",
+          "Remind 2 hours ahead"
+        ],
+        "w": [
+          "Агент сроков отгрузки",
+          "Shipping deadline agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент сроков отгрузки за 2 часа до закрытия окна присылает в Telegram, сколько отправлений ещё не собрано.",
+          "Two hours before the window closes the shipping deadline agent reports in Telegram how many shipments are still unpicked."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сверить акт",
+          "Check the act"
+        ],
+        "w": [
+          "Агент сверки актов",
+          "Act reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "После отгрузки агент сверки актов проверяет акт приёма-передачи: все ли отправления приняты и что не отсканировали.",
+          "After handover the act reconciliation agent checks the act: whether every shipment was accepted and what was not scanned."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать спорный акт",
+          "Settle a disputed act"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          24,
+          1
+        ],
+        "t": [
+          "Спорные акты селлер разбирает сам. Штрафов за опоздание — 4 тысячи рублей в месяц вместо 8.",
+          "The seller deals with disputed acts himself. Late-shipping fines are down to ₽4k a month from ₽8k."
+        ]
+      }
+    ],
+    "end": [
+      "Листы, сроки и акты — агентам. Сборка и упаковка — селлеру.",
+      "Lists, deadlines, acts — to the agents. Picking and packing — to the seller."
+    ]
+  },
+  "s15-10": {
+    "ru": "cce09a6908",
+    "unit": "day",
+    "title": [
+      "Как тратить на учёт и налоги / 2 часа в месяц вместо 8",
+      "How to spend 2 hours a month / on bookkeeping and taxes instead of 8"
+    ],
+    "kc": [
+      "часы на учёт",
+      "bookkeeping hours"
+    ],
+    "stages": [
+      [
+        "Отчёты",
+        "Reports"
+      ],
+      [
+        "Доход и налог",
+        "Income and tax"
+      ],
+      [
+        "Уведомления",
+        "Notifications"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Свести отчёты в Excel",
+          "Combine reports in Excel"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          7,
+          4
+        ],
+        "t": [
+          "Раз в неделю селлер сводил отчёты о реализации WB и Ozon в Excel — около 1500 продаж в месяц.",
+          "Once a week the seller combined the WB and Ozon sales reports in Excel — about 1,500 sales a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать доход",
+          "Calculate income"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Доход путал с выплатой, из которой площадки уже вычли комиссию и логистику, — налог выходил неверным.",
+          "He confused income with the payout, from which the platforms had already taken commission and logistics, so the tax came out wrong."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с банком",
+          "Match with the bank"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          1
+        ],
+        "t": [
+          "Поступления на счёт сверял с отчётами урывками и не мог объяснить разницу.",
+          "He matched bank receipts against the reports in snatches and could not explain the difference."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вспомнить о сроке",
+          "Remember the deadline"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          0.5
+        ],
+        "t": [
+          "О сроке уведомления по авансу вспоминал в последний день.",
+          "He remembered the advance payment notification deadline on the last day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подать уведомление",
+          "File the notification"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Уведомление подавал в спешке, а ошибка грозила доплатой налога и пенями. На учёт уходило 8 часов в месяц.",
+          "He filed the notification in a rush, and a mistake meant extra tax and penalties. Bookkeeping took 8 hours a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать отчёты площадок",
+          "Pull marketplace reports"
+        ],
+        "w": [
+          "Агент отчётов площадок",
+          "Marketplace report agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждую неделю агент отчётов площадок забирает отчёты о реализации WB и Ozon.",
+          "Every week the marketplace report agent pulls the WB and Ozon sales reports."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить доход с банком",
+          "Match income to the bank"
+        ],
+        "w": [
+          "Агент расчёта дохода и налога",
+          "Income and tax calculation agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент расчёта дохода и налога считает доход по продажам за вычетом возвратов и сверяет его с поступлениями в банк-клиенте, объясняя разницу удержаниями площадок.",
+          "The income and tax calculation agent counts income from sales minus returns and matches it with receipts in online banking, explaining the gap by platform deductions."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить расчёт",
+          "Check the calculation"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Селлер проверяет расчёт — на это уходит около часа в месяц.",
+          "The seller checks the calculation — it takes about an hour a month."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Спорный вопрос?",
+          "A disputed question?"
+        ],
+        "n": [
+          "Спросить бухгалтера",
+          "Ask an accountant"
+        ],
+        "w": [
+          "Селлер + бухгалтер",
+          "Seller + accountant"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Спорные вопросы — например, как учесть компенсацию от площадки — селлер решает с бухгалтером.",
+          "Disputed questions — how to treat compensation from a platform, for example — the seller settles with an accountant."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить уведомление",
+          "Prepare the notification"
+        ],
+        "w": [
+          "Агент сроков и уведомлений",
+          "Deadline and notification agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "За неделю до срока агент сроков и уведомлений считает авансовый платёж по УСН и готовит уведомление в Контур.Эльбе, а по итогам года — черновик декларации.",
+          "A week before the deadline the deadline and notification agent works out the advance tax payment and prepares the notification in Kontur.Elba, and a draft return at year-end."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подписать и заплатить",
+          "Sign and pay"
+        ],
+        "w": [
+          "Селлер",
+          "Seller"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Селлер подписывает уведомление и сам платит налог. На учёт и налоги уходит 2 часа в месяц вместо 8.",
+          "The seller signs the notification and pays the tax himself. Bookkeeping and taxes take 2 hours a month instead of 8."
+        ]
+      }
+    ],
+    "end": [
+      "Учёт и расчёт налога — агентам. Подпись и оплата — селлеру.",
+      "Bookkeeping and tax — to the agents. Signing and paying — to the seller."
+    ]
+  }
+}

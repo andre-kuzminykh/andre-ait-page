@@ -33,39 +33,72 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
-<link rel="stylesheet" href="/cases/cases.css">
+<script>document.documentElement.className += " js top";</script>
+<link rel="stylesheet" href="/cases/scrolly/diagram.css">
+<link rel="stylesheet" href="/cases/scrolly/page.css">
+<link rel="preload" as="image" href="/assets/cases/img/sm15-07.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Andre AI Technologies","item":"https://andre.technology/"},{"@type":"ListItem","position":2,"name":"1,000 AI transformation cases","item":"https://andre.technology/cases/"},{"@type":"ListItem","position":3,"name":"How to take loss-making orders 2.5x less often"}]},{"@type":"Article","headline":"How to take loss-making orders 2.5x less often","description":"Every seventh order was actually loss-making, and it was discovered a quarter later. Now the agent calculates plan vs actual for each order, and loss-making ones are 2.5x fewer.","inLanguage":"en","url":"https://andre.technology/cases/sm15-07/","mainEntityOfPage":"https://andre.technology/cases/sm15-07/","image":"https://andre.technology/assets/cases/img/sm15-07.jpg","articleSection":"Made-to-order manufacturing","author":{"@type":"Person","name":"Andre Kuzminykh","url":"https://andre.technology/about/"},"publisher":{"@type":"Organization","name":"Andre AI Technologies","url":"https://andre.technology/","logo":{"@type":"ImageObject","url":"https://andre.technology/icon-512.png"}}}]}</script>
 </head>
 <body>
-<header class="hdr">
-  <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="42" height="42"></a>
-  <div class="hdr-r">
-    <form class="cform" id="cform" role="search" action="/cases/"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"></form>
-    <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button><div class="lang-m" id="lang-m" hidden><button type="button" class="on" aria-current="true">EN</button><a href="/cases/ru/sm15-07/" hreflang="ru" lang="ru">RU</a></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="44" height="44"></a>
+    <div class="hdr-r">
+      <div class="cs">
+      <form class="cform" id="cform" role="search" action="/cases/"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"></form>
+      <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Write</a></p>
+      <ul class="cres" id="cres" hidden></ul>
+      </div>
+      <div class="lang" id="lang">
+        <button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button>
+        <div class="lang-m" id="lang-m" hidden><a href="/cases/ru/sm15-07/" hreflang="ru" lang="ru">RU</a><button type="button" class="on" aria-current="true">EN</button></div>
+      </div>
+      <a class="btn cta" href="https://maturity.andre.technology/">AI Assessment<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+    </div>
   </div>
 </header>
-<main class="case">
-  <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Write</a></p>
-  <ul class="list" id="cres" hidden></ul>
-  <article id="case">
+<main class="sc">
+<div class="wrap">
+<section class="intro im" id="top" aria-labelledby="h1">
   <div class="cov" aria-hidden="true"><img src="/assets/cases/img/sm15-07.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div>
-  <h1>How to take loss-making orders 2.5x less often</h1>
-  <p class="co">Metalworking: 20 CNC machines, 60 staff, parts in batches to drawings · ≈80 orders a month</p>
-  <div class="kpi"><span class="kl">Share of orders with cost above price</span><div class="vv"><s>15%</s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em>6%</em></div></div>
-  <h2>How AI agents do it</h2>
-  <p class="out">For each order the agent collects metal consumption from 1C, machine time and changeovers from shift reports in Telegram, and defects from the QC log, calculates actual cost and compares it with the estimate. It shows which parts and machines have a gap and proposes adjusting time standards and the price of repeat orders.</p>
-  <ul class="ag">
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Order actuals collection agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Cost plan vs actual agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Standards adjustment agent</span></li>
-  </ul>
-  <p class="sys">Systems: 1C:Small Business, Telegram, Excel, KOMPAS-3D</p>
-  <h2>What stays with people</h2>
-  <p class="prob">The director decides on prices for regular customers; the technologist revises time standards and the process.</p>
-  <h2>How it was</h2>
-  <p class="qq">How do we know the real cost of a part if nobody counts downtime, changeovers and defects?</p>
-  <p class="prob">Price is calculated from standards, while actual machine hours, changeovers and defects stay in paper shift reports. The economist consolidates plan vs actual once a quarter for a few orders, and loss-making parts keep being accepted at the old price.</p>
-  <p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p>
+  <div class="in-c">
+    <p class="kicker rise" style="--d:0">Case</p>
+    <h1 class="h1 rise" id="h1" style="--d:1"><span class="l">How to take <span class="nw">loss-making</span> orders</span> <span class="l go">2.5x less often</span></h1>
+    <p class="lead rise" style="--d:2"><span class="s">Every seventh order was actually loss-making, and it was discovered a quarter later.</span> <span class="s">Now the agent calculates plan vs actual for each order, and loss-making ones are 2.5x fewer.</span></p>
+    <div class="kpis"><div class="kpi" style="--i:0"><s class="ko">15%</s><b class="kn">6%</b><span class="kc">loss-making orders</span></div><div class="kpi" style="--i:1"><s class="ko">223 h</s><b class="kn">144 h</b><span class="kc">people hours a month</span></div><div class="kpi" style="--i:2"><s class="ko">₽196,400</s><b class="kn">₽133,600</b><span class="kc">labour a month</span></div><div class="kpi" style="--i:3"><s class="ko" aria-hidden="true"></s><b class="kn">3 of 7</b><span class="kc">done by AI agents</span></div></div>
+    <div class="actions rise" style="--d:7">
+      <a class="btn" href="https://maturity.andre.technology/">Start AI transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+      <a class="link more" href="#story">Read the case<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v14M6.2 13 12 18.8 17.8 13"/></svg></a>
+    </div>
+  </div>
+</section>
+  <article class="txt" id="story">
+<section class="step" data-a="start"><p class="co">Metalworking: 20 CNC machines, 60 staff, parts in batches to drawings · ≈80 orders a month</p><p class="q">How do we know the real cost of a part if nobody counts downtime, changeovers and defects?</p><p>Price is calculated from standards, while actual machine hours, changeovers and defects stay in paper shift reports. The economist consolidates plan vs actual once a quarter for a few orders, and loss-making parts keep being accepted at the old price.</p></section>
+<section class="step" data-a="ops:0"><h2>How it was</h2><p>The technologist priced about 80 orders a month from time standards and KOMPAS-3D drawings — about an hour an order.</p></section>
+<section class="step" data-a="ops:1"><p>Operators recorded actual machine hours, changeovers and scrap in paper shift reports — 20 machines, two shifts.</p></section>
+<section class="step" data-a="ops:2"><p>Once a quarter the economist gathered reports and metal usage by hand for a few orders — there was no time for the rest.</p></section>
+<section class="step" data-a="ops:3"><p>He built plan vs actual in Excel and learned a quarter later that one order in seven had lost money.</p></section>
+<section class="step" data-a="ops:4"><p>The results were reviewed with the director, but loss-making parts were still taken at the old price.</p></section>
+<section class="step" data-a="overview"><p>In total — 223 h of people’s work and ₽196,400 of labour a month. Share of orders with cost above price: 15%.</p></section>
+<section class="step" data-a="switch"><h2>How it works now</h2><p>For each order the agent collects metal consumption from 1C, machine time and changeovers from shift reports in Telegram, and defects from the QC log, calculates actual cost and compares it with the estimate. It shows which parts and machines have a gap and proposes adjusting time standards and the price of repeat orders.</p><ul class="ag"><li>Order actuals collection agent</li><li>Cost plan vs actual agent</li><li>Standards adjustment agent</li></ul><p class="sys">Systems: 1C:Small Business, Telegram, Excel, KOMPAS-3D</p></section>
+<section class="step" data-a="tobe:0"><p>The technologist still does the planned costing.</p></section>
+<section class="step" data-a="tobe:1"><p>Operators send the shift report in Telegram — quicker than on paper.</p></section>
+<section class="step" data-a="tobe:2"><p>The order actuals collection agent takes metal usage from 1C:UNF, machine time and changeovers from the reports and scrap from the QC log.</p></section>
+<section class="step" data-a="tobe:3"><p>The cost plan vs actual agent works out the actual cost of every order and shows which parts and machines have a gap.</p></section>
+<section class="step" data-a="tobe:4"><p>The standards adjustment agent proposes new time standards and a price for repeat orders.</p></section>
+<section class="step" data-a="tobe:5"><p>The director decides prices for regular customers — loss-making orders are down from 15% to 6%.</p></section>
+<section class="step" data-a="tobe:6"><p>At the same time the technologist revises time standards and the process for problem parts.</p></section>
+<section class="step" data-a="human"><h2>What stays with people</h2><p>The director decides on prices for regular customers; the technologist revises time standards and the process.</p></section>
+<section class="step" data-a="totals"><h2>Result</h2><p>Share of orders with cost above price: 15% → 6%. People need 144 h a month instead of 223 h, labour costs ₽133,600 instead of ₽196,400. AI agents do 3 of 7 steps.</p><p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p></section>
+    <div class="tail"></div>
+  </article>
+  <aside class="pl" aria-label="Process diagram">
+    <div class="frame"><iframe id="reel" data-src="/cases/scrolly/reel.html" scrolling="no" title="Process diagram: before → after"></iframe></div>
+    <div class="panel"></div>
+  </aside>
+</div>
+<div class="rel">
   <section class="strip">
   <div class="strip-h"><h2>Similar cases</h2><span class="arr"><button type="button" data-d="-1" aria-label="Back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-d="1" aria-label="Next"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></span></div>
   <ul class="row" tabindex="0" aria-label="Similar cases">
@@ -95,9 +128,23 @@
     <li><a href="/cases/sm19-08/"><img src="/assets/cases/thumb/sm19-08.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to cut pawnshop loan delinquency by 40%</span></a></li>
   </ul>
   </section>
-  <div class="act"><a class="btn" href="https://maturity.andre.technology/"><span>Start with the free assessment</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="link" href="/?lang=en&amp;ask=sm15-07#cases"><span>Discuss this process</span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></a></div>
-  </article>
+</div>
+<section class="offer" id="offer" aria-labelledby="of-h">
+  <h2 class="of-h of-r" id="of-h" style="--d:0;--n:30"><span class="ln">Plan vs actual — <em class="go">to the agents</em></span><span class="ln">Prices — <em class="pv">to the director</em></span></h2>
+  <div class="of-cw of-r" style="--d:1"><div class="of-card">
+    <p class="of-t">Build an <span class="nw"><span class="pv">AI</span>-First</span> company</p><p class="of-s">Start with an <span class="pv">AI</span> assessment and <span class="pv">AI</span> strategy for your business.</p>
+    <a class="btn" href="https://maturity.andre.technology/">Start AI transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+  </div></div>
+  <p class="by of-r" style="--d:2">2026 &copy; Andre AI Technologies</p>
+</section>
 </main>
+<button class="up" id="up" type="button" aria-label="Top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19.5v-14M6.2 11 12 5.2 17.8 11"/></svg><span>Top</span></button>
+<div class="progress" aria-hidden="true"><i></i><b></b></div>
+<script id="data" type="application/json">{"poster":44.73,"steps":[[44.73,44.73],[0.9,3.152],[3.152,5.403],[5.403,7.655],[7.655,9.907],[9.907,12.658],[12.658,14.758],[14.758,18.508],[18.508,19.849],[19.849,21.19],[21.19,22.531],[22.531,23.872],[23.872,25.213],[25.213,25.703],[25.703,29.456],[29.456,36.418],[36.418,44.73]],"lead":1,"s0":0.0}</script>
+<script id="model" type="application/json">{"A":[{"alt":null,"auto":false,"carry":0,"chips":[["⏳","1 day"],["🧑‍💻","80 h"],["🪙","₽80,000"]],"days":0,"fuse":-1,"gone":false,"h":80,"loop":null,"ns":false,"par":false,"ru":"Price by the standards","stage":0,"usd":80000,"w":"Technologist","x":"human"},{"alt":null,"auto":false,"carry":1,"chips":[["⏳","1 day"],["🧑‍💻","73 h"],["🪙","₽43,800"]],"days":0,"fuse":-1,"gone":false,"h":73,"loop":null,"ns":false,"par":false,"ru":"Fill in the shift report","stage":1,"usd":43800,"w":"CNC operator","x":"human"},{"alt":null,"auto":true,"carry":2,"chips":[["⏳","20 days"],["🧑‍💻","40 h"],["🪙","₽36,000"]],"days":0,"fuse":-1,"gone":false,"h":40,"loop":null,"ns":false,"par":false,"ru":"Pull order actuals","stage":1,"usd":36000,"w":"Economist","x":"ai"},{"alt":null,"auto":true,"carry":3,"chips":[["⏳","10 days"],["🧑‍💻","24 h"],["🪙","₽21,600"]],"days":0,"fuse":-1,"gone":false,"h":24,"loop":null,"ns":false,"par":false,"ru":"Compare plan and actual","stage":2,"usd":21600,"w":"Economist","x":"ai"},{"alt":null,"auto":false,"carry":5,"chips":[["⏳","5 days"],["🧑‍💻","6 h"],["🪙","₽15,000"]],"days":0,"fuse":-1,"gone":false,"h":6,"loop":null,"ns":false,"par":false,"ru":"Review the quarter","stage":2,"usd":15000,"w":"Director","x":"human"}],"B":[{"alt":null,"auto":false,"chips":[["⚡","1 day"],["🤝","80 h"],["🪙","₽80,000"]],"dlt":{"days":0,"h":0,"usd":0},"from":[0],"hum":true,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Price by the standards","stage":0,"w":"Technologist","x":"human"},{"alt":null,"auto":false,"chips":[["⚡","48 min"],["🤝","44 h"],["🪙","₽26,400"]],"dlt":{"days":0,"h":29,"usd":17400},"from":[1],"hum":true,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Report in Telegram","stage":1,"w":"CNC operator","x":"human"},{"alt":null,"auto":true,"chips":[["⚡","48 min"],["🔍","1 h"],["🪙","₽900"]],"dlt":{"days":-0.3333333333333333,"h":39,"usd":35100},"from":[2],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Collect order actuals","stage":1,"w":"Order actuals collection agent","x":"ai"},{"alt":null,"auto":true,"chips":[["⚡","48 min"],["🔍","1 h"],["🪙","₽900"]],"dlt":{"days":-0.3333333333333333,"h":23,"usd":20700},"from":[3],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Compare with the costing","stage":2,"w":"Cost plan vs actual agent","x":"ai"},{"alt":null,"auto":true,"chips":[["⚡","4 h"],["🔍","1 h"],["🪙","₽900"]],"dlt":{"days":-0.3333333333333333,"h":-1,"usd":-900},"from":[],"hum":false,"isNew":true,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Propose adjustments","stage":2,"w":"Standards adjustment agent","x":"ai"},{"alt":null,"auto":false,"chips":[["⚡","2 days"],["🤝","5 h"],["🪙","₽12,500"]],"dlt":{"days":0,"h":1,"usd":2500},"from":[4],"hum":true,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Decide on the price","stage":2,"w":"Director","x":"human"},{"alt":null,"auto":false,"chips":[["⚡","3 days"],["🤝","12 h"],["🪙","₽12,000"]],"dlt":{"days":0,"h":-12,"usd":-12000},"from":[],"hum":true,"isNew":true,"loop":null,"merged":false,"ns":false,"par":true,"ru":"Revise the standards","stage":2,"w":"Technologist","x":"human"}],"SA":{"auto":2,"days":0,"h":223,"n":5,"usd":196400},"SB":{"auto":3,"days":1,"h":144,"n":7,"usd":133600},"added":"new step","caps":[["loss-making orders","loss-making orders"],["people hours a month","people hours a month"],["labour a month","labour a month"],["could go to AI","done by AI agents"]],"em":["⚡","🤝","🪙","🤖"],"goneD":{"days":0,"h":0,"usd":0},"kpi":["15%","6%"],"lang":"en","merged":"in 1","no":"no","of":" of ","par":"in parallel","rowsA":[[0],[1],[2],[3],[4]],"rowsB":[[0],[1],[2],[3],[4],[5,6]],"stages":["Costing","Actuals","Plan vs actual"],"unit":"day","yes":"yes","mets":[{"caps":["loss-making orders","loss-making orders"],"now":"6%","old":"15%"},{"caps":["people hours a month","people hours a month"],"now":"144 h","old":"223 h"},{"caps":["labour a month","labour a month"],"now":"₽133,600","old":"₽196,400"},{"caps":["could go to AI","done by AI agents"],"now":"3 of 7","old":""}],"states":[{"k":"hero","n":-1},{"k":"ops","n":0},{"k":"ops","n":1},{"k":"ops","n":2},{"k":"ops","n":3},{"k":"ops","n":4},{"k":"overview","n":-1},{"k":"switch","n":-1},{"k":"tobe","n":0},{"k":"tobe","n":1},{"k":"tobe","n":2},{"k":"tobe","n":3},{"k":"tobe","n":4},{"k":"tobe","n":5},{"k":"tobe","n":6},{"k":"human","n":-1},{"k":"totals","n":4}]}</script>
+<script id="case-js" type="application/json">"  var UNIT = \"day\";\n  var LANG0 = \"en\";\n  var KPI = [\"15%\", \"6%\"];\n  var RATE = 400;\n  var OPS = [\n    {\"stage\": 0, \"ru\": \"Price by the standards\", \"en\": \"Price by the standards\", \"x\": \"human\", \"r\": 1000, \"w\": [\"Technologist\", \"Technologist\"], \"a\": [1, 80]},\n    {\"stage\": 1, \"ru\": \"Fill in the shift report\", \"en\": \"Fill in the shift report\", \"x\": \"human\", \"r\": 600, \"w\": [\"CNC operator\", \"CNC operator\"], \"a\": [1, 73]},\n    {\"stage\": 1, \"ru\": \"Pull order actuals\", \"en\": \"Pull order actuals\", \"x\": \"ai\", \"r\": 900, \"w\": [\"Economist\", \"Economist\"], \"a\": [20, 40]},\n    {\"stage\": 2, \"ru\": \"Compare plan and actual\", \"en\": \"Compare plan and actual\", \"x\": \"ai\", \"r\": 900, \"w\": [\"Economist\", \"Economist\"], \"a\": [10, 24]},\n    {\"stage\": 2, \"ru\": \"Review the quarter\", \"en\": \"Review the quarter\", \"x\": \"human\", \"r\": 2500, \"w\": [\"Director\", \"Director\"], \"a\": [5, 6]}\n  ];\n  var TOBE = [\n    {\"stage\": 0, \"ru\": \"Price by the standards\", \"en\": \"Price by the standards\", \"x\": \"human\", \"r\": 1000, \"w\": \"Technologist\", \"from\": [0], \"b\": [1, 80]},\n    {\"stage\": 1, \"ru\": \"Report in Telegram\", \"en\": \"Report in Telegram\", \"x\": \"human\", \"r\": 600, \"w\": \"CNC operator\", \"from\": [1], \"b\": [0.1, 44]},\n    {\"stage\": 1, \"ru\": \"Collect order actuals\", \"en\": \"Collect order actuals\", \"x\": \"ai\", \"r\": 900, \"w\": \"Order actuals collection agent\", \"from\": [2], \"b\": [0.1, 1]},\n    {\"stage\": 2, \"ru\": \"Compare with the costing\", \"en\": \"Compare with the costing\", \"x\": \"ai\", \"r\": 900, \"w\": \"Cost plan vs actual agent\", \"from\": [3], \"b\": [0.1, 1]},\n    {\"stage\": 2, \"ru\": \"Propose adjustments\", \"en\": \"Propose adjustments\", \"x\": \"ai\", \"r\": 900, \"w\": \"Standards adjustment agent\", \"b\": [0.5, 1]},\n    {\"stage\": 2, \"ru\": \"Decide on the price\", \"en\": \"Decide on the price\", \"x\": \"human\", \"r\": 2500, \"w\": \"Director\", \"from\": [4], \"b\": [2, 5]},\n    {\"stage\": 2, \"ru\": \"Revise the standards\", \"en\": \"Revise the standards\", \"x\": \"human\", \"r\": 1000, \"w\": \"Technologist\", \"b\": [3, 12], \"par\": 1}\n  ];\n  var COPY = { ru: {\"kicker\": \"\", \"title\": \"How to take loss-making orders 2.5x less often\", \"stages\": [\"Costing\", \"Actuals\", \"Plan vs actual\"], \"caps\": [[\"loss-making orders\", \"loss-making orders\"], [\"people hours a month\", \"people hours a month\"], [\"labour a month\", \"labour a month\"], [\"could go to AI\", \"done by AI agents\"]], \"outro1\": \"Plan vs actual — to the agents.\", \"outro2\": \"Prices — to the director.\"}, en: {\"kicker\": \"\", \"title\": \"How to take loss-making orders 2.5x less often\", \"stages\": [\"Costing\", \"Actuals\", \"Plan vs actual\"], \"caps\": [[\"loss-making orders\", \"loss-making orders\"], [\"people hours a month\", \"people hours a month\"], [\"labour a month\", \"labour a month\"], [\"could go to AI\", \"done by AI agents\"]], \"outro1\": \"Plan vs actual — to the agents.\", \"outro2\": \"Prices — to the director.\"} };\n  var EM = {\"time\": [\"⏳\", \"⚡\"], \"hour\": [\"🧑‍💻\", \"🔍\", \"🤝\"], \"cash\": [\"🪙\", \"🪙\"]};\n  var VOICE = {\"intro\": \"How to take loss-making orders 2.5x less often\", \"asis\": \"Price by the standards. Fill in the shift report. Pull order actuals. Compare plan and actual. Review the quarter.\", \"tobe\": \"Price by the standards. Report in Telegram. Collect order actuals. Compare with the costing. Propose adjustments. Decide on the price. Revise the standards.\", \"human\": \"The director decides on prices for regular customers; the technologist revises time standards and the process.\", \"totals\": \"Share of orders with cost above price: 15% → 6%. People need 144 hours instead of 223.\", \"outro\": \"Plan vs actual — to the agents. Prices — to the director.\"};\n"</script>
+<script src="/cases/scrolly/diagram.js"></script>
+<script src="/cases/scrolly/page.js"></script>
 <script src="/cases/cases.js" defer></script>
 <script>
   /* язык страницы запоминается для главной, биографии и курса — общий ключ ait_lang (как у юридических страниц, FR-SITE96) */

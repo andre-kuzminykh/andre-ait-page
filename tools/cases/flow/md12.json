@@ -1,0 +1,2757 @@
+{
+  "md12-01": {
+    "ru": "7bbd405df2",
+    "unit": "day",
+    "title": [
+      "Как готовить план перевозки / за 1 рабочий день вместо 2",
+      "How to prepare a shipping plan / in 1 business day instead of 2"
+    ],
+    "kc": [
+      "срок плана",
+      "plan time"
+    ],
+    "stages": [
+      [
+        "Заявка",
+        "Request"
+      ],
+      [
+        "Маршрут",
+        "Route"
+      ],
+      [
+        "Документы и план",
+        "Docs and plan"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Завести заявку",
+          "Log the request"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.1,
+          290
+        ],
+        "t": [
+          "Заявки приходили в почту и Telegram — около 80 новых перевозок в день, и логист переносил их в 1С:TMS вручную.",
+          "Requests came by email and Telegram — about 80 new shipments a day, and the logistician copied them into 1C:TMS by hand."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Уточнить груз и окна",
+          "Clarify cargo and windows"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          880
+        ],
+        "loop": [
+          "чего-то нет — снова",
+          "something missing — ask again"
+        ],
+        "t": [
+          "Вес, объём, окна погрузки и требования к машине логист уточнял в переписке — по нескольку писем на заявку.",
+          "The logistician clarified weight, volume, loading windows and truck requirements by message — several emails per request."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сравнить маршруты",
+          "Compare routes"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.4,
+          590
+        ],
+        "t": [
+          "Маршруты и сроки сравнивал вручную в Яндекс Картах, держа в голове габариты, температуру и платные дороги.",
+          "Routes and timings were compared by hand in Yandex Maps, keeping dimensions, temperature and toll roads in mind."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заполнить документы",
+          "Fill in the documents"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          880
+        ],
+        "t": [
+          "Заявку, ТН и доверенность логист заполнял вручную — около получаса на перевозку.",
+          "The logistician filled in the order, waybill and power of attorney by hand — about half an hour per shipment."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать клиенту и складу",
+          "Message client, warehouse"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          590
+        ],
+        "t": [
+          "Клиенту и складу писал по каждому этапу отдельно, и план был готов только через 2 рабочих дня.",
+          "The client and the warehouse got separate messages for each stage, and the plan was ready only after 2 business days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать заявку",
+          "Parse the request"
+        ],
+        "w": [
+          "Агент заявки",
+          "Request agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          15
+        ],
+        "t": [
+          "Агент заявки разбирает письмо или сообщение в Telegram в карточку перевозки в 1С:TMS.",
+          "The request agent turns an email or Telegram message into a shipment card in 1C:TMS."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Запросить недостающее",
+          "Ask for missing data"
+        ],
+        "w": [
+          "Агент заявки",
+          "Request agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.3,
+          30
+        ],
+        "t": [
+          "Недостающее — вес, окна, требования к машине — тот же агент запрашивает у клиента сам.",
+          "The same agent asks the client for whatever is missing — weight, windows, truck requirements."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сравнить маршруты",
+          "Compare routes"
+        ],
+        "w": [
+          "Агент маршрутов",
+          "Route agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          15
+        ],
+        "t": [
+          "Агент маршрутов сравнивает варианты по сроку, цене и ограничениям: габариты, температура, платные дороги.",
+          "The route agent compares options by time, price and constraints: dimensions, temperature, toll roads."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить документы",
+          "Prepare the documents"
+        ],
+        "w": [
+          "Агент документов",
+          "Document agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          30
+        ],
+        "t": [
+          "Агент документов готовит заявку, ТН и доверенность — логисту остаётся проверить.",
+          "The document agent prepares the order, waybill and power of attorney — the logistician only checks them."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Составить план точек",
+          "Plan the checkpoints"
+        ],
+        "w": [
+          "Агент контроля перевозки",
+          "Shipment control agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          10
+        ],
+        "t": [
+          "Агент контроля перевозки составляет план контрольных точек и сообщений клиенту и складу.",
+          "The shipment control agent draws up the plan of checkpoints and messages to the client and the warehouse."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить и утвердить",
+          "Review and approve"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.4,
+          590
+        ],
+        "t": [
+          "Логист проверяет план, согласует условия и утверждает его — за 1 рабочий день вместо 2.",
+          "The logistician reviews the plan, agrees the terms and approves it — in 1 business day instead of 2."
+        ]
+      }
+    ],
+    "end": [
+      "Заявка и документы — агентам. Утверждение плана — логисту.",
+      "Request and documents — to the agents. Approving the plan — to the logistician."
+    ]
+  },
+  "md12-02": {
+    "ru": "aef82e3eeb",
+    "unit": "hour",
+    "title": [
+      "Как отвечать на запрос ставки / за 20 минут вместо 3 часов",
+      "How to answer a rate request / in 20 minutes instead of 3 hours"
+    ],
+    "kc": [
+      "время ответа",
+      "response time"
+    ],
+    "stages": [
+      [
+        "Запрос",
+        "Request"
+      ],
+      [
+        "Расчёт ставки",
+        "Rate calculation"
+      ],
+      [
+        "КП клиенту",
+        "Quote to client"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выяснить параметры груза",
+          "Get the cargo details"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.7,
+          550
+        ],
+        "t": [
+          "Запросы приходили с почты, сайта и ATI.SU — около 150 в день. Менеджер выяснял вес, объём и адреса.",
+          "Requests came from email, the website and ATI.SU — about 150 a day. The manager found out weight, volume and addresses."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посмотреть тарифы и ATI.SU",
+          "Check tariffs and ATI.SU"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.8,
+          825
+        ],
+        "t": [
+          "Ставки менеджер смотрел в таблицах тарифов и на ATI.SU, по нескольку направлений на запрос.",
+          "The manager looked up rates in the tariff tables and on ATI.SU, several routes per request."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обзвонить перевозчиков",
+          "Call carriers"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          825
+        ],
+        "loop": [
+          "не ответил — следующему",
+          "no answer — next one"
+        ],
+        "t": [
+          "Потом обзванивал знакомых перевозчиков: кто не брал трубку, набирал следующего.",
+          "Then the manager phoned familiar carriers: if one didn’t pick up, the next one was called."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посчитать наценку и КП",
+          "Add markup, write quote"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          550
+        ],
+        "t": [
+          "Наценку считал вручную и писал ответ — до 3 часов на запрос, а клиент часто уже отдал груз другому.",
+          "The markup was calculated by hand and the reply written — up to 3 hours per request, and the client had often given the cargo to someone else."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать запрос",
+          "Parse the request"
+        ],
+        "w": [
+          "Агент разбора запросов",
+          "Request parsing agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          15
+        ],
+        "t": [
+          "Агент разбора запросов разбирает запрос из почты и с сайта и сам уточняет у клиента недостающие параметры.",
+          "The request parsing agent parses a request from email or the website and asks the client for any missing details."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Рассчитать 2–3 варианта",
+          "Calculate 2–3 options"
+        ],
+        "w": [
+          "Агент расчёта ставки",
+          "Rate calculation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          20
+        ],
+        "t": [
+          "Агент расчёта ставки берёт ставки из тарифов, истории рейсов в 1С:TMS и ATI.SU и считает варианты по цене и сроку с наценкой по правилам.",
+          "The rate calculation agent takes rates from tariffs, trip history in 1C:TMS and ATI.SU and calculates options by price and time with the set markup."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Отправить КП в PDF",
+          "Send the PDF quote"
+        ],
+        "w": [
+          "Агент коммерческих предложений",
+          "Quote agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          10
+        ],
+        "t": [
+          "Агент коммерческих предложений готовит КП в PDF и отправляет клиенту — через 20 минут после запроса.",
+          "The quote agent prepares a PDF quote and sends it to the client — 20 minutes after the request."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить крупные сделки",
+          "Review large deals"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.15,
+          330
+        ],
+        "t": [
+          "Сделки выше порога агент отдаёт менеджеру на проверку, и тот торгуется с крупными и постоянными клиентами.",
+          "Deals above the threshold go to the manager for review, who negotiates with large and regular clients."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Ставка нестандартная?",
+          "A non-standard rate?"
+        ],
+        "n": [
+          "Утвердить ставку",
+          "Approve the rate"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Нестандартные ставки утверждает коммерческий директор — он же задаёт минимальную наценку для агента.",
+          "Non-standard rates are approved by the commercial director, who also sets the agent’s minimum markup."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёт и КП — агентам. Торг с крупными — менеджеру.",
+      "Rates and quotes — to the agents. Key-client haggling — to the manager."
+    ]
+  },
+  "md12-03": {
+    "ru": "ff8510332a",
+    "unit": "hour",
+    "title": [
+      "Как поднять среднюю маржу рейса / с 9% до 12%",
+      "How to raise the average trip margin / from 9% to 12%"
+    ],
+    "kc": [
+      "маржа рейса",
+      "trip margin"
+    ],
+    "stages": [
+      [
+        "Поиск машины",
+        "Truck search"
+      ],
+      [
+        "Ставка и выбор",
+        "Rate and choice"
+      ],
+      [
+        "Заявка",
+        "Carrier order"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Искать на ATI.SU",
+          "Search ATI.SU"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          670
+        ],
+        "t": [
+          "Логист искал машину на ATI.SU — около 100 машин в день, 2 000 рейсов в месяц.",
+          "The logistician searched for a truck on ATI.SU — about 100 trucks a day, 2,000 trips a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Обзвонить знакомых",
+          "Call familiar carriers"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          1670
+        ],
+        "loop": [
+          "занято — следующему",
+          "busy — call the next"
+        ],
+        "t": [
+          "Потом обзванивал 15–20 знакомых перевозчиков. Базу из 900 перевозчиков и машины на обратном пути никто не просматривал.",
+          "Then 15–20 familiar carriers were phoned. Nobody went through the base of 900 carriers or trucks on their way back."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Торговаться по ставке",
+          "Haggle over the rate"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          0.5,
+          500
+        ],
+        "t": [
+          "Когда горела погрузка, логист брал первую подходящую машину по любой ставке — и средняя маржа рейса держалась на 9%.",
+          "When loading was urgent, the logistician took the first suitable truck at any rate — and the average trip margin stayed at 9%."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оформить заявку",
+          "Issue the carrier order"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.3,
+          330
+        ],
+        "t": [
+          "Заявку-договор перевозчику логист оформлял вручную в 1С:TMS и отправлял через Контур.Диадок.",
+          "The logistician drew up the carrier contract-order by hand in 1C:TMS and sent it via Kontur.Diadoc."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Найти машины по базе",
+          "Search the carrier base"
+        ],
+        "w": [
+          "Агент поиска машин",
+          "Truck search agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.3,
+          20
+        ],
+        "t": [
+          "Агент поиска машин ищет по базе из 900 перевозчиков, среди их обратных рейсов и на ATI.SU и рассылает предложение в Telegram.",
+          "The truck search agent searches the base of 900 carriers, their return trips and ATI.SU, and sends the offer out in Telegram."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сравнить ставки",
+          "Compare rates"
+        ],
+        "w": [
+          "Агент сравнения ставок",
+          "Rate comparison agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.3,
+          10
+        ],
+        "t": [
+          "Агент сравнения ставок собирает ответы и показывает логисту 3 лучших варианта по ставке, рейтингу и истории рейсов с подсказкой встречной цены.",
+          "The rate comparison agent collects replies and shows the logistician the top 3 options by rate, rating and trip history, with a suggested counteroffer."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Торговаться и выбрать",
+          "Haggle and choose"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.3,
+          330
+        ],
+        "t": [
+          "Логист торгуется в коридоре ставок и выбирает перевозчика — из лучших предложений, а не из первого попавшегося.",
+          "The logistician haggles within the rate corridor and picks a carrier — from the best offers, not the first one available."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Ставка вне коридора?",
+          "Rate outside the corridor?"
+        ],
+        "n": [
+          "Решить по ставке",
+          "Decide on the rate"
+        ],
+        "w": [
+          "Руководитель отдела",
+          "Head of department"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Если ставка выходит за коридор, решает руководитель отдела — он же задаёт коридоры ставок по направлениям.",
+          "If the rate falls outside the corridor, the head of department decides — and also sets the rate corridors by route."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить заявку-договор",
+          "Prepare the contract"
+        ],
+        "w": [
+          "Агент заявок перевозчикам",
+          "Carrier order agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          10
+        ],
+        "t": [
+          "После выбора агент заявок перевозчикам готовит заявку-договор и отправляет через Контур.Диадок. Средняя маржа рейса — 12%.",
+          "Once chosen, the carrier order agent prepares the contract-order and sends it via Kontur.Diadoc. The average trip margin is now 12%."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск и сравнение — агентам. Торг и выбор — логисту.",
+      "Search and comparison — to the agents. Negotiation — to the logistician."
+    ]
+  },
+  "md12-04": {
+    "ru": "b01380eb2a",
+    "unit": "hour",
+    "title": [
+      "Как в 2,5 раза реже грузить машины / без проверки перевозчика",
+      "How to load trucks without carrier checks / 2.5x less often"
+    ],
+    "kc": [
+      "без проверки",
+      "unchecked trucks"
+    ],
+    "stages": [
+      [
+        "Перевозчик",
+        "Carrier"
+      ],
+      [
+        "Водитель, машина",
+        "Driver and truck"
+      ],
+      [
+        "Допуск",
+        "Clearance"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Проверить ИНН и ATI.SU",
+          "Check TIN and ATI.SU"
+        ],
+        "w": [
+          "Специалист СБ",
+          "Security specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.15,
+          290
+        ],
+        "t": [
+          "Специалист службы безопасности проверял перевозчика вручную по ФНС и ATI.SU — около 100 машин в день.",
+          "A security specialist checked the carrier by hand with the tax service and ATI.SU — about 100 trucks a day."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Проверить суды и долги",
+          "Check courts and debts"
+        ],
+        "w": [
+          "Специалист СБ",
+          "Security specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.15,
+          290
+        ],
+        "t": [
+          "Затем — суды и долги в ФССП и картотеке арбитражных дел, сайт за сайтом.",
+          "Then court cases and debts in the bailiffs’ database and the arbitration case files, site by site."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить документы водителя",
+          "Check driver documents"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.3,
+          590
+        ],
+        "t": [
+          "Паспорт и права водителя, СТС и номер машины логист сверял с заявкой по фото из мессенджера.",
+          "The logistician checked the driver’s passport and license, the vehicle registration and plate against the order from messenger photos."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Допустить к погрузке",
+          "Clear for loading"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          0.07,
+          150
+        ],
+        "t": [
+          "Проверка занимала 40 минут, и когда погрузка горела, машину отправляли без неё — так уходила каждая пятая машина.",
+          "A check took 40 minutes, and when loading was urgent the truck went without one — every fifth truck did."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Проверить перевозчика",
+          "Check the carrier"
+        ],
+        "w": [
+          "Агент проверки перевозчика",
+          "Carrier check agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.03,
+          5
+        ],
+        "t": [
+          "Сразу после назначения машины агент проверки перевозчика смотрит ИНН, дату регистрации, рейтинг и претензии на ATI.SU, суды и долги.",
+          "As soon as a truck is assigned, the carrier check agent looks at the TIN, registration date, ATI.SU rating and claims, court cases and debts."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить водителя и машину",
+          "Check driver and truck"
+        ],
+        "w": [
+          "Агент проверки водителя и машины",
+          "Driver and vehicle check agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.03,
+          5
+        ],
+        "t": [
+          "Агент проверки водителя и машины сверяет паспорт, права, СТС и номер с заявкой и ищет совпадения с базой подозрительных.",
+          "The driver and vehicle check agent matches passport, license, registration and plate to the order and looks for hits in the suspicious list."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выдать заключение",
+          "Issue the conclusion"
+        ],
+        "w": [
+          "Агент заключения по проверке",
+          "Check conclusion agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          3
+        ],
+        "t": [
+          "Через 5 минут агент заключения по проверке показывает логисту итог в 1С:TMS и Telegram.",
+          "Within 5 minutes the check conclusion agent shows the logistician the result in 1C:TMS and Telegram."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать спорный случай",
+          "Review a disputed case"
+        ],
+        "w": [
+          "Специалист СБ",
+          "Security specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.25,
+          110
+        ],
+        "t": [
+          "Спорные случаи агент передаёт службе безопасности: специалист разбирает их и звонит перевозчику.",
+          "The agent passes disputed cases to the security team: a specialist reviews them and calls the carrier."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Похоже на мошенника?",
+          "Looks like fraud?"
+        ],
+        "n": [
+          "Решить об отмене",
+          "Decide on cancelling"
+        ],
+        "w": [
+          "Руководитель",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Если перевозчик похож на мошенника, руководитель решает, отменять ли погрузку.",
+          "If the carrier looks like a fraudster, the manager decides whether to cancel the loading."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подтвердить машину",
+          "Confirm the truck"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.05,
+          110
+        ],
+        "t": [
+          "Логист подтверждает машину под погрузку. Без полной проверки уходит 8% машин вместо 20%.",
+          "The logistician confirms the truck for loading. Only 8% of trucks go without a full check, down from 20%."
+        ]
+      }
+    ],
+    "end": [
+      "Проверки — агентам. Спорные случаи — службе безопасности.",
+      "Checks — to the agents. Disputed cases — to the security team."
+    ]
+  },
+  "md12-05": {
+    "ru": "835d93a49a",
+    "unit": "day",
+    "title": [
+      "Как в 2,5 раза реже простаивать на СВХ / из-за ошибок в документах",
+      "How to cut customs warehouse delays / from document errors 2.5x"
+    ],
+    "kc": [
+      "простои на СВХ",
+      "customs delays"
+    ],
+    "stages": [
+      [
+        "Пакет документов",
+        "Document pack"
+      ],
+      [
+        "Сверка",
+        "Cross-check"
+      ],
+      [
+        "Правки и брокер",
+        "Fixes and broker"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать пакет из почты",
+          "Gather the pack from mail"
+        ],
+        "w": [
+          "Специалист ВЭД",
+          "Foreign trade specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          200
+        ],
+        "t": [
+          "Инвойс, упаковочный лист, CMR или коносамент и сертификаты приходили от отправителя письмами — около 400 партий в месяц.",
+          "The invoice, packing list, CMR or bill of lading and certificates came from the shipper by email — about 400 consignments a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить документы глазами",
+          "Cross-check by eye"
+        ],
+        "w": [
+          "Специалист ВЭД",
+          "Foreign trade specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          400
+        ],
+        "t": [
+          "Специалист ВЭД сверял между документами веса, количества и описания глазами — около часа на партию.",
+          "The foreign trade specialist cross-checked weights, quantities and descriptions between documents by eye — about an hour per consignment."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить коды ТН ВЭД",
+          "Check HS codes"
+        ],
+        "w": [
+          "Специалист ВЭД",
+          "Foreign trade specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.5,
+          200
+        ],
+        "t": [
+          "Коды ТН ВЭД и нужные разрешения проверял по памяти и сайту ФТС.",
+          "HS codes and required permits were checked from memory and against the customs service website."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Запросить исправления",
+          "Request corrections"
+        ],
+        "w": [
+          "Специалист ВЭД",
+          "Foreign trade specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          3,
+          100
+        ],
+        "loop": [
+          "исправили не так — снова",
+          "wrong fix — ask again"
+        ],
+        "t": [
+          "Правки отправителю писали по одному замечанию, и исправленные документы приходили не с первого раза.",
+          "Corrections went to the shipper one remark at a time, and fixed documents rarely came right the first time."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Передать брокеру",
+          "Hand over to the broker"
+        ],
+        "w": [
+          "Специалист ВЭД",
+          "Foreign trade specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.5,
+          70
+        ],
+        "t": [
+          "Пакет передавали брокеру, а расхождения в весе, количестве или коде всплывали уже на таможне.",
+          "The pack went to the broker, and discrepancies in weight, quantity or code surfaced only at customs."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разбирать простой на СВХ",
+          "Handle the customs hold"
+        ],
+        "w": [
+          "Специалист ВЭД",
+          "Foreign trade specialist"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          4,
+          180
+        ],
+        "t": [
+          "Каждая седьмая партия вставала на СВХ: капало хранение, клиент платил за простой контейнера.",
+          "One consignment in seven got stuck at the customs warehouse: storage fees ran and the client paid for container demurrage."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать пакет",
+          "Parse the pack"
+        ],
+        "w": [
+          "Агент разбора документов",
+          "Document parsing agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Агент разбора документов разбирает весь пакет из почты: инвойс, упаковочный лист, CMR или коносамент, сертификаты.",
+          "The document parsing agent parses the whole pack from email: invoice, packing list, CMR or bill of lading, certificates."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить пакет",
+          "Cross-check the pack"
+        ],
+        "w": [
+          "Агент сверки пакета",
+          "Package reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Агент сверки пакета сравнивает между документами веса, количества, стоимость и описания товара.",
+          "The package reconciliation agent compares weights, quantities, value and descriptions across the documents."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить коды и разрешения",
+          "Check codes and permits"
+        ],
+        "w": [
+          "Агент проверки кодов ТН ВЭД",
+          "HS code check agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Агент проверки кодов ТН ВЭД проверяет коды и нужные разрешения: декларации соответствия, маркировку.",
+          "The HS code check agent checks the codes and required permits: declarations of conformity, labeling."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить спорные коды",
+          "Decide disputed codes"
+        ],
+        "w": [
+          "Специалист ВЭД",
+          "Foreign trade specialist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Спорные коды и требования к разрешительным документам решает специалист ВЭД — только по партиям, которые отметил агент.",
+          "The foreign trade specialist decides disputed codes and permit requirements — only for consignments the agent has flagged."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Написать список правок",
+          "Send the list of fixes"
+        ],
+        "w": [
+          "Агент сверки пакета",
+          "Package reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          1.5,
+          5
+        ],
+        "t": [
+          "Агент сверки пакета ставит каждой партии статус — брокеру, исправить или стоп — и пишет отправителю один список правок.",
+          "The package reconciliation agent gives each consignment a status — to the broker, fix or stop — and sends the shipper one list of fixes."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Передать брокеру",
+          "Hand over to the broker"
+        ],
+        "w": [
+          "Агент разбора документов",
+          "Document parsing agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Чистый пакет агент разбора документов передаёт брокеру в Альта-Софт, декларацию подаёт таможенный представитель.",
+          "The document parsing agent hands a clean pack to the broker in Alta-Soft, and the customs representative files the declaration."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Разбирать простой на СВХ",
+          "Handle the customs hold"
+        ],
+        "w": [
+          "Специалист ВЭД",
+          "Foreign trade specialist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          4,
+          72
+        ],
+        "t": [
+          "Из-за документов на СВХ простаивает 6% партий вместо 15% — специалист ВЭД разбирает только их.",
+          "Only 6% of consignments are held at the customs warehouse over documents, down from 15% — the specialist handles just those."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка документов — агентам. Спорные коды — специалисту ВЭД.",
+      "Document checks — to the agents. Disputed codes — to the trade specialist."
+    ]
+  },
+  "md12-06": {
+    "ru": "d9b110ad5f",
+    "unit": "hour",
+    "title": [
+      "Как в 3 раза сократить звонки клиентов / «где груз»",
+      "How to cut “where is my cargo” / client calls by 3x"
+    ],
+    "kc": [
+      "звонки «где груз»",
+      "“where is it” calls"
+    ],
+    "stages": [
+      [
+        "Рейс в пути",
+        "Trip en route"
+      ],
+      [
+        "Прогноз",
+        "Forecast"
+      ],
+      [
+        "Статусы клиенту",
+        "Client updates"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Смотреть GPS в Wialon",
+          "Watch GPS in Wialon"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          390
+        ],
+        "t": [
+          "Логисты следили за рейсами в Wialon — около 130 машин в пути одновременно, своих и привлечённых.",
+          "Logisticians tracked trips in Wialon — about 130 trucks on the road at once, own and hired."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Обзвонить водителей",
+          "Phone the drivers"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          650
+        ],
+        "loop": [
+          "не взял трубку — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Водителей обзванивали по нескольку раз в день — кто не брал трубку, тому звонили снова.",
+          "Drivers were phoned several times a day — those who didn’t answer got called again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прикинуть время прибытия",
+          "Estimate arrival"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          200
+        ],
+        "t": [
+          "Время прибытия прикидывали в уме, и опоздание к окну выгрузки замечали, только когда машина не приезжала.",
+          "Arrival times were estimated in their heads, and a missed unloading window was noticed only when the truck didn’t show up."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отвечать «где груз»",
+          "Answer “where is it”"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          330
+        ],
+        "t": [
+          "Логисты отвечали на звонки и письма клиентов «где груз» — до 150 в день.",
+          "Logisticians answered client calls and emails asking “where is my cargo” — up to 150 a day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перенести приёмку",
+          "Rebook unloading"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          24,
+          125
+        ],
+        "t": [
+          "Об опоздании клиент узнавал последним, склад получателя переносил приёмку на завтра, и логист договаривался о новом окне.",
+          "The client learned about the delay last, the consignee’s warehouse moved receiving to the next day, and the logistician negotiated a new window."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Следить за рейсами",
+          "Track trips"
+        ],
+        "w": [
+          "Агент мониторинга рейсов",
+          "Trip monitoring agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент мониторинга рейсов следит за всеми рейсами по Wialon и отметкам водителей в Telegram — обзванивать водителей не нужно.",
+          "The trip monitoring agent tracks all trips via Wialon and drivers’ check-ins in Telegram — no need to phone the drivers."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Пересчитать прибытие",
+          "Recalculate arrival"
+        ],
+        "w": [
+          "Агент прогноза прибытия",
+          "Arrival forecast agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Агент прогноза прибытия пересчитывает время прибытия и заранее видит опоздание к окну выгрузки.",
+          "The arrival forecast agent recalculates the arrival time and spots a missed unloading window in advance."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Отправить статусы",
+          "Send status updates"
+        ],
+        "w": [
+          "Агент статусов клиенту",
+          "Client status agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          5
+        ],
+        "t": [
+          "Агент статусов клиенту сам отправляет статусы и новое время прибытия в почту и личный кабинет клиента.",
+          "The client status agent sends status updates and the new arrival time to the client’s email and portal."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Спасти рейс с риском",
+          "Rescue an at-risk trip"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          2,
+          150
+        ],
+        "t": [
+          "Логист получает только рейсы с риском и решает, как спасать: перенести окно, заменить машину или договориться с получателем.",
+          "The logistician gets only at-risk trips and decides how to save them: move the window, replace the truck or agree with the consignee."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на звонки",
+          "Answer the calls"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.1,
+          110
+        ],
+        "t": [
+          "Звонков «где груз» осталось 50 в день вместо 150 — логист отвечает на них по готовому прогнозу.",
+          "“Where is my cargo” calls are down to 50 a day from 150 — the logistician answers them from the ready forecast."
+        ]
+      }
+    ],
+    "end": [
+      "Мониторинг и статусы — агентам. Спасение рейса — логисту.",
+      "Tracking and updates — to the agents. Saving a trip — to the logistician."
+    ]
+  },
+  "md12-07": {
+    "ru": "4657d8396d",
+    "unit": "hour",
+    "title": [
+      "Как проверять документы перевозчика по рейсу / за 6 минут вместо 25",
+      "How to check a carrier’s trip documents / in 6 minutes instead of 25"
+    ],
+    "kc": [
+      "проверка пакета",
+      "package check"
+    ],
+    "stages": [
+      [
+        "Приём пакета",
+        "Package intake"
+      ],
+      [
+        "Сверка с заявкой",
+        "Order check"
+      ],
+      [
+        "Реестр оплат",
+        "Payment register"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать сканы и оригиналы",
+          "Sort scans and originals"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          0.08,
+          150
+        ],
+        "t": [
+          "Бухгалтеры вручную разбирали сканы и оригиналы от сотен перевозчиков — около 1 800 пакетов в месяц.",
+          "Accountants sorted scans and originals from hundreds of carriers by hand — about 1,800 packages a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить ставку и даты",
+          "Check rate and dates"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          0.17,
+          300
+        ],
+        "loop": [
+          "не сошлось — запросить снова",
+          "mismatch — request again"
+        ],
+        "t": [
+          "Ставку сверяли с заявкой в 1С:TMS, даты и отметки — в ТН, реквизиты — в УПД. Не сошлось — запрашивали документы заново.",
+          "The rate was checked against the order in 1C:TMS, dates and marks in the waybill, details in the invoice. On a mismatch, documents were requested again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать удержания",
+          "Calculate deductions"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          0.07,
+          120
+        ],
+        "t": [
+          "Удержания за опоздание считали вручную по договору — и часто о них забывали.",
+          "Late-delivery deductions were calculated by hand under the contract — and often forgotten."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Внести в реестр оплат",
+          "Add to the payment register"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          0.05,
+          90
+        ],
+        "t": [
+          "Реестр на оплату собирали вручную: на пакет уходило 25 минут, и перевозчики неделями ждали оплату.",
+          "The payment register was compiled by hand: a package took 25 minutes, and carriers waited weeks for payment."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить реестр",
+          "Approve the register"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 650,
+        "a": [
+          0.05,
+          90
+        ],
+        "t": [
+          "Бухгалтер утверждал реестр платежей, и только после этого рейс закрывался.",
+          "The accountant approved the payment register, and only then was the trip closed."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять и распознать",
+          "Receive and recognize"
+        ],
+        "w": [
+          "Агент приёма документов",
+          "Document intake agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.01,
+          3
+        ],
+        "t": [
+          "Агент приёма документов принимает пакеты из почты, Контур.Диадока и Telegram и распознаёт ТН, акт и счёт.",
+          "The document intake agent receives packages from email, Kontur.Diadoc and Telegram and recognizes the waybill, act and invoice."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с заявкой",
+          "Check against the order"
+        ],
+        "w": [
+          "Агент сверки с заявкой",
+          "Order reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.01,
+          3
+        ],
+        "t": [
+          "Агент сверки с заявкой сверяет ставку и условия заявки, отметки получателя, даты, подписи и реквизиты.",
+          "The order reconciliation agent checks the rate and order terms, consignee marks, dates, signatures and details."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать удержания",
+          "Calculate deductions"
+        ],
+        "w": [
+          "Агент сверки с заявкой",
+          "Order reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "Тот же агент считает удержания за опоздание по договору — они больше не теряются.",
+          "The same agent calculates late-delivery deductions under the contract — they no longer get lost."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать спорный пакет",
+          "Review a disputed package"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          0.05,
+          135
+        ],
+        "t": [
+          "Спорные пакеты агент отдаёт бухгалтеру с пометками — что не сошлось и где.",
+          "The agent passes disputed packages to the accountant with notes on what didn’t match and where."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Перевозчик спорит?",
+          "Carrier objects?"
+        ],
+        "n": [
+          "Договориться об удержании",
+          "Agree the deduction"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "t": [
+          "Если перевозчик не согласен с удержанием, логист договаривается с ним сам.",
+          "If the carrier disagrees with a deduction, the logistician settles it with them directly."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Поставить в реестр",
+          "Add to the register"
+        ],
+        "w": [
+          "Агент реестра оплат",
+          "Payment register agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "Чистые пакеты агент реестра оплат сразу ставит в реестр на оплату в 1С:Бухгалтерии.",
+          "The payment register agent puts clean packages straight into the payment register in 1C:Accounting."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить реестр",
+          "Approve the register"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          0.025,
+          45
+        ],
+        "t": [
+          "Бухгалтер утверждает реестр платежей. Проверка пакета занимает 6 минут вместо 25.",
+          "The accountant approves the payment register. Checking a package takes 6 minutes instead of 25."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка пакетов — агентам. Спорные пакеты — бухгалтеру.",
+      "Package checks — to the agents. Disputed packages — to the accountant."
+    ]
+  },
+  "md12-08": {
+    "ru": "47ac011fd8",
+    "unit": "day",
+    "title": [
+      "Как возмещать 55% убытков по испорченным грузам / вместо 40%",
+      "How to recover 55% of losses on damaged cargo / instead of 40%"
+    ],
+    "kc": [
+      "возмещено",
+      "recovered"
+    ],
+    "stages": [
+      [
+        "Доказательства",
+        "Evidence"
+      ],
+      [
+        "Расчёт ущерба",
+        "Loss calculation"
+      ],
+      [
+        "Претензии",
+        "Claims"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Завести случай",
+          "Open a case"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "О порче или недостаче менеджер узнавал из чатов и почты — около 40 случаев в месяц.",
+          "The manager learned about damage or shortages from chats and email — about 40 cases a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Собрать фото и акты",
+          "Collect photos and acts"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          5,
+          120
+        ],
+        "loop": [
+          "не хватает — запросить снова",
+          "missing — ask again"
+        ],
+        "t": [
+          "Фото, акты и ТН с отметками собирал по чатам и почте — документов не хватало, и их запрашивали снова.",
+          "Photos, acts and marked waybills were gathered from chats and email — documents were missing and had to be requested again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать ущерб",
+          "Calculate the loss"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "Ущерб считали вручную, а сроки претензии по договору и страховке никто не отслеживал — их пропускали.",
+          "The loss was calculated by hand, and nobody tracked the claim deadlines under the contract and the policy — they were missed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать претензию",
+          "Write the carrier claim"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          80
+        ],
+        "t": [
+          "Юрист писал претензию перевозчику по неполному пакету, и перевозчик спорил.",
+          "The lawyer wrote a claim to the carrier from an incomplete pack, and the carrier disputed it."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подать в страховую",
+          "File with the insurer"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          3,
+          60
+        ],
+        "t": [
+          "Заявление в страховую уходило без части документов, и страховая отказывала. Возмещали только 40% убытков.",
+          "The insurance claim went out without some documents, and the insurer refused. Only 40% of losses were recovered."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Договориться с клиентом",
+          "Agree with the client"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          2,
+          40
+        ],
+        "t": [
+          "Клиенту компания платила сама, и менеджер договаривался с ним о сумме и сроках компенсации.",
+          "The company paid the client itself, and the manager agreed the amount and timing of compensation."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать доказательства",
+          "Collect the evidence"
+        ],
+        "w": [
+          "Агент сбора доказательств",
+          "Evidence collection agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          1,
+          8
+        ],
+        "t": [
+          "Агент сбора доказательств открывает дело по каждому случаю и собирает фото, акт, ТН с отметками, трек из Wialon и условия договоров.",
+          "The evidence collection agent opens a case for each incident and gathers photos, the act, marked waybills, the Wialon track and contract terms."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать ущерб и сроки",
+          "Count loss and deadlines"
+        ],
+        "w": [
+          "Агент сбора доказательств",
+          "Evidence collection agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.2,
+          4
+        ],
+        "t": [
+          "Тот же агент считает ущерб и сроки претензии — сроки больше не пропускают.",
+          "The same agent calculates the loss and the claim deadlines — deadlines are no longer missed."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить претензию",
+          "Prepare the carrier claim"
+        ],
+        "w": [
+          "Агент претензий перевозчикам",
+          "Carrier claim agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.3,
+          5
+        ],
+        "t": [
+          "Агент претензий перевозчикам готовит претензию с полным пакетом и следит за ответом.",
+          "The carrier claim agent prepares the claim with a complete pack and tracks the reply."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "par": 1,
+        "n": [
+          "Подать в страховую",
+          "File with the insurer"
+        ],
+        "w": [
+          "Агент страховых заявлений",
+          "Insurance application agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.3,
+          4
+        ],
+        "t": [
+          "Одновременно агент страховых заявлений готовит заявление в страховую с полным пакетом и напоминает о сроках.",
+          "At the same time the insurance application agent prepares the insurance claim with a complete pack and reminds about deadlines."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить претензию",
+          "Review the claim"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Юрист проверяет претензию перед отправкой — по готовому пакету, без поиска документов.",
+          "The lawyer reviews the claim before it goes out — from the ready pack, without hunting for documents."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Перевозчик отказал?",
+          "Carrier refused?"
+        ],
+        "n": [
+          "Решить, судиться ли",
+          "Decide whether to sue"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Если перевозчик отказал, юрист решает, судиться ли с ним.",
+          "If the carrier refuses, the lawyer decides whether to take it to court."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Договориться с клиентом",
+          "Agree with the client"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          2,
+          40
+        ],
+        "t": [
+          "Менеджер договаривается с клиентом о компенсации и сроках. Возмещается 55% убытков вместо 40%.",
+          "The manager agrees compensation and timing with the client. 55% of losses are now recovered instead of 40%."
+        ]
+      }
+    ],
+    "end": [
+      "Доказательства и заявления — агентам. Решение о суде — юристу.",
+      "Evidence and filings — to the agents. Whether to sue — to the lawyer."
+    ]
+  },
+  "md12-09": {
+    "ru": "459a85a64f",
+    "unit": "day",
+    "title": [
+      "Как на 60% сократить простои, / не выставленные клиентам",
+      "How to cut unbilled demurrage / by 60%"
+    ],
+    "kc": [
+      "простои без счёта",
+      "unbilled demurrage"
+    ],
+    "stages": [
+      [
+        "Фиксация простоя",
+        "Demurrage log"
+      ],
+      [
+        "Доказательства",
+        "Evidence"
+      ],
+      [
+        "Счёт клиенту",
+        "Client invoice"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать время по рейсу",
+          "Gather trip times"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          3,
+          150
+        ],
+        "t": [
+          "Время прибытия и убытия логист искал в ТН и переписке — если не забывал. Простой был на каждом пятом из 1 500 рейсов.",
+          "The logistician looked for arrival and departure times in waybills and chats — when it wasn’t forgotten. Every fifth of 1,500 trips had demurrage."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать доказательства",
+          "Collect evidence"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          5,
+          150
+        ],
+        "loop": [
+          "отметки нет — запросить",
+          "no stamp — ask again"
+        ],
+        "t": [
+          "Отметки времени в ТН и переписку собирали вручную, и доказательств часто не хватало.",
+          "Time stamps in waybills and correspondence were gathered by hand, and evidence was often lacking."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить счёт клиенту",
+          "Invoice the client"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          2,
+          50
+        ],
+        "t": [
+          "Счёт клиенту выставляли, только если доказательства нашлись, — за месяц невыставленными оставались простои на 1,5 млн ₽.",
+          "The client was invoiced only if evidence was found — ₽1.5M of demurrage a month went unbilled."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить с перевозчиком",
+          "Reconcile with the carrier"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          3,
+          75
+        ],
+        "t": [
+          "Простои перевозчикам оплачивали, а сверяли с тем, что выставили клиенту, вручную и не всегда.",
+          "Carriers’ demurrage was paid, but checked against what was billed to the client only by hand and not always."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Зафиксировать простой",
+          "Record the demurrage"
+        ],
+        "w": [
+          "Агент фиксации простоев",
+          "Demurrage recording agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Агент фиксации простоев берёт время прибытия и убытия из Wialon и отметок водителя в Telegram и сверяет с окном и нормой по договору.",
+          "The demurrage recording agent takes arrival and departure times from Wialon and driver check-ins in Telegram and compares them with the window and contract norm."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать доказательства",
+          "Collect evidence"
+        ],
+        "w": [
+          "Агент доказательств простоя",
+          "Demurrage evidence agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          5
+        ],
+        "t": [
+          "Агент доказательств простоя сразу собирает трек, отметки в ТН и переписку.",
+          "The demurrage evidence agent immediately gathers the track, waybill stamps and correspondence."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить счёт",
+          "Prepare the invoice"
+        ],
+        "w": [
+          "Агент счетов за простой",
+          "Demurrage invoice agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.2,
+          5
+        ],
+        "t": [
+          "Агент счетов за простой готовит счёт или претензию клиенту за сверхнормативный простой.",
+          "The demurrage invoice agent prepares an invoice or claim to the client for demurrage over the norm."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить по ключевому клиенту",
+          "Decide on a key client"
+        ],
+        "w": [
+          "Менеджер",
+          "Account manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Менеджер решает, выставлять ли простой ключевому клиенту или уступить.",
+          "The manager decides whether to bill demurrage to a key client or give way."
+        ]
+      },
+      {
+        "s": 2,
+        "par": 1,
+        "n": [
+          "Проверить спорные расчёты",
+          "Check disputed calculations"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          0.5,
+          25
+        ],
+        "t": [
+          "Одновременно бухгалтер проверяет спорные расчёты в 1С:Бухгалтерии.",
+          "Meanwhile the accountant checks disputed calculations in 1C:Accounting."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сверить с перевозчиком",
+          "Reconcile with the carrier"
+        ],
+        "w": [
+          "Агент счетов за простой",
+          "Demurrage invoice agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.2,
+          5
+        ],
+        "t": [
+          "Агент счетов за простой сверяет счёт клиенту с тем, что выставил перевозчик. Невыставленных простоев — 600 тыс. ₽ вместо 1,5 млн.",
+          "The demurrage invoice agent checks the client invoice against the carrier’s bill. Unbilled demurrage is down to ₽600k from ₽1.5M."
+        ]
+      }
+    ],
+    "end": [
+      "Фиксация и счета — агентам. Уступки клиенту — менеджеру.",
+      "Records and invoices — to the agents. Concessions — to the manager."
+    ]
+  },
+  "md12-10": {
+    "ru": "9e945086bf",
+    "unit": "day",
+    "title": [
+      "Как в 2 раза реже отказывать клиентам / из-за нехватки машин",
+      "How to turn clients away / for lack of trucks 2x less often"
+    ],
+    "kc": [
+      "отказы клиентам",
+      "declined orders"
+    ],
+    "stages": [
+      [
+        "Прогноз",
+        "Forecast"
+      ],
+      [
+        "Машины",
+        "Trucks"
+      ],
+      [
+        "Бронь и отгрузка",
+        "Booking, loading"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Прикинуть по опыту",
+          "Guess from experience"
+        ],
+        "w": [
+          "Руководитель логистики",
+          "Head of logistics"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Прогноза не было — только опыт руководителя: 2 000 рейсов в месяц по 35 направлениям, пики в конце месяца.",
+          "There was no forecast — only the head’s experience: 2,000 trips a month on 35 routes, with peaks at month-end."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить свой парк",
+          "Check the own fleet"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          44
+        ],
+        "t": [
+          "Свободные машины своего парка и постоянных перевозчиков логисты сверяли в Яндекс Таблицах в день погрузки.",
+          "Logisticians checked free trucks in the own fleet and with regular carriers in Yandex Sheets on the day of loading."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать машину под заявку",
+          "Find a truck per order"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          1,
+          1000
+        ],
+        "loop": [
+          "не нашли — снова",
+          "none found — again"
+        ],
+        "t": [
+          "Машины искали под каждую заявку в день погрузки. Перед праздниками заявок было вдвое больше, и ставки на ATI.SU росли.",
+          "Trucks were searched for each order on the day of loading. Before holidays there were twice as many orders, and ATI.SU rates rose."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отказать или везти в минус",
+          "Decline or run at a loss"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Каждую двенадцатую заявку приходилось отклонять или везти в убыток, и менеджер объяснялся с клиентом.",
+          "One order in twelve had to be declined or run at a loss, and the manager had to explain it to the client."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Спрогнозировать неделю",
+          "Forecast the week"
+        ],
+        "w": [
+          "Агент прогноза заявок",
+          "Order forecast agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Каждую пятницу агент прогноза заявок прогнозирует неделю по направлениям и дням — по истории в 1С:TMS, планам отгрузок клиентов и календарю.",
+          "Every Friday the order forecast agent forecasts the week by route and day — from history in 1C:TMS, client shipping plans and the calendar."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сравнить с парком",
+          "Compare with the fleet"
+        ],
+        "w": [
+          "Агент баланса машин",
+          "Truck balance agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент баланса машин сравнивает прогноз с возможностями своего парка и постоянных перевозчиков и предупреждает о дефицитных направлениях.",
+          "The truck balance agent compares the forecast with the capacity of the own fleet and regular carriers and warns about short routes."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить план и бюджет",
+          "Approve plan and budget"
+        ],
+        "w": [
+          "Руководитель логистики",
+          "Head of logistics"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          0.5,
+          8
+        ],
+        "t": [
+          "Руководитель логистики утверждает план и бюджет брони.",
+          "The head of logistics approves the plan and the booking budget."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Забронировать машины",
+          "Book trucks in advance"
+        ],
+        "w": [
+          "Агент брони перевозчиков",
+          "Carrier booking agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Агент брони перевозчиков заранее бронирует машины по согласованным ставкам — до пика, а не в день погрузки.",
+          "The carrier booking agent books trucks in advance at agreed rates — before the peak, not on loading day."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Найти машину вне брони",
+          "Find trucks beyond bookings"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1,
+          600
+        ],
+        "t": [
+          "Под заявки сверх брони логист по-прежнему ищет машину сам, но таких заявок меньше.",
+          "For orders beyond the bookings the logistician still finds a truck, but there are fewer of them."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Перенести отгрузку",
+          "Move the shipment"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Менеджеры заранее договариваются с ключевыми клиентами о переносе отгрузок. Отказов из-за нехватки машин — 4% вместо 8%.",
+          "Managers agree in advance with key clients on moving shipments. Orders declined for lack of trucks are down to 4% from 8%."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и бронь — агентам. План и бюджет — руководителю.",
+      "Forecast and booking — to the agents. Plan and budget — to the logistics head."
+    ]
+  }
+}
