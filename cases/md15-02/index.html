@@ -33,40 +33,73 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
-<link rel="stylesheet" href="/cases/cases.css">
+<script>document.documentElement.className += " js top";</script>
+<link rel="stylesheet" href="/cases/scrolly/diagram.css">
+<link rel="stylesheet" href="/cases/scrolly/page.css">
+<link rel="preload" as="image" href="/assets/cases/img/md15-02.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Andre AI Technologies","item":"https://andre.technology/"},{"@type":"ListItem","position":2,"name":"1,000 AI transformation cases","item":"https://andre.technology/cases/"},{"@type":"ListItem","position":3,"name":"How to triage a security alert in 15 minutes instead of an hour"}]},{"@type":"Article","headline":"How to triage a security alert in 15 minutes instead of an hour","description":"First triage of one alert took an analyst an hour, and the queue grew. Now agents collect the context, and a decision is ready in 15 minutes.","inLanguage":"en","url":"https://andre.technology/cases/md15-02/","mainEntityOfPage":"https://andre.technology/cases/md15-02/","image":"https://andre.technology/assets/cases/img/md15-02.jpg","articleSection":"IT integrator, hosting and ISP","author":{"@type":"Person","name":"Andre Kuzminykh","url":"https://andre.technology/about/"},"publisher":{"@type":"Organization","name":"Andre AI Technologies","url":"https://andre.technology/","logo":{"@type":"ImageObject","url":"https://andre.technology/icon-512.png"}}}]}</script>
 </head>
 <body>
-<header class="hdr">
-  <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="42" height="42"></a>
-  <div class="hdr-r">
-    <form class="cform" id="cform" role="search" action="/cases/"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"></form>
-    <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button><div class="lang-m" id="lang-m" hidden><button type="button" class="on" aria-current="true">EN</button><a href="/cases/ru/md15-02/" hreflang="ru" lang="ru">RU</a></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="44" height="44"></a>
+    <div class="hdr-r">
+      <div class="cs">
+      <form class="cform" id="cform" role="search" action="/cases/"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"></form>
+      <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Write</a></p>
+      <ul class="cres" id="cres" hidden></ul>
+      </div>
+      <div class="lang" id="lang">
+        <button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button>
+        <div class="lang-m" id="lang-m" hidden><a href="/cases/ru/md15-02/" hreflang="ru" lang="ru">RU</a><button type="button" class="on" aria-current="true">EN</button></div>
+      </div>
+      <a class="btn cta" href="https://maturity.andre.technology/">AI Assessment<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+    </div>
   </div>
 </header>
-<main class="case">
-  <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Write</a></p>
-  <ul class="list" id="cres" hidden></ul>
-  <article id="case">
+<main class="sc">
+<div class="wrap">
+<section class="intro im" id="top" aria-labelledby="h1">
   <div class="cov" aria-hidden="true"><img src="/assets/cases/img/md15-02.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div>
-  <h1>How to triage a security alert in 15 minutes instead of an hour</h1>
-  <p class="co">Information security company, monitoring center for 40 clients · ≈1,200 alerts a day across 40 clients</p>
-  <div class="kpi"><span class="kl">Time of first alert triage</span><div class="vv"><s>60 min</s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em>15 min</em></div></div>
-  <h2>How AI agents do it</h2>
-  <p class="out">Agents link events from the SIEM, EDR and firewalls, collect evidence, check the host for vulnerabilities and address reputation and propose actions. A specialist confirms the incident and approves risky changes, while permitted steps — host isolation, blocking an address — are carried out per the runbook.</p>
-  <ul class="ag">
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Event analysis agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Vulnerability check agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Investigation agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Runbook response agent</span></li>
-  </ul>
-  <p class="sys">Systems: MaxPatrol SIEM, KUMA, Kaspersky EDR, Telegram, Yandex Tracker</p>
-  <h2>What stays with people</h2>
-  <p class="prob">The specialist confirms the threat, chooses protective measures and leads complex investigations. Critical changes are made under their control.</p>
-  <h2>How it was</h2>
-  <p class="qq">How can we keep up with the flow of security system alerts and not miss a real attack?</p>
-  <p class="prob">A first-line analyst opens events in the SIEM by hand, looks for related logins and processes, and checks the host for vulnerabilities and the reputation of addresses. First triage takes an hour, the queue builds up, and a real attack may wait until morning.</p>
-  <p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p>
+  <div class="in-c">
+    <p class="kicker rise" style="--d:0">Case</p>
+    <h1 class="h1 rise" id="h1" style="--d:1"><span class="l">How to triage a security alert</span> <span class="l go">in 15 minutes instead of an hour</span></h1>
+    <p class="lead rise" style="--d:2"><span class="s">First triage of one alert took an analyst an hour, and the queue grew.</span> <span class="s">Now agents collect the context, and a decision is ready in 15 minutes.</span></p>
+    <div class="kpis"><div class="kpi" style="--i:0"><s class="ko">60 min</s><b class="kn">15 min</b><span class="kc">first triage</span></div><div class="kpi" style="--i:1"><s class="ko">6000 h</s><b class="kn">908 h</b><span class="kc">people hours a month</span></div><div class="kpi" style="--i:2"><s class="ko">₽5,520,000</s><b class="kn">₽1,177,600</b><span class="kc">labour a month</span></div><div class="kpi" style="--i:3"><s class="ko" aria-hidden="true"></s><b class="kn">5 of 6</b><span class="kc">done by AI agents</span></div></div>
+    <div class="actions rise" style="--d:7">
+      <a class="btn" href="https://maturity.andre.technology/">Start AI transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+      <a class="link more" href="#story">Read the case<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v14M6.2 13 12 18.8 17.8 13"/></svg></a>
+    </div>
+  </div>
+</section>
+  <article class="txt" id="story">
+<section class="step" data-a="start"><p class="co">Information security company, monitoring center for 40 clients · ≈1,200 alerts a day across 40 clients</p><p class="q">How can we keep up with the flow of security system alerts and not miss a real attack?</p><p>A first-line analyst opens events in the SIEM by hand, looks for related logins and processes, and checks the host for vulnerabilities and the reputation of addresses. First triage takes an hour, the queue builds up, and a real attack may wait until morning.</p></section>
+<section class="step" data-a="ops:0"><h2>How it was</h2><p>The tier-1 analyst opened every alert in the SIEM by hand — about 1,200 a day across 40 clients.</p></section>
+<section class="step" data-a="ops:1"><p>They searched the logs for related logons and processes — several minutes per alert.</p></section>
+<section class="step" data-a="ops:2"><p>Then they separately checked which vulnerabilities the host had and how important it was to the client.</p></section>
+<section class="step" data-a="ops:3"><p>They checked the reputation of external addresses in open sources, tab after tab.</p></section>
+<section class="step" data-a="ops:4"><p>A verdict on whether it was an attack or a false positive came an hour later. The queue grew, and a real attack could wait until morning.</p></section>
+<section class="step" data-a="ops:5"><p>Even steps the runbook allowed — isolating a host, blocking an address — the specialist did by hand from a task in Yandex Tracker.</p></section>
+<section class="step" data-a="overview"><p>In total — 6000 h of people’s work and ₽5,520,000 of labour a month. Time of first alert triage: 60 min.</p></section>
+<section class="step" data-a="switch"><h2>How it works now</h2><p>Agents link events from the SIEM, EDR and firewalls, collect evidence, check the host for vulnerabilities and address reputation and propose actions. A specialist confirms the incident and approves risky changes, while permitted steps — host isolation, blocking an address — are carried out per the runbook.</p><ul class="ag"><li>Event analysis agent</li><li>Vulnerability check agent</li><li>Investigation agent</li><li>Runbook response agent</li></ul><p class="sys">Systems: MaxPatrol SIEM, KUMA, Kaspersky EDR, Telegram, Yandex Tracker</p></section>
+<section class="step" data-a="tobe:0"><p>The event analysis agent picks up the alert from MaxPatrol SIEM or KUMA as soon as it appears.</p></section>
+<section class="step" data-a="tobe:1"><p>It also links the alert to Kaspersky EDR and firewall events: logons, processes, connections.</p></section>
+<section class="step" data-a="tobe:2"><p>The vulnerability check agent matches the host against known vulnerabilities in seconds.</p></section>
+<section class="step" data-a="tobe:3"><p>The investigation agent checks address reputation, gathers evidence into a case card and proposes actions.</p></section>
+<section class="step" data-a="tobe:4"><p>The specialist reads the ready case card and confirms the threat or closes a false positive — first triage takes 15 minutes.</p></section>
+<section class="step" data-a="tobe:5"><p>The agent makes no risky changes on its own: the specialist chooses protective measures and also leads complex investigations.</p></section>
+<section class="step" data-a="tobe:6"><p>Allowed steps — isolating a host, blocking an address — the runbook response agent carries out per runbook and reports to the duty team in Telegram.</p></section>
+<section class="step" data-a="human"><h2>What stays with people</h2><p>The specialist confirms the threat, chooses protective measures and leads complex investigations. Critical changes are made under their control.</p></section>
+<section class="step" data-a="totals"><h2>Result</h2><p>Time of first alert triage: 60 min → 15 min. People need 908 h a month instead of 6000 h, labour costs ₽1,177,600 instead of ₽5,520,000. AI agents do 5 of 6 steps.</p><p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p></section>
+    <div class="tail"></div>
+  </article>
+  <aside class="pl" aria-label="Process diagram">
+    <div class="frame"><iframe id="reel" data-src="/cases/scrolly/reel.html" scrolling="no" title="Process diagram: before → after"></iframe></div>
+    <div class="panel"></div>
+  </aside>
+</div>
+<div class="rel">
   <section class="strip">
   <div class="strip-h"><h2>Similar cases</h2><span class="arr"><button type="button" data-d="-1" aria-label="Back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-d="1" aria-label="Next"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></span></div>
   <ul class="row" tabindex="0" aria-label="Similar cases">
@@ -96,9 +129,23 @@
     <li><a href="/cases/md20-03/"><img src="/assets/cases/thumb/md20-03.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to start disease treatment in 2 days instead of 6</span></a></li>
   </ul>
   </section>
-  <div class="act"><a class="btn" href="https://maturity.andre.technology/"><span>Start with the free assessment</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="link" href="/?lang=en&amp;ask=md15-02#cases"><span>Discuss this process</span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></a></div>
-  </article>
+</div>
+<section class="offer" id="offer" aria-labelledby="of-h">
+  <h2 class="of-h of-r" id="of-h" style="--d:0;--n:40"><span class="ln">Triage and runbook steps — <em class="go">to the agents</em></span><span class="ln">Threat confirmation — <em class="pv">to the specialist</em></span></h2>
+  <div class="of-cw of-r" style="--d:1"><div class="of-card">
+    <p class="of-t">Build an <span class="nw"><span class="pv">AI</span>-First</span> company</p><p class="of-s">Start with an <span class="pv">AI</span> assessment and <span class="pv">AI</span> strategy for your business.</p>
+    <a class="btn" href="https://maturity.andre.technology/">Start AI transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+  </div></div>
+  <p class="by of-r" style="--d:2">2026 &copy; Andre AI Technologies</p>
+</section>
 </main>
+<button class="up" id="up" type="button" aria-label="Top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19.5v-14M6.2 11 12 5.2 17.8 11"/></svg><span>Top</span></button>
+<div class="progress" aria-hidden="true"><i></i><b></b></div>
+<script id="data" type="application/json">{"poster":49.716,"steps":[[49.716,49.716],[0.9,3.463],[3.463,6.026],[6.026,8.59],[8.59,11.153],[11.153,13.716],[13.716,16.779],[16.779,18.879],[18.879,22.629],[22.629,23.822],[23.822,25.016],[25.016,26.209],[26.209,27.402],[27.402,27.839],[27.839,29.032],[29.032,32.647],[32.647,41.404],[41.404,49.716]],"lead":1,"s0":0.0}</script>
+<script id="model" type="application/json">{"A":[{"alt":null,"auto":true,"carry":0,"chips":[["⏳","6 min"],["🧑‍💻","1200 h"],["🪙","₽1,080,000"]],"days":0,"fuse":-1,"gone":false,"h":1200,"loop":null,"ns":false,"par":false,"ru":"Open events in the SIEM","stage":0,"usd":1080000,"w":"Tier-1 analyst","x":"ai"},{"alt":null,"auto":true,"carry":1,"chips":[["⏳","18 min"],["🧑‍💻","1800 h"],["🪙","₽1,620,000"]],"days":0,"fuse":-1,"gone":false,"h":1800,"loop":null,"ns":false,"par":false,"ru":"Find related logons","stage":0,"usd":1620000,"w":"Tier-1 analyst","x":"ai"},{"alt":null,"auto":true,"carry":2,"chips":[["⏳","12 min"],["🧑‍💻","1200 h"],["🪙","₽1,080,000"]],"days":0,"fuse":-1,"gone":false,"h":1200,"loop":null,"ns":false,"par":false,"ru":"Check host vulnerabilities","stage":1,"usd":1080000,"w":"Tier-1 analyst","x":"ai"},{"alt":null,"auto":true,"carry":3,"chips":[["⏳","9 min"],["🧑‍💻","600 h"],["🪙","₽540,000"]],"days":0,"fuse":-1,"gone":false,"h":600,"loop":null,"ns":false,"par":false,"ru":"Check the addresses","stage":1,"usd":540000,"w":"Tier-1 analyst","x":"ai"},{"alt":null,"auto":false,"carry":4,"chips":[["⏳","15 min"],["🧑‍💻","900 h"],["🪙","₽810,000"]],"days":0,"fuse":-1,"gone":false,"h":900,"loop":null,"ns":false,"par":false,"ru":"Assess the threat","stage":2,"usd":810000,"w":"Tier-1 analyst","x":"human"},{"alt":null,"auto":true,"carry":6,"chips":[["⏳","30 min"],["🧑‍💻","300 h"],["🪙","₽390,000"]],"days":0,"fuse":-1,"gone":false,"h":300,"loop":null,"ns":false,"par":false,"ru":"Isolate the host by hand","stage":2,"usd":390000,"w":"Security specialist","x":"ai"}],"B":[{"alt":null,"auto":true,"chips":[["⚡","1 min"],["🔍","2 h"],["🪙","₽1,800"]],"dlt":{"days":-0.2,"h":1198,"usd":1078200},"from":[0],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Gather the events","stage":0,"w":"Event analysis agent","x":"ai"},{"alt":null,"auto":true,"chips":[["⚡","2 min"],["🔍","2 h"],["🪙","₽1,800"]],"dlt":{"days":-0.2,"h":1798,"usd":1618200},"from":[1],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Link EDR and firewall data","stage":0,"w":"Event analysis agent","x":"ai"},{"alt":null,"auto":true,"chips":[["⚡","1 min"],["🔍","1 h"],["🪙","₽900"]],"dlt":{"days":-0.2,"h":1199,"usd":1079100},"from":[2],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Check host vulnerabilities","stage":1,"w":"Vulnerability check agent","x":"ai"},{"alt":null,"auto":true,"chips":[["⚡","2 min"],["🔍","2 h"],["🪙","₽1,800"]],"dlt":{"days":-0.2,"h":598,"usd":538200},"from":[3],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Collect evidence","stage":1,"w":"Investigation agent","x":"ai"},{"alt":null,"auto":false,"chips":[["⚡","7 min"],["🤝","900 h"],["🪙","₽1,170,000"]],"dlt":{"days":0,"h":0,"usd":-360000},"from":[4],"hum":true,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Confirm the incident","stage":2,"w":"Security specialist","x":"human"},{"alt":"A risky change?","auto":false,"chips":null,"dlt":{"days":0,"h":0,"usd":0},"from":[],"hum":true,"isNew":true,"loop":null,"merged":false,"ns":true,"par":false,"ru":"Approve protection","stage":2,"w":"Security specialist","x":"human"},{"alt":null,"auto":true,"chips":[["⚡","1 min"],["🔍","1 h"],["🪙","₽1,300"]],"dlt":{"days":-0.2,"h":299,"usd":388700},"from":[5],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Isolate per runbook","stage":2,"w":"Runbook response agent","x":"ai"}],"SA":{"auto":5,"days":0,"h":6000,"n":6,"usd":5520000},"SB":{"auto":5,"days":1,"h":908,"n":6,"usd":1177600},"added":"new step","caps":[["first triage","first triage"],["people hours a month","people hours a month"],["labour a month","labour a month"],["could go to AI","done by AI agents"]],"em":["⚡","🤝","🪙","🤖"],"goneD":{"days":0,"h":0,"usd":0},"kpi":["60 min","15 min"],"lang":"en","merged":"in 1","no":"no","of":" of ","par":"in parallel","rowsA":[[0],[1],[2],[3],[4],[5]],"rowsB":[[0],[1],[2],[3],[4,5],[6]],"stages":["Events","Host context","Assess and respond"],"unit":"hour","yes":"yes","mets":[{"caps":["first triage","first triage"],"now":"15 min","old":"60 min"},{"caps":["people hours a month","people hours a month"],"now":"908 h","old":"6000 h"},{"caps":["labour a month","labour a month"],"now":"₽1,177,600","old":"₽5,520,000"},{"caps":["could go to AI","done by AI agents"],"now":"5 of 6","old":""}],"states":[{"k":"hero","n":-1},{"k":"ops","n":0},{"k":"ops","n":1},{"k":"ops","n":2},{"k":"ops","n":3},{"k":"ops","n":4},{"k":"ops","n":5},{"k":"overview","n":-1},{"k":"switch","n":-1},{"k":"tobe","n":0},{"k":"tobe","n":1},{"k":"tobe","n":2},{"k":"tobe","n":3},{"k":"tobe","n":4},{"k":"tobe","n":5},{"k":"tobe","n":6},{"k":"human","n":-1},{"k":"totals","n":4}]}</script>
+<script id="case-js" type="application/json">"  var UNIT = \"hour\";\n  var LANG0 = \"en\";\n  var KPI = [\"60 min\", \"15 min\"];\n  var RATE = 400;\n  var OPS = [\n    {\"stage\": 0, \"ru\": \"Open events in the SIEM\", \"en\": \"Open events in the SIEM\", \"x\": \"ai\", \"r\": 900, \"w\": [\"Tier-1 analyst\", \"Tier-1 analyst\"], \"a\": [0.1, 1200]},\n    {\"stage\": 0, \"ru\": \"Find related logons\", \"en\": \"Find related logons\", \"x\": \"ai\", \"r\": 900, \"w\": [\"Tier-1 analyst\", \"Tier-1 analyst\"], \"a\": [0.3, 1800]},\n    {\"stage\": 1, \"ru\": \"Check host vulnerabilities\", \"en\": \"Check host vulnerabilities\", \"x\": \"ai\", \"r\": 900, \"w\": [\"Tier-1 analyst\", \"Tier-1 analyst\"], \"a\": [0.2, 1200]},\n    {\"stage\": 1, \"ru\": \"Check the addresses\", \"en\": \"Check the addresses\", \"x\": \"ai\", \"r\": 900, \"w\": [\"Tier-1 analyst\", \"Tier-1 analyst\"], \"a\": [0.15, 600]},\n    {\"stage\": 2, \"ru\": \"Assess the threat\", \"en\": \"Assess the threat\", \"x\": \"human\", \"r\": 900, \"w\": [\"Tier-1 analyst\", \"Tier-1 analyst\"], \"a\": [0.25, 900]},\n    {\"stage\": 2, \"ru\": \"Isolate the host by hand\", \"en\": \"Isolate the host by hand\", \"x\": \"ai\", \"r\": 1300, \"w\": [\"Security specialist\", \"Security specialist\"], \"a\": [0.5, 300]}\n  ];\n  var TOBE = [\n    {\"stage\": 0, \"ru\": \"Gather the events\", \"en\": \"Gather the events\", \"x\": \"ai\", \"r\": 900, \"w\": \"Event analysis agent\", \"from\": [0], \"b\": [0.02, 2]},\n    {\"stage\": 0, \"ru\": \"Link EDR and firewall data\", \"en\": \"Link EDR and firewall data\", \"x\": \"ai\", \"r\": 900, \"w\": \"Event analysis agent\", \"from\": [1], \"b\": [0.03, 2]},\n    {\"stage\": 1, \"ru\": \"Check host vulnerabilities\", \"en\": \"Check host vulnerabilities\", \"x\": \"ai\", \"r\": 900, \"w\": \"Vulnerability check agent\", \"from\": [2], \"b\": [0.02, 1]},\n    {\"stage\": 1, \"ru\": \"Collect evidence\", \"en\": \"Collect evidence\", \"x\": \"ai\", \"r\": 900, \"w\": \"Investigation agent\", \"from\": [3], \"b\": [0.03, 2]},\n    {\"stage\": 2, \"ru\": \"Confirm the incident\", \"en\": \"Confirm the incident\", \"x\": \"human\", \"r\": 1300, \"w\": \"Security specialist\", \"from\": [4], \"b\": [0.12, 900]},\n    {\"stage\": 2, \"ru\": \"Approve protection\", \"en\": \"Approve protection\", \"x\": \"human\", \"r\": 1300, \"w\": \"Security specialist\", \"alt\": \"A risky change?\"},\n    {\"stage\": 2, \"ru\": \"Isolate per runbook\", \"en\": \"Isolate per runbook\", \"x\": \"ai\", \"r\": 1300, \"w\": \"Runbook response agent\", \"from\": [5], \"b\": [0.02, 1]}\n  ];\n  var COPY = { ru: {\"kicker\": \"\", \"title\": \"How to triage a security alert in 15 minutes instead of an hour\", \"stages\": [\"Events\", \"Host context\", \"Assess and respond\"], \"caps\": [[\"first triage\", \"first triage\"], [\"people hours a month\", \"people hours a month\"], [\"labour a month\", \"labour a month\"], [\"could go to AI\", \"done by AI agents\"]], \"outro1\": \"Triage and runbook steps — to the agents.\", \"outro2\": \"Threat confirmation — to the specialist.\"}, en: {\"kicker\": \"\", \"title\": \"How to triage a security alert in 15 minutes instead of an hour\", \"stages\": [\"Events\", \"Host context\", \"Assess and respond\"], \"caps\": [[\"first triage\", \"first triage\"], [\"people hours a month\", \"people hours a month\"], [\"labour a month\", \"labour a month\"], [\"could go to AI\", \"done by AI agents\"]], \"outro1\": \"Triage and runbook steps — to the agents.\", \"outro2\": \"Threat confirmation — to the specialist.\"} };\n  var EM = {\"time\": [\"⏳\", \"⚡\"], \"hour\": [\"🧑‍💻\", \"🔍\", \"🤝\"], \"cash\": [\"🪙\", \"🪙\"]};\n  var VOICE = {\"intro\": \"How to triage a security alert in 15 minutes instead of an hour\", \"asis\": \"Open events in the SIEM. Find related logons. Check host vulnerabilities. Check the addresses. Assess the threat. Isolate the host by hand.\", \"tobe\": \"Gather the events. Link EDR and firewall data. Check host vulnerabilities. Collect evidence. Confirm the incident. Approve protection. Isolate per runbook.\", \"human\": \"The specialist confirms the threat, chooses protective measures and leads complex investigations. Critical changes are made under their control.\", \"totals\": \"Time of first alert triage: 60 min → 15 min. People need 908 hours instead of 6000.\", \"outro\": \"Triage and runbook steps — to the agents. Threat confirmation — to the specialist.\"};\n"</script>
+<script src="/cases/scrolly/diagram.js"></script>
+<script src="/cases/scrolly/page.js"></script>
 <script src="/cases/cases.js" defer></script>
 <script>
   /* язык страницы запоминается для главной, биографии и курса — общий ключ ait_lang (как у юридических страниц, FR-SITE96) */

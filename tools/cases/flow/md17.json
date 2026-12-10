@@ -1,0 +1,3008 @@
+{
+  "md17-01": {
+    "ru": "a50895d692",
+    "unit": "day",
+    "title": [
+      "Как сократить ожидание проверки домашки / с 3 дней до 1",
+      "How to cut the wait for homework review / from 3 days to 1"
+    ],
+    "kc": [
+      "срок проверки",
+      "review time"
+    ],
+    "stages": [
+      [
+        "Очередь",
+        "Queue"
+      ],
+      [
+        "Проверка",
+        "Review"
+      ],
+      [
+        "Зачёт и ответ",
+        "Pass and reply"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Раздать работы вручную",
+          "Hand out work manually"
+        ],
+        "w": [
+          "Старший наставник",
+          "Senior mentor"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1.5,
+          80
+        ],
+        "t": [
+          "Работы копились в общей очереди платформы. Старший наставник раздавал их вручную раз в день, и в пик сдачи работа ждала по полтора дня.",
+          "Submissions piled up in the platform’s shared queue. A senior mentor handed them out by hand once a day, and at peak times a submission waited a day and a half."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить работу с нуля",
+          "Review from scratch"
+        ],
+        "w": [
+          "Наставник",
+          "Mentor"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          5800
+        ],
+        "t": [
+          "Наставник проверял каждую работу с нуля: забирал код из GitLab, запускал, сверял макет в Figma. Около 25 минут на работу, 14 000 работ в месяц.",
+          "The mentor reviewed every submission from scratch: pulled the code from GitLab, ran it, compared the layout in Figma. About 25 minutes each, 14,000 submissions a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать разбор",
+          "Write the review"
+        ],
+        "w": [
+          "Наставник",
+          "Mentor"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          3500
+        ],
+        "t": [
+          "Разбор писали руками и повторяли одни и те же замечания десяткам студентов — ещё 15 минут на работу.",
+          "Reviews were written by hand, repeating the same remarks to dozens of students — another 15 minutes per submission."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поставить зачёт",
+          "Give the pass mark"
+        ],
+        "w": [
+          "Наставник",
+          "Mentor"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          0.1,
+          230
+        ],
+        "loop": [
+          "незачёт — на пересдачу",
+          "fail — resubmit"
+        ],
+        "t": [
+          "Зачёт наставник ставил на платформе. После незачёта исправленная работа снова вставала в конец очереди, и студент ждал ещё три дня.",
+          "The mentor gave the pass mark on the platform. After a fail the corrected work went back to the end of the queue, and the student waited another three days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Читать разборы выборочно",
+          "Spot-read reviews"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          7,
+          60
+        ],
+        "t": [
+          "Методист раз в неделю читал часть разборов и не видел, где наставники расходятся с критериями модуля.",
+          "Once a week the methodologist read a sample of reviews and could not see where mentors drifted from the module criteria."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Распределить по загрузке",
+          "Assign by workload"
+        ],
+        "w": [
+          "Агент очереди наставников",
+          "Mentor queue agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент очереди наставников сразу отдаёт работу наставнику с самой низкой загрузкой и следит за сроком: если работа лежит дольше суток, передаёт её другому.",
+          "The mentor queue agent immediately gives each submission to the least loaded mentor and watches the deadline: if one waits more than a day, it passes it to someone else."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Запустить код и тесты",
+          "Run code and tests"
+        ],
+        "w": [
+          "Агент автопроверки кода и макетов",
+          "Code and layout auto-check agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент автопроверки кода и макетов запускает код и тесты из GitLab, сверяет макет в Figma с требованиями и находит типовые ошибки — за минуты после сдачи.",
+          "The code and layout auto-check agent runs the code and tests from GitLab, compares the Figma layout with the requirements and finds typical mistakes — minutes after submission."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать черновик разбора",
+          "Draft the review"
+        ],
+        "w": [
+          "Агент автопроверки кода и макетов",
+          "Code and layout auto-check agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Тот же агент пишет черновик разбора со ссылками на уроки, где разобраны найденные ошибки.",
+          "The same agent drafts the review with links to the lessons that cover the mistakes it found."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Править черновик",
+          "Edit the draft"
+        ],
+        "w": [
+          "Наставник",
+          "Mentor"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.5,
+          2800
+        ],
+        "t": [
+          "Наставник правит черновик и сам разбирает сложные работы — около 12 минут на работу вместо 40.",
+          "The mentor edits the draft and handles complex submissions personally — about 12 minutes per submission instead of 40."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Поставить зачёт",
+          "Give the pass mark"
+        ],
+        "w": [
+          "Наставник",
+          "Mentor"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.1,
+          230
+        ],
+        "t": [
+          "Зачёт ставит наставник, и студент получает ответ в Telegram в течение дня.",
+          "The mentor gives the pass mark, and the student gets the answer in Telegram within a day."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сверить с критериями",
+          "Check against criteria"
+        ],
+        "w": [
+          "Агент контроля качества разборов",
+          "Review quality control agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент контроля качества разборов сравнивает разборы с критериями модуля и показывает методисту, где оценки наставников расходятся.",
+          "The review quality control agent compares reviews with the module criteria and shows the methodologist where mentors’ grades diverge."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить критерии",
+          "Approve the criteria"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          2,
+          40
+        ],
+        "t": [
+          "Методист по отчёту агента уточняет и утверждает критерии модуля и разбирает спорные оценки с наставниками.",
+          "Using the agent’s report, the methodologist refines and approves the module criteria and goes over disputed grades with mentors."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка и черновики — агентам. Зачёт — наставнику.",
+      "Checks and drafts — to the agents. Pass marks — to the mentor."
+    ]
+  },
+  "md17-02": {
+    "ru": "9b71164e75",
+    "unit": "hour",
+    "title": [
+      "Как отвечать ученикам / за 3 минуты вместо 2 часов",
+      "How to answer students / in 3 minutes instead of 2 hours"
+    ],
+    "kc": [
+      "первый ответ",
+      "first reply"
+    ],
+    "stages": [
+      [
+        "Вопрос",
+        "Question"
+      ],
+      [
+        "Ответ и доступ",
+        "Answer and access"
+      ],
+      [
+        "Сложные случаи",
+        "Complex cases"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать очередь",
+          "Work the queue"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          2,
+          210
+        ],
+        "t": [
+          "Вопросы из Telegram, ВКонтакте и чата платформы падали в Usedesk — около 25 000 в месяц. Вечером очередь росла, и ответа ждали по 2 часа.",
+          "Questions from Telegram, VK and the platform chat landed in Usedesk — about 25,000 a month. In the evening the queue grew, and replies took 2 hours."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить на типовой вопрос",
+          "Answer a routine question"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.05,
+          880
+        ],
+        "t": [
+          "Большинство вопросов повторялись: где запись вебинара, почему не открылась домашка, как оплатить следующий месяц. Оператор отвечал по памяти, около 3 минут на каждый.",
+          "Most questions repeated: where is the webinar recording, why won’t the homework open, how to pay for next month. The operator answered from memory, about 3 minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Уточнить, кто ученик",
+          "Ask who the student is"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.5,
+          200
+        ],
+        "loop": [
+          "не нашли — спросить снова",
+          "not found — ask again"
+        ],
+        "t": [
+          "Ученика искали в amoCRM и на платформе по имени и почте. Если не находили, переспрашивали — и ученик отвечал через полчаса.",
+          "The student was looked up in amoCRM and on the platform by name and email. If not found, the operator asked again — and the student replied half an hour later."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Открыть доступ вручную",
+          "Grant access manually"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.3,
+          300
+        ],
+        "t": [
+          "Доступ к домашке, запись вебинара и перенос пробника оператор делал вручную — около 3000 раз в месяц, по 6 минут.",
+          "The operator granted homework access, sent recordings and moved mock exams by hand — about 3,000 times a month, 6 minutes each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать сложный случай",
+          "Handle a complex case"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          4,
+          500
+        ],
+        "t": [
+          "Жалобы, возвраты и споры с родителями оператор разбирал сам — около 2500 случаев в месяц по 12 минут, и сначала выяснял, что случилось.",
+          "The operator handled complaints, refunds and disputes with parents personally — about 2,500 cases a month, 12 minutes each, starting by finding out what happened."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять в любом канале",
+          "Pick up from any channel"
+        ],
+        "w": [
+          "Агент ответов ученикам",
+          "Student reply agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент ответов ученикам принимает вопросы в Telegram, ВКонтакте и чате платформы сразу — вечером и в выходные тоже.",
+          "The student reply agent picks up questions in Telegram, VK and the platform chat at once — in the evenings and at weekends too."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Ответить по данным ученика",
+          "Answer from student data"
+        ],
+        "w": [
+          "Агент ответов ученикам",
+          "Student reply agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Он сразу видит курс, оплаты и доступы ученика в amoCRM и на платформе и отвечает по базе знаний — первый ответ приходит за 3 минуты.",
+          "It immediately sees the student’s course, payments and access in amoCRM and on the platform and answers from the knowledge base — the first reply comes in 3 minutes."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Открыть доступ по правилам",
+          "Grant access by the rules"
+        ],
+        "w": [
+          "Агент доступов и записей",
+          "Access and recordings agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент доступов и записей сам присылает запись вебинара, открывает домашку по правилам школы и переносит пробник.",
+          "The access and recordings agent sends the webinar recording itself, opens homework under the school’s rules and moves mock exams."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Передать с описанием",
+          "Hand off with a summary"
+        ],
+        "w": [
+          "Агент передачи оператору",
+          "Handoff to operator agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Жалобы, возвраты и нестандартные случаи агент передачи оператору отдаёт в Usedesk с кратким описанием и историей ученика.",
+          "The handoff to operator agent sends complaints, refunds and unusual cases to Usedesk with a short summary and the student’s history."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить жалобу или возврат",
+          "Resolve a complaint"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          2,
+          380
+        ],
+        "t": [
+          "Оператор решает жалобы, возвраты и конфликты с родителями, не выясняя заново, что случилось, — 9 минут на случай вместо 12.",
+          "The operator resolves complaints, refunds and conflicts with parents without having to find out again what happened — 9 minutes per case instead of 12."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обновить правила и базу",
+          "Update the knowledge base"
+        ],
+        "w": [
+          "Руководитель поддержки",
+          "Head of support"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          24,
+          20
+        ],
+        "t": [
+          "Руководитель поддержки дополняет базу знаний и правила доступа по вопросам, на которые агент не смог ответить.",
+          "The head of support adds to the knowledge base and the access rules based on questions the agent could not answer."
+        ]
+      }
+    ],
+    "end": [
+      "Ответы и доступы — агентам. Жалобы — оператору.",
+      "Answers and access — to the agents. Complaints — to the operator."
+    ]
+  },
+  "md17-03": {
+    "ru": "dbcf0f1c78",
+    "unit": "day",
+    "title": [
+      "Как продавать курс после вебинара / на 33% чаще",
+      "How to sell a course after a webinar / 33% more often"
+    ],
+    "kc": [
+      "оплатили курс",
+      "paid for course"
+    ],
+    "stages": [
+      [
+        "Сегменты",
+        "Segments"
+      ],
+      [
+        "Звонки",
+        "Calls"
+      ],
+      [
+        "Сообщения и оплата",
+        "Messages and payment"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить зрителей списком",
+          "Export viewers as a list"
+        ],
+        "w": [
+          "Ассистент отдела продаж",
+          "Sales assistant"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.5,
+          30
+        ],
+        "t": [
+          "После каждого из 4 вебинаров в неделю ассистент выгружал зрителей из Bizon365 общим списком — без отметок, кто досмотрел и кто открывал оплату.",
+          "After each of the 4 weekly webinars the assistant exported viewers from Bizon365 as one list — with no marks for who watched to the end or opened the payment page."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Раздать список менеджерам",
+          "Split among managers"
+        ],
+        "w": [
+          "Руководитель группы",
+          "Team lead"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Руководитель группы делил 12 000 зрителей в месяц между 40 менеджерами поровну, без приоритета.",
+          "The team lead split 12,000 viewers a month equally among 40 managers, with no priority."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Звонить по порядку",
+          "Call down the list"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          3,
+          1800
+        ],
+        "loop": [
+          "не взяли — перезвонить",
+          "no answer — call back"
+        ],
+        "t": [
+          "Менеджеры звонили по порядку и перезванивали тем, кто не взял трубку. До половины зрителей очередь не доходила, а через три дня интерес остывал.",
+          "Managers called down the list and called back those who did not pick up. Half the viewers were never reached, and after three days interest cooled."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить запись вручную",
+          "Send the recording by hand"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          400
+        ],
+        "t": [
+          "Тем, кто просил, менеджер вручную пересылал запись и отвечал на вопросы в мессенджере — около 4000 сообщений в месяц.",
+          "To those who asked, the manager forwarded the recording by hand and answered questions in a messenger — about 4,000 messages a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обсудить цену и рассрочку",
+          "Discuss price and installments"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          1,
+          600
+        ],
+        "t": [
+          "С теми, кто дозрел, менеджер обсуждал цену и рассрочку в GetCourse — около 1200 разговоров по полчаса. Оплачивали 3% зрителей.",
+          "With those who were ready, the manager discussed price and installments in GetCourse — about 1,200 half-hour talks. 3% of viewers paid."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать доп. скидку",
+          "Approve an extra discount"
+        ],
+        "w": [
+          "Руководитель продаж",
+          "Head of sales"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          40
+        ],
+        "t": [
+          "Дополнительную скидку менеджеры выпрашивали у руководителя продаж в чате, и решение ждали до следующего дня.",
+          "Managers asked the head of sales for extra discounts in a chat, and the decision came the next day."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разделить на сегменты",
+          "Split into segments"
+        ],
+        "w": [
+          "Агент сегментации зрителей",
+          "Viewer segmentation agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент сегментации зрителей сразу после вебинара размечает каждого: досмотрел ли, спрашивал ли в чате, открывал ли страницу оплаты в GetCourse.",
+          "Right after the webinar the viewer segmentation agent tags each viewer: watched to the end or not, asked in the chat, opened the GetCourse payment page."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Поставить горячих на звонок",
+          "Queue hot leads for calls"
+        ],
+        "w": [
+          "Агент очереди звонков",
+          "Call queue agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент очереди звонков ставит самых горячих менеджерам в amoCRM на звонок в первый час — с вопросами, которые зритель задавал в чате.",
+          "The call queue agent puts the hottest leads into managers’ amoCRM queues for a call within the first hour — with the questions the viewer asked in the chat."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Позвонить горячим",
+          "Call hot leads"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.04,
+          700
+        ],
+        "t": [
+          "Менеджер звонит только горячим — около 2400 человек в месяц, пока вебинар ещё свеж в памяти.",
+          "The manager calls only hot leads — about 2,400 people a month, while the webinar is still fresh in their minds."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прислать запись и расчёт",
+          "Send recording and pricing"
+        ],
+        "w": [
+          "Агент догоняющих сообщений",
+          "Follow-up message agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Остальным агент догоняющих сообщений присылает в Telegram запись, ответы на их вопросы и расчёт рассрочки, а через Unisender напоминает о сроке скидки.",
+          "Everyone else gets the recording, answers to their questions and an installment calculation in Telegram from the follow-up message agent, plus Unisender reminders before the discount ends."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Обсудить цену и рассрочку",
+          "Discuss price and installments"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          1,
+          600
+        ],
+        "t": [
+          "О цене и рассрочке менеджер говорит с теми, кто уже посмотрел запись и расчёт, — и курс покупают 4% зрителей вместо 3%.",
+          "The manager discusses price and installments with those who have already seen the recording and the calculation — and 4% of viewers buy instead of 3%."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить о доп. скидке",
+          "Decide on an extra discount"
+        ],
+        "w": [
+          "Руководитель продаж",
+          "Head of sales"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Кому дать дополнительную скидку, руководитель продаж решает сам — по сегменту зрителя и истории в amoCRM, в тот же день.",
+          "The head of sales decides who gets an extra discount — based on the viewer’s segment and amoCRM history, on the same day."
+        ]
+      }
+    ],
+    "end": [
+      "Сегменты и сообщения — агентам. Цена — менеджеру.",
+      "Segments and messages — to the agents. Price talks — to the manager."
+    ]
+  },
+  "md17-04": {
+    "ru": "a84b615196",
+    "unit": "day",
+    "title": [
+      "Как сократить просрочку платежей по рассрочке / с 18% до 10%",
+      "How to cut late installment payments / from 18% to 10%"
+    ],
+    "kc": [
+      "просрочка",
+      "late payments"
+    ],
+    "stages": [
+      [
+        "Напоминание",
+        "Reminder"
+      ],
+      [
+        "Сверка оплат",
+        "Payment check"
+      ],
+      [
+        "Отсрочка и доступ",
+        "Deferral and access"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить неоплативших",
+          "Export non-payers"
+        ],
+        "w": [
+          "Менеджер по оплатам",
+          "Payments manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          7,
+          20
+        ],
+        "t": [
+          "Раз в неделю менеджеры выгружали из GetCourse список неоплативших — около 630 просроченных платежей из 3500 в месяц.",
+          "Once a week managers exported a list of non-payers from GetCourse — about 630 late payments out of 3,500 a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Написать каждому вручную",
+          "Message each one by hand"
+        ],
+        "w": [
+          "Менеджер по оплатам",
+          "Payments manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          2,
+          160
+        ],
+        "loop": [
+          "не оплатил — написать снова",
+          "not paid — write again"
+        ],
+        "t": [
+          "Каждому писали вручную и по каждому искали ссылку на оплату в ЮKassa — по 5 минут на сообщение, по два-три сообщения на должника.",
+          "Each student got a hand-written message, and the YooKassa payment link was looked up for each one — 5 minutes per message, two or three messages per debtor."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить поступления",
+          "Match incoming payments"
+        ],
+        "w": [
+          "Менеджер по оплатам",
+          "Payments manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          2,
+          75
+        ],
+        "t": [
+          "Кто заплатил, сверяли вручную по выгрузкам ЮKassa и GetCourse — и всё равно путались.",
+          "Who had paid was checked by hand against YooKassa and GetCourse exports — and mix-ups still happened."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Договориться об отсрочке",
+          "Agree a deferral"
+        ],
+        "w": [
+          "Менеджер по оплатам",
+          "Payments manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          3,
+          100
+        ],
+        "t": [
+          "Об отсрочке договаривались в личной переписке, которую никто не видел, — около 300 разговоров в месяц по 20 минут.",
+          "Deferrals were agreed in private chats nobody else could see — about 300 conversations a month, 20 minutes each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Закрыть и открыть доступ",
+          "Close and reopen access"
+        ],
+        "w": [
+          "Менеджер по оплатам",
+          "Payments manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          3,
+          50
+        ],
+        "t": [
+          "Доступ закрывали вручную и с опозданием, а иногда по ошибке тем, кто уже заплатил, — потом разбирались с обиженными студентами.",
+          "Access was closed by hand and late, and sometimes by mistake for those who had already paid — followed by sorting things out with upset students."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Передать долг юристу",
+          "Pass debt to the lawyer"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          30,
+          30
+        ],
+        "t": [
+          "Безнадёжные долги — около 20 в месяц — вёл юрист: претензия, переписка, иногда суд.",
+          "Hopeless debts — about 20 a month — went to the lawyer: a claim letter, correspondence, sometimes court."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Напомнить за 3 дня",
+          "Remind 3 days ahead"
+        ],
+        "w": [
+          "Агент напоминаний о платежах",
+          "Payment reminder agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "За 3 дня до платежа агент напоминаний о платежах присылает в Telegram и на почту сумму и ссылку ЮKassa — каждому из 3500 студентов, без выгрузок.",
+          "Three days before each payment the payment reminder agent sends the amount and a YooKassa link by Telegram and email — to all 3,500 students, with no exports."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить поступления",
+          "Match incoming payments"
+        ],
+        "w": [
+          "Агент сверки поступлений",
+          "Receipt reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент сверки поступлений видит оплату в ЮKassa в тот же день, а тем, кто не заплатил, напоминание уходит ещё раз.",
+          "The receipt reconciliation agent sees each YooKassa payment the same day, and those who have not paid get another reminder."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Перенести дату по правилам",
+          "Move the date by the rules"
+        ],
+        "w": [
+          "Агент напоминаний о платежах",
+          "Payment reminder agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент напоминаний спрашивает причину задержки и переносит дату, если это позволяют правила школы, — переписка видна в amoCRM.",
+          "The reminder agent asks why the payment is late and moves the date if the school’s rules allow — the conversation is visible in amoCRM."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о реструктуризации",
+          "Decide on restructuring"
+        ],
+        "w": [
+          "Менеджер по оплатам",
+          "Payments manager"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          2,
+          40
+        ],
+        "t": [
+          "Со студентами в трудной ситуации договаривается менеджер по оплатам и решает о реструктуризации — около 80 случаев в месяц.",
+          "The payments manager negotiates with students in difficult situations and decides on restructuring — about 80 cases a month."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Поставить доступ на паузу",
+          "Pause access"
+        ],
+        "w": [
+          "Агент доступа к курсу",
+          "Course access agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Через 7 дней просрочки агент доступа к курсу ставит доступ в GetCourse на паузу, а после оплаты сразу открывает — без ошибок с теми, кто заплатил.",
+          "After 7 days overdue the course access agent pauses GetCourse access and reopens it as soon as payment arrives — no more mistakes with those who have paid."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Вести безнадёжный долг",
+          "Pursue a hopeless debt"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          30,
+          20
+        ],
+        "t": [
+          "Юрист ведёт только безнадёжные долги — их меньше, потому что просрочка упала до 10%.",
+          "The lawyer handles only hopeless debts — there are fewer of them now that late payments are down to 10%."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и доступ — агентам. Трудные случаи — менеджеру.",
+      "Reminders and access — to the agents. Hard cases — to the manager."
+    ]
+  },
+  "md17-05": {
+    "ru": "81e0b0fd05",
+    "unit": "day",
+    "title": [
+      "Как в 2,5 раза реже затягивать / возврат денег за курс",
+      "How to delay course refunds / 2.5x less often"
+    ],
+    "kc": [
+      "возвраты > 10 дней",
+      "refunds > 10 days"
+    ],
+    "stages": [
+      [
+        "Заявление",
+        "Request"
+      ],
+      [
+        "Расчёт суммы",
+        "Amount"
+      ],
+      [
+        "Выплата",
+        "Payout"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Перенести в таблицу",
+          "Copy into a spreadsheet"
+        ],
+        "w": [
+          "Менеджер по возвратам",
+          "Refunds manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          2,
+          50
+        ],
+        "t": [
+          "Заявления приходили в Usedesk, чаты и на почту — около 600 в месяц. Менеджер вручную переносил каждое в таблицу.",
+          "Requests came in through Usedesk, chats and email — about 600 a month. The manager copied each one into a spreadsheet by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти договор и прогресс",
+          "Find contract and progress"
+        ],
+        "w": [
+          "Менеджер по возвратам",
+          "Refunds manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          150
+        ],
+        "t": [
+          "Договор, способ оплаты и пройденные уроки искали в GetCourse и 1С — по 15 минут на заявление.",
+          "The contract, payment method and completed lessons were looked up in GetCourse and 1C — 15 minutes per request."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать сумму",
+          "Calculate the amount"
+        ],
+        "w": [
+          "Менеджер по возвратам",
+          "Refunds manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          100
+        ],
+        "loop": [
+          "ошибка — пересчитать",
+          "error — recalculate"
+        ],
+        "t": [
+          "Сумму каждый считал по-своему: кто-то вычитал пройденные модули, кто-то нет. Ошибки находили после жалобы и пересчитывали.",
+          "Everyone calculated the amount their own way: some deducted completed modules, some did not. Errors surfaced after complaints and were recalculated."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать письмо в банк",
+          "Write to the bank"
+        ],
+        "w": [
+          "Менеджер по возвратам",
+          "Refunds manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          5,
+          60
+        ],
+        "t": [
+          "По курсам в кредит нужно было письмо в банк-партнёр. Его забывали, и возврат лежал дольше 10 дней — так было с каждым четвёртым.",
+          "For courses bought on credit a letter to the partner bank was needed. It was often forgotten, and the refund sat for over 10 days — one in four did."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести выплату",
+          "Make the payout"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          3,
+          50
+        ],
+        "t": [
+          "Бухгалтер проводил выплату в 1С:Бухгалтерии по служебной записке менеджера.",
+          "The accountant made the payout in 1C:Accounting based on the manager’s internal memo."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на претензию",
+          "Answer a claim"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          10,
+          60
+        ],
+        "t": [
+          "Затянутые возвраты превращались в претензии: юрист отвечал примерно на 30 в месяц и вёл суды.",
+          "Delayed refunds turned into formal claims: the lawyer answered about 30 a month and handled court cases."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать заявление и договор",
+          "Gather request and contract"
+        ],
+        "w": [
+          "Агент реестра заявлений",
+          "Request register agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент реестра заявлений собирает заявления из Usedesk, чатов и почты в один реестр и сразу находит договор, способ оплаты и прогресс студента.",
+          "The request register agent gathers requests from Usedesk, chats and email into one register and immediately finds the contract, payment method and student progress."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать по оферте",
+          "Calculate per the offer"
+        ],
+        "w": [
+          "Агент расчёта суммы возврата",
+          "Refund amount calculation agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент расчёта суммы возврата считает сумму по формуле оферты — одинаково для всех.",
+          "The refund amount calculation agent calculates the amount using the offer formula — the same way for everyone."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить сумму",
+          "Approve the amount"
+        ],
+        "w": [
+          "Менеджер по возвратам",
+          "Refunds manager"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.5,
+          50
+        ],
+        "t": [
+          "Менеджер по возвратам проверяет расчёт и утверждает сумму, спорные случаи разбирает сам — около 5 минут на заявление.",
+          "The refunds manager checks the calculation and approves the amount, handling disputed cases personally — about 5 minutes per request."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить выплату",
+          "Prepare the payout"
+        ],
+        "w": [
+          "Агент расчёта суммы возврата",
+          "Refund amount calculation agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Тот же агент готовит ответ студенту, заявку на выплату в 1С или письмо в банк-партнёр по кредиту.",
+          "The same agent prepares the reply to the student, the payout request in 1C or the letter to the partner bank for credit purchases."
+        ]
+      },
+      {
+        "s": 2,
+        "par": 1,
+        "n": [
+          "Следить за сроком 10 дней",
+          "Watch the 10-day deadline"
+        ],
+        "w": [
+          "Агент контроля срока возврата",
+          "Refund deadline control agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент контроля срока возврата следит за 10-дневным сроком и заранее предупреждает менеджера, где он под угрозой.",
+          "The refund deadline control agent tracks the 10-day deadline and warns the manager in advance where it is at risk."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Провести выплату",
+          "Make the payout"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          2,
+          40
+        ],
+        "t": [
+          "Бухгалтер проводит выплату по готовой заявке в 1С:Бухгалтерии — без служебок и уточнений.",
+          "The accountant makes the payout from a ready request in 1C:Accounting — no memos or follow-up questions."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на претензию",
+          "Answer a claim"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          10,
+          25
+        ],
+        "t": [
+          "Юрист отвечает на претензии и ведёт суды — их меньше: позже 10 дней проходит 10% возвратов вместо 25%.",
+          "The lawyer answers claims and handles court cases — fewer now: 10% of refunds run past 10 days instead of 25%."
+        ]
+      }
+    ],
+    "end": [
+      "Реестр и расчёт — агентам. Спорные суммы — менеджеру.",
+      "Register and calculation — to the agents. Disputed amounts — to the manager."
+    ]
+  },
+  "md17-06": {
+    "ru": "fe08a95e83",
+    "unit": "day",
+    "title": [
+      "Как поднять долю студентов, дошедших до диплома, / с 30% до 40%",
+      "How to raise the share of students reaching a diploma / from 30% to 40%"
+    ],
+    "kc": [
+      "дошли до диплома",
+      "reached diploma"
+    ],
+    "stages": [
+      [
+        "Прогресс",
+        "Progress"
+      ],
+      [
+        "Связь со студентом",
+        "Student contact"
+      ],
+      [
+        "Перевод в поток",
+        "Cohort transfer"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Смотреть прогресс урывками",
+          "Check progress now and then"
+        ],
+        "w": [
+          "Куратор",
+          "Curator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          30,
+          720
+        ],
+        "t": [
+          "Куратор вёл по 150 студентов и смотрел прогресс в GetCourse урывками: 60 кураторов, по 12 часов в месяц. Отставших замечали, когда те уже месяц не заходили.",
+          "Each curator looked after 150 students and checked GetCourse progress now and then: 60 curators, 12 hours a month each. Lagging students were noticed after a month without logging in."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать «как дела?»",
+          "Write “how are you?”"
+        ],
+        "w": [
+          "Куратор",
+          "Curator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          400
+        ],
+        "loop": [
+          "молчит — написать снова",
+          "no reply — write again"
+        ],
+        "t": [
+          "Отстающим куратор писал шаблонное «как дела?» в Telegram — около 6000 сообщений в месяц. Отвечали немногие.",
+          "The curator sent lagging students a template “how are you?” in Telegram — about 6,000 messages a month. Few replied."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Созвониться с отстающим",
+          "Call a lagging student"
+        ],
+        "w": [
+          "Куратор",
+          "Curator"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          5,
+          300
+        ],
+        "t": [
+          "С теми, кто ответил, куратор созванивался — около 600 разговоров по полчаса, часто когда догнать поток было уже поздно.",
+          "The curator called those who replied — about 600 half-hour conversations, often when it was already too late to catch up."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перевести через поддержку",
+          "Transfer via support"
+        ],
+        "w": [
+          "Специалист поддержки",
+          "Support specialist"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          7,
+          130
+        ],
+        "t": [
+          "Перевестись в следующий поток можно было только через поддержку: заявка, согласование, ручной перенос — около недели. Многие бросали и требовали деньги.",
+          "Moving to the next cohort was only possible through support: a request, approval, a manual move — about a week. Many quit and demanded their money back."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Найти отстающих",
+          "Spot lagging students"
+        ],
+        "w": [
+          "Агент мониторинга прогресса",
+          "Progress monitoring agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          0
+        ],
+        "t": [
+          "Агент мониторинга прогресса каждый день разбирает прогресс в GetCourse: сорванный срок сдачи, неделя без входа, повторный незачёт.",
+          "Every day the progress monitoring agent goes through progress in GetCourse: a missed deadline, a week without logging in, a repeated fail."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Написать по ситуации",
+          "Write to their situation"
+        ],
+        "w": [
+          "Агент личных сообщений студентам",
+          "Personal student message agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент личных сообщений студентам пишет каждому по его ситуации: какое задание мешает, сколько времени нужно, какой разбор посмотреть.",
+          "The personal student message agent writes to each student about their situation: which assignment is the blocker, how much time it takes, which walkthrough to watch."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Созвониться из группы риска",
+          "Call at-risk students"
+        ],
+        "w": [
+          "Куратор",
+          "Curator"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          2,
+          280
+        ],
+        "t": [
+          "Куратор получает список тех, с кем надо поговорить, и созванивается в первую неделю отставания, а не через месяц.",
+          "The curator receives a list of students to talk to and calls them in the first week of falling behind, not a month later."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о переводе",
+          "Decide on a transfer"
+        ],
+        "w": [
+          "Куратор",
+          "Curator"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "О переводе в следующий поток решает куратор — около 400 решений в месяц, по 5 минут.",
+          "The curator decides on moves to the next cohort — about 400 decisions a month, 5 minutes each."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Перевести в следующий поток",
+          "Move to the next cohort"
+        ],
+        "w": [
+          "Агент переводов между потоками",
+          "Cohort transfer agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент переводов между потоками предлагает студенту перевод и сам переносит его в GetCourse — без заявки в поддержку.",
+          "The cohort transfer agent offers the student a move and transfers them in GetCourse itself — no support request needed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поменять программу",
+          "Change the program"
+        ],
+        "w": [
+          "Руководитель обучения",
+          "Head of learning"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          30,
+          16
+        ],
+        "t": [
+          "Руководитель обучения видит в Яндекс DataLens, на каких модулях отваливаются чаще, и меняет там программу. До диплома доходят 4 студента из 10.",
+          "The head of learning sees in Yandex DataLens which modules students drop off at most and changes the program there. 4 in 10 students now reach the diploma."
+        ]
+      }
+    ],
+    "end": [
+      "Сигналы и сообщения — агентам. Созвоны — куратору.",
+      "Signals and messages — to the agents. Calls — to the curator."
+    ]
+  },
+  "md17-07": {
+    "ru": "75f865b6dc",
+    "unit": "day",
+    "title": [
+      "Как сократить отвал детей в первый месяц занятий / с 30% до 20%",
+      "How to cut first-month dropout / from 30% to 20%"
+    ],
+    "kc": [
+      "бросили в 1-й месяц",
+      "quit in month one"
+    ],
+    "stages": [
+      [
+        "Уроки",
+        "Lessons"
+      ],
+      [
+        "Отчёт родителю",
+        "Parent report"
+      ],
+      [
+        "Тревожные случаи",
+        "At-risk cases"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать работы ребёнка",
+          "Gather the child’s work"
+        ],
+        "w": [
+          "Педагог",
+          "Teacher"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          7,
+          300
+        ],
+        "t": [
+          "Чтобы написать родителю, педагог собирал с платформы задания и проекты ребёнка — около 4000 отчётов в месяц, по 4–5 минут на сбор.",
+          "To write to a parent, the teacher gathered the child’s assignments and projects from the platform — about 4,000 reports a month, 4–5 minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать отчёт, если успел",
+          "Report when there’s time"
+        ],
+        "w": [
+          "Педагог",
+          "Teacher"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          30,
+          670
+        ],
+        "t": [
+          "Отчёт педагоги писали по желанию и раз в месяц, если успевали, — примерно половине родителей, по 10 минут на отчёт.",
+          "Teachers wrote reports when they chose to and once a month if they had time — to about half of parents, 10 minutes per report."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объяснить родителю в чате",
+          "Explain to a parent in chat"
+        ],
+        "w": [
+          "Педагог",
+          "Teacher"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          200
+        ],
+        "t": [
+          "Родитель видел только списание за абонемент и спрашивал в чате, чему научился ребёнок, — около 4000 вопросов в месяц.",
+          "Parents saw only the subscription charge and asked in the chat what the child had learned — about 4,000 questions a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Уговорить остаться",
+          "Persuade them to stay"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          3,
+          120
+        ],
+        "t": [
+          "Методист звонил, когда родитель уже решил забрать ребёнка после третьего урока, — около 240 разговоров по полчаса. Уходил каждый третий.",
+          "The methodologist called when a parent had already decided to withdraw the child after the third lesson — about 240 half-hour calls. One child in three left."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сменить педагога",
+          "Change the teacher"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          7,
+          40
+        ],
+        "t": [
+          "Перевод в другую группу или к другому педагогу методист подбирал вручную, когда родитель жаловался.",
+          "The methodologist arranged a move to another group or teacher by hand when a parent complained."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать прогресс урока",
+          "Collect lesson progress"
+        ],
+        "w": [
+          "Агент сбора прогресса",
+          "Progress collection agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент сбора прогресса после каждого урока забирает с платформы посещаемость, задания и проекты ребёнка.",
+          "After every lesson the progress collection agent takes attendance, assignments and projects from the platform."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Написать отчёт с примером",
+          "Write a report with samples"
+        ],
+        "w": [
+          "Агент отчётов родителям",
+          "Parent report agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент отчётов родителям пишет отчёт в Telegram или WhatsApp с примером работы: в первый месяц — после каждого урока, потом раз в неделю. Это около 32 000 отчётов в месяц.",
+          "The parent report agent writes a report in Telegram or WhatsApp with a sample of the child’s work: after every lesson in the first month, then weekly. That is about 32,000 reports a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Добавить фразу о ребёнке",
+          "Add a line about the child"
+        ],
+        "w": [
+          "Педагог",
+          "Teacher"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.1,
+          530
+        ],
+        "t": [
+          "Педагог добавляет к отчёту одну фразу о ребёнке — около минуты на отчёт, зато родитель видит живого педагога, а не рассылку.",
+          "The teacher adds one sentence about the child to each report — about a minute each, and the parent sees a real teacher, not a mailing."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Передать методисту",
+          "Flag to the methodologist"
+        ],
+        "w": [
+          "Агент тревог по ученикам",
+          "Student alert agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Если ребёнок пропускает или застрял на задании, агент тревог по ученикам передаёт его методисту с историей уроков.",
+          "If a child misses lessons or gets stuck on an assignment, the student alert agent flags them to the methodologist with the lesson history."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Созвониться с родителем",
+          "Call the parent"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          120
+        ],
+        "t": [
+          "Методист созванивается с родителями из тревожного списка, пока ребёнок ещё ходит, а не после решения уйти.",
+          "The methodologist calls parents from the alert list while the child is still attending, not after the decision to leave."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о переводе",
+          "Decide on a move"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          2,
+          40
+        ],
+        "t": [
+          "Он же решает о переводе в другую группу или к другому педагогу. В первый месяц бросают 20% детей вместо 30%.",
+          "The methodologist also decides on a move to another group or teacher. 20% of children quit in the first month instead of 30%."
+        ]
+      }
+    ],
+    "end": [
+      "Отчёты родителям — агентам. Звонки родителям — методисту.",
+      "Parent reports — to the agents. Calls — to the methodologist."
+    ]
+  },
+  "md17-08": {
+    "ru": "485a6ef581",
+    "unit": "day",
+    "title": [
+      "Как поднять продления пакета уроков / с 55% до 66%",
+      "How to raise lesson package renewals / from 55% to 66%"
+    ],
+    "kc": [
+      "продлили пакет",
+      "renewed package"
+    ],
+    "stages": [
+      [
+        "Конец пакета",
+        "Package end"
+      ],
+      [
+        "Итоги и прогноз",
+        "Results and forecast"
+      ],
+      [
+        "Продление",
+        "Renewal"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Узнать о конце пакета",
+          "Learn the package ended"
+        ],
+        "w": [
+          "Менеджер продлений",
+          "Renewals manager"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Об окончании пакета менеджер узнавал из выгрузки платформы, когда уроки уже закончились, — около 2500 раз в месяц.",
+          "The manager learned a package had ended from a platform export, after the lessons were already over — about 2,500 times a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать всем одно и то же",
+          "Send all the same offer"
+        ],
+        "w": [
+          "Менеджер продлений",
+          "Renewals manager"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          1,
+          210
+        ],
+        "loop": [
+          "молчит — напомнить",
+          "silent — remind"
+        ],
+        "t": [
+          "Всем писали одно и то же предложение в WhatsApp или Telegram и напоминали молчащим. Итогов блока ученик не видел.",
+          "Everyone got the same offer in WhatsApp or Telegram, and those who stayed silent got reminders. The student never saw the block results."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Уговаривать всех подряд",
+          "Chase everyone in turn"
+        ],
+        "w": [
+          "Менеджер продлений",
+          "Renewals manager"
+        ],
+        "x": "human",
+        "r": 550,
+        "a": [
+          3,
+          1250
+        ],
+        "t": [
+          "Дальше 15 менеджеров переписывались и созванивались со всеми подряд — и с теми, кто продлит и так, — по полчаса на ученика. До сомневающихся не доходили.",
+          "Then 15 managers chatted and called everyone in turn — including those who would renew anyway — half an hour per student. They never got to the hesitant ones."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить ссылку на оплату",
+          "Send a payment link"
+        ],
+        "w": [
+          "Менеджер продлений",
+          "Renewals manager"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          0.5,
+          140
+        ],
+        "t": [
+          "Согласившимся менеджер вручную выставлял ссылку ЮKassa и отмечал оплату в amoCRM. Продлевали 55% учеников.",
+          "For those who agreed the manager created a YooKassa link by hand and logged the payment in amoCRM. 55% of students renewed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать скидку",
+          "Approve a discount"
+        ],
+        "w": [
+          "Руководитель отдела продлений",
+          "Head of renewals"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Скидки сверх правил менеджеры согласовывали с руководителем отдела в каждом случае отдельно.",
+          "Discounts beyond the rules were approved by the head of the team case by case."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать итоги блока",
+          "Gather block results"
+        ],
+        "w": [
+          "Агент итогов блока",
+          "Block results agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "За 3 урока до конца пакета агент итогов блока собирает с платформы тест уровня, новые слова и выполненные цели.",
+          "Three lessons before a package ends, the block results agent gathers the level test, new words and goals achieved from the platform."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Спрогнозировать продление",
+          "Forecast renewal"
+        ],
+        "w": [
+          "Агент прогноза продления",
+          "Renewal forecast agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент прогноза продления оценивает по посещаемости и оценкам уроков, продлит ли ученик.",
+          "The renewal forecast agent estimates from attendance and lesson ratings whether the student will renew."
+        ]
+      },
+      {
+        "from": [
+          1,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Прислать итоги и ссылку",
+          "Send results and a link"
+        ],
+        "w": [
+          "Агент итогов блока",
+          "Block results agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Уверенным агент итогов блока присылает итоги и следующий блок со ссылкой ЮKassa — без менеджера.",
+          "To confident students the block results agent sends the results and the next block with a YooKassa link — no manager involved."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поставить в очередь",
+          "Queue the hesitant"
+        ],
+        "w": [
+          "Агент очереди отдела продлений",
+          "Renewals team queue agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Сомневающихся агент очереди отдела продлений ставит менеджерам в amoCRM с поводом для разговора: что не получилось, какая цель следующая.",
+          "The renewals team queue agent puts hesitant students into managers’ amoCRM queues with a reason to talk: what didn’t work, what the next goal is."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Поговорить с сомневающимися",
+          "Talk to the hesitant"
+        ],
+        "w": [
+          "Менеджер продлений",
+          "Renewals manager"
+        ],
+        "x": "human",
+        "r": 550,
+        "b": [
+          2,
+          600
+        ],
+        "t": [
+          "Менеджер говорит только с сомневающимися — о цене и скидках, около 1000 разговоров в месяц вместо 2500.",
+          "The manager talks only to the hesitant — about price and discounts, about 1,000 conversations a month instead of 2,500."
+        ]
+      },
+      {
+        "s": 2,
+        "par": 1,
+        "n": [
+          "Обсудить цели ученика",
+          "Discuss the student’s goals"
+        ],
+        "w": [
+          "Преподаватель",
+          "Teacher"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.5,
+          80
+        ],
+        "t": [
+          "В это же время преподаватель обсуждает с учеником цели следующего блока. Продлевают 66% учеников.",
+          "Meanwhile the teacher discusses goals for the next block with the student. 66% of students renew."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Изменить условия продлений",
+          "Change renewal terms"
+        ],
+        "w": [
+          "Руководитель отдела продлений",
+          "Head of renewals"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          7,
+          20
+        ],
+        "t": [
+          "Руководитель отдела по итогам месяца меняет условия продлений и решает о скидках сверх правил.",
+          "At the end of each month the head of the team changes renewal terms and decides on discounts beyond the rules."
+        ]
+      }
+    ],
+    "end": [
+      "Итоги и прогноз — агентам. Сомневающиеся — менеджеру.",
+      "Results and forecasts — to the agents. The hesitant — to the manager."
+    ]
+  },
+  "md17-09": {
+    "ru": "9294813947",
+    "unit": "day",
+    "title": [
+      "Как выпускать новый модуль курса / за 3 недели вместо 6",
+      "How to release a new course module / in 3 weeks instead of 6"
+    ],
+    "kc": [
+      "срок модуля",
+      "module lead time"
+    ],
+    "stages": [
+      [
+        "Программа",
+        "Program"
+      ],
+      [
+        "Уроки и тесты",
+        "Lessons and tests"
+      ],
+      [
+        "Проверка и выпуск",
+        "Review and release"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать вакансии",
+          "Go through job postings"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          5,
+          130
+        ],
+        "t": [
+          "Методист вручную разбирал вакансии на hh.ru, чтобы понять, какие навыки нужны, — около двух дней на модуль, 8 модулей в месяц.",
+          "The methodologist went through hh.ru job postings by hand to see which skills were needed — about two days per module, 8 modules a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Написать программу",
+          "Write the program"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          4,
+          130
+        ],
+        "t": [
+          "Программу модуля методист писал с нуля — ещё два дня работы.",
+          "The methodologist wrote the module program from scratch — another two days of work."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать сценарии уроков",
+          "Write lesson scripts"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          10,
+          480
+        ],
+        "t": [
+          "Сценарии уроков методист писал сам — около 60 часов на модуль.",
+          "The methodologist wrote the lesson scripts personally — about 60 hours per module."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить тесты и задания",
+          "Write tests and assignments"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          5,
+          190
+        ],
+        "t": [
+          "Тесты и практические задания отнимали ещё около 24 часов на модуль.",
+          "Tests and practical assignments took about another 24 hours per module."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ждать проверки эксперта",
+          "Wait for the expert"
+        ],
+        "w": [
+          "Эксперт-практик",
+          "Practicing expert"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          10,
+          100
+        ],
+        "loop": [
+          "замечания — на доработку",
+          "comments — rework"
+        ],
+        "t": [
+          "Эксперт-практик проверял содержание урывками, между проектами, и возвращал на доработку — неделями.",
+          "The practicing expert reviewed the content in between projects and sent it back for rework — for weeks."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заказать субтитры и конспекты",
+          "Order subtitles and notes"
+        ],
+        "w": [
+          "Подрядчик",
+          "Contractor"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          7,
+          80
+        ],
+        "t": [
+          "Субтитры и конспекты к видео делал подрядчик за неделю. Модуль выходил за 6 недель, и часть программ устаревала раньше, чем их обновят.",
+          "A contractor made subtitles and notes for the videos in a week. A module took 6 weeks, and some programs went out of date before they were updated."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать навыки из вакансий",
+          "Pull skills from postings"
+        ],
+        "w": [
+          "Агент анализа вакансий",
+          "Job posting analysis agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Агент анализа вакансий собирает требования работодателей с hh.ru и предлагает программу модуля под нужные навыки.",
+          "The job posting analysis agent collects employer requirements from hh.ru and proposes a module program around the skills in demand."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Решить структуру модуля",
+          "Decide the module structure"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          2,
+          60
+        ],
+        "t": [
+          "Методист решает структуру: что оставить, что добавить и в каком порядке, — около 7 часов на модуль вместо двух дней.",
+          "The methodologist decides the structure — what to keep, what to add and in what order — about 7 hours per module instead of two days."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать черновики уроков",
+          "Draft lesson scripts"
+        ],
+        "w": [
+          "Агент сценариев уроков",
+          "Lesson script agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          0
+        ],
+        "t": [
+          "Агент сценариев уроков пишет черновики сценариев по шаблону школы в Яндекс Документах.",
+          "The lesson script agent drafts lesson scripts using the school’s template in Yandex Documents."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "par": 1,
+        "n": [
+          "Подготовить тесты и задания",
+          "Draft tests and assignments"
+        ],
+        "w": [
+          "Агент тестов и заданий",
+          "Tests and assignments agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          0
+        ],
+        "t": [
+          "Одновременно агент тестов и заданий готовит тесты и практические задания к каждому уроку.",
+          "At the same time the tests and assignments agent prepares tests and practical assignments for each lesson."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Править тексты",
+          "Edit the texts"
+        ],
+        "w": [
+          "Методист",
+          "Methodologist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          6,
+          240
+        ],
+        "t": [
+          "Методист правит черновики сценариев, тестов и заданий, а не пишет их с нуля, — около 30 часов на модуль вместо 84.",
+          "The methodologist edits draft scripts, tests and assignments instead of writing them from scratch — about 30 hours per module instead of 84."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить содержание",
+          "Check the content"
+        ],
+        "w": [
+          "Эксперт-практик",
+          "Practicing expert"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          7,
+          70
+        ],
+        "t": [
+          "Эксперт-практик проверяет содержание и записывает видео в Kinescope — проверять готовый текст быстрее.",
+          "The practicing expert checks the content and records the videos in Kinescope — checking a finished text is faster."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Сделать субтитры и конспекты",
+          "Make subtitles and notes"
+        ],
+        "w": [
+          "Агент субтитров и конспектов",
+          "Subtitles and notes agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "После записи агент субтитров и конспектов делает субтитры и конспекты, а продюсер утверждает выпуск в GetCourse. Модуль выходит за 3 недели.",
+          "After recording, the subtitles and notes agent produces subtitles and notes, and the producer approves the release in GetCourse. A module ships in 3 weeks."
+        ]
+      }
+    ],
+    "end": [
+      "Черновики уроков — агентам. Содержание — эксперту.",
+      "Lesson drafts — to the agents. Content — to the expert."
+    ]
+  },
+  "md17-10": {
+    "ru": "3d6133c92d",
+    "unit": "day",
+    "title": [
+      "Как снизить стоимость привлечения студента / на 20%",
+      "How to cut the cost of acquiring a student / by 20%"
+    ],
+    "kc": [
+      "цена студента",
+      "cost per student"
+    ],
+    "stages": [
+      [
+        "Расходы",
+        "Spend"
+      ],
+      [
+        "Оплаты по каналам",
+        "Payments by channel"
+      ],
+      [
+        "Бюджет",
+        "Budget"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить расходы",
+          "Export ad spend"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          90
+        ],
+        "t": [
+          "Маркетологи каждый день выгружали расходы и заявки из кабинетов VK Рекламы, Яндекс Директа и Telegram Ads — 6 каналов, около 90 часов в месяц.",
+          "Marketers exported spend and leads from VK Ads, Yandex Direct and Telegram Ads every day — 6 channels, about 90 hours a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Свести посевы в таблицу",
+          "Log blogger posts"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          3,
+          60
+        ],
+        "t": [
+          "Около 60 посевов у блогеров в месяц сводили в отдельную таблицу вручную — по часу на посев.",
+          "About 60 blogger posts a month were logged in a separate spreadsheet by hand — an hour per post."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Связать оплаты с заявками",
+          "Match payments to leads"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          10,
+          120
+        ],
+        "loop": [
+          "не сошлось — заново",
+          "no match — redo"
+        ],
+        "t": [
+          "Оплаты приходили в GetCourse через месяц после вебинара. Аналитик сопоставлял их с заявками вручную, с рассрочками и возвратами, и цифры часто не сходились.",
+          "Payments arrived in GetCourse a month after the webinar. The analyst matched them to leads by hand, including installments and refunds, and the numbers often did not add up."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оценить блогеров",
+          "Assess bloggers"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          60,
+          40
+        ],
+        "t": [
+          "Окупаемость блогеров считали только в конце квартала.",
+          "Blogger payback was calculated only at the end of the quarter."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о бюджете",
+          "Decide on the budget"
+        ],
+        "w": [
+          "Руководитель маркетинга",
+          "Head of marketing"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          7,
+          20
+        ],
+        "t": [
+          "Руководитель маркетинга распределял бюджет по стоимости заявки, и деньги уходили в каналы с дешёвыми заявками без оплат.",
+          "The head of marketing allocated the budget by cost per lead, and money went to channels with cheap leads and no payments."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Запустить новые связки",
+          "Launch new combinations"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          5,
+          200
+        ],
+        "t": [
+          "Маркетологи запускали новые связки и узнавали, окупились ли они, только через месяц-два. Студент обходился в 30 тысяч ₽.",
+          "Marketers launched new combinations and only learned whether they paid off a month or two later. A student cost ₽30k."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать расходы и посевы",
+          "Collect spend and posts"
+        ],
+        "w": [
+          "Агент сбора расходов и оплат",
+          "Spend and payment collection agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.04,
+          2
+        ],
+        "t": [
+          "Агент сбора расходов и оплат каждый день забирает расходы из рекламных кабинетов, данные по посевам, заявки из Яндекс Метрики и оплаты из GetCourse.",
+          "Every day the spend and payment collection agent pulls spend from the ad accounts, blogger post data, leads from Yandex Metrica and payments from GetCourse."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Связать оплаты с каналами",
+          "Link payments to channels"
+        ],
+        "w": [
+          "Агент сквозной аналитики",
+          "End-to-end analytics agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.04,
+          2
+        ],
+        "t": [
+          "Агент сквозной аналитики в Roistat связывает оплаты с заявками и вебинарами, учитывает рассрочки и возвраты и считает стоимость студента по каналам и кампаниям.",
+          "The end-to-end analytics agent links payments to leads and webinars in Roistat, accounts for installments and refunds, and calculates the cost per student by channel and campaign."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Оценить посевы",
+          "Assess blogger posts"
+        ],
+        "w": [
+          "Агент сквозной аналитики",
+          "End-to-end analytics agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Тот же агент каждую неделю готовит отчёт об окупаемости посевов у блогеров — не в конце квартала.",
+          "The same agent prepares a weekly report on blogger post payback — not at the end of the quarter."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить бюджет",
+          "Propose a budget"
+        ],
+        "w": [
+          "Агент рекомендаций по бюджету",
+          "Budget recommendation agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.04,
+          0
+        ],
+        "t": [
+          "Агент рекомендаций по бюджету предлагает, какие кампании отключить и куда добавить бюджет.",
+          "The budget recommendation agent suggests which campaigns to switch off and where to add budget."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о бюджете",
+          "Decide on the budget"
+        ],
+        "w": [
+          "Руководитель маркетинга",
+          "Head of marketing"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          16
+        ],
+        "t": [
+          "Руководитель маркетинга раз в неделю решает о перераспределении бюджета и работе с блогерами — по оплатам, а не по дешёвым заявкам.",
+          "Once a week the head of marketing decides on budget reallocation and work with bloggers — based on payments, not cheap leads."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Запустить новые связки",
+          "Launch new combinations"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          5,
+          200
+        ],
+        "t": [
+          "Маркетологи запускают новые связки и видят их окупаемость через несколько дней. Студент обходится в 24 тысячи ₽ вместо 30.",
+          "Marketers launch new combinations and see their payback within days. A student now costs ₽24k instead of ₽30k."
+        ]
+      }
+    ],
+    "end": [
+      "Сбор данных и расчёт — агентам. Бюджет — руководителю.",
+      "Data and calculations — to the agents. Budget — to the head of marketing."
+    ]
+  }
+}

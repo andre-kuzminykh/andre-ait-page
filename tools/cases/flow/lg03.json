@@ -1,0 +1,2977 @@
+{
+  "lg03-01": {
+    "ru": "fd242e72b3",
+    "unit": "day",
+    "title": [
+      "Как подключать интернет-магазин к приёму платежей / за 1 день вместо 3",
+      "How to connect an online store to payment acceptance / in 1 day instead of 3"
+    ],
+    "kc": [
+      "срок подключения",
+      "onboarding time"
+    ],
+    "stages": [
+      [
+        "Проверка сайта",
+        "Website check"
+      ],
+      [
+        "MCC и лимиты",
+        "MCC and limits"
+      ],
+      [
+        "Решение и договор",
+        "Approve and sign"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Проверить сайт вручную",
+          "Check the site by hand"
+        ],
+        "w": [
+          "Риск-менеджер",
+          "Risk manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1.8,
+          1500
+        ],
+        "t": [
+          "Риск-менеджер открывал сайт каждого магазина и искал запрещённые товары, оферту, условия возврата и контакты — около 3 тыс. заявок в месяц.",
+          "A risk manager opened every store’s website and looked for banned goods, the public offer, return terms and contacts — about 3,000 applications a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить ассортимент",
+          "Match the product range"
+        ],
+        "w": [
+          "Риск-менеджер",
+          "Risk manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.3,
+          400
+        ],
+        "t": [
+          "Ассортимент сверяли с видом деятельности из заявки вручную, листая каталог страница за страницей.",
+          "The product range was matched against the business type in the application by hand, going through the catalog page by page."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать MCC",
+          "Pick the MCC"
+        ],
+        "w": [
+          "Риск-менеджер",
+          "Risk manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.2,
+          300
+        ],
+        "t": [
+          "Код MCC риск-менеджер подбирал по опыту и справочнику, а от него зависят тарифы и правила платёжных систем.",
+          "The risk manager picked the MCC from experience and a reference list, and it drives fees and payment system rules."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Назначить лимиты и резерв",
+          "Set limits and reserve"
+        ],
+        "w": [
+          "Риск-менеджер",
+          "Risk manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.2,
+          300
+        ],
+        "t": [
+          "Лимиты и резерв считали в таблице по правилам банка-партнёра — для каждого магазина заново.",
+          "Limits and the reserve were worked out in a spreadsheet under the partner bank’s rules — from scratch for every store."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о подключении",
+          "Decide on onboarding"
+        ],
+        "w": [
+          "Риск-менеджер",
+          "Risk manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.2,
+          300
+        ],
+        "t": [
+          "Решение принимал тот же риск-менеджер, когда доходили руки: очередь на проверку — до 3 рабочих дней.",
+          "The same risk manager made the decision when they got to it: the review queue ran up to 3 business days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подготовить договор",
+          "Prepare the contract"
+        ],
+        "w": [
+          "Менеджер подключения",
+          "Onboarding manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.3,
+          300
+        ],
+        "t": [
+          "Договор и тестовый платёж готовили после решения. Часть магазинов к этому времени уже подключалась у конкурента.",
+          "The contract and a test payment came after the decision. By then some stores had already signed up with a competitor."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Обойти сайт целиком",
+          "Crawl the whole site"
+        ],
+        "w": [
+          "Агент проверки сайта",
+          "Website check agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          3
+        ],
+        "t": [
+          "Агент проверки сайта обходит сайт целиком: ассортимент и цены, оферту, возвраты, контакты, признаки казино и перепродажи чужих услуг.",
+          "The website check agent crawls the whole site: range and prices, the offer, returns, contacts, and signs of a casino or resold third-party services."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Разобрать спорный сайт",
+          "Review a disputed site"
+        ],
+        "w": [
+          "Риск-менеджер",
+          "Risk manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.3,
+          200
+        ],
+        "t": [
+          "Спорные сайты агент отдаёт риск-менеджеру вместе с находками — он разбирает только их.",
+          "The agent passes disputed sites to the risk manager along with its findings, and those are all the manager reviews."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить бизнес и дать MCC",
+          "Check business, suggest MCC"
+        ],
+        "w": [
+          "Агент бизнес-модели и MCC",
+          "Business model and MCC agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент бизнес-модели и MCC сверяет бизнес с ЕГРЮЛ, платформой ЗСК и заявкой и предлагает MCC.",
+          "The business model and MCC agent checks the business against the state register, the Bank of Russia KYC platform and the application, and suggests an MCC."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Предложить лимиты и резерв",
+          "Suggest limits and reserve"
+        ],
+        "w": [
+          "Агент лимитов и резерва",
+          "Limits and reserve agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "Агент лимитов и резерва предлагает лимиты и резерв по правилам банка-партнёра.",
+          "The limits and reserve agent suggests limits and a reserve under the partner bank’s rules."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить по заключению",
+          "Decide on the report"
+        ],
+        "w": [
+          "Риск-менеджер",
+          "Risk manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.5,
+          250
+        ],
+        "t": [
+          "Риск-менеджер решает о подключении, лимитах и резерве по готовому заключению — не открывая сайт заново.",
+          "The risk manager decides on onboarding, limits and reserve from a ready report, without reopening the site."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Отказ по 115-ФЗ?",
+          "A refusal under 115-FZ?"
+        ],
+        "n": [
+          "Оформить отказ",
+          "Handle the refusal"
+        ],
+        "w": [
+          "Сотрудник по ПОД/ФТ",
+          "AML/CFT officer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "t": [
+          "Отказ по 115-ФЗ — зона сотрудника по ПОД/ФТ: агент только собирает для него основания.",
+          "A refusal under the AML law is the AML/CFT officer’s call: the agent only gathers the grounds for it."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить договор",
+          "Prepare the contract"
+        ],
+        "w": [
+          "Агент договора",
+          "Contract agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент договора сразу готовит договор и отправляет его мерчанту по ЭДО — магазин подключается за 1 рабочий день.",
+          "The contract agent drafts the contract at once and sends it to the merchant via e-document exchange — the store goes live in 1 business day."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка сайта и договор — агентам. Решение о подключении — риск-менеджеру.",
+      "Site checks and contract — to the agents. Approval — to the risk manager."
+    ]
+  },
+  "lg03-02": {
+    "ru": "009c5ea907",
+    "unit": "day",
+    "title": [
+      "Как выигрывать / на 40% больше споров по чарджбэкам",
+      "How to win / 40% more chargeback disputes"
+    ],
+    "kc": [
+      "выигранные споры",
+      "disputes won"
+    ],
+    "stages": [
+      [
+        "Чарджбэк",
+        "Chargeback"
+      ],
+      [
+        "Доказательства",
+        "Evidence"
+      ],
+      [
+        "Ответ банку",
+        "Bank response"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать чарджбэк",
+          "Review the chargeback"
+        ],
+        "w": [
+          "Специалист по спорам",
+          "Disputes specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          840
+        ],
+        "t": [
+          "Около 5 тыс. чарджбэков в месяц специалисты разбирали вручную: какой платёж, какой мерчант, какой код причины.",
+          "Specialists went through about 5,000 chargebacks a month by hand: which payment, which merchant, which reason code."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать мерчанту",
+          "Write to the merchant"
+        ],
+        "w": [
+          "Специалист по спорам",
+          "Disputes specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          500
+        ],
+        "t": [
+          "Мерчанту писали и просили доказательства — каждый раз своими словами и не всегда то, что нужно по коду причины.",
+          "They emailed the merchant asking for evidence — in their own words each time, and not always what the reason code called for."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ждать чеки и трек-номера",
+          "Chase receipts and tracking"
+        ],
+        "w": [
+          "Специалист по спорам",
+          "Disputes specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          840
+        ],
+        "loop": [
+          "прислал не всё — снова",
+          "items missing — ask again"
+        ],
+        "t": [
+          "Чеки, трек-номера и переписку с покупателем мерчанты присылали частями, и специалист напоминал снова, пока шёл срок ответа банку.",
+          "Merchants sent receipts, tracking numbers and buyer correspondence in bits, and the specialist kept reminding them while the bank’s deadline ran."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать пакет в почте",
+          "Assemble the pack in email"
+        ],
+        "w": [
+          "Специалист по спорам",
+          "Disputes specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          840
+        ],
+        "t": [
+          "Пакет доказательств собирали из писем вручную — если всё успело прийти.",
+          "The evidence pack was put together from emails by hand — if everything had arrived in time."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить банку-эквайеру",
+          "Answer the acquiring bank"
+        ],
+        "w": [
+          "Специалист по спорам",
+          "Disputes specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          340
+        ],
+        "t": [
+          "Половину споров закрывали без защиты: срок ответа проходил, деньги списывали с мерчанта. Выигрывали 35% споров.",
+          "Half the disputes closed with no defence: the deadline passed and the money was taken from the merchant. 35% of disputes were won."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать по коду причины",
+          "Sort by reason code"
+        ],
+        "w": [
+          "Агент разбора чарджбэков",
+          "Chargeback review agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          3
+        ],
+        "t": [
+          "Агент разбора чарджбэков забирает чарджбэк с портала споров, определяет код причины и ставит срок ответа с запасом.",
+          "The chargeback review agent picks up the chargeback from the disputes portal, reads the reason code and sets a response deadline with a margin."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Запросить доказательства",
+          "Request the evidence"
+        ],
+        "w": [
+          "Агент запроса доказательств",
+          "Evidence request agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          4,
+          3
+        ],
+        "t": [
+          "Агент запроса доказательств сразу просит у мерчанта в личном кабинете ровно то, что нужно по коду причины, и сам напоминает.",
+          "The evidence request agent immediately asks the merchant, in their account, for exactly what the reason code needs and sends the reminders itself."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оценить шансы",
+          "Assess the chances"
+        ],
+        "w": [
+          "Агент оценки шансов",
+          "Chances assessment agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент оценки шансов сверяет доставку, 3-D Secure и историю покупателя в процессинге и оценивает, стоит ли спорить.",
+          "The chances assessment agent checks delivery, 3-D Secure and the buyer’s history in processing and judges whether the dispute is worth fighting."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, спорить ли",
+          "Decide whether to contest"
+        ],
+        "w": [
+          "Специалист по спорам",
+          "Disputes specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          340
+        ],
+        "t": [
+          "Специалист решает, оспаривать чарджбэк или принять. Слабые дела агент показывает ему заранее, а не в последний день.",
+          "The specialist decides whether to contest the chargeback or accept it. The agent flags weak cases early, not on the last day."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Спорный случай?",
+          "A disputed case?"
+        ],
+        "n": [
+          "Разобрать с мерчантом",
+          "Settle it with the merchant"
+        ],
+        "w": [
+          "Специалист по спорам",
+          "Disputes specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Спорные случаи специалист разбирает с мерчантом сам.",
+          "Disputed cases the specialist sorts out with the merchant personally."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Собрать пакет для ответа",
+          "Build the response pack"
+        ],
+        "w": [
+          "Агент пакета для ответа",
+          "Response package agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          3
+        ],
+        "t": [
+          "Агент пакета для ответа собирает доказательства в пакет по требованиям банка-эквайера.",
+          "The response package agent assembles the evidence into a pack that meets the acquiring bank’s requirements."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отправить ответ банку",
+          "Send the bank the answer"
+        ],
+        "w": [
+          "Специалист по спорам",
+          "Disputes specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          170
+        ],
+        "t": [
+          "Готовый пакет специалист отправляет банку-эквайеру до срока — теперь выигрываем 49% споров.",
+          "The specialist sends the finished pack to the acquiring bank before the deadline — 49% of disputes are now won."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор и доказательства — агентам. Спорить или нет — специалисту.",
+      "Review and evidence — to the agents. Contest or not — to the specialist."
+    ]
+  },
+  "lg03-03": {
+    "ru": "9cf42e9d4b",
+    "unit": "hour",
+    "title": [
+      "Как на 35% снизить потери / от оплат украденными картами",
+      "How to cut losses from stolen-card payments / by 35%"
+    ],
+    "kc": [
+      "потери в год",
+      "annual losses"
+    ],
+    "stages": [
+      [
+        "Серая зона",
+        "Grey zone"
+      ],
+      [
+        "Проверка",
+        "Review"
+      ],
+      [
+        "Решение и правила",
+        "Decision and rules"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать данные платежа",
+          "Gather the payment data"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Anti-fraud analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.3,
+          2000
+        ],
+        "t": [
+          "Правила антифрода отправляли на ручную проверку около 20 тыс. платежей в день. Историю карты и устройства аналитик собирал по разным экранам.",
+          "The anti-fraud rules sent about 20,000 payments a day for manual review. The analyst pieced together the card and device history across different screens."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оценить риск на глаз",
+          "Judge the risk by eye"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Anti-fraud analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          2000
+        ],
+        "t": [
+          "Риск оценивали по опыту, без связи с прошлыми мошенническими операциями и данными мерчанта.",
+          "Risk was judged from experience, without links to past fraud or the merchant’s data."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пропустить пакетом",
+          "Release in a batch"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Anti-fraud analyst"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          1.5,
+          400
+        ],
+        "t": [
+          "Не успевали — и пропускали непроверенные платежи пакетом по истечении времени. Мошеннические проходили, следом приходили чарджбэки.",
+          "When they fell behind, unchecked payments were released in a batch once time ran out. Fraudulent ones went through and chargebacks followed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить по сомнительным",
+          "Rule on doubtful ones"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Anti-fraud analyst"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          0.2,
+          1400
+        ],
+        "t": [
+          "Платежи, до которых доходили руки, решали с запасом: лишние отказы честным покупателям злили мерчантов.",
+          "Payments that did get reviewed were decided on the safe side: needless declines of honest buyers angered merchants."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать досье платежа",
+          "Build the payment file"
+        ],
+        "w": [
+          "Агент досье платежа",
+          "Payment file agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          4
+        ],
+        "t": [
+          "Агент досье платежа за секунды собирает историю карты и устройства, связи с прошлыми мошенническими операциями по базе ФинЦЕРТ и данные мерчанта.",
+          "In seconds the payment file agent gathers the card and device history, links to past fraud from the FinCERT database and the merchant’s data."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Оценить и объяснить",
+          "Score and explain"
+        ],
+        "w": [
+          "Агент оценки риска",
+          "Risk assessment agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          4
+        ],
+        "t": [
+          "Агент оценки риска ставит оценку каждому платежу и объясняет её: что совпало со схемой, что выбивается из привычек покупателя.",
+          "The risk assessment agent scores every payment and explains the score: what matches a known scheme and what is out of character for the buyer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выстроить очередь",
+          "Line up the queue"
+        ],
+        "w": [
+          "Агент очереди аналитиков",
+          "Analyst queue agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "Агент очереди аналитиков ставит сложные платежи первыми, а очевидные собирает в группы.",
+          "The analyst queue agent puts the hard payments first and groups the obvious ones."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Решить очевидные пакетом",
+          "Clear obvious ones in bulk"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Anti-fraud analyst"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.3,
+          320
+        ],
+        "t": [
+          "Очевидные случаи аналитик решает пакетом — по готовым оценкам, а не по таймауту.",
+          "The analyst clears obvious cases in bulk — on the ready scores, not on a timeout."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить сложные платежи",
+          "Decide the hard payments"
+        ],
+        "w": [
+          "Аналитик антифрода",
+          "Anti-fraud analyst"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.2,
+          1200
+        ],
+        "t": [
+          "Сложные платежи аналитик получает первыми и выбирает: пропустить, запросить 3-D Secure или отказать. Лишних отказов меньше.",
+          "The analyst gets the hard payments first and chooses: approve, request 3-D Secure or decline. There are fewer needless declines."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить новые правила",
+          "Propose new rules"
+        ],
+        "w": [
+          "Агент новых правил",
+          "New rules agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Агент новых правил замечает свежие схемы и предлагает под них правила для антифрод-системы.",
+          "The new rules agent spots fresh schemes and proposes rules for the anti-fraud system to catch them."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить правила",
+          "Approve the rules"
+        ],
+        "w": [
+          "Руководитель антифрода",
+          "Head of anti-fraud"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          4,
+          6
+        ],
+        "t": [
+          "Руководитель утверждает новые правила и ограничения для мерчантов с ростом мошенничества — потери 130 млн ₽ в год вместо 200.",
+          "The head approves new rules and restrictions for merchants with rising fraud — losses are ₽130M a year instead of ₽200M."
+        ]
+      }
+    ],
+    "end": [
+      "Досье и оценка — агентам. Сомнительные платежи — аналитику.",
+      "Files and scoring — to the agents. Doubtful payments — to the analyst."
+    ]
+  },
+  "lg03-04": {
+    "ru": "05f5aeb2c5",
+    "unit": "hour",
+    "title": [
+      "Как поднять долю успешных платежей / с 86% до 88%",
+      "How to raise the payment success rate / from 86% to 88%"
+    ],
+    "kc": [
+      "успешные платежи",
+      "success rate"
+    ],
+    "stages": [
+      [
+        "Отказы",
+        "Declines"
+      ],
+      [
+        "Разбор причин",
+        "Cause analysis"
+      ],
+      [
+        "Маршрут и мерчант",
+        "Route and merchant"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Узнать о сбое из жалоб",
+          "Spot failures via complaints"
+        ],
+        "w": [
+          "Поддержка",
+          "Support"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          3,
+          60
+        ],
+        "t": [
+          "О сбое у банка-эмитента или эквайера узнавали из жалоб мерчантов — через несколько часов, когда отказы уже шли потоком.",
+          "A failure at an issuing or acquiring bank came to light through merchant complaints — hours later, when declines were already pouring in."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти причину сбоя",
+          "Find the failure’s cause"
+        ],
+        "w": [
+          "Дежурный инженер",
+          "On-call engineer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          80
+        ],
+        "t": [
+          "Дежурный инженер искал по логам и мониторингу, у какого эквайера выросли отказы и почему, — ещё пара часов.",
+          "The on-call engineer dug through logs and monitoring to see which acquirer’s declines had jumped and why — another couple of hours."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать отказы за неделю",
+          "Review the week’s declines"
+        ],
+        "w": [
+          "Аналитик платежей",
+          "Payments analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          4,
+          32
+        ],
+        "t": [
+          "Раз в неделю аналитик разбирал отказы по выгрузке: по кодам, банкам и эквайерам — вручную, полдня.",
+          "Once a week an analyst went through declines in an export — by code, bank and acquirer, by hand, for half a day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сменить маршрут вручную",
+          "Reroute by hand"
+        ],
+        "w": [
+          "Дежурный инженер",
+          "On-call engineer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          40
+        ],
+        "t": [
+          "Маршрутизацию на другого эквайера меняли вручную, и пока разбирались, платежи продолжали отказывать.",
+          "Routing to another acquirer was changed by hand, and payments kept failing while that was worked out."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить мерчантам",
+          "Reply to merchants"
+        ],
+        "w": [
+          "Поддержка",
+          "Support"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2,
+          120
+        ],
+        "t": [
+          "Мерчантам отвечали по одному — тем, кто написал сам. Успешных платежей было 86%.",
+          "Merchants got answers one at a time — only those who wrote in. The payment success rate stood at 86%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Следить за отказами",
+          "Watch declines"
+        ],
+        "w": [
+          "Агент мониторинга отказов",
+          "Decline monitoring agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.08,
+          1
+        ],
+        "t": [
+          "Агент мониторинга отказов каждые 5 минут смотрит отказы по кодам, банкам-эмитентам, эквайерам и мерчантам и замечает всплеск за минуты.",
+          "Every 5 minutes the decline monitoring agent checks declines by code, issuing bank, acquirer and merchant, and spots a spike within minutes."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти причину",
+          "Find the cause"
+        ],
+        "w": [
+          "Агент поиска причин",
+          "Root cause agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент поиска причин сразу находит, где сбой: у эмитента, у эквайера, в шлюзе или в СБП.",
+          "The root cause agent pinpoints the failure straight away: the issuer, the acquirer, a gateway or the Faster Payments System."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Предложить новый маршрут",
+          "Suggest a new route"
+        ],
+        "w": [
+          "Агент маршрутизации",
+          "Routing agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент маршрутизации предлагает перенаправить платежи на другого эквайера и показывает, сколько отказов это снимет.",
+          "The routing agent proposes sending payments through another acquirer and shows how many declines that would remove."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подтвердить смену маршрута",
+          "Confirm the route change"
+        ],
+        "w": [
+          "Дежурный инженер",
+          "On-call engineer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.25,
+          10
+        ],
+        "t": [
+          "Дежурный инженер платёжной инфраструктуры подтверждает смену маршрута — за минуты, а не через часы.",
+          "The on-call payment infrastructure engineer confirms the route change — in minutes rather than hours."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Сбой повторяется?",
+          "A recurring failure?"
+        ],
+        "n": [
+          "Договориться с эквайером",
+          "Negotiate with the acquirer"
+        ],
+        "w": [
+          "Менеджер по эквайерам",
+          "Acquiring manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Если сбой у банка повторяется, менеджер договаривается с банком-эквайером, а продукт решает о новых способах оплаты.",
+          "If a bank keeps failing, the manager negotiates with the acquirer, and the product team decides on new payment methods."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Написать мерчантам",
+          "Notify merchants"
+        ],
+        "w": [
+          "Агент уведомлений мерчантов",
+          "Merchant notification agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент уведомлений мерчантов сам пишет мерчантам в Telegram и личный кабинет, что случилось и когда всё заработало.",
+          "The merchant notification agent writes to merchants in Telegram and their account about what happened and when it was fixed."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить разбор недели",
+          "Prepare the weekly review"
+        ],
+        "w": [
+          "Агент поиска причин",
+          "Root cause agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Раз в неделю агент поиска причин готовит разбор отказов с расчётом потерянного оборота — успешных платежей теперь 88%.",
+          "Once a week the root cause agent prepares a decline review with lost turnover estimated — the success rate is now 88%."
+        ]
+      }
+    ],
+    "end": [
+      "Мониторинг и разбор — агентам. Смена маршрута — инженеру.",
+      "Monitoring and analysis — to the agents. Route changes — to the engineer."
+    ]
+  },
+  "lg03-05": {
+    "ru": "4515ba9812",
+    "unit": "hour",
+    "title": [
+      "Как отвечать мерчантам / за 5 минут вместо 3 часов",
+      "How to answer merchants / in 5 minutes instead of 3 hours"
+    ],
+    "kc": [
+      "первый ответ",
+      "first response"
+    ],
+    "stages": [
+      [
+        "Вопрос",
+        "Question"
+      ],
+      [
+        "Поиск и ответ",
+        "Lookup and answer"
+      ],
+      [
+        "Задача инженеру",
+        "Engineer task"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать общую очередь",
+          "Sort the shared queue"
+        ],
+        "w": [
+          "Оператор поддержки",
+          "Support operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2.5,
+          1000
+        ],
+        "t": [
+          "Около 3 тыс. вопросов в день — «где выплата», «почему отказ», «как подключить СБП» — шли в общую очередь. Ночью ждали до утра.",
+          "About 3,000 questions a day — “where’s my payout”, “why the decline”, “how do I connect Faster Payments” — went into one queue. At night they waited until morning."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти платёж и ответить",
+          "Find the payment and reply"
+        ],
+        "w": [
+          "Оператор поддержки",
+          "Support operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.5,
+          7000
+        ],
+        "t": [
+          "Оператор искал платёж в процессинге и отвечал. Первого ответа мерчант ждал около 3 часов.",
+          "The operator looked the payment up in processing and replied. The merchant waited about 3 hours for a first answer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переслать инженеру",
+          "Forward to an engineer"
+        ],
+        "w": [
+          "Оператор поддержки",
+          "Support operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.2,
+          500
+        ],
+        "t": [
+          "Всё, что сложнее справки, оператор пересылал инженеру — часто без логов и шагов воспроизведения.",
+          "Anything beyond a simple lookup was forwarded to an engineer, often without logs or steps to reproduce."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать ошибку интеграции",
+          "Debug the integration"
+        ],
+        "w": [
+          "Инженер поддержки",
+          "Support engineer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          6,
+          2500
+        ],
+        "loop": [
+          "нет логов — снова мерчанту",
+          "no logs — back to merchant"
+        ],
+        "t": [
+          "Инженер начинал с того, что переспрашивал мерчанта: логи, запрос, ответ API. Переписка шла по кругу.",
+          "The engineer started by asking the merchant again for logs, the request and the API response. The thread went round in circles."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ответить в чате и почте",
+          "Reply in chat and email"
+        ],
+        "w": [
+          "Агент ответов мерчантам",
+          "Merchant answers agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.08,
+          5
+        ],
+        "t": [
+          "Агент ответов мерчантам принимает вопросы в чате личного кабинета, почте и Telegram круглосуточно и отвечает за минуты.",
+          "The merchant answers agent takes questions in the account chat, email and Telegram around the clock and replies within minutes."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти платёж и выплату",
+          "Find payment and payout"
+        ],
+        "w": [
+          "Агент поиска платежей и выплат",
+          "Payment and payout search agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          5
+        ],
+        "t": [
+          "Агент поиска платежей и выплат находит операцию в процессинге по номеру и объясняет код отказа простыми словами.",
+          "The payment and payout search agent finds the transaction in processing by its number and explains the decline code in plain words."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить интеграцию",
+          "Check the integration"
+        ],
+        "w": [
+          "Агент диагностики интеграции",
+          "Integration diagnostics agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          3
+        ],
+        "t": [
+          "Агент диагностики интеграции сверяет запрос мерчанта с документацией API и логами и частые ошибки находит сам.",
+          "The integration diagnostics agent checks the merchant’s request against the API docs and logs and finds common mistakes on its own."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Завести задачу инженеру",
+          "Open an engineer task"
+        ],
+        "w": [
+          "Агент задач инженерам",
+          "Engineer tasks agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          3
+        ],
+        "t": [
+          "Если нужен инженер, агент задач инженерам заводит задачу в Naumen Service Desk с логами и шагами воспроизведения.",
+          "If an engineer is needed, the engineer tasks agent opens a ticket in Naumen Service Desk with logs and steps to reproduce."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать ошибку интеграции",
+          "Debug the integration"
+        ],
+        "w": [
+          "Инженер поддержки",
+          "Support engineer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          3,
+          1700
+        ],
+        "t": [
+          "Инженер поддержки получает только сложные случаи и сразу с логами — переспрашивать мерчанта не нужно.",
+          "The support engineer gets only the hard cases, with logs attached, so there is no need to go back to the merchant."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Спорное удержание?",
+          "A disputed hold?"
+        ],
+        "n": [
+          "Передать менеджеру",
+          "Pass to the manager"
+        ],
+        "w": [
+          "Аккаунт-менеджер",
+          "Account manager"
+        ],
+        "x": "human",
+        "r": 1200,
+        "t": [
+          "Крупных мерчантов и спорные удержания ведёт менеджер — агент передаёт их ему с историей обращений.",
+          "Large merchants and disputed holds stay with the manager — the agent hands them over with the full request history."
+        ]
+      }
+    ],
+    "end": [
+      "Ответы и поиск платежей — агентам. Ошибки интеграции — инженеру.",
+      "Answers and lookups — to the agents. Integration bugs — to the engineer."
+    ]
+  },
+  "lg03-06": {
+    "ru": "869ac75e59",
+    "unit": "day",
+    "title": [
+      "Как на 60% сократить потери / на расхождениях сверки с банками",
+      "How to cut losses on bank reconciliation discrepancies / by 60%"
+    ],
+    "kc": [
+      "потери в год",
+      "annual losses"
+    ],
+    "stages": [
+      [
+        "Сверка",
+        "Reconciliation"
+      ],
+      [
+        "Расхождения",
+        "Discrepancies"
+      ],
+      [
+        "Корректировки",
+        "Adjustments"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Свести реестры в Excel",
+          "Match registers in Excel"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          180
+        ],
+        "t": [
+          "Каждый день 20 реестров банков-эквайеров и СБП сводили с процессингом в Excel и скриптах — около 3 млн операций.",
+          "Every day 20 registers from acquiring banks and the Faster Payments System were matched against processing in Excel and scripts — about 3 million transactions."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать тысячи строк",
+          "Work through the rows"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          10,
+          700
+        ],
+        "t": [
+          "Расхождения выгружались тысячами строк, и бухгалтеры разбирали их неделями.",
+          "Discrepancies came out in thousands of rows, and accountants spent weeks working through them."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать запрос банку",
+          "Write to the bank"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          120
+        ],
+        "loop": [
+          "банк молчит — снова",
+          "no reply — write again"
+        ],
+        "t": [
+          "Запросы банкам писали по почте и напоминали вручную, пока банк не ответит.",
+          "Requests to banks went out by email, with reminders sent by hand until the bank replied."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить корректировку",
+          "Approve the adjustment"
+        ],
+        "w": [
+          "Финансовый контролёр",
+          "Financial controller"
+        ],
+        "x": "human",
+        "r": 1800,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "Корректировки финансовый контролёр утверждал по одной, без общей картины.",
+          "The financial controller approved adjustments one at a time, with no overall picture."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Удержать из выплаты",
+          "Hold from the payout"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          40
+        ],
+        "t": [
+          "Двойные списания и потерянные возвраты находили поздно: выплата продавцу уже ушла, и часть денег было не вернуть.",
+          "Double charges and lost refunds were found late: the seller had already been paid, and some money could not be recovered."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить реестры утром",
+          "Reconcile each morning"
+        ],
+        "w": [
+          "Агент сверки реестров",
+          "Register reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сверки реестров каждое утро сверяет реестры банков и СБП с процессингом и хранилищем данных.",
+          "Every morning the register reconciliation agent matches bank and Faster Payments registers against processing and the data warehouse."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Разложить по типам",
+          "Sort by type"
+        ],
+        "w": [
+          "Агент типов расхождений",
+          "Discrepancy types agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент типов расхождений раскладывает их по типам — нет в реестре, разная сумма, дубль, возврат без платежа — и готовит действие.",
+          "The discrepancy types agent sorts them by type — missing from the register, amount mismatch, duplicate, refund without payment — and prepares an action."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Отправить запрос банку",
+          "Send the bank a request"
+        ],
+        "w": [
+          "Агент запросов банкам",
+          "Bank requests agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          2,
+          1
+        ],
+        "t": [
+          "Агент запросов банкам отправляет запрос со списком операций и сам напоминает, пока банк не ответит.",
+          "The bank requests agent sends a request listing the transactions and follows up itself until the bank replies."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать сводку",
+          "Compile the summary"
+        ],
+        "w": [
+          "Агент сводки по сверке",
+          "Reconciliation summary agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент сводки по сверке готовит финансовому контролёру сводку: сколько расхождений, каких и на какую сумму.",
+          "The reconciliation summary agent gives the financial controller a summary: how many discrepancies, of what type and for how much."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить корректировки",
+          "Approve adjustments"
+        ],
+        "w": [
+          "Финансовый контролёр",
+          "Financial controller"
+        ],
+        "x": "human",
+        "r": 1800,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Финансовый контролёр утверждает корректировки и удержания по сводке, а главный бухгалтер отвечает за учёт.",
+          "The financial controller approves adjustments and holds from the summary, and the chief accountant is responsible for the books."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Крупное расхождение?",
+          "A large discrepancy?"
+        ],
+        "n": [
+          "Разобрать с банком",
+          "Settle with the bank"
+        ],
+        "w": [
+          "Финансовый контролёр",
+          "Financial controller"
+        ],
+        "x": "human",
+        "r": 1800,
+        "t": [
+          "Крупные расхождения контролёр разбирает с банком сам.",
+          "Large discrepancies the controller takes up with the bank personally."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Удержать из выплаты",
+          "Hold from the payout"
+        ],
+        "w": [
+          "1С:ERP",
+          "1C:ERP"
+        ],
+        "x": "system",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Утверждённое удержание 1С:ERP сама ставит в ближайшую выплату продавцу — потерь 20 млн ₽ в год вместо 50.",
+          "1C:ERP applies an approved hold to the seller’s next payout on its own — losses are ₽20M a year instead of ₽50M."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и запросы банкам — агентам. Корректировки — контролёру.",
+      "Matching and requests — to the agents. Adjustments — to the controller."
+    ]
+  },
+  "lg03-07": {
+    "ru": "ce5fbe6a9c",
+    "unit": "day",
+    "title": [
+      "Как на 30% сократить отток / отправителей денежных переводов",
+      "How to cut churn of money transfer senders / by 30%"
+    ],
+    "kc": [
+      "отток за квартал",
+      "quarterly churn"
+    ],
+    "stages": [
+      [
+        "Признаки ухода",
+        "Churn signs"
+      ],
+      [
+        "Причина",
+        "Cause"
+      ],
+      [
+        "Возврат клиента",
+        "Win-back"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить базу за месяц",
+          "Export the monthly base"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          2,
+          16
+        ],
+        "t": [
+          "Раз в месяц маркетолог выгружал из CRM всех 1,2 млн активных отправителей одним списком — без истории переводов.",
+          "Once a month the marketer exported all 1.2 million active senders from the CRM as one list — without their transfer history."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сравнить курсы вручную",
+          "Compare rates by hand"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          5,
+          20
+        ],
+        "t": [
+          "Курсы и тарифы конкурентов сравнивали вручную и редко — кто из клиентов ушёл из-за них, не видел никто.",
+          "Rival rates and fees were compared by hand and rarely — nobody could see which clients had left because of them."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Узнать о сбое из жалобы",
+          "Find failures in complaints"
+        ],
+        "w": [
+          "Оператор поддержки",
+          "Support operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          3,
+          600
+        ],
+        "t": [
+          "О неудачном переводе узнавали, только если клиент писал в поддержку. Многие не писали, а просто уходили.",
+          "A failed transfer only came to light if the client contacted support. Many did not — they just left."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить проблему перевода",
+          "Fix the transfer problem"
+        ],
+        "w": [
+          "Оператор поддержки",
+          "Support operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          1,
+          1000
+        ],
+        "t": [
+          "Проблему с переводом поддержка решала — часто когда клиент уже отправил деньги через конкурента.",
+          "Support solved the transfer problem — often after the client had already sent the money through a competitor."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить общую акцию",
+          "Approve a general promo"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          2,
+          8
+        ],
+        "t": [
+          "Маркетолог утверждал одну акцию на месяц — для всех стран и всех клиентов сразу.",
+          "The marketer approved one promotion for the month — for every country and every client at once."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разослать акцию всем",
+          "Send the promo to all"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          3,
+          24
+        ],
+        "t": [
+          "Акцию рассылали всем одинаково. Клиент, который переводил домой каждую неделю, её не замечал — за квартал уходили 20% отправителей.",
+          "The promo went to everyone the same way. A client who sent money home every week ignored it — 20% of senders left each quarter."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Заметить пропуск перевода",
+          "Spot a missed transfer"
+        ],
+        "w": [
+          "Агент признаков ухода",
+          "Churn signs agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент признаков ухода каждый день смотрит историю переводов и замечает, что клиент пропустил привычный перевод домой.",
+          "Every day the churn signs agent reviews transfer history and notices when a client has skipped their usual transfer home."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти причину ухода",
+          "Find the reason"
+        ],
+        "w": [
+          "Агент причин ухода",
+          "Churn reasons agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент причин ухода проверяет, что случилось: сбой, отказ или курс хуже, чем у конкурентов, по мониторингу курсов.",
+          "The churn reasons agent checks what happened: a failure, a decline, or a worse rate than rivals according to rate monitoring."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Курс хуже по стране?",
+          "Worse rates in a country?"
+        ],
+        "n": [
+          "Пересмотреть тариф страны",
+          "Revise the country tariff"
+        ],
+        "w": [
+          "Руководитель направления",
+          "Head of the line"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Если клиенты уходят из-за курса по целой стране, тариф меняет руководитель направления.",
+          "If clients leave over the rate across a whole country, the head of the line changes the tariff."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Передать сбой в поддержку",
+          "Pass failures to support"
+        ],
+        "w": [
+          "Агент передачи в поддержку",
+          "Support handoff agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          5
+        ],
+        "t": [
+          "Неудачный перевод агент передачи в поддержку сразу отдаёт поддержке с данными операции — не дожидаясь жалобы.",
+          "The support handoff agent passes a failed transfer to support with the transaction details at once — without waiting for a complaint."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Решить проблему перевода",
+          "Fix the transfer problem"
+        ],
+        "w": [
+          "Оператор поддержки",
+          "Support operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          1,
+          800
+        ],
+        "t": [
+          "Поддержка решает проблему с переводом, пока клиент ещё не ушёл к конкуренту.",
+          "Support fixes the transfer problem before the client goes to a competitor."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить предложения",
+          "Approve the offers"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketer"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          6
+        ],
+        "t": [
+          "Маркетолог утверждает шаблоны предложений и бюджет скидок — в его рамках агент выбирает тариф для клиента.",
+          "The marketer approves offer templates and the discount budget, and within it the agent picks a tariff for each client."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Написать на родном языке",
+          "Write in their language"
+        ],
+        "w": [
+          "Агент предложений на родном языке",
+          "Native-language offers agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент предложений на родном языке пишет в приложение и Telegram на узбекском, таджикском или киргизском — отток за квартал 14%.",
+          "The native-language offers agent writes in the app and Telegram in Uzbek, Tajik or Kyrgyz — quarterly churn is down to 14%."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск уходящих и письма — агентам. Бюджет скидок — маркетологу.",
+      "Churn signals and offers — to the agents. Discount budget — to the marketer."
+    ]
+  },
+  "lg03-08": {
+    "ru": "23db841e33",
+    "unit": "hour",
+    "title": [
+      "Как в 2 раза сократить простой / платёжных терминалов",
+      "How to cut / payment terminal downtime 2x"
+    ],
+    "kc": [
+      "простой терминалов",
+      "terminal downtime"
+    ],
+    "stages": [
+      [
+        "Сигналы",
+        "Signals"
+      ],
+      [
+        "План выездов",
+        "Visit plan"
+      ],
+      [
+        "Выезд и ремонт",
+        "Visit and repair"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Смотреть мониторинг",
+          "Watch the monitoring"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          4,
+          2500
+        ],
+        "t": [
+          "Диспетчеры смотрели мониторинг 25 тыс. терминалов. Терминал стоял, пока его не заметят: нет связи, замяло купюру, переполнена кассета.",
+          "Dispatchers watched monitoring for 25,000 terminals. A terminal stayed down until someone noticed: no connection, a jammed note, a full cassette."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Раздать заявки по телефону",
+          "Assign jobs by phone"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          3500
+        ],
+        "t": [
+          "Заявки техникам раздавали по телефону, по одной — около 1,5 тыс. выездов в день.",
+          "Jobs went out to technicians by phone, one at a time — about 1,500 visits a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ставить инкассацию по графику",
+          "Schedule fixed cash runs"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2,
+          300
+        ],
+        "t": [
+          "Инкассация ездила по графику, а не по заполнению: одни кассеты стояли полупустыми, другие переполнялись.",
+          "Cash collection ran on a fixed schedule, not on fill levels: some cassettes sat half empty while others overflowed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Починить на месте",
+          "Repair on site"
+        ],
+        "w": [
+          "Техник",
+          "Technician"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Техник ехал на заявку и чинил на месте — часто туда же, где утром уже была инкассация.",
+          "The technician drove out and repaired on site — often to the same spot the cash collectors had visited that morning."
+        ],
+        "ns": 1
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать зависшие платежи",
+          "Sort out stuck payments"
+        ],
+        "w": [
+          "Оператор поддержки",
+          "Support operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          8,
+          800
+        ],
+        "t": [
+          "Зависшие в сломанном терминале платежи разбирали по звонкам клиентов, уже после ремонта. Простой сети держался на 6%.",
+          "Payments stuck in a broken terminal were handled when customers called, after the repair. Network downtime held at 6%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Следить за сигналами",
+          "Watch terminal signals"
+        ],
+        "w": [
+          "Агент мониторинга терминалов",
+          "Terminal monitoring agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Агент мониторинга терминалов видит сбой сразу — нет связи, замятая купюра, кончается бумага — и ставит выезд в план.",
+          "The terminal monitoring agent sees a fault at once — no connection, a jammed note, paper running out — and puts a visit on the plan."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Спрогнозировать заполнение",
+          "Forecast cassette fill"
+        ],
+        "w": [
+          "Агент прогноза инкассации",
+          "Cash collection forecast agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент прогноза инкассации прогнозирует, когда переполнится кассета и закончится бумага, — инкассация едет по заполнению.",
+          "The cash collection forecast agent predicts when a cassette will fill up and paper will run out, so collection follows fill levels."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать маршрут выездов",
+          "Build the visit route"
+        ],
+        "w": [
+          "Агент плана выездов",
+          "Visit plan agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.2,
+          5
+        ],
+        "t": [
+          "Агент плана выездов собирает выезды в один маршрут по картам: инкассация и мелкий ремонт за раз.",
+          "The visit plan agent combines visits into a single route on the map: cash collection and minor repairs in one trip."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить план дня",
+          "Approve the day’s plan"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.5,
+          860
+        ],
+        "t": [
+          "Диспетчер утверждает план дня и сам решает срочные случаи.",
+          "The dispatcher approves the day’s plan and handles urgent cases personally."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Точка всё время ломается?",
+          "Keeps breaking down?"
+        ],
+        "n": [
+          "Закрыть или перенести",
+          "Close or relocate"
+        ],
+        "w": [
+          "Руководитель сети",
+          "Network head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Какие точки закрыть или перенести, решает руководитель — по истории сбоев, которую ведёт агент.",
+          "Which points to close or move is the manager’s decision, based on the fault history the agent keeps."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Починить на месте",
+          "Repair on site"
+        ],
+        "w": [
+          "Техник",
+          "Technician"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Техник чинит на месте по заданию в мобильном приложении — заодно с инкассацией, один выезд вместо двух.",
+          "The technician repairs on site from a job in the mobile app — together with cash collection, one trip instead of two."
+        ],
+        "ns": 1
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сверить зависшие платежи",
+          "Reconcile stuck payments"
+        ],
+        "w": [
+          "Агент зависших платежей",
+          "Stuck payments agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент зависших платежей сверяет их с процессингом и передаёт поддержке — простой сети теперь 3%.",
+          "The stuck payments agent reconciles them with processing and passes them to support — network downtime is now 3%."
+        ]
+      }
+    ],
+    "end": [
+      "Мониторинг и маршруты — агентам. План дня — диспетчеру.",
+      "Monitoring and routes — to the agents. The day’s plan — to the dispatcher."
+    ]
+  },
+  "lg03-09": {
+    "ru": "716931b85a",
+    "unit": "day",
+    "title": [
+      "Как в 2 раза сократить отклонения / портфелей ДУ от модели стратегии",
+      "How to cut portfolio deviations / from the strategy model 2x"
+    ],
+    "kc": [
+      "портфели вне модели",
+      "off-model portfolios"
+    ],
+    "stages": [
+      [
+        "Модель и деньги",
+        "Model and cash"
+      ],
+      [
+        "Расчёт поручений",
+        "Order calculation"
+      ],
+      [
+        "Сделки",
+        "Trades"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Учесть пополнения",
+          "Track client top-ups"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          1,
+          160
+        ],
+        "t": [
+          "После решения инвесткомитета и пополнений клиентов аналитики собирали, какие из 15 тыс. портфелей ДУ пересчитать.",
+          "After investment committee decisions and client top-ups, analysts worked out which of 15,000 managed portfolios needed recalculating."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать сделки в Excel",
+          "Calculate trades in Excel"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          2,
+          800
+        ],
+        "t": [
+          "Что докупить и продать в каждом портфеле, считали в Excel по 12 стратегиям.",
+          "What to buy and sell in each portfolio was calculated in Excel across 12 strategies."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Учесть запреты и налоги",
+          "Apply bans, lots and taxes"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          1.5,
+          600
+        ],
+        "loop": [
+          "нарушен запрет — пересчитать",
+          "breaks a ban — redo"
+        ],
+        "t": [
+          "Запреты клиентов, лоты и налог при продаже учитывали вручную — находили ошибку и пересчитывали заново.",
+          "Client bans, lot sizes and tax on sales were applied by hand — errors turned up and the numbers were redone."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить поручения",
+          "Approve the orders"
+        ],
+        "w": [
+          "Портфельный управляющий",
+          "Portfolio manager"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          1,
+          120
+        ],
+        "t": [
+          "Управляющий утверждал поручения пачками по мере готовности — ребалансировка растягивалась на дни.",
+          "The portfolio manager approved orders in batches as they came — rebalancing dragged on for days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Исполнить сделки",
+          "Execute the trades"
+        ],
+        "w": [
+          "Трейдер",
+          "Trader"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          0.5,
+          160
+        ],
+        "t": [
+          "Трейдер исполнял сделки, а каждый пятый портфель всё равно жил не по модели.",
+          "The trader executed the trades, yet one portfolio in five still drifted from the model."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сравнить с моделью",
+          "Compare with the model"
+        ],
+        "w": [
+          "Агент отклонений от модели",
+          "Model deviation agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент отклонений от модели каждый день сравнивает все портфели с моделью стратегии — с учётом пополнений и свободных денег.",
+          "Every day the model deviation agent compares all portfolios with the strategy model, taking top-ups and free cash into account."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Учесть ограничения клиента",
+          "Apply client restrictions"
+        ],
+        "w": [
+          "Агент ограничений клиента",
+          "Client restrictions agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент ограничений клиента учитывает инвестиционную декларацию, риск-профиль, лоты и налог при продаже.",
+          "The client restrictions agent applies the investment declaration, risk profile, lot sizes and tax on sales."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить поручения",
+          "Draft trade orders"
+        ],
+        "w": [
+          "Агент поручений на сделки",
+          "Trade orders agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент поручений на сделки готовит поручения в учётной системе УК и поясняет каждое исключение.",
+          "The trade orders agent drafts orders in the management company’s accounting system and explains every exception."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить пакет поручений",
+          "Approve the order pack"
+        ],
+        "w": [
+          "Портфельный управляющий",
+          "Portfolio manager"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          0.5,
+          80
+        ],
+        "t": [
+          "Портфельный управляющий утверждает пакет поручений целиком и решает по исключениям.",
+          "The portfolio manager approves the whole order pack and rules on exceptions."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Близко к лимиту?",
+          "Close to a limit?"
+        ],
+        "n": [
+          "Проверить лимиты",
+          "Check the limits"
+        ],
+        "w": [
+          "Риск-менеджер",
+          "Risk manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Если сделка подходит к лимиту, её смотрит риск-менеджер — он отвечает за соблюдение деклараций.",
+          "If a trade nears a limit, the risk manager reviews it — they are responsible for compliance with declarations."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Исполнить сделки",
+          "Execute the trades"
+        ],
+        "w": [
+          "Трейдер",
+          "Trader"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          160
+        ],
+        "t": [
+          "Трейдер исполняет сделки через QUIK на Московской бирже — портфелей вне модели теперь 10%.",
+          "The trader executes the trades through QUIK on the Moscow Exchange — off-model portfolios are down to 10%."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёт поручений — агентам. Утверждение — управляющему.",
+      "Order calculations — to the agents. Approval — to the portfolio manager."
+    ]
+  },
+  "lg03-10": {
+    "ru": "c2c1cdfceb",
+    "unit": "day",
+    "title": [
+      "Как на 55% сократить штрафы / за нарушения мерчантов",
+      "How to cut fines / for merchant violations by 55%"
+    ],
+    "kc": [
+      "штрафы в год",
+      "annual fines"
+    ],
+    "stages": [
+      [
+        "Мониторинг",
+        "Monitoring"
+      ],
+      [
+        "Нарушение",
+        "Violation"
+      ],
+      [
+        "Решение",
+        "Decision"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Проверить сайт по жалобе",
+          "Check a site on complaint"
+        ],
+        "w": [
+          "Аналитик комплаенса",
+          "Compliance analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          3,
+          60
+        ],
+        "t": [
+          "После подключения 70 тыс. сайтов мерчантов проверяли только по жалобам — до остальных руки не доходили.",
+          "After onboarding, the 70,000 merchant websites were checked only on complaints — the rest went unwatched."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти нарушение задним числом",
+          "Trace it after the fact"
+        ],
+        "w": [
+          "Аналитик комплаенса",
+          "Compliance analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          5,
+          120
+        ],
+        "t": [
+          "Казино под видом магазина, запрещённые товары и чужие платежи находили, когда банк-партнёр или платёжная система уже присылали штраф.",
+          "Casinos posing as shops, banned goods and third-party payments were found once the partner bank or payment system had already sent a fine."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать доказательства",
+          "Collect evidence"
+        ],
+        "w": [
+          "Аналитик комплаенса",
+          "Compliance analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          3,
+          100
+        ],
+        "t": [
+          "Скриншоты сайта и выписки по обороту собирали вручную из личного кабинета и процессинга.",
+          "Site screenshots and turnover statements were gathered by hand from the merchant account and processing."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о мерах",
+          "Decide on measures"
+        ],
+        "w": [
+          "Офицер комплаенса",
+          "Compliance officer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Офицер комплаенса решал, ограничить или отключить мерчанта, — уже после штрафа. Штрафы доходили до 40 млн ₽ в год.",
+          "The compliance officer decided whether to restrict or disconnect the merchant — after the fine. Fines reached ₽40M a year."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать мерчанту",
+          "Write to the merchant"
+        ],
+        "w": [
+          "Аналитик комплаенса",
+          "Compliance analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "Письмо мерчанту с требованием писали каждый раз с нуля.",
+          "The letter to the merchant was written from scratch every time."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Обойти сайты за неделю",
+          "Crawl sites weekly"
+        ],
+        "w": [
+          "Агент обхода сайтов",
+          "Website crawl agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Агент обхода сайтов каждую неделю обходит все 70 тыс. сайтов и сравнивает их с тем, что проверяли при подключении.",
+          "Every week the website crawl agent visits all 70,000 sites and compares them with what was checked at onboarding."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Сверить оборот с профилем",
+          "Check turnover vs profile"
+        ],
+        "w": [
+          "Агент профиля оборота",
+          "Turnover profile agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Одновременно агент профиля оборота сверяет оборот с профилем: ночные всплески, чужие платежи, дробление сумм.",
+          "Meanwhile the turnover profile agent compares turnover with the profile: night-time spikes, third-party payments, split amounts."
+        ],
+        "par": 1
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с MCC",
+          "Check against the MCC"
+        ],
+        "w": [
+          "Агент сверки с MCC",
+          "MCC reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сверки с MCC ищет казино под видом магазина и запрещённые товары: продаёт ли мерчант то, с чем подключался.",
+          "The MCC reconciliation agent looks for casinos posing as shops and banned goods, checking that the merchant sells what it signed up for."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать дело",
+          "Build the case"
+        ],
+        "w": [
+          "Агент дела для комплаенса",
+          "Compliance case agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент дела для комплаенса собирает по подозрительным мерчантам дело с доказательствами в Яндекс Трекере и сверяет их с перечнями Росфинмониторинга.",
+          "The compliance case agent builds a case with evidence in Yandex Tracker for each suspicious merchant and checks them against Rosfinmonitoring lists."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить о мерах",
+          "Decide on measures"
+        ],
+        "w": [
+          "Офицер комплаенса",
+          "Compliance officer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          30
+        ],
+        "t": [
+          "Офицер комплаенса решает — предупредить, ограничить или отключить — до штрафа и отвечает перед банком-партнёром.",
+          "The compliance officer decides whether to warn, restrict or disconnect — before any fine — and answers to the partner bank."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отправить письмо мерчанту",
+          "Send the merchant a letter"
+        ],
+        "w": [
+          "Агент дела для комплаенса",
+          "Compliance case agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент дела для комплаенса отправляет мерчанту письмо, которое одобрил офицер, — штрафов 18 млн ₽ в год вместо 40.",
+          "The compliance case agent sends the merchant the letter the officer approved — fines are ₽18M a year instead of ₽40M."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Мерчант спорит?",
+          "The merchant objects?"
+        ],
+        "n": [
+          "Разобрать спор",
+          "Handle the dispute"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Если мерчант не согласен, спор с ним разбирает юрист.",
+          "If the merchant disagrees, a lawyer handles the dispute."
+        ]
+      }
+    ],
+    "end": [
+      "Обход сайтов и дела — агентам. Решение о мерах — офицеру комплаенса.",
+      "Crawls and case files — to the agents. Decisions — to the compliance officer."
+    ]
+  }
+}

@@ -1,0 +1,2878 @@
+{
+  "m15-01": {
+    "ru": "72b690457d",
+    "unit": "day",
+    "title": [
+      "Как на 40% сократить списания скоропорта / в магазине у дома",
+      "How to cut perishable write-offs / at a neighborhood store by 40%"
+    ],
+    "kc": [
+      "списания",
+      "write-offs"
+    ],
+    "stages": [
+      [
+        "Остатки",
+        "Stock check"
+      ],
+      [
+        "Заказ",
+        "Ordering"
+      ],
+      [
+        "Поставка",
+        "Delivery"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Обойти полки с блокнотом",
+          "Walk shelves with a pad"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.02,
+          57
+        ],
+        "t": [
+          "Перед каждым заказом собственник обходил полки с блокнотом: 18 поставщиков, около 40 заказов в неделю, минут по двадцать на каждый.",
+          "Before every order the owner walked the shelves with a notepad: 18 suppliers, about 40 orders a week, some twenty minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Продиктовать заказ на глаз",
+          "Dictate the order by eye"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.02,
+          42
+        ],
+        "t": [
+          "Заказ он диктовал торговым представителям «как в прошлый раз» — без учёта дня недели, праздников и сроков годности.",
+          "He dictated orders to the sales reps “same as last time” — without allowing for the day of the week, holidays or shelf life."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить подтверждения",
+          "Check confirmations"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          14
+        ],
+        "t": [
+          "Подтверждения приходили в WhatsApp вразнобой, собственник сверял их с блокнотом, когда доходили руки, — замены и недогруз всплывали у машины.",
+          "Confirmations arrived in WhatsApp at random; the owner checked them against his notepad when he found time, and substitutions and shortfalls surfaced at the truck."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять поставку",
+          "Receive the delivery"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          0.02,
+          71
+        ],
+        "t": [
+          "Поставки принимали продавцы — около 170 машин в месяц, минут по двадцать пять на каждую.",
+          "Salespeople received the deliveries — about 170 a month, some twenty-five minutes each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Списать просрочку",
+          "Write off expired stock"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "Ходовое кончалось к вечеру, а лишний кефир и салаты продавцы снимали с полки и списывали: 5% выручки скоропорта.",
+          "Fast sellers ran out by evening, while the extra kefir and salads were pulled from the shelves and written off: 5% of perishables revenue."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать скорость продаж",
+          "Calculate sales velocity"
+        ],
+        "w": [
+          "Агент прогноза продаж",
+          "Sales forecast agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Каждое утро агент прогноза продаж берёт продажи из Эвотора и остатки из Контур.Маркета и считает скорость продаж каждой позиции с учётом дня недели, праздников и сроков годности.",
+          "Every morning the sales forecast agent takes sales from Evotor and stock from Kontur.Market and calculates each item’s sales velocity, allowing for the weekday, holidays and shelf life."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать заказ по графику",
+          "Draft orders on schedule"
+        ],
+        "w": [
+          "Агент заказов поставщикам",
+          "Supplier order agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Агент заказов поставщикам готовит заказ под график каждого поставщика: сколько молочки, хлеба и овощей взять, чтобы хватило до вечера.",
+          "The supplier order agent drafts an order to fit each supplier’s schedule: how much dairy, bread and vegetables to take so they last until evening."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить заказ",
+          "Approve the order"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.02,
+          14
+        ],
+        "t": [
+          "Собственник правит и подтверждает заказ — пять минут в Telegram вместо обхода полок с блокнотом.",
+          "The owner edits and approves the order — five minutes in Telegram instead of a walk round the shelves with a notepad."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Новинка или акция?",
+          "A new item or promo?"
+        ],
+        "n": [
+          "Решить с поставщиком",
+          "Decide with the supplier"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Новинки, акции поставщиков и условия агент не решает: о них собственник договаривается сам.",
+          "The agent does not decide on new products, supplier promotions or terms: the owner negotiates those himself."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Отправить и сверить",
+          "Send and check replies"
+        ],
+        "w": [
+          "Агент подтверждений",
+          "Confirmation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Агент подтверждений отправляет заказы в WhatsApp и сверяет ответы поставщиков: о заменах и недогрузе собственник узнаёт заранее, а не у машины.",
+          "The confirmation agent sends the orders in WhatsApp and checks suppliers’ replies, so the owner learns of substitutions and shortfalls in advance, not at the truck."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Принять поставку",
+          "Receive the delivery"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.02,
+          71
+        ],
+        "t": [
+          "Поставку по-прежнему принимает продавец — теперь по заказу, который поставщик уже подтвердил.",
+          "A salesperson still receives the delivery — now against an order the supplier has already confirmed."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Списать просрочку",
+          "Write off expired stock"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          1,
+          12
+        ],
+        "t": [
+          "Списывать приходится меньше: заказ сделан под продажи и сроки, и в списание уходит 3% выручки скоропорта вместо 5%.",
+          "There is less to write off: orders match sales and shelf life, and write-offs are 3% of perishables revenue instead of 5%."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и заказы — агентам. Условия и акции — собственнику.",
+      "Forecasts and orders — to the agents. Terms and promos — to the owner."
+    ]
+  },
+  "m15-02": {
+    "ru": "2c64916b3f",
+    "unit": "hour",
+    "title": [
+      "Как на 60% сократить потери / на недовозе и пересорте при приёмке",
+      "How to cut losses from short deliveries / and mix-ups at receiving by 60%"
+    ],
+    "kc": [
+      "потери в месяц",
+      "losses per month"
+    ],
+    "stages": [
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Приёмка",
+        "Receiving"
+      ],
+      [
+        "Претензии",
+        "Claims"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить накладную у машины",
+          "Check waybill at the truck"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.3,
+          20
+        ],
+        "t": [
+          "Бумажную накладную кладовщик сверял с заказом прямо у машины, пока водитель торопил: около 120 поставок в месяц.",
+          "The storekeeper checked the paper waybill against the order right at the truck while the driver hurried him: about 120 deliveries a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пересчитать на глаз",
+          "Count by eye"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          0.7,
+          80
+        ],
+        "t": [
+          "Машину он считал на глаз: мешки — по рядам, плитку — по поддонам, в коробки не заглядывал — и подписывал накладную.",
+          "He counted the truck by eye — bags by the row, tiles by the pallet, without looking inside the boxes — and signed the waybill."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оприходовать с бумаги",
+          "Post from the paper"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          8,
+          30
+        ],
+        "t": [
+          "Вечером менеджер переносил накладные в МойСклад вручную — по пятнадцать минут на поставку.",
+          "In the evening the manager typed the waybills into MoySklad by hand — fifteen minutes per delivery."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти недовоз при продаже",
+          "Find shortfalls at sale"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          168,
+          15
+        ],
+        "t": [
+          "Недовоз мешков, пересорт плитки и бой всплывали при продаже, через неделю-две, когда предъявить было уже некому.",
+          "Missing bags, mixed-up tiles and breakage surfaced at the sale, a week or two later, when there was no one left to claim from."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предъявить претензию",
+          "Make a claim"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          48,
+          12
+        ],
+        "t": [
+          "Собственник звонил поставщику, но накладная подписана без замечаний, фото нет — и потери оставались на магазине: около 40 тысяч в месяц.",
+          "The owner phoned the supplier, but the waybill was signed without remarks and there were no photos, so the store bore the losses: about ₽40k a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить УПД с заказом",
+          "Match the UPD to the order"
+        ],
+        "w": [
+          "Агент сверки УПД с заказом",
+          "UPD-to-order reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "До приезда машины агент сверки УПД с заказом берёт документ из Контур.Диадока и сверяет позиции, количество и цены.",
+          "Before the truck arrives, the UPD-to-order reconciliation agent takes the document from Kontur.Diadoc and checks items, quantities and prices."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Пересчитать по списку",
+          "Count against the list"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.7,
+          80
+        ],
+        "t": [
+          "Кладовщик пересчитывает сам, но по списку в Telegram и сразу фотографирует поддоны и бой.",
+          "The storekeeper still does the count, but against a list in Telegram, photographing pallets and breakage as he goes."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Показать расхождения",
+          "Flag discrepancies"
+        ],
+        "w": [
+          "Агент приёмки по позициям",
+          "Item-by-item receiving agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент приёмки по позициям сразу показывает расхождения — недовоз и пересорт видны у машины, пока водитель не уехал.",
+          "The item-by-item receiving agent flags discrepancies at once, so shortfalls and mix-ups show up at the truck before the driver leaves."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Есть бой или брак?",
+          "Breakage or defects?"
+        ],
+        "n": [
+          "Решить, брать ли брак",
+          "Decide on defective goods"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "human",
+        "r": 450,
+        "t": [
+          "Принимать ли товар с браком, решает кладовщик: агент показывает фото и сумму, но не решает за него.",
+          "Whether to accept defective goods is the storekeeper’s call: the agent shows the photos and the amount but does not decide."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Оприходовать принятое",
+          "Post what was accepted"
+        ],
+        "w": [
+          "Агент приёмки по позициям",
+          "Item-by-item receiving agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Принятое тот же агент сам приходует в МойСклад — без вечернего набора накладных.",
+          "The same agent posts the accepted goods to MoySklad — no more typing up waybills in the evening."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Составить акт и претензию",
+          "Draft report and claim"
+        ],
+        "w": [
+          "Агент актов и претензий",
+          "Reports and claims agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент актов и претензий в тот же день готовит акт о расхождениях с фото и претензию поставщику.",
+          "The reports and claims agent prepares a discrepancy report with photos and a claim to the supplier the same day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Договориться о возврате",
+          "Negotiate a return"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          24,
+          8
+        ],
+        "t": [
+          "О возврате или скидке с поставщиком договаривается собственник — уже с актом и фото на руках. Потери — 16 тысяч в месяц вместо 40.",
+          "The owner negotiates a return or discount with the supplier — now with the report and photos in hand. Losses are ₽16k a month instead of ₽40k."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и претензии — агентам. Возврат и скидка — собственнику.",
+      "Checks and claims — to the agents. Returns and discounts — to the owner."
+    ]
+  },
+  "m15-03": {
+    "ru": "ab93c86aa7",
+    "unit": "day",
+    "title": [
+      "Как в 3 раза реже оставаться / без ходовых размеров в магазине одежды",
+      "How to run out of popular sizes / 3x less often in a clothing store"
+    ],
+    "kc": [
+      "разбитые сетки",
+      "broken size runs"
+    ],
+    "stages": [
+      [
+        "Продажи",
+        "Sales"
+      ],
+      [
+        "Дозаказ и уценка",
+        "Reorder, markdown"
+      ],
+      [
+        "Лист ожидания",
+        "Waitlist"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить остатки за неделю",
+          "Export weekly stock"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          7,
+          16
+        ],
+        "t": [
+          "Раз в неделю хозяйка выгружала остатки из МойСклад и весь вечер разбиралась, каких размеров уже нет, — около 600 моделей за сезон.",
+          "Once a week the owner exported stock from MoySklad and spent an evening working out which sizes were gone — about 600 models a season."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать дозаказ",
+          "Put together a reorder"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          6
+        ],
+        "t": [
+          "О том, что M и L ходовой модели кончились, она узнавала, когда покупательница уже ушла. Дозаказ приходил через 3 недели, к концу сезона.",
+          "She found out that the M and L of a popular model were gone after the customer had already left. The reorder arrived three weeks later, at the end of the season."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Уценить в конце сезона",
+          "Mark down at season’s end"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          3,
+          6
+        ],
+        "t": [
+          "Медленные модели замечали только к концу сезона и уценяли разом, когда место было нужно под новую коллекцию.",
+          "Slow models were noticed only at the end of the season and marked down all at once, when space was needed for the new collection."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать телефон на листок",
+          "Jot a number on a slip"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          0.01,
+          5
+        ],
+        "t": [
+          "Покупательнице, спросившей размер, продавец предлагал оставить телефон и записывал его на листок у кассы.",
+          "When a customer asked for a size, the salesperson offered to take her number and wrote it on a slip by the till."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перезвонить, когда приедет",
+          "Call back on arrival"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          2,
+          8
+        ],
+        "t": [
+          "Когда размер приезжал, перезванивали по листку, если его не потеряли. У 30% ходовых моделей размерная сетка была разбита.",
+          "When the size arrived, they called back from the slip if it hadn’t been lost. 30% of popular models had a broken size run."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать продажи за день",
+          "Review the day’s sales"
+        ],
+        "w": [
+          "Агент размерной сетки",
+          "Size run agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент размерной сетки каждый день разбирает продажи из Эвотора по моделям и размерам и предупреждает о вымывании ходовых размеров, пока поставщик может дошить.",
+          "Every day the size run agent breaks down Evotor sales by model and size and warns when popular sizes are selling out, while the supplier can still make more."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить дозаказ",
+          "Draft the reorder"
+        ],
+        "w": [
+          "Агент дозаказа",
+          "Reorder agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент дозаказа готовит заказ поставщику по размерам: сколько M и L дошить до конца сезона.",
+          "The reorder agent drafts a size-by-size order for the supplier: how many M and L to make for the rest of the season."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить дозаказ",
+          "Approve the reorder"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Хозяйка утверждает дозаказ в Telegram — за минуты, а не за вечер с выгрузкой.",
+          "The owner approves the reorder in Telegram — in minutes, not an evening spent on an export."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Утвердить уценку",
+          "Approve a markdown"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "Медленные модели агент показывает на третьей неделе, и хозяйка решает про уценку, пока вещь ещё в сезоне.",
+          "The agent shows slow models in the third week, and the owner decides on a markdown while the item is still in season."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Записать запрос на размер",
+          "Log a size request"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.01,
+          4
+        ],
+        "t": [
+          "Продавец записывает запрос на размер в Telegram, а не на листок, — с именем и телефоном покупательницы.",
+          "The salesperson logs the size request in Telegram instead of on a slip, with the customer’s name and number."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Позвать за размером",
+          "Tell her the size is in"
+        ],
+        "w": [
+          "Агент листа ожидания",
+          "Waitlist agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент листа ожидания ставит покупательницу в очередь и пишет ей в WhatsApp, когда размер приехал. Разбитых сеток — 10% вместо 30%.",
+          "The waitlist agent puts the customer on the list and messages her in WhatsApp when the size arrives. Broken size runs are down to 10% from 30%."
+        ]
+      }
+    ],
+    "end": [
+      "Размеры и дозаказ — агентам. Закупка и уценка — хозяйке.",
+      "Sizes and reorders — to the agents. Buying and markdowns — to the owner."
+    ]
+  },
+  "m15-04": {
+    "ru": "d435c7f6b1",
+    "unit": "day",
+    "title": [
+      "Как на 25% чаще продавать технику / тем, кто сравнивает с маркетплейсом",
+      "How to sell 25% more appliances / to people comparing with a marketplace"
+    ],
+    "kc": [
+      "конверсия",
+      "conversion"
+    ],
+    "stages": [
+      [
+        "Цены рынка",
+        "Market prices"
+      ],
+      [
+        "Решение о цене",
+        "Pricing decision"
+      ],
+      [
+        "Консультация",
+        "Consultation"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить цены раз в месяц",
+          "Check prices once a month"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          12
+        ],
+        "t": [
+          "Цены на 900 моделей собственник сверял с маркетплейсами раз в месяц — только самые ходовые, за несколько вечеров.",
+          "The owner compared prices for 900 models with the marketplaces once a month — only the best sellers, over several evenings."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, где снизить цену",
+          "Decide where to cut prices"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          4
+        ],
+        "t": [
+          "Где снизить цену, решал на глаз и сам правил цены в 1С:Рознице. Потом они месяц так и стояли.",
+          "He decided by feel where to cut prices and changed them in 1C:Retail himself. Then they stayed that way for a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить цену в телефоне",
+          "Check the price on a phone"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.01,
+          17
+        ],
+        "t": [
+          "О дешёвом предложении на маркетплейсе продавец узнавал от покупателя, который показывал телефон, и проверял цену прямо при нём.",
+          "The salesperson learned of a cheaper marketplace offer from a customer showing their phone, and checked the price right there."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Искать доводы на ходу",
+          "Hunt for arguments"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.01,
+          25
+        ],
+        "t": [
+          "Чем покупка в магазине лучше, продавец придумывал на ходу: про доставку с подъёмом и установку вспоминали не всегда.",
+          "The salesperson improvised why buying in the store was better: delivery to the door and installation did not always come up."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести консультацию",
+          "Consult the customer"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Покупатель уходил подумать и заказывал на маркетплейсе: в покупку превращалось 20% консультаций.",
+          "The customer left to think it over and ordered from the marketplace: 20% of consultations turned into a purchase."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверять цены каждый день",
+          "Compare prices daily"
+        ],
+        "w": [
+          "Агент мониторинга цен",
+          "Price monitoring agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент мониторинга цен каждый день сверяет цены 900 моделей из 1С:Розницы с Ozon, Wildberries и Яндекс Маркетом и показывает, где магазин дороже больше чем на 5%.",
+          "Every day the price monitoring agent compares prices for 900 models in 1C:Retail with Ozon, Wildberries and Yandex Market and shows where the store is over 5% dearer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Предложить цену или сервис",
+          "Suggest price or service"
+        ],
+        "w": [
+          "Агент ценовых предложений",
+          "Price offer agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент ценовых предложений по каждой такой модели предлагает: снизить цену, дать бесплатную доставку с подъёмом или собрать комплект с установкой.",
+          "For each such model the price offer agent suggests cutting the price, offering free delivery to the door or a bundle with installation."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Решить, где держать маржу",
+          "Decide where to hold margin"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.1,
+          4
+        ],
+        "t": [
+          "Собственник решает, где снизить цену, а где держать маржу за счёт сервиса, — по готовым вариантам, минут по десять в день.",
+          "The owner decides where to cut the price and where to hold the margin through service — from ready options, ten minutes a day."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подсказать доводы продавцу",
+          "Prompt the salesperson"
+        ],
+        "w": [
+          "Агент подсказок продавцу",
+          "Salesperson prompt agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "Агент подсказок продавцу присылает в Telegram под конкретную модель цены маркетплейсов и доводы: доставка с подъёмом, установка, гарантия рядом.",
+          "The salesperson prompt agent sends to Telegram, for the specific model, the marketplace prices and the arguments: delivery to the door, installation, a warranty close by."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Провести консультацию",
+          "Consult the customer"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Разговор с покупателем ведёт продавец — с ценами и доводами под рукой. В покупку превращается 25% консультаций.",
+          "The salesperson talks to the customer, with prices and arguments at hand. 25% of consultations now turn into a purchase."
+        ]
+      }
+    ],
+    "end": [
+      "Цены и доводы — агентам. Решение о цене — собственнику.",
+      "Price checks and prompts — to the agents. Pricing calls — to the owner."
+    ]
+  },
+  "m15-05": {
+    "ru": "58e23d04b3",
+    "unit": "day",
+    "title": [
+      "Как на 25% увеличить покупки / постоянных семей в детском магазине",
+      "How to increase regular families’ purchases / at a kids’ store by 25%"
+    ],
+    "kc": [
+      "покупки семьи в год",
+      "family spend a year"
+    ],
+    "stages": [
+      [
+        "Карта семьи",
+        "Family card"
+      ],
+      [
+        "Подборка",
+        "Selection"
+      ],
+      [
+        "Бронь и доставка",
+        "Hold & delivery"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Пробить покупку по карте",
+          "Ring up on the card"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          0.01,
+          12
+        ],
+        "t": [
+          "На кассе покупку пробивали по карте лояльности — около 700 в месяц, — но возраст ребёнка и размеры нигде не записывали.",
+          "At the till purchases were rung up on the loyalty card — about 700 a month — but the child’s age and sizes were recorded nowhere."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разослать «скидки 20%»",
+          "Send “20% off” to all"
+        ],
+        "w": [
+          "Собственница",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          4
+        ],
+        "t": [
+          "Рассылка была одна — «скидки 20%» всем 1 500 семьям подряд, а новый размер или комбинезон к сезону никто не предлагал.",
+          "There was one mailing — “20% off” to all 1,500 families — and nobody offered a new size or a winter snowsuit in time."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать вещи в переписке",
+          "Pick items in a chat"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.5,
+          25
+        ],
+        "t": [
+          "Когда мама сама писала в WhatsApp, продавец искал размер в МойСклад и фотографировал вещи с вешалки между покупателями.",
+          "When a mother wrote in WhatsApp herself, the salesperson looked up the size in MoySklad and photographed items off the rail between customers."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отложить вещь на кассе",
+          "Hold an item at the till"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Отложенную вещь подписывали от руки и держали под кассой, пока мама не заберёт или не передумает.",
+          "A held item was labeled by hand and kept under the till until the mother picked it up or changed her mind."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Помочь с примеркой",
+          "Help with fitting"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "ns": 1,
+        "t": [
+          "С примеркой продавцы помогали сами, но сезонное родители заказывали на маркетплейсе, а в магазин заходили за мелочами.",
+          "The salespeople helped with fitting, but parents ordered seasonal items on marketplaces and came into the store for small things."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Пробить покупку по карте",
+          "Ring up on the card"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.01,
+          12
+        ],
+        "t": [
+          "Покупку по-прежнему пробивают на кассе Эвотора по карте лояльности UDS.",
+          "Purchases are still rung up on the Evotor till with the UDS loyalty card."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Записать возраст и размеры",
+          "Record age and sizes"
+        ],
+        "w": [
+          "Агент карточки ребёнка",
+          "Child profile agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "С согласия родителя агент карточки ребёнка по чекам записывает возраст ребёнка и купленные размеры.",
+          "With the parent’s consent, the child profile agent uses receipts to record the child’s age and the sizes bought."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Прислать подборку к сроку",
+          "Send a timely selection"
+        ],
+        "w": [
+          "Агент сезонных подборок",
+          "Seasonal selection agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Когда пора новый размер обуви, зимний комбинезон или следующая группа автокресла, агент сезонных подборок пишет в WhatsApp подборку из наличия с фото и ценой.",
+          "When it’s time for the next shoe size, a winter snowsuit or the next car seat group, the seasonal selection agent sends a WhatsApp selection from stock with photos and prices."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, что завезти",
+          "Decide what to stock"
+        ],
+        "w": [
+          "Собственница",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          3,
+          4
+        ],
+        "t": [
+          "Собственница решает, что завезти к сезону и какие бонусы дать постоянным, — видя по карточкам, что детям скоро понадобится.",
+          "The owner decides what to stock for the season and which bonuses to give regulars — seeing from the profiles what children will soon need."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Отложить или отправить",
+          "Hold or ship"
+        ],
+        "w": [
+          "Агент брони и доставки",
+          "Reservation and delivery agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент брони и доставки откладывает вещь на кассе или передаёт заказ на доставку.",
+          "The reservation and delivery agent holds the item at the till or passes the order on for delivery."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Помочь с примеркой",
+          "Help with fitting"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 350,
+        "ns": 1,
+        "t": [
+          "С примеркой и подбором автокресла помогает продавец. Семья тратит в магазине 10 тысяч в год вместо 8.",
+          "The salesperson helps with fitting and choosing a car seat. A family now spends ₽10k a year in the store instead of ₽8k."
+        ]
+      }
+    ],
+    "end": [
+      "Подборки и бронь — агентам. Примерка и подбор — продавцу.",
+      "Selections and holds — to the agents. Fitting and advice — to the seller."
+    ]
+  },
+  "m15-06": {
+    "ru": "73a0f6edf1",
+    "unit": "hour",
+    "title": [
+      "Как на 35% чаще превращать / запросы на букет в заказ",
+      "How to turn 35% more / bouquet inquiries into orders"
+    ],
+    "kc": [
+      "запросы в заказ",
+      "inquiries to orders"
+    ],
+    "stages": [
+      [
+        "Запрос",
+        "Inquiry"
+      ],
+      [
+        "Варианты",
+        "Options"
+      ],
+      [
+        "Оплата и сборка",
+        "Pay & assemble"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ответить между букетами",
+          "Reply between bouquets"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2,
+          50
+        ],
+        "t": [
+          "Флорист отвечал в WhatsApp, Telegram и на Авито между букетами — около 600 запросов в месяц. В пик сообщения висели часами.",
+          "The florist replied in WhatsApp, Telegram and on Avito between bouquets — about 600 inquiries a month. At peak times messages hung for hours."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Снять, что есть сейчас",
+          "Photograph what’s in stock"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Фото того, что есть в холодильнике прямо сейчас, флорист делал вручную под каждого клиента.",
+          "The florist took photos of what was in the cooler right now by hand for each client."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять оплату переводом",
+          "Take payment by transfer"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          16
+        ],
+        "t": [
+          "Реквизиты отправляли в чат и ждали скриншот перевода. В заказ превращались 40% запросов, а в праздник часть заявок терялась.",
+          "Payment details went into the chat and they waited for a transfer screenshot. 40% of inquiries became orders, and on holidays some were lost."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать букет",
+          "Make the bouquet"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "human",
+        "r": 450,
+        "ns": 1,
+        "t": [
+          "Букеты собирали между сообщениями — а перед 8 Марта, когда за неделю приходит 900 запросов, всё горело.",
+          "Bouquets were made between messages — and before March 8, with 900 inquiries in a week, everything was on fire."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить фото букета",
+          "Send a bouquet photo"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.3,
+          8
+        ],
+        "t": [
+          "Фото готового букета перед доставкой отправляли не всегда — когда находилась минута.",
+          "A photo of the finished bouquet before delivery was sent only now and then — when there was a spare minute."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Уточнить повод и бюджет",
+          "Ask occasion and budget"
+        ],
+        "w": [
+          "Агент приёма заявок",
+          "Request intake agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Агент приёма заявок отвечает сразу — в WhatsApp, Telegram и на Авито: уточняет повод, бюджет, время и адрес.",
+          "The request intake agent replies at once in WhatsApp, Telegram and on Avito, asking about the occasion, budget, time and address."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Снять холодильник утром",
+          "Photograph the cooler"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.25,
+          8
+        ],
+        "t": [
+          "Утром флорист снимает, что сегодня есть в холодильнике, — четверть часа вместо фото под каждого клиента.",
+          "In the morning the florist photographs what is in the cooler today — a quarter of an hour instead of photos for every client."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Предложить 3 варианта",
+          "Offer 3 options"
+        ],
+        "w": [
+          "Агент вариантов букетов",
+          "Bouquet options agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент вариантов букетов предлагает три варианта из того, что сегодня есть, с фото и ценой.",
+          "The bouquet options agent offers three options from what is in stock today, with photos and prices."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Взять оплату и в очередь",
+          "Take payment, queue it"
+        ],
+        "w": [
+          "Агент очереди сборки",
+          "Assembly queue agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент очереди сборки присылает ссылку ЮKassa и после оплаты ставит заказ флористу в очередь по времени доставки.",
+          "The assembly queue agent sends a YooKassa link and, once paid, queues the order for the florist by delivery time."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Нужных цветов нет?",
+          "Flowers out of stock?"
+        ],
+        "n": [
+          "Решить замену цветов",
+          "Decide a substitution"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "human",
+        "r": 450,
+        "t": [
+          "Если нужных цветов не осталось, замену решает флорист — агент только согласует её с клиентом.",
+          "If the right flowers have run out, the florist decides on a substitute — the agent only agrees it with the client."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Собрать букет",
+          "Make the bouquet"
+        ],
+        "w": [
+          "Флорист",
+          "Florist"
+        ],
+        "x": "human",
+        "r": 450,
+        "ns": 1,
+        "t": [
+          "Букет собирает флорист — теперь по очереди, а не между сообщениями.",
+          "The florist makes the bouquet — now from a queue rather than between messages."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать фото букета",
+          "Get photo sign-off"
+        ],
+        "w": [
+          "Агент очереди сборки",
+          "Assembly queue agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Перед отправкой с Яндекс Доставкой агент присылает клиенту фото готового букета на согласование. В заказ превращаются 54% запросов.",
+          "Before dispatch with Yandex Delivery the agent sends the client a photo of the finished bouquet for approval. 54% of inquiries now become orders."
+        ]
+      }
+    ],
+    "end": [
+      "Ответы и варианты — агентам. Букеты и замены — флористу.",
+      "Replies and options — to the agents. Bouquets and swaps — to the florist."
+    ]
+  },
+  "m15-07": {
+    "ru": "6a2551d21e",
+    "unit": "hour",
+    "title": [
+      "Как отвечать на запрос запчасти по VIN / в 5 раз быстрее",
+      "How to answer a VIN part request / 5x faster"
+    ],
+    "kc": [
+      "время ответа",
+      "response time"
+    ],
+    "stages": [
+      [
+        "Запрос",
+        "Request"
+      ],
+      [
+        "Подбор",
+        "Matching"
+      ],
+      [
+        "Наличие и резерв",
+        "Stock and hold"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять запрос с VIN",
+          "Take a VIN request"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.2,
+          25
+        ],
+        "t": [
+          "Запросы шли у прилавка и в WhatsApp — около тысячи в месяц, половина в мессенджере. VIN с фото СТС продавец перепечатывал вручную.",
+          "Requests came at the counter and in WhatsApp — about a thousand a month, half of them by message. The salesperson retyped the VIN from the registration photo by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти номер в каталоге",
+          "Find the catalog number"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          83
+        ],
+        "loop": [
+          "фото нечитаемо — переспросить",
+          "photo unreadable — ask again"
+        ],
+        "t": [
+          "Оригинальный номер продавец искал по VIN в Laximo между покупателями у прилавка — минут по пять на запрос, если не отвлекали.",
+          "The salesperson looked up the original part number by VIN in Laximo between customers at the counter — about five minutes a request, if not interrupted."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать аналоги",
+          "Find equivalents"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.05,
+          50
+        ],
+        "t": [
+          "Аналоги подбирал по памяти и прайсам — проверенные или нет, зависело от того, кто стоял за прилавком.",
+          "Equivalents were chosen from memory and price lists — whether they were proven depended on who was at the counter."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить склад и прайсы",
+          "Check stock and prices"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          67
+        ],
+        "t": [
+          "Потом проверял склад в 1С:Управлении торговлей и сайты поставщиков. Ответ в WhatsApp приходил через 25 минут, и клиент уже покупал у соседей.",
+          "Then he checked stock in 1C:Trade Management and supplier websites. The WhatsApp reply came 25 minutes later, and the customer was already buying next door."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отложить деталь",
+          "Reserve the part"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.05,
+          10
+        ],
+        "t": [
+          "Деталь откладывали на полку с запиской или заказывали у поставщика по телефону.",
+          "The part was set aside on a shelf with a note or ordered from a supplier by phone."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять VIN или фото СТС",
+          "Take a VIN or a photo"
+        ],
+        "w": [
+          "Агент подбора по VIN",
+          "VIN parts matching agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "Агент подбора по VIN принимает запрос в WhatsApp или Telegram — VIN текстом или фото СТС.",
+          "The VIN parts matching agent takes the request in WhatsApp or Telegram — the VIN as text or a photo of the registration certificate."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти номер по каталогу",
+          "Find the catalog number"
+        ],
+        "w": [
+          "Агент подбора по VIN",
+          "VIN parts matching agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Он же подбирает оригинальный номер по каталогу Laximo — за минуту, а не между покупателями.",
+          "It also finds the original part number in the Laximo catalog — in a minute, not between customers."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать аналоги",
+          "Pick proven equivalents"
+        ],
+        "w": [
+          "Агент наличия и аналогов",
+          "Availability and equivalents agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          0.5
+        ],
+        "t": [
+          "Агент наличия и аналогов добавляет проверенные аналоги — одни и те же, кто бы ни стоял за прилавком.",
+          "The availability and equivalents agent adds proven equivalents — the same ones whoever is at the counter."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить спорные случаи",
+          "Check disputed fitment"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.1,
+          15
+        ],
+        "t": [
+          "Спорную применимость агент передаёт продавцу: тот проверяет её и консультирует по сложным узлам — около 15 часов в месяц.",
+          "The agent passes disputed fitment to the salesperson, who checks it and advises on complex assemblies — about 15 hours a month."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Ответить: цена и срок",
+          "Reply: price and timing"
+        ],
+        "w": [
+          "Агент наличия и аналогов",
+          "Availability and equivalents agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.03,
+          0.5
+        ],
+        "t": [
+          "Тот же агент проверяет склад и прайсы поставщиков и отвечает: что есть сегодня, что привезут завтра, цена оригинала и аналога — за 5 минут вместо 25.",
+          "The same agent checks stock and supplier price lists and replies: what’s in today, what comes tomorrow, the price of the original and the equivalent — in 5 minutes, not 25."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Зарезервировать деталь",
+          "Reserve the part"
+        ],
+        "w": [
+          "Агент резерва и заказа",
+          "Reservation and order agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          0.5
+        ],
+        "t": [
+          "Агент резерва и заказа резервирует деталь в 1С:Управлении торговлей или заказывает её у поставщика.",
+          "The reservation and order agent reserves the part in 1C:Trade Management or orders it from a supplier."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Деталь не подошла?",
+          "Part didn’t fit?"
+        ],
+        "n": [
+          "Решить возврат",
+          "Decide on the return"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 450,
+        "t": [
+          "Если деталь не подошла, возврат решает продавец, а не агент.",
+          "If a part didn’t fit, the salesperson decides on the return, not the agent."
+        ]
+      }
+    ],
+    "end": [
+      "Подбор и наличие — агентам. Спорные детали — продавцу.",
+      "Matching and stock — to the agents. Disputed parts — to the salesperson."
+    ]
+  },
+  "m15-08": {
+    "ru": "d7c2c2bd03",
+    "unit": "day",
+    "title": [
+      "Как на 33% чаще возвращать / покупателей ювелирного к новому поводу",
+      "How to bring back 33% more / jewelry customers for a new occasion"
+    ],
+    "kc": [
+      "повторные покупки",
+      "repeat buyers"
+    ],
+    "stages": [
+      [
+        "Покупка и повод",
+        "Sale & occasion"
+      ],
+      [
+        "Напоминание",
+        "Reminder"
+      ],
+      [
+        "Бронь и примерка",
+        "Hold and fitting"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать телефон в кассе",
+          "Note the phone at checkout"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.01,
+          4
+        ],
+        "t": [
+          "Продавцы записывали телефон покупателя в 1С:Розницу, но повод — кому подарок и к какой дате — не спрашивали.",
+          "Salespeople entered the customer’s phone in 1C:Retail but never asked about the occasion — who the gift was for and by what date."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разослать скидку всем",
+          "Send a discount to all"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "Рассылка была одна: скидка к 8 Марта всем 2 000 покупателям подряд. Остальные поводы проходили мимо.",
+          "There was one mailing: a March 8 discount to all 2,000 customers. Every other occasion went by unnoticed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отложить по звонку",
+          "Hold an item by phone"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          5
+        ],
+        "t": [
+          "Кто вспоминал о подарке заранее, звонил, и продавец откладывал изделие под кассу. Таких было немного.",
+          "Those who remembered the gift in time phoned, and the salesperson put the piece aside under the till. There were few of them."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Помочь выбрать в зале",
+          "Help choose in store"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Чаще покупатель вспоминал о подарке накануне и шёл туда, где ближе. Повторно за год покупали 18% клиентов.",
+          "More often the customer remembered the gift the day before and went wherever was closest. 18% of customers bought again within a year."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оформить рассрочку",
+          "Arrange installments"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          0.05,
+          8
+        ],
+        "t": [
+          "Рассрочку и обмен старого золота продавец оформлял вручную, по четверти часа на сделку.",
+          "The salesperson arranged installments and old-gold trade-ins by hand, a quarter of an hour per deal."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Записать повод и дату",
+          "Record occasion and date"
+        ],
+        "w": [
+          "Агент поводов покупателей",
+          "Customer occasions agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "При покупке агент поводов покупателей с согласия клиента записывает повод: день рождения жены, годовщина, выпускной дочери.",
+          "At purchase, with the customer’s consent, the customer occasions agent records the occasion: a wife’s birthday, an anniversary, a daughter’s graduation."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить за 2 недели",
+          "Remind 2 weeks ahead"
+        ],
+        "w": [
+          "Агент поводов покупателей",
+          "Customer occasions agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "За две недели до даты тот же агент пишет в WhatsApp или Telegram напоминание — около 150 поводов в месяц.",
+          "Two weeks before the date the same agent sends a reminder in WhatsApp or Telegram — about 150 occasions a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прислать 3–4 украшения",
+          "Send 3–4 pieces"
+        ],
+        "w": [
+          "Агент личных подборок",
+          "Personal selection agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент личных подборок прикладывает 3–4 украшения с фото — в бюджете прошлой покупки или в пару к купленному.",
+          "The personal selection agent attaches 3–4 pieces with photos — within the last purchase’s budget or to match what was bought."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Просит скидку?",
+          "Asks for a discount?"
+        ],
+        "n": [
+          "Решить про скидку",
+          "Decide on a discount"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Скидку агент не обещает: о ней решает собственник.",
+          "The agent does not promise discounts: the owner decides on them."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Забронировать и записать",
+          "Hold and book a fitting"
+        ],
+        "w": [
+          "Агент брони и примерки",
+          "Reservation and fitting agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент брони и примерки бронирует изделие в 1С:Рознице и записывает клиента на примерку.",
+          "The reservation and fitting agent reserves the piece in 1C:Retail and books the customer for a fitting."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Помочь выбрать в зале",
+          "Help choose in store"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Клиента встречает продавец и помогает выбрать — уже зная повод и бюджет. Повторно за год покупают 24%.",
+          "The salesperson meets the customer and helps choose, already knowing the occasion and budget. 24% now buy again within a year."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Оформить рассрочку",
+          "Arrange installments"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.05,
+          8
+        ],
+        "t": [
+          "Рассрочку или обмен старого золота по-прежнему оформляет продавец.",
+          "The salesperson still arranges installments or old-gold trade-ins."
+        ]
+      }
+    ],
+    "end": [
+      "Поводы и подборки — агентам. Выбор и рассрочка — продавцу.",
+      "Occasions and picks — to the agents. Choice and installments — to the seller."
+    ]
+  },
+  "m15-09": {
+    "ru": "dc001d3041",
+    "unit": "day",
+    "title": [
+      "Как на 60% сократить ошибки / в учёте алкоголя в минимаркете",
+      "How to cut alcohol accounting errors / at a minimarket by 60%"
+    ],
+    "kc": [
+      "расхождения ЕГАИС",
+      "EGAIS mismatches"
+    ],
+    "stages": [
+      [
+        "Входящие ТТН",
+        "Waybills"
+      ],
+      [
+        "Списания",
+        "Write-offs"
+      ],
+      [
+        "Сверка остатков",
+        "Stock check"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить ТТН с приходом",
+          "Match waybills to goods"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          15
+        ],
+        "t": [
+          "Около 60 ТТН в месяц собственник сверял с принятым товаром вечером, когда вспоминал, — иногда на исходе срока подтверждения.",
+          "The owner checked about 60 waybills a month against the goods received in the evening, when he remembered — sometimes as the confirmation deadline ran out."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Подтвердить в ЕГАИС",
+          "Confirm in EGAIS"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Подтверждал ТТН в ЕГАИС через УТМ тоже он — по одной, с подписью.",
+          "He also confirmed each waybill in EGAIS through the UTM, one at a time, with his signature."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Списать бой и кеги",
+          "Write off breakage, kegs"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          15,
+          10
+        ],
+        "t": [
+          "Бой и вскрытые кеги записывали в тетрадь и списывали раз в месяц, когда остатки уже разъехались.",
+          "Breakage and opened kegs went into a notebook and were written off once a month, by which time the stock figures had drifted."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить остатки за квартал",
+          "Reconcile quarterly"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          4
+        ],
+        "t": [
+          "Остатки в ЕГАИС с фактом почти не сверяли — раз в квартал, все 400 алкогольных позиций за один день.",
+          "EGAIS stock was barely checked against the shelves — once a quarter, all 400 alcohol items in a single day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Исправить расхождения",
+          "Fix the mismatches"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          5,
+          4
+        ],
+        "t": [
+          "При сверке расходились 20 позиций, их исправляли задним числом — и каждая была риском штрафа и лицензии.",
+          "A check turned up 20 mismatched items, fixed after the fact — and each was a risk of a fine and the license."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать и сверить ТТН",
+          "Fetch and match waybills"
+        ],
+        "w": [
+          "Агент входящих ТТН",
+          "Incoming waybill agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент входящих ТТН каждый день забирает новые накладные из ЕГАИС через УТМ и сверяет их с принятым товаром.",
+          "Every day the incoming waybill agent pulls new waybills from EGAIS through the UTM and checks them against the goods received."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Подтвердить ТТН в срок",
+          "Confirm waybills on time"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          3
+        ],
+        "t": [
+          "Подтверждает и подписывает по-прежнему собственник — агент напоминает в Telegram, пока срок не вышел.",
+          "The owner still confirms and signs — the agent reminds him in Telegram before the deadline passes."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Списать бой и кеги в срок",
+          "Log breakage, kegs on time"
+        ],
+        "w": [
+          "Продавец",
+          "Salesperson"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.5,
+          8
+        ],
+        "t": [
+          "Бой продавец списывает в ЕГАИС, а вскрытие кег отмечает в «Честном знаке» в тот же день — по напоминанию агента списаний и маркировки.",
+          "The salesperson writes off breakage in EGAIS and marks keg openings in Chestny ZNAK the same day, prompted by the write-off and labeling agent."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вывести молочку из оборота",
+          "Retire written-off dairy"
+        ],
+        "w": [
+          "Агент списаний и маркировки",
+          "Write-off and labeling agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "par": 1,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Списанную молочку тот же агент сам выводит из оборота в «Честном знаке».",
+          "The same agent withdraws written-off dairy from circulation in Chestny ZNAK on its own."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сверять остатки ежедневно",
+          "Reconcile stock daily"
+        ],
+        "w": [
+          "Агент сверки остатков ЕГАИС",
+          "EGAIS stock reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент сверки остатков ЕГАИС каждый день сверяет продажи Эвотора с остатками зала и ЕГАИС, а не раз в квартал.",
+          "The EGAIS stock reconciliation agent checks Evotor sales against floor and EGAIS stock every day, not once a quarter."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Исправить по плану",
+          "Fix by the plan"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Расхождения агент шлёт собственнику с планом исправлений, спорные с поставщиками тот решает сам. Расходятся 8 позиций вместо 20.",
+          "The agent sends mismatches to the owner with a fix plan; he settles disputed ones with suppliers himself. 8 items are out of line instead of 20."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Пришла проверка?",
+          "An inspection?"
+        ],
+        "n": [
+          "Ответить проверяющим",
+          "Answer the inspectors"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "При проверке отвечает собственник — с остатками, которые агент сверяет каждый день.",
+          "During an inspection the owner answers — with stock figures the agent reconciles every day."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и напоминания — агентам. Подписи и проверки — собственнику.",
+      "Checks and reminders — to the agents. Signing and inspections — to the owner."
+    ]
+  },
+  "m15-10": {
+    "ru": "5019705e32",
+    "unit": "day",
+    "title": [
+      "Как на 30% чаще продавать очки / после проверки зрения",
+      "How to sell 30% more glasses / after an eye exam"
+    ],
+    "kc": [
+      "покупка очков",
+      "glasses bought"
+    ],
+    "stages": [
+      [
+        "Проверка",
+        "Eye exam"
+      ],
+      [
+        "Письмо клиенту",
+        "Client message"
+      ],
+      [
+        "Примерка и заказ",
+        "Fitting & order"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Проверить зрение",
+          "Check vision"
+        ],
+        "w": [
+          "Оптометрист",
+          "Optometrist"
+        ],
+        "x": "human",
+        "r": 1200,
+        "ns": 1,
+        "t": [
+          "Оптометрист проверял зрение и выписывал рецепт — около 350 проверок в месяц.",
+          "The optometrist checked vision and wrote the prescription — about 350 exams a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объяснить рецепт у кассы",
+          "Explain the prescription"
+        ],
+        "w": [
+          "Консультант",
+          "Consultant"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.01,
+          29
+        ],
+        "t": [
+          "Рецепт консультант объяснял коротко, у кассы: про покрытия для компьютера и вождения говорили не всегда.",
+          "The consultant explained the prescription briefly at the till: coatings for computer work and driving did not always come up."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Показать пару оправ",
+          "Show a couple of frames"
+        ],
+        "w": [
+          "Консультант",
+          "Consultant"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          0.01,
+          58
+        ],
+        "t": [
+          "Консультант показывал пару оправ, клиент брал рецепт и уходил подумать.",
+          "The consultant showed a couple of frames, and the client took the prescription and left to think it over."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посчитать цену под ключ",
+          "Quote the full price"
+        ],
+        "w": [
+          "Консультант",
+          "Consultant"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.01,
+          17
+        ],
+        "t": [
+          "Цену под ключ — оправа, линзы, покрытия — считали по прайсу в 1С:Рознице, если клиент спрашивал. Потом ему никто не писал.",
+          "The full price — frame, lenses, coatings — was worked out from the 1C:Retail price list if the client asked. After that, nobody wrote to them."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оформить заказ",
+          "Place the order"
+        ],
+        "w": [
+          "Консультант",
+          "Consultant"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          0.05,
+          21
+        ],
+        "t": [
+          "Рецепт уходил в другую оптику или на заказ линз онлайн: очки покупали 36% проверившихся.",
+          "The prescription went to another optician or to an online lens order: 36% of those examined bought glasses."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проверить зрение",
+          "Check vision"
+        ],
+        "w": [
+          "Оптометрист",
+          "Optometrist"
+        ],
+        "x": "human",
+        "r": 1200,
+        "ns": 1,
+        "t": [
+          "Зрение по-прежнему проверяет оптометрист, он же выписывает рецепт.",
+          "The optometrist still checks vision and writes the prescription."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Объяснить рецепт просто",
+          "Explain the prescription"
+        ],
+        "w": [
+          "Агент рецепта и рекомендаций",
+          "Prescription and recommendations agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "После проверки агент рецепта и рекомендаций пишет клиенту в мессенджер и простыми словами объясняет, какие линзы и покрытия подходят — для компьютера, для вождения.",
+          "After the exam the prescription and recommendations agent messages the client and explains in plain words which lenses and coatings suit them — for computer work, for driving."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Прислать оправы с ценой",
+          "Send frames with prices"
+        ],
+        "w": [
+          "Агент подборки оправ",
+          "Frame selection agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент подборки оправ присылает оправы в бюджете клиента с фото, ценой под ключ и сроком изготовления.",
+          "The frame selection agent sends frames within the client’s budget with photos, a full price and the production time."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить и записать",
+          "Remind and book"
+        ],
+        "w": [
+          "Агент напоминаний и записи",
+          "Reminder and booking agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Через 2 дня агент напоминаний и записи напоминает о себе и записывает на примерку в YCLIENTS.",
+          "Two days later the reminder and booking agent follows up and books a fitting in YCLIENTS."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Подобрать оправу",
+          "Pick the frames"
+        ],
+        "w": [
+          "Консультант",
+          "Consultant"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.05,
+          55
+        ],
+        "t": [
+          "На примерке оправу подбирает консультант и решает о скидке, если клиент сомневается.",
+          "At the fitting the consultant picks the frame and decides on a discount if the client hesitates."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Оформить заказ",
+          "Place the order"
+        ],
+        "w": [
+          "Консультант",
+          "Consultant"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.05,
+          21
+        ],
+        "t": [
+          "Заказ оформляет консультант — очки покупают 47% проверившихся вместо 36%.",
+          "The consultant places the order — 47% of those examined now buy glasses, up from 36%."
+        ]
+      }
+    ],
+    "end": [
+      "Рекомендации и напоминания — агентам. Оправы и скидки — консультанту.",
+      "Advice and reminders — to the agents. Frames and discounts — to the consultant."
+    ]
+  }
+}

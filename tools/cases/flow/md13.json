@@ -1,0 +1,2949 @@
+{
+  "md13-01": {
+    "ru": "c018b67af2",
+    "unit": "hour",
+    "title": [
+      "Как готовить предложение покупателю / за 20 минут вместо часа",
+      "How to prepare an offer for a buyer / in 20 minutes instead of an hour"
+    ],
+    "kc": [
+      "срок предложения",
+      "time to offer"
+    ],
+    "stages": [
+      [
+        "Запрос",
+        "Request"
+      ],
+      [
+        "Подбор авто",
+        "Car selection"
+      ],
+      [
+        "Запись и КП",
+        "Booking, offer"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выяснить пожелания",
+          "Ask about preferences"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.2,
+          350
+        ],
+        "t": [
+          "Менеджер перезванивал по запросу с сайта, Авто.ру или Авито и выяснял пожелания — около 70 запросов в день, по 10 минут на каждый.",
+          "The manager called back on each request from the website, Auto.ru or Avito and asked about preferences — about 70 requests a day, ten minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти машины в DMS",
+          "Search the DMS for cars"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.15,
+          280
+        ],
+        "t": [
+          "Подходящие машины менеджер искал в DMS вручную — по марке, комплектации и цене, ещё около восьми минут на запрос.",
+          "The manager searched the DMS by hand for suitable cars by make, trim and price — about eight more minutes per request."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Позвонить на склад",
+          "Call the warehouse"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.25,
+          280
+        ],
+        "loop": [
+          "нет машины — искать снова",
+          "no car — search again"
+        ],
+        "t": [
+          "Наличие и комплектацию уточнял звонком на склад: данные в DMS отставали, и если машины уже не было, поиск начинался заново.",
+          "He checked availability and trim by calling the warehouse: the DMS data lagged behind, and if the car was gone, the search started over."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать тест-драйв",
+          "Arrange a test drive"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.15,
+          210
+        ],
+        "t": [
+          "Время тест-драйва согласовывали по телефону, сверяясь с занятостью машин и менеджеров, — шесть минут на запрос.",
+          "The test drive time was agreed by phone, checking which cars and managers were free — six minutes per request."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать предложение",
+          "Put together an offer"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.25,
+          420
+        ],
+        "t": [
+          "Предложение с ценой, кредитом и оценкой трейд-ин собирали последним. На запрос уходил час, и часть покупателей успевала записаться к конкурентам.",
+          "The offer with the price, loan and trade-in estimate came last. A request took an hour, and some buyers booked with competitors in the meantime."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Уточнить запрос в чате",
+          "Clarify in chat"
+        ],
+        "w": [
+          "Агент квалификации",
+          "Qualification agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент квалификации сразу пишет покупателю в WhatsApp или Telegram и уточняет бюджет, комплектацию и способ оплаты.",
+          "The qualification agent writes to the buyer in WhatsApp or Telegram right away and clarifies the budget, trim and payment method."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать два авто",
+          "Pick two cars"
+        ],
+        "w": [
+          "Агент подбора автомобиля",
+          "Car selection agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.03,
+          1
+        ],
+        "t": [
+          "Агент подбора автомобиля выбирает две машины из актуального наличия в DMS — звонить на склад больше не нужно.",
+          "The car selection agent picks two cars from current DMS stock — there is no longer any need to call the warehouse."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Записать на тест-драйв",
+          "Book a test drive"
+        ],
+        "w": [
+          "Агент записи на тест-драйв",
+          "Test drive booking agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.03,
+          1
+        ],
+        "t": [
+          "Агент записи на тест-драйв предлагает покупателю свободный слот и записывает его в amoCRM.",
+          "The test drive booking agent offers the buyer a free slot and books it in amoCRM."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить предложение",
+          "Prepare the offer"
+        ],
+        "w": [
+          "Агент предложения",
+          "Offer agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент предложения считает цену, платёж по кредиту и оценку трейд-ин и присылает покупателю готовое предложение.",
+          "The offer agent calculates the price, loan payment and trade-in estimate and sends the buyer a ready offer."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Изучить карточку клиента",
+          "Review the client card"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.1,
+          175
+        ],
+        "t": [
+          "Менеджер получает готовую карточку клиента, звонит и ведёт переговоры — от запроса до предложения проходит 20 минут.",
+          "The manager gets a ready client card, calls and leads the negotiation — 20 minutes pass from request to offer."
+        ]
+      }
+    ],
+    "end": [
+      "Подбор и запись — агентам. Сделка — менеджеру.",
+      "Selection and booking — to the agents. The deal — to the manager."
+    ]
+  },
+  "md13-02": {
+    "ru": "88ffa33bb8",
+    "unit": "hour",
+    "title": [
+      "Как готовить ремонт после диагностики / за 45 минут вместо 2 часов",
+      "How to prepare a repair after diagnostics / in 45 minutes instead of 2 hours"
+    ],
+    "kc": [
+      "подготовка ремонта",
+      "repair prep time"
+    ],
+    "stages": [
+      [
+        "Смета",
+        "Estimate"
+      ],
+      [
+        "Запчасти",
+        "Parts"
+      ],
+      [
+        "Клиент и пост",
+        "Client and bay"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Переписать диагностику",
+          "Copy out the diagnostics"
+        ],
+        "w": [
+          "Мастер-приёмщик",
+          "Service advisor"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.2,
+          260
+        ],
+        "t": [
+          "Мастер-приёмщик переписывал результаты диагностики из листа механика в DMS — около 60 заказ-нарядов в день, по десять минут на каждый.",
+          "The service advisor copied diagnostic results from the mechanic’s sheet into the DMS — about 60 work orders a day, ten minutes each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Посчитать нормо-часы",
+          "Count standard hours"
+        ],
+        "w": [
+          "Мастер-приёмщик",
+          "Service advisor"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.4,
+          390
+        ],
+        "t": [
+          "Нормо-часы он считал вручную по каталогу работ бренда — ещё четверть часа на заказ-наряд.",
+          "He counted standard labour hours by hand from the brand’s labour catalogue — another quarter of an hour per work order."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти запчасти на складе",
+          "Find parts in stock"
+        ],
+        "w": [
+          "Мастер-приёмщик",
+          "Service advisor"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.3,
+          260
+        ],
+        "t": [
+          "Запчасти искал на складе по каталогу бренда, сверяя номера деталей вручную.",
+          "He looked for parts in the warehouse using the brand’s parts catalogue, checking part numbers by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить дистрибьютора",
+          "Ask the distributor"
+        ],
+        "w": [
+          "Мастер-приёмщик",
+          "Service advisor"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          156
+        ],
+        "t": [
+          "Если детали не было, запрашивал у дистрибьютора наличие и срок поставки — так было примерно с четырьмя заказ-нарядами из десяти.",
+          "If a part was missing, he asked the distributor about availability and delivery time — for about four work orders in ten."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать с клиентом",
+          "Agree with the client"
+        ],
+        "w": [
+          "Мастер-приёмщик",
+          "Service advisor"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          0.4,
+          208
+        ],
+        "t": [
+          "Всё это время машина стояла на площадке, а клиент ждал звонка: работы с ним согласовывали только через 2 часа после диагностики.",
+          "All this time the car stood in the yard while the client waited for a call: the work was agreed with them only 2 hours after diagnostics."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Назначить пост и дату",
+          "Assign a bay and date"
+        ],
+        "w": [
+          "Мастер-приёмщик",
+          "Service advisor"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.2,
+          104
+        ],
+        "t": [
+          "Пост и дату ремонта мастер-приёмщик подбирал по загрузке 18 постов в DMS.",
+          "The service advisor chose a bay and repair date based on the workload of 18 bays in the DMS."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать смету",
+          "Build the estimate"
+        ],
+        "w": [
+          "Агент сметы по диагностике",
+          "Diagnostics estimate agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент сметы по диагностике читает лист механика и сам собирает смету по каталогу работ и нормо-часам бренда.",
+          "The diagnostics estimate agent reads the mechanic’s sheet and builds the estimate from the brand’s labour catalogue and standard hours."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Найти запчасти и срок",
+          "Find parts and lead time"
+        ],
+        "w": [
+          "Агент деталей",
+          "Parts agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент деталей проверяет запчасти на складе и у дистрибьютора по каталогу бренда и сразу называет срок поставки.",
+          "The parts agent checks parts in the warehouse and with the distributor against the brand catalogue and gives the delivery time at once."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить смету и план",
+          "Check estimate and plan"
+        ],
+        "w": [
+          "Мастер-приёмщик",
+          "Service advisor"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.1,
+          78
+        ],
+        "t": [
+          "Мастер-приёмщик получает готовую смету и план и проверяет их — три минуты вместо получаса расчётов.",
+          "The service advisor gets a ready estimate and plan and checks them — three minutes instead of half an hour of calculations."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать с клиентом",
+          "Agree with the client"
+        ],
+        "w": [
+          "Мастер-приёмщик",
+          "Service advisor"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.4,
+          182
+        ],
+        "t": [
+          "Он объясняет клиенту работы и согласует стоимость, пока машина ещё на площадке, — подготовка ремонта занимает 45 минут.",
+          "He explains the work to the client and agrees the cost while the car is still in the yard — repair preparation takes 45 minutes."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Назначить пост и дату",
+          "Assign a bay and date"
+        ],
+        "w": [
+          "Агент записи",
+          "Booking agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Агент записи подбирает свободный пост и дату ремонта по загрузке в DMS.",
+          "The booking agent picks a free bay and repair date from the DMS workload."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправлять статусы",
+          "Send status updates"
+        ],
+        "w": [
+          "Агент сопровождения ремонта",
+          "Repair follow-up agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Статусы ремонта клиенту отправляет агент сопровождения ремонта — в WhatsApp или Telegram, без звонков мастера.",
+          "The repair follow-up agent sends the client status updates in WhatsApp or Telegram, with no calls from the advisor."
+        ]
+      }
+    ],
+    "end": [
+      "Смета и запчасти — агентам. Согласование — мастеру-приёмщику.",
+      "Estimates and parts — to the agents. Approval — to the service advisor."
+    ]
+  },
+  "md13-03": {
+    "ru": "0e68f44c7a",
+    "unit": "day",
+    "title": [
+      "Как на 28% чаще превращать / тест-драйв в договор",
+      "How to turn test drives into contracts / 28% more often"
+    ],
+    "kc": [
+      "конверсия в договор",
+      "contract rate"
+    ],
+    "stages": [
+      [
+        "Тест-драйв",
+        "Test drive"
+      ],
+      [
+        "Покупатель думает",
+        "Thinking it over"
+      ],
+      [
+        "Встреча и договор",
+        "Meeting and deal"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Провести тест-драйв",
+          "Run the test drive"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Тест-драйв менеджер проводил как обычно — около 450 в месяц в двух центрах. После него покупатель уходил «подумать».",
+          "The manager ran the test drive as usual — about 450 a month across two centres. Afterwards the buyer left to “think it over”."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перезвонить один раз",
+          "Call back once"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          38
+        ],
+        "t": [
+          "Менеджер обещал перезвонить, но был занят новыми клиентами: половине покупателей звонил один раз, остальным не звонил вовсе.",
+          "The manager promised to call back but was busy with new clients: he called half the buyers once and the rest not at all."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить на вопросы",
+          "Answer questions"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "На вопросы о комплектации и сроках поставки отвечал, только когда покупатель звонил сам, и искал ответ в DMS по 20 минут.",
+          "He answered questions about trims and delivery times only when the buyer called, spending 20 minutes digging through the DMS."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пересчитать кредит",
+          "Recalculate the loan"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          40
+        ],
+        "t": [
+          "Расчёт кредита с трейд-ин делали заново по просьбе покупателя, и ответ приходил через день-два.",
+          "The loan calculation with trade-in was redone at the buyer’s request, and the answer came a day or two later."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести встречу",
+          "Hold the meeting"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "До встречи доходили немногие: через неделю покупатель брал машину у соседнего дилера. Договор подписывали 25%.",
+          "Few made it to a meeting: within a week the buyer bought a car from the dealer next door. 25% signed a contract."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать скидку",
+          "Approve a discount"
+        ],
+        "w": [
+          "Руководитель отдела продаж",
+          "Head of sales"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          1,
+          25
+        ],
+        "t": [
+          "О дополнительной скидке менеджер договаривался с руководителем отдела продаж — около 150 раз в месяц.",
+          "The manager agreed any extra discount with the head of sales — about 150 times a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Провести тест-драйв",
+          "Run the test drive"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Тест-драйв по-прежнему проводит менеджер, а итог сразу попадает в DMS.",
+          "The manager still runs the test drive, and the outcome goes straight into the DMS."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Писать 2 недели",
+          "Write for 2 weeks"
+        ],
+        "w": [
+          "Агент сообщений после тест-драйва",
+          "Post-test-drive message agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент сообщений после тест-драйва пишет покупателю в WhatsApp или Telegram на 1, 3, 7 и 14 день — никто не остаётся без внимания.",
+          "The post-test-drive message agent writes to the buyer in WhatsApp or Telegram on days 1, 3, 7 and 14 — no one is left without attention."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Ответить с расчётом",
+          "Answer with figures"
+        ],
+        "w": [
+          "Агент ответов покупателю",
+          "Buyer reply agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент ответов покупателю сразу отвечает о комплектации, сроках поставки и кредите и присылает расчёт с трейд-ин и новыми условиями.",
+          "The buyer reply agent answers questions about trims, delivery times and loans straight away and sends a calculation with trade-in and new terms."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отметить горячих",
+          "Flag hot buyers"
+        ],
+        "w": [
+          "Агент сигналов менеджеру",
+          "Manager alert agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "По ответам агент сигналов менеджеру отмечает, кто готов к встрече, и сразу передаёт менеджеру, а остывших — руководителю продаж.",
+          "From the replies the manager alert agent flags who is ready to meet and passes them to the manager at once, and those who cooled off to the head of sales."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Позвонить горячим",
+          "Call hot buyers"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          34
+        ],
+        "t": [
+          "Менеджер звонит только горячим покупателям — тем, кто сам готов к встрече, около 200 в месяц.",
+          "The manager calls only hot buyers — those who are ready to meet, about 200 a month."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Провести встречу",
+          "Hold the meeting"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "На встрече менеджер торгуется сам — и договор теперь подписывают 32% покупателей после тест-драйва.",
+          "At the meeting the manager negotiates himself — and 32% of buyers now sign a contract after the test drive."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить о скидке",
+          "Decide on a discount"
+        ],
+        "w": [
+          "Руководитель отдела продаж",
+          "Head of sales"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          25
+        ],
+        "t": [
+          "О дополнительных скидках, как и раньше, решает руководитель отдела продаж.",
+          "As before, the head of sales decides on extra discounts."
+        ]
+      }
+    ],
+    "end": [
+      "Сообщения и ответы — агентам. Встреча и торг — менеджеру.",
+      "Messages and answers — to the agents. Meeting and haggling — to the manager."
+    ]
+  },
+  "md13-04": {
+    "ru": "8453a0c8b8",
+    "unit": "hour",
+    "title": [
+      "Как выкупать с рынка / на 35% больше машин в месяц",
+      "How to buy 35% more cars / from the market each month"
+    ],
+    "kc": [
+      "выкуп в месяц",
+      "cars bought"
+    ],
+    "stages": [
+      [
+        "Объявления",
+        "Listings"
+      ],
+      [
+        "Цена и риски",
+        "Price and risks"
+      ],
+      [
+        "Сделка",
+        "Deal"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Листать объявления",
+          "Scroll through listings"
+        ],
+        "w": [
+          "Закупщик",
+          "Buyer"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          176
+        ],
+        "t": [
+          "Два закупщика вручную листали Авито, Авто.ру и Дром — около 3 000 новых объявлений в день — и тратили полдня на мусорные.",
+          "Two buyers scrolled Avito, Auto.ru and Drom by hand — about 3,000 new listings a day — and spent half the day on junk ones."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сравнить цену на глаз",
+          "Eyeball the price"
+        ],
+        "w": [
+          "Закупщик",
+          "Buyer"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.3,
+          60
+        ],
+        "t": [
+          "Цену с рынком сравнивали на глаз, а риски — скрученный пробег, такси — всплывали уже на осмотре.",
+          "They compared the price with the market by eye, and risks such as rolled-back mileage or taxi use surfaced only at the inspection."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать продавцу",
+          "Message the seller"
+        ],
+        "w": [
+          "Закупщик",
+          "Buyer"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          30
+        ],
+        "loop": [
+          "уже продана — искать дальше",
+          "already sold — keep looking"
+        ],
+        "t": [
+          "Продавцу писали, когда доходили руки, — хорошая машина за час уходила перекупщику, и поиск начинался снова.",
+          "They wrote to the seller when they got round to it — a good car went to a reseller within an hour, and the search started again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Торговаться с продавцом",
+          "Haggle with the seller"
+        ],
+        "w": [
+          "Закупщик",
+          "Buyer"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "По живым вариантам закупщик созванивался с продавцом и торговался — около 80 звонков в месяц.",
+          "On live options the buyer phoned the seller and haggled — about 80 calls a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Осмотреть и выкупить",
+          "Inspect and buy"
+        ],
+        "w": [
+          "Закупщик",
+          "Buyer"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          3,
+          45
+        ],
+        "t": [
+          "Машину осматривали и оформляли выкуп — около 30 осмотров в месяц, из них выкупали 20 машин.",
+          "They inspected the car and completed the purchase — about 30 inspections a month, of which 20 cars were bought."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать новые объявления",
+          "Collect new listings"
+        ],
+        "w": [
+          "Агент поиска объявлений",
+          "Listing search agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент поиска объявлений каждый час собирает новые объявления по критериям салона с Авито, Авто.ру и Дрома и убирает дубли.",
+          "Every hour the listing search agent collects new listings matching the dealer’s criteria from Avito, Auto.ru and Drom and removes duplicates."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать цену выкупа",
+          "Work out the buy price"
+        ],
+        "w": [
+          "Агент цены выкупа",
+          "Purchase price agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент цены выкупа считает отклонение от рынка и цену с учётом подготовки и по Автотеке отмечает риски: слишком дёшево, много владельцев, следы такси.",
+          "The purchase price agent works out the gap to the market and the price including preparation, and flags risks via Autoteka: too cheap, many owners, signs of taxi use."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Набросать сообщение",
+          "Draft a message"
+        ],
+        "w": [
+          "Агент сообщений продавцам",
+          "Seller message agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Лучшие варианты агент сообщений продавцам присылает закупщику в Telegram вместе с черновиком сообщения продавцу.",
+          "The seller message agent sends the best options to the buyer in Telegram together with a draft message to the seller."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выбрать из лучших",
+          "Pick from the best"
+        ],
+        "w": [
+          "Закупщик",
+          "Buyer"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.2,
+          30
+        ],
+        "t": [
+          "Закупщик смотрит в Telegram только отобранные варианты и пишет продавцам первым — около полутора часов в день на двоих.",
+          "The buyer looks only at the shortlisted options in Telegram and writes to sellers first — about an hour and a half a day for the two of them."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Торговаться с продавцом",
+          "Haggle with the seller"
+        ],
+        "w": [
+          "Закупщик",
+          "Buyer"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Звонит продавцу и торгуется закупщик — теперь по вариантам, где цена и риски уже посчитаны.",
+          "The buyer calls the seller and haggles — now on options where the price and risks are already worked out."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Дороже лимита?",
+          "Above the limit?"
+        ],
+        "n": [
+          "Утвердить выкуп",
+          "Approve the purchase"
+        ],
+        "w": [
+          "Руководитель",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Если цена выше лимита, выкуп утверждает руководитель.",
+          "If the price is above the limit, the manager approves the purchase."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Осмотреть и выкупить",
+          "Inspect and buy"
+        ],
+        "w": [
+          "Закупщик",
+          "Buyer"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          3,
+          45
+        ],
+        "t": [
+          "Закупщик осматривает машину и оформляет выкуп — успевает раньше перекупщиков и выкупает 27 машин в месяц вместо 20.",
+          "The buyer inspects the car and completes the purchase — getting there before resellers and buying 27 cars a month instead of 20."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск и оценка — агентам. Торг и осмотр — закупщику.",
+      "Search and pricing — to the agents. Haggling and inspection — to the buyer."
+    ]
+  },
+  "md13-05": {
+    "ru": "ba5f9f9f05",
+    "unit": "hour",
+    "title": [
+      "Как оценивать машину в трейд-ин / за 40 минут вместо 2 часов",
+      "How to appraise a trade-in car / in 40 minutes instead of 2 hours"
+    ],
+    "kc": [
+      "время оценки",
+      "appraisal time"
+    ],
+    "stages": [
+      [
+        "Осмотр",
+        "Inspection"
+      ],
+      [
+        "История и рынок",
+        "History, market"
+      ],
+      [
+        "Цена выкупа",
+        "Trade-in price"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Осмотреть машину",
+          "Inspect the car"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Оценщик осматривал машину и записывал дефекты — около 120 оценок в месяц, по полчаса на каждую.",
+          "The appraiser inspected the car and noted defects — about 120 appraisals a month, half an hour each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заказать отчёт по VIN",
+          "Order a VIN report"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.3,
+          20
+        ],
+        "t": [
+          "Отдельно заказывал отчёт по VIN в Автотеке и ждал его, чтобы узнать про ДТП, владельцев и ограничения.",
+          "He separately ordered a VIN report from Autoteka and waited for it to learn about accidents, owners and restrictions."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти похожие объявления",
+          "Find similar listings"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Похожие машины искал вручную на Авито и Авто.ру и прикидывал рыночную цену — полчаса на машину.",
+          "He searched Avito and Auto.ru by hand for similar cars and estimated the market price — half an hour per car."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посчитать подготовку",
+          "Cost the reconditioning"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.4,
+          40
+        ],
+        "t": [
+          "Стоимость подготовки к продаже считал по записям осмотра — ещё 20 минут.",
+          "He worked out the reconditioning cost from his inspection notes — another 20 minutes."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вывести цену выкупа",
+          "Set the trade-in price"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.3,
+          30
+        ],
+        "t": [
+          "Цену называли через 2 часа. Многие покупатели уезжали «подумать», продавали машину в другом месте и новую покупали там же.",
+          "The price came after 2 hours. Many buyers left to “think it over”, sold their car elsewhere and bought the new one there too."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Осмотреть машину",
+          "Inspect the car"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.4,
+          48
+        ],
+        "t": [
+          "Оценщик осматривает машину по чек-листу — пока он работает, агенты уже собирают историю и цены.",
+          "The appraiser inspects the car using a checklist — while he works, the agents are already gathering history and prices."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать историю по VIN",
+          "Gather the VIN history"
+        ],
+        "w": [
+          "Агент истории по VIN",
+          "VIN history agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.03,
+          0.5
+        ],
+        "t": [
+          "Агент истории по VIN по номеру и пробегу собирает из Автотеки ДТП, владельцев, ограничения и признаки скрученного пробега.",
+          "The VIN history agent uses the VIN and mileage to pull accidents, owners, restrictions and signs of rolled-back mileage from Autoteka."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Найти похожие машины",
+          "Find similar cars"
+        ],
+        "w": [
+          "Агент рыночной цены",
+          "Market price agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "par": 1,
+        "b": [
+          0.03,
+          0.5
+        ],
+        "t": [
+          "Одновременно агент рыночной цены подбирает похожие машины на Авито и Авто.ру и в сделках дилера в DMS.",
+          "At the same time the market price agent finds similar cars on Avito and Auto.ru and among the dealer’s own deals in the DMS."
+        ]
+      },
+      {
+        "from": [
+          3,
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Предложить цену выкупа",
+          "Propose a trade-in price"
+        ],
+        "w": [
+          "Агент расчёта цены трейд-ин",
+          "Trade-in price calculation agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.03,
+          1
+        ],
+        "t": [
+          "Агент расчёта цены трейд-ин считает подготовку по чек-листу осмотра и предлагает цену выкупа с запасом на торг.",
+          "The trade-in price calculation agent costs the reconditioning from the inspection checklist and proposes a price with room to negotiate."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поправить цену",
+          "Adjust the price"
+        ],
+        "w": [
+          "Оценщик",
+          "Appraiser"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.15,
+          20
+        ],
+        "t": [
+          "Итоговую цену решает оценщик: правит предложение агента и называет её покупателю через 40 минут, пока тот ещё в салоне.",
+          "The appraiser decides the final price: he adjusts the agent’s proposal and gives it to the buyer after 40 minutes, while they are still in the showroom."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Цена выше лимита?",
+          "Price above the limit?"
+        ],
+        "n": [
+          "Утвердить цену",
+          "Approve the price"
+        ],
+        "w": [
+          "Руководитель отдела с пробегом",
+          "Head of used car sales"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Цену выше лимита утверждает руководитель отдела с пробегом.",
+          "A price above the limit is approved by the head of used car sales."
+        ]
+      }
+    ],
+    "end": [
+      "История и рынок — агентам. Итоговая цена — оценщику.",
+      "History and market — to the agents. The final price — to the appraiser."
+    ]
+  },
+  "md13-06": {
+    "ru": "f15576e3eb",
+    "unit": "hour",
+    "title": [
+      "Как поднять долю одобренных автокредитов / с 55% до 68%",
+      "How to raise the auto loan approval rate / from 55% to 68%"
+    ],
+    "kc": [
+      "одобрение кредита",
+      "loan approvals"
+    ],
+    "stages": [
+      [
+        "Анкета и документы",
+        "Form and documents"
+      ],
+      [
+        "Заявки в банки",
+        "Bank applications"
+      ],
+      [
+        "Решения банков",
+        "Bank decisions"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Заполнить анкету",
+          "Fill in the form"
+        ],
+        "w": [
+          "Кредитный специалист",
+          "Loan specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.3,
+          83
+        ],
+        "t": [
+          "Кредитный специалист заполнял анкету покупателя с его слов — около 250 заявок в месяц, по 20 минут на каждую.",
+          "The loan specialist filled in the buyer’s form from what they said — about 250 applications a month, 20 minutes each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Собрать документы",
+          "Collect documents"
+        ],
+        "w": [
+          "Кредитный специалист",
+          "Loan specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          6,
+          42
+        ],
+        "loop": [
+          "не хватает — запросить снова",
+          "something missing — ask again"
+        ],
+        "t": [
+          "Документы покупатель досылал частями, и специалист снова и снова просил недостающее.",
+          "The buyer sent documents in parts, and the specialist asked for what was missing again and again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вбить в 6–8 банков",
+          "Key into 6–8 banks"
+        ],
+        "w": [
+          "Кредитный специалист",
+          "Loan specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1.5,
+          292
+        ],
+        "t": [
+          "Анкету вручную вбивали в порталы 6–8 банков из 11, выбранных наугад, — больше часа на заявку.",
+          "The form was keyed by hand into the portals of 6–8 of the 11 banks, picked at random — over an hour per application."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Свести решения в таблицу",
+          "Tabulate the decisions"
+        ],
+        "w": [
+          "Кредитный специалист",
+          "Loan specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          63
+        ],
+        "t": [
+          "Решения банков приходили к вечеру, лучший вариант искали по таблице. Одобрение получали 55% покупателей.",
+          "Bank decisions came in by evening, and the best option was found in a spreadsheet. 55% of buyers got approved."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Объяснить и подписать",
+          "Explain and sign"
+        ],
+        "w": [
+          "Кредитный специалист",
+          "Loan specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          167
+        ],
+        "t": [
+          "Условия покупателю объяснял кредитный специалист, он же проводил подписание — около 40 минут на покупателя.",
+          "The loan specialist explained the terms to the buyer and ran the signing — about 40 minutes per buyer."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать анкету и фото",
+          "Collect form and photos"
+        ],
+        "w": [
+          "Агент анкеты и документов",
+          "Application and documents agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Пока покупатель на тест-драйве, агент анкеты и документов собирает в WhatsApp анкету и фото документов и проверяет полноту.",
+          "While the buyer is on a test drive, the application and documents agent collects the form and document photos in WhatsApp and checks they are complete."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать 3–4 банка",
+          "Choose 3–4 banks"
+        ],
+        "w": [
+          "Агент выбора банков",
+          "Bank selection agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент выбора банков учитывает трейд-ин как первый взнос и субсидии бренда и по прошлым решениям выбирает 3–4 банка с высоким шансом одобрения.",
+          "The bank selection agent counts the trade-in as the down payment, applies brand subsidies and uses past decisions to pick 3–4 banks likely to approve."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Заполнить заявки",
+          "Fill in the applications"
+        ],
+        "w": [
+          "Агент выбора банков",
+          "Bank selection agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Тот же агент сам заполняет заявки на порталах банков-партнёров.",
+          "The same agent fills in the applications on the partner banks’ portals itself."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить спорные заявки",
+          "Settle disputed cases"
+        ],
+        "w": [
+          "Кредитный специалист",
+          "Loan specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          17
+        ],
+        "t": [
+          "Спорные заявки разбирает кредитный специалист — около 50 в месяц, по 20 минут.",
+          "The loan specialist handles disputed applications — about 50 a month, 20 minutes each."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сравнить решения",
+          "Compare decisions"
+        ],
+        "w": [
+          "Агент сравнения одобрений",
+          "Approval comparison agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сравнения одобрений сводит решения банков в сравнение: ставка, платёж, обязательные страховки. Одобрение получают 68% покупателей.",
+          "The approval comparison agent puts the bank decisions side by side: rate, payment, mandatory insurance. 68% of buyers get approved."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Объяснить и подписать",
+          "Explain and sign"
+        ],
+        "w": [
+          "Кредитный специалист",
+          "Loan specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          167
+        ],
+        "t": [
+          "Условия объясняет и подписание проводит кредитный специалист, а решение о кредите, как и раньше, принимает банк.",
+          "The loan specialist explains the terms and runs the signing, and the bank, as before, makes the lending decision."
+        ]
+      }
+    ],
+    "end": [
+      "Анкеты и заявки — агентам. Подписание — специалисту.",
+      "Forms and applications — to the agents. Signing — to the loan specialist."
+    ]
+  },
+  "md13-07": {
+    "ru": "4755b844fb",
+    "unit": "day",
+    "title": [
+      "Как в 2,5 раза реже получать / отказы дистрибьютора по гарантии",
+      "How to cut distributor warranty rejections / 2.5x"
+    ],
+    "kc": [
+      "отказы по гарантии",
+      "warranty rejections"
+    ],
+    "stages": [
+      [
+        "Сбор данных",
+        "Collecting data"
+      ],
+      [
+        "Рекламация",
+        "Claim"
+      ],
+      [
+        "Ответ дистрибьютора",
+        "Distributor reply"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать заказ-наряды",
+          "Gather work orders"
+        ],
+        "w": [
+          "Гарантийный инженер",
+          "Warranty engineer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          1,
+          50
+        ],
+        "t": [
+          "Гарантийный инженер вручную собирал гарантийные заказ-наряды из DMS — около 300 ремонтов в месяц.",
+          "The warranty engineer gathered warranty work orders from the DMS by hand — about 300 repairs a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти коды и фото",
+          "Find codes and photos"
+        ],
+        "w": [
+          "Гарантийный инженер",
+          "Warranty engineer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          2,
+          100
+        ],
+        "t": [
+          "Коды неисправностей и фото деталей искал по постам и переспрашивал механиков, а деталь к тому времени часто уже была сдана.",
+          "He hunted for fault codes and part photos across the bays and asked the mechanics again, and by then the part had often been handed in."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать рекламацию",
+          "Write the claim"
+        ],
+        "w": [
+          "Гарантийный инженер",
+          "Warranty engineer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          1,
+          150
+        ],
+        "t": [
+          "Рекламацию писал вручную на портале дистрибьютора — полчаса на каждую, и сроки подачи порой пропускали.",
+          "He wrote each claim by hand on the distributor’s portal — half an hour each, and filing deadlines were sometimes missed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Следить за ответами",
+          "Track replies"
+        ],
+        "w": [
+          "Гарантийный инженер",
+          "Warranty engineer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          14,
+          25
+        ],
+        "t": [
+          "Ответы дистрибьютора проверял на портале, когда доходили руки.",
+          "He checked the distributor’s replies on the portal whenever he got round to it."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обжаловать отказ",
+          "Appeal a rejection"
+        ],
+        "w": [
+          "Гарантийный инженер",
+          "Warranty engineer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          5,
+          60
+        ],
+        "loop": [
+          "отказ — подать снова",
+          "rejected — file again"
+        ],
+        "t": [
+          "Дистрибьютор отклонял 10% требований: не хватает фото или кода, нарушен срок. Инженер обжаловал отказы, а что не удалось — дилер оплачивал сам.",
+          "The distributor rejected 10% of claims: a missing photo or code, a missed deadline. The engineer appealed, and whatever failed the dealer paid for itself."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Проверить комплект",
+          "Check the set"
+        ],
+        "w": [
+          "Агент проверки комплекта",
+          "Set check agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент проверки комплекта по каждому гарантийному заказ-наряду сверяет требования бренда: коды, фото, номера деталей, пробег, сроки.",
+          "For each warranty work order the set check agent checks the brand’s requirements: codes, photos, part numbers, mileage, deadlines."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Дослать фото и коды",
+          "Send missing data"
+        ],
+        "w": [
+          "Механик",
+          "Mechanic"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.2,
+          15
+        ],
+        "t": [
+          "Чего не хватает, агент просит механика дослать, пока деталь не сдана, — около 90 запросов в месяц, по десять минут.",
+          "Whatever is missing, the agent asks the mechanic to send while the part is still on hand — about 90 requests a month, ten minutes each."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Заполнить рекламацию",
+          "File the claim"
+        ],
+        "w": [
+          "Агент рекламаций",
+          "Claim agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент рекламаций заполняет рекламацию на гарантийном портале дистрибьютора и укладывается в сроки подачи.",
+          "The claim agent fills in the claim on the distributor’s warranty portal within the filing deadlines."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить спорные случаи",
+          "Settle disputed cases"
+        ],
+        "w": [
+          "Гарантийный инженер",
+          "Warranty engineer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          1,
+          25
+        ],
+        "t": [
+          "Спорные случаи — гарантия или нет, какой код ставить — решает гарантийный инженер.",
+          "Disputed cases — whether it is under warranty, which code to use — are decided by the warranty engineer."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Следить за ответами",
+          "Track replies"
+        ],
+        "w": [
+          "Агент контроля ответов",
+          "Reply tracking agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          14,
+          1
+        ],
+        "t": [
+          "Агент контроля ответов следит за ответами дистрибьютора и сроками обжалования и сразу сообщает об отказе в Telegram.",
+          "The reply tracking agent watches the distributor’s replies and appeal deadlines and reports any rejection in Telegram right away."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Обжаловать отказ",
+          "Appeal a rejection"
+        ],
+        "w": [
+          "Гарантийный инженер",
+          "Warranty engineer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          5,
+          24
+        ],
+        "t": [
+          "Отказов теперь 4%, и инженер обжалует их сам — около 12 в месяц.",
+          "Rejections are now 4%, and the engineer appeals them himself — about 12 a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать ошибки",
+          "Review recurring errors"
+        ],
+        "w": [
+          "Руководитель сервиса",
+          "Service manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Раз в месяц руководитель сервиса разбирает с мастерами повторяющиеся ошибки, чтобы их не было в следующих заказ-нарядах.",
+          "Once a month the service manager reviews recurring errors with the mechanics so they do not show up in the next work orders."
+        ]
+      }
+    ],
+    "end": [
+      "Комплект и рекламации — агентам. Спорные случаи — инженеру.",
+      "Sets and claims — to the agents. Disputed cases — to the engineer."
+    ]
+  },
+  "md13-08": {
+    "ru": "509bd1c0ea",
+    "unit": "day",
+    "title": [
+      "Как на 40% сократить неликвид / на складе запчастей",
+      "How to cut dead stock in the parts warehouse / by 40%"
+    ],
+    "kc": [
+      "неликвид",
+      "dead stock"
+    ],
+    "stages": [
+      [
+        "Спрос",
+        "Demand"
+      ],
+      [
+        "Сток-заказ",
+        "Stock order"
+      ],
+      [
+        "Неликвид",
+        "Dead stock"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить остатки",
+          "Check stock levels"
+        ],
+        "w": [
+          "Менеджер по запчастям",
+          "Parts manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          35
+        ],
+        "t": [
+          "Раз в неделю менеджер по запчастям сверял остатки 18 тысяч позиций с нормами минимума в DMS, которые годами не пересматривали.",
+          "Once a week the parts manager checked stock of 18,000 items against DMS minimum levels that had not been revised for years."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить заказ по опыту",
+          "Order from experience"
+        ],
+        "w": [
+          "Менеджер по запчастям",
+          "Parts manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          43
+        ],
+        "t": [
+          "Сток-заказ дистрибьютору составлял по опыту — около десяти часов в неделю.",
+          "He drew up the stock order to the distributor from experience — about ten hours a week."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отправить дистрибьютору",
+          "Send to the distributor"
+        ],
+        "w": [
+          "Менеджер по запчастям",
+          "Parts manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          0.5,
+          9
+        ],
+        "t": [
+          "Заказ менеджер проверял и отправлял на портал дистрибьютора сам.",
+          "The manager checked the order himself and sent it to the distributor’s portal."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Срочно дозаказать",
+          "Rush-order parts"
+        ],
+        "w": [
+          "Менеджер по запчастям",
+          "Parts manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          3,
+          40
+        ],
+        "t": [
+          "Ходовых позиций не хватало, и машины ждали на подъёмниках, пока менеджер срочно дозаказывал детали, — около 120 срочных заказов в месяц.",
+          "Fast-moving items ran short, and cars waited on lifts while the manager rush-ordered parts — about 120 urgent orders a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать залежавшееся",
+          "Sort out slow movers"
+        ],
+        "w": [
+          "Менеджер по запчастям",
+          "Parts manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          30,
+          4
+        ],
+        "t": [
+          "Позиции без движения разбирали редко, и они копились: неликвид дошёл до 4,5 млн ₽.",
+          "Items with no movement were rarely reviewed and piled up: dead stock reached ₽4.5M."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать спрос",
+          "Forecast demand"
+        ],
+        "w": [
+          "Агент прогноза спроса",
+          "Demand forecast agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент прогноза спроса считает спрос по каждой позиции по продажам и заказ-нарядам всех сервисов с учётом сезона и парка машин клиентов.",
+          "The demand forecast agent works out demand for each item from the sales and work orders of all services, allowing for season and the clients’ car fleet."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Предложить сток-заказ",
+          "Propose a stock order"
+        ],
+        "w": [
+          "Агент сток-заказа",
+          "Stock order agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сток-заказа по прогнозу готовит предложение заказа дистрибьютору.",
+          "The stock order agent prepares a proposed order to the distributor from the forecast."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Утвердить заказ",
+          "Approve the order"
+        ],
+        "w": [
+          "Менеджер по запчастям",
+          "Parts manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.5,
+          9
+        ],
+        "t": [
+          "Менеджер по запчастям проверяет предложение и утверждает заказ — как и раньше, около двух часов в неделю.",
+          "The parts manager reviews the proposal and approves the order — as before, about two hours a week."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Дорогая позиция?",
+          "An expensive item?"
+        ],
+        "n": [
+          "Решить по позиции",
+          "Decide on the item"
+        ],
+        "w": [
+          "Руководитель сервиса",
+          "Service manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "По дорогим позициям решение принимает руководитель сервиса.",
+          "The service manager decides on expensive items."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Срочно дозаказать",
+          "Rush-order parts"
+        ],
+        "w": [
+          "Менеджер по запчастям",
+          "Parts manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          3,
+          12
+        ],
+        "t": [
+          "Ходовые позиции теперь есть на складе, и срочных дозаказов втрое меньше.",
+          "Fast-moving items are now in stock, and there are three times fewer rush orders."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Найти неликвид",
+          "Find dead stock"
+        ],
+        "w": [
+          "Агент неликвида",
+          "Dead stock agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент неликвида находит позиции без движения полгода и предлагает переместить их туда, где они продаются, или выставить на Авито со скидкой.",
+          "The dead stock agent finds items that have not moved for six months and suggests moving them to where they sell or listing them on Avito at a discount."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить скидки",
+          "Approve discounts"
+        ],
+        "w": [
+          "Менеджер по запчастям",
+          "Parts manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1,
+          4
+        ],
+        "t": [
+          "Скидки на неликвид утверждает менеджер по запчастям — неликвид снизился до 2,7 млн ₽.",
+          "The parts manager approves discounts on dead stock, which has fallen to ₽2.7M."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и заказ — агентам. Утверждение — менеджеру по запчастям.",
+      "Forecast and order — to the agents. Approval — to the parts manager."
+    ]
+  },
+  "md13-09": {
+    "ru": "886cc3445b",
+    "unit": "hour",
+    "title": [
+      "Как в 2,5 раза сократить ущерб, / не взысканный с клиентов проката",
+      "How to cut unrecovered rental damage costs / 2.5x"
+    ],
+    "kc": [
+      "невзысканный ущерб",
+      "unrecovered damage"
+    ],
+    "stages": [
+      [
+        "Выдача",
+        "Handover"
+      ],
+      [
+        "Возврат",
+        "Return"
+      ],
+      [
+        "Ущерб и залог",
+        "Damage, deposit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сфотографировать машину",
+          "Photograph the car"
+        ],
+        "w": [
+          "Сотрудник выдачи",
+          "Desk clerk"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          0.1,
+          135
+        ],
+        "t": [
+          "При выдаче сотрудник фотографировал машину как придётся — около 45 выдач в день на четырёх точках.",
+          "At handover the clerk photographed the car any old way — about 45 handovers a day across four locations."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Снять при возврате",
+          "Photograph on return"
+        ],
+        "w": [
+          "Сотрудник выдачи",
+          "Desk clerk"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          0.1,
+          135
+        ],
+        "t": [
+          "При возврате машину снимали ещё раз — так же без схемы, с других ракурсов.",
+          "On return the car was photographed again — just as unsystematically, from different angles."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сравнить на глаз",
+          "Compare by eye"
+        ],
+        "w": [
+          "Сотрудник выдачи",
+          "Desk clerk"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.15,
+          135
+        ],
+        "t": [
+          "Фото выдачи и возврата сравнивали на глаз, листая телефон, — по шесть минут на машину.",
+          "Handover and return photos were compared by eye, scrolling through a phone — six minutes per car."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посчитать ремонт",
+          "Cost the repair"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          55
+        ],
+        "t": [
+          "Если находили новую царапину, администратор считал ремонт по прайсу — около 110 случаев в месяц.",
+          "When a new scratch was found, the administrator costed the repair from the price list — about 110 cases a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Спорить с клиентом",
+          "Argue with the client"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          1,
+          55
+        ],
+        "t": [
+          "Нужного ракурса не было, и клиент отказывался платить: спор шёл полчаса, а 40% повреждений прокат чинил за свой счёт.",
+          "The right angle was missing and the client refused to pay: the argument took half an hour, and the company paid for 40% of damage itself."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Удержать из залога",
+          "Deduct from the deposit"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          0.2,
+          11
+        ],
+        "t": [
+          "Где клиент соглашался, администратор удерживал сумму из залога через эквайринг.",
+          "Where the client agreed, the administrator deducted the amount from the deposit through card acquiring."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Снять 12 ракурсов",
+          "Shoot 12 angles"
+        ],
+        "w": [
+          "Сотрудник выдачи",
+          "Desk clerk"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.1,
+          135
+        ],
+        "t": [
+          "Сотрудник снимает машину при выдаче по схеме: 12 ракурсов, пробег, топливо, салон.",
+          "The clerk photographs the car at handover by the scheme: 12 angles, mileage, fuel, interior."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Вести по схеме осмотра",
+          "Guide through the scheme"
+        ],
+        "w": [
+          "Агент схемы осмотра",
+          "Inspection scheme agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "par": 1,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент схемы осмотра ведёт его по шагам в Telegram и не даёт пропустить ракурс.",
+          "The inspection scheme agent guides him step by step in Telegram and does not let him skip an angle."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Снять при возврате",
+          "Photograph on return"
+        ],
+        "w": [
+          "Сотрудник выдачи",
+          "Desk clerk"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.1,
+          135
+        ],
+        "t": [
+          "При возврате сотрудник снимает те же 12 ракурсов по той же схеме.",
+          "On return the clerk shoots the same 12 angles by the same scheme."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сравнить фото",
+          "Compare photos"
+        ],
+        "w": [
+          "Агент сравнения повреждений",
+          "Damage comparison agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Агент сравнения повреждений сравнивает фото с выдачей и отмечает новые повреждения.",
+          "The damage comparison agent compares the photos with those from handover and marks new damage."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Составить акт и расчёт",
+          "Draw up act and costing"
+        ],
+        "w": [
+          "Агент расчёта ущерба",
+          "Damage calculation agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент расчёта ущерба считает ремонт по прайсу, готовит акт с фото до и после и отправляет клиенту расчёт удержания из залога.",
+          "The damage calculation agent costs the repair from the price list, prepares an act with before-and-after photos and sends the client the deposit deduction."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить спорные случаи",
+          "Settle disputed cases"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Администратор разговаривает с клиентом и решает по спорным повреждениям и скидкам постоянным клиентам — спорить приходится реже.",
+          "The administrator talks to the client and decides on disputed damage and discounts for regular clients — there are fewer arguments now."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Удержать из залога",
+          "Deduct from the deposit"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.1,
+          8
+        ],
+        "t": [
+          "Удержание из залога администратор подтверждает в 1С, и невзысканными остаются 16% повреждений вместо 40%.",
+          "The administrator confirms the deposit deduction in 1C, and only 16% of damage goes unrecovered instead of 40%."
+        ]
+      }
+    ],
+    "end": [
+      "Сравнение и расчёт — агентам. Спорные случаи — администратору.",
+      "Comparison and costing — to the agents. Disputed cases — to the administrator."
+    ]
+  },
+  "md13-10": {
+    "ru": "c9b8fbb6ba",
+    "unit": "day",
+    "title": [
+      "Как продавать машины с пробегом / за 45 дней вместо 70",
+      "How to sell used cars / in 45 days instead of 70"
+    ],
+    "kc": [
+      "срок продажи",
+      "time to sell"
+    ],
+    "stages": [
+      [
+        "Рынок",
+        "Market"
+      ],
+      [
+        "Спрос",
+        "Demand"
+      ],
+      [
+        "Новая цена",
+        "New price"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить цены с рынком",
+          "Compare with the market"
+        ],
+        "w": [
+          "Менеджер площадки",
+          "Lot manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          60,
+          30
+        ],
+        "t": [
+          "Цену ставили при выкупе и сверяли с Авито и Авто.ру, только когда машина простояла 2–3 месяца, — около 90 машин в месяц.",
+          "The price was set at purchase and checked against Avito and Auto.ru only once a car had stood for 2–3 months — about 90 cars a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Узнать про звонки",
+          "Ask about calls"
+        ],
+        "w": [
+          "Менеджер площадки",
+          "Lot manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          15
+        ],
+        "t": [
+          "Просмотры и звонки по объявлению смотрели от случая к случаю, расспрашивая продавцов.",
+          "Views and calls on the listing were checked now and then, by asking the salespeople."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Снизить цену",
+          "Cut the price"
+        ],
+        "w": [
+          "Руководитель отдела",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          2,
+          15
+        ],
+        "t": [
+          "Новую цену решал руководитель отдела — когда рынок уже ушёл, а деньги были заморожены.",
+          "The department head decided on a new price — by which time the market had moved on and the money was tied up."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обновить объявления",
+          "Update listings"
+        ],
+        "w": [
+          "Менеджер площадки",
+          "Lot manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Менеджер вручную менял цену в объявлениях на Авито, Авто.ру и Дроме.",
+          "The manager changed the price in listings on Avito, Auto.ru and Drom by hand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отдать перекупщикам",
+          "Sell to resellers"
+        ],
+        "w": [
+          "Руководитель отдела",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          5,
+          20
+        ],
+        "t": [
+          "Застрявшие машины отдавали с большой скидкой. Средний срок продажи был 70 дней.",
+          "Stuck cars were let go at a big discount. The average time to sell was 70 days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сравнить с рынком",
+          "Compare with the market"
+        ],
+        "w": [
+          "Агент сравнения с рынком",
+          "Market comparison agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          7,
+          1
+        ],
+        "t": [
+          "Каждую неделю агент сравнения с рынком сверяет все 220 машин с похожими объявлениями на Авито и Авто.ру.",
+          "Every week the market comparison agent checks all 220 cars against similar listings on Avito and Auto.ru."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Оценить спрос",
+          "Gauge demand"
+        ],
+        "w": [
+          "Агент спроса по объявлениям",
+          "Listing demand agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент спроса по объявлениям смотрит просмотры, звонки и дни на площадке по каждой машине.",
+          "The listing demand agent looks at views, calls and days on the lot for each car."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить новую цену",
+          "Propose a new price"
+        ],
+        "w": [
+          "Агент переоценки",
+          "Repricing agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент переоценки предлагает новую цену, продвижение или перевод на другую площадку и показывает, сколько маржи съедает каждая неделя простоя.",
+          "The repricing agent proposes a new price, promotion or a move to the other lot and shows how much margin each idle week eats up."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить цены",
+          "Approve prices"
+        ],
+        "w": [
+          "Руководитель отдела",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          12
+        ],
+        "t": [
+          "Руководитель отдела утверждает новые цены по списку агента — около трёх минут на машину.",
+          "The department head approves new prices from the agent’s list — about three minutes per car."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Обновить объявления",
+          "Update listings"
+        ],
+        "w": [
+          "Менеджер площадки",
+          "Lot manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          13
+        ],
+        "t": [
+          "Менеджер меняет цены и продвижение в объявлениях — машины продаются в среднем за 45 дней.",
+          "The manager updates prices and promotion in the listings — cars now sell in 45 days on average."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить про аукцион",
+          "Decide on auction"
+        ],
+        "w": [
+          "Руководитель отдела",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          5,
+          6
+        ],
+        "t": [
+          "Какие машины отдать на аукцион или перекупщикам, решает руководитель — таких теперь меньше.",
+          "The head decides which cars go to auction or to resellers — there are fewer of them now."
+        ]
+      }
+    ],
+    "end": [
+      "Переоценка — агентам. Решение о цене — руководителю.",
+      "Repricing — to the agents. Price decisions — to the head."
+    ]
+  }
+}

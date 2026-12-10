@@ -1,0 +1,2910 @@
+{
+  "md08-01": {
+    "ru": "6990e80fc8",
+    "unit": "hour",
+    "title": [
+      "Как сводить заказы сетей в план партии / за 4 часа вместо 8",
+      "How to turn chain orders into a batch plan / in 4 hours instead of 8"
+    ],
+    "kc": [
+      "срок плана партии",
+      "batch plan time"
+    ],
+    "stages": [
+      [
+        "Заказы и остатки",
+        "Orders and stock"
+      ],
+      [
+        "Сырьё и закупка",
+        "Raw materials"
+      ],
+      [
+        "Документы партии",
+        "Batch documents"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Свести заказы с остатками",
+          "Match orders to stock"
+        ],
+        "w": [
+          "Планировщик",
+          "Planner"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          120
+        ],
+        "t": [
+          "Планировщик сводил заказы сетей и дистрибьюторов с остатками в Excel — около 60 партий в месяц, по два часа на каждую.",
+          "The planner matched chain and distributor orders to stock in Excel — about 60 batches a month, two hours each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Разложить по линиям",
+          "Split across lines"
+        ],
+        "w": [
+          "Планировщик",
+          "Planner"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Объёмы он раскладывал по четырём линиям и датам отгрузки вручную.",
+          "He split volumes across four lines and shipping dates by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать сырьё вручную",
+          "Work out materials by hand"
+        ],
+        "w": [
+          "Планировщик",
+          "Planner"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          120
+        ],
+        "t": [
+          "Сырьё и упаковку считал по рецептурам на калькуляторе — ещё два часа на партию.",
+          "He calculated raw materials and packaging from recipes on a calculator — another two hours per batch."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Согласовать по телефону",
+          "Agree by phone"
+        ],
+        "w": [
+          "Планировщик + производство",
+          "Planner + production"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          2,
+          120
+        ],
+        "loop": [
+          "не сходится — пересчитать",
+          "doesn’t fit — recalculate"
+        ],
+        "t": [
+          "Выпуск согласовывали с производством и закупками по телефону. Не сходилось по сырью или линиям — пересчитывали.",
+          "The run was agreed with production and purchasing by phone. If materials or lines did not add up, the plan was recalculated."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вспомнить документы",
+          "Recall the documents"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Часть документов партии вспоминали в день выпуска. Всего план партии собирали 8 часов.",
+          "Some batch documents were only remembered on production day. In total a batch plan took 8 hours."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Предложить план по линиям",
+          "Propose a plan by line"
+        ],
+        "w": [
+          "Агент планирования выпуска",
+          "Production planning agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.3,
+          3
+        ],
+        "t": [
+          "Агент планирования выпуска сводит заказы из EDI с остатками в 1С:ERP и предлагает план выпуска по линиям и датам.",
+          "The production planning agent matches EDI orders to stock in 1C:ERP and proposes a production plan by line and date."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать сырьё и упаковку",
+          "Calculate materials"
+        ],
+        "w": [
+          "Агент закупок",
+          "Purchasing agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент закупок считает потребность в сырье и упаковке по утверждённой рецептуре и готовит заявки на закупку.",
+          "The purchasing agent calculates raw material and packaging needs from the approved recipe and drafts purchase requests."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Подтвердить план выпуска",
+          "Confirm the plan"
+        ],
+        "w": [
+          "Технолог + нач. производства",
+          "Technologist + production head"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          3,
+          90
+        ],
+        "t": [
+          "Технолог и начальник производства проверяют и подтверждают план — полтора часа на партию вместо двух на звонки.",
+          "The technologist and production head check and confirm the plan — an hour and a half per batch instead of two on phone calls."
+        ]
+      },
+      {
+        "s": 1,
+        "par": 1,
+        "n": [
+          "Утвердить закупки",
+          "Approve purchases"
+        ],
+        "w": [
+          "Руководитель",
+          "Head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          0.5,
+          15
+        ],
+        "t": [
+          "Одновременно руководитель утверждает заявки на закупку — по готовым расчётам.",
+          "At the same time the head approves the purchase requests, based on ready calculations."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить документы",
+          "Prepare batch documents"
+        ],
+        "w": [
+          "Агент документов партий",
+          "Batch document agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент документов партий готовит проекты документов партии заранее, а не в день выпуска.",
+          "The batch document agent drafts the batch documents in advance, not on production day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вести календарь сроков",
+          "Keep the deadline calendar"
+        ],
+        "w": [
+          "Агент контроля сроков",
+          "Deadline control agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент контроля сроков ведёт календарь сроков и напоминает в Telegram. План партии готов за 4 часа вместо 8.",
+          "The deadline control agent keeps the deadline calendar and sends reminders in Telegram. A batch plan is ready in 4 hours instead of 8."
+        ]
+      }
+    ],
+    "end": [
+      "План и документы — агентам. Утверждение плана — руководителю.",
+      "Plans and documents — to the agents. Plan approval — to the head."
+    ]
+  },
+  "md08-02": {
+    "ru": "5a6b9838bd",
+    "unit": "hour",
+    "title": [
+      "Как решать судьбу партии с отклонением / за 10 часов вместо 30",
+      "How to decide the fate of a nonconforming batch / in 10 hours instead of 30"
+    ],
+    "kc": [
+      "срок решения",
+      "decision time"
+    ],
+    "stages": [
+      [
+        "Прослеживаемость",
+        "Traceability"
+      ],
+      [
+        "Оценка риска",
+        "Risk assessment"
+      ],
+      [
+        "Решение",
+        "Decision"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Восстановить путь партии",
+          "Trace the batch"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          8,
+          90
+        ],
+        "t": [
+          "По журналам и 1С технолог восстанавливал, из какого сырья сделана партия и в какие РЦ ушла, — около 15 отклонений и жалоб в месяц.",
+          "From logbooks and 1C the technologist worked out which raw materials went into a batch and which DCs it went to — about 15 deviations and complaints a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Поднять журнал лаборатории",
+          "Dig out lab records"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          4,
+          45
+        ],
+        "t": [
+          "Лаборатория искала результаты по партии и смене в бумажном журнале.",
+          "The lab looked up results for the batch and shift in a paper logbook."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Согласовать по почте",
+          "Agree by email"
+        ],
+        "w": [
+          "Технолог и руководители",
+          "Technologist and managers"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          10,
+          60
+        ],
+        "loop": [
+          "не хватает данных — снова",
+          "data missing — again"
+        ],
+        "t": [
+          "Картину согласовывали по почте: каждый ответ рождал новый вопрос, а товар тем временем продолжал продаваться.",
+          "The picture was pieced together by email: every reply raised a new question, while the product kept selling."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить по партии",
+          "Decide on the batch"
+        ],
+        "w": [
+          "Директор по качеству",
+          "Quality director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          6,
+          15
+        ],
+        "t": [
+          "Решение о блокировке или отзыве директор по качеству принимал через сутки и позже.",
+          "The quality director made the block-or-recall decision a day or more later."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сообщить сетям и складу",
+          "Notify chains, warehouse"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          30
+        ],
+        "t": [
+          "Сетям и складу сообщали письмами и звонками — по два часа на каждое отклонение.",
+          "Chains and the warehouse were notified by email and phone — two hours per deviation."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать путь партии",
+          "Trace the batch"
+        ],
+        "w": [
+          "Агент прослеживаемости партий",
+          "Batch traceability agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "По номеру партии агент прослеживаемости партий собирает сырьё, смену, линию, результаты лаборатории и отгрузки по сетям из 1С:ERP и EDI.",
+          "From the batch number the batch traceability agent gathers raw materials, shift, line, lab results and shipments by chain from 1C:ERP and EDI."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Оценить риск по ХАССП",
+          "Assess risk under HACCP"
+        ],
+        "w": [
+          "Агент оценки риска",
+          "Risk assessment agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Агент оценки риска оценивает риск по плану ХАССП и готовит варианты решения с обоснованием.",
+          "The risk assessment agent assesses the risk against the HACCP plan and prepares decision options with reasons."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить судьбу партии",
+          "Decide the batch’s fate"
+        ],
+        "w": [
+          "Директор по качеству",
+          "Quality director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          6,
+          15
+        ],
+        "t": [
+          "Директор по качеству решает о блокировке или отзыве по готовым вариантам. При высоком риске агент запрашивает решение сразу.",
+          "The quality director decides on blocking or recall from the prepared options. When the risk is high, the agent asks for a decision at once."
+        ]
+      },
+      {
+        "s": 2,
+        "par": 1,
+        "n": [
+          "Расследовать причину",
+          "Investigate the cause"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          6,
+          45
+        ],
+        "t": [
+          "Тем временем технолог расследует причину отклонения — по уже собранной прослеживаемости.",
+          "Meanwhile the technologist investigates the cause of the deviation using the traceability already gathered."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разослать уведомления",
+          "Send notifications"
+        ],
+        "w": [
+          "Агент уведомлений",
+          "Notification agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "После решения агент уведомлений рассылает уведомления сетям через EDI и почту, а складу — в Telegram.",
+          "After the decision the notification agent sends notices to the chains via EDI and email, and to the warehouse via Telegram."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поговорить с сетями",
+          "Talk to the chains"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1.5,
+          8
+        ],
+        "t": [
+          "Разговор с сетями ведёт коммерческий директор. Решение по партии — за 10 часов вместо 30.",
+          "The commercial director handles the conversation with the chains. A batch decision takes 10 hours instead of 30."
+        ]
+      }
+    ],
+    "end": [
+      "Прослеживаемость и риск — агентам. Судьба партии — директору по качеству.",
+      "Traceability and risk — to the agents. The verdict — to the quality director."
+    ]
+  },
+  "md08-03": {
+    "ru": "bb975fb520",
+    "unit": "hour",
+    "title": [
+      "Как в 2,5 раза реже пускать в производство / сырьё с несоответствием",
+      "How to send nonconforming raw materials into production / 2.5x less often"
+    ],
+    "kc": [
+      "несоответствия",
+      "nonconformities"
+    ],
+    "stages": [
+      [
+        "Приёмка",
+        "Receiving"
+      ],
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Допуск",
+        "Clearance"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять машину",
+          "Receive the truck"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          0.5,
+          175
+        ],
+        "t": [
+          "Кладовщик принимал машину с сырьём или упаковкой — около 350 партий в месяц, по полчаса на каждую.",
+          "The storekeeper received each truck of raw materials or packaging — about 350 batches a month, half an hour each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Передать документы пачкой",
+          "Pass on papers in a pile"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          8,
+          30
+        ],
+        "t": [
+          "Удостоверения качества, декларации и протоколы он передавал в лабораторию пачкой — к концу смены.",
+          "He passed quality certificates, declarations and test reports to the lab in a pile — at the end of the shift."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить выборочно",
+          "Spot-check the figures"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          120
+        ],
+        "t": [
+          "Показатели сверяли со спецификацией выборочно, а сроки деклараций не проверяли вовсе.",
+          "Figures were checked against the specification only selectively, and declaration expiry dates were not checked at all."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Испытать образец",
+          "Test a sample"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          4,
+          90
+        ],
+        "t": [
+          "Выборочные испытания лаборатория проводила как обычно — около 90 образцов в месяц.",
+          "The lab ran selective tests as usual — about 90 samples a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать претензию",
+          "Write a claim"
+        ],
+        "w": [
+          "Менеджер по закупкам",
+          "Purchasing manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          24,
+          20
+        ],
+        "t": [
+          "Несоответствие замечали, когда партия уже была в линии, — 3% партий. Претензию поставщику писали задним числом.",
+          "Nonconformity was spotted once the batch was already on the line — 3% of batches. The claim to the supplier was written after the fact."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять машину",
+          "Receive the truck"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.5,
+          175
+        ],
+        "t": [
+          "Машину кладовщик принимает как прежде — но документы к этому времени уже проверены.",
+          "The storekeeper receives the truck as before — but by then the documents have already been checked."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать документы",
+          "Parse the documents"
+        ],
+        "w": [
+          "Агент разбора документов поставщиков",
+          "Supplier document parsing agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент разбора документов поставщиков забирает удостоверения, декларации и протоколы из почты и ЭДО ещё до приезда машины.",
+          "The supplier document parsing agent takes certificates, declarations and test reports from email and e-document exchange before the truck arrives."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить со спецификацией",
+          "Check against the spec"
+        ],
+        "w": [
+          "Агент сверки со спецификацией",
+          "Specification check agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент сверки со спецификацией сверяет каждый показатель и срок декларации со спецификацией сырья и отмечает пропуски и отклонения.",
+          "The specification check agent checks every figure and declaration date against the raw material spec and flags gaps and deviations."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Испытать образец",
+          "Test a sample"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          4,
+          80
+        ],
+        "t": [
+          "Чистые партии агент предлагает к допуску, а лаборант проводит выборочные испытания — там, где есть сомнения.",
+          "The agent proposes clean batches for release, and the lab technician runs selective tests where there is doubt."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить по спорной партии",
+          "Decide on a disputed batch"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          2,
+          35
+        ],
+        "t": [
+          "Спорные партии уходят в карантин с задачей лаборатории, решение по ним принимает лаборант.",
+          "Disputed batches go into quarantine with a task for the lab, and the lab technician makes the call."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Вести рейтинг и претензии",
+          "Keep ratings and claims"
+        ],
+        "w": [
+          "Агент рейтинга поставщиков",
+          "Supplier rating agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент рейтинга поставщиков ведёт рейтинг по каждому поставщику и готовит претензии.",
+          "The supplier rating agent keeps a rating for every supplier and drafts claims."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобраться с поставщиком",
+          "Deal with the supplier"
+        ],
+        "w": [
+          "Менеджер по закупкам",
+          "Purchasing manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          8,
+          12
+        ],
+        "t": [
+          "С поставщиком разбирается менеджер по закупкам. Несоответствия в производстве — 1,2% партий вместо 3%.",
+          "The purchasing manager deals with the supplier. Nonconformities found in production are down to 1.2% of batches from 3%."
+        ]
+      }
+    ],
+    "end": [
+      "Документы и сверка — агентам. Спорные партии — лаборанту.",
+      "Papers and checks — to the agents. Disputed lots — to the lab technician."
+    ]
+  },
+  "md08-04": {
+    "ru": "38dc2db2fe",
+    "unit": "hour",
+    "title": [
+      "Как сократить возвраты хлеба из сетей / с 12 до 7%",
+      "How to cut bread returns from chains / from 12% to 7%"
+    ],
+    "kc": [
+      "возвраты хлеба",
+      "bread returns"
+    ],
+    "stages": [
+      [
+        "Продажи и полки",
+        "Sales, shelves"
+      ],
+      [
+        "Заказ за сеть",
+        "Chain order"
+      ],
+      [
+        "Дозавоз и смена",
+        "Top-up and shift"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Позвонить о полках",
+          "Phone in shelf status"
+        ],
+        "w": [
+          "Мерчендайзер",
+          "Merchandiser"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          1,
+          375
+        ],
+        "t": [
+          "25 мерчендайзеров каждый день звонили менеджерам и рассказывали, что на полках, — по полчаса в день на каждого.",
+          "Every day 25 merchandisers phoned the managers to say what was on the shelves — half an hour a day each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Смотреть порталы сетей",
+          "Check chain portals"
+        ],
+        "w": [
+          "Менеджер сети",
+          "Chain manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          4,
+          20
+        ],
+        "t": [
+          "Продажи магазинов с порталов сетей смотрели раз в неделю — на 450 магазинов чаще не хватало времени.",
+          "Store sales on the chains’ portals were checked once a week — with 450 stores there was no time to do it more often."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить заказ по неделе",
+          "Order by last week"
+        ],
+        "w": [
+          "Менеджер сети",
+          "Chain manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          430
+        ],
+        "t": [
+          "Четыре менеджера формировали заказ за магазины по прошлой неделе и звонкам — 60 изделий, каждый день.",
+          "Four managers built store orders from last week’s figures and the calls — 60 products, every day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Согласовать заказ с сетью",
+          "Agree it with the chain"
+        ],
+        "w": [
+          "Менеджер сети",
+          "Chain manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          150
+        ],
+        "t": [
+          "Заказ и акции менеджер согласовывал с категорийным менеджером сети.",
+          "The manager agreed the order and promotions with the chain’s category manager."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Дозаказать к вечеру",
+          "Top up for the evening"
+        ],
+        "w": [
+          "Менеджер сети",
+          "Chain manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "Дозавоз к вечеру заказывали редко, и полки пустели. Утром они ломились, возвраты доходили до 12%.",
+          "Evening top-ups were rarely ordered, and shelves ran empty. In the morning they overflowed, and returns reached 12%."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Задание ночной смене",
+          "Plan the night shift"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "По итоговым заказам технолог составлял задание ночной смене.",
+          "From the final orders the technologist drew up the night shift plan."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Снять фото полки",
+          "Photograph the shelf"
+        ],
+        "w": [
+          "Мерчендайзер",
+          "Merchandiser"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.1,
+          190
+        ],
+        "t": [
+          "Мерчендайзер вместо звонка присылает фото полки в приложении — 15 минут в день вместо получаса.",
+          "Instead of calling, the merchandiser sends a shelf photo in the app — 15 minutes a day instead of half an hour."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Забрать продажи с порталов",
+          "Pull sales from portals"
+        ],
+        "w": [
+          "Агент данных порталов сетей",
+          "Chain portal data agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент данных порталов сетей каждый день забирает продажи магазинов с порталов поставщиков и фото полок.",
+          "The chain portal data agent pulls store sales from the suppliers’ portals and shelf photos every day."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Спрогнозировать по часам",
+          "Forecast by the hour"
+        ],
+        "w": [
+          "Агент прогноза по магазинам",
+          "Store forecast agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.3,
+          2
+        ],
+        "t": [
+          "Агент прогноза по магазинам прогнозирует спрос по магазину, изделию и часам с учётом погоды и акций.",
+          "The store forecast agent forecasts demand by store, product and hour, taking weather and promotions into account."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сформировать заказ за сеть",
+          "Build the chain order"
+        ],
+        "w": [
+          "Агент заказа за сеть",
+          "Chain ordering agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент заказа за сеть формирует заказ по договору с каждой сетью — менеджеру остаётся проверить.",
+          "The chain ordering agent builds the order under each chain’s contract — the manager only has to check it."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Согласовать заказ и акции",
+          "Agree order and promotions"
+        ],
+        "w": [
+          "Менеджер сети",
+          "Chain manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          120
+        ],
+        "t": [
+          "Менеджер сети согласует заказ и акции с категорийным менеджером — по готовому расчёту.",
+          "The chain manager agrees the order and promotions with the category manager, using a ready calculation."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Предложить дозавоз",
+          "Propose a top-up"
+        ],
+        "w": [
+          "Агент заказа за сеть",
+          "Chain ordering agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Где полка пустеет к вечеру, агент предлагает дозавоз, где хлеб остаётся — меньший заказ.",
+          "Where the shelf empties by evening, the agent proposes a top-up; where bread is left over, a smaller order."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Поправить задание смене",
+          "Adjust the night plan"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          30
+        ],
+        "t": [
+          "Итог уходит в план ночной смены, технолог его корректирует. Возвраты — 7% вместо 12%.",
+          "The result goes into the night shift plan, which the technologist adjusts. Returns are 7% instead of 12%."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и заказ — агентам. Согласование с сетью — менеджеру.",
+      "Forecast and order — to the agents. Agreeing with chains — to the manager."
+    ]
+  },
+  "md08-05": {
+    "ru": "fe8233fe78",
+    "unit": "day",
+    "title": [
+      "Как сократить потери на обвалке / на 1,8 млн ₽ в месяц",
+      "How to cut deboning losses / by ₽1.8M a month"
+    ],
+    "kc": [
+      "потери в месяц",
+      "losses a month"
+    ],
+    "stages": [
+      [
+        "Веса",
+        "Weights"
+      ],
+      [
+        "Выход",
+        "Yield"
+      ],
+      [
+        "Отклонения",
+        "Deviations"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать веса в журнал",
+          "Log weights in a journal"
+        ],
+        "w": [
+          "Весовщик",
+          "Weigher"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          135
+        ],
+        "t": [
+          "Весовщики записывали веса туш и сортов после обвалки и жиловки в журнал — 25 тонн сырья в сутки, три смены.",
+          "Weighers wrote carcass weights and cut weights after deboning and trimming in a logbook — 25 tonnes a day, three shifts."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести веса в Excel",
+          "Compile weights in Excel"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          3,
+          40
+        ],
+        "t": [
+          "Экономист сводил веса из журналов в Excel — раз в месяц, к калькуляции.",
+          "The economist compiled weights from the logbooks into Excel — once a month, for the costing."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать выход за месяц",
+          "Calculate monthly yield"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          27,
+          16
+        ],
+        "t": [
+          "Выход по сортам считали только в калькуляции за месяц, и отклонение от норм становилось видно через месяц.",
+          "Yield by cut was only calculated in the monthly costing, so a deviation from norms showed up a month later."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Искать причину поздно",
+          "Find the cause too late"
+        ],
+        "w": [
+          "Начальник цеха",
+          "Shop head"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          12
+        ],
+        "t": [
+          "Понять, какая смена, бригада или партия сырья виновата, было уже невозможно. Потери — 3,2 млн ₽ в месяц.",
+          "By then it was impossible to tell which shift, crew or raw material lot was to blame. Losses were ₽3.2M a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать веса с весов",
+          "Pull scale weights"
+        ],
+        "w": [
+          "Агент учёта выхода",
+          "Yield tracking agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент учёта выхода собирает веса с весов приёмки и участка обвалки по каждой партии — без журнала.",
+          "The yield tracking agent collects weights from the receiving and deboning scales for every lot — no logbook."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать выход по сортам",
+          "Calculate yield by cut"
+        ],
+        "w": [
+          "Агент учёта выхода",
+          "Yield tracking agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Тот же агент считает выход по сортам и сравнивает с нормами для поставщика и категории сырья — после каждой смены.",
+          "The same agent calculates yield by cut and compares it with norms for the supplier and raw material category — after every shift."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Найти вероятные причины",
+          "Find likely causes"
+        ],
+        "w": [
+          "Агент анализа отклонений",
+          "Deviation analysis agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент анализа отклонений называет вероятные причины — бригада, поставщик, упитанность — и раз в неделю сравнивает поставщиков по выходу.",
+          "The deviation analysis agent names likely causes — crew, supplier, carcass condition — and compares suppliers by yield once a week."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Прислать сменный отчёт",
+          "Send the shift report"
+        ],
+        "w": [
+          "Агент сменного отчёта",
+          "Shift report agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "В конце смены агент сменного отчёта присылает мастеру и экономисту отклонения в Telegram.",
+          "At the end of the shift the shift report agent sends the deviations to the foreman and economist in Telegram."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать с бригадами",
+          "Review with the crews"
+        ],
+        "w": [
+          "Начальник цеха",
+          "Shop head"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          22
+        ],
+        "t": [
+          "Начальник цеха разбирает отклонения с бригадами, пока смена ещё помнит, что было.",
+          "The shop head reviews deviations with the crews while the shift still remembers what happened."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Дело в сырье?",
+          "Raw material issue?"
+        ],
+        "n": [
+          "Поговорить с поставщиком",
+          "Talk to the supplier"
+        ],
+        "w": [
+          "Закупщик",
+          "Buyer"
+        ],
+        "x": "human",
+        "r": 800,
+        "t": [
+          "Если дело в сырье, закупщик говорит с поставщиком о качестве — с цифрами выхода, а не на словах.",
+          "If the raw material is the issue, the buyer talks to the supplier about quality — with yield figures, not just words."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Пересмотреть нормы",
+          "Review the norms"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          2,
+          6
+        ],
+        "t": [
+          "Технолог пересматривает нормы выхода по фактам. Потери от отклонений — 1,4 млн ₽ в месяц вместо 3,2 млн.",
+          "The technologist reviews yield norms based on the data. Deviation losses are ₽1.4M a month instead of ₽3.2M."
+        ]
+      }
+    ],
+    "end": [
+      "Учёт выхода — агентам. Разбор с бригадами — начальнику цеха.",
+      "Yield tracking — to the agents. Crew reviews — to the shop head."
+    ]
+  },
+  "md08-06": {
+    "ru": "87842bc236",
+    "unit": "day",
+    "title": [
+      "Как сократить долю убыточных промо в сетях / с 40 до 20%",
+      "How to cut the share of loss-making chain promotions / from 40% to 20%"
+    ],
+    "kc": [
+      "убыточные промо",
+      "loss-making promos"
+    ],
+    "stages": [
+      [
+        "Предложение сети",
+        "Chain offer"
+      ],
+      [
+        "Решение",
+        "Decision"
+      ],
+      [
+        "План и итоги",
+        "Plan and results"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Получить условия акции",
+          "Get the promo terms"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.5,
+          18
+        ],
+        "t": [
+          "Сеть присылала условия акции — около 35 промо в месяц в шести сетях.",
+          "A chain sent the promotion terms — about 35 promotions a month across six chains."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прикинуть прирост на глаз",
+          "Eyeball the uplift"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          35
+        ],
+        "t": [
+          "Прирост продаж менеджер оценивал на глаз — без каннибализации соседних позиций и провала после акции.",
+          "The manager eyeballed the sales uplift, ignoring cannibalization of neighbouring items and the post-promo dip."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Согласиться ради полки",
+          "Agree to keep the shelf"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          2,
+          52
+        ],
+        "t": [
+          "Менеджер соглашался, чтобы не потерять полку, — маржу акции до согласования никто не считал.",
+          "The manager agreed so as not to lose the shelf — nobody calculated the promotion’s margin beforehand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заложить в план выпуска",
+          "Add to the production plan"
+        ],
+        "w": [
+          "Планировщик",
+          "Planner"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          1,
+          35
+        ],
+        "t": [
+          "Объём под акцию закладывали в план выпуска по оценке менеджера — с запасом, который потом возвращался.",
+          "Promotion volume went into the production plan from the manager’s estimate — with extra that later came back as returns."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Закрыть акцию без разбора",
+          "Close it without review"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          10,
+          35
+        ],
+        "t": [
+          "После акции сеть возвращала остатки и выставляла компенсации, а итоги никто не разбирал — 40% акций уходили в минус.",
+          "After a promotion the chain returned leftovers and charged compensation, but nobody reviewed the results — 40% of promotions lost money."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Получить условия акции",
+          "Get the promo terms"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.5,
+          18
+        ],
+        "t": [
+          "Условия акции менеджер по сетям получает как раньше и передаёт агентам на расчёт.",
+          "The key account manager gets the promotion terms as before and passes them to the agents for analysis."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Спрогнозировать прирост",
+          "Forecast the uplift"
+        ],
+        "w": [
+          "Агент прогноза промо",
+          "Promotion forecast agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент прогноза промо по истории продаж в сетях оценивает прирост, каннибализацию соседних позиций и провал после акции.",
+          "The promotion forecast agent uses chain sales history to estimate uplift, cannibalization of neighbouring items and the post-promo dip."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать маржу акции",
+          "Calculate promo margin"
+        ],
+        "w": [
+          "Агент расчёта маржи акции",
+          "Promotion margin agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент расчёта маржи акции считает маржу с учётом скидки, компенсации и логистики и даёт менеджеру рекомендацию.",
+          "The promotion margin agent calculates the margin including discount, compensation and logistics and gives the manager a recommendation."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Договориться с байером",
+          "Negotiate with the buyer"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          2,
+          45
+        ],
+        "t": [
+          "С расчётом на руках менеджер ведёт переговоры с байером — о глубине скидки, а не только о полке.",
+          "With the numbers in hand the manager negotiates with the buyer — about discount depth, not just shelf space."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить скидку и бюджет",
+          "Approve discount, budget"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          0.5,
+          9
+        ],
+        "t": [
+          "Глубину скидки и бюджет промо утверждает коммерческий директор — по расчёту маржи.",
+          "The commercial director approves the discount depth and promotion budget based on the margin calculation."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Заложить в план выпуска",
+          "Add to the production plan"
+        ],
+        "w": [
+          "Планировщик",
+          "Planner"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1,
+          35
+        ],
+        "t": [
+          "Объём под акцию планировщик закладывает в план выпуска по прогнозу агента, а не по оценке на глаз.",
+          "The planner adds promotion volume to the production plan using the agent’s forecast, not a guess."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сравнить план и факт",
+          "Compare plan and actual"
+        ],
+        "w": [
+          "Агент разбора итогов",
+          "Results review agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "После акции агент разбора итогов сравнивает план и факт по данным сети и уточняет прогноз. Убыточных промо — 20% вместо 40%.",
+          "After the promotion the results review agent compares plan and actual using chain data and refines the forecast. Loss-making promotions fall from 40% to 20%."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и маржа — агентам. Глубина скидки — директору.",
+      "Forecast and margin — to the agents. Discount depth — to the director."
+    ]
+  },
+  "md08-07": {
+    "ru": "5363ffac11",
+    "unit": "hour",
+    "title": [
+      "Как в 2 раза сократить рейсы / с нарушением температуры в пути",
+      "How to cut trips with temperature violations / 2x"
+    ],
+    "kc": [
+      "рейсы с нарушением",
+      "temp violations"
+    ],
+    "stages": [
+      [
+        "Рейс",
+        "Trip"
+      ],
+      [
+        "Сбой в пути",
+        "Fault en route"
+      ],
+      [
+        "Приёмка",
+        "Delivery"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ехать по сетям",
+          "Drive the route"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 500,
+        "ns": 1,
+        "t": [
+          "Рефрижераторы возили продукцию по шести сетям — около 90 рейсов в неделю на 22 машинах.",
+          "Reefer trucks delivered to six chains — about 90 trips a week on 22 trucks."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Узнать о сбое на приёмке",
+          "Learn of a fault at the DC"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          8,
+          25
+        ],
+        "t": [
+          "Водитель сбой агрегата не замечал, и о нём узнавали на приёмке, когда РЦ сети отказывал или принимал товар с актом.",
+          "Drivers did not notice a unit failure, and it came to light at delivery, when the chain’s DC refused the load or accepted it with a report."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Распечатать термограмму",
+          "Print the temp chart"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.3,
+          98
+        ],
+        "t": [
+          "Термограммы к приёмке распечатывали вручную — около 390 рейсов в месяц, по 15 минут на каждый.",
+          "Temperature charts for delivery were printed by hand — about 390 trips a month, 15 minutes each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить логгер",
+          "Check the logger"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          65
+        ],
+        "t": [
+          "Температуру в машинах смотрели только после рейса — по 10 минут на машину, когда исправить было уже нельзя.",
+          "Truck temperatures were looked at only after the trip — 10 minutes per truck, when nothing could be fixed any more."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобраться с претензией",
+          "Handle the chain’s claim"
+        ],
+        "w": [
+          "Начальник логистики",
+          "Logistics head"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          24,
+          35
+        ],
+        "t": [
+          "За нарушение холодовой цепи сеть выставляла претензию — 6% рейсов, и с каждой разбирался начальник логистики.",
+          "The chain issued a claim for breaking the cold chain — 6% of trips, and the logistics head handled each one."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ехать по сетям",
+          "Drive the route"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 500,
+        "ns": 1,
+        "t": [
+          "Машины ездят по тем же маршрутам, но каждая теперь на связи с агентом.",
+          "Trucks run the same routes, but each one is now connected to the agent."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Следить за датчиками",
+          "Watch the sensors"
+        ],
+        "w": [
+          "Агент контроля температуры в рейсе",
+          "Trip temperature monitoring agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент контроля температуры в рейсе следит за датчиками температуры и GPS каждой машины в Wialon прямо в пути.",
+          "The trip temperature monitoring agent watches each truck’s temperature sensors and GPS in Wialon while it is on the road."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Написать водителю",
+          "Alert the driver"
+        ],
+        "w": [
+          "Агент сигналов водителю",
+          "Driver alert agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "При росте температуры или долго открытой двери агент сигналов водителю пишет ему в Telegram, звонит диспетчеру и подсказывает ближайший склад.",
+          "When the temperature rises or a door stays open too long, the driver alert agent messages the driver in Telegram, calls the dispatcher and suggests the nearest warehouse."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить о перегрузе",
+          "Decide on a transfer"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.5,
+          12
+        ],
+        "t": [
+          "Диспетчер решает о перегрузе или возврате машины, механик чинит агрегат.",
+          "The dispatcher decides whether to transfer the load or bring the truck back, and the mechanic repairs the unit."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить термограмму",
+          "Prepare the temp chart"
+        ],
+        "w": [
+          "Агент термограмм",
+          "Temperature chart agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "К приёмке агент термограмм готовит термограмму рейса — печатать вручную ничего не нужно.",
+          "For delivery the temperature chart agent prepares the trip’s chart — nothing needs printing by hand."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать повторные сбои",
+          "Review repeat failures"
+        ],
+        "w": [
+          "Начальник логистики",
+          "Logistics head"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          12
+        ],
+        "t": [
+          "После рейса агент разбирает причины сбоев по машинам, а начальник логистики — повторные сбои с перевозчиком. Таких рейсов — 3% вместо 6%.",
+          "After the trip the agent breaks down failure causes by truck, and the logistics head takes repeat failures up with the carrier. Such trips are down from 6% to 3%."
+        ]
+      }
+    ],
+    "end": [
+      "Датчики и термограммы — агентам. Перегруз и возврат — диспетчеру.",
+      "Sensors and charts — to the agents. Transfer calls — to the dispatcher."
+    ]
+  },
+  "md08-08": {
+    "ru": "36d42b499f",
+    "unit": "hour",
+    "title": [
+      "Как сократить простои линий из-за нехватки людей / со 140 до 70 часов",
+      "How to cut line downtime from staff shortages / from 140 to 70 hours"
+    ],
+    "kc": [
+      "простои линий",
+      "line downtime"
+    ],
+    "stages": [
+      [
+        "Потребность",
+        "Staffing need"
+      ],
+      [
+        "Заявки и замены",
+        "Agency requests"
+      ],
+      [
+        "Табель",
+        "Timesheet"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Посчитать людей в Excel",
+          "Count people in Excel"
+        ],
+        "w": [
+          "Мастер смены",
+          "Shift foreman"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          90
+        ],
+        "t": [
+          "Мастера считали людей на каждую смену в Excel — 12 линий, три смены, а в сезон заказы сетей вырастали вдвое.",
+          "Foremen counted people for every shift in Excel — 12 lines, three shifts, and in season chain orders doubled."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обзвонить агентства",
+          "Phone the agencies"
+        ],
+        "w": [
+          "Мастер смены",
+          "Shift foreman"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          90
+        ],
+        "t": [
+          "Недостающих людей заказывали у агентств по телефону накануне вечером — до 120 человек в сезон.",
+          "Missing staff were ordered from agencies by phone the evening before — up to 120 people in season."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать замену на смене",
+          "Find stand-ins mid-shift"
+        ],
+        "w": [
+          "Мастер смены",
+          "Shift foreman"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          60
+        ],
+        "loop": [
+          "не вышли — звонить снова",
+          "no-shows — call again"
+        ],
+        "t": [
+          "Часть людей не выходила, и замену искали уже на смене, пока линия стояла без упаковщиков.",
+          "Some people did not turn up, and stand-ins were sought mid-shift while the line stood without packers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Расставить людей",
+          "Assign people to lines"
+        ],
+        "w": [
+          "Мастер смены",
+          "Shift foreman"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          0.5,
+          45
+        ],
+        "t": [
+          "Тех, кто вышел, мастер расставлял по линиям. Простои из-за нехватки людей доходили до 140 часов в месяц.",
+          "The foreman assigned whoever turned up to the lines. Downtime from staff shortages reached 140 hours a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить табель агентств",
+          "Check agency timesheets"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          16,
+          60
+        ],
+        "t": [
+          "Табель агентств сверяли вручную при оплате счёта — строку за строкой.",
+          "Agency timesheets were checked by hand when paying the invoice — line by line."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать людей по плану",
+          "Staffing from the plan"
+        ],
+        "w": [
+          "Агент потребности в людях",
+          "Staffing need agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент потребности в людях по плану выпуска считает, сколько людей нужно на каждую линию и смену, и ставит своих по графику из 1С:ЗУП.",
+          "The staffing need agent works out from the production plan how many people each line and shift needs and rosters own staff from 1C:ZUP."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Заказать у агентств",
+          "Order from agencies"
+        ],
+        "w": [
+          "Агент заявок агентствам",
+          "Agency request agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "На недостающих агент заявок агентствам отправляет заявки по почте и в Telegram.",
+          "For the shortfall the agency request agent sends requests by email and Telegram."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать подтверждения",
+          "Collect confirmations"
+        ],
+        "w": [
+          "Агент заявок агентствам",
+          "Agency request agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "За сутки и за 2 часа до смены агент собирает подтверждения и при отказе сразу просит замену.",
+          "A day and two hours before the shift the agent collects confirmations and asks for a stand-in at once if someone drops out."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Расставить по линиям",
+          "Assign to lines"
+        ],
+        "w": [
+          "Мастер смены",
+          "Shift foreman"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          45
+        ],
+        "t": [
+          "Мастер смены расставляет людей по линиям — теперь их хватает к началу смены.",
+          "The shift foreman assigns people to lines — now there are enough of them when the shift starts."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Замены нет?",
+          "No stand-in?"
+        ],
+        "n": [
+          "Решить о сверхурочных",
+          "Decide on overtime"
+        ],
+        "w": [
+          "Мастер смены",
+          "Shift foreman"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Если замены всё-таки нет, мастер решает о сверхурочных для своих.",
+          "If there is still no stand-in, the foreman decides on overtime for own staff."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сверить табель по СКУД",
+          "Check hours vs access logs"
+        ],
+        "w": [
+          "Агент сверки табеля",
+          "Timesheet reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Перед оплатой счёта агент сверки табеля сверяет табель агентства с данными СКУД.",
+          "Before the invoice is paid the timesheet reconciliation agent checks the agency timesheet against access control data."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать ставки",
+          "Agree agency rates"
+        ],
+        "w": [
+          "Начальник производства",
+          "Production head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          6
+        ],
+        "t": [
+          "Ставки и лимиты агентств согласует начальник производства. Простои — 70 часов в месяц вместо 140.",
+          "The production head agrees agency rates and limits. Downtime is 70 hours a month instead of 140."
+        ]
+      }
+    ],
+    "end": [
+      "Заявки и табель — агентам. Расстановка людей — мастеру смены.",
+      "Requests and timesheets — to the agents. Line assignments — to the foreman."
+    ]
+  },
+  "md08-09": {
+    "ru": "ce498e68d7",
+    "unit": "hour",
+    "title": [
+      "Как поднять выполнение заказов сетей / с 88 до 95%",
+      "How to raise chain order fulfillment / from 88% to 95%"
+    ],
+    "kc": [
+      "выполнение заказов",
+      "order fulfillment"
+    ],
+    "stages": [
+      [
+        "Заказ в EDI",
+        "EDI order"
+      ],
+      [
+        "Подтверждение",
+        "Confirmation"
+      ],
+      [
+        "Отгрузка",
+        "Shipment"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Перенести заказ в 1С",
+          "Re-key the order into 1C"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          270
+        ],
+        "t": [
+          "Менеджеры вручную переносили заказы сетей из EDI в 1С — около 250 заказов в неделю, по 15 минут на каждый.",
+          "Managers re-keyed chain orders from EDI into 1C by hand — about 250 orders a week, 15 minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Уточнить остатки у склада",
+          "Ask the warehouse"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          180
+        ],
+        "loop": [
+          "не дозвонились — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Остатки и план розлива уточняли по телефону со складом — дозвониться удавалось не с первого раза.",
+          "Stock and the bottling plan were checked by phone with the warehouse — it often took several calls to get through."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить цены с договором",
+          "Check prices vs contract"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          90
+        ],
+        "t": [
+          "Цены в заказе сверяли с договором, когда успевали, и расхождения проходили дальше.",
+          "Order prices were checked against the contract when there was time, and mismatches slipped through."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отправить подтверждение",
+          "Send the confirmation"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          6,
+          90
+        ],
+        "t": [
+          "Подтверждение с корректировкой уходило поздно или не уходило вовсе — и сеть штрафовала за недовоз.",
+          "The confirmation with adjustments went out late or not at all — and the chain fined every shortfall."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить приёмку вручную",
+          "Reconcile receipts by hand"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          24,
+          135
+        ],
+        "t": [
+          "Расхождения при приёмке разбирали вручную по накладным. Выполнение заказов держалось на 88%.",
+          "Receiving discrepancies were sorted out by hand against delivery notes. Order fulfillment stayed at 88%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать заказ из EDI",
+          "Pull the order from EDI"
+        ],
+        "w": [
+          "Агент заказов сетей",
+          "Chain order agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент заказов сетей сам забирает заказы у EDI-провайдера в 1С:ERP — без ручного ввода.",
+          "The chain order agent pulls orders from the EDI provider into 1C:ERP itself — no manual entry."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить цены и остатки",
+          "Check prices and stock"
+        ],
+        "w": [
+          "Агент проверки цен и остатков",
+          "Price and stock check agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент проверки цен и остатков сверяет цены с действующими спецификациями, а количества — с остатками в WMS и планом розлива.",
+          "The price and stock check agent checks prices against current specifications and quantities against WMS stock and the bottling plan."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подтвердить остатки",
+          "Confirm actual stock"
+        ],
+        "w": [
+          "Начальник склада",
+          "Warehouse head"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          22
+        ],
+        "t": [
+          "Если остаток вызывает сомнение, начальник склада подтверждает реальное количество — примерно по каждому шестому заказу.",
+          "When a stock figure looks doubtful, the warehouse head confirms the actual quantity — roughly one order in six."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить при дефиците",
+          "Decide on shortages"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          30
+        ],
+        "t": [
+          "При дефиците агент предлагает распределение между заказами, а менеджер решает о приоритете и о спорах по ценам.",
+          "In a shortage the agent proposes how to split stock between orders, and the manager decides priority and price disputes."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Отправить подтверждение",
+          "Send the confirmation"
+        ],
+        "w": [
+          "Агент заказов сетей",
+          "Chain order agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент заказов сетей отправляет подтверждение с точной корректировкой в течение часа.",
+          "The chain order agent sends the confirmation with exact adjustments within the hour."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Уведомить об отгрузке",
+          "Send a shipment notice"
+        ],
+        "w": [
+          "Агент уведомлений об отгрузке",
+          "Shipment notification agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Перед отгрузкой агент уведомлений об отгрузке отправляет сети уведомление.",
+          "Before shipping, the shipment notification agent sends the chain a notice."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сверить приёмку",
+          "Reconcile receipts"
+        ],
+        "w": [
+          "Агент уведомлений об отгрузке",
+          "Shipment notification agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Расхождения при приёмке тот же агент сверяет с накладными. Выполнение заказов сетей — 95% вместо 88%.",
+          "The same agent checks receiving discrepancies against delivery notes. Chain order fulfillment is 95% instead of 88%."
+        ]
+      }
+    ],
+    "end": [
+      "Заказы и подтверждения — агентам. Приоритет при дефиците — менеджеру.",
+      "Orders and confirmations — to the agents. Shortage priorities — to the manager."
+    ]
+  },
+  "md08-10": {
+    "ru": "a2f327e732",
+    "unit": "day",
+    "title": [
+      "Как сократить потери по претензиям сетей / на 1 млн ₽ в месяц",
+      "How to cut losses from chain claims / by ₽1M a month"
+    ],
+    "kc": [
+      "признанные претензии",
+      "accepted claims"
+    ],
+    "stages": [
+      [
+        "Претензия",
+        "Claim"
+      ],
+      [
+        "Доказательства",
+        "Evidence"
+      ],
+      [
+        "Ответ",
+        "Reply"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Найти претензию в почте",
+          "Find the claim in email"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Претензии приходили на почту и в EDI — около 120 в месяц от пяти сетей, и часть замечали не сразу.",
+          "Claims arrived by email and EDI — about 120 a month from five chains, and some were not noticed straight away."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить накладные",
+          "Request the invoices"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "УПД и ТТН менеджер запрашивал у бухгалтерии и склада — по полчаса на претензию.",
+          "The manager requested UPD invoices and waybills from accounting and the warehouse — half an hour per claim."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти данные термописца",
+          "Find the temp logger data"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          60
+        ],
+        "loop": [
+          "не нашли — искать снова",
+          "not found — search again"
+        ],
+        "t": [
+          "Данные термописца и фото погрузки искали в телематике и у водителей в телефонах — и не всегда находили.",
+          "Temperature logger data and loading photos were dug out of telematics and drivers’ phones — and not always found."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать ответ сети",
+          "Write a reply to the chain"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          3,
+          90
+        ],
+        "t": [
+          "За 3–5 дней собрать всё не успевали: срок ответа проходил, и претензия считалась признанной, даже без вины завода.",
+          "Gathering everything in 3–5 days was impossible: the deadline passed and the claim counted as accepted, even when the plant was not at fault."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать претензии и акты",
+          "Pull claims and reports"
+        ],
+        "w": [
+          "Агент приёма претензий",
+          "Claim intake agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент приёма претензий забирает претензии и акты расхождений из почты и EDI и сразу ставит срок ответа.",
+          "The claim intake agent takes claims and discrepancy reports from email and EDI and logs the reply deadline at once."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать доказательства",
+          "Gather the evidence"
+        ],
+        "w": [
+          "Агент сбора доказательств",
+          "Evidence collection agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент сбора доказательств подтягивает УПД и ТТН из 1С:ERP и ЭДО, данные термописца из телематики рефрижераторов и фото погрузки.",
+          "The evidence collection agent pulls UPD invoices and waybills from 1C:ERP and e-document exchange, logger data from reefer telematics and loading photos."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить ответ",
+          "Draft the reply"
+        ],
+        "w": [
+          "Агент ответов сетям",
+          "Chain reply agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент ответов сетям сверяет всё с условиями договора и готовит мотивированный отказ или признание с расчётом.",
+          "The chain reply agent checks everything against the contract terms and drafts a reasoned rejection or an acceptance with a calculation."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить и подписать",
+          "Review and sign"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Агент напоминает о сроке и передаёт ответ менеджеру на подпись — 20 минут на претензию.",
+          "The agent flags the deadline and passes the reply to the manager for signature — 20 minutes per claim."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Договориться по спорным",
+          "Settle disputed claims"
+        ],
+        "w": [
+          "Менеджер по сетям",
+          "Key account manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Спорные претензии менеджер проверяет сам и договаривается с сетью.",
+          "The manager reviews disputed claims personally and negotiates with the chain."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Крупный штраф?",
+          "A large fine?"
+        ],
+        "n": [
+          "Подключить юриста",
+          "Bring in the lawyer"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "t": [
+          "К крупным штрафам подключается юрист. Признанных претензий — на 1,2 млн ₽ в месяц вместо 2,2 млн.",
+          "A lawyer joins for large fines. Accepted claims are down to ₽1.2M a month from ₽2.2M."
+        ]
+      }
+    ],
+    "end": [
+      "Доказательства и ответы — агентам. Спорные претензии — менеджеру.",
+      "Evidence and replies — to the agents. Disputed claims — to the manager."
+    ]
+  }
+}

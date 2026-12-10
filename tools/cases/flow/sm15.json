@@ -1,0 +1,3170 @@
+{
+  "sm15-01": {
+    "ru": "3cb1004beb",
+    "unit": "day",
+    "title": [
+      "Как выдавать КП на окна / за 2 дня от звонка вместо 3",
+      "How to issue a window quote / in 2 days from the call instead of 3"
+    ],
+    "kc": [
+      "срок до КП",
+      "time to quote"
+    ],
+    "stages": [
+      [
+        "Запрос",
+        "Inquiry"
+      ],
+      [
+        "Замер",
+        "Measurement"
+      ],
+      [
+        "Расчёт и КП",
+        "Pricing and quote"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Уточнить по телефону",
+          "Clarify by phone"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.3,
+          100
+        ],
+        "t": [
+          "Менеджер по телефону уточнял тип дома, число проёмов и профиль — около 400 запросов в месяц, по 15 минут на каждый.",
+          "The manager clarified the house type, number of openings and profile by phone — about 400 inquiries a month, 15 minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать время замера",
+          "Find a measurer slot"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1.2,
+          67
+        ],
+        "loop": [
+          "не подошло время — снова",
+          "time doesn’t suit — again"
+        ],
+        "t": [
+          "Время замерщика менеджер подбирал вручную: созванивался с ним и с клиентом, а если время не подходило — звонил снова.",
+          "The manager matched the measurer’s time by hand, calling both the measurer and the client, and if the time did not suit, calling again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Снять размеры",
+          "Take measurements"
+        ],
+        "w": [
+          "Замерщик",
+          "Measurer"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Замерщик выезжал на объект и снимал размеры — около полутора часов на замер.",
+          "The measurer went to the site and took the dimensions — about an hour and a half per visit."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Внести размеры в расчёт",
+          "Key in the sizes"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.7,
+          100
+        ],
+        "t": [
+          "После замера менеджер ждал размеры и сам переносил их в программу расчёта — по 20 минут на заказ, в среднем пять окон.",
+          "After the visit the manager waited for the dimensions and keyed them into the window software himself — 20 minutes an order, five windows on average."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить конструкцию",
+          "Check the design"
+        ],
+        "w": [
+          "Инженер",
+          "Engineer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          0.4,
+          40
+        ],
+        "t": [
+          "Инженер проверял конструкцию: размеры проёмов, профиль и открывание — по 8 минут на заказ.",
+          "The engineer checked the design — opening sizes, profile and opening type — 8 minutes an order."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать КП",
+          "Put the quote together"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.4,
+          75
+        ],
+        "t": [
+          "Предложение менеджер собирал вручную. От запроса до КП проходило 3 рабочих дня, и клиенты уходили к соседям.",
+          "The manager put the proposal together by hand. It took 3 business days from inquiry to quote, and clients went to competitors."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Уточнить в WhatsApp",
+          "Clarify in WhatsApp"
+        ],
+        "w": [
+          "Агент приёма запроса",
+          "Inquiry intake agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент приёма запроса в WhatsApp или Telegram уточняет тип дома, количество проёмов и пожелания по профилю и заводит сделку в amoCRM.",
+          "The inquiry intake agent clarifies the house type, number of openings and profile wishes in WhatsApp or Telegram and opens a deal in amoCRM."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Записать на замер",
+          "Book a measurement"
+        ],
+        "w": [
+          "Агент записи на замер",
+          "Measurement booking agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.9,
+          2
+        ],
+        "t": [
+          "Агент записи на замер видит свободное время замерщика в Яндекс Календаре и сразу записывает клиента — без созвонов туда-обратно.",
+          "The measurement booking agent sees the measurer’s free time in Yandex Calendar and books the client at once — no back-and-forth calls."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Снять размеры",
+          "Take measurements"
+        ],
+        "w": [
+          "Замерщик",
+          "Measurer"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Размеры на объекте по-прежнему снимает замерщик.",
+          "The measurer still takes the dimensions on site."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Рассчитать в программе",
+          "Run the calculation"
+        ],
+        "w": [
+          "Агент расчёта",
+          "Pricing agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.3,
+          2
+        ],
+        "t": [
+          "Размеры с замера агент расчёта сам заносит в программу расчёта окон и запускает расчёт в тот же день.",
+          "The pricing agent enters the measurements into the window software and runs the calculation the same day."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить конструкцию",
+          "Check the design"
+        ],
+        "w": [
+          "Инженер",
+          "Engineer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.4,
+          40
+        ],
+        "t": [
+          "Конструкцию по-прежнему проверяет инженер — теперь по готовому расчёту, а не по записям менеджера.",
+          "The engineer still checks the design — now from a finished calculation rather than the manager’s notes."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Отправить КП",
+          "Send the quote"
+        ],
+        "w": [
+          "Агент расчёта",
+          "Pricing agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент расчёта собирает варианты в предложение и отправляет клиенту — КП готово за 2 рабочих дня вместо 3.",
+          "The pricing agent puts the options into a proposal and sends it to the client — the quote is ready in 2 business days instead of 3."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вести до договора",
+          "Follow up to contract"
+        ],
+        "w": [
+          "Агент сопровождения заказа",
+          "Order follow-up agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Дальше агент сопровождения заказа ведёт клиента до договора, а нестандартные вопросы передаёт менеджеру.",
+          "From there the order follow-up agent takes the client through to the contract and passes non-standard questions to the manager."
+        ]
+      }
+    ],
+    "end": [
+      "Запись и расчёт КП — агентам. Проверка конструкции — инженеру.",
+      "Booking and quotes — to the agents. Design checks — to the engineer."
+    ]
+  },
+  "sm15-02": {
+    "ru": "93369e9984",
+    "unit": "day",
+    "title": [
+      "Как нанимать швей на поток / за 2 недели вместо 4",
+      "How to hire production-line seamstresses / in 2 weeks instead of 4"
+    ],
+    "kc": [
+      "срок найма швеи",
+      "time to hire"
+    ],
+    "stages": [
+      [
+        "Отклик",
+        "Application"
+      ],
+      [
+        "Проба",
+        "Trial"
+      ],
+      [
+        "Оформление",
+        "Onboarding"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать отклики",
+          "Sort the applications"
+        ],
+        "w": [
+          "Начальник цеха",
+          "Workshop head"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          4,
+          10
+        ],
+        "t": [
+          "Около 150 откликов в месяц копились на hh.ru и Авито Работе — начальник цеха разбирал их по вечерам, через несколько дней.",
+          "About 150 applications a month piled up on hh.ru and Avito Jobs — the workshop head went through them in the evenings, days later."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Перезвонить кандидатке",
+          "Call the candidate back"
+        ],
+        "w": [
+          "Начальник цеха",
+          "Workshop head"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          3,
+          15
+        ],
+        "loop": [
+          "уже ушла — следующая",
+          "already gone — next one"
+        ],
+        "t": [
+          "Перезванивал он сам и часто опаздывал: кандидатка уже вышла к соседям, и приходилось звонить следующей.",
+          "He called back himself and was often too late: the candidate had already joined a competitor, so he moved on to the next one."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пригласить на пробу",
+          "Invite to a trial"
+        ],
+        "w": [
+          "Начальник цеха",
+          "Workshop head"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          4,
+          6
+        ],
+        "t": [
+          "Расценки и график объясняли наспех: опытные отказывались, не разобравшись, а на пробу шли те, кто шил только дома.",
+          "Piece rates and the schedule were explained in a hurry: experienced seamstresses declined without understanding them, while home sewers came to the trial."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Провести пробу",
+          "Run the trial"
+        ],
+        "w": [
+          "Начальник цеха",
+          "Workshop head"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          2,
+          36
+        ],
+        "t": [
+          "Пробу на прямострочке и оверлоке проводил начальник цеха — около 36 проб в месяц, и половина не проходила.",
+          "The workshop head ran trials on the lockstitch machine and overlocker — about 36 a month, and half the candidates failed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать документы",
+          "Collect the documents"
+        ],
+        "w": [
+          "Кадровик",
+          "HR officer"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          12
+        ],
+        "t": [
+          "Документы на оформление кадровик собирал по телефону и в мессенджерах — по два часа на каждую новенькую.",
+          "The HR officer gathered onboarding documents by phone and messenger — about two hours per new hire."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поставить на операцию",
+          "Assign to an operation"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          2,
+          12
+        ],
+        "t": [
+          "Технолог ставил новенькую на операцию и показывал изделие. Вакансия швеи закрывалась за 4 недели.",
+          "The technologist assigned the new hire to an operation and showed her the garment. A seamstress vacancy took 4 weeks to fill."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ответить за час",
+          "Reply within an hour"
+        ],
+        "w": [
+          "Агент разбора откликов",
+          "Application screening agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент разбора откликов отвечает на отклик с hh.ru и Авито Работы в течение часа, пока кандидатка ещё ищет работу.",
+          "The application screening agent replies to an hh.ru or Avito Jobs application within an hour, while the candidate is still looking."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Спросить про опыт",
+          "Ask about experience"
+        ],
+        "w": [
+          "Агент разбора откликов",
+          "Application screening agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Он же спрашивает про опыт на потоке, машины и изделия и объясняет сдельные расценки и график — опытные больше не уходят, не разобравшись.",
+          "The same agent asks about line experience, machines and garments and explains piece rates and the schedule — experienced seamstresses no longer drop out confused."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Записать на пробу",
+          "Book a trial"
+        ],
+        "w": [
+          "Агент записи на пробу",
+          "Trial booking agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          3,
+          1
+        ],
+        "t": [
+          "Агент записи на пробу записывает подходящих на прямострочку и оверлок, напоминает накануне и присылает начальнику цеха анкету в Telegram.",
+          "The trial booking agent books suitable candidates for the lockstitch and overlock trial, reminds them the day before and sends the workshop head a profile in Telegram."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Провести пробу",
+          "Run the trial"
+        ],
+        "w": [
+          "Начальник цеха",
+          "Workshop head"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Пробу проводит и решает о найме начальник цеха — теперь приходят опытные, и проб нужно почти вдвое меньше.",
+          "The workshop head runs the trial and decides on hiring — experienced candidates come now, and nearly half as many trials are needed."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Собрать документы",
+          "Collect the documents"
+        ],
+        "w": [
+          "Агент документов на оформление",
+          "Hiring documents agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          3,
+          1
+        ],
+        "t": [
+          "После пробы агент документов на оформление собирает паспорт, СНИЛС и реквизиты в WhatsApp и передаёт кадровику весь комплект.",
+          "After the trial the hiring documents agent collects the passport, SNILS and bank details in WhatsApp and hands the full set to the HR officer."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оформить в 1С:ЗУП",
+          "Register in 1C:ZUP"
+        ],
+        "w": [
+          "Кадровик",
+          "HR officer"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "Кадровик оформляет новенькую в 1С:ЗУП по готовому комплекту — полчаса вместо двух часов погони за документами.",
+          "The HR officer registers the new hire in 1C:ZUP from the complete set — half an hour instead of two hours chasing documents."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Поставить на операцию",
+          "Assign to an operation"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          2,
+          12
+        ],
+        "t": [
+          "Технолог ставит швею на операцию — она выходит на линию через 2 недели после отклика, а не через месяц.",
+          "The technologist assigns the seamstress to an operation — she starts on the line 2 weeks after applying, not a month."
+        ]
+      }
+    ],
+    "end": [
+      "Отклики и запись — агентам. Проба и найм — начальнику цеха.",
+      "Screening and booking — to the agents. Trials and hiring — to the workshop head."
+    ]
+  },
+  "sm15-03": {
+    "ru": "4582d2646d",
+    "unit": "hour",
+    "title": [
+      "Как на 60% сократить расходы / на перепечатку тиражей",
+      "How to cut reprint costs / by 60%"
+    ],
+    "kc": [
+      "расходы на брак",
+      "reprint costs"
+    ],
+    "stages": [
+      [
+        "Приём макета",
+        "Layout intake"
+      ],
+      [
+        "Проверка",
+        "Preflight"
+      ],
+      [
+        "Правки и цех",
+        "Fixes and press"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять макет",
+          "Receive the layout"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          1,
+          35
+        ],
+        "t": [
+          "Из 600 заказов в месяц 70% приходили с макетом клиента — около 420 файлов на Яндекс Почту; менеджер заводил заказ в Битрикс24.",
+          "Of 600 orders a month, 70% came with the client’s own layout — about 420 files to Yandex Mail; the manager opened each order in Bitrix24."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить в спешке",
+          "Check in a rush"
+        ],
+        "w": [
+          "Препресс-инженер",
+          "Prepress engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          4,
+          70
+        ],
+        "t": [
+          "Препресс смотрел макеты в спешке перед самой печатью — по 10 минут на файл, когда тираж уже стоял в плане.",
+          "Prepress looked at layouts in a rush just before printing — 10 minutes a file, with the run already scheduled."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Исправить RGB и шрифты",
+          "Fix RGB and fonts"
+        ],
+        "w": [
+          "Препресс-инженер",
+          "Prepress engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          38
+        ],
+        "t": [
+          "Типовые ошибки — RGB, шрифты без кривых, нет вылетов — правили руками, а часть проскакивала незамеченной.",
+          "Typical errors — RGB, unoutlined fonts, missing bleeds — were fixed by hand, and some slipped through unnoticed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать правки",
+          "Agree fixes with client"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          8,
+          30
+        ],
+        "loop": [
+          "новый файл — снова",
+          "new file — check again"
+        ],
+        "t": [
+          "Остальное менеджер объяснял клиенту в письме своими словами; клиент присылал новый файл, и проверка шла по кругу.",
+          "The manager explained the rest to the client by email in his own words; the client sent a new file, and the check went round again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сделать спуск полос",
+          "Do the imposition"
+        ],
+        "w": [
+          "Препресс-инженер",
+          "Prepress engineer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          1,
+          80
+        ],
+        "t": [
+          "Спуск полос для всех 600 заказов делал препресс-инженер — около 8 минут на заказ.",
+          "The prepress engineer did the imposition for all 600 orders — about 8 minutes each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перепечатать тираж",
+          "Reprint the run"
+        ],
+        "w": [
+          "Печатник",
+          "Press operator"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          16,
+          60
+        ],
+        "t": [
+          "Опечатки в телефонах и RGB доходили до тиража: перепечатки и скидки за брак стоили 180 тыс. ₽ в месяц и около 60 часов печатников.",
+          "Typos in phone numbers and RGB images reached the print run: reprints and defect discounts cost ₽180k a month and about 60 press operator hours."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять макет",
+          "Receive the layout"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          1,
+          35
+        ],
+        "t": [
+          "Макет по-прежнему приходит менеджеру на почту, и он заводит заказ в Битрикс24.",
+          "The layout still arrives in the manager’s mailbox, and he opens the order in Bitrix24."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Проверить при приёме",
+          "Check on arrival"
+        ],
+        "w": [
+          "Агент предпечатной проверки",
+          "Prepress check agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент предпечатной проверки смотрит каждый макет сразу при поступлении: вылеты, разрешение картинок, цветовую модель, шрифты, оверпринт и опечатки.",
+          "The prepress check agent reviews every layout as soon as it arrives: bleeds, image resolution, color model, fonts, overprint and typos."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Исправить типовые ошибки",
+          "Fix typical errors"
+        ],
+        "w": [
+          "Агент исправления типовых ошибок",
+          "Typical error fix agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "RGB, шрифты без кривых и отсутствие вылетов агент исправления типовых ошибок правит сам и отмечает каждую правку в отчёте.",
+          "The typical error fix agent corrects RGB, unoutlined fonts and missing bleeds itself and notes each fix in a report."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить сложные макеты",
+          "Check complex layouts"
+        ],
+        "w": [
+          "Препресс-инженер",
+          "Prepress engineer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          25
+        ],
+        "t": [
+          "Препресс-инженер проверяет сложные макеты и исправления агента по отчёту — около 25 часов в месяц вместо 108 на проверку и правки.",
+          "The prepress engineer checks complex layouts and the agent’s fixes from the report — about 25 hours a month instead of 108 on checks and fixes."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Отправить список правок",
+          "Send the fix list"
+        ],
+        "w": [
+          "Агент списка правок клиенту",
+          "Client correction list agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          2,
+          1
+        ],
+        "t": [
+          "Остальное агент списка правок клиенту объясняет понятным списком, а спорные случаи забирает менеджер.",
+          "The client correction list agent explains the rest to the client in a clear list, and the manager takes disputed cases."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сделать спуск полос",
+          "Do the imposition"
+        ],
+        "w": [
+          "Препресс-инженер",
+          "Prepress engineer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          80
+        ],
+        "t": [
+          "Спуск полос по-прежнему делает препресс-инженер, и в цех уходит только проверенный файл.",
+          "The prepress engineer still does the imposition, and only checked files go to the press room."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Перепечатать тираж",
+          "Reprint the run"
+        ],
+        "w": [
+          "Печатник",
+          "Press operator"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          16,
+          24
+        ],
+        "t": [
+          "Перепечаток стало заметно меньше: на них и скидки за брак уходит 72 тыс. ₽ в месяц вместо 180.",
+          "There are far fewer reprints: they and defect discounts now cost ₽72k a month instead of ₽180k."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка макетов — агентам. Сложные макеты — препресс-инженеру.",
+      "Layout checks — to the agents. Complex files — to the prepress engineer."
+    ]
+  },
+  "sm15-04": {
+    "ru": "79638ea1e7",
+    "unit": "hour",
+    "title": [
+      "Как выпускать на 20% больше коробок / за смену без новой линии",
+      "How to produce 20% more boxes per shift / without a new line"
+    ],
+    "kc": [
+      "коробок за смену",
+      "boxes per shift"
+    ],
+    "stages": [
+      [
+        "Очередь",
+        "Queue"
+      ],
+      [
+        "Сменные задания",
+        "Shift tasks"
+      ],
+      [
+        "Срочные заказы",
+        "Rush orders"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ставить в очередь",
+          "Queue by arrival"
+        ],
+        "w": [
+          "Мастер",
+          "Foreman"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          30
+        ],
+        "t": [
+          "Мастер ставил около 400 заказов в месяц в очередь по мере поступления — половина из них тиражи до 1 000 коробок.",
+          "The foreman queued about 400 orders a month as they came in — half of them runs of up to 1,000 boxes."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Расписать задания",
+          "Write shift tasks"
+        ],
+        "w": [
+          "Мастер",
+          "Foreman"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          25
+        ],
+        "t": [
+          "Сменные задания на две линии он расписывал вручную: соседние заказы шли на разном картоне и с разными штампами.",
+          "He wrote shift tasks for both lines by hand: neighboring orders ran on different board grades and with different dies."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перенастроить линию",
+          "Change over the line"
+        ],
+        "w": [
+          "Наладчик",
+          "Setter"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          1.3,
+          530
+        ],
+        "t": [
+          "Наладчики меняли картон, штамп и краски почти на каждом заказе — линия полсмены стояла, около 530 часов в месяц.",
+          "Setters changed board, dies and inks on almost every order — the line stood idle half a shift, about 530 hours a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Втиснуть срочный заказ",
+          "Squeeze in a rush order"
+        ],
+        "w": [
+          "Мастер",
+          "Foreman"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          40
+        ],
+        "loop": [
+          "срочный — снова переналадка",
+          "rush — change over again"
+        ],
+        "t": [
+          "Срочный заказ ломал весь план: мастер переписывал задания, а линию снова перенастраивали — около 40 часов в месяц.",
+          "A rush order broke the whole plan: the foreman rewrote the tasks and the line was changed over again — about 40 hours a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать сдвиги",
+          "Agree on delays"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          4,
+          25
+        ],
+        "t": [
+          "Менеджер обзванивал клиентов, чьи заказы сдвинулись, — часто уже после того, как срок сорвался.",
+          "The manager phoned clients whose orders had slipped — often after the deadline was already missed."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Выстроить очередь",
+          "Build the queue"
+        ],
+        "w": [
+          "Агент очереди заказов",
+          "Order queue agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.3,
+          1
+        ],
+        "t": [
+          "Каждый вечер агент очереди заказов берёт заказы из 1С:УНФ на ближайшие дни и ставит подряд похожий картон, формат, штамп и краски — без нарушения сроков.",
+          "Every evening the order queue agent pulls the next few days’ orders from 1C:UNF and runs similar board, format, dies and inks back to back — without breaking deadlines."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Утвердить очередь",
+          "Approve the queue"
+        ],
+        "w": [
+          "Начальник производства",
+          "Production head"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          11
+        ],
+        "t": [
+          "Начальник производства утверждает очередь — около получаса в день.",
+          "The production head approves the queue — about half an hour a day."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Разослать задания",
+          "Send shift tasks"
+        ],
+        "w": [
+          "Агент сменных заданий",
+          "Shift task agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент сменных заданий готовит задания на обе линии и присылает их в Telegram к началу смены.",
+          "The shift task agent prepares tasks for both lines and sends them to Telegram before the shift starts."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Перенастроить линию",
+          "Change over the line"
+        ],
+        "w": [
+          "Наладчик",
+          "Setter"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.9,
+          420
+        ],
+        "t": [
+          "Переналадок меньше, и они короче: за смену выходит 12 тыс. коробок вместо 10.",
+          "There are fewer and shorter changeovers: a shift now turns out 12k boxes instead of 10k."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Вставить срочный заказ",
+          "Insert a rush order"
+        ],
+        "w": [
+          "Агент срочных вставок",
+          "Rush insert agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.3,
+          1
+        ],
+        "t": [
+          "Срочный заказ агент срочных вставок ставит туда, где переналадка меньше, и показывает мастеру, какие сроки сдвинутся.",
+          "The rush insert agent places a rush order where the changeover is smallest and shows the foreman which deadlines will slip."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Сдвигает сроки клиентов?",
+          "Moves client deadlines?"
+        ],
+        "n": [
+          "Решить по срочному",
+          "Decide on the rush order"
+        ],
+        "w": [
+          "Начальник производства",
+          "Production head"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Если вставка сдвигает сроки других клиентов, решает начальник производства.",
+          "If the insert moves other clients’ deadlines, the production head decides."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать сдвиг",
+          "Agree on the delay"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          2,
+          12
+        ],
+        "t": [
+          "Менеджер заранее согласует сдвиг с клиентом — до срыва срока, а не после.",
+          "The manager agrees the delay with the client in advance — before the deadline is missed, not after."
+        ]
+      }
+    ],
+    "end": [
+      "Очередь и задания — агентам. Решения — начальнику производства.",
+      "Queue and shift tasks — to the agents. Decisions — to the production head."
+    ]
+  },
+  "sm15-05": {
+    "ru": "470f9d32d9",
+    "unit": "hour",
+    "title": [
+      "Как сократить брак на литье пластика / на 40%",
+      "How to cut plastic molding defects / by 40%"
+    ],
+    "kc": [
+      "доля брака",
+      "defect rate"
+    ],
+    "stages": [
+      [
+        "Пробные изделия",
+        "Sample parts"
+      ],
+      [
+        "Журнал брака",
+        "Defect log"
+      ],
+      [
+        "Причины",
+        "Root causes"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Осмотреть раз в смену",
+          "Inspect once a shift"
+        ],
+        "w": [
+          "Контролёр ОТК",
+          "QC inspector"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          12,
+          180
+        ],
+        "t": [
+          "Контролёр ОТК осматривал изделия с 12 машин раз в смену — по 15 минут на машину, около 180 часов в месяц.",
+          "The QC inspector checked parts from the 12 machines once a shift — 15 minutes a machine, about 180 hours a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Записать брак в журнал",
+          "Log defects on paper"
+        ],
+        "w": [
+          "Контролёр ОТК",
+          "QC inspector"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Брак записывали в бумажный журнал, а причины по машинам и формам никто не сводил.",
+          "Defects went into a paper log, and nobody summarized the causes by machine and mold."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сменить режим",
+          "Adjust the settings"
+        ],
+        "w": [
+          "Наладчик",
+          "Setter"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          3,
+          70
+        ],
+        "t": [
+          "Износ пресс-формы и недолив наладчик замечал через сотни бракованных штук и только тогда менял режим.",
+          "The setter noticed mold wear and short shots only after hundreds of defective parts and only then changed the settings."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить судьбу партии",
+          "Decide on the batch"
+        ],
+        "w": [
+          "Контролёр ОТК",
+          "QC inspector"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          4,
+          40
+        ],
+        "t": [
+          "Подозрительные партии контролёр перебирал и решал, что отгружать, — брак составлял 5% выпуска.",
+          "The inspector sorted suspect batches and decided what to ship — defects were 5% of output."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать возврат",
+          "Handle a return"
+        ],
+        "w": [
+          "Главный инженер",
+          "Chief engineer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          48,
+          12
+        ],
+        "t": [
+          "Партии возвращались от клиентов, и главный инженер искал причину по каждому возврату отдельно — по памяти и журналу.",
+          "Batches came back from clients, and the chief engineer traced each return separately — from memory and the log."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Сфотографировать пробные",
+          "Photograph samples"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.05,
+          144
+        ],
+        "t": [
+          "Каждый час операторы фотографируют пробные изделия и вносят замеры в Telegram — около минуты на машину.",
+          "Every hour operators photograph sample parts and enter measurements in Telegram — about a minute per machine."
+        ]
+      },
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сравнить с эталоном",
+          "Compare to the standard"
+        ],
+        "w": [
+          "Агент проверки пробных изделий",
+          "Sample item check agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент проверки пробных изделий сравнивает фото и замеры с эталоном и допусками и отмечает недолив, облой и утяжины.",
+          "The sample item check agent compares photos and measurements with the standard and tolerances and flags short shots, flash and sink marks."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Вести журнал брака",
+          "Keep the defect log"
+        ],
+        "w": [
+          "Агент журнала брака",
+          "Defect log agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент журнала брака ведёт журнал в Яндекс Таблицах по машине, форме и смене и при отклонении сразу зовёт наладчика.",
+          "The defect log agent keeps the log in Yandex Sheets by machine, mold and shift and calls the setter at once when a part drifts."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сменить режим",
+          "Adjust the settings"
+        ],
+        "w": [
+          "Наладчик",
+          "Setter"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          45
+        ],
+        "t": [
+          "Наладчик меняет режим в течение часа после отклонения, а не через сотни бракованных штук.",
+          "The setter changes the settings within an hour of a deviation, not after hundreds of defective parts."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить судьбу партии",
+          "Decide on the batch"
+        ],
+        "w": [
+          "Контролёр ОТК",
+          "QC inspector"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          2,
+          24
+        ],
+        "t": [
+          "Судьбу партии решает контролёр ОТК — по журналу видно, с какого часа пошёл брак.",
+          "The QC inspector decides the batch’s fate — the log shows from which hour defects started."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Свести причины за неделю",
+          "Report weekly causes"
+        ],
+        "w": [
+          "Агент причин брака",
+          "Defect cause agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Раз в неделю агент причин брака показывает, какие формы и режимы дают больше всего брака.",
+          "Once a week the defect cause agent shows which molds and settings produce the most defects."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Спланировать ремонт форм",
+          "Plan mold repairs"
+        ],
+        "w": [
+          "Главный инженер",
+          "Chief engineer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          24,
+          8
+        ],
+        "t": [
+          "По этой сводке главный инженер планирует ремонт форм — брак упал с 5% до 3% выпуска.",
+          "From that summary the chief engineer plans mold repairs — defects fell from 5% to 3% of output."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка и журнал — агентам. Судьба партии — контролёру ОТК.",
+      "Checks and the log — to the agents. Batch decisions — to the QC inspector."
+    ]
+  },
+  "sm15-06": {
+    "ru": "0f69707f0e",
+    "unit": "day",
+    "title": [
+      "Как на 55% сократить расходы / на довозы мебели на объекты",
+      "How to cut furniture re-delivery costs to sites / by 55%"
+    ],
+    "kc": [
+      "расходы на довозы",
+      "re-delivery costs"
+    ],
+    "stages": [
+      [
+        "Упаковка",
+        "Packing"
+      ],
+      [
+        "Погрузка",
+        "Loading"
+      ],
+      [
+        "Приёмка",
+        "Receipt"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Составить лист вручную",
+          "Write the list by hand"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.5,
+          150
+        ],
+        "t": [
+          "Упаковочный лист к каждому из 150 заказов в месяц кладовщик составлял по спецификации вручную, а упаковки считал на глаз — до 200 мест в заказе.",
+          "For each of the 150 orders a month the storekeeper wrote the packing list from the spec by hand and counted packages by eye — up to 200 per order."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить по бумаге",
+          "Check loading on paper"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.3,
+          150
+        ],
+        "t": [
+          "Погрузку сверяли по бумажному листу — около часа на машину, и места всё равно терялись.",
+          "Loading was checked against the paper list — about an hour per truck, and packages still went missing."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Искать недостачу",
+          "Hunt for the shortage"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          80
+        ],
+        "t": [
+          "На объекте не хватало фасада или коробки с фурнитурой, бригада ждала, а менеджер выяснял, где упаковка, — часть потом находилась у клиента.",
+          "On site a front panel or fittings box was missing, the crew waited, and the manager tried to find it — some turned up at the client’s later."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Договориться о довозе",
+          "Arrange a re-delivery"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "О довозе менеджер договаривался с клиентом по телефону.",
+          "The manager arranged the re-delivery with the client by phone."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Довезти недостающее",
+          "Deliver what’s missing"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          2,
+          120
+        ],
+        "t": [
+          "Водитель ехал второй раз — около 30 довозов в месяц и 200 тыс. ₽ расходов.",
+          "The driver made a second trip — about 30 re-deliveries a month and ₽200k in costs."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сделать лист и этикетки",
+          "Make the list and labels"
+        ],
+        "w": [
+          "Агент упаковочных листов",
+          "Packing list agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент упаковочных листов из спецификации в Базис-Мебельщике готовит упаковочный лист и этикетки с кодами для принтера этикеток.",
+          "The packing list agent turns the Bazis-Mebelshchik spec into a packing list and coded labels for the label printer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сканировать упаковки",
+          "Scan the packages"
+        ],
+        "w": [
+          "Грузчик",
+          "Loader"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.3,
+          50
+        ],
+        "t": [
+          "Грузчики сканируют каждую упаковку в Telegram при погрузке — около 20 минут на машину.",
+          "Loaders scan each package in Telegram while loading — about 20 minutes per truck."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с листом",
+          "Check against the list"
+        ],
+        "w": [
+          "Агент контроля погрузки",
+          "Loading control agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент контроля погрузки сверяет сканы с листом и не даёт отправить машину с недокомплектом.",
+          "The loading control agent checks the scans against the list and won’t let a truck leave with a shortfall."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Отправить частично?",
+          "Ship a partial order?"
+        ],
+        "n": [
+          "Решить об отгрузке",
+          "Decide on shipping"
+        ],
+        "w": [
+          "Начальник склада",
+          "Warehouse manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "t": [
+          "Если чего-то не хватает, отправлять ли частичный заказ, решает начальник склада.",
+          "If something is missing, the warehouse manager decides whether to ship a partial order."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Принять по перечню",
+          "Receive by the list"
+        ],
+        "w": [
+          "Агент приёмки у клиента",
+          "Client receipt agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Агент приёмки у клиента присылает перечень мест и время приезда, а при приёмке клиент отмечает полученное — спор о недостаче решается по сканам.",
+          "The client receipt agent sends the package list and arrival time, and the client ticks off what arrived — shortage disputes are settled by the scans."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Договориться о довозе",
+          "Arrange a re-delivery"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          1,
+          8
+        ],
+        "t": [
+          "О довозе с клиентом по-прежнему договаривается менеджер — но довозов стало вдвое меньше.",
+          "The manager still arranges re-deliveries with the client — but there are half as many."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Довезти недостающее",
+          "Deliver what’s missing"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          2,
+          54
+        ],
+        "t": [
+          "Довозы обходятся в 90 тыс. ₽ в месяц вместо 200.",
+          "Re-deliveries now cost ₽90k a month instead of ₽200k."
+        ]
+      }
+    ],
+    "end": [
+      "Листы и сверка — агентам. Частичная отгрузка — начальнику склада.",
+      "Lists and checks — to the agents. Partial loads — to the warehouse manager."
+    ]
+  },
+  "sm15-07": {
+    "ru": "d95c3db436",
+    "unit": "day",
+    "title": [
+      "Как в 2,5 раза реже брать заказы, / которые уходят в минус",
+      "How to take loss-making orders / 2.5x less often"
+    ],
+    "kc": [
+      "убыточные заказы",
+      "loss-making orders"
+    ],
+    "stages": [
+      [
+        "Калькуляция",
+        "Costing"
+      ],
+      [
+        "Факт",
+        "Actuals"
+      ],
+      [
+        "План-факт",
+        "Plan vs actual"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Посчитать цену по нормам",
+          "Price by the standards"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          1,
+          80
+        ],
+        "t": [
+          "Цену около 80 заказов в месяц технолог считал по нормативам времени и чертежам в КОМПАС-3D — около часа на заказ.",
+          "The technologist priced about 80 orders a month from time standards and KOMPAS-3D drawings — about an hour an order."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заполнить сменный рапорт",
+          "Fill in the shift report"
+        ],
+        "w": [
+          "Оператор ЧПУ",
+          "CNC operator"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          1,
+          73
+        ],
+        "t": [
+          "Фактические часы станков, переналадки и брак операторы записывали в бумажные сменные рапорты — 20 станков, две смены.",
+          "Operators recorded actual machine hours, changeovers and scrap in paper shift reports — 20 machines, two shifts."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести факт по заказу",
+          "Pull order actuals"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          20,
+          40
+        ],
+        "t": [
+          "Раз в квартал экономист вручную собирал рапорты и расход металла по нескольким заказам — на остальные времени не хватало.",
+          "Once a quarter the economist gathered reports and metal usage by hand for a few orders — there was no time for the rest."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сравнить план и факт",
+          "Compare plan and actual"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          10,
+          24
+        ],
+        "t": [
+          "План-факт он сводил в Excel и через квартал узнавал, что каждый седьмой заказ ушёл в минус.",
+          "He built plan vs actual in Excel and learned a quarter later that one order in seven had lost money."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать квартал",
+          "Review the quarter"
+        ],
+        "w": [
+          "Директор",
+          "Director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          5,
+          6
+        ],
+        "t": [
+          "Итоги разбирали с директором, но убыточные детали продолжали брать по старой цене.",
+          "The results were reviewed with the director, but loss-making parts were still taken at the old price."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать цену по нормам",
+          "Price by the standards"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          80
+        ],
+        "t": [
+          "Плановую калькуляцию по-прежнему делает технолог.",
+          "The technologist still does the planned costing."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сдать рапорт в Telegram",
+          "Report in Telegram"
+        ],
+        "w": [
+          "Оператор ЧПУ",
+          "CNC operator"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.1,
+          44
+        ],
+        "t": [
+          "Операторы отправляют сменный рапорт в Telegram — быстрее, чем на бумаге.",
+          "Operators send the shift report in Telegram — quicker than on paper."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать факт по заказу",
+          "Collect order actuals"
+        ],
+        "w": [
+          "Агент сбора факта по заказу",
+          "Order actuals collection agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сбора факта по заказу берёт расход металла из 1С:УНФ, машинное время и переналадки из рапортов и брак из журнала ОТК.",
+          "The order actuals collection agent takes metal usage from 1C:UNF, machine time and changeovers from the reports and scrap from the QC log."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сравнить с калькуляцией",
+          "Compare with the costing"
+        ],
+        "w": [
+          "Агент план-факта себестоимости",
+          "Cost plan vs actual agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент план-факта себестоимости считает фактическую себестоимость каждого заказа и показывает, на каких деталях и станках разрыв.",
+          "The cost plan vs actual agent works out the actual cost of every order and shows which parts and machines have a gap."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить поправки",
+          "Propose adjustments"
+        ],
+        "w": [
+          "Агент поправок в нормы",
+          "Standards adjustment agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Агент поправок в нормы предлагает новые нормы времени и цену повторных заказов.",
+          "The standards adjustment agent proposes new time standards and a price for repeat orders."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о цене",
+          "Decide on the price"
+        ],
+        "w": [
+          "Директор",
+          "Director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          5
+        ],
+        "t": [
+          "Цены для постоянных заказчиков решает директор — убыточных заказов 6% вместо 15%.",
+          "The director decides prices for regular customers — loss-making orders are down from 15% to 6%."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Пересмотреть нормы",
+          "Revise the standards"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          3,
+          12
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно технолог пересматривает нормы времени и технологию на проблемных деталях.",
+          "At the same time the technologist revises time standards and the process for problem parts."
+        ]
+      }
+    ],
+    "end": [
+      "План-факт по заказам — агентам. Цены — директору.",
+      "Plan vs actual — to the agents. Prices — to the director."
+    ]
+  },
+  "sm15-08": {
+    "ru": "c02b459586",
+    "unit": "day",
+    "title": [
+      "Как закрывать рекламации по дверям / за 6 дней вместо 14",
+      "How to close door complaints / in 6 days instead of 14"
+    ],
+    "kc": [
+      "срок рекламации",
+      "time to close"
+    ],
+    "stages": [
+      [
+        "Приём",
+        "Intake"
+      ],
+      [
+        "Разбор",
+        "Review"
+      ],
+      [
+        "Замена",
+        "Replacement"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять рекламацию",
+          "Take the complaint"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "Около 120 рекламаций в месяц салоны присылали письмами и в WhatsApp — чаще всего без фото и номера заказа.",
+          "About 120 complaints a month came from showrooms by email and WhatsApp — usually without photos or an order number."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Дозапросить фото и номер",
+          "Chase photos and details"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          4,
+          80
+        ],
+        "loop": [
+          "нет фото — снова",
+          "no photos — ask again"
+        ],
+        "t": [
+          "Менеджер неделю собирал фото, номер заказа и описание, переписываясь с салоном и покупателем по кругу.",
+          "The manager spent a week collecting photos, the order number and a description, going back and forth with the showroom and the buyer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить гарантию",
+          "Check the warranty"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Гарантию и партию менеджер искал в 1С:УНФ вручную, а прошлые обращения — в почте и amoCRM.",
+          "The manager looked up the warranty and batch in 1C:UNF by hand, and past complaints in email and amoCRM."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выехать посмотреть",
+          "Go and inspect"
+        ],
+        "w": [
+          "Мастер ОТК",
+          "QC foreman"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          2,
+          250
+        ],
+        "t": [
+          "Мастер ОТК ездил смотреть почти каждый скол на месте — около 250 часов в месяц на выезды.",
+          "The QC foreman went out to inspect almost every chip on site — about 250 hours a month on visits."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поставить замену в план",
+          "Order the replacement"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          20
+        ],
+        "t": [
+          "Замену полотна ставили в производство без приоритета — в общую очередь цеха.",
+          "The replacement door leaf went into production with no priority — into the workshop’s general queue."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отвечать салону о сроке",
+          "Answer showroom chasers"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          40
+        ],
+        "t": [
+          "Салон и покупатель звонили узнать срок, а покупатель ждал замену две недели.",
+          "The showroom and the buyer kept calling about the date, and the buyer waited two weeks for the replacement."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять рекламацию",
+          "Take the complaint"
+        ],
+        "w": [
+          "Агент приёма рекламаций",
+          "Complaint intake agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент приёма рекламаций принимает обращение из WhatsApp, Telegram и почты и заводит его в amoCRM.",
+          "The complaint intake agent takes the complaint from WhatsApp, Telegram or email and logs it in amoCRM."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Запросить фото и номер",
+          "Get photos and order no."
+        ],
+        "w": [
+          "Агент приёма рекламаций",
+          "Complaint intake agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Он же сразу просит фото, номер заказа и описание и проверяет гарантию, партию и прошлые обращения.",
+          "The same agent immediately asks for photos, the order number and a description and checks the warranty, batch and past complaints."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Найти причину по фото",
+          "Find the cause in photos"
+        ],
+        "w": [
+          "Агент разбора причины по фото",
+          "Photo-based cause analysis agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент разбора причины по фото отличает дефект производства от повреждения при монтаже и готовит решение по правилам.",
+          "The photo-based cause analysis agent tells a manufacturing defect from installation damage and drafts a decision by the rules."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Решить спорные случаи",
+          "Settle disputed cases"
+        ],
+        "w": [
+          "Мастер ОТК",
+          "QC foreman"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          2,
+          80
+        ],
+        "t": [
+          "Мастер ОТК решает спорные случаи по фото и выезжает только на них — около 80 часов в месяц вместо 250.",
+          "The QC foreman settles disputed cases from photos and goes on site only for those — about 80 hours a month instead of 250."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Нужна компенсация?",
+          "Compensation needed?"
+        ],
+        "n": [
+          "Согласовать компенсацию",
+          "Approve compensation"
+        ],
+        "w": [
+          "Руководитель сервиса",
+          "Service head"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Если покупателю положена компенсация, её согласует руководитель сервиса.",
+          "If the buyer is due compensation, the service head approves it."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Срочно поставить замену",
+          "Fast-track replacement"
+        ],
+        "w": [
+          "Агент замен и сроков",
+          "Replacement and timeline agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          3,
+          1
+        ],
+        "t": [
+          "Агент замен и сроков ставит замену полотна в план цеха в 1С:УНФ с приоритетом.",
+          "The replacement and timeline agent puts the replacement leaf into the 1C:UNF workshop plan with priority."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Сообщить срок салону",
+          "Give the showroom a date"
+        ],
+        "w": [
+          "Агент замен и сроков",
+          "Replacement and timeline agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Он же сообщает салону срок — рекламация закрывается за 6 дней вместо 14.",
+          "The same agent tells the showroom the date — a complaint is closed in 6 days instead of 14."
+        ]
+      }
+    ],
+    "end": [
+      "Приём и разбор — агентам. Спорные случаи — мастеру ОТК.",
+      "Intake and triage — to the agents. Disputed cases — to the QC foreman."
+    ]
+  },
+  "sm15-09": {
+    "ru": "096369f439",
+    "unit": "hour",
+    "title": [
+      "Как в 2 раза сократить ошибки / в заказах дилеров",
+      "How to cut errors in dealer orders / 2x"
+    ],
+    "kc": [
+      "заказы с ошибками",
+      "orders with errors"
+    ],
+    "stages": [
+      [
+        "Приём заказа",
+        "Order intake"
+      ],
+      [
+        "Спецификация",
+        "Specification"
+      ],
+      [
+        "Цена и срок",
+        "Price and date"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Перебить заказ вручную",
+          "Re-key the order"
+        ],
+        "w": [
+          "Оператор",
+          "Order clerk"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          4,
+          250
+        ],
+        "t": [
+          "Около 600 заказов в месяц дилеры присылали в своих бланках и фото эскизов — оператор перебивал каждый в программу расчёта, по 25 минут.",
+          "Dealers sent about 600 orders a month on their own forms and as sketch photos — the clerk re-keyed each into the window software, 25 minutes apiece."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Уточнить у дилера",
+          "Clarify with the dealer"
+        ],
+        "w": [
+          "Оператор",
+          "Order clerk"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          8,
+          50
+        ],
+        "loop": [
+          "неясно — звонить снова",
+          "still unclear — call again"
+        ],
+        "t": [
+          "Неясные размеры, цвет ламинации и открывание оператор уточнял звонками, часто по нескольку раз.",
+          "The clerk clarified unclear sizes, lamination color and opening type by phone, often several times."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить нестандарт",
+          "Check non-standard items"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          4,
+          30
+        ],
+        "t": [
+          "Нестандартные конструкции проверял технолог — около 30 часов в месяц.",
+          "The technologist checked non-standard designs — about 30 hours a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Назвать срок наугад",
+          "Guess the ship date"
+        ],
+        "w": [
+          "Оператор",
+          "Order clerk"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Дату отгрузки называли наугад, не глядя на загрузку цеха.",
+          "The ship date was a guess, made without looking at the workshop load."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переделать заказ",
+          "Remake a wrong order"
+        ],
+        "w": [
+          "Мастер цеха",
+          "Shop foreman"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          24,
+          144
+        ],
+        "t": [
+          "Ошибки в каждом двенадцатом заказе всплывали в цеху или у клиента — переделки занимали около 144 часов в месяц.",
+          "Errors in one order in twelve surfaced in the workshop or at the client’s — remakes took about 144 hours a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отвечать о статусе",
+          "Answer status calls"
+        ],
+        "w": [
+          "Оператор",
+          "Order clerk"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          50
+        ],
+        "t": [
+          "Дилеры звонили узнать статус заказа, и оператор каждый раз искал его в 1С:УНФ.",
+          "Dealers called to ask about order status, and each time the clerk looked it up in 1C:UNF."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять заказ из почты",
+          "Take orders from email"
+        ],
+        "w": [
+          "Агент приёма заказов дилеров",
+          "Dealer order intake agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент приёма заказов дилеров берёт заказы из Яндекс Почты и Telegram и переводит бланк или фото эскиза в спецификацию.",
+          "The dealer order intake agent picks up orders from Yandex Mail and Telegram and turns a form or sketch photo into a specification."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Проверить спецификацию",
+          "Check the specification"
+        ],
+        "w": [
+          "Агент проверки спецификации",
+          "Specification check agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент проверки спецификации сверяет размеры с ограничениями профиля, цвет, открывание и комплектацию, а спорное сам уточняет у дилера.",
+          "The specification check agent checks sizes against profile limits, color, opening and hardware, and clarifies anything doubtful with the dealer itself."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить нестандарт",
+          "Check non-standard items"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          4,
+          30
+        ],
+        "t": [
+          "Нестандартные конструкции по-прежнему проверяет технолог.",
+          "The technologist still checks non-standard designs."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Дать цену и дату",
+          "Confirm price and date"
+        ],
+        "w": [
+          "Агент сроков и загрузки цеха",
+          "Lead time and workshop load agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент сроков и загрузки цеха подтверждает цену и дату отгрузки по загрузке цеха, а в недогруженные недели предлагает скидку за ранний заказ.",
+          "The lead time and workshop load agent confirms the price and ship date by workshop load and offers an early-order discount in slack weeks."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Спорные условия?",
+          "Disputed terms?"
+        ],
+        "n": [
+          "Решить о скидке",
+          "Decide on the discount"
+        ],
+        "w": [
+          "Менеджер по дилерам",
+          "Dealer manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Скидки сверх правил и спорные условия решает менеджер по дилерам.",
+          "The dealer manager decides on discounts beyond the rules and disputed terms."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Переделать заказ",
+          "Remake a wrong order"
+        ],
+        "w": [
+          "Мастер цеха",
+          "Shop foreman"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          24,
+          72
+        ],
+        "t": [
+          "Переделок вдвое меньше: ошибки — в 4% заказов вместо 8%.",
+          "There are half as many remakes: errors are in 4% of orders instead of 8%."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Сообщать статус",
+          "Send status updates"
+        ],
+        "w": [
+          "Агент сроков и загрузки цеха",
+          "Lead time and workshop load agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Статус до отгрузки дилеру сообщает тот же агент — звонить оператору больше не нужно.",
+          "The same agent keeps the dealer posted until shipment — there is no need to call the clerk."
+        ]
+      }
+    ],
+    "end": [
+      "Приём и проверка — агентам. Скидки — менеджеру по дилерам.",
+      "Intake and checks — to the agents. Discounts — to the dealer manager."
+    ]
+  },
+  "sm15-10": {
+    "ru": "ace058c5dc",
+    "unit": "hour",
+    "title": [
+      "Как в 3 раза сократить звонки / «где мой диван»",
+      "How to cut “where is my sofa” calls / 3x"
+    ],
+    "kc": [
+      "звонки о статусе",
+      "status calls"
+    ],
+    "stages": [
+      [
+        "Вопрос покупателя",
+        "Buyer’s question"
+      ],
+      [
+        "Статус в цеху",
+        "Shop status"
+      ],
+      [
+        "Доставка",
+        "Delivery"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять звонок в салоне",
+          "Take the showroom call"
+        ],
+        "w": [
+          "Продавец салона",
+          "Showroom salesperson"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          150
+        ],
+        "t": [
+          "Около 60 покупателей в день звонили в салоны узнать, где их диван, — по 5 минут на звонок.",
+          "About 60 buyers a day called showrooms to ask where their sofa was — 5 minutes a call."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Позвонить на фабрику",
+          "Call the factory"
+        ],
+        "w": [
+          "Продавец салона",
+          "Showroom salesperson"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          100
+        ],
+        "t": [
+          "Продавец звонил на фабрику и ждал, пока менеджер выяснит, где заказ.",
+          "The salesperson called the factory and waited for the manager to find the order."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сходить в цех",
+          "Walk to the shop floor"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          200
+        ],
+        "t": [
+          "Менеджер шёл в цех и искал заказ по этапам: каркас, раскрой, пошив, обивка, упаковка — на это уходило полдня.",
+          "The manager walked to the workshop and tracked the order through frame, cutting, sewing, upholstery and packing — it took half a day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перезвонить покупателю",
+          "Call the buyer back"
+        ],
+        "w": [
+          "Продавец салона",
+          "Showroom salesperson"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          80
+        ],
+        "t": [
+          "Продавец перезванивал покупателю с ответом — если не забывал.",
+          "The salesperson called the buyer back with the answer — when they remembered to."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать доставку",
+          "Agree on delivery"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          75
+        ],
+        "t": [
+          "Дату и окно доставки менеджер согласовывал по телефону — около 300 заказов в месяц.",
+          "The manager agreed the delivery date and window by phone — about 300 orders a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать недовольство",
+          "Deal with complaints"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          24,
+          40
+        ],
+        "t": [
+          "О задержке ткани клиент узнавал в день доставки, и менеджер разбирал недовольство и плохие отзывы.",
+          "Buyers learned of a fabric delay on delivery day, and the manager dealt with the anger and bad reviews."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ответить в WhatsApp",
+          "Answer in WhatsApp"
+        ],
+        "w": [
+          "Агент статусов заказа",
+          "Order status agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент статусов заказа отвечает покупателю в WhatsApp и на сайте, на каком этапе диван и когда его привезут.",
+          "The order status agent tells the buyer in WhatsApp or on the website what stage the sofa is at and when it will arrive."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Ответить на звонок",
+          "Answer remaining calls"
+        ],
+        "w": [
+          "Продавец салона",
+          "Showroom salesperson"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.1,
+          40
+        ],
+        "par": 1,
+        "t": [
+          "Звонков осталось 20 в день вместо 60 — продавец отвечает по статусу в 1С, не звоня на фабрику.",
+          "Calls are down to 20 a day from 60 — the salesperson answers from the status in 1C without calling the factory."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отметить этап в 1С",
+          "Mark the stage in 1C"
+        ],
+        "w": [
+          "Мастер цеха",
+          "Shop foreman"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.1,
+          25
+        ],
+        "t": [
+          "Мастера отмечают в 1С:УНФ, когда заказ прошёл этап, — около минуты на отметку.",
+          "Foremen mark in 1C:UNF when an order clears a stage — about a minute a mark."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Следить за этапами",
+          "Track the stages"
+        ],
+        "w": [
+          "Агент статусов заказа",
+          "Order status agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "По этим отметкам агент статусов заказа видит, где каждый из 300 заказов, — ходить в цех больше не нужно.",
+          "From those marks the order status agent sees where each of the 300 orders is — nobody needs to walk to the workshop."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать доставку",
+          "Agree on delivery"
+        ],
+        "w": [
+          "Агент уведомлений о готовности",
+          "Readiness notification agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент уведомлений о готовности сам сообщает, что диван готов, и согласует дату и окно доставки.",
+          "The readiness notification agent tells the buyer the sofa is ready and agrees the delivery date and window."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Предупредить о сдвиге",
+          "Warn about a delay"
+        ],
+        "w": [
+          "Агент предупреждений о сдвиге",
+          "Delay warning agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Если ткань или каркас задерживаются, агент предупреждений о сдвиге заранее пишет клиенту и салону новую дату.",
+          "If fabric or a frame is late, the delay warning agent warns the buyer and the showroom in advance with the new date."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить сложный случай",
+          "Handle complex cases"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          24,
+          15
+        ],
+        "t": [
+          "Сложные случаи и компенсации ведёт менеджер, а при переносах с клиентом говорит продавец салона.",
+          "The manager handles complex cases and compensation, and the showroom salesperson talks to the buyer about rescheduling."
+        ]
+      }
+    ],
+    "end": [
+      "Статусы и сроки — агентам. Сложные случаи — менеджеру.",
+      "Statuses and dates — to the agents. Complex cases — to the manager."
+    ]
+  }
+}

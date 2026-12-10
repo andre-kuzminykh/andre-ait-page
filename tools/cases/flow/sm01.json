@@ -1,0 +1,3028 @@
+{
+  "sm01-01": {
+    "ru": "baadc3620c",
+    "unit": "day",
+    "title": [
+      "Как выпускать типовую функцию веб-приложения / за 6 дней вместо 10",
+      "How to ship a typical web app feature / in 6 days instead of 10"
+    ],
+    "kc": [
+      "срок функции",
+      "feature lead time"
+    ],
+    "stages": [
+      [
+        "Постановка",
+        "Specification"
+      ],
+      [
+        "Код и тесты",
+        "Code and tests"
+      ],
+      [
+        "Выпуск",
+        "Release"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Расписать требования",
+          "Write up requirements"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          2,
+          100
+        ],
+        "t": [
+          "Аналитик вручную расписывал требования по запросам заказчиков: около 25 функций в месяц по пяти проектам, по четыре часа на каждую.",
+          "The analyst wrote up requirements from client requests by hand: about 25 features a month across five projects, four hours each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать код и миграции",
+          "Code and migrations"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          4,
+          600
+        ],
+        "t": [
+          "Разработчик сам писал код, миграции базы и тесты — около трёх дней работы на функцию, а с ожиданием — четыре.",
+          "The developer wrote the code, database migrations and tests himself — about three days of work per feature, four with waiting."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пройти сценарии руками",
+          "Run scenarios by hand"
+        ],
+        "w": [
+          "Тестировщик",
+          "Tester"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          2,
+          200
+        ],
+        "loop": [
+          "ошибка — снова в разработку",
+          "bug — back to development"
+        ],
+        "t": [
+          "Тестировщик проходил сценарии на стенде вручную. Найденные ошибки возвращались разработчику, и круг повторялся.",
+          "The tester walked through the scenarios on the staging server by hand. Bugs went back to the developer, and the loop repeated."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обновить описание API",
+          "Update the API docs"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          50
+        ],
+        "t": [
+          "Описание API для заказчика обновляли в последний день — или забывали, и заказчик узнавал об изменениях от своих разработчиков.",
+          "The API docs for the client were updated on the last day — or forgotten, and the client learned about changes from their own developers."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить и выпустить",
+          "Review and release"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          75
+        ],
+        "t": [
+          "Ревью и выкладку на стенд заказчика делал разработчик. От постановки до выпуска типовая функция шла 10 рабочих дней.",
+          "A developer did the review and the deployment to the client’s staging server. A typical feature took 10 working days from task to release."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Оформить задачу в Jira",
+          "Create the Jira task"
+        ],
+        "w": [
+          "Агент требований",
+          "Requirements agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Агент требований превращает запрос заказчика в задачу Jira с критериями приёмки — аналитик только сверяет формулировки.",
+          "The requirements agent turns the client’s request into a Jira task with acceptance criteria; the analyst only checks the wording."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Спроектировать решение",
+          "Design the solution"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          100
+        ],
+        "t": [
+          "Разработчик проектирует архитектуру: как функция ложится в систему и что трогать нельзя.",
+          "The developer designs the architecture: how the feature fits into the system and what must not be touched."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить код в GitLab",
+          "Prepare code in GitLab"
+        ],
+        "w": [
+          "Агент разработки",
+          "Development agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          2,
+          2
+        ],
+        "t": [
+          "Агент разработки готовит изменения и миграции базы в отдельной ветке GitLab по задаче и схеме разработчика.",
+          "The development agent prepares the changes and database migrations in a separate GitLab branch, following the task and the developer’s design."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Задача нетиповая?",
+          "A non-standard task?"
+        ],
+        "n": [
+          "Решить самому",
+          "Solve it yourself"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Сложные и нетиповые задачи агенту не отдают: их решает разработчик.",
+          "Hard and non-standard tasks are not given to the agent: the developer solves them."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Прогнать автотесты в CI",
+          "Run autotests in CI"
+        ],
+        "w": [
+          "Агент тестирования",
+          "Testing agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Агент тестирования пишет автотесты по критериям приёмки и гоняет их в GitLab CI на каждое изменение — ошибки возвращаются в ветку до ревью.",
+          "The testing agent writes autotests from the acceptance criteria and runs them in GitLab CI on every change, so bugs go back to the branch before review."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Обновить описание API",
+          "Update the API docs"
+        ],
+        "w": [
+          "Агент документации",
+          "Documentation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Агент документации обновляет описание API в Confluence вместе с кодом — заказчик узнаёт об изменениях заранее.",
+          "The documentation agent updates the API description in Confluence along with the code, so the client learns about changes in advance."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить и выпустить",
+          "Review and release"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          75
+        ],
+        "t": [
+          "Разработчик проверяет существенные изменения и безопасность и утверждает выпуск — типовая функция выходит на 6-й рабочий день.",
+          "The developer reviews significant changes and security and approves the release; a typical feature ships on the 6th working day."
+        ]
+      }
+    ],
+    "end": [
+      "Код, тесты и документация — агентам. Архитектура и выпуск — разработчику.",
+      "Code, tests and docs — to the agents. Design and release — to the developer."
+    ]
+  },
+  "sm01-02": {
+    "ru": "0b32e28dda",
+    "unit": "day",
+    "title": [
+      "Как готовить спецификацию интеграции / за 5 дней вместо 10",
+      "How to prepare an integration spec / in 5 days instead of 10"
+    ],
+    "kc": [
+      "срок спецификации",
+      "spec time"
+    ],
+    "stages": [
+      [
+        "Документация",
+        "Documentation"
+      ],
+      [
+        "Спецификация",
+        "Specification"
+      ],
+      [
+        "Согласование",
+        "Approval"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Прочитать документацию",
+          "Read the documentation"
+        ],
+        "w": [
+          "Системный аналитик",
+          "Systems analyst"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "a": [
+          4,
+          224
+        ],
+        "t": [
+          "Аналитик почти неделю читал документацию двух систем и переписку с заказчиком — и так 6–8 спецификаций в месяц.",
+          "The analyst spent almost a week reading the documentation of both systems and the client correspondence — for 6–8 specs a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Нарисовать модель данных",
+          "Draw the data model"
+        ],
+        "w": [
+          "Системный аналитик",
+          "Systems analyst"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "a": [
+          2,
+          112
+        ],
+        "t": [
+          "Модель данных рисовал вручную в draw.io, сверяя поля двух систем по таблицам.",
+          "He drew the data model by hand in draw.io, matching the fields of the two systems in tables."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Описать методы API",
+          "Describe the API methods"
+        ],
+        "w": [
+          "Системный аналитик",
+          "Systems analyst"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "a": [
+          2,
+          112
+        ],
+        "t": [
+          "Методы API, ограничения и критерии проверки описывал в Confluence — ещё два дня.",
+          "He described the API methods, constraints and test criteria in Confluence — two more days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать с заказчиком",
+          "Agree with the client"
+        ],
+        "w": [
+          "Аналитик и архитектор",
+          "Analyst and architect"
+        ],
+        "x": "human",
+        "r": 1600,
+        "a": [
+          1,
+          28
+        ],
+        "t": [
+          "Документ согласовывали с командами заказчика аналитик и архитектор — и только здесь всплывали противоречия в требованиях.",
+          "The analyst and the architect went over the document with the client’s teams — and only then did contradictions in the requirements surface."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переделать документ",
+          "Rework the document"
+        ],
+        "w": [
+          "Системный аналитик",
+          "Systems analyst"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "a": [
+          1,
+          56
+        ],
+        "loop": [
+          "противоречия — второй круг",
+          "contradictions — another round"
+        ],
+        "t": [
+          "Из-за противоречий документ уходил на второй круг. Итого — 10 рабочих дней на спецификацию.",
+          "Because of the contradictions the document went back for a second round. Ten working days per spec in total."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать требования",
+          "Gather the requirements"
+        ],
+        "w": [
+          "Агент анализа документации",
+          "Documentation analysis agent"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент анализа документации собирает требования из ТЗ, писем и описаний API обеих систем в одну выжимку со ссылками на источники.",
+          "The documentation analysis agent gathers requirements from the spec, emails and API descriptions of both systems into one digest with links to sources."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Уточнить ограничения",
+          "Clarify constraints"
+        ],
+        "w": [
+          "Системный аналитик",
+          "Systems analyst"
+        ],
+        "x": "human",
+        "r": 1300,
+        "b": [
+          1,
+          56
+        ],
+        "t": [
+          "Аналитик уточняет у команд заказчика то, чего нет в документах: нагрузку, частоту обмена, права доступа.",
+          "The analyst clarifies with the client’s teams what the documents leave out: load, exchange frequency, access rights."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить спецификацию",
+          "Prepare the spec"
+        ],
+        "w": [
+          "Агент спецификаций",
+          "Specification agent"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "b": [
+          1,
+          4
+        ],
+        "t": [
+          "Агент спецификаций готовит модель данных, схемы обмена в draw.io, методы API по Swagger и критерии проверки в Confluence.",
+          "The specification agent prepares the data model, exchange diagrams in draw.io, API methods from Swagger and test criteria in Confluence."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать решения",
+          "Choose the solutions"
+        ],
+        "w": [
+          "Аналитик и архитектор",
+          "Analyst and architect"
+        ],
+        "x": "human",
+        "r": 1600,
+        "b": [
+          1.25,
+          56
+        ],
+        "t": [
+          "Аналитик и архитектор выбирают технические решения: где синхронный обмен, где очередь, что делать при сбое.",
+          "The analyst and the architect choose the technical solutions: where to exchange synchronously, where to use a queue, what to do on failure."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Найти противоречия",
+          "Find contradictions"
+        ],
+        "w": [
+          "Агент проверки требований",
+          "Requirements review agent"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "b": [
+          0.25,
+          2
+        ],
+        "t": [
+          "Агент проверки требований находит противоречия и пробелы до согласования — второй круг больше не нужен.",
+          "The requirements review agent finds contradictions and gaps before approval, so a second round is no longer needed."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать с заказчиком",
+          "Agree with the client"
+        ],
+        "w": [
+          "Аналитик и архитектор",
+          "Analyst and architect"
+        ],
+        "x": "human",
+        "r": 1600,
+        "b": [
+          1,
+          28
+        ],
+        "t": [
+          "Интерфейсы с командами заказчика аналитик и архитектор согласуют с первого раза — спецификация готова за 5 рабочих дней.",
+          "The analyst and the architect agree the interfaces with the client’s teams on the first try, and the spec is ready in 5 working days."
+        ]
+      }
+    ],
+    "end": [
+      "Документы и проверка — агентам. Решения — аналитику и архитектору.",
+      "Docs and checks — to the agents. Decisions — to analyst and architect."
+    ]
+  },
+  "sm01-03": {
+    "ru": "446fde7e24",
+    "unit": "day",
+    "title": [
+      "Как собирать прототип игровой механики / за 8 дней вместо 15",
+      "How to build a game mechanic prototype / in 8 days instead of 15"
+    ],
+    "kc": [
+      "срок прототипа",
+      "prototype time"
+    ],
+    "stages": [
+      [
+        "Механика",
+        "Mechanic"
+      ],
+      [
+        "Прототип",
+        "Prototype"
+      ],
+      [
+        "Плейтест",
+        "Playtest"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Описать механику",
+          "Describe the mechanic"
+        ],
+        "w": [
+          "Геймдизайнер",
+          "Game designer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          2,
+          32
+        ],
+        "t": [
+          "Геймдизайнер описывал механику и баланс в документе — около двух дней на идею, два прототипа в месяц.",
+          "The game designer described the mechanic and balance in a document — about two days per idea, two prototypes a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать прототип с нуля",
+          "Build it from scratch"
+        ],
+        "w": [
+          "Программист",
+          "Programmer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          9,
+          144
+        ],
+        "t": [
+          "Программист собирал прототип в Unity с нуля — сцену, управление и игровую логику — почти две недели.",
+          "The programmer built the prototype in Unity from scratch — the scene, controls and game logic — for almost two weeks."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Нарисовать графику",
+          "Draw placeholder art"
+        ],
+        "w": [
+          "Художник",
+          "Artist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          48
+        ],
+        "par": 1,
+        "t": [
+          "Параллельно художник рисовал временные спрайты, которые потом всё равно выбрасывали.",
+          "Meanwhile the artist drew placeholder sprites that were thrown away later anyway."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Завести ошибки вручную",
+          "Log bugs by hand"
+        ],
+        "w": [
+          "Тестировщик",
+          "Tester"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          48
+        ],
+        "t": [
+          "На внутреннем плейтесте тестировщики вручную заводили ошибки в YouTrack, а программист их правил.",
+          "At the internal playtest the testers logged bugs in YouTrack by hand, and the programmer fixed them."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить судьбу механики",
+          "Decide: develop or drop"
+        ],
+        "w": [
+          "Команда",
+          "Team"
+        ],
+        "x": "human",
+        "r": 1300,
+        "a": [
+          1,
+          16
+        ],
+        "t": [
+          "Команда решала, развивать механику или закрыть. На прототип уходило 15 рабочих дней, и идей проверяли мало.",
+          "The team decided whether to develop the mechanic or drop it. A prototype took 15 working days, so few ideas got tested."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Описать механику",
+          "Describe the mechanic"
+        ],
+        "w": [
+          "Геймдизайнер",
+          "Game designer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          2,
+          32
+        ],
+        "t": [
+          "Механику и баланс по-прежнему описывает геймдизайнер — документ стал главным входом для агентов.",
+          "The game designer still describes the mechanic and balance — the document has become the main input for the agents."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать сцену в Unity",
+          "Build the scene in Unity"
+        ],
+        "w": [
+          "Агент игровых прототипов",
+          "Game prototype agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Агент игровых прототипов по документу механики собирает рабочую сцену в Unity за день.",
+          "The game prototype agent builds a working Unity scene from the mechanic document in a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать игровую логику",
+          "Write the game logic"
+        ],
+        "w": [
+          "Агент игрового кода",
+          "Game code agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          2.5,
+          4
+        ],
+        "t": [
+          "Агент игрового кода пишет игровую логику и складывает изменения в GitLab.",
+          "The game code agent writes the game logic and commits the changes to GitLab."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сделать спрайты и звуки",
+          "Make sprites and sounds"
+        ],
+        "w": [
+          "Агент временной графики",
+          "Placeholder graphics agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          1
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент временной графики делает спрайты и звуки в стиле, который задал художник.",
+          "At the same time the placeholder graphics agent makes sprites and sounds in the style the artist has set."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прогнать автоплейтест",
+          "Run an autoplaytest"
+        ],
+        "w": [
+          "Агент тестирования",
+          "Testing agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент тестирования гоняет автоплейтесты и сам заводит ошибки в YouTrack с шагами воспроизведения.",
+          "The testing agent runs autoplaytests and logs bugs in YouTrack itself, with steps to reproduce."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поправить баланс",
+          "Tune the balance"
+        ],
+        "w": [
+          "Геймдизайнер",
+          "Game designer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          1,
+          16
+        ],
+        "t": [
+          "Геймдизайнер правит баланс по итогам автоплейтестов, пока прототип ещё дешёвый.",
+          "The game designer tunes the balance based on the autoplaytests while the prototype is still cheap."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить судьбу механики",
+          "Decide: develop or drop"
+        ],
+        "w": [
+          "Команда",
+          "Team"
+        ],
+        "x": "human",
+        "r": 1300,
+        "b": [
+          1,
+          16
+        ],
+        "t": [
+          "На внутреннем плейтесте команда оценивает игровой опыт и решает, что идёт в разработку, — через 8 рабочих дней после идеи.",
+          "At the internal playtest the team evaluates the player experience and decides what goes into development — 8 working days after the idea."
+        ]
+      }
+    ],
+    "end": [
+      "Сцена, код и графика — агентам. Механика и баланс — геймдизайнеру.",
+      "Scene, code and art — to the agents. Mechanic and balance — to the designer."
+    ]
+  },
+  "sm01-04": {
+    "ru": "917208aac4",
+    "unit": "day",
+    "title": [
+      "Как проверять версию веб-приложения / за 3 дня вместо 5",
+      "How to test a web app version / in 3 days instead of 5"
+    ],
+    "kc": [
+      "срок проверки",
+      "test time"
+    ],
+    "stages": [
+      [
+        "Тест-кейсы",
+        "Test cases"
+      ],
+      [
+        "Прогон",
+        "Test run"
+      ],
+      [
+        "Отчёт и выпуск",
+        "Report & release"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Написать 30 сценариев",
+          "Write 30 scenarios"
+        ],
+        "w": [
+          "Тестировщик",
+          "Tester"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1.5,
+          240
+        ],
+        "t": [
+          "Тестировщик вручную писал по требованиям около 30 сценариев на версию — а версий в месяц около 20 у восьми заказчиков.",
+          "The tester wrote about 30 scenarios per version from the requirements by hand — and there were about 20 versions a month for eight clients."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пройти сценарии руками",
+          "Run scenarios by hand"
+        ],
+        "w": [
+          "Тестировщик",
+          "Tester"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1.5,
+          240
+        ],
+        "t": [
+          "Потом проходил все сценарии на стенде заказчика руками — полтора дня на версию.",
+          "Then he ran every scenario on the client’s staging server by hand — a day and a half per version."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Описать ошибки",
+          "Write up the bugs"
+        ],
+        "w": [
+          "Тестировщик",
+          "Tester"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          80
+        ],
+        "t": [
+          "Каждую ошибку описывал в Jira со скриншотами и шагами воспроизведения.",
+          "He wrote up each bug in Jira with screenshots and steps to reproduce."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перепроверить правки",
+          "Recheck the fixes"
+        ],
+        "w": [
+          "Тестировщик",
+          "Tester"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          80
+        ],
+        "loop": [
+          "не исправлено — снова",
+          "not fixed — again"
+        ],
+        "t": [
+          "После исправлений перепроверял каждую ошибку, и неисправленное уходило разработчикам заказчика на новый круг.",
+          "After the fixes he rechecked every bug, and anything still broken went back to the client’s developers for another round."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оценить готовность",
+          "Assess readiness"
+        ],
+        "w": [
+          "Тестировщик",
+          "Tester"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Проверка версии с отчётом занимала 5 рабочих дней, и на исследовательский тест времени не оставалось.",
+          "Testing a version with a report took 5 working days, leaving no time for exploratory testing."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Написать кейсы в TestIT",
+          "Write cases in TestIT"
+        ],
+        "w": [
+          "Агент тест-сценариев",
+          "Test scenario agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.4,
+          5
+        ],
+        "t": [
+          "Агент тест-сценариев пишет кейсы по требованиям в TestIT, а тестировщик за четверть часа просматривает покрытие.",
+          "The test scenario agent writes cases from the requirements in TestIT, and the tester reviews the coverage in a quarter of an hour."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Прогнать на стенде",
+          "Run them on staging"
+        ],
+        "w": [
+          "Агент автопроверок",
+          "Autocheck agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.25,
+          2
+        ],
+        "t": [
+          "Агент автопроверок запускает их через Playwright на стенде заказчика из GitLab CI.",
+          "The autocheck agent runs them with Playwright on the client’s staging server from GitLab CI."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Исследовательский тест",
+          "Exploratory testing"
+        ],
+        "w": [
+          "Тестировщик",
+          "Tester"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1.5,
+          160
+        ],
+        "par": 1,
+        "t": [
+          "Пока идут автопроверки, тестировщик ищет неожиданные сценарии и оценивает удобство — раньше на это не было времени.",
+          "While the autochecks run, the tester looks for unexpected scenarios and assesses usability — there used to be no time for this."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Завести баги в Jira",
+          "Log bugs in Jira"
+        ],
+        "w": [
+          "Агент анализа ошибок",
+          "Error analysis agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент анализа ошибок заводит баги в Jira с шагами, логами и видео.",
+          "The error analysis agent logs bugs in Jira with steps, logs and video."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Перепроверить правки",
+          "Recheck the fixes"
+        ],
+        "w": [
+          "Агент анализа ошибок",
+          "Error analysis agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Он же сам перепроверяет исправления и закрывает баги, которые больше не воспроизводятся.",
+          "The same agent rechecks the fixes itself and closes bugs that no longer reproduce."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о выпуске",
+          "Decide on release"
+        ],
+        "w": [
+          "Тестировщик и заказчик",
+          "Tester and client"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Готова ли версия, тестировщик решает вместе с заказчиком — проверка с отчётом укладывается в 3 рабочих дня.",
+          "The tester and the client decide together whether the version is ready — testing with a report now fits into 3 working days."
+        ]
+      }
+    ],
+    "end": [
+      "Сценарии и прогоны — агентам. Исследовательский тест — тестировщику.",
+      "Scenarios and runs — to the agents. Exploratory testing — to the tester."
+    ]
+  },
+  "sm01-05": {
+    "ru": "c55e725332",
+    "unit": "day",
+    "title": [
+      "Как публиковать доработку приложения / в сторах на 4 дня быстрее",
+      "How to publish an app update / to the stores 4 days sooner"
+    ],
+    "kc": [
+      "срок выпуска",
+      "release time"
+    ],
+    "stages": [
+      [
+        "Требования",
+        "Requirements"
+      ],
+      [
+        "Код и тесты",
+        "Code and tests"
+      ],
+      [
+        "Публикация",
+        "Publishing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Расписать требования",
+          "Write up requirements"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          1.5,
+          60
+        ],
+        "t": [
+          "Требования к доработке команда расписывала сама по макетам из Figma — около 15 доработок в месяц по шести приложениям.",
+          "The team wrote up the requirements for each update itself from the Figma mockups — about 15 updates a month across six apps."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать код под две ОС",
+          "Code for iOS and Android"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "ai",
+        "r": 1600,
+        "a": [
+          4,
+          480
+        ],
+        "t": [
+          "Разработчики писали код под iOS и Android по отдельности — по четыре дня на доработку.",
+          "The developers wrote the code for iOS and Android separately — four days per update."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прогнать на телефонах",
+          "Test on phones"
+        ],
+        "w": [
+          "Тестировщик",
+          "Tester"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          2,
+          180
+        ],
+        "t": [
+          "Тестировщик гонял сценарии на десятке телефонов с разными версиями ОС.",
+          "The tester ran the scenarios on a dozen phones with different OS versions."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подготовить скриншоты",
+          "Prepare screenshots"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Описание версии и скриншоты для трёх сторов готовили вручную.",
+          "The release notes and screenshots for three stores were prepared by hand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить модерации",
+          "Reply to moderation"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "ai",
+        "r": 1600,
+        "a": [
+          1.5,
+          30
+        ],
+        "loop": [
+          "отказ — отправить снова",
+          "rejected — resubmit"
+        ],
+        "t": [
+          "После отказа модерации материалы правили и отправляли ещё раз. Типовая доработка выходила через 10 рабочих дней.",
+          "After a moderation rejection the materials were fixed and submitted again. A typical update shipped after 10 working days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Оформить задачу",
+          "Create the task"
+        ],
+        "w": [
+          "Агент требований",
+          "Requirements agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.25,
+          2
+        ],
+        "t": [
+          "Агент требований оформляет запрос в задачу Jira с макетами из Figma.",
+          "The requirements agent turns the request into a Jira task with mockups from Figma."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать архитектуру",
+          "Choose the architecture"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "human",
+        "r": 1600,
+        "b": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Разработчик выбирает архитектуру доработки и решает, что можно отдать агенту.",
+          "The developer chooses the architecture of the update and decides what can be handed to the agent."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Написать код под две ОС",
+          "Code for iOS and Android"
+        ],
+        "w": [
+          "Агент мобильной разработки",
+          "Mobile development agent"
+        ],
+        "x": "ai",
+        "r": 1600,
+        "b": [
+          2.5,
+          4
+        ],
+        "t": [
+          "Агент мобильной разработки готовит код под обе платформы в GitLab.",
+          "The mobile development agent prepares the code for both platforms in GitLab."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Прогнать на ферме",
+          "Run on a device farm"
+        ],
+        "w": [
+          "Агент тестирования на устройствах",
+          "Device testing agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент тестирования на устройствах прогоняет сценарии на ферме устройств с разными версиями ОС.",
+          "The device testing agent runs the scenarios on a device farm with different OS versions."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить на телефонах",
+          "Check on real phones"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "human",
+        "r": 1600,
+        "b": [
+          1.25,
+          60
+        ],
+        "t": [
+          "Разработчик сам проверяет безопасность и работу на реальных устройствах.",
+          "The developer personally checks security and behavior on real devices."
+        ]
+      },
+      {
+        "from": [
+          3,
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Собрать материалы",
+          "Assemble materials"
+        ],
+        "w": [
+          "Агент материалов выпуска",
+          "Release materials agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент материалов выпуска собирает описание версии, скриншоты и ответы модерации для RuStore, App Store Connect и Google Play Console.",
+          "The release materials agent assembles release notes, screenshots and moderation replies for RuStore, App Store Connect and Google Play Console."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить публикацию",
+          "Approve publishing"
+        ],
+        "w": [
+          "Разработчик",
+          "Developer"
+        ],
+        "x": "human",
+        "r": 1600,
+        "b": [
+          0.5,
+          8
+        ],
+        "t": [
+          "Разработчик отвечает за доступы и утверждает публикацию — доработка выходит в сторы на 6-й рабочий день.",
+          "The developer is responsible for access and approves publishing — the update reaches the stores on the 6th working day."
+        ]
+      }
+    ],
+    "end": [
+      "Код, тесты и материалы — агентам. Доступы и публикация — разработчику.",
+      "Code, tests and assets — to the agents. Access and publishing — to the developer."
+    ]
+  },
+  "sm01-06": {
+    "ru": "3f4d605525",
+    "unit": "day",
+    "title": [
+      "Как закрывать в спринте / 8 задач из 10 вместо 6",
+      "How to close 8 tasks out of 10 / in a sprint instead of 6"
+    ],
+    "kc": [
+      "закрыто в спринте",
+      "closed in sprint"
+    ],
+    "stages": [
+      [
+        "Сверка",
+        "Daily check"
+      ],
+      [
+        "Зависшее",
+        "Stuck work"
+      ],
+      [
+        "Итоги спринта",
+        "Sprint review"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Спросить статус",
+          "Ask for status"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          80
+        ],
+        "t": [
+          "Тимлиды узнавали о проблемах на ежедневных созвонах со слов разработчиков: восемь команд, около 200 задач за спринт.",
+          "Team leads learned about problems at daily stand-ups from what developers said: eight teams, about 200 tasks per sprint."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти зависшие задачи",
+          "Spot stuck tasks"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          40
+        ],
+        "t": [
+          "Задачи без движения тимлид замечал случайно, когда они стояли уже два-три дня.",
+          "The team lead noticed tasks with no progress by chance, when they had already been stuck for two or three days."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить о ревью",
+          "Chase the review"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          3,
+          24
+        ],
+        "loop": [
+          "вернули из теста — снова",
+          "sent back by QA — again"
+        ],
+        "t": [
+          "Код по три дня ждал ревью, а после него задача ходила по кругу между разработкой и тестированием.",
+          "Code waited three days for review, and after that the task went round in circles between development and testing."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Втиснуть срочное",
+          "Squeeze in urgent work"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          32
+        ],
+        "t": [
+          "Срочное от заказчика посреди спринта тимлид втискивал в план, ничего не убирая взамен.",
+          "When the client added urgent work mid-sprint, the team lead squeezed it into the plan without removing anything."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать, что не успели",
+          "Review what slipped"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          32
+        ],
+        "t": [
+          "Что не успели и почему, разбирали по памяти на ретро — в следующий спринт переезжали 4 задачи из 10.",
+          "What slipped and why was reviewed from memory at the retro — 4 tasks out of 10 moved to the next sprint."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сдвинуть сроки",
+          "Move the dates"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          2,
+          24
+        ],
+        "t": [
+          "Менеджер проекта объяснял заказчику, почему обещанные сроки снова сдвигаются.",
+          "The project manager explained to the client why the promised dates were slipping again."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить Jira и GitLab",
+          "Match Jira with GitLab"
+        ],
+        "w": [
+          "Агент движения задач спринта",
+          "Sprint task flow agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Каждое утро агент движения задач сверяет задачи спринта в Jira с изменениями в GitLab — статусы больше не выспрашивают на созвоне.",
+          "Every morning the sprint task flow agent matches sprint tasks in Jira with changes in GitLab — nobody has to ask for statuses at stand-up."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Показать, что зависло",
+          "Flag what’s stuck"
+        ],
+        "w": [
+          "Агент движения задач спринта",
+          "Sprint task flow agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Задачи без движения два дня, возвраты из тестирования и срочное посреди спринта он показывает тимлиду в Telegram.",
+          "It shows the team lead in Telegram any task idle for two days, returns from testing and urgent work added mid-sprint."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить о ревью",
+          "Chase the review"
+        ],
+        "w": [
+          "Агент зависших ревью",
+          "Stuck review agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент зависших ревью напоминает ревьюеру, если код ждёт больше суток.",
+          "The stuck review agent reminds the reviewer when code has waited more than a day."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Решить, что убрать",
+          "Decide what to drop"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          24
+        ],
+        "t": [
+          "Тимлид решает, что убрать из спринта и кого подключить, — пока ещё есть время.",
+          "The team lead decides what to remove from the sprint and whom to bring in — while there is still time."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать итоги спринта",
+          "Analyze the sprint"
+        ],
+        "w": [
+          "Агент итогов спринта",
+          "Sprint results agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.25,
+          2
+        ],
+        "t": [
+          "В конце спринта агент итогов разбирает, что не успели и почему, и предлагает объём следующего спринта по скорости команды.",
+          "At the end of the sprint the sprint results agent analyzes what slipped and why and proposes the next sprint’s scope based on team velocity."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать приоритеты",
+          "Agree on priorities"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          16
+        ],
+        "t": [
+          "Менеджер проекта заранее договаривается с заказчиком о приоритетах — теперь в своём спринте закрывают 8 задач из 10.",
+          "The project manager agrees priorities with the client in advance — now 8 tasks out of 10 are closed in their own sprint."
+        ]
+      }
+    ],
+    "end": [
+      "Сигналы и итоги спринта — агентам. Состав спринта — тимлиду.",
+      "Signals and reviews — to the agents. Sprint scope — to the team lead."
+    ]
+  },
+  "sm01-07": {
+    "ru": "dde4e84011",
+    "unit": "day",
+    "title": [
+      "Как успевать ответить / на 40% больше запросов предложений",
+      "How to answer / 40% more requests for proposals"
+    ],
+    "kc": [
+      "ответы на RFP",
+      "RFPs answered"
+    ],
+    "stages": [
+      [
+        "Разбор RFP",
+        "RFP breakdown"
+      ],
+      [
+        "Черновик ответа",
+        "Response draft"
+      ],
+      [
+        "Проверка",
+        "Review"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выписать вопросы из RFP",
+          "List the RFP questions"
+        ],
+        "w": [
+          "Пресейл-менеджер",
+          "Presales manager"
+        ],
+        "x": "ai",
+        "r": 1400,
+        "a": [
+          1,
+          88
+        ],
+        "t": [
+          "Пресейл-менеджер вручную выписывал из каждого RFP от 80 до 150 вопросов — а запросов приходило 10–12 в месяц.",
+          "The presales manager copied 80 to 150 questions out of each RFP by hand — with 10–12 requests coming in a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать в старых заявках",
+          "Search old proposals"
+        ],
+        "w": [
+          "Пресейл-менеджер",
+          "Presales manager"
+        ],
+        "x": "ai",
+        "r": 1400,
+        "a": [
+          2,
+          176
+        ],
+        "t": [
+          "Ответы искал в старых заявках и переписывал под нового заказчика.",
+          "He searched old proposals for answers and rewrote them for the new client."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Описать стек и кейсы",
+          "Describe stack and cases"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          66
+        ],
+        "loop": [
+          "не ответили — просить снова",
+          "no reply — ask again"
+        ],
+        "t": [
+          "Тимлидов просили описать стек и кейсы, и они отвечали между проектами — через пару дней и после напоминаний.",
+          "Team leads were asked to describe the stack and cases, and they answered between projects — a couple of days later, after reminders."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оценить трудозатраты",
+          "Estimate the effort"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          44
+        ],
+        "t": [
+          "Оценку трудозатрат и состав команды тимлид готовил сам.",
+          "The team lead prepared the effort estimate and the team composition himself."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить требования",
+          "Check the requirements"
+        ],
+        "w": [
+          "Пресейл-менеджер",
+          "Presales manager"
+        ],
+        "x": "ai",
+        "r": 1400,
+        "a": [
+          0.5,
+          33
+        ],
+        "t": [
+          "Требования к безопасности, срокам и лицензиям сверяли вручную в последний момент.",
+          "Requirements for security, deadlines and licenses were checked by hand at the last moment."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить цену",
+          "Approve the price"
+        ],
+        "w": [
+          "Директор",
+          "Director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          0.5,
+          11
+        ],
+        "t": [
+          "Цену и условия утверждал директор. Ответ занимал неделю, и на половину запросов компания не успевала к сроку.",
+          "The director approved the price and terms. A response took a week, and the company missed the deadline on half the requests."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать RFP",
+          "Break down the RFP"
+        ],
+        "w": [
+          "Агент разбора RFP",
+          "RFP parsing agent"
+        ],
+        "x": "ai",
+        "r": 1400,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент разбора RFP выделяет из документа все вопросы и требования — за минуты, а не за день.",
+          "The RFP parsing agent pulls every question and requirement out of the document — in minutes, not a day."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Решить, участвовать ли",
+          "Decide whether to bid"
+        ],
+        "w": [
+          "Пресейл-менеджер",
+          "Presales manager"
+        ],
+        "x": "human",
+        "r": 1400,
+        "b": [
+          0.25,
+          6
+        ],
+        "t": [
+          "Пресейл решает, участвовать ли в запросе, — уже видя все требования, а не после недели работы.",
+          "Presales decides whether to respond — already seeing all the requirements rather than after a week of work."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить черновик",
+          "Draft the response"
+        ],
+        "w": [
+          "Агент ответов по базе знаний",
+          "Knowledge base answer agent"
+        ],
+        "x": "ai",
+        "r": 1400,
+        "b": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Агент ответов готовит ответы по базе прошлых заявок, кейсов и резюме команды в Confluence и собирает черновик в Word.",
+          "The knowledge base answer agent prepares answers from past proposals, cases and team résumés in Confluence and assembles a draft in Word."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поправить черновик",
+          "Edit the draft"
+        ],
+        "w": [
+          "Пресейл-менеджер",
+          "Presales manager"
+        ],
+        "x": "human",
+        "r": 1400,
+        "b": [
+          1,
+          44
+        ],
+        "t": [
+          "Пресейл правит черновик под заказчика: акценты, формулировки, что показать первым.",
+          "Presales edits the draft for the client: emphasis, wording, what to show first."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Оценить трудозатраты",
+          "Estimate the effort"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          44
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно тимлид добавляет оценку трудозатрат и отвечает за архитектуру.",
+          "At the same time the team lead adds the effort estimate and takes responsibility for the architecture."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сверить требования",
+          "Check the requirements"
+        ],
+        "w": [
+          "Агент проверки требований",
+          "Requirements review agent"
+        ],
+        "x": "ai",
+        "r": 1400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент проверки сверяет требования заказчика к безопасности, срокам и лицензиям и отмечает, где ответ не закрывает пункт.",
+          "The requirements review agent checks the client’s security, timing and license requirements and flags any point the response does not cover."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить цену",
+          "Approve the price"
+        ],
+        "w": [
+          "Директор",
+          "Director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          0.5,
+          11
+        ],
+        "t": [
+          "Цену и условия утверждает директор — и ответ уходит по 7 запросам из 10.",
+          "The director approves the price and terms — and a response goes out on 7 requests out of 10."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор и черновики — агентам. Цена и условия — директору.",
+      "Parsing and drafts — to the agents. Price and terms — to the director."
+    ]
+  },
+  "sm01-08": {
+    "ru": "4e7ef14128",
+    "unit": "day",
+    "title": [
+      "Как в 3 раза сократить часы тимлидов / на отбор разработчика",
+      "How to cut team lead hours / spent on developer screening 3x"
+    ],
+    "kc": [
+      "часы тимлидов",
+      "team lead hours"
+    ],
+    "stages": [
+      [
+        "Резюме",
+        "Résumés"
+      ],
+      [
+        "Тестовое",
+        "Test task"
+      ],
+      [
+        "Интервью",
+        "Interview"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать отклики",
+          "Sort the applications"
+        ],
+        "w": [
+          "HR-менеджер",
+          "HR manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          40
+        ],
+        "t": [
+          "HR разбирал около 400 откликов в месяц с hh.ru и Хабр Карьеры и пересылал тимлидам десятки резюме.",
+          "HR sorted through about 400 applications a month from hh.ru and Habr Career and forwarded dozens of résumés to the team leads."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Прочитать резюме",
+          "Read the résumés"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          20
+        ],
+        "t": [
+          "Тимлид сам читал резюме и решал, кому дать тестовое задание.",
+          "The team lead read the résumés himself and decided who got a test assignment."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить тестовое",
+          "Review the test task"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          3,
+          40
+        ],
+        "t": [
+          "Каждое из 40 тестовых в месяц тимлид проверял сам: запускал, читал код, писал отзыв — около часа на работу.",
+          "The team lead reviewed each of the 40 test assignments a month himself: ran it, read the code, wrote feedback — about an hour each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Назначить интервью",
+          "Arrange the interview"
+        ],
+        "w": [
+          "HR-менеджер",
+          "HR manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          10
+        ],
+        "loop": [
+          "время не подошло — снова",
+          "time doesn’t suit — again"
+        ],
+        "t": [
+          "Время интервью HR согласовывал в переписке, кандидаты ждали ответа неделю и уходили к другим.",
+          "HR arranged the interview time by message; candidates waited a week for an answer and went elsewhere."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести интервью",
+          "Hold the interview"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          14
+        ],
+        "t": [
+          "Техническое интервью проводил тимлид. На одного нанятого разработчика уходил 21 час тимлидов.",
+          "The team lead held the technical interview. Hiring one developer took 21 hours of team lead time."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обсудить оффер",
+          "Discuss the offer"
+        ],
+        "w": [
+          "HR-менеджер",
+          "HR manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          1,
+          7
+        ],
+        "t": [
+          "Оффер и условия с кандидатом обсуждал HR — если кандидат ещё не ушёл к другим.",
+          "HR discussed the offer and terms with the candidate — if the candidate had not already gone elsewhere."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Сверить резюме со стеком",
+          "Match résumés to stack"
+        ],
+        "w": [
+          "Агент отбора резюме",
+          "Résumé screening agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент отбора резюме сверяет каждый отклик со стеком и уровнем вакансии в Хантфлоу — тимлид резюме больше не читает.",
+          "The résumé screening agent matches every application against the vacancy’s stack and level in Huntflow — the team lead no longer reads résumés."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Разобрать тестовое",
+          "Review the test task"
+        ],
+        "w": [
+          "Агент проверки тестовых",
+          "Test assignment review agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.25,
+          2
+        ],
+        "t": [
+          "Агент проверки тестовых запускает присланный код из GitLab, прогоняет тесты и линтеры и пишет разбор по критериям тимлида.",
+          "The test assignment review agent runs the submitted code from GitLab, runs tests and linters and writes a review against the team lead’s criteria."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прочитать разбор",
+          "Read the review"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          10
+        ],
+        "t": [
+          "Тимлид видит только сильных кандидатов с готовым разбором и тратит на каждого полчаса.",
+          "The team lead sees only strong candidates with a ready review and spends half an hour on each."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Записать на интервью",
+          "Book the interview"
+        ],
+        "w": [
+          "Агент записи на интервью",
+          "Interview scheduling agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.25,
+          0.5
+        ],
+        "t": [
+          "Агент записи согласует с кандидатом время технического интервью в Telegram — за часы, а не за неделю.",
+          "The interview scheduling agent arranges the technical interview with the candidate in Telegram — in hours, not a week."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Провести интервью",
+          "Hold the interview"
+        ],
+        "w": [
+          "Тимлид",
+          "Team lead"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          14
+        ],
+        "t": [
+          "Интервью проводит тимлид и решает о найме — 7 часов тимлидов на одного разработчика вместо 21.",
+          "The team lead holds the interview and decides on the hire — 7 team lead hours per developer instead of 21."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Обсудить оффер",
+          "Discuss the offer"
+        ],
+        "w": [
+          "HR-менеджер",
+          "HR manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1,
+          7
+        ],
+        "t": [
+          "Оффер и условия с кандидатом обсуждает HR — пока кандидат не ушёл к другим.",
+          "HR discusses the offer and terms with the candidate — before the candidate goes elsewhere."
+        ]
+      }
+    ],
+    "end": [
+      "Отбор и разбор тестовых — агентам. Интервью и найм — тимлиду.",
+      "Screening and tests — to the agents. Interview and hire — to the team lead."
+    ]
+  },
+  "sm01-09": {
+    "ru": "2e19101547",
+    "unit": "day",
+    "title": [
+      "Как сократить неоплаченные сданные этапы / с 9 до 5 млн рублей",
+      "How to cut unpaid delivered milestones / from ₽9M to ₽5M"
+    ],
+    "kc": [
+      "неоплаченные этапы",
+      "unpaid milestones"
+    ],
+    "stages": [
+      [
+        "Акт и протокол",
+        "Acceptance docs"
+      ],
+      [
+        "Замечания",
+        "Comments"
+      ],
+      [
+        "Оплата",
+        "Payment"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать акт и перечень",
+          "Compile the act"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "a": [
+          5,
+          80
+        ],
+        "t": [
+          "После демо менеджер проекта неделю собирал акт и перечень работ по задачам — около 20 этапов в месяц у 12 заказчиков.",
+          "After a demo the project manager spent a week compiling the acceptance act and the list of work done — about 20 milestones a month for 12 clients."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать замечания",
+          "Sort out the comments"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "a": [
+          5,
+          60
+        ],
+        "loop": [
+          "новые замечания — снова",
+          "new comments — again"
+        ],
+        "t": [
+          "Заказчик присылал замечания вперемешку с новыми пожеланиями, менеджер разбирал их по одному, и акт висел на согласовании.",
+          "The client sent comments mixed with new wishes, the manager went through them one by one, and the act hung in approval."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить счёт в 1С",
+          "Issue the invoice in 1C"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          10
+        ],
+        "t": [
+          "Счёт бухгалтер выставлял из 1С:Бухгалтерии только после подписанного акта.",
+          "The accountant issued the invoice from 1C:Accounting only after the act was signed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти просрочку оплаты",
+          "Spot overdue payments"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          20,
+          16
+        ],
+        "t": [
+          "О просрочке оплаты бухгалтер узнавал в конце месяца, сверяя поступления в 1С.",
+          "The accountant learned about overdue payments at the end of the month, when reconciling receipts in 1C."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о претензии",
+          "Decide on a claim"
+        ],
+        "w": [
+          "Финансовый директор",
+          "Finance director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          2,
+          6
+        ],
+        "t": [
+          "Финансовый директор решал о претензии, когда долг уже накопился: неоплаченные сданные этапы держались на 9 млн ₽.",
+          "The finance director decided on a claim once the debt had already piled up: unpaid delivered milestones stayed at ₽9M."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Подготовить акт",
+          "Prepare the act"
+        ],
+        "w": [
+          "Агент приёмки этапов",
+          "Milestone acceptance agent"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент приёмки этапов после демо готовит акт и протокол с перечнем выполненного по задачам Jira — в тот же день.",
+          "After a demo the milestone acceptance agent prepares the act and the minutes with the list of work done from Jira tasks — the same day."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Проверить и отправить",
+          "Check and send"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "human",
+        "r": 1300,
+        "b": [
+          0.25,
+          10
+        ],
+        "t": [
+          "Менеджер проверяет документы и отправляет их через Диадок, а агент приёмки следит за сроком мотивированного отказа.",
+          "The manager checks the documents and sends them via Diadoc, and the acceptance agent tracks the deadline for a reasoned rejection."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Отделить ошибки",
+          "Separate out bugs"
+        ],
+        "w": [
+          "Агент замечаний заказчика",
+          "Client comments agent"
+        ],
+        "x": "ai",
+        "r": 1300,
+        "b": [
+          0.25,
+          2
+        ],
+        "t": [
+          "Агент замечаний отделяет ошибки от новых требований: ошибки уходят команде в Jira, новое — менеджеру на оценку.",
+          "The client comments agent separates bugs from new requirements: bugs go to the team in Jira, new requests to the manager for an estimate."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Спорное замечание?",
+          "A disputed comment?"
+        ],
+        "n": [
+          "Обсудить с заказчиком",
+          "Discuss with the client"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "human",
+        "r": 1300,
+        "t": [
+          "Спорные замечания менеджер обсуждает с заказчиком сам, а новые требования оценивает как доработку.",
+          "The manager discusses disputed comments with the client personally and estimates new requirements as an enhancement."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Выставить счёт в 1С",
+          "Issue the invoice in 1C"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          10
+        ],
+        "t": [
+          "Счёт по-прежнему выставляет бухгалтер — сразу после подписания акта по ЭДО.",
+          "The accountant still issues the invoice — right after the act is signed via e-document exchange."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Напомнить об оплате",
+          "Send payment reminders"
+        ],
+        "w": [
+          "Агент контроля оплат",
+          "Payment control agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент контроля оплат напоминает бухгалтерии заказчика о сроке оплаты и в первый же день просрочки пишет в Telegram.",
+          "The payment control agent reminds the client’s accounting team of the due date and reports in Telegram on the very first day of delay."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о претензии",
+          "Decide on a claim"
+        ],
+        "w": [
+          "Финансовый директор",
+          "Finance director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          1,
+          4
+        ],
+        "t": [
+          "О претензии и паузе работ решает финансовый директор — неоплаченные сданные этапы снизились до 5 млн ₽.",
+          "The finance director decides on a claim and pausing the work — unpaid delivered milestones have dropped to ₽5M."
+        ]
+      }
+    ],
+    "end": [
+      "Акты и напоминания — агентам. Спорное — менеджеру и финдиректору.",
+      "Paperwork and reminders — to the agents. Disputes — to the PM and the CFO."
+    ]
+  },
+  "sm01-10": {
+    "ru": "eda5e64eef",
+    "unit": "day",
+    "title": [
+      "Как поднять загрузку разработчиков / с 68% до 78%",
+      "How to raise developer utilization / from 68% to 78%"
+    ],
+    "kc": [
+      "оплачиваемые часы",
+      "billable hours"
+    ],
+    "stages": [
+      [
+        "Сбор данных",
+        "Data collection"
+      ],
+      [
+        "Загрузка",
+        "Utilization"
+      ],
+      [
+        "Перестановки",
+        "Reassignments"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Прислать план проекта",
+          "Send the project plan"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          48
+        ],
+        "t": [
+          "Раз в неделю каждый из 12 менеджеров проектов обновлял свой план и отправлял его руководителю производства.",
+          "Once a week each of the 12 project managers updated their plan and sent it to the head of production."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Свести планы в таблицу",
+          "Merge plans into a sheet"
+        ],
+        "w": [
+          "Руководитель производства",
+          "Head of production"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          1,
+          24
+        ],
+        "t": [
+          "Руководитель производства сводил планы в одну таблицу Excel на 90 человек — около шести часов в неделю.",
+          "The head of production merged the plans into one Excel sheet for 90 people — about six hours a week."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Сверить отпуска",
+          "Check vacations"
+        ],
+        "w": [
+          "Руководитель производства",
+          "Head of production"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          0.5,
+          8
+        ],
+        "t": [
+          "Отпуска сверял с таблицей по Битрикс24 вручную.",
+          "He checked the sheet against vacations in Bitrix24 by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти, кто без задач",
+          "Find who has no work"
+        ],
+        "w": [
+          "Руководитель производства",
+          "Head of production"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          3,
+          16
+        ],
+        "t": [
+          "К среде таблица устаревала: одни разработчики сидели без оплачиваемых задач, другие перерабатывали.",
+          "By Wednesday the sheet was out of date: some developers had no billable tasks while others worked overtime."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заметить перерасход",
+          "Spot overruns"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          20,
+          24
+        ],
+        "t": [
+          "Превышение оценок становилось видно только на закрытии месяца, когда часы уже потрачены.",
+          "Estimate overruns became visible only at month-end close, when the hours were already spent."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перевести людей",
+          "Move people"
+        ],
+        "w": [
+          "Руководитель производства",
+          "Head of production"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          2,
+          16
+        ],
+        "t": [
+          "Перестановки решали с опозданием, когда простой уже случился. Оплачиваемыми были 68% часов разработчиков.",
+          "Reassignments were decided late, after the idle time had already happened. 68% of developer hours were billable."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1,
+          2
+        ],
+        "s": 0,
+        "n": [
+          "Свести задачи и отпуска",
+          "Merge tasks and leave"
+        ],
+        "w": [
+          "Агент загрузки команды",
+          "Team utilization agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент загрузки каждый день сводит задачи и оценки из Jira, отпуска из Битрикс24 и планы проектов — таблицу больше никто не собирает.",
+          "Every day the team utilization agent merges tasks and estimates from Jira, vacations from Bitrix24 and project plans — nobody builds the sheet anymore."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Показать свободных",
+          "Show who’s freeing up"
+        ],
+        "w": [
+          "Агент загрузки команды",
+          "Team utilization agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Он показывает, кто освобождается в ближайшие 2 недели и где перегруз.",
+          "It shows who is freeing up over the next 2 weeks and where people are overloaded."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Сообщить о превышении",
+          "Flag estimate overruns"
+        ],
+        "w": [
+          "Агент сигналов о превышении оценок",
+          "Estimate overrun alert agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          1
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент сигналов пишет в Telegram, как только задача вышла за оценку, — в тот же день, а не в конце месяца.",
+          "At the same time the alert agent posts in Telegram as soon as a task exceeds its estimate — the same day, not at month-end."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить перестановки",
+          "Suggest reassignments"
+        ],
+        "w": [
+          "Агент перестановок",
+          "Reassignment agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент перестановок предлагает, кого и куда перевести, с учётом стека разработчиков.",
+          "The reassignment agent suggests who should move where, taking the developers’ stack into account."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить перестановки",
+          "Decide reassignments"
+        ],
+        "w": [
+          "Руководитель производства",
+          "Head of production"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          12
+        ],
+        "t": [
+          "Руководитель производства решает перестановки и найм заранее — оплачиваемыми стали 78% часов разработчиков.",
+          "The head of production decides reassignments and hiring in advance — 78% of developer hours are now billable."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Меняется команда проекта?",
+          "Project team changes?"
+        ],
+        "n": [
+          "Согласовать с заказчиком",
+          "Agree with the client"
+        ],
+        "w": [
+          "Менеджер проекта",
+          "Project manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Если на проекте меняется состав команды, менеджер проекта договаривается с заказчиком о сроках и людях.",
+          "If the project team changes, the project manager agrees dates and people with the client."
+        ]
+      }
+    ],
+    "end": [
+      "Загрузка и сигналы — агентам. Перестановки и найм — руководителю.",
+      "Utilization and alerts — to the agents. Reassignments and hiring — to the head."
+    ]
+  }
+}

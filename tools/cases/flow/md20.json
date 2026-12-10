@@ -1,0 +1,2992 @@
+{
+  "md20-01": {
+    "ru": "2845aa5181",
+    "unit": "day",
+    "title": [
+      "Как в 2 раза сократить потери зерна / при хранении в силосах",
+      "How to cut grain storage losses / in silos by 2x"
+    ],
+    "kc": [
+      "потери зерна",
+      "grain losses"
+    ],
+    "stages": [
+      [
+        "Замеры",
+        "Readings"
+      ],
+      [
+        "Тревога",
+        "Alert"
+      ],
+      [
+        "Меры",
+        "Action"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Посмотреть температуры",
+          "Check the temperatures"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.5,
+          45
+        ],
+        "t": [
+          "Раз в смену лаборант смотрел таблицу температур на компьютере термометрии — 48 силосов, около 1400 точек замера.",
+          "Once a shift the lab technician looked at the temperature table on the thermometry computer — 48 silos, about 1,400 measuring points."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Переписать в журнал",
+          "Copy into the log"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Температуры переписывали в журнал, и рост на 1–2 градуса за сутки в середине силоса легко было пропустить.",
+          "Temperatures were copied into a logbook, and a rise of 1–2 degrees a day in the middle of a silo was easy to miss."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заметить по запаху",
+          "Notice by the smell"
+        ],
+        "w": [
+          "Начальник смены",
+          "Shift supervisor"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          20
+        ],
+        "t": [
+          "Самосогревание замечали на обходе — по запаху и потемнению зерна, когда партия уже теряла класс.",
+          "Self-heating was noticed on rounds — by the smell and darkening of the grain, when the batch was already losing its class."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить пробу зерна",
+          "Test a grain sample"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          1,
+          16
+        ],
+        "t": [
+          "Лаборатория отбирала пробы из подозрительного силоса и проверяла качество — уже по факту порчи.",
+          "The lab took samples from the suspect silo and checked the quality — after the damage was done."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять меры по силосу",
+          "Act on the silo"
+        ],
+        "w": [
+          "Начальник элеватора",
+          "Elevator manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          2,
+          16
+        ],
+        "t": [
+          "Начальник элеватора решал, вентилировать или перемещать партию, часто слишком поздно. Потери при хранении — 0,8%.",
+          "The elevator manager decided whether to ventilate or move the batch, often too late. Storage losses were 0.8%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать показания",
+          "Pull the readings"
+        ],
+        "w": [
+          "Агент термометрии силосов",
+          "Silo thermometry agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.04,
+          0
+        ],
+        "t": [
+          "Агент термометрии силосов каждый час забирает показания термоподвесок из системы термометрии и отсеивает сбои датчиков.",
+          "Every hour the silo thermometry agent pulls the cable readings from the thermometry system and filters out sensor faults."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Вести журнал хранения",
+          "Keep the storage log"
+        ],
+        "w": [
+          "Агент журнала хранения",
+          "Storage log agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.04,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Агент журнала хранения сам ведёт журнал температур по каждому силосу в 1С:Элеватор — переписывать больше нечего.",
+          "The storage log agent keeps the temperature log for every silo in 1C:Elevator itself — nothing needs copying anymore."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Найти рост температуры",
+          "Spot a temperature rise"
+        ],
+        "w": [
+          "Агент тревог по самосогреванию",
+          "Self-heating alert agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.04,
+          1
+        ],
+        "t": [
+          "Агент тревог по самосогреванию сравнивает показания с нормой для культуры и влажности и ищет рост по точкам — даже на 1–2 градуса за сутки.",
+          "The self-heating alert agent compares readings with the norm for the crop and moisture and looks for rises point by point — even 1–2 degrees a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать, что делать",
+          "Say what to do"
+        ],
+        "w": [
+          "Агент тревог по самосогреванию",
+          "Self-heating alert agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.04,
+          0
+        ],
+        "t": [
+          "При угрозе тот же агент пишет в Telegram начальнику элеватора и лаборатории, что делать: вентилировать или перемещать партию.",
+          "When there is a threat the same agent writes in Telegram to the elevator manager and the lab with what to do: ventilate or move the batch."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Проверить пробу зерна",
+          "Test a grain sample"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.5,
+          12
+        ],
+        "t": [
+          "Лаборатория проверяет пробу из силоса по тревоге агента — пока зерно ещё не потеряло класс.",
+          "The lab tests a sample from the silo on the agent’s alert — while the grain still holds its class."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о партии",
+          "Decide on the batch"
+        ],
+        "w": [
+          "Начальник элеватора",
+          "Elevator manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          12
+        ],
+        "t": [
+          "Начальник элеватора решает о вентилировании, перемещении или срочной продаже партии. Потери при хранении — 0,4%.",
+          "The elevator manager decides on ventilating, moving or urgently selling the batch. Storage losses are down to 0.4%."
+        ]
+      }
+    ],
+    "end": [
+      "Контроль температуры — агентам. Решения — начальнику элеватора.",
+      "Temperature watch — to the agents. Decisions — to the elevator manager."
+    ]
+  },
+  "md20-02": {
+    "ru": "799a335073",
+    "unit": "day",
+    "title": [
+      "Как снизить расход дизеля / с 62 до 58 литров на гектар",
+      "How to cut diesel use / from 62 to 58 liters per hectare"
+    ],
+    "kc": [
+      "дизель на гектар",
+      "diesel per hectare"
+    ],
+    "stages": [
+      [
+        "Смена",
+        "Shift"
+      ],
+      [
+        "Сверка",
+        "Check"
+      ],
+      [
+        "Списание ГСМ",
+        "Fuel write-off"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Заполнить учётный лист",
+          "Fill in the shift log"
+        ],
+        "w": [
+          "Механизатор",
+          "Machine operator"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          0.1,
+          420
+        ],
+        "t": [
+          "Механизаторы заполняли учётные листы от руки — около 2500 смен в месяц в сезон, минут по десять на лист.",
+          "Machine operators filled in shift logs by hand — about 2,500 shifts a month in season, ten minutes or so each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Перенести листы в 1С",
+          "Enter the logs in 1C"
+        ],
+        "w": [
+          "Учётчик",
+          "Records clerk"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          7,
+          420
+        ],
+        "t": [
+          "Учётчики четырёх отделений переносили листы в 1С через неделю — тоже по десять минут на каждый.",
+          "Records clerks in the four divisions entered the logs in 1C a week later — another ten minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Смотреть треки по жалобам",
+          "Check tracks after complaints"
+        ],
+        "w": [
+          "Главный инженер",
+          "Chief engineer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          10,
+          30
+        ],
+        "t": [
+          "Треки ГЛОНАСС и датчики топлива смотрели только после жалоб, и сливы с приписками гектаров находили, когда топливо уже списали.",
+          "GLONASS tracks and fuel sensors were checked only after complaints, so siphoning and padded hectares came to light after the fuel was written off."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить расход с нормой",
+          "Compare use with norms"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          30,
+          80
+        ],
+        "t": [
+          "Расход сверяли с нормой раз в месяц: экономист сводил списания по технике в таблицу.",
+          "Consumption was compared with the norm once a month: the economist compiled write-offs by machine in a spreadsheet."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Списать ГСМ",
+          "Write off the fuel"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          60
+        ],
+        "t": [
+          "ГСМ списывали в 1С по учётным листам как есть. За сезон выходило 62 литра на гектар.",
+          "Fuel was written off in 1C from the shift logs as they were. Over the season it came to 62 liters per hectare."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сообщить итоги смены",
+          "Report the shift"
+        ],
+        "w": [
+          "Механизатор",
+          "Machine operator"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.01,
+          105
+        ],
+        "t": [
+          "В конце смены механизатор голосом или формой в Telegram сообщает поле, операцию и заправки — пара минут вместо листа.",
+          "At the end of the shift the operator reports the field, operation and refuelling by voice or form in Telegram — a couple of minutes instead of a paper log."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Заполнить учётный лист",
+          "Fill in the shift log"
+        ],
+        "w": [
+          "Агент учётных листов",
+          "Shift log agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент учётных листов в тот же день заполняет учётный лист в 1С по сообщению механизатора.",
+          "The shift log agent fills in the log in 1C from the operator’s message the same day."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с ГЛОНАСС",
+          "Match with GLONASS"
+        ],
+        "w": [
+          "Агент сверки с телематикой",
+          "Telematics reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент сверки с телематикой сверяет смену с треком ГЛОНАСС и датчиками уровня топлива и считает выработку и расход на гектар.",
+          "The telematics reconciliation agent matches the shift with the GLONASS track and fuel level sensors and works out output and use per hectare."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Сравнить с нормой",
+          "Compare with the norm"
+        ],
+        "w": [
+          "Агент контроля норм ГСМ",
+          "Fuel norm control agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент контроля норм ГСМ сравнивает расход с нормой по операции и сразу шлёт главному инженеру отклонения и подозрения на слив.",
+          "The fuel norm control agent compares consumption with the norm for the operation and immediately sends deviations and suspected siphoning to the chief engineer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать отклонения",
+          "Investigate deviations"
+        ],
+        "w": [
+          "Главный инженер",
+          "Chief engineer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Главный инженер и управляющий отделением разбираются с отклонениями и сливами в тот же день, а не в конце сезона.",
+          "The chief engineer and the division manager deal with deviations and siphoning the same day, not at the end of the season."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Новая операция?",
+          "A new operation?"
+        ],
+        "n": [
+          "Утвердить норму расхода",
+          "Approve the fuel norm"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "human",
+        "r": 800,
+        "t": [
+          "Норму для новой операции агент не придумывает: её утверждает экономист.",
+          "The agent does not invent a norm for a new operation: the economist approves it."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Списать ГСМ в 1С",
+          "Write off fuel in 1C"
+        ],
+        "w": [
+          "Агент учётных листов",
+          "Shift log agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Списание ГСМ в 1С:Бухгалтерии сельхозпредприятия агент учётных листов готовит по сверенной смене. За сезон — 58 литров на гектар.",
+          "The shift log agent prepares the fuel write-off in 1C:Agricultural Accounting from the checked shift. Over the season it is 58 liters per hectare."
+        ]
+      }
+    ],
+    "end": [
+      "Учётные листы и сверка — агентам. Сливы — главному инженеру.",
+      "Shift logs and checks — to the agents. Siphoning — to the chief engineer."
+    ]
+  },
+  "md20-03": {
+    "ru": "2a6f76063b",
+    "unit": "day",
+    "title": [
+      "Как начинать обработку от болезней / через 2 дня, а не через 6",
+      "How to start disease treatment / in 2 days instead of 6"
+    ],
+    "kc": [
+      "срок до обработки",
+      "time to treatment"
+    ],
+    "stages": [
+      [
+        "Осмотр",
+        "Inspection"
+      ],
+      [
+        "Диагноз",
+        "Diagnosis"
+      ],
+      [
+        "Обработка",
+        "Treatment"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Объехать поля",
+          "Survey the fields"
+        ],
+        "w": [
+          "Агроном отделения",
+          "Division agronomist"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Агрономы отделений объезжали поля — около 900 осмотров за сезон на 220 полях, фото и заметки оставались в телефонах.",
+          "Division agronomists drove round the fields — about 900 inspections a season across 220 fields, with photos and notes left on their phones."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Созвониться вечером",
+          "Call in the evening"
+        ],
+        "w": [
+          "Агрономы и главный агроном",
+          "Agronomists, chief agronomist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          1,
+          150
+        ],
+        "t": [
+          "Вечером агрономы созванивались с главным агрономом и пересказывали увиденное — около часа на каждого каждый день.",
+          "In the evening the agronomists phoned the chief agronomist and described what they had seen — about an hour each, every day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оценить порог на глаз",
+          "Judge the threshold by eye"
+        ],
+        "w": [
+          "Главный агроном",
+          "Chief agronomist"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          45
+        ],
+        "t": [
+          "Порог вредоносности оценивали на глаз, рекомендации записывали от руки.",
+          "The damage threshold was judged by eye, and recommendations were written down by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать препарат",
+          "Choose a product"
+        ],
+        "w": [
+          "Главный агроном",
+          "Chief agronomist"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Препарат подбирали по памяти, а есть ли он на складе, уточняли звонком кладовщику.",
+          "The product was chosen from memory, and whether it was in stock was checked by calling the storekeeper."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выписать наряд",
+          "Issue the work order"
+        ],
+        "w": [
+          "Агроном отделения",
+          "Division agronomist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          3,
+          45
+        ],
+        "t": [
+          "Наряд на опрыскивание выписывали через несколько дней — от находки до обработки проходило 6 дней.",
+          "The spraying order was written up several days later — 6 days passed from finding an outbreak to treatment."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить результат",
+          "Check the result"
+        ],
+        "w": [
+          "Агроном отделения",
+          "Division agronomist"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          3,
+          45
+        ],
+        "t": [
+          "Результат обработки агроном смотрел при следующем объезде, если вспоминал про это поле.",
+          "The agronomist checked the result of treatment on the next round, if anyone remembered that field."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Объехать поля",
+          "Survey the fields"
+        ],
+        "w": [
+          "Агроном отделения",
+          "Division agronomist"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Поля по-прежнему объезжает агроном отделения: осмотр агент не заменяет.",
+          "The division agronomist still drives round the fields: the agent does not replace inspection."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Отправить фото и голос",
+          "Send a photo and voice"
+        ],
+        "w": [
+          "Агроном отделения",
+          "Division agronomist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.01,
+          15
+        ],
+        "t": [
+          "Прямо с поля агроном отправляет фото и голосовую заметку в Telegram с отметкой поля — вместо вечернего созвона.",
+          "Right from the field the agronomist sends a photo and voice note in Telegram tagged with the field — instead of the evening call."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Определить болезнь",
+          "Identify the disease"
+        ],
+        "w": [
+          "Агент распознавания болезней",
+          "Disease recognition agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент распознавания болезней определяет вероятную болезнь или вредителя и сравнивает с порогом вредоносности и прогнозом погоды.",
+          "The disease recognition agent identifies the likely disease or pest and compares it with the damage threshold and the weather forecast."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Предложить препарат",
+          "Suggest a product"
+        ],
+        "w": [
+          "Агент рекомендаций по СЗР",
+          "Crop protection recommendation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент рекомендаций по СЗР предлагает препарат и дозу из разрешённых и тех, что есть на складе по 1С:ERP АПК.",
+          "The crop protection recommendation agent suggests a product and rate from those approved and in stock in 1C:ERP Agro."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подтвердить диагноз",
+          "Confirm the diagnosis"
+        ],
+        "w": [
+          "Главный агроном",
+          "Chief agronomist"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Главный агроном подтверждает диагноз и решение об обработке, спорные случаи отправляет в лабораторию.",
+          "The chief agronomist confirms the diagnosis and the decision to treat, and sends disputed cases to the lab."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить наряд",
+          "Prepare the work order"
+        ],
+        "w": [
+          "Агент нарядов на обработку",
+          "Treatment order agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент нарядов на обработку сразу готовит наряд и обновляет карту очагов — обработка идёт через 2 дня, а не через 6.",
+          "The treatment order agent prepares the order at once and updates the outbreak map — treatment starts in 2 days, not 6."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Проверить результат",
+          "Check the result"
+        ],
+        "w": [
+          "Агроном отделения",
+          "Division agronomist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          3,
+          45
+        ],
+        "t": [
+          "Результат обработки проверяет агроном отделения — по карте очагов видно, какие поля обработаны и когда.",
+          "The division agronomist checks the result — the outbreak map shows which fields were treated and when."
+        ]
+      }
+    ],
+    "end": [
+      "Распознавание и наряды — агентам. Решения — главному агроному.",
+      "Recognition and orders — to the agents. Decisions — to the chief agronomist."
+    ]
+  },
+  "md20-04": {
+    "ru": "e1f8b86d81",
+    "unit": "hour",
+    "title": [
+      "Как сократить простой комбайна при поломке / с 10 до 4 часов",
+      "How to cut combine breakdown downtime / from 10 hours to 4"
+    ],
+    "kc": [
+      "простой комбайна",
+      "combine downtime"
+    ],
+    "stages": [
+      [
+        "Поломка",
+        "Breakdown"
+      ],
+      [
+        "Запчасть",
+        "Spare part"
+      ],
+      [
+        "Ремонт",
+        "Repair"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Позвонить бригадиру",
+          "Call the foreman"
+        ],
+        "w": [
+          "Механизатор",
+          "Machine operator"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.5,
+          25
+        ],
+        "t": [
+          "Механизатор звонил бригадиру и объяснял поломку на словах — около 100 поломок в месяц в разгар сезона.",
+          "The operator phoned the foreman and described the breakdown in words — about 100 breakdowns a month at the height of the season."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти механика",
+          "Find a mechanic"
+        ],
+        "w": [
+          "Бригадир",
+          "Foreman"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          75
+        ],
+        "t": [
+          "Бригадир искал свободного механика по телефону, и на это уходили часы, пока комбайн стоял.",
+          "The foreman looked for a free mechanic by phone, and it took hours while the combine stood idle."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Узнать про запчасть",
+          "Ask about the part"
+        ],
+        "w": [
+          "Бригадир",
+          "Foreman"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          50
+        ],
+        "t": [
+          "Есть ли запчасть на складе, узнавали звонками кладовщикам отделений.",
+          "Whether the part was in stock was checked by calling the division storekeepers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заказать у дилера",
+          "Order from the dealer"
+        ],
+        "w": [
+          "Снабженец",
+          "Buyer"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          40
+        ],
+        "t": [
+          "Если детали не было, её заказывали у дилера, и привозили её только на следующий день.",
+          "If the part was not there, it was ordered from the dealer and arrived only the next day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отремонтировать",
+          "Repair"
+        ],
+        "w": [
+          "Механик",
+          "Mechanic"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          3,
+          300
+        ],
+        "t": [
+          "Механик приезжал, разбирался на месте и ремонтировал — около трёх часов на поломку.",
+          "The mechanic arrived, worked out the fault on the spot and repaired it — about three hours per breakdown."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать в тетрадь",
+          "Write it in a notebook"
+        ],
+        "w": [
+          "Механик",
+          "Mechanic"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.2,
+          15
+        ],
+        "t": [
+          "Ремонт записывали в тетрадь, и одни и те же поломки повторялись каждый сезон. Комбайн стоял в среднем 10 часов.",
+          "Repairs were written in a notebook, and the same breakdowns recurred every season. A combine stood idle for 10 hours on average."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Прислать фото и код",
+          "Send a photo and code"
+        ],
+        "w": [
+          "Механизатор",
+          "Machine operator"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.1,
+          8
+        ],
+        "t": [
+          "Механизатор присылает в Telegram фото, код ошибки и место — без звонков по цепочке.",
+          "The operator sends a photo, error code and location in Telegram — no chain of phone calls."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Предложить причину",
+          "Suggest the cause"
+        ],
+        "w": [
+          "Агент истории ремонтов",
+          "Repair history agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент истории ремонтов по модели комбайна и прошлым ремонтам предлагает вероятную причину поломки.",
+          "The repair history agent suggests the likely cause from the combine model and past repairs."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Создать заявку мастерской",
+          "Create a workshop request"
+        ],
+        "w": [
+          "Агент заявок на ремонт",
+          "Repair request agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент заявок на ремонт создаёт заявку выездной мастерской в 1С:ERP АПК и строит маршрут по ГЛОНАСС-мониторингу.",
+          "The repair request agent creates a request for the mobile workshop in 1C:ERP Agro and plans the route using GLONASS tracking."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Найти запчасть",
+          "Find the part"
+        ],
+        "w": [
+          "Агент поиска запчастей",
+          "Spare parts search agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.3,
+          1
+        ],
+        "t": [
+          "Агент поиска запчастей проверяет деталь на складах отделений и в кабинете дилера и сразу её резервирует.",
+          "The spare parts search agent checks for the part in division warehouses and the dealer portal and reserves it at once."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Детали нет нигде?",
+          "No part anywhere?"
+        ],
+        "n": [
+          "Решить о закупке",
+          "Decide on a purchase"
+        ],
+        "w": [
+          "Главный инженер",
+          "Chief engineer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Если детали нет нигде рядом, главный инженер решает о срочной закупке или переброске техники из другого отделения.",
+          "If the part is nowhere nearby, the chief engineer decides on an urgent purchase or moving a machine from another division."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отремонтировать",
+          "Repair"
+        ],
+        "w": [
+          "Механик",
+          "Mechanic"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          3,
+          280
+        ],
+        "t": [
+          "Механик приезжает уже с запчастью и вероятной причиной, диагностирует и ремонтирует. Простой — около 4 часов.",
+          "The mechanic arrives with the part and the likely cause, diagnoses and repairs. Downtime is about 4 hours."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Записать ремонт",
+          "Record the repair"
+        ],
+        "w": [
+          "Агент истории ремонтов",
+          "Repair history agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Тот же агент записывает работы и предлагает, что заменить к следующему сезону, — чтобы поломки не повторялись.",
+          "The same agent records the work and suggests what to replace before next season, so breakdowns do not recur."
+        ]
+      }
+    ],
+    "end": [
+      "Заявки и запчасти — агентам. Ремонт — механику.",
+      "Requests and parts — to the agents. Repairs — to the mechanic."
+    ]
+  },
+  "md20-05": {
+    "ru": "e391b66241",
+    "unit": "hour",
+    "title": [
+      "Как в 2 раза реже переделывать / СДИЗ и накладные на зерно",
+      "How to redo grain SDIZ and waybills / 2x less often"
+    ],
+    "kc": [
+      "переделки документов",
+      "documents redone"
+    ],
+    "stages": [
+      [
+        "СДИЗ",
+        "SDIZ"
+      ],
+      [
+        "Накладная",
+        "Waybill"
+      ],
+      [
+        "Погашение",
+        "Redemption"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Создать СДИЗ по машине",
+          "Create an SDIZ per truck"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          200
+        ],
+        "t": [
+          "Логист вручную создавал СДИЗ во ФГИС «Зерно» по каждой машине — около 800 машин в месяц в сезон, минут по пятнадцать на документ.",
+          "The logistician created an SDIZ in FGIS Zerno by hand for every truck — about 800 trucks a month in season, some fifteen minutes per document."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переписать в накладную",
+          "Copy into the waybill"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.3,
+          135
+        ],
+        "t": [
+          "Номер партии и данные водителя переписывали в транспортную накладную и ошибались в весе и реквизитах.",
+          "The batch number and driver details were copied into the waybill, with mistakes in weights and details."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с весовой",
+          "Check against the scales"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          70
+        ],
+        "t": [
+          "Вес с весовой сверяли с документами уже на выезде, и машины стояли в очереди, пока логист исправлял цифры.",
+          "The weighbridge weight was checked against the documents only at the exit, and trucks queued while the logistician fixed the figures."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Аннулировать и переделать",
+          "Cancel and redo"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          32
+        ],
+        "loop": [
+          "ошибка — оформить заново",
+          "error — redo the papers"
+        ],
+        "t": [
+          "Неверный СДИЗ приходилось аннулировать и делать заново — так было с каждой двенадцатой машиной.",
+          "A wrong SDIZ had to be cancelled and redone — that happened with one truck in twelve."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Напомнить о погашении",
+          "Chase the redemption"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          24,
+          40
+        ],
+        "t": [
+          "Погасил ли покупатель СДИЗ, логист проверял во ФГИС от случая к случаю и звонил покупателям.",
+          "Whether the buyer had redeemed the SDIZ the logistician checked in FGIS now and then, calling buyers."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить отгрузки",
+          "Reconcile shipments"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          24,
+          40
+        ],
+        "t": [
+          "Бухгалтер сверял отгрузки с покупателями в 1С:ERP АПК по накладным.",
+          "The accountant reconciled shipments with buyers in 1C:ERP Agro against the waybills."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Подготовить СДИЗ",
+          "Prepare the SDIZ"
+        ],
+        "w": [
+          "Агент СДИЗ во ФГИС «Зерно»",
+          "FGIS Zerno SDIZ agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент СДИЗ во ФГИС «Зерно» по заявке покупателя и данным весовой готовит СДИЗ с номером партии.",
+          "The FGIS Zerno SDIZ agent prepares the SDIZ with the batch number from the buyer’s order and weighbridge data."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Оформить ЭТрН",
+          "Issue the e-waybill"
+        ],
+        "w": [
+          "Агент транспортных накладных",
+          "Transport waybill agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент транспортных накладных оформляет электронную накладную в СБИС и сверяет вес, реквизиты и водителя.",
+          "The transport waybill agent issues the electronic waybill in SBIS and checks the weight, details and driver."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подписать документы",
+          "Sign the documents"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.1,
+          55
+        ],
+        "t": [
+          "Логист подписывает готовые документы — минуты на машину. Переделывать приходится 4% машин вместо 8%.",
+          "The logistician signs the finished documents — minutes per truck. Only 4% of trucks need redoing instead of 8%."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Пересорт или недовес?",
+          "Mis-sort or short weight?"
+        ],
+        "n": [
+          "Решить нестандартный случай",
+          "Handle the odd case"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Пересорт, недовес и смену покупателя агент не решает: такие машины логист разбирает сам.",
+          "The agent does not handle mis-sorting, short weight or a change of buyer: the logistician deals with those trucks personally."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Следить за погашением",
+          "Track the redemption"
+        ],
+        "w": [
+          "Агент контроля погашения СДИЗ",
+          "SDIZ redemption control agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент контроля погашения СДИЗ следит, чтобы получатель погасил СДИЗ, и сам ему напоминает.",
+          "The SDIZ redemption control agent makes sure the recipient redeems the SDIZ and reminds them itself."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Сверить отгрузки",
+          "Reconcile shipments"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          24,
+          30
+        ],
+        "t": [
+          "Бухгалтер сверяет отгрузки с покупателями в 1С:ERP АПК — документы по каждой машине уже сходятся с весовой.",
+          "The accountant reconciles shipments with buyers in 1C:ERP Agro — each truck’s documents already match the weighbridge."
+        ]
+      }
+    ],
+    "end": [
+      "СДИЗ и накладные — агентам. Подпись — логисту.",
+      "SDIZ and waybills — to the agents. Signing — to the logistician."
+    ]
+  },
+  "md20-06": {
+    "ru": "6195568520",
+    "unit": "day",
+    "title": [
+      "Как продавать пшеницу / на 600 ₽ за тонну дороже",
+      "How to sell wheat / for ₽600 more per tonne"
+    ],
+    "kc": [
+      "цена пшеницы",
+      "wheat price"
+    ],
+    "stages": [
+      [
+        "Цены",
+        "Prices"
+      ],
+      [
+        "Сравнение",
+        "Comparison"
+      ],
+      [
+        "Сделка",
+        "Deal"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать цены из рассылок",
+          "Gather prices"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          1,
+          40
+        ],
+        "t": [
+          "Коммерческий директор каждый день собирал цены портов и переработчиков из рассылок, чатов трейдеров и звонков — пару часов в день.",
+          "Every day the commercial director gathered port and processor prices from newsletters, trader chats and calls — a couple of hours a day."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти предложения в чатах",
+          "Find offers in chats"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Около 40 предложений покупателей в неделю приходили в WhatsApp и терялись в переписке.",
+          "About 40 buyer offers a week came in via WhatsApp and got lost in the chats."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать логистику в Excel",
+          "Work out freight in Excel"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          2,
+          40
+        ],
+        "t": [
+          "Логистику до порта считали в Excel, и сравнить предложения на одном базисе было трудно.",
+          "Freight to the port was calculated in Excel, and it was hard to compare offers on the same basis."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Продать, когда нужны деньги",
+          "Sell when cash is needed"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          5,
+          30
+        ],
+        "t": [
+          "Продавали, когда нужны были деньги на кредиты, а не когда цена лучше, — в среднем по 14 тыс. ₽ за тонну.",
+          "Grain was sold when money was needed for loans, not when the price was best — on average at ₽14k per tonne."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оформить договор",
+          "Draw up the contract"
+        ],
+        "w": [
+          "Менеджер по продажам",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          2,
+          20
+        ],
+        "t": [
+          "Договор с покупателем менеджер готовил вручную по шаблону — около часа на сделку.",
+          "The sales manager prepared the contract with the buyer by hand from a template — about an hour per deal."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать котировки",
+          "Collect the quotes"
+        ],
+        "w": [
+          "Агент котировок зерна",
+          "Grain quotes agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент котировок зерна каждый день собирает котировки портов, переработчиков и бирж.",
+          "The grain quotes agent collects port, processor and exchange quotes every day."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать предложения",
+          "Sort the offers"
+        ],
+        "w": [
+          "Агент предложений покупателей",
+          "Buyer offers agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.05,
+          1
+        ],
+        "par": 1,
+        "t": [
+          "Агент предложений покупателей разбирает предложения трейдеров из Telegram и WhatsApp — ни одно не теряется.",
+          "The buyer offers agent sorts trader offers from Telegram and WhatsApp — none get lost."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Пересчитать на базис",
+          "Convert to farm basis"
+        ],
+        "w": [
+          "Агент расчёта цены на базисе",
+          "Basis price calculation agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент расчёта цены на базисе пересчитывает каждое предложение на базис хозяйства с учётом перевозки и качества партии.",
+          "The basis price calculation agent converts every offer to the farm’s basis, allowing for freight and batch quality."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подготовить сводку",
+          "Prepare the summary"
+        ],
+        "w": [
+          "Агент расчёта цены на базисе",
+          "Basis price calculation agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Тот же агент готовит сводку: где лучше цена, сколько продать сейчас, что придержать.",
+          "The same agent prepares a summary: where the price is best, how much to sell now and what to hold back."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с кредитами",
+          "Check against loans"
+        ],
+        "w": [
+          "Финансовый директор",
+          "Finance director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          1,
+          8
+        ],
+        "t": [
+          "Финансовый директор сверяет план продаж с графиком платежей по кредитам, чтобы не продавать в спешке.",
+          "The finance director checks the sales plan against the loan payment schedule so as not to sell in a hurry."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить и договориться",
+          "Decide and negotiate"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          3,
+          30
+        ],
+        "t": [
+          "Когда и кому продавать, решает коммерческий директор и ведёт переговоры — уже со сводкой. Тонна уходит в среднем по 14,6 тыс. ₽.",
+          "The commercial director decides when and to whom to sell and negotiates, summary in hand. A tonne now sells for ₽14.6k on average."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить проект договора",
+          "Draft the contract"
+        ],
+        "w": [
+          "Агент предложений покупателей",
+          "Buyer offers agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Проект договора с выбранным покупателем готовит агент предложений покупателей.",
+          "The buyer offers agent drafts the contract with the chosen buyer."
+        ]
+      }
+    ],
+    "end": [
+      "Цены и сводки — агентам. Продажи — коммерческому директору.",
+      "Prices and summaries — to the agents. Sales — to the commercial director."
+    ]
+  },
+  "md20-07": {
+    "ru": "f1db071b10",
+    "unit": "hour",
+    "title": [
+      "Как разгружать машину с зерном / за 1 час вместо 3",
+      "How to unload a grain truck / in 1 hour instead of 3"
+    ],
+    "kc": [
+      "время на элеваторе",
+      "time at elevator"
+    ],
+    "stages": [
+      [
+        "Въезд",
+        "Entry"
+      ],
+      [
+        "Анализ и силос",
+        "Test and silo"
+      ],
+      [
+        "Приёмка",
+        "Acceptance"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Пропустить из очереди",
+          "Let in from the queue"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1.5,
+          300
+        ],
+        "t": [
+          "Машины приезжали без записи — до 250 в сутки в уборку, около 6000 в месяц, — и у ворот стояла очередь на часы.",
+          "Trucks arrived without booking — up to 250 a day at harvest, about 6,000 a month — and queued at the gate for hours."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Взвесить машину",
+          "Weigh the truck"
+        ],
+        "w": [
+          "Весовщик",
+          "Weighbridge operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          0.2,
+          300
+        ],
+        "t": [
+          "Весовщик взвешивал машину и записывал вес — минуты по три на каждую.",
+          "The weighbridge operator weighed each truck and wrote down the weight — about three minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сделать анализ пробы",
+          "Analyze the sample"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          0.5,
+          1000
+        ],
+        "t": [
+          "Лаборант отбирал пробу и делал анализ на влажность и сорность, результаты писал в журнал.",
+          "The lab technician took a sample, tested moisture and impurities and wrote the results in a logbook."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перенести анализы в 1С",
+          "Enter results in 1C"
+        ],
+        "w": [
+          "Весовщик",
+          "Weighbridge operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.3,
+          500
+        ],
+        "t": [
+          "Весовщик переносил вес и результаты анализа из журнала в 1С вручную — минут по пять на машину.",
+          "The weighbridge operator copied the weight and test results from the logbook into 1C by hand — five minutes per truck."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, куда везти",
+          "Decide where it goes"
+        ],
+        "w": [
+          "Начальник смены",
+          "Shift supervisor"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.3,
+          300
+        ],
+        "t": [
+          "Куда везти зерно — на сушку или в силос, — решали по телефону с начальником смены.",
+          "Whether the grain went to the dryer or a silo was decided by phone with the shift supervisor."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить хозяйствам",
+          "Answer the farms"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.2,
+          150
+        ],
+        "t": [
+          "Хозяйства звонили узнать, сколько принято и с какой влажностью. Машина проводила на элеваторе 3 часа.",
+          "Farms called to find out how much was accepted and at what moisture. A truck spent 3 hours at the elevator."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Записать на слот",
+          "Book a slot"
+        ],
+        "w": [
+          "Агент записи на слоты",
+          "Slot booking agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент записи на слоты записывает машины хозяйств на слоты в Telegram и предупреждает о задержках — очереди у ворот нет.",
+          "The slot booking agent books farms’ trucks into slots in Telegram and warns of delays — there is no queue at the gate."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Взвесить машину",
+          "Weigh the truck"
+        ],
+        "w": [
+          "Весовщик",
+          "Weighbridge operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.1,
+          200
+        ],
+        "t": [
+          "Весовщик взвешивает машину на въезде, и вес сразу попадает в 1С:Элеватор.",
+          "The weighbridge operator weighs the truck at the entrance, and the weight goes straight into 1C:Elevator."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сделать анализ пробы",
+          "Analyze the sample"
+        ],
+        "w": [
+          "Лаборант",
+          "Lab technician"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.3,
+          1000
+        ],
+        "t": [
+          "Пробу по-прежнему анализирует лаборатория, за анализы и спорные пробы отвечает её начальник.",
+          "The lab still analyzes the sample, and its head is responsible for tests and disputed samples."
+        ]
+      },
+      {
+        "from": [
+          3,
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Назначить сушку или силос",
+          "Assign dryer or silo"
+        ],
+        "w": [
+          "Агент размещения партий",
+          "Batch placement agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент размещения партий берёт вес и данные анализатора и по влажности и сорности назначает сушку или силос с той же культурой и классом.",
+          "The batch placement agent takes the weight and analyzer data and, by moisture and impurities, assigns the dryer or a silo with the same crop and class."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Нестандартная партия?",
+          "A non-standard batch?"
+        ],
+        "n": [
+          "Решить о размещении",
+          "Decide on placement"
+        ],
+        "w": [
+          "Начальник элеватора",
+          "Elevator manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Где разместить нестандартную партию и кого пропустить первым, решает начальник элеватора.",
+          "The elevator manager decides where to place a non-standard batch and who goes first."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Прислать итоги приёмки",
+          "Send acceptance results"
+        ],
+        "w": [
+          "Агент квитанций для хозяйств",
+          "Farm receipt agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент квитанций для хозяйств оформляет квитанцию в 1С:Элеватор и присылает хозяйству итоги приёмки. Машина уезжает через час.",
+          "The farm receipt agent issues the receipt in 1C:Elevator and sends the farm the acceptance results. The truck leaves within an hour."
+        ]
+      }
+    ],
+    "end": [
+      "Слоты и квитанции — агентам. Анализы — начальнику лаборатории.",
+      "Slots and receipts — to the agents. Analyses — to the lab head."
+    ]
+  },
+  "md20-08": {
+    "ru": "e253ad755e",
+    "unit": "day",
+    "title": [
+      "Как сократить сервис-период стада / со 150 до 120 дней",
+      "How to shorten the herd’s service period / from 150 to 120 days"
+    ],
+    "kc": [
+      "сервис-период",
+      "service period"
+    ],
+    "stages": [
+      [
+        "Сигналы",
+        "Signals"
+      ],
+      [
+        "Списки",
+        "Lists"
+      ],
+      [
+        "Обработки",
+        "Treatments"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Просмотреть отчёты СЕЛЭКС",
+          "Review SELEX reports"
+        ],
+        "w": [
+          "Зоотехник",
+          "Livestock specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          45
+        ],
+        "t": [
+          "Каждое утро зоотехник вручную просматривал отчёты программы управления стадом по 2400 дойным коровам.",
+          "Every morning the livestock specialist went through the herd management reports on 2,400 dairy cows by hand."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Собрать записи бригадиров",
+          "Collect foremen’s notes"
+        ],
+        "w": [
+          "Зоотехник",
+          "Livestock specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Туда же он сводил записи бригадиров об охоте и отёлах, и часть коров в охоте пропускали.",
+          "He added the foremen’s notes on heats and calvings, and some cows in heat were missed."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить списки",
+          "Compile the lists"
+        ],
+        "w": [
+          "Зоотехник",
+          "Livestock specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Списки на осеменение и проверку стельности зоотехник составлял на бумаге — около 200 осеменений в месяц.",
+          "The specialist drew up lists for insemination and pregnancy checks on paper — about 200 inseminations a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Раздать задания",
+          "Hand out tasks"
+        ],
+        "w": [
+          "Зоотехник",
+          "Livestock specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          15
+        ],
+        "loop": [
+          "не успели — в список снова",
+          "missed — back on the list"
+        ],
+        "t": [
+          "Задания техникам и ветврачу раздавали устно, и повторные осеменения и проверки стельности сдвигались.",
+          "Tasks were given to technicians and the vet by word of mouth, and repeat inseminations and pregnancy checks slipped."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Осеменить и осмотреть",
+          "Inseminate and examine"
+        ],
+        "w": [
+          "Техники и ветврач",
+          "Technicians and vet"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Техники осеменяли, ветврач осматривал коров после отёла и лечил — по спискам, где часть коров уже пропустили.",
+          "Technicians inseminated, the vet examined cows after calving and treated them — from lists that already missed some cows."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать обработки",
+          "Record treatments"
+        ],
+        "w": [
+          "Ветврач",
+          "Vet"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Обработки записывали в журнал и потом переносили в СЕЛЭКС. Сервис-период растягивался до 150 дней.",
+          "Treatments were written in a logbook and later entered in SELEX. The service period stretched to 150 days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Свести сигналы по стаду",
+          "Combine herd signals"
+        ],
+        "w": [
+          "Агент сигналов по стаду",
+          "Herd signals agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент сигналов по стаду каждое утро сводит данные датчиков активности, доильного зала и СЕЛЭКС: охота, отёлы, падение надоя.",
+          "Every morning the herd signals agent combines data from activity sensors, the milking parlor and SELEX: heats, calvings, milk drops."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Составить списки",
+          "Compile the lists"
+        ],
+        "w": [
+          "Агент списков на осеменение",
+          "Insemination list agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент списков на осеменение составляет списки: кого осеменять, кого проверить на стельность, кого осмотреть после отёла.",
+          "The insemination list agent draws up the lists: who to inseminate, who to check for pregnancy, who to examine after calving."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать быков",
+          "Choose the bulls"
+        ],
+        "w": [
+          "Зоотехник-селекционер",
+          "Breeding specialist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.2,
+          20
+        ],
+        "t": [
+          "Зоотехник-селекционер выбирает быков по спискам агента и решает о выбраковке коров.",
+          "The breeding specialist chooses bulls from the agent’s lists and decides on culling cows."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Разослать задания",
+          "Send out tasks"
+        ],
+        "w": [
+          "Агент списков на осеменение",
+          "Insemination list agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Тот же агент рассылает задания техникам и ветврачу в Telegram к началу смены.",
+          "The same agent sends tasks to technicians and the vet in Telegram by the start of the shift."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Осеменить и осмотреть",
+          "Inseminate and examine"
+        ],
+        "w": [
+          "Техники и ветврач",
+          "Technicians and vet"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Ветврач ставит диагнозы и назначает лечение, техники осеменяют — теперь никого не пропуская.",
+          "The vet makes diagnoses and prescribes treatment, technicians inseminate — now without missing anyone."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Отметить выполнение",
+          "Mark tasks done"
+        ],
+        "w": [
+          "Агент учёта ветобработок",
+          "Veterinary treatment record agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент учёта ветобработок отмечает выполнение и записывает обработки в СЕЛЭКС. Сервис-период — 120 дней.",
+          "The veterinary treatment record agent marks tasks done and records treatments in SELEX. The service period is 120 days."
+        ]
+      }
+    ],
+    "end": [
+      "Списки и учёт — агентам. Лечение — ветврачу.",
+      "Lists and records — to the agents. Treatment — to the vet."
+    ]
+  },
+  "md20-09": {
+    "ru": "0d1ad81a66",
+    "unit": "day",
+    "title": [
+      "Как снизить затраты на энергию / на килограмм овощей на 12%",
+      "How to cut energy cost / per kilogram of vegetables by 12%"
+    ],
+    "kc": [
+      "энергия на кг",
+      "energy per kg"
+    ],
+    "stages": [
+      [
+        "Прогноз",
+        "Forecast"
+      ],
+      [
+        "План климата",
+        "Climate plan"
+      ],
+      [
+        "Затраты",
+        "Costs"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Посмотреть сводку погоды",
+          "Check the weather"
+        ],
+        "w": [
+          "Агроном по климату",
+          "Climate agronomist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Каждое утро агроном по климату смотрел сводку погоды на день — 30 га теплиц, огурцы и томаты под досветкой.",
+          "Every morning the climate agronomist checked the day’s weather report — 30 ha of greenhouses, cucumbers and tomatoes under grow lights."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сменить уставки по опыту",
+          "Adjust setpoints by feel"
+        ],
+        "w": [
+          "Агроном по климату",
+          "Climate agronomist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          0.2,
+          60
+        ],
+        "t": [
+          "Уставки климат-компьютера Priva он менял по опыту, отделение за отделением, — пара часов в день.",
+          "He changed the Priva climate computer setpoints by experience, section by section — a couple of hours a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Задать график досветки",
+          "Set the lighting schedule"
+        ],
+        "w": [
+          "Агроном по климату",
+          "Climate agronomist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          7,
+          8
+        ],
+        "t": [
+          "Досветку включали по расписанию: часы дорогой электроэнергии и солнечные дни не учитывали.",
+          "Grow lights ran on a fixed schedule, ignoring hours of expensive power and sunny days."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить о газопоршневой",
+          "Decide on the gas plant"
+        ],
+        "w": [
+          "Главный энергетик",
+          "Chief power engineer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Главный энергетик решал, когда запускать свою газопоршневую станцию, тоже по опыту.",
+          "The chief power engineer decided when to run the farm’s own gas-piston plant, also by experience."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посчитать затраты за месяц",
+          "Count monthly costs"
+        ],
+        "w": [
+          "Энергетик",
+          "Power engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          30,
+          16
+        ],
+        "t": [
+          "Энергозатраты на килограмм считали по итогам месяца по АСКУЭ и 1С:ERP — исправлять было поздно. Выходило 50 ₽.",
+          "Energy cost per kilogram was worked out at month-end from the metering system and 1C:ERP — too late to fix anything. It came to ₽50."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать прогноз и цены",
+          "Collect forecast and prices"
+        ],
+        "w": [
+          "Агент прогноза погоды и цен энергии",
+          "Weather and energy price forecast agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент прогноза погоды и цен энергии каждый день берёт прогноз погоды и цены электроэнергии по часам.",
+          "Every day the weather and energy price forecast agent takes the weather forecast and hourly power prices."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить план климата",
+          "Propose the climate plan"
+        ],
+        "w": [
+          "Агент плана климата и досветки",
+          "Climate and lighting plan agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент плана климата и досветки предлагает план досветки, обогрева и зашторивания: убрать свет с пиковых часов, использовать солнечные.",
+          "The climate and lighting plan agent proposes a lighting, heating and screening plan: move light off peak hours and use the sunny ones."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить план",
+          "Approve the plan"
+        ],
+        "w": [
+          "Агроном по климату",
+          "Climate agronomist"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          0.1,
+          15
+        ],
+        "t": [
+          "Агроном по климату утверждает план и следит за растениями и урожаем — полчаса утром вместо двух часов на уставки.",
+          "The climate agronomist approves the plan and watches the plants and harvest — half an hour in the morning instead of two hours on setpoints."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выставить уставки",
+          "Set the setpoints"
+        ],
+        "w": [
+          "Агент плана климата и досветки",
+          "Climate and lighting plan agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "После утверждения тот же агент готовит уставки для климат-компьютера Priva по каждому отделению.",
+          "Once approved, the same agent prepares setpoints for the Priva climate computer for every section."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Решить о газопоршневой",
+          "Decide on the gas plant"
+        ],
+        "w": [
+          "Главный энергетик",
+          "Chief power engineer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          10
+        ],
+        "par": 1,
+        "t": [
+          "Главный энергетик по тому же плану решает, когда выгоднее запускать газопоршневую станцию.",
+          "Using the same plan, the chief power engineer decides when it pays to run the gas-piston plant."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Считать затраты каждый день",
+          "Track costs daily"
+        ],
+        "w": [
+          "Агент учёта энергозатрат",
+          "Energy cost tracking agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент учёта энергозатрат каждый день считает затраты на килограмм по АСКУЭ и 1С:ERP — теперь 44 ₽ вместо 50.",
+          "The energy cost tracking agent calculates cost per kilogram daily from the metering system and 1C:ERP — now ₽44 instead of ₽50."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и план — агентам. Утверждение — агроному.",
+      "Forecast and plan — to the agents. Approval — to the agronomist."
+    ]
+  },
+  "md20-10": {
+    "ru": "0672cdf2f2",
+    "unit": "hour",
+    "title": [
+      "Как собирать сводку о ходе полевых работ / за 40 минут вместо 3 часов",
+      "How to prepare the field work progress summary / in 40 minutes instead of 3 hours"
+    ],
+    "kc": [
+      "время на сводку",
+      "summary time"
+    ],
+    "stages": [
+      [
+        "Сбор данных",
+        "Data collection"
+      ],
+      [
+        "Сводка",
+        "Summary"
+      ],
+      [
+        "Отчёт",
+        "Report"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Обзвонить отделения",
+          "Phone the divisions"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1.5,
+          45
+        ],
+        "t": [
+          "Каждое утро экономист обзванивал управляющих пяти отделений: гектары сева или уборки, урожайность, простои.",
+          "Every morning the economist phoned the managers of five divisions: hectares sown or harvested, yields, downtime."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Продиктовать цифры",
+          "Dictate the figures"
+        ],
+        "w": [
+          "Управляющий отделением",
+          "Division manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.3,
+          38
+        ],
+        "t": [
+          "Управляющие отрывались от работы, чтобы продиктовать цифры, — минут по пятнадцать каждый.",
+          "The managers broke off from work to dictate their figures — about fifteen minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести в Excel",
+          "Compile in Excel"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Цифры экономист сводил в Excel, и урожайность по бункерному весу расходилась с весовой.",
+          "The economist compiled the figures in Excel, and hopper-weight yields did not match the weighbridge."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с весовой",
+          "Check against the scales"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          15
+        ],
+        "loop": [
+          "не сходится — перезвонить",
+          "doesn’t match — call back"
+        ],
+        "t": [
+          "Расхождения с весовой уточняли повторными звонками, и сводка была готова только к обеду.",
+          "Mismatches with the weighbridge were cleared up with more calls, and the summary was ready only by lunchtime."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заполнить отчёт минсельхозу",
+          "Fill in the ministry report"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          15
+        ],
+        "t": [
+          "Оперативный отчёт для минсельхоза региона заполняли отдельно — ещё полчаса каждый день.",
+          "The daily report for the regional Ministry of Agriculture was filled in separately — another half hour a day."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать работы за сутки",
+          "Collect the day’s work"
+        ],
+        "w": [
+          "Агент сбора данных отделений",
+          "Division data collection agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сбора данных отделений к 7 утра собирает выполненные работы из учётных листов в 1С:ERP АПК, треков ГЛОНАСС и данных весовой.",
+          "By 7 a.m. the division data collection agent gathers completed work from shift logs in 1C:ERP Agro, GLONASS tracks and weighbridge data."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Сравнить с планом",
+          "Compare with the plan"
+        ],
+        "w": [
+          "Агент сравнения с планом",
+          "Plan comparison agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сравнения с планом сравнивает выполненное с планом и прогнозом погоды и присылает директору в Telegram сводку: где отстаём, где стоит техника.",
+          "The plan comparison agent compares the work done with the plan and the weather forecast and sends the director a summary in Telegram: where we lag, where machines stand idle."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить сводку",
+          "Check the summary"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.4,
+          12
+        ],
+        "t": [
+          "Экономист проверяет сводку агента — минут двадцать пять вместо обзвона до обеда.",
+          "The economist checks the agent’s summary — about twenty-five minutes instead of phoning round until lunch."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Отстаём от плана?",
+          "Behind the plan?"
+        ],
+        "n": [
+          "Перебросить технику",
+          "Move the machines"
+        ],
+        "w": [
+          "Директор и главный агроном",
+          "Director, chief agronomist"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Если работы отстают, директор и главный агроном решают, куда перебросить комбайны и людей.",
+          "If work is lagging, the director and the chief agronomist decide where to move combines and people."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить отчёт",
+          "Prepare the report"
+        ],
+        "w": [
+          "Агент отчёта для минсельхоза",
+          "Ministry of Agriculture report agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент отчёта для минсельхоза отдельно готовит оперативный отчёт по форме минсельхоза региона.",
+          "The Ministry of Agriculture report agent separately prepares the daily report in the regional ministry’s format."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить и отправить",
+          "Check and send"
+        ],
+        "w": [
+          "Экономист",
+          "Economist"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.25,
+          8
+        ],
+        "t": [
+          "Экономист проверяет отчёт и отправляет его — вместе со сводкой 40 минут в день вместо 3 часов.",
+          "The economist checks and sends the report — 40 minutes a day together with the summary instead of 3 hours."
+        ]
+      }
+    ],
+    "end": [
+      "Сбор и сводка — агентам. Переброска техники — директору.",
+      "Data and summary — to the agents. Moving machines — to the director."
+    ]
+  }
+}
