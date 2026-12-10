@@ -86,6 +86,25 @@ def test_pilot_cases_have_flows():
             assert s["t"][0] and s["t"][1] and not CYR.search(s["t"][1] + s["n"][1]), (cid, s["n"])
 
 
+def test_title_words_fit_the_phone():
+    """FR-SITE292: заголовок страницы кейса не вылезает за экран телефона: слово через дефис не рвётся, только пока влезает в
+    строку (21 знак при кегле «ширина / 13»), длиннее — переносится по дефису; неразрывного куска длиннее строки нет ни у одного
+    кейса."""
+    import build_case_pages as BP
+    assert 'class="nw"' not in BP.accent("How to raise inquiry-to-sales-office-visit conversion")
+    assert '<span class="nw">санаторно-курортной</span>' in BP.accent("путёвки санаторно-курортной")
+    idx = _index()
+    for lang in ("ru", "en"):
+        for cid, c in idx[lang].items():
+            h = BP.accent(c[2])
+            nw = r'<span class="nw">((?:<span class="pv">\w+</span>|[^<])*)</span>'
+            chunks = re.findall(nw, h)
+            words = re.sub(nw, " ", h)
+            words = re.sub(r"<[^>]+>", "", words).replace("-", " ").split()
+            for w in [re.sub(r"<[^>]+>", "", x) for x in chunks] + [html_lib.unescape(x) for x in words]:
+                assert len(w) <= BP.NW_MAX, (lang, cid, w)
+
+
 def test_all_cases_have_flows():
     """FR-SITE292: схема — у всех 1000 кейсов (по файлу на подсегмент), данные целы и пересчитаны на обоих языках; форма — как у
     принятого пилота: три этапа, 4–6 шагов «Было» и 4–7 «Стало», агенты и в «Было», и в «Стало», людям «Стало» — меньше часов, развилки —

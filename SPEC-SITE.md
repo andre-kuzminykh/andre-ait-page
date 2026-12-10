@@ -9022,9 +9022,11 @@ Story (владелец 10.12, после пилота FR-SITE288: «прове�
 - Длинное слово в названии шага («Проконсультировать», «contraindications») не вылезает из карточки ленты на самом узком телефоне
   (320 px): у этой карточки кегль названия меньше, пока слово не встанет (не мельче 10 px), у остальных — прежний; высота карточки
   считается уже по нему.
+- Слово через дефис в заголовке кейса не рвётся, только пока влезает в строку телефона (21 знак при кегле «ширина / 13»); длиннее
+  («inquiry-to-sales-office-visit») — переносится по дефису: иначе заголовок вылезал за экран.
 - Все 2000 страниц проверены в Chromium на 390×844, 320×568 и 1440×900: бокового скролла и ошибок в консоли нет, кнопка титула — на
   первом экране, цифры титула и счётчики над схемой не шире своих колонок, названия шагов не шире карточек, вывод — в две строки.
 
 Тесты: `tests/test_cases.py` — `test_all_cases_have_flows`, `test_reel_engine_is_shared_and_patched` (ред.), `test_render_long_kpi_fits`
-(Chromium), `test_render_long_word_fits_card` (Chromium), `test_case_without_flow_keeps_old_page` (ред.: запасную страницу собирает сам тест); сборка — `python3 tools/build_case_flows.py
+(Chromium), `test_render_long_word_fits_card` (Chromium), `test_title_words_fit_the_phone`, `test_case_without_flow_keeps_old_page` (ред.: запасную страницу собирает сам тест); сборка — `python3 tools/build_case_flows.py
 --check`, `python3 tools/build_case_pages.py --check`.

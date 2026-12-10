@@ -564,7 +564,15 @@ def sentences(t):
 def accent(t):
     """Заголовок как на главной: «AI»/«ИИ» — фиолетовым; слово через дефис не рвётся по дефису на узком экране."""
     h = re.sub(r'(?<![\w-])(AI|ИИ)(?!\w)', r'<span class="pv">\1</span>', e(t))
-    return re.sub(r'((?:<span class="pv">\w+</span>|\w+)(?:-\w+)+)', r'<span class="nw">\1</span>', h)
+    # FR-SITE292: не рвётся, только пока влезает в строку: кегль заголовка на телефоне — ширина / 13, а знак JetBrains Mono — 0,6 кегля,
+    # в строку встаёт 21 знак. Длиннее («inquiry-to-sales-office-visit», 29) — переносится по дефису, иначе вылезал за экран
+    def nw(m):
+        w = m.group(1)
+        return w if len(re.sub(r'<[^>]+>', '', w)) > NW_MAX else '<span class="nw">%s</span>' % w
+    return re.sub(r'((?:<span class="pv">\w+</span>|\w+)(?:-\w+)+)', nw, h)
+
+
+NW_MAX = 21
 
 
 def punch_html(t):

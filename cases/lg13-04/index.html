@@ -33,39 +33,70 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
-<link rel="stylesheet" href="/cases/cases.css">
+<script>document.documentElement.className += " js top";</script>
+<link rel="stylesheet" href="/cases/scrolly/diagram.css">
+<link rel="stylesheet" href="/cases/scrolly/page.css">
+<link rel="preload" as="image" href="/assets/cases/img/lg13-04.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Andre AI Technologies","item":"https://andre.technology/"},{"@type":"ListItem","position":2,"name":"1,000 AI transformation cases","item":"https://andre.technology/cases/"},{"@type":"ListItem","position":3,"name":"How to dispatch a crew to a pipe burst in 20 minutes instead of 50"}]},{"@type":"Article","headline":"How to dispatch a crew to a pipe burst in 20 minutes instead of 50","description":"Dozens of calls came in for a single burst, and crews went to duplicates. Now the agent merges them into one incident, and the crew leaves in 20 minutes.","inLanguage":"en","url":"https://andre.technology/cases/lg13-04/","mainEntityOfPage":"https://andre.technology/cases/lg13-04/","image":"https://andre.technology/assets/cases/img/lg13-04.jpg","articleSection":"Energy and utilities","author":{"@type":"Person","name":"Andre Kuzminykh","url":"https://andre.technology/about/"},"publisher":{"@type":"Organization","name":"Andre AI Technologies","url":"https://andre.technology/","logo":{"@type":"ImageObject","url":"https://andre.technology/icon-512.png"}}}]}</script>
 </head>
 <body>
-<header class="hdr">
-  <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="42" height="42"></a>
-  <div class="hdr-r">
-    <form class="cform" id="cform" role="search" action="/cases/"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"></form>
-    <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button><div class="lang-m" id="lang-m" hidden><button type="button" class="on" aria-current="true">EN</button><a href="/cases/ru/lg13-04/" hreflang="ru" lang="ru">RU</a></div></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="44" height="44"></a>
+    <div class="hdr-r">
+      <div class="cs">
+      <form class="cform" id="cform" role="search" action="/cases/"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"></form>
+      <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Write</a></p>
+      <ul class="cres" id="cres" hidden></ul>
+      </div>
+      <div class="lang" id="lang">
+        <button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button>
+        <div class="lang-m" id="lang-m" hidden><a href="/cases/ru/lg13-04/" hreflang="ru" lang="ru">RU</a><button type="button" class="on" aria-current="true">EN</button></div>
+      </div>
+      <a class="btn cta" href="https://maturity.andre.technology/">AI Assessment<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+    </div>
   </div>
 </header>
-<main class="case">
-  <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Write</a></p>
-  <ul class="list" id="cres" hidden></ul>
-  <article id="case">
+<main class="sc">
+<div class="wrap">
+<section class="intro im" id="top" aria-labelledby="h1">
   <div class="cov" aria-hidden="true"><img src="/assets/cases/img/lg13-04.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div>
-  <h1>How to dispatch a crew to a pipe burst in 20 minutes instead of 50</h1>
-  <p class="co">Water utility of a million-plus city: 3.8k km of networks, 4 emergency services · ≈2,500 requests and 400 bursts a month</p>
-  <div class="kpi"><span class="kl">Time from first signal to crew dispatch</span><div class="vv"><s>50 min</s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em>20 min</em></div></div>
-  <h2>How AI agents do it</h2>
-  <p class="out">The agent takes calls, messages and pressure sensor signals, merges the reports into one incident using addresses and the network diagram, and identifies the section and the valves to shut off. It suggests the nearest crew by GPS to the dispatcher and prepares the work order and a notice to residents.</p>
-  <ul class="ag">
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Request intake agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Incident merging agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Emergency crew work order agent</span></li>
-  </ul>
-  <p class="sys">Systems: network GIS, SCADA, telephony, Telegram, GPS monitoring</p>
-  <h2>What stays with people</h2>
-  <p class="prob">The dispatcher confirms the incident and sends the crew; the foreman on site decides which valves to close and how to repair.</p>
-  <h2>How it was</h2>
-  <p class="qq">How do we work out from a hundred calls about water in the street where the burst is and send one crew, not three?</p>
-  <p class="prob">A dispatcher takes calls and logs requests, and dozens of reports from different addresses come in for a single burst. Crews go to duplicates, a main burst is located from callers&#x27; hints, and buildings are without water for hours.</p>
-  <p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p>
+  <div class="in-c">
+    <p class="kicker rise" style="--d:0">Case</p>
+    <h1 class="h1 rise" id="h1" style="--d:1"><span class="l">How to dispatch a crew to a pipe burst</span> <span class="l go">in 20 minutes instead of 50</span></h1>
+    <p class="lead rise" style="--d:2"><span class="s">Dozens of calls came in for a single burst, and crews went to duplicates.</span> <span class="s">Now the agent merges them into one incident, and the crew leaves in 20 minutes.</span></p>
+    <div class="kpis"><div class="kpi" style="--i:0"><s class="ko">50 min</s><b class="kn">20 min</b><span class="kc">time to dispatch</span></div><div class="kpi" style="--i:1"><s class="ko">3500 h</s><b class="kn">520 h</b><span class="kc">people hours a month</span></div><div class="kpi" style="--i:2"><s class="ko">₽2,275,000</s><b class="kn">₽286,000</b><span class="kc">labour a month</span></div><div class="kpi" style="--i:3"><s class="ko" aria-hidden="true"></s><b class="kn">3 of 4</b><span class="kc">done by AI agents</span></div></div>
+    <div class="actions rise" style="--d:7">
+      <a class="btn" href="https://maturity.andre.technology/">Start AI transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+      <a class="link more" href="#story">Read the case<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v14M6.2 13 12 18.8 17.8 13"/></svg></a>
+    </div>
+  </div>
+</section>
+  <article class="txt" id="story">
+<section class="step" data-a="start"><p class="co">Water utility of a million-plus city: 3.8k km of networks, 4 emergency services · ≈2,500 requests and 400 bursts a month</p><p class="q">How do we work out from a hundred calls about water in the street where the burst is and send one crew, not three?</p><p>A dispatcher takes calls and logs requests, and dozens of reports from different addresses come in for a single burst. Crews go to duplicates, a main burst is located from callers&#x27; hints, and buildings are without water for hours.</p></section>
+<section class="step" data-a="ops:0"><h2>How it was</h2><p>Dispatchers at four emergency services took calls and wrote requests into a log by hand — about 2,500 requests a month.</p></section>
+<section class="step" data-a="ops:1"><p>A single burst brought dozens of calls from different addresses. The dispatcher could only tell from memory that it was one incident.</p></section>
+<section class="step" data-a="ops:2"><p>A burst on a water main was located from callers’ hints: the foreman drove to an address, found nothing and drove on to the next.</p></section>
+<section class="step" data-a="ops:3"><p>The dispatcher picked a crew by radio without seeing who was closest. Crews chased duplicates — up to three trucks per burst.</p></section>
+<section class="step" data-a="ops:4"><p>On site the foreman decided which valves to close. Meanwhile homes went without water for hours.</p></section>
+<section class="step" data-a="overview"><p>In total — 3500 h of people’s work and ₽2,275,000 of labour a month. Time from first signal to crew dispatch: 50 min.</p></section>
+<section class="step" data-a="switch"><h2>How it works now</h2><p>The agent takes calls, messages and pressure sensor signals, merges the reports into one incident using addresses and the network diagram, and identifies the section and the valves to shut off. It suggests the nearest crew by GPS to the dispatcher and prepares the work order and a notice to residents.</p><ul class="ag"><li>Request intake agent</li><li>Incident merging agent</li><li>Emergency crew work order agent</li></ul><p class="sys">Systems: network GIS, SCADA, telephony, Telegram, GPS monitoring</p></section>
+<section class="step" data-a="tobe:0"><p>The request intake agent takes calls, Telegram messages and pressure sensor alarms from SCADA — all at once, with no queue on the line.</p></section>
+<section class="step" data-a="tobe:1"><p>The incident merging agent groups calls from different addresses into one incident using the network GIS and shows the section and valves to shut.</p></section>
+<section class="step" data-a="tobe:2"><p>The emergency crew work order agent suggests the nearest crew from GPS tracking and prepares the work order and the notice to residents.</p></section>
+<section class="step" data-a="tobe:3"><p>The dispatcher confirms the incident and sends one crew instead of three. From the first signal to dispatch takes 20 minutes instead of 50.</p></section>
+<section class="step" data-a="tobe:4"><p>On site the foreman decides which valves to close and how to repair — the section and valves are already in the work order.</p></section>
+<section class="step" data-a="human"><h2>What stays with people</h2><p>The dispatcher confirms the incident and sends the crew; the foreman on site decides which valves to close and how to repair.</p></section>
+<section class="step" data-a="totals"><h2>Result</h2><p>Time from first signal to crew dispatch: 50 min → 20 min. People need 520 h a month instead of 3500 h, labour costs ₽286,000 instead of ₽2,275,000. AI agents do 3 of 4 steps.</p><p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p></section>
+    <div class="tail"></div>
+  </article>
+  <aside class="pl" aria-label="Process diagram">
+    <div class="frame"><iframe id="reel" data-src="/cases/scrolly/reel.html" scrolling="no" title="Process diagram: before → after"></iframe></div>
+    <div class="panel"></div>
+  </aside>
+</div>
+<div class="rel">
   <section class="strip">
   <div class="strip-h"><h2>Similar cases</h2><span class="arr"><button type="button" data-d="-1" aria-label="Back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-d="1" aria-label="Next"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></span></div>
   <ul class="row" tabindex="0" aria-label="Similar cases">
@@ -95,9 +126,23 @@
     <li><a href="/cases/md01-08/"><img src="/assets/cases/thumb/md01-08.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to get samples to the analyzer 2 hours faster</span></a></li>
   </ul>
   </section>
-  <div class="act"><a class="btn" href="https://maturity.andre.technology/"><span>Start with the free assessment</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="link" href="/?lang=en&amp;ask=lg13-04#cases"><span>Discuss this process</span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></a></div>
-  </article>
+</div>
+<section class="offer" id="offer" aria-labelledby="of-h">
+  <h2 class="of-h of-r" id="of-h" style="--d:0;--n:29"><span class="ln">Merging calls — <em class="go">to the agents</em></span><span class="ln">Dispatch — <em class="pv">to the dispatcher</em></span></h2>
+  <div class="of-cw of-r" style="--d:1"><div class="of-card">
+    <p class="of-t">Build an <span class="nw"><span class="pv">AI</span>-First</span> company</p><p class="of-s">Start with an <span class="pv">AI</span> assessment and <span class="pv">AI</span> strategy for your business.</p>
+    <a class="btn" href="https://maturity.andre.technology/">Start AI transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+  </div></div>
+  <p class="by of-r" style="--d:2">2026 &copy; Andre AI Technologies</p>
+</section>
 </main>
+<button class="up" id="up" type="button" aria-label="Top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19.5v-14M6.2 11 12 5.2 17.8 11"/></svg><span>Top</span></button>
+<div class="progress" aria-hidden="true"><i></i><b></b></div>
+<script id="data" type="application/json">{"poster":49.976,"steps":[[49.976,49.976],[0.9,3.468],[3.468,6.036],[6.036,8.604],[8.604,11.172],[11.172,14.24],[14.24,18.479],[18.479,22.229],[22.229,23.48],[23.48,24.73],[24.73,25.98],[25.98,27.231],[27.231,30.981],[30.981,40.734],[40.734,49.976]],"lead":1,"s0":0.0}</script>
+<script id="model" type="application/json">{"A":[{"alt":null,"auto":true,"carry":0,"chips":[["⏳","6 min"],["🧑‍💻","1500 h"],["🪙","₽825,000"]],"days":0,"fuse":-1,"gone":false,"h":1500,"loop":null,"ns":false,"par":false,"ru":"Take a call about water","stage":0,"usd":825000,"w":"Dispatcher","x":"ai"},{"alt":null,"auto":true,"carry":1,"chips":[["⏳","18 min"],["🧑‍💻","600 h"],["🪙","₽330,000"]],"days":0,"fuse":-1,"gone":false,"h":600,"loop":null,"ns":false,"par":false,"ru":"Spot duplicates by address","stage":1,"usd":330000,"w":"Dispatcher","x":"ai"},{"alt":null,"auto":true,"carry":-1,"chips":[["⏳","1.5 h"],["🧑‍💻","1000 h"],["🪙","₽900,000"]],"days":0,"fuse":1,"gone":false,"h":1000,"loop":null,"ns":false,"par":false,"ru":"Locate the main burst","stage":1,"usd":900000,"w":"Foreman","x":"ai"},{"alt":null,"auto":true,"carry":2,"chips":[["⏳","18 min"],["🧑‍💻","400 h"],["🪙","₽220,000"]],"days":0,"fuse":-1,"gone":false,"h":400,"loop":null,"ns":false,"par":false,"ru":"Send a crew","stage":2,"usd":220000,"w":"Dispatcher","x":"ai"},{"alt":null,"auto":false,"carry":4,"chips":null,"days":0,"fuse":-1,"gone":false,"h":0,"loop":null,"ns":true,"par":false,"ru":"Shut off and repair","stage":2,"usd":0,"w":"Foreman","x":"human"}],"B":[{"alt":null,"auto":true,"chips":[["⚡","1 min"],["🔍","100 h"],["🪙","₽55,000"]],"dlt":{"days":-0.3333333333333333,"h":1400,"usd":770000},"from":[0],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Take calls and signals","stage":0,"w":"Request intake agent","x":"ai"},{"alt":null,"auto":true,"chips":[["⚡","3 min"],["🔍","50 h"],["🪙","₽27,500"]],"dlt":{"days":-0.3333333333333333,"h":1550,"usd":1202500},"from":[1,2],"hum":false,"isNew":false,"loop":null,"merged":true,"ns":false,"par":false,"ru":"Merge into one incident","stage":1,"w":"Incident merging agent","x":"ai"},{"alt":null,"auto":true,"chips":[["⚡","3 min"],["🔍","20 h"],["🪙","₽11,000"]],"dlt":{"days":-0.3333333333333333,"h":380,"usd":209000},"from":[3],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Pick a crew and order","stage":2,"w":"Emergency crew work order agent","x":"ai"},{"alt":null,"auto":false,"chips":[["⚡","6 min"],["🤝","350 h"],["🪙","₽192,500"]],"dlt":{"days":0,"h":-350,"usd":-192500},"from":[],"hum":true,"isNew":true,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Confirm and dispatch","stage":2,"w":"Dispatcher","x":"human"},{"alt":null,"auto":false,"chips":null,"dlt":{"days":0,"h":0,"usd":0},"from":[4],"hum":true,"isNew":false,"loop":null,"merged":false,"ns":true,"par":false,"ru":"Shut off and repair","stage":2,"w":"Foreman","x":"human"}],"SA":{"auto":4,"days":0,"h":3500,"n":4,"usd":2275000},"SB":{"auto":3,"days":1,"h":520,"n":4,"usd":286000},"added":"new step","caps":[["time to dispatch","time to dispatch"],["people hours a month","people hours a month"],["labour a month","labour a month"],["could go to AI","done by AI agents"]],"em":["⚡","🤝","🪙","🤖"],"goneD":{"days":0,"h":0,"usd":0},"kpi":["50 min","20 min"],"lang":"en","merged":"in 1","no":"no","of":" of ","par":"in parallel","rowsA":[[0],[1],[2],[3],[4]],"rowsB":[[0],[1],[2],[3],[4]],"stages":["Signals","Incident","Crew"],"unit":"hour","yes":"yes","mets":[{"caps":["time to dispatch","time to dispatch"],"now":"20 min","old":"50 min"},{"caps":["people hours a month","people hours a month"],"now":"520 h","old":"3500 h"},{"caps":["labour a month","labour a month"],"now":"₽286,000","old":"₽2,275,000"},{"caps":["could go to AI","done by AI agents"],"now":"3 of 4","old":""}],"states":[{"k":"hero","n":-1},{"k":"ops","n":0},{"k":"ops","n":1},{"k":"ops","n":2},{"k":"ops","n":3},{"k":"ops","n":4},{"k":"overview","n":-1},{"k":"switch","n":-1},{"k":"tobe","n":0},{"k":"tobe","n":1},{"k":"tobe","n":2},{"k":"tobe","n":3},{"k":"tobe","n":4},{"k":"human","n":-1},{"k":"totals","n":4}]}</script>
+<script id="case-js" type="application/json">"  var UNIT = \"hour\";\n  var LANG0 = \"en\";\n  var KPI = [\"50 min\", \"20 min\"];\n  var RATE = 400;\n  var OPS = [\n    {\"stage\": 0, \"ru\": \"Take a call about water\", \"en\": \"Take a call about water\", \"x\": \"ai\", \"r\": 550, \"w\": [\"Dispatcher\", \"Dispatcher\"], \"a\": [0.1, 1500]},\n    {\"stage\": 1, \"ru\": \"Spot duplicates by address\", \"en\": \"Spot duplicates by address\", \"x\": \"ai\", \"r\": 550, \"w\": [\"Dispatcher\", \"Dispatcher\"], \"a\": [0.3, 600]},\n    {\"stage\": 1, \"ru\": \"Locate the main burst\", \"en\": \"Locate the main burst\", \"x\": \"ai\", \"r\": 900, \"w\": [\"Foreman\", \"Foreman\"], \"a\": [1.5, 1000]},\n    {\"stage\": 2, \"ru\": \"Send a crew\", \"en\": \"Send a crew\", \"x\": \"ai\", \"r\": 550, \"w\": [\"Dispatcher\", \"Dispatcher\"], \"a\": [0.3, 400]},\n    {\"stage\": 2, \"ru\": \"Shut off and repair\", \"en\": \"Shut off and repair\", \"x\": \"human\", \"r\": 900, \"w\": [\"Foreman\", \"Foreman\"], \"a\": [0, 0], \"ns\": 1}\n  ];\n  var TOBE = [\n    {\"stage\": 0, \"ru\": \"Take calls and signals\", \"en\": \"Take calls and signals\", \"x\": \"ai\", \"r\": 550, \"w\": \"Request intake agent\", \"from\": [0], \"b\": [0.02, 100]},\n    {\"stage\": 1, \"ru\": \"Merge into one incident\", \"en\": \"Merge into one incident\", \"x\": \"ai\", \"r\": 550, \"w\": \"Incident merging agent\", \"from\": [1, 2], \"b\": [0.05, 50]},\n    {\"stage\": 2, \"ru\": \"Pick a crew and order\", \"en\": \"Pick a crew and order\", \"x\": \"ai\", \"r\": 550, \"w\": \"Emergency crew work order agent\", \"from\": [3], \"b\": [0.05, 20]},\n    {\"stage\": 2, \"ru\": \"Confirm and dispatch\", \"en\": \"Confirm and dispatch\", \"x\": \"human\", \"r\": 550, \"w\": \"Dispatcher\", \"b\": [0.1, 350]},\n    {\"stage\": 2, \"ru\": \"Shut off and repair\", \"en\": \"Shut off and repair\", \"x\": \"human\", \"r\": 900, \"w\": \"Foreman\", \"from\": [4], \"ns\": 1}\n  ];\n  var COPY = { ru: {\"kicker\": \"\", \"title\": \"How to dispatch a crew to a pipe burst in 20 minutes instead of 50\", \"stages\": [\"Signals\", \"Incident\", \"Crew\"], \"caps\": [[\"time to dispatch\", \"time to dispatch\"], [\"people hours a month\", \"people hours a month\"], [\"labour a month\", \"labour a month\"], [\"could go to AI\", \"done by AI agents\"]], \"outro1\": \"Merging calls — to the agents.\", \"outro2\": \"Dispatch — to the dispatcher.\"}, en: {\"kicker\": \"\", \"title\": \"How to dispatch a crew to a pipe burst in 20 minutes instead of 50\", \"stages\": [\"Signals\", \"Incident\", \"Crew\"], \"caps\": [[\"time to dispatch\", \"time to dispatch\"], [\"people hours a month\", \"people hours a month\"], [\"labour a month\", \"labour a month\"], [\"could go to AI\", \"done by AI agents\"]], \"outro1\": \"Merging calls — to the agents.\", \"outro2\": \"Dispatch — to the dispatcher.\"} };\n  var EM = {\"time\": [\"⏳\", \"⚡\"], \"hour\": [\"🧑‍💻\", \"🔍\", \"🤝\"], \"cash\": [\"🪙\", \"🪙\"]};\n  var VOICE = {\"intro\": \"How to dispatch a crew to a pipe burst in 20 minutes instead of 50\", \"asis\": \"Take a call about water. Spot duplicates by address. Locate the main burst. Send a crew. Shut off and repair.\", \"tobe\": \"Take calls and signals. Merge into one incident. Pick a crew and order. Confirm and dispatch. Shut off and repair.\", \"human\": \"The dispatcher confirms the incident and sends the crew; the foreman on site decides which valves to close and how to repair.\", \"totals\": \"Time from first signal to crew dispatch: 50 min → 20 min. People need 520 hours instead of 3500.\", \"outro\": \"Merging calls — to the agents. Dispatch — to the dispatcher.\"};\n"</script>
+<script src="/cases/scrolly/diagram.js"></script>
+<script src="/cases/scrolly/page.js"></script>
 <script src="/cases/cases.js" defer></script>
 <script>
   /* язык страницы запоминается для главной, биографии и курса — общий ключ ait_lang (как у юридических страниц, FR-SITE96) */
