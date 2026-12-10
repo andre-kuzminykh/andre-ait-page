@@ -96,8 +96,22 @@ a{color:inherit;text-decoration:none}
 
 /* ── титул кейса: первый экран, по центру колонки (как вступление теста ИИ-диагностики); справа — схема ── */
 .wrap{display:grid;grid-template-columns:minmax(0,var(--col)) var(--fw);grid-template-rows:auto auto;justify-content:center;column-gap:var(--gap);padding:0 var(--pad)}
-.intro{grid-column:1;grid-row:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding:calc(var(--hdt) + 1.2rem) 0 1.2rem;text-align:center}
+.intro{grid-column:1;grid-row:1;position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding:calc(var(--hdt) + 1.2rem) 0 1.2rem;text-align:center}
 /* титул — отдельный первый экран, содержимое ровно посередине между шапкой и низом экрана (владелец 09.12: «хорошо выровненная») */
+/* картинка сценария на титуле (FR-SITE289; владелец 10.12: «картинки будут на первом тайтле, а схема появляется, только когда
+   листать уже начинаешь»): ноутбук — во весь первый экран за обеими колонками, слева затемнена под заголовок (человек на ней
+   справа), снизу растворяется в фон; уходит вместе с титулом — в прозрачность с лёгким наездом (наезжает сама картинка внутри
+   рамки: увеличенная рамка вылезала за край окна — боковой скролл) */
+main.sc{position:relative;z-index:0}
+.cov{position:absolute;z-index:-1;top:0;left:0;right:0;height:100svh;overflow:hidden;pointer-events:none;background:var(--bg);opacity:calc(1 - var(--out))}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 30%;transform:scale(calc(1 + var(--out) * .04))}
+.cov::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(5,5,5,.9) 30%,rgba(5,5,5,.5) 48%,rgba(5,5,5,0) 66%),
+  linear-gradient(0deg,var(--bg) 0%,rgba(5,5,5,0) 26%),linear-gradient(180deg,rgba(5,5,5,.75) 0%,rgba(5,5,5,0) calc(var(--hdt) + 48px))}
+/* ноутбук: кадр рилса справа — не на титуле, а как только начали листать (на титуле там человек с картинки) */
+@media (min-width:860px),(min-width:560px) and (min-aspect-ratio:5/4){
+  .pl{transition:opacity .5s ease,transform .7s var(--ease)}
+  .js.top .pl{opacity:0;transform:translateY(18px);pointer-events:none}
+}
 /* уход титула при прокрутке — как смена экрана в тесте: вверх, в прозрачность и размытие */
 .in-c{display:flex;flex-direction:column;align-items:center;width:100%;opacity:calc(1 - var(--out));transform:translateY(calc(var(--out) * -28px));
   filter:blur(calc(var(--out) * 6px))}
@@ -117,14 +131,12 @@ a{color:inherit;text-decoration:none}
 .kpi:last-child .kn{color:var(--o2)}
 .kc{display:block;margin-top:.4rem;font-size:.625rem;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
 /* весь процесс издалека лентой (веб-схема) — только на телефоне; на ноутбуке его показывает кадр рилса справа */
-.intro .panel{display:none}
 /* кнопка по центру, «Читать кейс» — под ней (как «Начать тест» и ссылка под ним в тесте) */
 .actions{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin-top:1.9rem}
 /* появление титула: строки поднимаются по очереди, итоги докручивает скрипт */
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .js .rise{animation:rise .9s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms + 80ms)}
 .js .kpi{animation:rise .9s var(--ease) both;animation-delay:calc(330ms + var(--i,0) * 80ms)}
-.js .intro .panel{animation:rise .9s var(--ease) both;animation-delay:640ms}
 .js .kpi .ko::after{transform:scaleX(0)}
 .kpi.go .ko::after{transform:scaleX(1);transition:transform .55s var(--ease)}
 
@@ -249,9 +261,14 @@ a{color:inherit;text-decoration:none}
   .cres a{font-size:13px}
   .wrap{display:block;padding:0 16px}
   /* титул — отдельный первый экран (владелец 09.12: «титул — страница отдельная, хорошо выровненная, потом её листать начинаем
-     красиво»): ровно на экран, содержимое — по центру между шапкой и низом; пустот нет — схему (весь процесс общим планом) скрипт
-     растягивает на свободное место, остаток — поровну сверху и снизу. Статья — со второго экрана */
+     красиво»): ровно на экран, без пустот. С картинкой сценария (владелец 10.12) — она сверху, под шапкой, во всю ширину и на всё
+     место над текстом, снизу растворяется в фон; схемы на титуле нет — панель выезжает, как только начали листать */
   .intro{min-height:100svh;justify-content:center;padding:calc(var(--hdt) + 16px) 0 18px}
+  .intro.im{justify-content:flex-start;padding:0 0 18px}
+  .cov{position:relative;z-index:auto;top:auto;height:auto;flex:1 1 0;min-height:0;align-self:stretch;margin:0 -16px}
+  .cov img{object-position:72% 26%;transform:none}
+  .cov::after{background:linear-gradient(180deg,rgba(5,5,5,.8) 0%,rgba(5,5,5,0) calc(var(--hdt) + 36px)),linear-gradient(0deg,var(--bg) 0%,rgba(5,5,5,0) 42%)}
+  .im .in-c{position:relative;margin-top:-1.4rem}
   .kicker{margin-bottom:.7rem;font-size:11.5px}
   .h1{font-size:min(30px,calc((100vw - 32px) / 13))}
   .lead{margin-top:.8rem;max-width:30rem;font-size:14px;line-height:1.55}
@@ -260,9 +277,6 @@ a{color:inherit;text-decoration:none}
   .ko{height:18px;font-size:11.5px;line-height:18px}
   .kn{font-size:min(26px,6.7vw)}
   .kc{margin-top:.25rem;font-size:9.5px;letter-spacing:.1em}
-  .intro .panel{display:flex;flex:none;width:100%;max-width:30rem;height:auto;margin-top:12px}
-  .intro .panel .bar{display:none}
-  .intro .panel.hz .vp{height:clamp(124px,25svh,230px)}
   .actions{gap:.4rem;margin-top:1.1rem}
   .actions .btn{padding:.82rem 1.4rem}
   .txt{max-width:40rem;margin:0 auto}
@@ -312,18 +326,22 @@ a{color:inherit;text-decoration:none}
   .lead{margin-top:.55rem;font-size:13px;line-height:1.5}
   .kpis{margin-top:.9rem;gap:7px}
   .kpi{padding:.42rem .55rem .52rem}
-  .intro .panel{margin-top:8px}
-  .intro .panel.hz .vp{height:clamp(104px,17svh,140px)}
+  .intro.im{padding-bottom:12px}
   .actions{gap:.2rem;margin-top:.8rem}
 }
-/* самый маленький телефон (320 × 568): у длинных английских заголовков кнопка и «Читать кейс» — всё равно на первом экране */
+/* самый маленький телефон (320 × 568) и невысокий в браузере с панелями (SE: 375 × ~550): у длинных английских заголовков
+   кнопка и «Читать кейс» — всё равно на первом экране, а картинке сценария остаётся место под шапкой — без надписи «Кейс»
+   (кейс видно и так), хук и цифры плотнее */
 @media (max-width:559px) and (max-height:600px){
   .intro{padding-top:calc(var(--hdt) + 6px)}
   .kicker{margin-bottom:.3rem}
   .kpis{margin-top:.55rem}
-  .intro .panel{margin-top:6px}
-  .intro .panel.hz .vp{height:96px}
   .actions{margin-top:.5rem}
+  .im .kicker{display:none}
+  .im .lead{margin-top:.45rem;font-size:12.5px;line-height:1.45}
+  .im .kpi{padding:.32rem .5rem .4rem}
+  .im .kc{margin-top:.1rem}
+  .im .h1{font-size:min(24px,calc((100vw - 32px) / 13))}
 }
 /* невысокий ноутбук (1366 × 768, 1280 × 720): титул плотнее */
 @media (min-width:860px) and (max-height:820px),(min-width:560px) and (min-aspect-ratio:5/4) and (max-height:820px){
@@ -334,7 +352,7 @@ a{color:inherit;text-decoration:none}
   .actions{margin-top:1.1rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .js .rise,.js .kpi,.js .intro .panel{animation:none}
+  .js .rise,.js .kpi{animation:none}
   .link svg{animation:none}
   .in-c,.txt,.pl{opacity:1;transform:none;filter:none;translate:none}
   .js .step>*,.js .offer .of-r,.js .pl:not(.on) .frame,.frame{opacity:1;transform:none;filter:none;transition:none}

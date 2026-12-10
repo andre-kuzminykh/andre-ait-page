@@ -106,12 +106,15 @@ def test_scrolly_assets_match_sources():
     assert ".panel .fa{font-family:inherit" in css
     assert 't.replace("/*CASE-DATA*/", () => CJ)' in js and "createObjectURL" in js
     # владелец 09.12 (так же в шаблоне andre-ai-cases, 161b2a0): хук — описанием, итоги — по центру карточек, без пустого хвоста и
-    # растворения статьи перед финалом, финал — по содержимому, без пятен свечения. Схему на титуле телефона шаблон убрал, владелец
-    # вернул («схему всегда видать и с первого блока, как и было, только стрелки норм»): весь процесс общим планом, по месту на экране
-    assert "fitCover" in js and "cv.set(-1)" in js and ".intro .panel{display:none}" in css and "--fin" not in js + css
-    assert "if (!wide && cvp.offsetHeight) showAt = Math.max(1, Math.min(showAt, absTop(cvp) - hh));" in js
-    # титул — отдельный первый экран, по центру; между титулом и статьёй прокрутка не останавливается (владелец 09.12)
-    assert ".intro{min-height:100svh;justify-content:center;" in css and "function settle()" in js and "function trimCover()" in js
+    # растворения статьи перед финалом, финал — по содержимому, без пятен свечения
+    assert "--fin" not in js + css
+    # на титуле — картинка сценария (FR-SITE289), схемы на нём нет: она появляется, только когда начинаешь листать (владелец 10.12) —
+    # на телефоне панель выезжает с первых пикселей прокрутки, на ноутбуке кадр рилса проявляется, как только титул тронулся
+    assert "fitCover" not in js and "trimCover" not in js and "intro .panel" not in css
+    assert 'if (!wide && intro.classList.contains("im")) showAt = 4;' in js
+    assert 'root.classList.toggle("top", y < 4);' in js and ".js.top .pl{opacity:0;" in css
+    # титул — отдельный первый экран; между титулом и статьёй прокрутка не останавливается (владелец 09.12)
+    assert ".intro{min-height:100svh;justify-content:center;" in css and "function settle()" in js
     assert ".lead .s{display:inline}" in css and ".ko:empty{display:none}" in css and "justify-content:center;padding:.85rem" in css
     assert ".row a{flex:1 1 auto;display:flex;align-items:center;" in css, "название в карточке похожих — по середине по высоте (владелец 09.12)"
     assert "min-height:100svh;\n  padding:calc(var(--hdt) + 2.5rem)" not in css and ".offer::before" not in css and ".of-cw::before" not in css
@@ -141,8 +144,11 @@ def test_scrolly_case_pages():
             # шапка: поиск и язык — в шапке, до заголовка
             hdr = p[p.index('<header class="hdr"'):p.index("</header>")]
             assert 'id="cq"' in hdr and 'id="lang"' in hdr and 'class="btn cta"' in hdr, where
-            intro = p[p.index('<section class="intro"'):p.index('</section>', p.index('<section class="intro"'))]
-            assert '<div class="panel" aria-hidden="true"></div>' in intro, (where, "на титуле телефона — схема (владелец 09.12)")
+            intro = p[p.index('<section class="intro'):p.index('</section>', p.index('<section class="intro'))]
+            # на титуле — картинка сценария, схемы нет (владелец 10.12: «схема появляется, только когда листать уже начинаешь»)
+            assert intro.startswith('<section class="intro im"'), where
+            assert '<div class="cov" aria-hidden="true"><img src="/assets/cases/img/%s.jpg"' % cid in intro, where
+            assert 'class="panel"' not in intro, (where, "на титуле схемы нет")
             # заголовок — две строки из данных схемы
             h1 = re.search(r'<h1[^>]*><span class="l">(.*?)</span> <span class="l go">(.*?)</span></h1>', p)
             t1, _, t2 = f["title"][li].partition(" / ")
@@ -214,6 +220,47 @@ def test_case_without_flow_keeps_old_page():
     for lang in ("ru", "en"):
         p = _page(lang, cid)
         assert '<main class="sc">' not in p and "/cases/scrolly/" not in p and "/cases/cases.css" in p, (lang, cid)
+
+
+def _jpeg_size(path):
+    """Ширина и высота JPEG по маркеру SOF — без Pillow (тесты без зависимостей)."""
+    with open(path, "rb") as f:
+        b = f.read(64 * 1024)
+    assert b[:2] == b"\xff\xd8", path
+    i = 2
+    while i + 9 < len(b):
+        if b[i] != 0xFF:
+            i += 1
+            continue
+        m, n = b[i + 1], int.from_bytes(b[i + 2:i + 4], "big")
+        if m in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
+        i += 2 + n
+    raise AssertionError("нет SOF: " + path)
+
+
+def test_case_images():
+    """FR-SITE289: у каждого из 1000 сценариев — картинка 1600 × 900 (не тяжелее 220 КБ); она на титуле каждой страницы кейса,
+    в превью ссылки (og:image с размером, twitter:image, image в JSON-LD) и в окне кейса на главной."""
+    import build_case_images as BI
+    idx = _index()
+    problems, _, _ = BI.run(BI.SRC, check=True)
+    assert not problems, problems[:5]
+    for cid in sorted(idx["ru"]):
+        f = os.path.join(_ROOT, "assets", "cases", "img", cid + ".jpg")
+        assert os.path.getsize(f) <= 220 * 1024, (cid, os.path.getsize(f))
+        if cid in PILOT or cid.endswith("-01"):
+            assert _jpeg_size(f) == (1600, 900), (cid, _jpeg_size(f))
+        url = "https://andre.technology/assets/cases/img/%s.jpg" % cid
+        for lang in ("ru", "en"):
+            p, where = _page(lang, cid), (lang, cid)
+            assert '<meta property="og:image" content="%s">' % url in p and '<meta name="twitter:image" content="%s">' % url in p, where
+            assert '<meta property="og:image:width" content="1600">' in p and '"image":"%s"' % url in p, where
+            # на титуле: у страницы-скроллителлинга — фоном титула, у прежней — баннером над заголовком
+            cov = '<div class="cov" aria-hidden="true"><img src="/assets/cases/img/%s.jpg" alt="" width="1600" height="900"' % cid
+            assert p.count(cov) == 1 and p.index(cov) < p.index("<h1"), where
+    home = _read("index.html")
+    assert "ii.src = '/assets/cases/img/' + id + '.jpg';" in home and ".cx-img { margin:" in home, "картинка в окне кейса на главной"
 
 
 def test_web_diagram_formats_kpi():
@@ -368,7 +415,7 @@ def test_render_no_black_voids():
             ctx.close()
 
 
-# связи общего плана (лента строками: титул телефона, обзоры в панели) — ни один прямой отрезок не идёт по рамке этапа
+# связи общего плана (лента строками: обзоры в панели) — ни один прямой отрезок не идёт по рамке этапа
 _BORDER_JS = """() => {
   const bad = [];
   document.querySelectorAll('.panel .ph.w svg').forEach((svg) => {
@@ -396,32 +443,43 @@ _BORDER_JS = """() => {
 }"""
 
 
-def test_render_diagram_always_visible():
-    """FR-SITE288 (владелец 09.12: «схему всегда видать и с первого блока, как и было, только стрелки норм»): на телефоне схема — уже на
-    титуле (весь процесс общим планом) и видна всё время, пока листаешь к статье: панель под шапкой подхватывает её, пока схема титула
-    не ушла под шапку; где на титуле ей нет места (320 × 568), панель — до того, как первый блок дошёл до середины экрана. Связи общего
-    плана — снаружи рамок этапов: ни один отрезок не идёт по рамке (у всех кейсов пилота)."""
-    for lang, cid, size in (("ru", "m09-03", (512, 1057)), ("en", "m09-02", (390, 844)), ("ru", "m09-06", (375, 667)), ("en", "m09-08", (320, 568))):
+def test_render_cover_image_then_diagram():
+    """FR-SITE289, FR-SITE288 (владелец 10.12: «картинки будут на первом тайтле… а схема появляется только когда листать уже
+    начинаешь»): на титуле — картинка сценария, схемы нет. Телефон: картинка — верх титула во всю ширину, под ней надпись, заголовок,
+    цифры и кнопка (на первом экране до 320 × 568); панель со схемой выезжает с первых пикселей прокрутки и дальше видна всё время.
+    Ноутбук: картинка — фоном всего первого экрана, кадр рилса скрыт и проявляется, как только начали листать. Связи общего плана
+    в панели — снаружи рамок этапов: ни один отрезок не идёт по рамке (у всех кейсов пилота)."""
+    for lang, cid, size in (("ru", "m09-03", (512, 1057)), ("en", "m09-02", (390, 844)), ("ru", "m09-06", (375, 667)), ("en", "m09-08", (320, 568)),
+                            ("ru", "m09-01", (1440, 900)), ("en", "m09-05", (1024, 768))):
         ctx, pg = _open(lang, cid, size)
         where = (lang, cid, size)
         try:
             pg.evaluate("() => document.fonts.ready")
+            pg.wait_for_function("() => { const i = document.querySelector('.cov img'); return i && i.complete && i.naturalWidth; }", timeout=8000)
             pg.wait_for_timeout(1500)
             r = pg.evaluate("""async () => {
-              const hh = document.getElementById('hdr').offsetHeight, cv = document.querySelector('.intro .panel'), pl = document.querySelector('.pl');
-              const st = document.querySelector('.step'), top0 = st.getBoundingClientRect().top + scrollY, act = document.querySelector('.intro .actions');
-              const shown = !!cv.offsetHeight, cvH = cv.offsetHeight, actB = act.getBoundingClientRect().bottom, gaps = [];
-              for (let y = 0; y <= top0; y += 6) {
+              const q = (s) => document.querySelector(s).getBoundingClientRect(), cov = q('.cov'), pl = document.querySelector('.pl');
+              const st = document.querySelector('.step'), top0 = st.getBoundingClientRect().top + scrollY, gaps = [];
+              const r = { cov: [cov.top, cov.bottom, cov.left, cov.right], img: document.querySelector('.cov img').naturalWidth,
+                h1: q('h1').top, actB: q('.intro .actions').bottom, vw: innerWidth, vh: innerHeight, panel: !!document.querySelector('.intro .panel'),
+                pin0: pl.classList.contains('in'), plOp0: +getComputedStyle(pl).opacity,
+                wide: matchMedia('(min-width: 860px), (min-width: 560px) and (min-aspect-ratio: 5/4)').matches };
+              for (let y = 6; y <= top0; y += 6) {
                 scrollTo(0, y); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-                const b = cv.offsetHeight ? cv.getBoundingClientRect() : null;
-                if (!(b && b.bottom > hh + 20) && !pl.classList.contains('in')) gaps.push(Math.round(st.getBoundingClientRect().top / innerHeight * 100));
+                if (!r.wide && !pl.classList.contains('in')) gaps.push(y);
               }
-              return { shown, cvH, actB, vh: innerHeight, gaps };
+              await new Promise((r) => setTimeout(r, 700));
+              r.plOp1 = +getComputedStyle(pl).opacity; r.gaps = gaps.slice(0, 5);
+              return r;
             }""")
+            assert r["img"] == 1600 and not r["panel"], (where, "на титуле — картинка, схемы нет", r)
             assert r["actB"] <= r["vh"], (where, "кнопка и «Читать кейс» — на первом экране", r)
-            if size != (320, 568):
-                assert r["shown"] and r["cvH"] >= 56 and not r["gaps"], (where, "схема на титуле и без пропуска до панели", r)
-            assert not r["gaps"] or min(r["gaps"]) > 60, (where, "с первого блока схема уже видна", r)
+            assert abs(r["cov"][2]) <= 1 and abs(r["cov"][3] - r["vw"]) <= 1 and r["cov"][0] <= 0, (where, "картинка — во всю ширину от верха", r)
+            if r["wide"]:
+                assert abs(r["cov"][1] - r["vh"]) <= 1 and r["plOp0"] == 0 and r["plOp1"] == 1, (where, "ноутбук: картинка — весь экран, рилс — с прокруткой", r)
+            else:
+                assert r["cov"][1] >= 110 and r["cov"][1] - 40 <= r["h1"], (where, "телефон: картинка — верх титула, заголовок под ней", r)
+                assert not r["pin0"] and not r["gaps"], (where, "телефон: панели на титуле нет, с первых пикселей прокрутки — есть", r)
             _clean(pg, where)
         finally:
             ctx.close()
@@ -430,14 +488,15 @@ def test_render_diagram_always_visible():
         try:
             pg.evaluate("() => document.fonts.ready")
             r = pg.evaluate(_BORDER_JS)
-            assert r["n"] >= 4 and not r["bad"], (cid, "связь общего плана идёт по рамке этапа", r)
+            assert r["n"] >= 2 and not r["bad"], (cid, "связь общего плана идёт по рамке этапа", r)
         finally:
             ctx.close()
 
 
 def test_render_cover_is_own_screen():
     """FR-SITE288 (владелец 09.12: «титул — страница отдельная, хорошо выровненная, потом её листать начинаем красиво»): титул — ровно
-    первый экран, статьи на нём нет; содержимое — посередине между шапкой и низом (на телефоне схема берёт свободное место); прокрутка
+    первый экран, статьи на нём нет; на ноутбуке содержимое — посередине между шапкой и низом, на телефоне — под картинкой сценария,
+    кнопка и «Читать кейс» — у низа экрана (FR-SITE289); прокрутка
     не останавливается между титулом и статьёй — доезжает вниз к началу статьи (первый блок у верха: на телефоне сразу под панелью
     со схемой, на ноутбуке под шапкой, титул ушёл целиком) или вверх на титул; дальше по статье листается свободно."""
     for lang, cid, size in (("ru", "m09-03", (512, 1057)), ("en", "m09-02", (390, 844)), ("ru", "m09-08", (375, 667)), ("en", "m09-05", (320, 568)),
@@ -449,9 +508,13 @@ def test_render_cover_is_own_screen():
             pg.wait_for_timeout(1800)
             r = pg.evaluate("""() => { const hb = document.getElementById('hdr').getBoundingClientRect().bottom;
               return { top: document.querySelector('.kicker').getBoundingClientRect().top - hb, bottom: innerHeight - document.querySelector('.more').getBoundingClientRect().bottom,
-                intro: document.querySelector('.intro').offsetHeight, step: document.querySelector('.step').getBoundingClientRect().top, vh: innerHeight }; }""")
+                intro: document.querySelector('.intro').offsetHeight, step: document.querySelector('.step').getBoundingClientRect().top, vh: innerHeight,
+                wide: matchMedia('(min-width: 860px), (min-width: 560px) and (min-aspect-ratio: 5/4)').matches }; }""")
             assert abs(r["intro"] - r["vh"]) <= 1 and r["step"] >= r["vh"] - 1, (where, "титул — ровно первый экран, статья — со второго", r)
-            assert abs(r["top"] - r["bottom"]) <= 8, (where, "содержимое титула — посередине", r)
+            if r["wide"]:
+                assert abs(r["top"] - r["bottom"]) <= 8, (where, "содержимое титула — посередине", r)
+            else:
+                assert 8 <= r["bottom"] <= 30, (where, "телефон: кнопка и «Читать кейс» — у низа экрана, под картинкой", r)
             land = """() => { const st = document.querySelector('.step').getBoundingClientRect().top, pl = document.querySelector('.pl');
               return { y: scrollY, step: st, pl: pl.getBoundingClientRect().bottom, pin: pl.classList.contains('in'), hb: document.getElementById('hdr').getBoundingClientRect().bottom,
                 out: +getComputedStyle(document.querySelector('.intro')).getPropertyValue('--out'), wide: matchMedia('(min-width: 860px), (min-width: 560px) and (min-aspect-ratio: 5/4)').matches }; }"""
@@ -484,7 +547,7 @@ def test_render_scrolly_phone():
         try:
             # шрифт Font Awesome главной не перехватывает карточки схемы (класс .fa) — подложим его правило
             pg.add_style_tag(content=".fa{font-family:FontAwesome;font-weight:400;font-style:normal}")
-            # титул встал на место: шрифты пришли, схема титула подогнана, строки докатили анимацию подъёма (16 px снизу)
+            # титул встал на место: шрифты пришли, строки докатили анимацию подъёма (16 px снизу)
             pg.evaluate("() => document.fonts.ready")
             pg.wait_for_timeout(1800)
             bottom = pg.evaluate("() => document.querySelector('.intro .actions').getBoundingClientRect().bottom")

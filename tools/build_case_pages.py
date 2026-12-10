@@ -39,6 +39,7 @@ import build_case_flows as BF  # noqa: E402  схемы кейсов (FR-SITE288
 SITE = 'https://andre.technology'
 LOGO = 'https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png'
 OG = SITE + '/assets/og/andre-ai-technologies.png'
+IMG_DIR = os.path.join(ROOT, 'assets', 'cases', 'img')   # картинки сценариев (FR-SITE289) — tools/build_case_images.py
 DIAG = {'ru': 'https://maturity.andre.technology/?lang=ru', 'en': 'https://maturity.andre.technology/'}
 CASE_ID = re.compile(r'^(?:s|m|sm|md|lg)\d{2}-\d{2}$')
 SEGS = ['s', 'm', 'sm', 'md', 'lg']
@@ -138,7 +139,7 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:locale" content="{locale}">
 <meta property="og:title" content="{og_title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{og}">
+<meta property="og:image" content="{og}">{og_dim}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -279,6 +280,9 @@ main { max-width: 46rem; margin: 0 auto; padding: clamp(0.6rem, 3vw, 1.6rem) cla
 .cform input:focus { border-color: rgba(160,113,255,0.7); }
 .cnone { color: var(--tx2); }
 h1 { margin: 0 0 0.6rem; font-size: clamp(24px, 4.6vw, 34px); line-height: 1.2; font-weight: 800; color: #fff; text-wrap: balance; }
+/* FR-SITE289: картинка сценария — над заголовком, во всю колонку (человек справа, слева тёмное место) */
+.cov { margin: 0 0 1.3rem; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0b0b10; }
+.cov img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .co { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tx3); }
 .kpi { display: flex; flex-direction: column; gap: 0.3rem; margin: 1.2rem 0 0.2rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); }
 .kl { font-size: 13px; line-height: 1.45; color: var(--tx3); }
@@ -358,10 +362,25 @@ def similar(d, c, n=STRIP):
     return [x for _, _, x in ranked[:n]]
 
 
-def head(lang, title, desc, p_en, p_ru, og_type, ld_obj, og_title=None, css=CSS_LINK, hdr=True):
+def case_img(cid):
+    """Картинка сценария (FR-SITE289): путь на сайте или None, если её ещё нет."""
+    return '/assets/cases/img/%s.jpg' % cid if os.path.exists(os.path.join(IMG_DIR, cid + '.jpg')) else None
+
+
+def cover_img(cid, cls='cov'):
+    """Титул кейса: картинка сценария (человек справа, слева тёмное место под заголовок) — сразу, без ленивой загрузки."""
+    img = case_img(cid)
+    return ('<div class="%s" aria-hidden="true"><img src="%s" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div>'
+            % (cls, img)) if img else ''
+
+
+def head(lang, title, desc, p_en, p_ru, og_type, ld_obj, og_title=None, css=CSS_LINK, hdr=True, img=None):
+    # превью ссылки на кейс (мессенджеры, соцсети) — его картинка, 1600 × 900; у остальных страниц — общая картинка сайта
     out = HEAD.format(
         lang=lang, title=e(title), desc=e(desc), site=SITE, path=p_ru if lang == 'ru' else p_en, path_en=p_en, path_ru=p_ru,
-        og_type=og_type, locale='ru_RU' if lang == 'ru' else 'en_US', og_title=e(og_title or title), og=OG, ld=ld(ld_obj), css=css)
+        og_type=og_type, locale='ru_RU' if lang == 'ru' else 'en_US', og_title=e(og_title or title), og=SITE + img if img else OG,
+        og_dim='\n<meta property="og:image:width" content="1600">\n<meta property="og:image:height" content="900">\n'
+               '<meta name="twitter:image" content="%s">' % (SITE + img) if img else '', ld=ld(ld_obj), css=css)
     return out + (HDR.format(home=home(lang), logo=LOGO, path_en=p_en, path_ru=p_ru, en_on='on' if lang == 'en' else '',
                              ru_on='on' if lang == 'ru' else '') if hdr else '')
 
@@ -388,7 +407,7 @@ def case_graph(lang, d, c):
     return {'@context': 'https://schema.org', '@graph': [
         crumbs_ld([('Andre AI Technologies', '/'), (ui['hub_h1'], hub(lang)), (c[2], None)]),
         {'@type': 'Article', 'headline': c[2], 'description': c[15], 'inLanguage': lang, 'url': url, 'mainEntityOfPage': url,
-         'image': OG, 'articleSection': d['subs'][sub_of(cid)][0],
+         'image': SITE + case_img(cid) if case_img(cid) else OG, 'articleSection': d['subs'][sub_of(cid)][0],
          'author': {'@type': 'Person', 'name': 'Andre Kuzminykh', 'url': SITE + '/about/' + ('ru/' if lang == 'ru' else '')},
          'publisher': {'@type': 'Organization', 'name': 'Andre AI Technologies', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/icon-512.png'}}},
     ]}
@@ -416,6 +435,7 @@ def case_page(lang, d, c, sc=None):
         search(lang),
         '  <ul class="list" id="cres" hidden></ul>',
         '  <article id="case">',
+        '  ' + cover_img(cid),
         '  <h1>%s</h1>' % e(c[2]),
         '  <p class="co">%s · %s</p>' % (e(c[4]), e(c[5])),
         '  <div class="kpi"><span class="kl">%s</span><div class="vv"><s>%s</s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em>%s</em></div></div>'
@@ -437,12 +457,12 @@ def case_page(lang, d, c, sc=None):
         '  </article>',
         '</main>',
     ]
-    return (head(lang, ui['title'].format(t=c[2]), c[15], path('en', cid), path('ru', cid), 'article', graph, og_title=c[2])
-            + '\n'.join(body) + '\n' + TAIL.format(lang=lang))
+    return (head(lang, ui['title'].format(t=c[2]), c[15], path('en', cid), path('ru', cid), 'article', graph, og_title=c[2], img=case_img(cid))
+            + '\n'.join(x for x in body if x.strip()) + '\n' + TAIL.format(lang=lang))
 
 
 # ── страница-скроллителлинг (FR-SITE288): шаблон andre-ai-cases reels/scrolly/page.html v1; схема — cases/scrolly (tools/build_case_flows.py) ──
-SC_HEAD = """<script>document.documentElement.className += " js";</script>
+SC_HEAD = """<script>document.documentElement.className += " js top";</script>
 <link rel="stylesheet" href="/cases/scrolly/diagram.css">
 <link rel="stylesheet" href="/cases/scrolly/page.css">"""
 ARROW = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" '
@@ -584,15 +604,14 @@ def scrolly_page(lang, d, c, x):
         '</header>',
         '<main class="sc">',
         '<div class="wrap">',
-        '<section class="intro" id="top" aria-labelledby="h1">',
+        '<section class="intro%s" id="top" aria-labelledby="h1">' % (' im' if case_img(cid) else ''),
+        # титул — картинка сценария (владелец 10.12: «картинки будут на первом тайтле», схема — только когда начинаешь листать)
+        '  ' + cover_img(cid),
         '  <div class="in-c">',
         '    <p class="kicker rise" style="--d:0">%s</p>' % ui['kicker'],
         '    <h1 class="h1 rise" id="h1" style="--d:1"><span class="l">%s</span> <span class="l go">%s</span></h1>' % (accent(t1), accent(t2)),
         '    <p class="lead rise" style="--d:2">%s</p>' % ' '.join('<span class="s">%s</span>' % e(t) for t in sentences(c[15])),
         '    <div class="kpis">%s</div>' % kpis_html(x['mets']),
-        # телефон: схема видна с титула — весь процесс «Стало» общим планом, дальше её подхватывает панель под шапкой (владелец 09.12:
-        # «схему всегда видать и с первого блока, как и было, только стрелки норм»)
-        '    <div class="panel" aria-hidden="true"></div>',
         '    <div class="actions rise" style="--d:7">',
         '      <a class="btn" href="%s">%s%s</a>' % (DIAG[lang], ui['go'], ARROW),
         '      <a class="link more" href="#story">%s%s</a>' % (ui['read'], DOWN),
@@ -629,9 +648,11 @@ def scrolly_page(lang, d, c, x):
         '<script src="/cases/scrolly/diagram.js"></script>',
         '<script src="/cases/scrolly/page.js"></script>',
     ]
+    img = case_img(cid)
+    pre = '\n<link rel="preload" as="image" href="%s" fetchpriority="high">' % img if img else ''
     return (head(lang, ui['title'].format(t=c[2]), c[15], path('en', cid), path('ru', cid), 'article', case_graph(lang, d, c),
-                 og_title=c[2], css=SC_HEAD, hdr=False)
-            + '\n'.join(body) + '\n' + TAIL.format(lang=lang))
+                 og_title=c[2], css=SC_HEAD + pre, hdr=False, img=img)
+            + '\n'.join(x for x in body if x.strip()) + '\n' + TAIL.format(lang=lang))
 
 
 def hub_page(lang, d):

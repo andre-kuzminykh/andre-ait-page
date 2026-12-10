@@ -10,9 +10,6 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const pp = document.querySelector(".pl .panel"), dg = Diagram(pp, M, { horizontal: () => true });
   const S0 = M.states.push({ k: "start", n: -1 }) - 1;   // контур процесса «Было» — только для перехода, не блок статьи
-  // титул телефона: весь процесс издалека — «Стало» целиком, без строки цифр (цифры — крупно над ним); владелец 09.12: «схему
-  // всегда видать и с первого блока, как и было, только стрелки норм» — связи общего плана правит build_case_flows (DIAG_PATCH)
-  const cvp = document.querySelector(".intro .panel"), cv = Diagram(cvp, M, { horizontal: () => true });
   const fr = document.getElementById("reel"), pl = document.querySelector(".pl"), box = document.querySelector(".frame");
   const hdr = document.getElementById("hdr"), intro = document.querySelector(".intro"), offer = document.getElementById("offer");
   const up = document.getElementById("up"), bar = document.querySelector(".progress"), glow = bar.querySelector("b");
@@ -90,8 +87,9 @@
     // телефон: панель выезжает, когда от титула осталась полоса чуть выше самой панели — она её и закрывает, а первая
     // строка статьи уже ниже затемнения под панелью
     showAt = wide ? 0 : Math.max(1, ib - hh - ph - 44);
-    // и не позже, чем схема титула начала уходить под шапку: схему видно всё время, панель её подхватывает (владелец 09.12)
-    if (!wide && cvp.offsetHeight) showAt = Math.max(1, Math.min(showAt, absTop(cvp) - hh));
+    // на титуле — картинка сценария, схема — как только начали листать (владелец 10.12: «схема появляется, только когда листать уже
+    // начинаешь»): панель выезжает с первых пикселей прокрутки, дальше страница сама доезжает до статьи (settle)
+    if (!wide && intro.classList.contains("im")) showAt = 4;
     // без пустого хвоста после статьи (владелец 09.12: чёрных пустот нет нигде; так же в шаблоне andre-ai-cases). Ноутбук: схема
     // прилипла справа, пока низ статьи не дошёл до низа экрана, — последние блоки включаются по очереди раньше линии чтения, пока
     // схема ещё на месте; телефон: место дочитать дают лента похожих и финал — хвост, только если их не хватает
@@ -172,6 +170,7 @@
     bar.style.setProperty("--p", p.toFixed(4));
     glow.style.transform = "translateX(" + (p * root.clientWidth).toFixed(1) + "px)";
     hdr.classList.toggle("sc", y > 8);
+    root.classList.toggle("top", y < 4);   // ноутбук: на титуле — картинка, кадр рилса — как только начали листать
     // титул уходит, как экран теста: вверх, в прозрачность и размытие
     intro.style.setProperty("--out", calm.matches ? "0" : Math.min(1, Math.max(0, y / outH)).toFixed(3));
     up.classList.toggle("on", wide ? y > innerHeight * 0.6 : y >= showAt);   // телефон — вместе с панелью
@@ -197,29 +196,8 @@
       jump(from, () => run(from, end, 1));
     }
   }
-  // телефон: титул — отдельный первый экран, ровно 100svh (владелец 09.12: «титул — страница отдельная, хорошо выровненная»).
-  // Схема под цифрами берёт всё свободное место (не больше половины экрана), её окно — по высоте самого общего плана (без пустоты
-  // внутри), остаток — поровну над содержимым и под ним (CSS: по центру). Не влезает и 72 px (320 × 568) — схемы на титуле нет,
-  // процесс сразу покажет панель под шапкой. Высоты — без transform (offsetHeight): строки титула ещё поднимаются анимацией
-  const inC = intro.querySelector(".in-c");
-  function fitCover() {
-    const vp = cvp.querySelector(".vp");
-    if (!vp) return;
-    vp.style.height = ""; cvp.style.display = "";
-    if (wideQ.matches) return;
-    const cs = getComputedStyle(intro), room = parseFloat(cs.minHeight) - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-    const h = Math.min(vp.offsetHeight + room - inC.offsetHeight - 4, room * 0.5);
-    if (h < 72) cvp.style.display = "none";
-    else vp.style.height = Math.floor(h) + "px";
-  }
-  function trimCover() {   // после раскладки: окно схемы — по её общему плану, лишнее уходит в поля титула
-    const vp = cvp.querySelector(".vp"), svg = cvp.querySelector(".ph.act svg");
-    if (wideQ.matches || !vp || !svg || !cvp.offsetHeight) return;
-    const used = Math.ceil(svg.getBoundingClientRect().height) + 12;
-    if (vp.clientHeight - used > 10) { vp.style.height = used + "px"; cv.relayout(); }
-  }
   const later = () => { if (!raf) raf = requestAnimationFrame(update); };
-  const relayout = () => { loadReel(); fitCover(); dg.relayout(); cv.relayout(); trimCover(); measure(); sentT = null; send(cur); later(); };
+  const relayout = () => { loadReel(); dg.relayout(); measure(); sentT = null; send(cur); later(); };
   const glide = (top) => scrollTo({ top: top, behavior: calm.matches ? "auto" : "smooth" });
   // начало статьи: первый блок — у верха (на ноутбуке под шапкой, на телефоне сразу под выехавшей панелью со схемой), титул ушёл
   // целиком — без его полупрозрачного следа над статьёй; схема — уже на первом блоке, но ещё не на втором
@@ -259,5 +237,5 @@
   });
   up.addEventListener("click", () => glide(0));
   if (document.fonts) document.fonts.ready.then(relayout);
-  loadReel(); fitCover(); dg.relayout(); cv.set(-1); cv.relayout(); trimCover(); measure(); later();
+  loadReel(); dg.relayout(); measure(); later();
 }
