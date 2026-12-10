@@ -19,6 +19,15 @@
       row.scrollBy({ left: d * (li.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0)), behavior: 'smooth' });
     });
   });
+  /* язык — список у кнопки, как на главной (владелец 10.12: «Ru/En поле со списком»); у скроллителлинга — в его page.js */
+  var lb = document.getElementById('lang-b'), lm = document.getElementById('lang-m');
+  if (lb && lm && !document.querySelector('main.sc')) {
+    var open = function (o) { lm.hidden = !o; lb.setAttribute('aria-expanded', String(o)); };
+    lb.addEventListener('click', function (ev) { ev.stopPropagation(); open(lm.hidden); });
+    lm.querySelector('button').addEventListener('click', function () { open(false); });
+    document.addEventListener('click', function (ev) { if (!lm.hidden && !ev.target.closest('#lang')) open(false); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') open(false); });
+  }
   var inp = document.getElementById('cq'), none = document.getElementById('cnone');
   if (!inp) return;
   var subs = [].slice.call(document.querySelectorAll('.cs-sub')), t = 0, run;
@@ -65,7 +74,8 @@
         res.innerHTML = '';
         hits.slice(0, 40).forEach(function (h) {
           var li = document.createElement('li'), a = document.createElement('a');
-          a.href = base + h[2][0] + '/'; a.innerHTML = '<i class="fa-solid ' + h[2][1] + '" aria-hidden="true"></i><span></span>';
+          /* карточка — картинка сценария и заголовок (FR-SITE290) */
+          a.href = base + h[2][0] + '/'; a.innerHTML = '<img src="/assets/cases/thumb/' + h[2][0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span></span>';
           a.lastChild.textContent = h[2][2]; li.appendChild(a); res.appendChild(li);
         });
         res.hidden = !hits.length; none.hidden = !!hits.length; if (art) art.hidden = true;

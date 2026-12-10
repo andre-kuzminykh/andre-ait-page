@@ -116,7 +116,9 @@ def test_scrolly_assets_match_sources():
     # титул — отдельный первый экран; между титулом и статьёй прокрутка не останавливается (владелец 09.12)
     assert ".intro{min-height:100svh;justify-content:center;" in css and "function settle()" in js
     assert ".lead .s{display:inline}" in css and ".ko:empty{display:none}" in css and "justify-content:center;padding:.85rem" in css
-    assert ".row a{flex:1 1 auto;display:flex;align-items:center;" in css, "название в карточке похожих — по середине по высоте (владелец 09.12)"
+    # карточки похожих и найденного — картинка сценария и заголовок поверх неё внизу, стрелка справа (FR-SITE290)
+    assert ".cres a,.row a{position:relative;isolation:isolate;display:flex;align-items:flex-end;aspect-ratio:16/9;" in css
+    assert ".cres a::before,.row a::before{content:\"\";position:absolute;right:.95rem;bottom:1rem;" in css
     assert "min-height:100svh;\n  padding:calc(var(--hdt) + 2.5rem)" not in css and ".offer::before" not in css and ".of-cw::before" not in css
     assert "seen.observe(offer);" in js and "new IntersectionObserver((es) => es.forEach((e) => {\n    if (e.intersectionRatio" not in js
     # «Итог» одним абзацем — на веб-схеме все строки итога сразу
@@ -261,6 +263,42 @@ def test_case_images():
             assert p.count(cov) == 1 and p.index(cov) < p.index("<h1"), where
     home = _read("index.html")
     assert "ii.src = '/assets/cases/img/' + id + '.jpg';" in home and ".cx-img { margin:" in home, "картинка в окне кейса на главной"
+
+
+def test_case_cards_and_header_search():
+    """FR-SITE290 (владелец 10.12: «карточки с картинками… когда поиск открывает человек — без описаний, только тайтлы и картинка»;
+    «стрелка должна быть, что можно нажать, минималистичная»): карточка кейса — миниатюра картинки сценария (640 × 360) и заголовок,
+    со стрелкой — в оглавлениях, в лентах «Похожие кейсы», в найденном на страницах кейсов и в окне кейсов главной.
+    FR-SITE291 («поиск всегда справа вверху и даже на главной — иконка»; «Ru/En поле со списком»): у всех страниц кейсов и
+    оглавлений поиск и язык списком — в шапке; на главной в шапке — лупа, она открывает поиск кейсов."""
+    import build_case_images as BI
+    idx = _index()
+    for cid in sorted(idx["ru"])[::50] + PILOT[:1]:
+        t = os.path.join(_ROOT, "assets", "cases", "thumb", cid + ".jpg")
+        assert _jpeg_size(t) == (BI.TW, BI.TH) and os.path.getsize(t) <= 60 * 1024, (cid, os.path.getsize(t))
+    card = re.compile(r'<li><a href="(/cases/(?:ru/)?([a-z]{1,2}\d\d-\d\d)/)"><img src="/assets/cases/thumb/\2\.jpg" alt="" width="640" '
+                      r'height="360" loading="lazy" decoding="async"><span>[^<]+</span></a></li>')
+    for lang, hub in (("ru", "cases/ru/index.html"), ("en", "cases/index.html")):
+        h = _read(hub)
+        assert len(card.findall(h)) == 1000 and "fa-solid" not in h[h.index("<main"):], (lang, "оглавление — карточки с картинками")
+        for cid in ("s01-01", "m09-03", "lg20-10"):
+            p, where = _page(lang, cid), (lang, cid)
+            strip = p[p.index('<ul class="row"'):]
+            strip = strip[:strip.index("</ul>")]
+            assert len(card.findall(strip)) == 24, (where, "лента похожих — карточки с картинками")
+            hdr = p[p.index('<header class="hdr"'):p.index("</header>")]
+            assert 'id="cq"' in hdr and 'id="lang-b"' in hdr and 'id="lang-m"' in hdr, (where, "поиск и язык списком — в шапке")
+            assert '<span class="lang"><a' not in p, (where, "без «EN | RU»")
+    js = _read("cases/cases.js")
+    assert "a.innerHTML = '<img src=\"/assets/cases/thumb/' + h[2][0] + '.jpg\"" in js, "найденное — карточками с картинкой"
+    assert "if (lb && lm && !document.querySelector('main.sc'))" in js, "язык списком — на всех страницах кейсов"
+    css = _read("cases/cases.css")
+    assert ".list a::before, .row a::before { content: \"\"; position: absolute; right: 0.95rem; bottom: 1rem;" in css
+    assert ".hdr { position: sticky; top: 0;" in css, "поиск всегда сверху"
+    home = _read("index.html")
+    hdr = home[home.index('<header class="hdr">'):home.index("</header>")]
+    assert hdr.index('id="hdr-q"') < hdr.index('id="lang"'), "лупа — справа вверху, перед языком"
+    assert "if ($('#hdr-q')) $('#hdr-q').addEventListener('click', function () { cxOpen(''); });" in home
 
 
 def test_web_diagram_formats_kpi():
@@ -535,6 +573,38 @@ def test_render_cover_is_own_screen():
             pg.wait_for_timeout(900)
             assert abs(pg.evaluate("() => scrollY") - y3 - 100) <= 12, (where, "по статье листается свободно", y3)
             _clean(pg, where)
+        finally:
+            ctx.close()
+
+
+def test_render_search_cards_and_header():
+    """FR-SITE290, FR-SITE291: лупа в шапке главной открывает поиск кейсов (курсор — в строке), найденное — карточками с картинкой;
+    в оглавлении поиск в шапке, шапка не уезжает; язык — списком. Телефон и ноутбук, без бокового скролла."""
+    e = _env()
+    for size in ((390, 844), (1440, 900)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang="ru")
+        try:
+            pg.goto(e["base"] + "/?lang=ru", wait_until="load")
+            pg.wait_for_timeout(500)
+            pg.click("#hdr-q")
+            pg.wait_for_function("() => document.querySelectorAll('#cx-list .cx-it img').length >= 12", timeout=8000)
+            r = pg.evaluate("""() => ({ open: !document.getElementById('cx').hidden, focus: document.activeElement.id,
+                b: [...document.querySelectorAll('#cx-list .cx-it b')].slice(0, 3).map((x) => x.textContent) })""")
+            assert r["open"] and r["focus"] == "cx-in" and all(r["b"]), (size, r)
+            pg.goto(e["base"] + "/cases/ru/", wait_until="load")
+            pg.wait_for_timeout(300)
+            pg.click("#lang-b")
+            assert pg.evaluate("() => !document.getElementById('lang-m').hidden"), (size, "язык — списком")
+            pg.mouse.click(5, size[1] - 5)
+            pg.click("#cq")
+            pg.keyboard.type("стоматолог")
+            pg.wait_for_timeout(500)
+            r = pg.evaluate("""() => { scrollTo(0, 2000); const v = [...document.querySelectorAll('.list li')].filter((x) => x.offsetParent);
+                return { n: v.length, img: v.every((li) => li.querySelector('img')), sw: document.documentElement.scrollWidth - innerWidth }; }""")
+            pg.wait_for_timeout(200)
+            top = pg.evaluate("() => document.querySelector('.hdr').getBoundingClientRect().top")
+            assert r["n"] >= 10 and r["img"] and r["sw"] <= 0 and abs(top) < 1, (size, r, top)
+            assert not pg.errors, (size, pg.errors[:3])
         finally:
             ctx.close()
 

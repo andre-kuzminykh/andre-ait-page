@@ -1371,14 +1371,16 @@ def test_cases_are_1000_scenarios_in_ru_and_en():
     for f in tr[:3]:
         t = json.loads(_read("tools/cases/en/" + f))
         assert re.fullmatch(r"[0-9a-f]{10}", t["sub"]["ru"]) and all(re.fullmatch(r"[0-9a-f]{10}", x["ru"]) for x in t["items"]), f
-    # экран: только поиск, карточка — значок и заголовок; кейс
+    # экран: только поиск, карточка — картинка сценария и заголовок (FR-SITE290, владелец 10.12: «без описаний, только тайтлы и
+    # картинка»); кейс
     cx = html[html.index('<div class="cx" id="cx"'):html.index('<article class="cx-case"')]
     js = html[html.index("/* ---------- кейсы: своя задача"):html.index("/* ---------- меню и ссылки")]
     for gone in ('class="cx-f"', "cx-g", "cxFilters", "data-seg", "data-fn", "cx-tag", "cx-kv", "P.found", "P.top"):
         assert gone not in cx + js, gone
-    assert "b.innerHTML = '<i class=\"fa-solid ' + d.fnBy[c[1]][3] + '\" aria-hidden=\"true\"></i><b></b>'; b.lastChild.textContent = c[2];" in js
+    assert ("b.innerHTML = '<img src=\"/assets/cases/thumb/' + c[0] + '.jpg\" alt=\"\" width=\"640\" height=\"360\" loading=\"lazy\" "
+            "decoding=\"async\"><b></b>'; b.lastChild.textContent = c[2];") in js
     assert "$('#cx-n').textContent = '';" in js and ".cx-n:empty { display: none; }" in html, "счётчика над списком нет"
-    assert ".cx-it > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }" in html, "значок белый, без подложки"
+    assert ".cx-it::before { content: \"\"; position: absolute; right: 0.95rem; bottom: 1rem;" in html, "стрелка — карточку можно нажать"
     assert "neuronium" not in js and not re.search(r"cx-emp\b", html) and "cx-steps" not in html
     assert "add('p', 'cx-note', P.note);" in js
     assert "note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.'," in html
@@ -1456,9 +1458,10 @@ def test_case_pages_for_search_engines():
                 assert not re.search("[А-Яа-яЁё]", main + t), c[0]
             graph = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', p).group(1))["@graph"]
             assert {g["@type"] for g in graph} == {"BreadcrumbList", "Article"} and graph[1]["headline"] == c[2]
-            # минимально (владелец 08.12): без крошек, строки «размер · люди · бизнес», ссылок в шапке и подвала; сверху — поиск
-            assert 'class="crumbs"' not in p and 'class="who"' not in p and "<footer" not in p and (sc or 'class="hdr-r"' not in p), c[0]
-            assert p.index('id="cq"') < p.index("<h1"), "поиск — сверху"
+            # минимально (владелец 08.12): без крошек, строки «размер · люди · бизнес», ссылок в шапке и подвала; поиск — справа
+            # вверху, в шапке, язык — списком (владелец 10.12, FR-SITE291)
+            assert 'class="crumbs"' not in p and 'class="who"' not in p and "<footer" not in p, c[0]
+            assert p.index('id="cq"') < p.index("</header>") < p.index("<h1") and 'id="lang-m"' in p, "поиск — в шапке"
             # в конце, перед кнопками, — лента похожих вбок: сначала весь этот бизнес, дальше та же функция у бизнеса близкого размера
             at = main.index('<section class="strip">')
             strip = main[at:main.index("</section>", at)]

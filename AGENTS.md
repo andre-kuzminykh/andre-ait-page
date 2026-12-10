@@ -26,8 +26,9 @@
   и тайминг кейсов `tools/cases/flow/out/` собирает `python3 tools/build_case_flows.py` (Chromium + Node Playwright; пересобирает и
   страницы); стили и скрипт страницы правятся в `tools/cases/scrolly/page.{css,js}`. Кейсы без данных схемы — прежняя страница.
   Картинка каждого сценария `assets/cases/img/<id>.jpg` (1600 × 900) — на титуле страницы кейса, в превью ссылки (`og:image`) и в окне
-  кейса на главной, FR-SITE289; сжимает из andre-ai-cases (`reels/covers/scenarios/out/<id>.jpg`, та же ветка) `python3 tools/build_case_images.py`
-  (нужен Pillow), руками не правится.
+  кейса на главной, FR-SITE289; миниатюра для карточек `assets/cases/thumb/<id>.jpg` (640 × 360) — карточки кейсов везде картинка + заголовок
+  со стрелкой, FR-SITE290; сжимает обе из andre-ai-cases (`reels/covers/scenarios/out/<id>.jpg`, та же ветка) `python3 tools/build_case_images.py`
+  (нужен Pillow), руками не правятся. Поиск кейсов — всегда справа вверху (на главной — лупа в шапке), язык — списком, FR-SITE291.
 - `tools/contact-relay/` — ретранслятор всех форм сайта в Telegram (и почту через Resend): Cloudflare Worker, развёртывание —
   его README; адрес — `RELAY`, один и тот же в `index.html`, `partners/mail.js` и `partners/partners.js` (FR-SITE283; FormSubmit
   с 07.12 не используется). Токен бота и ключ почты — только секретами воркера в Cloudflare, в репозиторий (он открыт) — никогда.

@@ -40,6 +40,7 @@ SITE = 'https://andre.technology'
 LOGO = 'https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png'
 OG = SITE + '/assets/og/andre-ai-technologies.png'
 IMG_DIR = os.path.join(ROOT, 'assets', 'cases', 'img')   # картинки сценариев (FR-SITE289) — tools/build_case_images.py
+THUMB_DIR = os.path.join(ROOT, 'assets', 'cases', 'thumb')   # их миниатюры для карточек (FR-SITE290)
 DIAG = {'ru': 'https://maturity.andre.technology/?lang=ru', 'en': 'https://maturity.andre.technology/'}
 CASE_ID = re.compile(r'^(?:s|m|sm|md|lg)\d{2}-\d{2}$')
 SEGS = ['s', 'm', 'sm', 'md', 'lg']
@@ -152,14 +153,20 @@ HEAD = """<!DOCTYPE html>
 <body>
 """
 CSS_LINK = '<link rel="stylesheet" href="/cases/cases.css">'
+# шапка: поиск по кейсам — всегда справа вверху, язык — списком (владелец 10.12: «Ru/En поле со списком», «поиск всегда справа
+# вверху», FR-SITE291); как у страницы-скроллителлинга, только без кнопки — эта страница минимальная (владелец 08.12)
 HDR = """<header class="hdr">
   <a class="logo" href="{home}" aria-label="Andre AI Technologies"><img src="{logo}" alt="AIT" width="42" height="42"></a>
-  <span class="lang"><a class="{en_on}" href="{path_en}" hreflang="en">EN</a><span>|</span><a class="{ru_on}" href="{path_ru}" hreflang="ru">RU</a></span>
+  <div class="hdr-r">
+    {form}
+    <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="{lang_label}"><span>{cur}</span>{caret}</button><div class="lang-m" id="lang-m" hidden>{langs}</div></div>
+  </div>
 </header>
 """
 
-SEARCH = """  <form class="cform" id="cform" role="search" action="{hub}"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="{ph}" aria-label="{label}"></form>
-  <p class="cnone" id="cnone" hidden>{none} <a href="/?lang={lang}&amp;ask=1#cases">{write}</a></p>"""
+FORM = """<form class="cform" id="cform" role="search" action="{hub}"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="{ph}" aria-label="{label}"></form>"""
+NONE = """<p class="cnone" id="cnone" hidden>{none} <a href="/?lang={lang}&amp;ask=1#cases">{write}</a></p>"""
+SEARCH = "  " + FORM + "\n  " + NONE
 
 TAIL = """<script src="/cases/cases.js" defer></script>
 <script>
@@ -193,6 +200,15 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
       row.scrollBy({ left: d * (li.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0)), behavior: 'smooth' });
     });
   });
+  /* язык — список у кнопки, как на главной (владелец 10.12: «Ru/En поле со списком»); у скроллителлинга — в его page.js */
+  var lb = document.getElementById('lang-b'), lm = document.getElementById('lang-m');
+  if (lb && lm && !document.querySelector('main.sc')) {
+    var open = function (o) { lm.hidden = !o; lb.setAttribute('aria-expanded', String(o)); };
+    lb.addEventListener('click', function (ev) { ev.stopPropagation(); open(lm.hidden); });
+    lm.querySelector('button').addEventListener('click', function () { open(false); });
+    document.addEventListener('click', function (ev) { if (!lm.hidden && !ev.target.closest('#lang')) open(false); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') open(false); });
+  }
   var inp = document.getElementById('cq'), none = document.getElementById('cnone');
   if (!inp) return;
   var subs = [].slice.call(document.querySelectorAll('.cs-sub')), t = 0, run;
@@ -239,7 +255,8 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
         res.innerHTML = '';
         hits.slice(0, 40).forEach(function (h) {
           var li = document.createElement('li'), a = document.createElement('a');
-          a.href = base + h[2][0] + '/'; a.innerHTML = '<i class="fa-solid ' + h[2][1] + '" aria-hidden="true"></i><span></span>';
+          /* карточка — картинка сценария и заголовок (FR-SITE290) */
+          a.href = base + h[2][0] + '/'; a.innerHTML = '<img src="/assets/cases/thumb/' + h[2][0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span></span>';
           a.lastChild.textContent = h[2][2]; li.appendChild(a); res.appendChild(li);
         });
         res.hidden = !hits.length; none.hidden = !!hits.length; if (art) art.hidden = true;
@@ -260,25 +277,53 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
 CSS = """/* FR-SITE287: страницы кейсов и оглавление; собрано tools/build_case_pages.py — правьте там, не здесь.
    Минимально (владелец 08.12: крошки и всё подобное — «нейрослоп»): шапка — логотип и язык, сверху поиск, кейс, лента похожих, кнопки.
    Цвета и шрифт — как у главной; карточка кейса — как кейс в оверлее главной (FR-SITE286). */
-:root { --bg: #050505; --tx: #E5E7EB; --tx2: #cbd5e1; --tx3: #94a3b8; --line: rgba(255,255,255,0.12); --p: #8854F3; --p2: #a071ff; --o: #F97316; --o2: #ff8a33; }
+:root { --bg: #050505; --tx: #E5E7EB; --tx2: #cbd5e1; --tx3: #94a3b8; --line: rgba(255,255,255,0.12); --line2: rgba(255,255,255,0.18); --p: #8854F3; --p2: #a071ff; --o: #F97316; --o2: #ff8a33; }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--tx); font: 15px/1.7 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; -webkit-font-smoothing: antialiased; }
 a { color: var(--p2); text-decoration: none; } a:hover { color: #fff; }
 ::selection { background: var(--p); color: #fff; }
 [hidden] { display: none !important; }
-.hdr { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem clamp(16px, 4vw, 48px); }
+/* шапка — липкая: поиск всегда справа вверху, язык — списком (владелец 10.12, FR-SITE291) */
+.hdr { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 66px;
+  padding: 0 clamp(16px, 4vw, 48px); background: linear-gradient(var(--bg) 80%, rgba(5,5,5,0)); }
 .logo img { display: block; width: 2.6rem; height: 2.6rem; object-fit: contain; }
-.lang { display: flex; gap: 0.35rem; align-items: center; font-size: 12px; letter-spacing: 0.08em; }
-.lang a { color: var(--tx3); } .lang a:hover, .lang a.on { color: #fff; } .lang span { color: rgba(255,255,255,0.25); }
+.hdr-r { display: flex; align-items: center; gap: 0.9rem; }
+.lang { position: relative; display: flex; align-items: center; }
+.lang-b { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.4rem; padding: 0 0.7rem; border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font: 600 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.1em; color: #fff; transition: background 0.2s; }
+.lang-b svg { width: 9px; height: 9px; color: var(--tx3); transition: transform 0.25s ease; }
+.lang-b[aria-expanded="true"] svg { transform: rotate(180deg); }
+.lang-b:hover { background: rgba(255,255,255,0.07); }
+.lang-m { position: absolute; z-index: 5; top: calc(100% + 0.4rem); left: 50%; min-width: 4.6rem; padding: 0.3rem; border-radius: 14px; border: 1px solid var(--line2);
+  background: rgba(12,12,17,0.96); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+  display: flex; flex-direction: column; gap: 0.15rem; transform: translateX(-50%); }
+.lang-m a, .lang-m button { display: block; background: none; border: 0; padding: 0.55rem 0.8rem; border-radius: 10px; cursor: pointer; text-align: center;
+  font: 600 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.1em; color: var(--tx3); }
+.lang-m .on { color: #fff; background: rgba(255,255,255,0.08); }
+.lang-m a:hover, .lang-m button:hover { color: #fff; }
 main { max-width: 46rem; margin: 0 auto; padding: clamp(0.6rem, 3vw, 1.6rem) clamp(16px, 4vw, 24px) 4rem; }
-.cform { margin: 0 0 clamp(1.6rem, 5vw, 2.6rem); }
-.hub .cform { position: sticky; top: 0; z-index: 4; margin-bottom: 1rem; padding: 0.6rem 0; background: var(--bg); }
-.cform input { width: 100%; padding: 0.9rem 1.1rem 0.9rem 2.8rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04) no-repeat 1.1rem 50% / 1rem
+.cform { margin: 0; width: 15rem; height: 2.5rem; }
+.cform input { display: block; width: 100%; height: 100%; margin: 0; padding: 0 1rem 0 2.5rem; border-radius: 999px; border: 1px solid var(--line2);
+  background: rgba(255,255,255,0.04) no-repeat 0.95rem 50% / 0.95rem
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
-  color: #fff; font: 15px 'JetBrains Mono', ui-monospace, monospace; outline: none; }
-.cform input:focus { border-color: rgba(160,113,255,0.7); }
-.cnone { color: var(--tx2); }
+  color: #fff; font: 13px 'JetBrains Mono', ui-monospace, monospace; outline: none; -webkit-appearance: none; appearance: none; transition: border-color 0.2s, background-color 0.2s; }
+.cform input::placeholder { color: var(--tx3); opacity: 1; }
+.cform input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+.cform input:focus { border-color: rgba(160,113,255,0.7); background-color: rgba(14,13,20,0.96); }
+/* телефон: лупа размером с кнопку; нажал — строка на всю шапку поверх лого и языка */
+@media (max-width: 600px) {
+  .hdr { height: 60px; }
+  .logo img { width: 2.4rem; height: 2.4rem; }
+  .hdr-r { gap: 0.3rem; }
+  .cform { width: 40px; height: 40px; }
+  .cform input { padding: 0; background-position: 50% 50%; color: transparent; cursor: pointer; }
+  .cform input::placeholder { color: transparent; }
+  .cform input:focus { position: fixed; z-index: 30; left: 14px; right: 14px; top: 8px; width: auto; height: 44px; padding: 0 1rem 0 2.6rem;
+    background-position: 1rem 50%; color: #fff; font-size: 16px; cursor: text; }
+  .cform input:focus::placeholder { color: var(--tx3); }
+}
+.cnone { margin: 0 0 1rem; color: var(--tx2); }
 h1 { margin: 0 0 0.6rem; font-size: clamp(24px, 4.6vw, 34px); line-height: 1.2; font-weight: 800; color: #fff; text-wrap: balance; }
 /* FR-SITE289: картинка сценария — над заголовком, во всю колонку (человек справа, слева тёмное место) */
 .cov { margin: 0 0 1.3rem; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0b0b10; }
@@ -300,10 +345,24 @@ h2 { margin: 2rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700;
 .qq { margin: 0 0 0.6rem; font-size: 16px; line-height: 1.55; font-weight: 600; color: #fff; }
 .note { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.6; color: var(--tx3); }
 .list, .row { list-style: none; margin: 0; padding: 0; }
-.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-.list a, .row a { display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1.1rem; border-radius: 16px; border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.012)); color: #fff; font-size: 14px; line-height: 1.4; transition: border-color 0.2s; }
+/* карточка кейса — картинка сценария и заголовок, без описаний (владелец 10.12: «карточки с картинками… только тайтлы и картинка»,
+   FR-SITE290): заголовок — внизу поверх картинки, над затемнением, как заголовок на титуле кейса */
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.7rem; }
+.list a, .row a { position: relative; isolation: isolate; display: flex; align-items: flex-end; gap: 0.9rem; aspect-ratio: 16 / 9; overflow: hidden;
+  padding: 0.85rem 1rem; border-radius: 16px; border: 1px solid var(--line); background: #0b0b10; color: #fff;
+  font-size: 14px; line-height: 1.38; font-weight: 700; transition: border-color 0.2s; }
+.list a::after, .row a::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(0deg, rgba(5,5,7,0.96) 0%, rgba(5,5,7,0.74) 38%, rgba(5,5,7,0) 76%); }
+.list img, .row img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; transition: transform 0.6s ease; }
+.list span, .row span { text-wrap: balance; text-shadow: 0 1px 8px rgba(0,0,0,0.7); }
+/* стрелка — карточку можно нажать (владелец 10.12: «стрелка должна быть, что можно нажать, минималистичная»): справа внизу,
+   на строке заголовка; при наведении чуть сдвигается вперёд */
+.list a, .row a { padding-right: 2.7rem; }
+.list a::before, .row a::before { content: ""; position: absolute; right: 0.95rem; bottom: 1rem; width: 15px; height: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0.85; transition: transform 0.2s, opacity 0.2s; }
 .list a:hover, .row a:hover { border-color: rgba(160,113,255,0.6); }
+.list a:hover img, .row a:hover img { transform: scale(1.04); }
+.list a:hover::before, .row a:hover::before { transform: translateX(3px); opacity: 1; }
 .list i, .row i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 16px; color: #fff; }
 .strip { margin-top: 2.6rem; }
 .strip-h { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -316,17 +375,18 @@ h2 { margin: 2rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700;
 .row { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
   margin: 0 calc(-1 * clamp(16px, 4vw, 24px)); padding: 0 clamp(16px, 4vw, 24px) 0.2rem; scroll-padding: 0 clamp(16px, 4vw, 24px); }
 .row::-webkit-scrollbar { display: none; }
-.row li { flex: 0 0 min(16.5rem, 74vw); scroll-snap-align: start; display: flex; }
-/* название — по середине карточки по высоте, а не у верха над пустым низом (владелец 09.12) */
-.row a { flex: 1 1 auto; min-height: 6.2rem; }
+.row li { flex: 0 0 min(18rem, 78vw); scroll-snap-align: start; display: flex; }
+.row a { flex: 1 1 auto; }
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 2.4rem; }
 .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.4rem; border-radius: 999px; background: #fff; color: #050505; font-size: 13px; font-weight: 700;
   transition: background-color 0.2s, box-shadow 0.2s; }
 .btn:hover { color: #050505; box-shadow: 0 0 0 3px rgba(160,113,255,0.45); }
 .link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 12px; color: var(--tx2); }
+/* оглавление — шире: карточки с картинками в три колонки */
+main.hub { max-width: 64rem; }
 .hub h1 { margin-bottom: 1rem; }
 .cs-sub h2 { margin: 1.8rem 0 0.6rem; font-size: 15px; }
-@media (prefers-reduced-motion: reduce) { .btn, .list a, .row a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .list a, .row a, .list img, .row img { transition: none; } }
 """
 
 
@@ -367,6 +427,11 @@ def case_img(cid):
     return '/assets/cases/img/%s.jpg' % cid if os.path.exists(os.path.join(IMG_DIR, cid + '.jpg')) else None
 
 
+def case_thumb(cid):
+    """Миниатюра картинки сценария для карточки (FR-SITE290): путь на сайте или None."""
+    return '/assets/cases/thumb/%s.jpg' % cid if os.path.exists(os.path.join(THUMB_DIR, cid + '.jpg')) else None
+
+
 def cover_img(cid, cls='cov'):
     """Титул кейса: картинка сценария (человек справа, слева тёмное место под заголовок) — сразу, без ленивой загрузки."""
     img = case_img(cid)
@@ -381,8 +446,10 @@ def head(lang, title, desc, p_en, p_ru, og_type, ld_obj, og_title=None, css=CSS_
         og_type=og_type, locale='ru_RU' if lang == 'ru' else 'en_US', og_title=e(og_title or title), og=SITE + img if img else OG,
         og_dim='\n<meta property="og:image:width" content="1600">\n<meta property="og:image:height" content="900">\n'
                '<meta name="twitter:image" content="%s">' % (SITE + img) if img else '', ld=ld(ld_obj), css=css)
-    return out + (HDR.format(home=home(lang), logo=LOGO, path_en=p_en, path_ru=p_ru, en_on='on' if lang == 'en' else '',
-                             ru_on='on' if lang == 'ru' else '') if hdr else '')
+    cur = '<button type="button" class="on" aria-current="true">%s</button>' % lang.upper()
+    langs = (cur + '<a href="%s" hreflang="ru" lang="ru">RU</a>' % p_ru) if lang == 'en' else ('<a href="%s" hreflang="en" lang="en">EN</a>' % p_en + cur)
+    return out + (HDR.format(home=home(lang), logo=LOGO, form=search_form(lang), lang_label=UI[lang]['lang'], cur=lang.upper(), caret=CARET,
+                             langs=langs) if hdr else '')
 
 
 def search(lang):
@@ -390,9 +457,23 @@ def search(lang):
     return SEARCH.format(hub=hub(lang), ph=e(ui['ph']), label=e(ui['search']), none=e(ui['none']), lang=lang, write=ui['write'])
 
 
+def search_form(lang):
+    ui = UI[lang]
+    return FORM.format(hub=hub(lang), ph=e(ui['ph']), label=e(ui['search']))
+
+
+def search_none(lang):
+    ui = UI[lang]
+    return '  ' + NONE.format(none=e(ui['none']), lang=lang, write=ui['write'])
+
+
 def card(lang, d, c):
-    return ('    <li><a href="%s"><i class="fa-solid %s" aria-hidden="true"></i><span>%s</span></a></li>'
-            % (path(lang, c[0]), d['fnBy'][c[1]][3], e(c[2])))
+    """Карточка кейса — картинка сценария и заголовок, без описаний (владелец 10.12: «карточки с картинками… без описаний, только
+    тайтлы и картинка», FR-SITE290); картинка грузится, когда карточка подъезжает к экрану. Нет картинки — значок функции, как раньше."""
+    t = case_thumb(c[0])
+    pic = ('<img src="%s" alt="" width="640" height="360" loading="lazy" decoding="async">' % t if t
+           else '<i class="fa-solid %s" aria-hidden="true"></i>' % d['fnBy'][c[1]][3])
+    return '    <li><a href="%s">%s<span>%s</span></a></li>' % (path(lang, c[0]), pic, e(c[2]))
 
 
 def crumbs_ld(items):
@@ -432,7 +513,7 @@ def case_page(lang, d, c, sc=None):
     graph = case_graph(lang, d, c)
     body = [
         '<main class="case">',
-        search(lang),
+        search_none(lang),
         '  <ul class="list" id="cres" hidden></ul>',
         '  <article id="case">',
         '  ' + cover_img(cid),
@@ -664,7 +745,7 @@ def hub_page(lang, d):
     by_sub = {}
     for c in d['cases']:
         by_sub.setdefault(sub_of(c[0]), []).append(c)
-    body = ['<main class="hub">', '  <h1>%s</h1>' % ui['hub_h1'], search(lang)]
+    body = ['<main class="hub">', '  <h1>%s</h1>' % ui['hub_h1'], search_none(lang)]
     for code in sorted(by_sub, key=lambda k: (SEGS.index(seg_of(k + '-')), k)):
         name, ex = d['subs'][code]
         body.append('  <section class="cs-sub" id="%s" data-k="%s">' % (code, e(name + ' ' + ex)))
