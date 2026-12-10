@@ -1,0 +1,650 @@
+# -*- coding: utf-8 -*-
+"""Тесты страниц кейсов со схемой — FR-SITE288 (скроллителлинг по шаблону andre-ai-cases/reels/scrolly).
+
+Запуск: `python3 tests/test_cases.py` или через pytest. Строковые проверки — без зависимостей; формат веб-схемы проверяется
+в Node (нет node — пропуск), страница целиком — в Chromium через Playwright (имя test_render_*; нет их — пропуск).
+
+Страницы собирает `python3 tools/build_case_flows.py` (схема: движок рилса в Chromium по tools/cases/flow/*.json) и
+`python3 tools/build_case_pages.py` (страницы). Общие проверки страниц кейсов (FR-SITE287) — в tests/test_site.py.
+"""
+import atexit
+import html as html_lib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(_ROOT, "tools"))
+
+try:
+    import pytest
+except ImportError:  # запуск без pytest: python3 tests/test_cases.py
+    pytest = None
+
+PILOT = ["m09-%02d" % i for i in range(1, 11)]   # пилот: 10 сценариев m09 — схема есть у них; у остальных пока прежняя страница
+CYR = re.compile("[А-Яа-яЁё]")
+
+
+class Skip(Exception):
+    pass
+
+
+def _skip(msg):
+    if pytest is not None:
+        pytest.skip(msg)
+    raise Skip(msg)
+
+
+def _read(rel):
+    with open(os.path.join(_ROOT, rel), encoding="utf-8") as f:
+        return f.read()
+
+
+def _page(lang, cid):
+    return _read(("cases/ru/%s/index.html" if lang == "ru" else "cases/%s/index.html") % cid)
+
+
+def _index():
+    import build_case_flows as BF
+    return BF.load_index()
+
+
+def _json(page, sid):
+    m = re.search(r'<script id="%s" type="application/json">(.*?)</script>' % sid, page, re.S)
+    assert m, "нет <script id=%s>" % sid
+    return json.loads(m.group(1).replace("<\\/", "</"))
+
+
+def _text(h):
+    return html_lib.unescape(re.sub(r"<[^>]+>", "", h)).replace("\u00a0", " ")
+
+
+# ── сборка и данные ─────────────────────────────────────────────────────────
+
+def test_case_flows_build_is_fresh():
+    """FR-SITE288: схемы и движок собраны из текущих данных (отпечатки сходятся) — как build_case_pages.py --check у страниц."""
+    r = subprocess.run([sys.executable, os.path.join(_ROOT, "tools", "build_case_flows.py"), "--check"],
+                       capture_output=True, text=True, cwd=_ROOT)
+    assert r.returncode == 0, (r.stdout + r.stderr)[-1500:]
+
+
+def test_pilot_cases_have_flows():
+    """FR-SITE288: у всех десяти кейсов пилота есть пошаговые данные, они целы и пересчитаны на обоих языках."""
+    import build_case_flows as BF
+    flows = BF.load_flows()
+    assert set(PILOT) <= set(flows), sorted(set(PILOT) - set(flows))
+    ready, stale = BF.scrolly_cases()
+    assert not stale, stale[:10]
+    for cid in PILOT:
+        assert set(ready.get(cid, {})) == {"ru", "en"}, cid
+        f = flows[cid]
+        assert f["ops"] and f["tobe"] and f["end"][0] and f["end"][1], cid
+        for s in f["ops"] + f["tobe"]:
+            assert s["t"][0] and s["t"][1] and not CYR.search(s["t"][1] + s["n"][1]), (cid, s["n"])
+
+
+def test_reel_engine_is_shared_and_patched():
+    """FR-SITE288: один движок на все кейсы — место для данных, метрика кейса, рубли, камера и мост шаблона; сам не играет."""
+    t = _read("cases/scrolly/reel.html")
+    assert t.count("/*CASE-DATA*/") == 1
+    assert 'if (typeof KPI !== "undefined") { mets[0].oldV.textContent = KPI[0]' in t
+    assert 'kpi: typeof KPI !== "undefined" ? KPI : null' in t
+    assert '+ "\\u00a0₽"' in t and 'typeof LANG0 !== "undefined"' in t
+    assert "SCROLLY_CAM" in t and "window.__MODEL" in t and 'm.k !== "t"' in t
+    assert "autoplay" not in t
+
+
+def test_scrolly_assets_match_sources():
+    """FR-SITE288: page.css и page.js — копии исходников из tools/cases/scrolly (руками в cases/ не правятся)."""
+    for name in ("page.css", "page.js"):
+        assert _read("cases/scrolly/" + name) == _read("tools/cases/scrolly/" + name), name
+    css, js = _read("cases/scrolly/page.css"), _read("cases/scrolly/page.js")
+    # класс лица карточки .fa совпадает с классом Font Awesome главной — шрифт карточки сбрасывается
+    assert ".panel .fa{font-family:inherit" in css
+    assert 't.replace("/*CASE-DATA*/", () => CJ)' in js and "createObjectURL" in js
+    # владелец 09.12 (так же в шаблоне andre-ai-cases, 161b2a0): хук — описанием, итоги — по центру карточек, без пустого хвоста и
+    # растворения статьи перед финалом, финал — по содержимому, без пятен свечения
+    assert "--fin" not in js + css
+    # на титуле — картинка сценария (FR-SITE289), схемы на нём нет: она появляется, только когда начинаешь листать (владелец 10.12) —
+    # на телефоне панель выезжает с первых пикселей прокрутки, на ноутбуке кадр рилса проявляется, как только титул тронулся
+    assert "fitCover" not in js and "trimCover" not in js and "intro .panel" not in css
+    assert 'if (!wide && intro.classList.contains("im")) showAt = 4;' in js
+    assert 'root.classList.toggle("top", y < 4);' in js and ".js.top .pl{opacity:0;" in css
+    # титул — отдельный первый экран; между титулом и статьёй прокрутка не останавливается (владелец 09.12)
+    assert ".intro{min-height:100svh;justify-content:center;" in css and "function settle()" in js
+    assert ".lead .s{display:inline}" in css and ".ko:empty{display:none}" in css and "justify-content:center;padding:.85rem" in css
+    # карточки похожих и найденного — картинка сценария и заголовок поверх неё внизу, стрелка справа (FR-SITE290)
+    assert ".cres a,.row a{position:relative;isolation:isolate;display:flex;align-items:flex-end;aspect-ratio:16/9;" in css
+    assert ".cres a::before,.row a::before{content:\"\";position:absolute;right:.95rem;bottom:1rem;" in css
+    assert "min-height:100svh;\n  padding:calc(var(--hdt) + 2.5rem)" not in css and ".offer::before" not in css and ".of-cw::before" not in css
+    assert "seen.observe(offer);" in js and "new IntersectionObserver((es) => es.forEach((e) => {\n    if (e.intersectionRatio" not in js
+    # «Итог» одним абзацем — на веб-схеме все строки итога сразу
+    assert 'S.board >= brs.length ? "all"' in _read("cases/scrolly/diagram.js")
+    # общий план: перенос строки — снаружи рамок этапов, углы связей скруглены (DIAG_PATCH)
+    assert "ex = right(prev[0]) + 28, en = first.x - 28," in _read("cases/scrolly/diagram.js")
+    assert "line(path(p), head(last[0], last[1], dir), j);" in _read("cases/scrolly/diagram.js")
+    assert "DiagramFmt" in _read("cases/scrolly/diagram.js")
+
+
+# ── страница кейса ──────────────────────────────────────────────────────────
+
+def test_scrolly_case_pages():
+    """FR-SITE288: титул (заголовок, хук, четыре цифры), статья по шагам схемы, похожие кейсы до финала, финал с оффером."""
+    import build_case_flows as BF
+    idx, flows = _index(), BF.load_flows()
+    for cid in PILOT:
+        f = flows[cid]
+        for lang in ("ru", "en"):
+            li, c, p = (0 if lang == "ru" else 1), idx[lang][cid], _page(lang, cid)
+            where = "%s/%s" % (lang, cid)
+            assert '<main class="sc">' in p, where
+            for ref in ("/cases/scrolly/diagram.css", "/cases/scrolly/page.css", "/cases/scrolly/diagram.js", "/cases/scrolly/page.js"):
+                assert ref in p, (where, ref)
+            # шапка: поиск и язык — в шапке, до заголовка
+            hdr = p[p.index('<header class="hdr"'):p.index("</header>")]
+            assert 'id="cq"' in hdr and 'id="lang"' in hdr and 'class="btn cta"' in hdr, where
+            intro = p[p.index('<section class="intro'):p.index('</section>', p.index('<section class="intro'))]
+            # на титуле — картинка сценария, схемы нет (владелец 10.12: «схема появляется, только когда листать уже начинаешь»)
+            assert intro.startswith('<section class="intro im"'), where
+            assert '<div class="cov" aria-hidden="true"><img src="/assets/cases/img/%s.jpg"' % cid in intro, where
+            assert 'class="panel"' not in intro, (where, "на титуле схемы нет")
+            # заголовок — две строки из данных схемы
+            h1 = re.search(r'<h1[^>]*><span class="l">(.*?)</span> <span class="l go">(.*?)</span></h1>', p)
+            t1, _, t2 = f["title"][li].partition(" / ")
+            assert h1 and _text(h1.group(1)) == t1 and _text(h1.group(2)) == t2, where
+            # четыре цифры: метрика сценария, часы людей, стоимость труда, шаги агентов
+            kp = re.findall(r'<div class="kpi" style="--i:\d"><s class="ko"[^>]*>(.*?)</s><b class="kn">(.*?)</b><span class="kc">(.*?)</span></div>', p)
+            assert len(kp) == 4, (where, kp)
+            assert (_text(kp[0][0]), _text(kp[0][1]), _text(kp[0][2])) == (c[12], c[13], f["kc"][li]), (where, kp[0])
+            assert re.search(r"\d", kp[1][1]) and re.search(r"\d", kp[2][1]) and re.search(r"\d", kp[3][1]), where
+            # статья: блоки по порядку схемы, тексты всех шагов на месте
+            main = p[p.index('<main class="sc">'):p.index("</main>")]
+            got = re.findall(r'<section class="step" data-a="([^"]+)">', main)
+            want = (["start"] + ["ops:%d" % i for i in range(len(f["ops"]))] + ["overview", "switch"]
+                    + ["tobe:%d" % j for j in range(len(f["tobe"]))] + ["human", "totals"])
+            it = iter(want)
+            assert got[0] == "start" and all(a in it for a in got), (where, got)
+            assert {"switch", "human", "totals"} <= set(got), (where, got)
+            for s in f["ops"] + f["tobe"]:
+                assert html_lib.escape(s["t"][li], quote=False) in main, (where, s["n"][li])
+            # данные страницы: шаги статьи ↔ отрезки ролика ↔ состояния веб-схемы
+            D, M, CJ = _json(p, "data"), _json(p, "model"), _json(p, "case-js")
+            assert D["lead"] == 1 and len(D["steps"]) == len(got) == len(M["states"]), where
+            assert M["states"][0] == {"k": "hero", "n": -1} and M["states"][-1] == {"k": "totals", "n": 4}, where
+            for (a0, a1), (b0, _) in zip(D["steps"][1:], D["steps"][2:]):
+                assert a0 <= a1 <= D["poster"] and a0 <= b0, (where, D["steps"])
+            assert M["kpi"] == [c[12], c[13]] and M["SA"]["days"] == 0 and M["SB"]["days"] == 1, where
+            assert M["lang"] == lang and len(M["mets"]) == 4, where
+            assert 'var LANG0 = "%s";' % lang in CJ and "var KPI = %s;" % json.dumps([c[12], c[13]], ensure_ascii=False) in CJ, where
+            # похожие кейсы — в конце до финала (владелец 08.12); финал: вывод кейса, оффер, кнопка, подпись; «Обсудить такой процесс»
+            # убран (владелец 09.12)
+            off = main[main.index('<section class="offer"'):]
+            assert 0 < main.index('class="rel"') < main.index('<section class="offer"'), where
+            assert '<ul class="row" tabindex="0"' in main, (where, "лента похожих — и с клавиатуры")
+            assert 'class="by of-r"' in off and off.count('class="btn"') == 1, where
+            assert "ask=" not in off and 'class="link"' not in off, (where, "«Обсудить такой процесс» убран")
+            # вывод — всегда две строки (владелец 09.12): верхняя — что берёт агент (оранжевым), нижняя — что остаётся человеку
+            # (фиолетовым); кегль — по самой длинной строке (--n)
+            n, punch = re.search(r'<h2 class="of-h[^"]*" id="of-h" style="--d:0;--n:(\d+)">(.*?)</h2>', off).groups()
+            lines = re.findall(r'<span class="ln">(.*?)</span>', punch)
+            assert len(lines) == 2 and '<em class="go">' in lines[0] and '<em class="pv">' in lines[1], (where, lines)
+            assert int(n) == max(len(_text(x)) for x in lines) <= BF.END_MAX, (where, n)
+            assert re.sub(r"\W+", "", _text(punch)) == re.sub(r"\W+", "", f["end"][li]), where
+            assert not re.search(r"\.(</em>)?</span>", punch), (where, "точка в конце строки вывода")
+            if lang == "en":   # английская страница — без кириллицы: шапка, статья, данные схемы и ролика
+                for part in (hdr, main, json.dumps(M, ensure_ascii=False), CJ):
+                    assert not CYR.search(_text(part) if part is main or part is hdr else part), (where, CYR.findall(part)[:5])
+
+
+def test_case_conclusion_is_agent_then_human():
+    """FR-SITE288: вывод кейса — две фразы «… — агенту. … — человеку.» на обоих языках, строка не длиннее END_MAX; иначе схема устарела
+    и у кейса остаётся прежняя страница."""
+    import copy
+    import build_case_flows as BF
+    idx, f = _index(), BF.load_flows()["m09-03"]
+    assert not BF.problems_of("m09-03", f, idx)
+    for li, end in ((0, "План лечения — врачу. Напоминания — агенту."), (0, "Напоминания — агенту."),
+                    (1, "Reminders — to the agent. Plan — to the doctor. More — to the nurse."),
+                    (1, "Reminders and answers to every question — to the agent. Plan — to the doctor.")):
+        g = copy.deepcopy(f)
+        g["end"][li] = end
+        assert any("end[%d]" % li in b for b in BF.problems_of("m09-03", g, idx)), end
+
+
+def test_case_without_flow_keeps_old_page():
+    """FR-SITE288: пока у кейса нет пошаговых данных — прежняя страница FR-SITE287."""
+    import build_case_flows as BF
+    flows = BF.load_flows()
+    cid = next(c for c in sorted(_index()["ru"]) if c not in flows)
+    for lang in ("ru", "en"):
+        p = _page(lang, cid)
+        assert '<main class="sc">' not in p and "/cases/scrolly/" not in p and "/cases/cases.css" in p, (lang, cid)
+
+
+def _jpeg_size(path):
+    """Ширина и высота JPEG по маркеру SOF — без Pillow (тесты без зависимостей)."""
+    with open(path, "rb") as f:
+        b = f.read(64 * 1024)
+    assert b[:2] == b"\xff\xd8", path
+    i = 2
+    while i + 9 < len(b):
+        if b[i] != 0xFF:
+            i += 1
+            continue
+        m, n = b[i + 1], int.from_bytes(b[i + 2:i + 4], "big")
+        if m in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(b[i + 7:i + 9], "big"), int.from_bytes(b[i + 5:i + 7], "big")
+        i += 2 + n
+    raise AssertionError("нет SOF: " + path)
+
+
+def test_case_images():
+    """FR-SITE289: у каждого из 1000 сценариев — картинка 1600 × 900 (не тяжелее 220 КБ); она на титуле каждой страницы кейса,
+    в превью ссылки (og:image с размером, twitter:image, image в JSON-LD) и в окне кейса на главной."""
+    import build_case_images as BI
+    idx = _index()
+    problems, _, _ = BI.run(BI.SRC, check=True)
+    assert not problems, problems[:5]
+    for cid in sorted(idx["ru"]):
+        f = os.path.join(_ROOT, "assets", "cases", "img", cid + ".jpg")
+        assert os.path.getsize(f) <= 220 * 1024, (cid, os.path.getsize(f))
+        if cid in PILOT or cid.endswith("-01"):
+            assert _jpeg_size(f) == (1600, 900), (cid, _jpeg_size(f))
+        url = "https://andre.technology/assets/cases/img/%s.jpg" % cid
+        for lang in ("ru", "en"):
+            p, where = _page(lang, cid), (lang, cid)
+            assert '<meta property="og:image" content="%s">' % url in p and '<meta name="twitter:image" content="%s">' % url in p, where
+            assert '<meta property="og:image:width" content="1600">' in p and '"image":"%s"' % url in p, where
+            # на титуле: у страницы-скроллителлинга — фоном титула, у прежней — баннером над заголовком
+            cov = '<div class="cov" aria-hidden="true"><img src="/assets/cases/img/%s.jpg" alt="" width="1600" height="900"' % cid
+            assert p.count(cov) == 1 and p.index(cov) < p.index("<h1"), where
+    home = _read("index.html")
+    assert "ii.src = '/assets/cases/img/' + id + '.jpg';" in home and ".cx-img { margin:" in home, "картинка в окне кейса на главной"
+
+
+def test_case_cards_and_header_search():
+    """FR-SITE290 (владелец 10.12: «карточки с картинками… когда поиск открывает человек — без описаний, только тайтлы и картинка»;
+    «стрелка должна быть, что можно нажать, минималистичная»): карточка кейса — миниатюра картинки сценария (640 × 360) и заголовок,
+    со стрелкой — в оглавлениях, в лентах «Похожие кейсы», в найденном на страницах кейсов и в окне кейсов главной.
+    FR-SITE291 («поиск всегда справа вверху и даже на главной — иконка»; «Ru/En поле со списком»): у всех страниц кейсов и
+    оглавлений поиск и язык списком — в шапке; на главной в шапке — лупа, она открывает поиск кейсов."""
+    import build_case_images as BI
+    idx = _index()
+    for cid in sorted(idx["ru"])[::50] + PILOT[:1]:
+        t = os.path.join(_ROOT, "assets", "cases", "thumb", cid + ".jpg")
+        assert _jpeg_size(t) == (BI.TW, BI.TH) and os.path.getsize(t) <= 60 * 1024, (cid, os.path.getsize(t))
+    card = re.compile(r'<li><a href="(/cases/(?:ru/)?([a-z]{1,2}\d\d-\d\d)/)"><img src="/assets/cases/thumb/\2\.jpg" alt="" width="640" '
+                      r'height="360" loading="lazy" decoding="async"><span>[^<]+</span></a></li>')
+    for lang, hub in (("ru", "cases/ru/index.html"), ("en", "cases/index.html")):
+        h = _read(hub)
+        assert len(card.findall(h)) == 1000 and "fa-solid" not in h[h.index("<main"):], (lang, "оглавление — карточки с картинками")
+        for cid in ("s01-01", "m09-03", "lg20-10"):
+            p, where = _page(lang, cid), (lang, cid)
+            strip = p[p.index('<ul class="row"'):]
+            strip = strip[:strip.index("</ul>")]
+            assert len(card.findall(strip)) == 24, (where, "лента похожих — карточки с картинками")
+            hdr = p[p.index('<header class="hdr"'):p.index("</header>")]
+            assert 'id="cq"' in hdr and 'id="lang-b"' in hdr and 'id="lang-m"' in hdr, (where, "поиск и язык списком — в шапке")
+            assert '<span class="lang"><a' not in p, (where, "без «EN | RU»")
+    js = _read("cases/cases.js")
+    assert "a.innerHTML = '<img src=\"/assets/cases/thumb/' + h[2][0] + '.jpg\"" in js, "найденное — карточками с картинкой"
+    assert "if (lb && lm && !document.querySelector('main.sc'))" in js, "язык списком — на всех страницах кейсов"
+    css = _read("cases/cases.css")
+    assert ".list a::before, .row a::before { content: \"\"; position: absolute; right: 0.95rem; bottom: 1rem;" in css
+    assert ".hdr { position: sticky; top: 0;" in css, "поиск всегда сверху"
+    home = _read("index.html")
+    hdr = home[home.index('<header class="hdr">'):home.index("</header>")]
+    assert hdr.index('id="hdr-q"') < hdr.index('id="lang"'), "лупа — справа вверху, перед языком"
+    assert "if ($('#hdr-q')) $('#hdr-q').addEventListener('click', function () { cxOpen(''); });" in home
+
+
+def test_web_diagram_formats_kpi():
+    """FR-SITE288: веб-схема на телефоне докручивает метрику кейса (14% → 11% → 8%), деньги — в рублях, язык — страницы."""
+    node = shutil.which("node")
+    if not node:
+        _skip("нет node")
+    probe = r"""
+var M = { kpi: ['14%', '8%'], lang: 'ru', unit: 'hour', of: ' из ', SB: { n: 6 } }, F = DiagramFmt(M),
+    E = DiagramFmt(Object.assign({}, M, { lang: 'en', kpi: ['3 days', '1 day'] }));
+console.log(JSON.stringify([F[0](0), F[0](0.5), F[0](1), F[2](55200), E[0](0.3), E[0](1), E[2](55200)]));
+"""
+    r = subprocess.run([node, "-e", _read("cases/scrolly/diagram.js") + probe], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-800:]
+    assert json.loads(r.stdout) == ["14%", "11%", "8%", "55\u00a0200\u00a0₽", "3 days", "1 day", "₽55,200"], r.stdout
+
+
+# ── в браузере ──────────────────────────────────────────────────────────────
+
+_B = {}
+
+
+def _env():
+    if "browser" in _B:
+        return _B
+    try:
+        import playwright.sync_api  # noqa: F401
+    except ImportError:
+        _skip("нет Playwright")
+    import partners_check as C
+    from tg_miniapp_check import serve
+    if not os.path.exists(C.CHROMIUM):
+        _skip("нет Chromium: " + C.CHROMIUM)
+    srv, base = serve(_ROOT)
+    browser = C.launch(C.playwright())
+    _B.update(C=C, browser=browser, base=base)
+
+    def close():
+        try:
+            browser.close()
+        finally:
+            srv.shutdown()
+    atexit.register(close)
+    return _B
+
+
+def _open(lang, cid, size):
+    e = _env()
+    ctx, pg = e["C"].new_page(e["browser"], size, lang=lang)
+    pg.goto(e["base"] + ("/cases/ru/%s/" if lang == "ru" else "/cases/%s/") % cid, wait_until="load")
+    pg.wait_for_timeout(600)
+    return ctx, pg
+
+
+def _clean(pg, where):
+    over = pg.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    assert over <= 0, (where, "переполнение по ширине", over)
+    assert not pg.errors and not pg.bad, (where, pg.errors[:3], pg.bad[:3])
+
+
+def test_render_scrolly_laptop():
+    """FR-SITE288: на ноутбуке кадр рилса — из общего движка через blob, с данными и метрикой кейса."""
+    idx = _index()
+    for lang, cid, size in (("ru", "m09-01", (1440, 900)), ("en", "m09-03", (1024, 768))):
+        ctx, pg = _open(lang, cid, size)
+        try:
+            pg.wait_for_function("() => { const w = document.getElementById('reel').contentWindow; return w && w.ANIM && w.__MODEL; }",
+                                 timeout=15000)
+            src, kpi = pg.evaluate("() => { const f = document.getElementById('reel'); return [f.src, f.contentWindow.__MODEL.kpi]; }")
+            c = idx[lang][cid]
+            assert src.startswith("blob:") and kpi == [c[12], c[13]], (lang, cid, src[:20], kpi)
+            pg.wait_for_selector(".pl.on", timeout=6000)
+            _clean(pg, (lang, cid, size))
+        finally:
+            ctx.close()
+
+
+def test_render_conclusion_two_lines():
+    """FR-SITE288: на финале вывод — ровно две строки и не шире экрана: от ноутбука до телефона 320 px, на самой длинной строке пилота."""
+    import build_case_flows as BF
+    flows = BF.load_flows()
+    longest = max(((lang, cid) for cid in PILOT for lang in ("ru", "en")),
+                  key=lambda k: max(len(x) for x in flows[k[1]]["end"][0 if k[0] == "ru" else 1].split(". ")))
+    for size in ((1440, 900), (1024, 768), (390, 844), (320, 568)):
+        for lang, cid in (longest, ("ru", "m09-03")):
+            ctx, pg = _open(lang, cid, size)
+            try:
+                pg.evaluate("() => document.fonts.ready")
+                r = pg.evaluate("""() => {
+                  const h = document.querySelector('.of-h'), of = document.querySelector('.offer'), cs = getComputedStyle(of);
+                  const box = of.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+                  const w = [...h.querySelectorAll('.ln')].map((l) => { const g = document.createRange(); g.selectNodeContents(l);
+                    return g.getBoundingClientRect().width; });
+                  return { n: w.length, w: Math.max(...w), box, h: h.getBoundingClientRect().height,
+                           lh: parseFloat(getComputedStyle(h).lineHeight), link: !!of.querySelector('.link') };
+                }""")
+                where = (lang, cid, size)
+                assert r["n"] == 2 and r["h"] <= 2 * r["lh"] + 2, (where, r)
+                assert r["w"] <= r["box"] + 0.5 and not r["link"], (where, r)
+                _clean(pg, where)
+            finally:
+                ctx.close()
+
+
+def test_render_no_black_voids():
+    """FR-SITE288 (владелец 09.12: «черных пустот быть вообще не должно»): титул телефона — по содержимому, статья сразу под ним, хвоста
+    нет, лента похожих и финал — следом; итоги по центру карточек; копирайт по центру на линии стрелки; панель схемы в конце уходит;
+    лента похожих листается стрелками клавиатуры."""
+    for lang, cid, size in (("ru", "m09-03", (512, 1057)), ("en", "m09-02", (390, 844)), ("ru", "m09-08", (320, 568)), ("ru", "m09-01", (1440, 900))):
+        ctx, pg = _open(lang, cid, size)
+        where = (lang, cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            pg.wait_for_timeout(2600)   # цифры титула докрутились
+            H = pg.evaluate("() => document.documentElement.scrollHeight")
+            for y in range(0, H + 1, int(size[1] * 0.6)):
+                pg.evaluate("(y) => scrollTo(0, y)", y)
+                pg.wait_for_timeout(40)
+            pg.evaluate("() => scrollTo(0, document.documentElement.scrollHeight)")
+            pg.wait_for_timeout(900)
+            r = pg.evaluate("""() => {
+              const R = (s) => { const q = document.querySelector(s).getBoundingClientRect(); return { t: q.top + scrollY, b: q.bottom + scrollY, h: q.height }; };
+              const steps = [...document.querySelectorAll('.step')], first = R('.step'), last = steps[steps.length - 1].getBoundingClientRect().bottom + scrollY;
+              const act = R('.intro .actions'), strip = R('.rel .row'), oh = R('.of-h'), off = R('.offer'), card = R('.of-card');
+              const kp = [...document.querySelectorAll('.kpi')].map((k) => { const q = k.getBoundingClientRect(), c = [...k.children].filter((x) => x.offsetHeight);
+                return Math.abs((Math.min(...c.map((x) => x.getBoundingClientRect().top)) - q.top) - (q.bottom - Math.max(...c.map((x) => x.getBoundingClientRect().bottom)))); });
+              const g = document.createRange(); g.selectNodeContents(document.querySelector('.by')); const by = g.getBoundingClientRect(), up = document.querySelector('.up').getBoundingClientRect();
+              return { wide: matchMedia('(min-width: 860px), (min-width: 560px) and (min-aspect-ratio: 5/4)').matches, introH: R('.intro').h, vh: innerHeight,
+                gaps: [first.t - act.b, strip.t - last, oh.t - strip.b], tail: document.querySelector('.tail').offsetHeight,
+                offH: off.h, below: off.b - card.b, kp: Math.max(...kp), byX: (by.left + by.right) / 2 - innerWidth / 2,
+                byY: (by.top + by.bottom) / 2 - (up.top + up.bottom) / 2, byHitsUp: by.right > up.left - 4,
+                glow: getComputedStyle(document.querySelector('.offer'), '::before').content, panelIn: document.querySelector('.pl').classList.contains('in'),
+                cards: [...document.querySelectorAll('.rel .row a')].map((a) => { const q = a.getBoundingClientRect(), t = document.createRange(); t.selectNodeContents(a);
+                  const c = t.getBoundingClientRect(); return { d: Math.abs((c.top - q.top) - (q.bottom - c.bottom)), two: c.height > 1.6 * parseFloat(getComputedStyle(a).lineHeight) }; }) };
+            }""")
+            assert r["tail"] == 0 and max(r["gaps"]) < 160, (where, r)
+            assert r["wide"] or r["introH"] <= r["vh"], (where, r)
+            assert r["offH"] <= r["vh"] and r["below"] < 110 and r["glow"] in ("none", "normal"), (where, r)
+            assert r["kp"] <= 3, (where, "итоги — по центру карточек", r)
+            assert abs(r["byX"]) <= 2 and abs(r["byY"]) <= 2 and not r["byHitsUp"], (where, "копирайт — по центру, на линии стрелки", r)
+            assert not r["panelIn"], (where, "панель схемы в конце уходит", r)
+            # владелец 09.12: «где по 2 строки кейс — посередине» — название в карточке похожих по центру по высоте, в одну строку и в две
+            assert r["cards"] and max(c["d"] for c in r["cards"]) <= 2 and any(c["two"] for c in r["cards"]), (where, "название — по середине карточки", r["cards"])
+            # лента похожих — стрелками клавиатуры
+            pg.focus(".rel .row")
+            x0 = pg.evaluate("() => document.querySelector('.rel .row').scrollLeft")
+            pg.keyboard.press("ArrowRight")
+            pg.wait_for_timeout(700)
+            assert pg.evaluate("() => document.querySelector('.rel .row').scrollLeft") > x0 + 100, (where, "стрелка вправо листает ленту")
+            _clean(pg, where)
+        finally:
+            ctx.close()
+
+
+# связи общего плана (лента строками: обзоры в панели) — ни один прямой отрезок не идёт по рамке этапа
+_BORDER_JS = """() => {
+  const bad = [];
+  document.querySelectorAll('.panel .ph.w svg').forEach((svg) => {
+    const rs = [...svg.querySelectorAll('rect.frw')].map((r) => ({ x: +r.getAttribute('x'), y: +r.getAttribute('y'),
+      w: +r.getAttribute('width'), h: +r.getAttribute('height') }));
+    const seg = (a, b) => rs.forEach((r) => {
+      const v = Math.abs(a[0] - b[0]) < 0.5 && Math.abs(a[1] - b[1]) > 12, h = Math.abs(a[1] - b[1]) < 0.5 && Math.abs(a[0] - b[0]) > 12;
+      if (v) { const lo = Math.max(Math.min(a[1], b[1]), r.y), hi = Math.min(Math.max(a[1], b[1]), r.y + r.h);
+        if (hi - lo > 6 && (Math.abs(a[0] - r.x) < 5 || Math.abs(a[0] - r.x - r.w) < 5)) bad.push(['v', a, b, r]); }
+      if (h) { const lo = Math.max(Math.min(a[0], b[0]), r.x), hi = Math.min(Math.max(a[0], b[0]), r.x + r.w);
+        if (hi - lo > 6 && (Math.abs(a[1] - r.y) < 5 || Math.abs(a[1] - r.y - r.h) < 5)) bad.push(['h', a, b, r]); }
+    });
+    svg.querySelectorAll('.e path.bs').forEach((p) => {
+      const t = p.getAttribute('d').match(/[MLQC]|-?[0-9.]+/g); let cur = null, k = 0;
+      while (k < t.length) {
+        const c = t[k++];
+        if (c === 'M') { cur = [+t[k], +t[k + 1]]; k += 2; }
+        else if (c === 'L') { const n = [+t[k], +t[k + 1]]; k += 2; seg(cur, n); cur = n; }
+        else if (c === 'Q') { cur = [+t[k + 2], +t[k + 3]]; k += 4; }
+        else if (c === 'C') { cur = [+t[k + 4], +t[k + 5]]; k += 6; }
+      }
+    });
+  });
+  return { bad: bad.slice(0, 3), n: document.querySelectorAll('.panel .ph.w svg').length };
+}"""
+
+
+def test_render_cover_image_then_diagram():
+    """FR-SITE289, FR-SITE288 (владелец 10.12: «картинки будут на первом тайтле… а схема появляется только когда листать уже
+    начинаешь»): на титуле — картинка сценария, схемы нет. Телефон: картинка — верх титула во всю ширину, под ней надпись, заголовок,
+    цифры и кнопка (на первом экране до 320 × 568); панель со схемой выезжает с первых пикселей прокрутки и дальше видна всё время.
+    Ноутбук: картинка — фоном всего первого экрана, кадр рилса скрыт и проявляется, как только начали листать. Связи общего плана
+    в панели — снаружи рамок этапов: ни один отрезок не идёт по рамке (у всех кейсов пилота)."""
+    for lang, cid, size in (("ru", "m09-03", (512, 1057)), ("en", "m09-02", (390, 844)), ("ru", "m09-06", (375, 667)), ("en", "m09-08", (320, 568)),
+                            ("ru", "m09-01", (1440, 900)), ("en", "m09-05", (1024, 768))):
+        ctx, pg = _open(lang, cid, size)
+        where = (lang, cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            pg.wait_for_function("() => { const i = document.querySelector('.cov img'); return i && i.complete && i.naturalWidth; }", timeout=8000)
+            pg.wait_for_timeout(1500)
+            r = pg.evaluate("""async () => {
+              const q = (s) => document.querySelector(s).getBoundingClientRect(), cov = q('.cov'), pl = document.querySelector('.pl');
+              const st = document.querySelector('.step'), top0 = st.getBoundingClientRect().top + scrollY, gaps = [];
+              const r = { cov: [cov.top, cov.bottom, cov.left, cov.right], img: document.querySelector('.cov img').naturalWidth,
+                h1: q('h1').top, actB: q('.intro .actions').bottom, vw: innerWidth, vh: innerHeight, panel: !!document.querySelector('.intro .panel'),
+                pin0: pl.classList.contains('in'), plOp0: +getComputedStyle(pl).opacity,
+                wide: matchMedia('(min-width: 860px), (min-width: 560px) and (min-aspect-ratio: 5/4)').matches };
+              for (let y = 6; y <= top0; y += 6) {
+                scrollTo(0, y); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+                if (!r.wide && !pl.classList.contains('in')) gaps.push(y);
+              }
+              await new Promise((r) => setTimeout(r, 700));
+              r.plOp1 = +getComputedStyle(pl).opacity; r.gaps = gaps.slice(0, 5);
+              return r;
+            }""")
+            assert r["img"] == 1600 and not r["panel"], (where, "на титуле — картинка, схемы нет", r)
+            assert r["actB"] <= r["vh"], (where, "кнопка и «Читать кейс» — на первом экране", r)
+            assert abs(r["cov"][2]) <= 1 and abs(r["cov"][3] - r["vw"]) <= 1 and r["cov"][0] <= 0, (where, "картинка — во всю ширину от верха", r)
+            if r["wide"]:
+                assert abs(r["cov"][1] - r["vh"]) <= 1 and r["plOp0"] == 0 and r["plOp1"] == 1, (where, "ноутбук: картинка — весь экран, рилс — с прокруткой", r)
+            else:
+                assert r["cov"][1] >= 110 and r["cov"][1] - 40 <= r["h1"], (where, "телефон: картинка — верх титула, заголовок под ней", r)
+                assert not r["pin0"] and not r["gaps"], (where, "телефон: панели на титуле нет, с первых пикселей прокрутки — есть", r)
+            _clean(pg, where)
+        finally:
+            ctx.close()
+    for cid in PILOT:
+        ctx, pg = _open("ru", cid, (390, 844))
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            r = pg.evaluate(_BORDER_JS)
+            assert r["n"] >= 2 and not r["bad"], (cid, "связь общего плана идёт по рамке этапа", r)
+        finally:
+            ctx.close()
+
+
+def test_render_cover_is_own_screen():
+    """FR-SITE288 (владелец 09.12: «титул — страница отдельная, хорошо выровненная, потом её листать начинаем красиво»): титул — ровно
+    первый экран, статьи на нём нет; на ноутбуке содержимое — посередине между шапкой и низом, на телефоне — под картинкой сценария,
+    кнопка и «Читать кейс» — у низа экрана (FR-SITE289); прокрутка
+    не останавливается между титулом и статьёй — доезжает вниз к началу статьи (первый блок у верха: на телефоне сразу под панелью
+    со схемой, на ноутбуке под шапкой, титул ушёл целиком) или вверх на титул; дальше по статье листается свободно."""
+    for lang, cid, size in (("ru", "m09-03", (512, 1057)), ("en", "m09-02", (390, 844)), ("ru", "m09-08", (375, 667)), ("en", "m09-05", (320, 568)),
+                            ("ru", "m09-01", (1440, 900)), ("en", "m09-03", (1024, 768))):
+        ctx, pg = _open(lang, cid, size)
+        where = (lang, cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            pg.wait_for_timeout(1800)
+            r = pg.evaluate("""() => { const hb = document.getElementById('hdr').getBoundingClientRect().bottom;
+              return { top: document.querySelector('.kicker').getBoundingClientRect().top - hb, bottom: innerHeight - document.querySelector('.more').getBoundingClientRect().bottom,
+                intro: document.querySelector('.intro').offsetHeight, step: document.querySelector('.step').getBoundingClientRect().top, vh: innerHeight,
+                wide: matchMedia('(min-width: 860px), (min-width: 560px) and (min-aspect-ratio: 5/4)').matches }; }""")
+            assert abs(r["intro"] - r["vh"]) <= 1 and r["step"] >= r["vh"] - 1, (where, "титул — ровно первый экран, статья — со второго", r)
+            if r["wide"]:
+                assert abs(r["top"] - r["bottom"]) <= 8, (where, "содержимое титула — посередине", r)
+            else:
+                assert 8 <= r["bottom"] <= 30, (where, "телефон: кнопка и «Читать кейс» — у низа экрана, под картинкой", r)
+            land = """() => { const st = document.querySelector('.step').getBoundingClientRect().top, pl = document.querySelector('.pl');
+              return { y: scrollY, step: st, pl: pl.getBoundingClientRect().bottom, pin: pl.classList.contains('in'), hb: document.getElementById('hdr').getBoundingClientRect().bottom,
+                out: +getComputedStyle(document.querySelector('.intro')).getPropertyValue('--out'), wide: matchMedia('(min-width: 860px), (min-width: 560px) and (min-aspect-ratio: 5/4)').matches }; }"""
+            pg.mouse.move(size[0] / 2, size[1] / 2)
+            pg.mouse.wheel(0, 120)
+            pg.wait_for_timeout(1500)
+            a = pg.evaluate(land)
+            if a["wide"]:
+                assert 30 <= a["step"] - a["hb"] <= 70 and a["out"] >= 0.999, (where, "ноутбук: к началу статьи, титул ушёл целиком", a)
+            else:
+                assert a["pin"] and 10 <= a["step"] - a["pl"] <= 40, (where, "телефон: первый блок — сразу под панелью", a)
+            pg.mouse.wheel(0, -150)
+            pg.wait_for_timeout(1500)
+            assert pg.evaluate("() => scrollY") == 0, (where, "вверх — снова на титул")
+            y3 = pg.evaluate("() => { scrollTo(0, document.querySelectorAll('.step')[3].getBoundingClientRect().top + scrollY - 200); return scrollY; }")
+            pg.wait_for_timeout(600)
+            pg.mouse.wheel(0, 100)
+            pg.wait_for_timeout(900)
+            assert abs(pg.evaluate("() => scrollY") - y3 - 100) <= 12, (where, "по статье листается свободно", y3)
+            _clean(pg, where)
+        finally:
+            ctx.close()
+
+
+def test_render_search_cards_and_header():
+    """FR-SITE290, FR-SITE291: лупа в шапке главной открывает поиск кейсов (курсор — в строке), найденное — карточками с картинкой;
+    в оглавлении поиск в шапке, шапка не уезжает; язык — списком. Телефон и ноутбук, без бокового скролла."""
+    e = _env()
+    for size in ((390, 844), (1440, 900)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang="ru")
+        try:
+            pg.goto(e["base"] + "/?lang=ru", wait_until="load")
+            pg.wait_for_timeout(500)
+            pg.click("#hdr-q")
+            pg.wait_for_function("() => document.querySelectorAll('#cx-list .cx-it img').length >= 12", timeout=8000)
+            r = pg.evaluate("""() => ({ open: !document.getElementById('cx').hidden, focus: document.activeElement.id,
+                b: [...document.querySelectorAll('#cx-list .cx-it b')].slice(0, 3).map((x) => x.textContent) })""")
+            assert r["open"] and r["focus"] == "cx-in" and all(r["b"]), (size, r)
+            pg.goto(e["base"] + "/cases/ru/", wait_until="load")
+            pg.wait_for_timeout(300)
+            pg.click("#lang-b")
+            assert pg.evaluate("() => !document.getElementById('lang-m').hidden"), (size, "язык — списком")
+            pg.mouse.click(5, size[1] - 5)
+            pg.click("#cq")
+            pg.keyboard.type("стоматолог")
+            pg.wait_for_timeout(500)
+            r = pg.evaluate("""() => { scrollTo(0, 2000); const v = [...document.querySelectorAll('.list li')].filter((x) => x.offsetParent);
+                return { n: v.length, img: v.every((li) => li.querySelector('img')), sw: document.documentElement.scrollWidth - innerWidth }; }""")
+            pg.wait_for_timeout(200)
+            top = pg.evaluate("() => document.querySelector('.hdr').getBoundingClientRect().top")
+            assert r["n"] >= 10 and r["img"] and r["sw"] <= 0 and abs(top) < 1, (size, r, top)
+            assert not pg.errors, (size, pg.errors[:3])
+        finally:
+            ctx.close()
+
+
+def test_render_scrolly_phone():
+    """FR-SITE288: на телефоне титул — один экран (кнопка видна сразу), схема — веб-панель под шапкой со своим шрифтом карточек,
+    кадр рилса не грузится."""
+    for lang, cid, size in (("ru", "m09-06", (390, 844)), ("en", "m09-02", (320, 568))):
+        ctx, pg = _open(lang, cid, size)
+        try:
+            # шрифт Font Awesome главной не перехватывает карточки схемы (класс .fa) — подложим его правило
+            pg.add_style_tag(content=".fa{font-family:FontAwesome;font-weight:400;font-style:normal}")
+            # титул встал на место: шрифты пришли, строки докатили анимацию подъёма (16 px снизу)
+            pg.evaluate("() => document.fonts.ready")
+            pg.wait_for_timeout(1800)
+            bottom = pg.evaluate("() => document.querySelector('.intro .actions').getBoundingClientRect().bottom")
+            assert bottom <= size[1], (lang, cid, "кнопка титула ниже экрана", bottom)
+            assert pg.evaluate("() => !document.getElementById('reel').hasAttribute('src')"), (lang, cid)
+            y = pg.evaluate("() => document.querySelector('.step[data-a=\"ops:1\"]').getBoundingClientRect().top + scrollY")
+            pg.evaluate("(y) => scrollTo(0, y)", y - size[1] / 2)
+            pg.wait_for_selector(".pl.in", timeout=4000)
+            fam = pg.evaluate("() => getComputedStyle(document.querySelector('.pl .panel .nm')).fontFamily")
+            assert "JetBrains Mono" in fam, (lang, cid, fam)
+            _clean(pg, (lang, cid, size))
+        finally:
+            ctx.close()
+
+
+if __name__ == "__main__":
+    failed = skipped = 0
+    for name, fn in sorted(globals().items(), key=lambda kv: (kv[0].startswith("test_render"), kv[0])):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print("ok   %s" % name)
+            except Skip as e:
+                skipped += 1
+                print("skip %s: %s" % (name, e))
+            except Exception as e:  # AssertionError и любые сбои
+                failed += 1
+                print("FAIL %s: %s: %s" % (name, type(e).__name__, e))
+    print("\nСтраницы кейсов со схемой: %s, пропущено %d" % ("ПРОВАЛОВ %d" % failed if failed else "все тесты пройдены", skipped))
+    raise SystemExit(1 if failed else 0)
