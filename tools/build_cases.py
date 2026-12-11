@@ -37,8 +37,10 @@ import build_case_pages  # noqa: E402 — страницы кейсов для �
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EN_DIR = os.path.join(ROOT, 'tools', 'cases', 'en')
 NUM_DIR = os.path.join(ROOT, 'tools', 'cases', 'num')
-# поля сценария, в которых сайт правит цифры (FR-SITE294): заголовок, вопрос, объём, тексты, метрика и хук
-NUM_KEYS = ('title', 'question', 'volume', 'as_is', 'to_be', 'human', 'kpi', 'before', 'after', 'hook')
+# поля сценария, в которых сайт правит цифры (FR-SITE294): заголовок, вопрос, объём, тексты, метрика и хук;
+# FR-SITE301 (ошибки в сценариях): ещё «бизнес», системы и агенты — агенты списком, как в сценарии
+NUM_KEYS = ('title', 'question', 'volume', 'as_is', 'to_be', 'human', 'kpi', 'before', 'after', 'hook',
+            'company', 'systems', 'agents')
 SEGS = ['s', 'm', 'sm', 'md', 'lg']
 SEG_TXT = {
     'ru': {'s': ('Соло', '1 человек'), 'm': ('Микро', '2–15 человек'), 'sm': ('Малый', '16–100 человек'),
@@ -192,7 +194,8 @@ def load(src):
 def apply_num(data):
     """Цифры кейсов сайта (FR-SITE294; владелец 11.12: «пройдись по всем цифрам на всех кейсах… реалистично, но чтобы выглядело
     прям вау»): tools/cases/num/<код>.json — {id: {поле: русский текст}} поверх сценариев andre-ai-cases (их базу правят другие
-    сессии — её не трогаем). Английский — в переводах tools/cases/en, отпечатки — по уже поправленному русскому."""
+    сессии — её не трогаем). Английский — в переводах tools/cases/en, отпечатки — по уже поправленному русскому.
+    Тем же слоем сайт правит ошибки в самих сценариях (FR-SITE301; владелец 11.12: «правь ошибки»)."""
     if not os.path.isdir(NUM_DIR):
         return
     for f in sorted(os.listdir(NUM_DIR)):
@@ -203,9 +206,12 @@ def apply_num(data):
         for cid, fix in json.load(open(os.path.join(NUM_DIR, f), encoding='utf-8')).items():
             if cid not in by:
                 sys.exit('✗ tools/cases/num/%s: нет сценария %s' % (f, cid))
-            bad = sorted(set(fix) - set(NUM_KEYS)) + [k for k, v in fix.items() if not isinstance(v, str) or not v.strip()]
+            ok = lambda k, v: (isinstance(v, list) and v and all(isinstance(x, str) and x.strip() for x in v)  # noqa: E731
+                               if k == 'agents' else isinstance(v, str) and v.strip())
+            bad = sorted(set(fix) - set(NUM_KEYS)) + [k for k, v in fix.items() if not ok(k, v)]
             if bad:
-                sys.exit('✗ tools/cases/num/%s: %s — поля %s (можно только %s, непустой текст)' % (f, cid, bad, ', '.join(NUM_KEYS)))
+                sys.exit('✗ tools/cases/num/%s: %s — поля %s (можно только %s, непустой текст; агенты — список)'
+                         % (f, cid, bad, ', '.join(NUM_KEYS)))
             by[cid].update(fix)
 
 
