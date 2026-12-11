@@ -86,7 +86,7 @@
 <section class="step" data-a="tobe:0"><p>On an alert, the monitoring agent immediately gathers logs and metrics of the affected service from Zabbix and Grafana.</p></section>
 <section class="step" data-a="tobe:1"><p>The outage investigation agent pulls up the latest deployments and configuration changes in Kubernetes.</p></section>
 <section class="step" data-a="tobe:2"><p>It matches them against the outage and suggests a likely cause and fix.</p></section>
-<section class="step" data-a="tobe:3"><p>The engineer checks the agent’s theory — first triage takes 10 minutes; complex outages they handle personally and approve risky changes.</p></section>
+<section class="step" data-a="tobe:3"><p>The engineer checks the agent’s theory — first triage takes 10 minutes; complex outages they handle personally and approve risky changes.</p><aside class="nu" aria-label="The catch"><p>Rolling back a release is easy if it only changed code. If a database migration went out with it, the old version may not work with the new schema — the engineer checks that before rolling back.</p></aside></section>
 <section class="step" data-a="tobe:4"><p>The cloud cost analysis agent uses cloud data to calculate what each option will cost the client.</p></section>
 <section class="step" data-a="tobe:5"><p>If scaling goes beyond the limit, the agent does not decide: the manager agrees the budget and service level with the client.</p></section>
 <section class="step" data-a="tobe:6"><p>Allowed operations — restart, rollback, scaling within the limit — the operations agent carries out itself and reports in Telegram.</p></section>
