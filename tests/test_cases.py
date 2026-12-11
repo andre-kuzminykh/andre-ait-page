@@ -303,45 +303,24 @@ def test_case_conclusion_is_agent_then_human():
 
 # ── нюанс у шага «Стало» (FR-SITE297) ──────────────────────────────────────
 
-NU_RU, NU_EN = 220, 240   # знаков: одна-две фразы (владелец 11.12: «что сказать интересного о нюансах, но не много»)
-NU_BANAL = re.compile(r"может ошибаться|человек проверяет|can make mistakes|a human checks", re.I)
-
-
 def _nuances():
     import build_case_pages as P
     return P.nuances()
 
 
-def _stems(t):
-    return {w[:5] for w in re.findall(r"[а-яё]{5,}", t.lower())}
-
-
 def test_case_nuances_data():
-    """FR-SITE297: нюанс — у шага «Стало», который есть в схеме кейса (имя шага сверяется: шаг сдвинули — тест падает); одна-две фразы,
-    по-английски без кириллицы; цифры — только из самого кейса; без общих слов; о своём кейсе (есть слово из его текстов); у пилота —
-    у всех десяти."""
+    """FR-SITE297: нюанс есть у каждого из 1000 кейсов — у шага «Стало», который есть в схеме (имя шага сверяется: шаг сдвинули —
+    тест падает); одна-две фразы, по-русски до 220 знаков, по-английски до 240 и без кириллицы; цифры — только из самого кейса; без
+    общих слов и канцелярита; о своём кейсе (есть слово из его текстов); тексты не повторяются. Проверки — tools/cases/kit/nukit.py."""
     import build_case_flows as BF
-    flows, idx, nu = BF.load_flows(), _index(), _nuances()
+    sys.path.insert(0, os.path.join(_ROOT, "tools", "cases", "kit"))
+    import nukit
+    flows, nu = BF.load_flows(), _nuances()
     assert set(PILOT) <= set(nu), sorted(set(PILOT) - set(nu))
-    seen = {}
-    for cid, x in sorted(nu.items()):
-        assert set(x) == {"tobe", "n", "ru", "en"}, (cid, sorted(x))
-        f = flows[cid]
-        assert isinstance(x["tobe"], int) and 0 <= x["tobe"] < len(f["tobe"]), cid
-        assert f["tobe"][x["tobe"]]["n"][0] == x["n"], (cid, "шаг сдвинулся в схеме", x["n"])
-        ru, en = x["ru"], x["en"]
-        assert 0 < len(ru) <= NU_RU and 0 < len(en) <= NU_EN, (cid, len(ru), len(en))
-        import build_case_pages as P
-        assert len(P.sentences(ru)) <= 2 and len(P.sentences(en)) <= 2, (cid, "больше двух фраз")
-        assert CYR.search(ru) and not CYR.search(en), (cid, CYR.findall(en)[:5])
-        assert not NU_BANAL.search(ru) and not NU_BANAL.search(en), (cid, "общие слова")
-        own = json.dumps([f, idx["ru"][cid], idx["en"][cid]], ensure_ascii=False)
-        for lang, t in (("ru", ru), ("en", en)):
-            for num in re.findall(r"\d+(?:[.,]\d+)?", t):
-                assert num in own, (cid, lang, "цифры нет в кейсе", num)
-        assert _stems(ru) & _stems(own), (cid, "ни одного слова кейса — нюанс подходит куда угодно")
-        assert ru not in seen, (cid, "тот же текст, что у", seen.get(ru))
-        seen[ru] = cid
+    miss = sorted(set(flows) - set(nu))
+    assert not miss, ("нет нюанса", len(miss), miss[:10])
+    bad = nukit.problems()
+    assert not bad, (len(bad), bad[:10])
 
 
 def test_case_nuance_on_page():
@@ -358,9 +337,79 @@ def test_case_nuance_on_page():
             want = ('<p>%s</p><aside class="nu" aria-label="%s"><p>%s</p></aside>'
                     % (P.e(s["t"][li]), P.UI[lang]["nu"], P.e(x[lang])))
             assert p.count('class="nu"') == 1 and want in art, (lang, cid)
-    bare = next(cid for cid in sorted(flows) if cid not in nu)
+    for bare in [cid for cid in sorted(flows) if cid not in nu][:1]:   # пока не у всех: страница без нюанса — без врезки
+        for lang in ("ru", "en"):
+            assert 'class="nu"' not in _page(lang, bare), (lang, bare)
+
+
+def test_no_whatsapp_in_cases():
+    """FR-SITE298: в кейсах WhatsApp заменён на Telegram (владелец 11.12: «вотсап на тг»). Пара «WhatsApp и Telegram» — один Telegram,
+    союз в перечне остаётся, системы без повтора, «Telegram-канал» не склеивается с чатом. Слова WhatsApp нет ни в индексе кейсов, ни в
+    слоях сайта (переводы, схемы, цифры, нюансы), ни на страницах и в лентах главной. Фразы людей для поиска (tools/cases/q) — как люди
+    пишут запрос, их не трогаем: «запись в ватсапе» по-прежнему находит такой кейс."""
+    import build_cases as B
+    f = B.no_whatsapp
+    assert f("WhatsApp, Telegram, телефония", True) == "Telegram, телефония"
+    assert f("Авито, Telegram, VK, WhatsApp", True) == "Авито, Telegram, VK"
+    assert f("отвечает в WhatsApp и Telegram, а сложное — администратору") == "отвечает в Telegram, а сложное — администратору"
+    assert f("в VK, WhatsApp и Telegram") == "в VK и Telegram" and f("в VK, Telegram и WhatsApp") == "в VK и Telegram"
+    assert f("в WhatsApp, ВКонтакте или Telegram — сразу") == "в Telegram или ВКонтакте — сразу"
+    assert f("replies in WhatsApp and Telegram") == "replies in Telegram" and f("смету в WhatsApp: что") == "смету в Telegram: что"
+    assert f("пишет в WhatsApp и Telegram-канал") == "пишет в Telegram и Telegram-канал"
+    wa = re.compile("whatsapp", re.I)
+    files = [os.path.join(_ROOT, "assets", "cases", l + ".json") for l in ("ru", "en")] + [os.path.join(_ROOT, "index.html")]
+    for d in ("en", "flow", os.path.join("flow", "out"), "num", "nuance"):
+        p = os.path.join(_ROOT, "tools", "cases", d)
+        files += [os.path.join(p, n) for n in sorted(os.listdir(p)) if n.endswith(".json")]
+    bad = [os.path.relpath(p, _ROOT) for p in files if wa.search(open(p, encoding="utf-8").read())]
+    for top in (os.path.join(_ROOT, "cases"), os.path.join(_ROOT, "cases", "ru")):
+        for cid in sorted(os.listdir(top)):
+            p = os.path.join(top, cid, "index.html")
+            if os.path.exists(p) and wa.search(open(p, encoding="utf-8").read()):
+                bad.append(os.path.relpath(p, _ROOT))
+    assert not bad, "WhatsApp: " + ", ".join(bad[:10])
+
+
+def test_case_toggle_icons():
+    """FR-SITE299: переключатель «Было / Стало» у схемы — значки человека и робота, без стрелки и меньше (владелец 11.12: «сделай как
+    тут было стало только вот человек и робот но без стрелки и скролл поменьше размер», «поменьше» — сам переключатель). На ноутбуке —
+    в кадре схемы (правка сборки движка), на телефоне — над цифрами панели; слова остаются подсказкой."""
+    import build_case_pages as BP
+    reel = _read("cases/scrolly/reel.html")
+    assert '$("segA").innerHTML = icon("human", "#F97316"); $("segB").innerHTML = icon("ai", "#a071ff");' in reel
+    assert '$("segA").title = C.seg[0]; $("segB").title = C.seg[1];' in reel and "textContent = C.seg" not in reel
+    assert ".toggle .seg { position: relative; width: 62px; height: 48px;" in reel and 'translateX(" + (62 * g) + "px)' in reel
+    assert "180 * g" not in reel
+    css, js = _read("cases/scrolly/page.css"), _read("cases/scrolly/page.js")
+    assert ".tg{display:none}" in css and ".pl.st .tk{transform:translateX(34px)}" in css
+    assert 'pl.classList.toggle("st", after(i))' in js and "dg.set(i, force)" in js
     for lang in ("ru", "en"):
-        assert 'class="nu"' not in _page(lang, bare), (lang, bare)
+        for cid in PILOT[:3] + ["s05-03", "lg19-07"]:
+            h = _page(lang, cid)
+            assert h.count(BP.TOGGLE) == 1, (lang, cid)
+            assert h.index(BP.TOGGLE) < h.index('<div class="panel"></div>'), (lang, cid)
+    # без стрелки: в переключателе только ползунок и два значка
+    assert BP.TOGGLE.count("<svg") == 2 and "→" not in BP.TOGGLE and "arrow" not in BP.TOGGLE
+
+
+def test_case_header_cta():
+    """FR-SITE300: кнопка в шапке кейса — «ИИ-трансформация» / «AI Transformation», как на главной (владелец 11.12: «"ИИ диагностика"
+    неровно и пусть будет ИИ-трансформация»). Неразрывного дефиса «‑» на страницах кейсов нет: в JetBrains Mono его нет, и он
+    рисовался чужим шрифтом."""
+    want = {"ru": "ИИ-трансформация", "en": "AI Transformation"}
+    cta = re.compile(r'<a class="btn cta" href="([^"]+)">([^<]+)<')
+    nb = []
+    for lang, top in (("en", os.path.join(_ROOT, "cases")), ("ru", os.path.join(_ROOT, "cases", "ru"))):
+        for cid in sorted(os.listdir(top)):
+            p = os.path.join(top, cid, "index.html")
+            if not re.match(r"^[a-z]+\d\d-\d\d$", cid) or not os.path.exists(p):
+                continue
+            h = open(p, encoding="utf-8").read()
+            m = cta.search(h)
+            assert m and m.group(2) == want[lang] and "maturity.andre.technology" in m.group(1), (lang, cid, m and m.group(2))
+            if "\u2011" in h:
+                nb.append((lang, cid))
+    assert not nb, nb[:5]
 
 
 def test_case_without_flow_keeps_old_page():
@@ -1114,6 +1163,57 @@ def test_render_scrolly_phone():
             _clean(pg, (lang, cid, size))
         finally:
             ctx.close()
+
+
+def test_render_case_toggle():
+    """FR-SITE299: переключатель «человек / робот». Ноутбук: в кадре схемы два значка вместо слов, переключатель узкий. Телефон: над
+    цифрами панели, маленький; на шагах «Было» — человек, на шагах «Стало» — робот."""
+    ctx, pg = _open("ru", "m09-06", (1440, 900))
+    try:
+        pg.wait_for_function("() => { const w = document.getElementById('reel').contentWindow; return w && w.ANIM && w.__MODEL; }",
+                             timeout=15000)
+        r = pg.evaluate("""() => { const d = document.getElementById('reel').contentDocument, t = d.querySelector('.toggle');
+            return { w: t.offsetWidth, h: t.offsetHeight, svg: t.querySelectorAll('.seg svg').length, txt: t.textContent.trim(),
+                     tips: [d.getElementById('segA').title, d.getElementById('segB').title] }; }""")
+        assert r["svg"] == 2 and not r["txt"] and r["tips"] == ["Было", "Стало"], r
+        assert r["w"] <= 140 and r["h"] <= 60, r
+        _clean(pg, ("ru", "m09-06", "laptop"))
+    finally:
+        ctx.close()
+    for lang, cid, size in (("ru", "m09-06", (390, 844)), ("en", "m09-02", (320, 568))):
+        ctx, pg = _open(lang, cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            for a, st in (("ops:1", False), ("tobe:1", True)):
+                y = pg.evaluate("(a) => document.querySelector('.step[data-a=\"' + a + '\"]').getBoundingClientRect().top + scrollY", a)
+                pg.evaluate("(y) => scrollTo(0, y)", y - size[1] / 2)
+                pg.wait_for_selector(".pl.in", timeout=4000)
+                pg.wait_for_timeout(1200)
+                r = pg.evaluate("""() => { const t = document.querySelector('.pl .tg'), b = t.getBoundingClientRect(),
+                    m = document.querySelector('.pl .bar').getBoundingClientRect();
+                    return { st: document.querySelector('.pl').classList.contains('st'), w: b.width, h: b.height,
+                             c: (b.left + b.right) / 2, above: b.bottom <= m.top + 0.5, vis: getComputedStyle(t).display }; }""")
+                assert r["vis"] == "flex" and r["st"] == st and r["above"], (lang, cid, a, r)
+                assert r["w"] <= 90 and r["h"] <= 32 and abs(r["c"] - size[0] / 2) < 2, (lang, cid, a, r)
+            _clean(pg, (lang, cid, size))
+        finally:
+            ctx.close()
+
+
+def test_render_header_cta_fits():
+    """FR-SITE300: шапка кейса с кнопкой «ИИ-трансформация» — в один ряд, кнопка в одну строку и в экране, без бокового скролла."""
+    for lang in ("ru", "en"):
+        for size in ((320, 568), (390, 844), (1440, 900)):
+            ctx, pg = _open(lang, "m09-04", size)
+            try:
+                r = pg.evaluate("""() => { const c = document.querySelector('.cta'), b = c.getBoundingClientRect(),
+                    l = document.querySelector('.hdr .logo').getBoundingClientRect(), g = document.querySelector('.hdr-r').getBoundingClientRect();
+                    return { t: c.textContent.trim(), r: b.right, h: b.height, gap: g.left - l.right, fit: c.scrollWidth <= c.clientWidth }; }""")
+                assert r["t"] == ("ИИ-трансформация" if lang == "ru" else "AI Transformation"), (lang, size, r)
+                assert r["r"] <= size[0] and r["h"] < 70 and r["gap"] >= 8 and r["fit"], (lang, size, r)
+                _clean(pg, (lang, size))
+            finally:
+                ctx.close()
 
 
 def test_render_nuance():

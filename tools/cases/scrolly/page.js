@@ -144,19 +144,23 @@
   // телефон: состояние веб-схемы по блоку; с общего плана в шаги и обратно — растворение, а в шаги — ещё и с контура процесса,
   // откуда камера сама плавно наезжает на первый шаг (как в кадре рилса на ноутбуке)
   const lead = (i) => i < D.lead;
+  // FR-SITE299: переключатель над схемой (человек → робот) — на «Стало», как только схема перешла к процессу «Стало»
+  // (фаза состояния — как в derive() веб-схемы: шаги «Было», общий план «Было» и контур процесса — ещё «Было»)
+  const after = (i) => !/^(ops|overview|start)$/.test((M.states[i] || { k: "hero" }).k);
+  const show = (i, force) => { dg.set(i, force); pl.classList.toggle("st", after(i)); };
   function phone(i) {
     if (i === pidx) return;
     const was = pidx;
     pidx = i;
     clearTimeout(pT);
-    if (calm.matches || was === -2 || lead(was) === lead(i)) { pp.classList.remove("cut"); return dg.set(i); }
+    if (calm.matches || was === -2 || lead(was) === lead(i)) { pp.classList.remove("cut"); return show(i); }
     pp.classList.add("cut");
     pT = setTimeout(() => {
       pp.classList.add("nt");
-      dg.set(lead(i) ? i : S0, true);
+      show(lead(i) ? i : S0, true);
       void pp.offsetWidth;
       pp.classList.remove("nt", "cut");
-      if (!lead(i)) pT = setTimeout(() => dg.set(i), 450);
+      if (!lead(i)) pT = setTimeout(() => show(i), 450);
     }, 300);
   }
   function activeIdx() {

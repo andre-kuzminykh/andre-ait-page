@@ -66,6 +66,69 @@ MQ_START, MQ_END = '<!-- cases:mq:start -->', '<!-- cases:mq:end -->'
 EN_START, EN_END = '/* cases:mq-en:start */', '/* cases:mq-en:end */'
 CYR = re.compile('[А-Яа-яЁё]')
 
+# FR-SITE298: WhatsApp в кейсах — на Telegram (владелец 11.12: «вотсап на тг»; в России WhatsApp блокируют с конца 2025 года, а
+# в сценариях он стоял рабочим каналом у 351 кейса). Сценарии andre-ai-cases не трогаем — меняем при сборке; свои слои сайта
+# (переводы, схемы, цифры, нюансы) уже без WhatsApp. «WhatsApp и Telegram» — один Telegram; «Telegram-канал» не склеиваем.
+WA = r'[Ww]hats[Aa]pp'
+CONJ = r'(?:и|или|and|or)'
+# пара соседей: «WhatsApp и Telegram», «Telegram, WhatsApp», «WhatsApp/Telegram»; запятая перед парой — союз остаётся:
+# «VK, WhatsApp и Telegram» → «VK и Telegram»
+TG_PAIR = re.compile(r'(?P<c>,\s*)?(?:%s\s*(?:,|/|&|\s(?P<a>%s))\s*Telegram\b(?!-)|\bTelegram\s*(?:,|/|&|\s(?P<b>%s))\s*%s)'
+                     % (WA, CONJ, CONJ, WA))
+# не соседи: «Telegram, ВКонтакте или Telegram» → «Telegram или ВКонтакте»
+TG_LIST = re.compile(r'\bTelegram((?:,\s*[^,.;:!?—()«»"]{1,30}?)+?)(?:,\s*|\s+(%s)\s+)Telegram\b(?!-)' % CONJ)
+
+
+# после замены канал и чат оказались одним Telegram — сказать по-человечески (m20-02, s16-04, s07-01)
+TG_FIX = [('VK, Telegram-канала и Telegram', 'VK и Telegram'), ('VK, a Telegram channel and Telegram', 'VK and Telegram'),
+          ('VK, Telegram-канал, Telegram', 'VK, Telegram'), ('VK, Telegram channel, Telegram', 'VK, Telegram'),
+          ('Агент записи в Telegram отвечает в Telegram сразу', 'Агент записи в Telegram отвечает сразу'),
+          ('The Telegram booking agent replies in Telegram at once', 'The Telegram booking agent replies at once')]
+
+
+def _pair(m):
+    conj = m.group('a') or m.group('b')
+    return (' %s Telegram' % conj if conj else ', Telegram') if m.group('c') else 'Telegram'
+
+
+def _list(m):
+    items = [x.strip() for x in m.group(1).split(',') if x.strip()]
+    conj = m.group(2)
+    if not conj:
+        return ', '.join(['Telegram'] + items)
+    return 'Telegram %s %s' % (conj, items[0]) if len(items) == 1 else 'Telegram, %s %s %s' % (', '.join(items[:-1]), conj, items[-1])
+
+
+def no_whatsapp(s, listed=False):
+    """Строка, список или словарь строк — без WhatsApp: пара с Telegram сливается в Telegram, одиночный WhatsApp → Telegram.
+    listed — перечень через запятую (системы кейса): «Авито, Telegram, VK, WhatsApp» → «Авито, Telegram, VK», без повтора."""
+    if isinstance(s, list):
+        return [no_whatsapp(x, listed) for x in s]
+    if isinstance(s, dict):
+        return {k: no_whatsapp(v, listed) for k, v in s.items()}
+    if not isinstance(s, str) or not re.search(WA, s):
+        return s
+    t = TG_LIST.sub(_list, re.sub(WA, 'Telegram', TG_PAIR.sub(_pair, s)))
+    for a, b in TG_FIX:
+        t = t.replace(a, b)
+    if listed:
+        seen, items = set(), []
+        for x in (x.strip() for x in t.split(',')):
+            if x.lower() not in seen:
+                seen.add(x.lower())
+                items.append(x)
+        t = ', '.join(items)
+    return t
+
+
+def apply_tg(data):
+    """FR-SITE298: поля, которые показывает сайт, — без WhatsApp (после цифр сайта: правки tools/cases/num тоже)."""
+    for items in data.values():
+        for s in items:
+            for k in EN_KEYS[1:]:
+                if k in s:
+                    s[k] = no_whatsapp(s[k], k == 'systems')
+
 
 # FR-SITE294: кратность метрики кейса «было → стало» — для проверки, что цифры яркие и сходятся с заголовком. Сроки сводятся к минутам,
 # деньги — к рублям («4 ч → 10 мин» — ×24, «140 тыс. ₽ → 30 тыс. ₽» — ×4,7)
@@ -122,6 +185,7 @@ def load(src):
         if f.endswith('.json'):
             data[f[:-5]] = json.load(open(os.path.join(d, f), encoding='utf-8'))
     apply_num(data)
+    apply_tg(data)
     return subs, funcs, data
 
 

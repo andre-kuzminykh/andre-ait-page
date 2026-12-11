@@ -50,7 +50,7 @@
         <button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button>
         <div class="lang-m" id="lang-m" hidden><a href="/cases/ru/sm18-06/" hreflang="ru" lang="ru">RU</a><button type="button" class="on" aria-current="true">EN</button></div>
       </div>
-      <a class="btn cta" href="https://maturity.andre.technology/">AI Assessment<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+      <a class="btn cta" href="https://maturity.andre.technology/">AI Transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
     </div>
   </div>
 </header>
@@ -76,25 +76,26 @@
 </section>
   <article class="txt" id="story">
 <section class="step" data-a="start"><p class="co">City and regional freight: 35 trucks from Gazelle vans to 10 t, 70 regular clients · ≈120 orders a day from 70 clients</p><p class="q">How do we accept orders from email and messengers without errors so the wrong truck doesn&#x27;t show up for loading?</p><p>Two dispatchers retype orders from email and messengers into 1C:UAT and clarify weight, pallets and windows by phone. Evening orders are processed in the morning, clients wait hours for confirmation, and errors surface at loading: the wrong truck, no tail lift or no pass.</p></section>
-<section class="step" data-a="ops:0"><h2>How it was</h2><p>Two dispatchers retyped orders from email, WhatsApp and Telegram into 1C:UAT — about 120 a day from 70 clients; evening ones waited until morning.</p></section>
+<section class="step" data-a="ops:0"><h2>How it was</h2><p>Two dispatchers retyped orders from email and Telegram into 1C:UAT — about 120 a day from 70 clients; evening ones waited until morning.</p></section>
 <section class="step" data-a="ops:1"><p>Weight, pallets and windows were clarified by phone; no answer meant calling back, while the client waited hours for confirmation.</p></section>
 <section class="step" data-a="ops:2"><p>The dispatcher picked the truck type and price from memory and the client’s tariff — and made mistakes: wrong truck, no tail lift or no pass.</p></section>
 <section class="step" data-a="ops:3"><p>Confirmations went out by hand, and mistakes only surfaced at loading: they wrecked 6% of trips.</p></section>
 <section class="step" data-a="ops:4"><p>In the evening the dispatchers assigned trucks and drivers to the next day’s trips.</p></section>
 <section class="step" data-a="overview"><p>In total — 410 h of people’s work and ₽225,500 of labour a month. Share of trips missed due to order errors: 6%.</p></section>
-<section class="step" data-a="switch"><h2>How it works now</h2><p>The agent parses orders from email, WhatsApp and Telegram into a trip card: addresses, cargo, weight, pallets, windows, tail lift, pass. It asks the client for anything missing, selects the truck type, calculates the price by the client&#x27;s tariff and distance, confirms the order and puts it into tomorrow&#x27;s plan in 1C:UAT.</p><ul class="ag"><li>Order parsing agent</li><li>Detail clarification agent</li><li>Truck and price selection agent</li></ul><p class="sys">Systems: Email, WhatsApp, Telegram, 1C:UAT (fleet management), Yandex Maps</p></section>
-<section class="step" data-a="tobe:0"><p>The order parsing agent turns orders from email, WhatsApp and Telegram into a trip card: addresses, cargo, weight, pallets, windows, tail lift, pass — evening ones too.</p></section>
+<section class="step" data-a="switch"><h2>How it works now</h2><p>The agent parses orders from email and Telegram into a trip card: addresses, cargo, weight, pallets, windows, tail lift, pass. It asks the client for anything missing, selects the truck type, calculates the price by the client&#x27;s tariff and distance, confirms the order and puts it into tomorrow&#x27;s plan in 1C:UAT.</p><ul class="ag"><li>Order parsing agent</li><li>Detail clarification agent</li><li>Truck and price selection agent</li></ul><p class="sys">Systems: Email, Telegram, 1C:UAT (fleet management), Yandex Maps</p></section>
+<section class="step" data-a="tobe:0"><p>The order parsing agent turns orders from email and Telegram into a trip card: addresses, cargo, weight, pallets, windows, tail lift, pass — evening ones too.</p></section>
 <section class="step" data-a="tobe:1"><p>Whatever is missing, the detail clarification agent asks the client for in the same chat or email.</p></section>
 <section class="step" data-a="tobe:2"><p>The truck and price selection agent picks the truck type and prices the trip by the client’s tariff and the distance on Yandex Maps.</p></section>
 <section class="step" data-a="tobe:3"><p>Oversize loads, rush orders, new clients and off-tariff prices go to the dispatcher — about 10% of orders.</p></section>
 <section class="step" data-a="tobe:4"><p>The same agent confirms the order to the client and adds it to tomorrow’s plan in 1C:UAT — trips missed due to order errors are down to 1.5%.</p></section>
-<section class="step" data-a="tobe:5"><p>The dispatcher still assigns trucks and drivers — but now from complete trip cards.</p></section>
+<section class="step" data-a="tobe:5"><p>The dispatcher still assigns trucks and drivers — but now from complete trip cards.</p><aside class="nu" aria-label="The catch"><p>The agent can pick the vehicle type, but the dispatcher knows which drivers have served this customer before: where the warehouse is, which gate to use, who signs for goods. On regular runs that often beats the nearest free truck.</p></aside></section>
 <section class="step" data-a="human"><h2>What stays with people</h2><p>The dispatcher assigns trucks and drivers, handles non-standard orders — oversize, rush, new clients — and approves off-tariff prices.</p></section>
 <section class="step" data-a="totals"><h2>Result</h2><p>Share of trips missed due to order errors: 6% → 1.5%. People need 114.5 h a month instead of 410 h, labour costs ₽62,975 instead of ₽225,500. AI agents do 4 of 6 steps.</p><p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p></section>
     <div class="tail"></div>
   </article>
   <aside class="pl" aria-label="Process diagram">
     <div class="frame"><iframe id="reel" data-src="/cases/scrolly/reel.html" scrolling="no" title="Process diagram: before → after"></iframe></div>
+    <div class="tg" aria-hidden="true"><i class="tk"></i><span class="ts tsh"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="4.4"/><path d="M3.6 21.4c0-4.9 3.8-8 8.4-8s8.4 3.1 8.4 8c0 .6-.4.9-.9.9H4.5c-.5 0-.9-.3-.9-.9z"/></svg></span><span class="ts tsa"><svg viewBox="0 0 24 24"><rect x="11" y="1.6" width="2" height="4" rx="1"/><circle cx="12" cy="2.4" r="1.6"/><path fill-rule="evenodd" d="M6.6 6.4h10.8c1.9 0 3.4 1.5 3.4 3.4v7.6c0 1.9-1.5 3.4-3.4 3.4H6.6c-1.9 0-3.4-1.5-3.4-3.4V9.8c0-1.9 1.5-3.4 3.4-3.4zm2.6 5.1a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zm5.6 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM9 17.2h6v1.4H9z"/><rect x="0.6" y="11" width="1.8" height="5" rx=".9"/><rect x="21.6" y="11" width="1.8" height="5" rx=".9"/></svg></span></div>
     <div class="panel"></div>
   </aside>
 </div>

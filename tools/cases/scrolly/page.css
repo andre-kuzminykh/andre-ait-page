@@ -207,6 +207,8 @@ main.sc{position:relative;z-index:0}
 .pl.boot .frame{transition:opacity .7s ease,transform 1s var(--ease),filter .7s ease}
 .frame iframe{position:absolute;inset:0;width:1px;min-width:100%;height:1px;min-height:100%;border:0;display:block}
 .pl .panel{display:none}
+/* FR-SITE299: переключатель «Было / Стало» над схемой телефона — значки человека и робота (на ноутбуке он в кадре схемы) */
+.tg{display:none}
 /* грань «Было» карточки веб-схемы — класс .fa, как у Font Awesome (значки ленты «Похожие кейсы» и поиска): без сброса шрифт карточки —
    шрифт значков, и на телефоне название шага рисуется чужими буквами */
 .panel .fa{font-family:inherit;font-weight:inherit;font-style:inherit;font-variant:inherit;line-height:inherit;-webkit-font-smoothing:inherit;-moz-osx-font-smoothing:inherit}
@@ -314,6 +316,15 @@ main.sc{position:relative;z-index:0}
   .pl .fr{transition-duration:1.4s,1.4s,1.4s,.5s}
   /* цифры над лентой — в постоянных колонках (в веб-схеме они по ширине числа и ёрзают, пока число докручивается); деньгам — шире */
   .pl .panel.hz .bar{grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,.95fr);column-gap:8px}
+  /* переключатель: человек — «Было», робот — «Стало»; ползунок едет, когда схема перестраивается в «Стало» */
+  .pl .tg{position:relative;display:flex;flex:none;align-self:center;height:30px;padding:3px;margin:1px 0 7px;border-radius:999px;background:#0b0b0f;border:1px solid #2a2a33}
+  .tg .tk{position:absolute;top:3px;left:3px;width:34px;height:22px;border-radius:999px;background:#2c2150;transition:transform .5s var(--ease)}
+  .tg .ts{position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:22px;transition:opacity .5s ease}
+  .tg svg{width:15px;height:15px;display:block}
+  .tsh svg{fill:var(--orange)}
+  .tsa svg{fill:var(--p2)}
+  .pl:not(.st) .tsa,.pl.st .tsh{opacity:.45}
+  .pl.st .tk{transform:translateX(34px)}
   .offer{padding:2.6rem 18px calc(14px + 42px + 2rem + env(safe-area-inset-bottom,0px))}
   .of-h{font-size:min(34px,calc(100cqi / var(--n,20) / .6))}
   .of-cw{margin-top:1.8rem}

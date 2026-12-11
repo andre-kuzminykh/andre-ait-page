@@ -62,7 +62,9 @@ UI = {
         'cta': 'Начать с бесплатной диагностики', 'talk': 'Обсудить такой процесс',
         'rel': 'Похожие кейсы', 'prev': 'Назад', 'next': 'Дальше',
         # страница-скроллителлинг (FR-SITE288)
-        'kicker': 'Кейс', 'read': 'Читать кейс', 'go': 'Начать ИИ‑трансформацию', 'diag': 'ИИ‑диагностика', 'up': 'Наверх', 'lang': 'Язык',
+        # кнопка шапки — как на главной (FR-SITE263): «ИИ-трансформация»; дефис обычный — неразрывного «‑» нет в JetBrains Mono,
+        # он рисовался чужим шрифтом и надпись была неровной (владелец 11.12, FR-SITE300); перенос и так запрещён (.btn nowrap)
+        'kicker': 'Кейс', 'read': 'Читать кейс', 'go': 'Начать ИИ-трансформацию', 'diag': 'ИИ-трансформация', 'up': 'Наверх', 'lang': 'Язык',
         'scheme': 'Схема процесса', 'frame': 'Схема процесса «было → стало»', 'was2': 'Как было', 'now': 'Как стало',
         'people': 'Что остаётся людям', 'total': 'Итог', 'agents': 'ИИ-агенты', 'nu': 'Нюанс',
         'overview': 'Итого в месяц — {h} работы людей и {m} стоимости труда. {k} — {v}.',
@@ -83,7 +85,7 @@ UI = {
         'note': 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.',
         'cta': 'Start with the free assessment', 'talk': 'Discuss this process',
         'rel': 'Similar cases', 'prev': 'Back', 'next': 'Next',
-        'kicker': 'Case', 'read': 'Read the case', 'go': 'Start AI transformation', 'diag': 'AI Assessment', 'up': 'Top', 'lang': 'Language',
+        'kicker': 'Case', 'read': 'Read the case', 'go': 'Start AI transformation', 'diag': 'AI Transformation', 'up': 'Top', 'lang': 'Language',
         'scheme': 'Process diagram', 'frame': 'Process diagram: before → after', 'was2': 'How it was', 'now': 'How it works now',
         'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents', 'nu': 'The catch',
         'overview': 'In total — {h} of people’s work and {m} of labour a month. {k}: {v}.',
@@ -171,6 +173,15 @@ HDR = """<header class="hdr">
 # страницу, туда же, где был
 ICON_Q = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">'
           '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>')
+# FR-SITE299: переключатель «Было / Стало» над схемой телефона — значки человека и робота, как в кадре схемы на ноутбуке
+# (тот же рисунок, что у карточек схемы). Показывает, что сейчас на схеме; не кнопка — главы статьи и так подписаны
+TG_HUMAN = '<circle cx="12" cy="7.2" r="4.4"/><path d="M3.6 21.4c0-4.9 3.8-8 8.4-8s8.4 3.1 8.4 8c0 .6-.4.9-.9.9H4.5c-.5 0-.9-.3-.9-.9z"/>'
+TG_AI = ('<rect x="11" y="1.6" width="2" height="4" rx="1"/><circle cx="12" cy="2.4" r="1.6"/><path fill-rule="evenodd" d="M6.6 6.4h10.8c1.9 0 '
+         '3.4 1.5 3.4 3.4v7.6c0 1.9-1.5 3.4-3.4 3.4H6.6c-1.9 0-3.4-1.5-3.4-3.4V9.8c0-1.9 1.5-3.4 3.4-3.4zm2.6 5.1a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 '
+         '0-3.4zm5.6 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM9 17.2h6v1.4H9z"/><rect x="0.6" y="11" width="1.8" height="5" rx=".9"/>'
+         '<rect x="21.6" y="11" width="1.8" height="5" rx=".9"/>')
+TOGGLE = ('<div class="tg" aria-hidden="true"><i class="tk"></i><span class="ts tsh"><svg viewBox="0 0 24 24">%s</svg></span>'
+          '<span class="ts tsa"><svg viewBox="0 0 24 24">%s</svg></span></div>' % (TG_HUMAN, TG_AI))
 ICON_X = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'
           '<path d="M6 6l12 12M18 6 6 18"/></svg>')
 QBTN = ('<a class="cq-b" id="cq-b" href="{hub}" role="button" aria-haspopup="dialog" aria-controls="cso" aria-label="{label}">'
@@ -804,6 +815,7 @@ def scrolly_page(lang, d, c, x):
         '  </article>',
         '  <aside class="pl" aria-label="%s">' % ui['scheme'],
         '    <div class="frame"><iframe id="reel" data-src="/cases/scrolly/reel.html" scrolling="no" title="%s"></iframe></div>' % e(ui['frame']),
+        '    ' + TOGGLE,
         '    <div class="panel"></div>',
         '  </aside>',
         '</div>',
