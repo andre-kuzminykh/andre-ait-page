@@ -4779,7 +4779,9 @@
     var s = 0, hit = 0, all = 0;
     qs.forEach(function (w) { var h = 0, p = ' ' + w, k = W ? W[w] : 1; all += k;
       if (c._t.indexOf(p) >= 0) h += 4; if (c._g.indexOf(p) >= 0) h += 4; if (c._p.indexOf(p) >= 0) h += 2; if (c._w.indexOf(p) >= 0) h += 1.5; if (c._r.indexOf(p) >= 0) h += 0.7;
-      if (c._q.indexOf(p) >= 0) h += 3;
+      /* фраза людей весит 1, не 3: на отложенных фразах с весом 3 свой кейс первым реже (48 % против 53 %) — общие слова фраз
+         («клиенты», «заявки») тянут чужие кейсы; находит фраза то же (tools/case-search/eval.py, FR-SITE295) */
+      if (c._q.indexOf(p) >= 0) h += 1;
       if (h) hit += k; s += h * k; });
     return hit ? s * (0.4 + hit / all) : 0;
   }
