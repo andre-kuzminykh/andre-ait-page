@@ -109,7 +109,8 @@ def test_case_numbers_are_bright_and_consistent():
     """FR-SITE294 (владелец 11.12: «пройдись по всем цифрам на всех кейсах… реалистично, но чтобы выглядело прям вау»): метрика каждого
     кейса яркая — «меньше — лучше» не слабее ×2,5, «больше — лучше» не слабее +30 %; агенты забирают большую часть часов людей (не
     меньше ×2, человеку остаётся от 4 %); «в N раз» в заголовке (RU и EN) не преувеличивает метрику и не сильно её преуменьшает;
-    поправки цифр сайта (tools/cases/num) — только разрешённые поля существующих сценариев."""
+    поправки цифр сайта (tools/cases/num) — только разрешённые поля существующих сценариев (с FR-SITE301 — и «бизнес», системы,
+    агенты списком)."""
     import build_case_flows as BF
     import build_cases as BC
     idx, flows = _index(), BF.load_flows()
@@ -131,7 +132,10 @@ def test_case_numbers_are_bright_and_consistent():
     for f in sorted(os.listdir(nd)) if os.path.isdir(nd) else []:
         for cid, fix in json.load(open(os.path.join(nd, f), encoding="utf-8")).items():
             assert cid.split("-")[0] + ".json" == f and cid in idx["ru"], (f, cid)
-            assert set(fix) <= set(BC.NUM_KEYS) and all(isinstance(v, str) and v.strip() for v in fix.values()), (f, cid)
+            # FR-SITE301: тем же слоем правят ошибки в сценариях — агенты списком, остальное текстом
+            ok = [isinstance(v, list) and v and all(isinstance(x, str) and x.strip() for x in v) if k == "agents"
+                  else isinstance(v, str) and v.strip() for k, v in fix.items()]
+            assert set(fix) <= set(BC.NUM_KEYS) and all(ok), (f, cid)
 
 
 def test_all_cases_have_flows():
@@ -410,6 +414,70 @@ def test_case_header_cta():
             if "\u2011" in h:
                 nb.append((lang, cid))
     assert not nb, nb[:5]
+
+
+def test_case_scenario_fixes():
+    """FR-SITE301: ошибки в самих сценариях кейсов (список в tools/cases/kit/nuance-review.md) исправлены слоями сайта (владелец
+    11.12: «правь ошибки»): поля сценария — tools/cases/num, перевод — tools/cases/en, схема — tools/cases/flow, нюанс — его файл.
+    Проверяем по собранному индексу кейсов (RU и EN) и по схемам."""
+    import build_cases as B
+    case = {}
+    for lang in ("ru", "en"):
+        for c in json.loads(_read("assets/cases/%s.json" % lang))["cases"]:
+            case[(lang, c[0])] = dict(zip(B.TEXT, c[2:2 + len(B.TEXT)]), hook=c[-1])
+
+    def flow(cid):
+        return json.loads(_read("tools/cases/flow/%s.json" % cid.split("-")[0]))[cid]
+
+    def step(cid, ref):
+        return flow(cid)["ops" if ref[0] == "O" else "tobe"][int(ref[1:])]
+
+    def nuance(cid):
+        return json.loads(_read("tools/cases/nuance/%s.json" % cid.split("-")[0]))[cid]
+
+    def text(cid, lang="ru"):  # всё о кейсе одной строкой: сценарий, схема и нюанс
+        li, f, nu = (0 if lang == "ru" else 1), flow(cid), nuance(cid)
+        parts = [json.dumps(case[(lang, cid)], ensure_ascii=False), f["end"][li], f["title"][li], f["kc"][li], nu[lang]]
+        parts += [st[li] for st in f["stages"]] + ([nu["n"]] if lang == "ru" else [])
+        parts += [s[k][li] for s in f["ops"] + f["tobe"] for k in ("n", "w", "t", "alt", "loop") if s.get(k)]
+        return " ".join(parts)
+
+    ru = lambda cid, k: case[("ru", cid)][k]  # noqa: E731
+    # по существу
+    assert "ставит диагноз" not in text("md18-08") and "может поправить лечение" in ru("md18-08", "human")
+    assert "инвестсоветник из реестра Банка России" in ru("s03-08", "company")
+    assert "формулировка проблемы" not in text("s05-03") and "позиция автора по заданной проблеме" in ru("s05-03", "to_be")
+    assert "выписку просят у него самого" in ru("m07-05", "to_be") and "без согласия" in step("m07-05", "T2")["t"][0]
+    assert "допускающий выдаёт" not in text("lg15-02") and step("lg15-02", "T3")["w"] == ["Начальник участка", "Section head"]
+    assert "Мой налог" not in text("lg16-07") and "My Tax" not in text("lg16-07", "en") and "сайт ФНС" in ru("lg16-07", "systems")
+    assert "продлени" not in text("md09-06") and "renewal" not in text("md09-06", "en").lower()
+    assert "Агент сроков и загрузки документов" in ru("md09-06", "agents")
+    assert "аккредитованную метрологическую организацию" in ru("sm05-10", "to_be")
+    assert "премиям и штрафам по договору" in ru("sm03-10", "to_be")
+    assert "декабре–феврале" in ru("m18-05", "to_be") and not re.search("октябр|ноябре|летом", text("m18-05"), re.I)
+    assert "уполномоченн" not in text("lg07-07").lower() and "authorized" not in text("lg07-07", "en").lower()
+    # роли и шаги
+    assert step("lg08-02", "T4")["t"][0].endswith("а координатор дозванивается до врача.")
+    assert step("lg16-03", "T3")["w"][0] == "Начальник смены"
+    assert "а тот сразу зовёт дежурного врача" in step("sm05-05", "T2")["t"][0]
+    assert (step("m16-02", "T6")["x"], step("sm18-01", "T0")["x"]) == ("ai", "ai")
+    assert "Простоять без клиента" not in [s["n"][0] for s in flow("m12-05")["tobe"]]
+    # цифры и текст
+    assert "28 часов" in ru("s10-08", "as_is") and "3 рабочих дня" not in ru("sm15-01", "as_is")
+    assert "в 4,5 раза" in ru("sm16-02", "title") and "4.5x" in case[("en", "sm16-02")]["title"]
+    assert "6 млрд" not in ru("lg13-09", "company") and "150 заказов" not in ru("sm15-06", "company")
+    assert "вместо 2" not in ru("sm01-10", "title") and "на 10 дней вперёд" in ru("sm01-10", "title")
+    assert "у ушедших" not in text("s10-09")
+    # «негатив» — по-человечески: плохие отзывы, жалобы; прилагательное в метрике («доля негативных отзывов») остаётся
+    for cid in ("s15-05", "s14-10", "s19-05", "m09-09"):
+        assert "негатив" not in text(cid).lower(), cid
+    noun = re.compile("негатив(?!н)", re.I)
+    files = [os.path.join(_ROOT, "assets", "cases", "ru.json")]
+    for d in ("flow", "nuance"):
+        p = os.path.join(_ROOT, "tools", "cases", d)
+        files += [os.path.join(p, n) for n in sorted(os.listdir(p)) if n.endswith(".json")]
+    bad = [os.path.relpath(p, _ROOT) for p in files if noun.search(open(p, encoding="utf-8").read())]
+    assert not bad, bad
 
 
 def test_case_without_flow_keeps_old_page():
