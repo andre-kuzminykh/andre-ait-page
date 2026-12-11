@@ -18,6 +18,10 @@ BANNED = re.compile(r'может ошибаться|человек провер�
                     r'посредством|в целях|на предмет|в части |по факту|негатив|факт обращения|вывод из оборота|'
                     r'can make mistakes|a human checks|human in the loop|it is important|leverage|utiliz|seamless', re.I)
 NUM = re.compile(r'\d+(?:[.,]\d+)?')
+# одна связка на весь подсегмент — шаблон (см. problems()); фраза, начатая с неё
+SO_RU = re.compile(r'(?:^|[.!?…]\s+)(Поэтому)')
+SO_EN = re.compile(r'(?:^|[.!?…]\s+)(So|That’s why|That\'s why)\b')
+SO_MAX = 3
 
 
 def idx():
@@ -132,6 +136,13 @@ def problems(subs=None, full=True):
                 bad.append('%s: en — о ролях без he/she: they, the doctor, the manager' % w)
             if len(seen.get(ru, [])) > 1:
                 bad.append('%s: тот же текст, что у %s' % (w, ', '.join(c for c in seen[ru] if c != cid)))
+        # «…, поэтому решает X» после проверки стояло у 286 нюансов из 1000, в lg20 — у семи из десяти: соседние кейсы
+        # читаются по одному шаблону. Не больше трёх на подсегмент, остальные — другим ходом.
+        for lang, rx, word in (('ru', SO_RU, 'Поэтому'), ('en', SO_EN, 'So / That’s why')):
+            so = sorted(c for c, x in d.items() if isinstance(x, dict) and isinstance(x.get(lang), str) and rx.search(x[lang]))
+            if len(so) > SO_MAX:
+                bad.append('%s: %s — «%s» в начале фразы у %d нюансов (%s), до %d на подсегмент'
+                           % (sub, lang, word, len(so), ', '.join(so), SO_MAX))
     return bad
 
 
