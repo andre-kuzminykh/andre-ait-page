@@ -342,6 +342,34 @@ def test_case_nuance_on_page():
             assert 'class="nu"' not in _page(lang, bare), (lang, bare)
 
 
+def test_no_whatsapp_in_cases():
+    """FR-SITE298: в кейсах WhatsApp заменён на Telegram (владелец 11.12: «вотсап на тг»). Пара «WhatsApp и Telegram» — один Telegram,
+    союз в перечне остаётся, системы без повтора, «Telegram-канал» не склеивается с чатом. Слова WhatsApp нет ни в индексе кейсов, ни в
+    слоях сайта (переводы, схемы, цифры, нюансы), ни на страницах и в лентах главной. Фразы людей для поиска (tools/cases/q) — как люди
+    пишут запрос, их не трогаем: «запись в ватсапе» по-прежнему находит такой кейс."""
+    import build_cases as B
+    f = B.no_whatsapp
+    assert f("WhatsApp, Telegram, телефония", True) == "Telegram, телефония"
+    assert f("Авито, Telegram, VK, WhatsApp", True) == "Авито, Telegram, VK"
+    assert f("отвечает в WhatsApp и Telegram, а сложное — администратору") == "отвечает в Telegram, а сложное — администратору"
+    assert f("в VK, WhatsApp и Telegram") == "в VK и Telegram" and f("в VK, Telegram и WhatsApp") == "в VK и Telegram"
+    assert f("в WhatsApp, ВКонтакте или Telegram — сразу") == "в Telegram или ВКонтакте — сразу"
+    assert f("replies in WhatsApp and Telegram") == "replies in Telegram" and f("смету в WhatsApp: что") == "смету в Telegram: что"
+    assert f("пишет в WhatsApp и Telegram-канал") == "пишет в Telegram и Telegram-канал"
+    wa = re.compile("whatsapp", re.I)
+    files = [os.path.join(_ROOT, "assets", "cases", l + ".json") for l in ("ru", "en")] + [os.path.join(_ROOT, "index.html")]
+    for d in ("en", "flow", os.path.join("flow", "out"), "num", "nuance"):
+        p = os.path.join(_ROOT, "tools", "cases", d)
+        files += [os.path.join(p, n) for n in sorted(os.listdir(p)) if n.endswith(".json")]
+    bad = [os.path.relpath(p, _ROOT) for p in files if wa.search(open(p, encoding="utf-8").read())]
+    for top in (os.path.join(_ROOT, "cases"), os.path.join(_ROOT, "cases", "ru")):
+        for cid in sorted(os.listdir(top)):
+            p = os.path.join(top, cid, "index.html")
+            if os.path.exists(p) and wa.search(open(p, encoding="utf-8").read()):
+                bad.append(os.path.relpath(p, _ROOT))
+    assert not bad, "WhatsApp: " + ", ".join(bad[:10])
+
+
 def test_case_without_flow_keeps_old_page():
     """FR-SITE288: пока у кейса нет пошаговых данных (или они устарели) — прежняя страница FR-SITE287. С FR-SITE292 схема есть у всех
     1000 кейсов, поэтому запасную страницу собираем сами — сборка должна уметь её и дальше (новый сценарий в каталоге без схемы)."""
