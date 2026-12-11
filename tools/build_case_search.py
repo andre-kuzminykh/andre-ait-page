@@ -62,9 +62,11 @@ def index(lang):
     return json.load(open(os.path.join(OUT, lang + '.json'), encoding='utf-8'))
 
 
-def doc_text(lang, d, c, ps):
-    """Что векторизуем: заголовок, вопрос, хук, вид бизнеса, функция, метрика и фразы людей — так кейс ищется и по боли
-    своими словами, и по названию процесса (подобрано на отложенных фразах: с фразами R@5 выше, чем без них)."""
+def doc_text(lang, d, c, ps=(), story=True):
+    """Что векторизуем: заголовок, вопрос, хук, вид бизнеса, функция, метрика и «как было» → «как стало» — так кейс ищется и по боли
+    своими словами, и по названию процесса. Подобрано на 2000 отложенных фразах людей (tools/case-search/eval.py, 11.12): своё место
+    в первых пяти — 59 % с «было/стало» против 51 % без; фразы людей в тексте кейса почти не помогают (52 %, а вместе с «было/стало» —
+    57 %), поэтому они только в поиске по словам. ps и story=False — для сравнения в eval.py."""
     fn = {f[0]: f for f in d['funcs']}
     sb = d['subs'].get(c[0].split('-')[0], ['', ''])
     lb = LABELS[lang]
@@ -72,6 +74,8 @@ def doc_text(lang, d, c, ps):
                                                  lb[2], c[11])
     if ps:
         t += ' %s: %s.' % (lb[3], '; '.join(ps))
+    if story:
+        t += ' ' + c[6] + ' ' + c[7]
     return t
 
 
@@ -123,7 +127,7 @@ def vectors(lang, d, ph, embed):
     ids, texts = [], []
     for c in d['cases']:
         ids.append(c[0])
-        texts.append(doc_text(lang, d, c, ph.get(c[0], {}).get(lang)))
+        texts.append(doc_text(lang, d, c))
     fps = [fp(t) for t in texts]
     stale = [i for i, cid in enumerate(ids) if cid not in have or have[cid][0] != fps[i]]
     if stale and not embed:

@@ -74,23 +74,34 @@ a{color:inherit;text-decoration:none}
 .lang-m .on{color:#fff;background:rgba(255,255,255,.08)}
 @media (hover:hover){.lang-m a:hover,.lang-m button:hover{color:#fff}}
 .cta{height:2.5rem;padding:0 1.15rem;font-size:.72rem;letter-spacing:.1em;gap:.45rem}
-/* поиск по кейсам (FR-SITE287) — в шапке, а не над титулом: титул кейса — первый экран, как в шаблоне. Найденное — списком под строкой,
-   кейс остаётся на месте. Ноутбук — строка (шире, пока в ней курсор); телефон — лупа, которая раскрывается в строку на всю шапку */
-.cs{position:relative;display:flex;align-items:center}
-.cform{margin:0;width:14.5rem;height:2.5rem}
-.cform input{display:block;width:100%;height:100%;margin:0;padding:0 1rem 0 2.5rem;border-radius:999px;border:1px solid var(--line2);color:#fff;font:400 .78rem/1 var(--fm);
-  background:rgba(255,255,255,.04) no-repeat .95rem 50%/.95rem url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
-  outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s ease,background-color .2s ease}
-.cform input::placeholder{color:var(--ink3);opacity:1}
-.cform input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-.cform input:focus{border-color:rgba(160,113,255,.7);background-color:rgba(14,13,20,.96)}
-.cres,.cnone{position:absolute;z-index:3;top:calc(100% + .5rem);right:0;width:min(27rem,calc(100vw - 2 * var(--pad)));margin:0;border-radius:18px;border:1px solid var(--line2);
-  background:rgba(12,12,17,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.55)}
-/* найденное — карточками с картинкой сценария и заголовком, без описаний (владелец 10.12, FR-SITE290): на ноутбуке — панель
-   в три колонки под строкой поиска, на телефоне — во всю ширину, по карточке в ряд */
-.cres{position:fixed;top:calc(var(--hdt) + .4rem);right:var(--pad);list-style:none;width:min(62rem,calc(100vw - 2 * var(--pad)));max-height:calc(100svh - var(--hdt) - 1.5rem);overflow:auto;overscroll-behavior:contain;padding:.6rem;
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.6rem;align-content:start}
-.cres .tail{grid-column:1/-1;height:1px;padding:0;border:0} /* метка конца списка: подошла — догружаются следующие кейсы */
+/* поиск (FR-SITE296; владелец 11.12: «просто иконка поиска и нажимаешь»; «по два в ряд, а не три, и сам элемент поиска огромный —
+   посмотри размеры в меню»; «из статьи уйти из поиска по крестику — и ты в статье»): в шапке — лупа без кружка; нажал — окно на весь
+   экран, как на главной: строка — как элементы шапки (44 px, текст 14 px), найденное — по две карточки в ряд (телефон — по одной),
+   «Такого кейса пока нет» — по центру, кнопка под текстом; крестик и Esc — назад на страницу, туда же, где был */
+.cq-b{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer;transition:color .2s}
+.cq-b svg{width:17px;height:17px}
+@media (hover:hover){.cq-b:hover{color:#b794ff}}
+html.cso-on,html.cso-on body{overflow:hidden}
+.cso{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;background:rgba(5,5,7,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:csoIn .28s ease}
+@keyframes csoIn{from{opacity:0}}
+.cso-in{width:min(100%,860px);margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 1rem) clamp(14px,4vw,32px) 4rem}
+.cso-top{position:sticky;top:0;z-index:2;padding:.4rem 0 .9rem;background:linear-gradient(rgba(5,5,7,.98) 80%,rgba(5,5,7,0))}
+.cso .cform{display:flex;align-items:center;gap:.6rem;width:auto;height:44px;margin:0;padding:0 .3rem 0 1.05rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#100d18;transition:border-color .2s}
+.cso .cform:focus-within{border-color:rgba(255,255,255,.5)}
+.cso .cform>svg{flex:none;width:14px;height:14px;color:#94a3b8}
+.cso .cform input{display:block;flex:1;min-width:0;width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:none;background:none;color:#fff;font:14px 'JetBrains Mono',ui-monospace,monospace;-webkit-appearance:none;appearance:none}
+.cso .cform input::placeholder{color:#94a3b8;opacity:1}
+.cso .cform input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.cso-x{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.cso-x svg{width:14px;height:14px}
+@media (hover:hover){.cso-x:hover{background:rgba(255,255,255,.16)}}
+.cso .cres{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;width:auto;max-height:none;overflow:visible;margin:0;padding:0;list-style:none;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cso .cres .tail{grid-column:1/-1;height:1px}
+.cso .cnone{position:static;width:auto;max-width:30rem;margin:2.2rem auto 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center;color:#94a3b8;font-size:14px;line-height:1.6}
+.cso .cnone a{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;height:44px;margin:1rem auto 0;padding:0 1.4rem;border-radius:999px;background:#fff;color:#050505;font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+@media (hover:hover){.cso .cnone a:hover{background:#e9e3ff;color:#050505}}
+@media (max-width:600px){.cso .cres{grid-template-columns:minmax(0,1fr)}.cso .cform input{font-size:16px}}
+/* найденное — карточками с картинкой сценария и заголовком, без описаний (владелец 10.12, FR-SITE290) — те же, что в ленте «Похожие кейсы» */
 .cres a,.row a{position:relative;isolation:isolate;display:flex;align-items:flex-end;aspect-ratio:16/9;overflow:hidden;padding:.8rem .95rem;border-radius:16px;
   border:1px solid var(--line-c);background:#0b0b10;font-size:.8rem;line-height:1.4;font-weight:700;color:#fff;transition:border-color .2s}
 .cres a::after,.row a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,5,7,.96) 0%,rgba(5,5,7,.74) 38%,rgba(5,5,7,0) 76%)}
@@ -103,8 +114,6 @@ a{color:inherit;text-decoration:none}
 .cres i,.row i{flex:none;width:1.15rem;margin-right:.7rem;text-align:center;font-size:.9rem;color:var(--p2)}
 @media (hover:hover){.cres a:hover,.row a:hover{border-color:rgba(160,113,255,.6)}.cres a:hover img,.row a:hover img{transform:scale(1.04)}
   .cres a:hover::before,.row a:hover::before{transform:translateX(3px);opacity:1}}
-.cnone{padding:.9rem 1rem;font-size:.78rem;line-height:1.55;color:var(--ink2)}
-.cnone a{color:var(--p2)}
 [hidden]{display:none!important}
 
 /* ── титул кейса: первый экран, по центру колонки (как вступление теста ИИ-диагностики); справа — схема ── */
@@ -260,15 +269,6 @@ main.sc{position:relative;z-index:0}
   .hdr-r{gap:.3rem}
   .lang-b{height:2.25rem;padding:0 .6rem}
   .cta{height:clamp(2.2rem,9vw,40px);padding:0 clamp(.8rem,3vw,1.15rem);font-size:clamp(9.5px,2.6vw,11.5px)}
-  /* поиск: одна лупа, без кружка (владелец 11.12: «ПОИСК БЕЗ ФОНА КРУЖКА»), место под палец — прежнее; нажал — строка на всю шапку
-     поверх лого и кнопок, найденное — под шапкой */
-  .cform{width:clamp(2.2rem,9vw,40px);height:clamp(2.2rem,9vw,40px)}
-  .cform input{padding:0;border-color:transparent;background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");background-position:50% 50%;background-size:1.1rem;color:transparent;cursor:pointer}
-  .cform input::placeholder{color:transparent}
-  .cform input:focus{position:fixed;z-index:4;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + (var(--hdr) - 44px) / 2);width:auto;height:44px;
-    padding:0 1rem 0 2.6rem;background-position:1rem 50%;background-size:.95rem;color:#fff;font-size:16px;cursor:text}
-  .cform input:focus::placeholder{color:var(--ink3)}
-  .cres,.cnone{position:fixed;left:14px;right:14px;top:calc(var(--hdt) + 2px);width:auto}
   .cres a{font-size:13px}
   .wrap{display:block;padding:0 16px}
   /* титул — отдельный первый экран (владелец 09.12: «титул — страница отдельная, хорошо выровненная, потом её листать начинаем

@@ -45,11 +45,7 @@
   <div class="hdr-in">
     <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="44" height="44"></a>
     <div class="hdr-r">
-      <div class="cs">
-      <form class="cform" id="cform" role="search" action="/cases/"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"></form>
-      <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Write</a></p>
-      <ul class="cres" id="cres" hidden></ul>
-      </div>
+      <a class="cq-b" id="cq-b" href="/cases/" role="button" aria-haspopup="dialog" aria-controls="cso" aria-label="Search cases"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></a>
       <div class="lang" id="lang">
         <button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button>
         <div class="lang-m" id="lang-m" hidden><a href="/cases/ru/lg06-07/" hreflang="ru" lang="ru">RU</a><button type="button" class="on" aria-current="true">EN</button></div>
@@ -58,6 +54,11 @@
     </div>
   </div>
 </header>
+<div class="cso" id="cso" hidden role="dialog" aria-modal="true" aria-label="Search cases"><div class="cso-in">
+  <div class="cso-top"><form class="cform" id="cform" role="search" action="/cases/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"><button type="button" class="cso-x" id="cso-x" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></div>
+  <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Message Andre</a></p>
+  <ul class="cres list" id="cres" hidden></ul>
+</div></div>
 <main class="sc">
 <div class="wrap">
 <section class="intro im" id="top" aria-labelledby="h1">

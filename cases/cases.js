@@ -28,8 +28,9 @@
     document.addEventListener('click', function (ev) { if (!lm.hidden && !ev.target.closest('#lang')) open(false); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') open(false); });
   }
-  var inp = document.getElementById('cq'), none = document.getElementById('cnone');
-  if (!inp) return;
+  var inp = document.getElementById('cq'), none = document.getElementById('cnone'), res = document.getElementById('cres'),
+    ov = document.getElementById('cso'), qb = document.getElementById('cq-b'), qx = document.getElementById('cso-x');
+  if (!inp || !ov) return;
   /* поиск по смыслу и фразы людей к кейсам (FR-SITE295) — общий с главной код /assets/cases/sem.js, грузится при первом вводе;
      не загрузился или воркер не ответил — ищем по словам, как раньше */
   var semP = null, ph = null;
@@ -55,106 +56,81 @@
       }).catch(function () {});
     }, 250);
   };
-  var subs = [].slice.call(document.querySelectorAll('.cs-sub')), t = 0, run;
-  if (subs.length) {
-    /* оглавление: прячем кейсы без слов запроса; найденное по смыслу — показываем тоже */
-    var lis = [];
-    subs.forEach(function (s) { s._k = ' ' + norm(s.getAttribute('data-k'));
-      [].forEach.call(s.querySelectorAll('li'), function (li) {
-        var a = li.querySelector('a');
-        li._t = ' ' + norm(li.textContent); li._q = ''; li._s = s;
-        li._id = a ? a.getAttribute('href').split('/').filter(Boolean).pop() : '';
-        lis.push(li);
-      }); });
-    var show = function (ok) {
-      var any = false;
-      subs.forEach(function (s) { s._n = 0; });
-      lis.forEach(function (li) { var y = ok(li); li.hidden = !y; if (y) li._s._n++; });
-      subs.forEach(function (s) { s.hidden = !s._n; if (s._n) any = true; });
-      none.hidden = any;
-    };
-    run = function () {
-      var ws = words(inp.value), lex = {};
-      show(function (li) {
-        var y = ws.every(function (w) { return li._t.indexOf(w) >= 0 || li._q.indexOf(w) >= 0 || li._s._k.indexOf(w) >= 0; });
-        if (y && ws.length) lex[li._id] = 1;
-        return y;
+  /* найденное — карточками (картинка сценария и заголовок, FR-SITE290), индекс — search.json, грузится при открытии поиска */
+  var idx = null, wait = null, t = 0;
+  var load = function () {
+    if (!wait) wait = Promise.all([fetch(base + 'search.json').then(function (r) { return r.json(); }), phrases()]).then(function (r) {
+      var d = r[0], p = r[1] || {};
+      idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]), q: ' ' + norm(p[x[0]] || '') }; });
+    }, function (e) { wait = null; throw e; });
+    return wait;
+  };
+  /* все кейсы, порциями по 24: листаешь окно поиска — следующая порция подгружается сама, без «Показать ещё» и без потолка
+     (владелец 11.12: «не надо "показать еще" при листании - просто пагинация листай»). Метку в конце списка ловим в окне поиска —
+     прокручивается оно. Нет IntersectionObserver — весь список сразу */
+  var list = [], shown = 0, io = null, tail = document.createElement('li');
+  tail.className = 'tail'; tail.setAttribute('aria-hidden', 'true');
+  var card = function (h) {
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = base + h[2][0] + '/'; a.innerHTML = '<img src="/assets/cases/thumb/' + h[2][0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span></span>';
+    a.lastChild.textContent = h[2][2]; li.appendChild(a); return li;
+  };
+  var more = function () {
+    var n = Math.min(list.length, shown + 24);
+    for (; shown < n; shown++) res.insertBefore(card(list[shown]), tail.parentNode === res ? tail : null);
+    if (shown >= list.length) { if (tail.parentNode) { if (io) io.unobserve(tail); tail.remove(); } return; }
+    if (!('IntersectionObserver' in window)) return more();
+    if (!io) io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) more(); },
+      { root: ov, rootMargin: '0px 0px 600px 0px' });
+    res.appendChild(tail);
+    /* заново следим — иначе метка, оставшаяся в зоне после порции, второго сигнала не даст */
+    io.unobserve(tail); io.observe(tail);
+  };
+  var hide = function () { if (io) io.disconnect(); res.innerHTML = ''; list = []; shown = 0; res.hidden = true; none.hidden = true; };
+  var put = function (hits) {
+    if (io) io.disconnect();
+    res.innerHTML = ''; list = hits; shown = 0; more();
+    res.hidden = !hits.length; none.hidden = !!hits.length;
+  };
+  /* каждое слово запроса — начало слова в заголовке (весит больше), в компании, виде бизнеса или во фразах людей */
+  var run = function () {
+    var ws = words(inp.value), q = inp.value.trim();
+    if (!ws.length) return hide();
+    load().then(function () {
+      if (inp.value.trim() !== q) return;
+      var hits = [], lex = {}, byId = {};
+      idx.forEach(function (o, i) {
+        var s = 0;
+        byId[o.x[0]] = o.x;
+        for (var j = 0; j < ws.length; j++) { if (o.t.indexOf(ws[j]) >= 0) s += 2; else if (o.k.indexOf(ws[j]) >= 0 || o.q.indexOf(ws[j]) >= 0) s += 1; else return; }
+        hits.push([s, i, o.x]); lex[o.x[0]] = s;
       });
-      if (ws.length) deep(inp.value.trim(), lis.map(function (li) { return li._id; }), lex, function (order) {
-        var hit = {}; order.forEach(function (id) { hit[id] = 1; });
-        show(function (li) { return !!hit[li._id]; });
+      hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+      put(hits);
+      deep(q, idx.map(function (o) { return o.x[0]; }), lex, function (order) {
+        put(order.map(function (id, i) { return [0, i, byId[id]]; }));
       });
-    };
-    inp.addEventListener('focus', function () {
-      if (ph) return;
-      phrases().then(function (p) { lis.forEach(function (li) { li._q = ' ' + norm(p[li._id] || ''); }); if (inp.value) run(); });
-    });
-    var q = /[?&]q=([^&#]*)/.exec(location.search);
-    if (q) { try { inp.value = decodeURIComponent(q[1].replace(/\+/g, ' ')); } catch (e) {} run(); }
-  } else {
-    /* страница кейса: найденное — списком вместо кейса; пустой запрос — снова кейс */
-    var res = document.getElementById('cres'), art = document.getElementById('case'), idx = null, wait = null;
-    var load = function () {
-      if (!wait) wait = Promise.all([fetch(base + 'search.json').then(function (r) { return r.json(); }), phrases()]).then(function (r) {
-        var d = r[0], p = r[1] || {};
-        idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]), q: ' ' + norm(p[x[0]] || '') }; });
-      });
-      return wait;
-    };
-    /* найденное — все кейсы, порциями по 24: листаешь — следующая порция подгружается сама, без «Показать ещё» и без потолка
-       (владелец 11.12: «не надо "показать еще" при листании - просто пагинация листай»). Метка в конце списка ловится в том, что
-       прокручивается: у выпадающего списка в шапке — в нём самом, иначе — в окне. Нет IntersectionObserver — весь список сразу */
-    var list = [], shown = 0, io = null, tail = document.createElement('li');
-    tail.className = 'tail'; tail.setAttribute('aria-hidden', 'true');
-    var card = function (h) {
-      var li = document.createElement('li'), a = document.createElement('a');
-      /* карточка — картинка сценария и заголовок (FR-SITE290) */
-      a.href = base + h[2][0] + '/'; a.innerHTML = '<img src="/assets/cases/thumb/' + h[2][0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span></span>';
-      a.lastChild.textContent = h[2][2]; li.appendChild(a); return li;
-    };
-    var more = function () {
-      var n = Math.min(list.length, shown + 24);
-      for (; shown < n; shown++) res.insertBefore(card(list[shown]), tail.parentNode === res ? tail : null);
-      if (shown >= list.length) { if (tail.parentNode) { if (io) io.unobserve(tail); tail.remove(); } return; }
-      if (!('IntersectionObserver' in window)) return more();
-      if (!io) io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) more(); },
-        { root: /auto|scroll/.test(getComputedStyle(res).overflowY) ? res : null, rootMargin: '0px 0px 600px 0px' });
-      res.appendChild(tail);
-      /* заново следим — иначе метка, оставшаяся в зоне после порции, второго сигнала не даст */
-      io.unobserve(tail); io.observe(tail);
-    };
-    /* страница-скроллителлинг (FR-SITE288): кейса-блока нет — найденное списком под строкой в шапке, кейс остаётся на месте */
-    var hide = function () { res.hidden = true; none.hidden = true; if (art) art.hidden = false; };
-    var put = function (hits) {
-      if (io) io.disconnect();
-      res.innerHTML = ''; list = hits; shown = 0; more();
-      res.hidden = !hits.length; none.hidden = !!hits.length; if (art) art.hidden = true;
-    };
-    run = function () {
-      var ws = words(inp.value), q = inp.value.trim();
-      if (!ws.length) return hide();
-      load().then(function () {
-        var hits = [], lex = {}, byId = {};
-        idx.forEach(function (o, i) {
-          var s = 0;
-          byId[o.x[0]] = o.x;
-          for (var j = 0; j < ws.length; j++) { if (o.t.indexOf(ws[j]) >= 0) s += 2; else if (o.k.indexOf(ws[j]) >= 0 || o.q.indexOf(ws[j]) >= 0) s += 1; else return; }
-          hits.push([s, i, o.x]); lex[o.x[0]] = s;
-        });
-        hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
-        put(hits);
-        deep(q, idx.map(function (o) { return o.x[0]; }), lex, function (order) {
-          put(order.map(function (id, i) { return [0, i, byId[id]]; }));
-        });
-      }, function () { inp.form.submit(); });
-    };
-    inp.addEventListener('focus', load);
-    if (!art) {
-      inp.addEventListener('focus', function () { if (inp.value) run(); });
-      document.addEventListener('click', function (ev) { if (!ev.target.closest('.cs')) { res.hidden = true; none.hidden = true; } });
-      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { inp.value = ''; hide(); inp.blur(); } });
-    }
-  }
+    }, function () { inp.form.submit(); });
+  };
+  /* окно поиска: лупа открывает, крестик и Esc закрывают — страница под окном не двигается, после закрытия ты там же, где был */
+  var openS = function (q) {
+    ov.hidden = false; document.documentElement.classList.add('cso-on');
+    if (q) inp.value = q;
+    load().catch(function () {});
+    try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+    if (inp.value.trim()) run();
+  };
+  var closeS = function () {
+    ov.hidden = true; document.documentElement.classList.remove('cso-on');
+    clearTimeout(t); clearTimeout(deep.t); inp.value = ''; hide(); inp.blur();
+    if (qb) try { qb.focus({ preventScroll: true }); } catch (e) {}
+  };
+  if (qb) qb.addEventListener('click', function (ev) { ev.preventDefault(); openS(''); });
+  qx.addEventListener('click', closeS);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !ov.hidden) closeS(); });
   inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(run, 90); });
-  inp.form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+  inp.form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); inp.blur(); });
+  /* пришли с запросом (?q= — форма без скрипта, ссылки) — сразу окно поиска с найденным */
+  var q0 = /[?&]q=([^&#]*)/.exec(location.search);
+  if (q0) { try { q0 = decodeURIComponent(q0[1].replace(/\+/g, ' ')).trim(); } catch (e) { q0 = ''; } if (q0) openS(q0); }
 })();

@@ -55,8 +55,8 @@ UI = {
         'hub_h1': '1000 кейсов ИИ-трансформации',
         'hub_desc': 'Как бизнес передаёт рутину ИИ-агентам и растёт без роста штата: 100 видов бизнеса — от одного человека до '
                     'крупных компаний, по 10 сценариев на каждый. Компании — собирательные примеры, цифры — оценка для такого бизнеса.',
-        'ph': 'Опишите вашу задачу', 'search': 'Поиск кейсов',
-        'none': 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', 'write': 'Написать',
+        'ph': 'Опишите вашу задачу', 'search': 'Поиск кейсов', 'close': 'Закрыть поиск',
+        'none': 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', 'write': 'Написать Андрею',
         'how': 'Как это делают ИИ-агенты', 'hum': 'Что остаётся человеку', 'was': 'Как было', 'sys': 'Системы',
         'note': 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.',
         'cta': 'Начать с бесплатной диагностики', 'talk': 'Обсудить такой процесс',
@@ -77,8 +77,8 @@ UI = {
         'hub_desc': 'How businesses hand routine work to AI agents and grow without growing headcount: 100 kinds of business — from '
                     'one-person to large companies, 10 scenarios each. The companies are composite examples, the numbers are '
                     'estimates for this kind of business.',
-        'ph': 'Describe your task', 'search': 'Search cases',
-        'none': 'No such case yet — message Andre and we’ll work through your task.', 'write': 'Write',
+        'ph': 'Describe your task', 'search': 'Search cases', 'close': 'Close search',
+        'none': 'No such case yet — message Andre and we’ll work through your task.', 'write': 'Message Andre',
         'how': 'How AI agents do it', 'hum': 'What stays with people', 'was': 'How it was', 'sys': 'Systems',
         'note': 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.',
         'cta': 'Start with the free assessment', 'talk': 'Discuss this process',
@@ -158,15 +158,30 @@ CSS_LINK = '<link rel="stylesheet" href="/cases/cases.css">'
 HDR = """<header class="hdr">
   <a class="logo" href="{home}" aria-label="Andre AI Technologies"><img src="{logo}" alt="AIT" width="42" height="42"></a>
   <div class="hdr-r">
-    {form}
+    {qbtn}
     <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="{lang_label}"><span>{cur}</span>{caret}</button><div class="lang-m" id="lang-m" hidden>{langs}</div></div>
   </div>
 </header>
 """
 
-FORM = """<form class="cform" id="cform" role="search" action="{hub}"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="{ph}" aria-label="{label}"></form>"""
+# поиск (владелец 11.12, скрин строки «Опишите вашу задачу» в шапке кейса: «так не должно быть, просто иконка поиска и нажимаешь»;
+# «когда поиск нажимаешь из статьи — в статью можно вернуться: уйти из поиска по крестику — и ты в статье»; «по два в ряд, а не три,
+# и сам элемент поиска огромный — посмотри размеры в меню»): в шапке — одна лупа (без скрипта — ссылка на оглавление); нажал — окно
+# поиска на весь экран, как на главной: строка размером с элементы шапки, найденное — по две карточки в ряд, крестик — назад на
+# страницу, туда же, где был
+ICON_Q = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">'
+          '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>')
+ICON_X = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'
+          '<path d="M6 6l12 12M18 6 6 18"/></svg>')
+QBTN = ('<a class="cq-b" id="cq-b" href="{hub}" role="button" aria-haspopup="dialog" aria-controls="cso" aria-label="{label}">'
+        + ICON_Q + '</a>')
+FORM = ('<form class="cform" id="cform" role="search" action="{hub}">' + ICON_Q + '<input id="cq" name="q" type="search" '
+        'autocomplete="off" enterkeyhint="search" placeholder="{ph}" aria-label="{label}"><button type="button" class="cso-x" id="cso-x" '
+        'aria-label="{close}">' + ICON_X + '</button></form>')
+# «Такого кейса пока нет — напишите Андрею» — по центру, кнопка «Написать Андрею» — под текстом (владелец 11.12: «по середине надо»)
 NONE = """<p class="cnone" id="cnone" hidden>{none} <a href="/?lang={lang}&amp;ask=1#cases">{write}</a></p>"""
-SEARCH = "  " + FORM + "\n  " + NONE
+OVERLAY = ('<div class="cso" id="cso" hidden role="dialog" aria-modal="true" aria-label="{label}"><div class="cso-in">\n'
+           '  <div class="cso-top">' + FORM + '</div>\n  ' + NONE + '\n  <ul class="cres list" id="cres" hidden></ul>\n</div></div>\n')
 
 TAIL = """<script src="/cases/cases.js" defer></script>
 <script>
@@ -177,8 +192,8 @@ TAIL = """<script src="/cases/cases.js" defer></script>
 </html>
 """
 
-# поиск: каждое слово запроса — начало слова в заголовке (весит больше), в компании или в названии и примерах вида бизнеса.
-# В оглавлении скрывает лишнее; на странице кейса показывает найденное вместо кейса (индекс — search.json, грузится при первом вводе).
+# поиск: окно на весь экран по лупе в шапке (FR-SITE296); каждое слово запроса — начало слова в заголовке (весит больше), в компании,
+# в названии и примерах вида бизнеса или во фразах людей; по смыслу — FR-SITE295 (индекс — search.json, грузится при открытии поиска).
 JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты «Похожие кейсы»; собрано tools/build_case_pages.py — правьте там, не здесь */
 (function () {
   var L = document.documentElement.lang === 'ru' ? 'ru' : 'en', base = L === 'ru' ? '/cases/ru/' : '/cases/';
@@ -209,8 +224,9 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
     document.addEventListener('click', function (ev) { if (!lm.hidden && !ev.target.closest('#lang')) open(false); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') open(false); });
   }
-  var inp = document.getElementById('cq'), none = document.getElementById('cnone');
-  if (!inp) return;
+  var inp = document.getElementById('cq'), none = document.getElementById('cnone'), res = document.getElementById('cres'),
+    ov = document.getElementById('cso'), qb = document.getElementById('cq-b'), qx = document.getElementById('cso-x');
+  if (!inp || !ov) return;
   /* поиск по смыслу и фразы людей к кейсам (FR-SITE295) — общий с главной код /assets/cases/sem.js, грузится при первом вводе;
      не загрузился или воркер не ответил — ищем по словам, как раньше */
   var semP = null, ph = null;
@@ -236,109 +252,115 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
       }).catch(function () {});
     }, 250);
   };
-  var subs = [].slice.call(document.querySelectorAll('.cs-sub')), t = 0, run;
-  if (subs.length) {
-    /* оглавление: прячем кейсы без слов запроса; найденное по смыслу — показываем тоже */
-    var lis = [];
-    subs.forEach(function (s) { s._k = ' ' + norm(s.getAttribute('data-k'));
-      [].forEach.call(s.querySelectorAll('li'), function (li) {
-        var a = li.querySelector('a');
-        li._t = ' ' + norm(li.textContent); li._q = ''; li._s = s;
-        li._id = a ? a.getAttribute('href').split('/').filter(Boolean).pop() : '';
-        lis.push(li);
-      }); });
-    var show = function (ok) {
-      var any = false;
-      subs.forEach(function (s) { s._n = 0; });
-      lis.forEach(function (li) { var y = ok(li); li.hidden = !y; if (y) li._s._n++; });
-      subs.forEach(function (s) { s.hidden = !s._n; if (s._n) any = true; });
-      none.hidden = any;
-    };
-    run = function () {
-      var ws = words(inp.value), lex = {};
-      show(function (li) {
-        var y = ws.every(function (w) { return li._t.indexOf(w) >= 0 || li._q.indexOf(w) >= 0 || li._s._k.indexOf(w) >= 0; });
-        if (y && ws.length) lex[li._id] = 1;
-        return y;
+  /* найденное — карточками (картинка сценария и заголовок, FR-SITE290), индекс — search.json, грузится при открытии поиска */
+  var idx = null, wait = null, t = 0;
+  var load = function () {
+    if (!wait) wait = Promise.all([fetch(base + 'search.json').then(function (r) { return r.json(); }), phrases()]).then(function (r) {
+      var d = r[0], p = r[1] || {};
+      idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]), q: ' ' + norm(p[x[0]] || '') }; });
+    }, function (e) { wait = null; throw e; });
+    return wait;
+  };
+  /* все кейсы, порциями по 24: листаешь окно поиска — следующая порция подгружается сама, без «Показать ещё» и без потолка
+     (владелец 11.12: «не надо "показать еще" при листании - просто пагинация листай»). Метку в конце списка ловим в окне поиска —
+     прокручивается оно. Нет IntersectionObserver — весь список сразу */
+  var list = [], shown = 0, io = null, tail = document.createElement('li');
+  tail.className = 'tail'; tail.setAttribute('aria-hidden', 'true');
+  var card = function (h) {
+    var li = document.createElement('li'), a = document.createElement('a');
+    a.href = base + h[2][0] + '/'; a.innerHTML = '<img src="/assets/cases/thumb/' + h[2][0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span></span>';
+    a.lastChild.textContent = h[2][2]; li.appendChild(a); return li;
+  };
+  var more = function () {
+    var n = Math.min(list.length, shown + 24);
+    for (; shown < n; shown++) res.insertBefore(card(list[shown]), tail.parentNode === res ? tail : null);
+    if (shown >= list.length) { if (tail.parentNode) { if (io) io.unobserve(tail); tail.remove(); } return; }
+    if (!('IntersectionObserver' in window)) return more();
+    if (!io) io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) more(); },
+      { root: ov, rootMargin: '0px 0px 600px 0px' });
+    res.appendChild(tail);
+    /* заново следим — иначе метка, оставшаяся в зоне после порции, второго сигнала не даст */
+    io.unobserve(tail); io.observe(tail);
+  };
+  var hide = function () { if (io) io.disconnect(); res.innerHTML = ''; list = []; shown = 0; res.hidden = true; none.hidden = true; };
+  var put = function (hits) {
+    if (io) io.disconnect();
+    res.innerHTML = ''; list = hits; shown = 0; more();
+    res.hidden = !hits.length; none.hidden = !!hits.length;
+  };
+  /* каждое слово запроса — начало слова в заголовке (весит больше), в компании, виде бизнеса или во фразах людей */
+  var run = function () {
+    var ws = words(inp.value), q = inp.value.trim();
+    if (!ws.length) return hide();
+    load().then(function () {
+      if (inp.value.trim() !== q) return;
+      var hits = [], lex = {}, byId = {};
+      idx.forEach(function (o, i) {
+        var s = 0;
+        byId[o.x[0]] = o.x;
+        for (var j = 0; j < ws.length; j++) { if (o.t.indexOf(ws[j]) >= 0) s += 2; else if (o.k.indexOf(ws[j]) >= 0 || o.q.indexOf(ws[j]) >= 0) s += 1; else return; }
+        hits.push([s, i, o.x]); lex[o.x[0]] = s;
       });
-      if (ws.length) deep(inp.value.trim(), lis.map(function (li) { return li._id; }), lex, function (order) {
-        var hit = {}; order.forEach(function (id) { hit[id] = 1; });
-        show(function (li) { return !!hit[li._id]; });
+      hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
+      put(hits);
+      deep(q, idx.map(function (o) { return o.x[0]; }), lex, function (order) {
+        put(order.map(function (id, i) { return [0, i, byId[id]]; }));
       });
-    };
-    inp.addEventListener('focus', function () {
-      if (ph) return;
-      phrases().then(function (p) { lis.forEach(function (li) { li._q = ' ' + norm(p[li._id] || ''); }); if (inp.value) run(); });
-    });
-    var q = /[?&]q=([^&#]*)/.exec(location.search);
-    if (q) { try { inp.value = decodeURIComponent(q[1].replace(/\\+/g, ' ')); } catch (e) {} run(); }
-  } else {
-    /* страница кейса: найденное — списком вместо кейса; пустой запрос — снова кейс */
-    var res = document.getElementById('cres'), art = document.getElementById('case'), idx = null, wait = null;
-    var load = function () {
-      if (!wait) wait = Promise.all([fetch(base + 'search.json').then(function (r) { return r.json(); }), phrases()]).then(function (r) {
-        var d = r[0], p = r[1] || {};
-        idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]), q: ' ' + norm(p[x[0]] || '') }; });
-      });
-      return wait;
-    };
-    /* найденное — все кейсы, порциями по 24: листаешь — следующая порция подгружается сама, без «Показать ещё» и без потолка
-       (владелец 11.12: «не надо "показать еще" при листании - просто пагинация листай»). Метка в конце списка ловится в том, что
-       прокручивается: у выпадающего списка в шапке — в нём самом, иначе — в окне. Нет IntersectionObserver — весь список сразу */
-    var list = [], shown = 0, io = null, tail = document.createElement('li');
-    tail.className = 'tail'; tail.setAttribute('aria-hidden', 'true');
-    var card = function (h) {
-      var li = document.createElement('li'), a = document.createElement('a');
-      /* карточка — картинка сценария и заголовок (FR-SITE290) */
-      a.href = base + h[2][0] + '/'; a.innerHTML = '<img src="/assets/cases/thumb/' + h[2][0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span></span>';
-      a.lastChild.textContent = h[2][2]; li.appendChild(a); return li;
-    };
-    var more = function () {
-      var n = Math.min(list.length, shown + 24);
-      for (; shown < n; shown++) res.insertBefore(card(list[shown]), tail.parentNode === res ? tail : null);
-      if (shown >= list.length) { if (tail.parentNode) { if (io) io.unobserve(tail); tail.remove(); } return; }
-      if (!('IntersectionObserver' in window)) return more();
-      if (!io) io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) more(); },
-        { root: /auto|scroll/.test(getComputedStyle(res).overflowY) ? res : null, rootMargin: '0px 0px 600px 0px' });
-      res.appendChild(tail);
-      /* заново следим — иначе метка, оставшаяся в зоне после порции, второго сигнала не даст */
-      io.unobserve(tail); io.observe(tail);
-    };
-    /* страница-скроллителлинг (FR-SITE288): кейса-блока нет — найденное списком под строкой в шапке, кейс остаётся на месте */
-    var hide = function () { res.hidden = true; none.hidden = true; if (art) art.hidden = false; };
-    var put = function (hits) {
-      if (io) io.disconnect();
-      res.innerHTML = ''; list = hits; shown = 0; more();
-      res.hidden = !hits.length; none.hidden = !!hits.length; if (art) art.hidden = true;
-    };
-    run = function () {
-      var ws = words(inp.value), q = inp.value.trim();
-      if (!ws.length) return hide();
-      load().then(function () {
-        var hits = [], lex = {}, byId = {};
-        idx.forEach(function (o, i) {
-          var s = 0;
-          byId[o.x[0]] = o.x;
-          for (var j = 0; j < ws.length; j++) { if (o.t.indexOf(ws[j]) >= 0) s += 2; else if (o.k.indexOf(ws[j]) >= 0 || o.q.indexOf(ws[j]) >= 0) s += 1; else return; }
-          hits.push([s, i, o.x]); lex[o.x[0]] = s;
-        });
-        hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
-        put(hits);
-        deep(q, idx.map(function (o) { return o.x[0]; }), lex, function (order) {
-          put(order.map(function (id, i) { return [0, i, byId[id]]; }));
-        });
-      }, function () { inp.form.submit(); });
-    };
-    inp.addEventListener('focus', load);
-    if (!art) {
-      inp.addEventListener('focus', function () { if (inp.value) run(); });
-      document.addEventListener('click', function (ev) { if (!ev.target.closest('.cs')) { res.hidden = true; none.hidden = true; } });
-      inp.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { inp.value = ''; hide(); inp.blur(); } });
-    }
-  }
+    }, function () { inp.form.submit(); });
+  };
+  /* окно поиска: лупа открывает, крестик и Esc закрывают — страница под окном не двигается, после закрытия ты там же, где был */
+  var openS = function (q) {
+    ov.hidden = false; document.documentElement.classList.add('cso-on');
+    if (q) inp.value = q;
+    load().catch(function () {});
+    try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+    if (inp.value.trim()) run();
+  };
+  var closeS = function () {
+    ov.hidden = true; document.documentElement.classList.remove('cso-on');
+    clearTimeout(t); clearTimeout(deep.t); inp.value = ''; hide(); inp.blur();
+    if (qb) try { qb.focus({ preventScroll: true }); } catch (e) {}
+  };
+  if (qb) qb.addEventListener('click', function (ev) { ev.preventDefault(); openS(''); });
+  qx.addEventListener('click', closeS);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !ov.hidden) closeS(); });
   inp.addEventListener('input', function () { clearTimeout(t); t = setTimeout(run, 90); });
-  inp.form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+  inp.form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); inp.blur(); });
+  /* пришли с запросом (?q= — форма без скрипта, ссылки) — сразу окно поиска с найденным */
+  var q0 = /[?&]q=([^&#]*)/.exec(location.search);
+  if (q0) { try { q0 = decodeURIComponent(q0[1].replace(/\\+/g, ' ')).trim(); } catch (e) { q0 = ''; } if (q0) openS(q0); }
 })();
+"""
+
+# окно поиска (FR-SITE296) — одно на все страницы кейсов: в cases.css его вставляет сборка, в tools/cases/scrolly/page.css он лежит
+# слово в слово (проверяет tests/test_cases.py)
+SO_CSS = """/* поиск (FR-SITE296; владелец 11.12: «просто иконка поиска и нажимаешь»; «по два в ряд, а не три, и сам элемент поиска огромный —
+   посмотри размеры в меню»; «из статьи уйти из поиска по крестику — и ты в статье»): в шапке — лупа без кружка; нажал — окно на весь
+   экран, как на главной: строка — как элементы шапки (44 px, текст 14 px), найденное — по две карточки в ряд (телефон — по одной),
+   «Такого кейса пока нет» — по центру, кнопка под текстом; крестик и Esc — назад на страницу, туда же, где был */
+.cq-b{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer;transition:color .2s}
+.cq-b svg{width:17px;height:17px}
+@media (hover:hover){.cq-b:hover{color:#b794ff}}
+html.cso-on,html.cso-on body{overflow:hidden}
+.cso{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;background:rgba(5,5,7,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:csoIn .28s ease}
+@keyframes csoIn{from{opacity:0}}
+.cso-in{width:min(100%,860px);margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 1rem) clamp(14px,4vw,32px) 4rem}
+.cso-top{position:sticky;top:0;z-index:2;padding:.4rem 0 .9rem;background:linear-gradient(rgba(5,5,7,.98) 80%,rgba(5,5,7,0))}
+.cso .cform{display:flex;align-items:center;gap:.6rem;width:auto;height:44px;margin:0;padding:0 .3rem 0 1.05rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#100d18;transition:border-color .2s}
+.cso .cform:focus-within{border-color:rgba(255,255,255,.5)}
+.cso .cform>svg{flex:none;width:14px;height:14px;color:#94a3b8}
+.cso .cform input{display:block;flex:1;min-width:0;width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:none;background:none;color:#fff;font:14px 'JetBrains Mono',ui-monospace,monospace;-webkit-appearance:none;appearance:none}
+.cso .cform input::placeholder{color:#94a3b8;opacity:1}
+.cso .cform input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.cso-x{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.cso-x svg{width:14px;height:14px}
+@media (hover:hover){.cso-x:hover{background:rgba(255,255,255,.16)}}
+.cso .cres{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;width:auto;max-height:none;overflow:visible;margin:0;padding:0;list-style:none;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cso .cres .tail{grid-column:1/-1;height:1px}
+.cso .cnone{position:static;width:auto;max-width:30rem;margin:2.2rem auto 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center;color:#94a3b8;font-size:14px;line-height:1.6}
+.cso .cnone a{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;height:44px;margin:1rem auto 0;padding:0 1.4rem;border-radius:999px;background:#fff;color:#050505;font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+@media (hover:hover){.cso .cnone a:hover{background:#e9e3ff;color:#050505}}
+@media (max-width:600px){.cso .cres{grid-template-columns:minmax(0,1fr)}.cso .cform input{font-size:16px}}
 """
 
 CSS = """/* FR-SITE287: страницы кейсов и оглавление; собрано tools/build_case_pages.py — правьте там, не здесь.
@@ -370,29 +392,12 @@ a { color: var(--p2); text-decoration: none; } a:hover { color: #fff; }
 .lang-m .on { color: #fff; background: rgba(255,255,255,0.08); }
 .lang-m a:hover, .lang-m button:hover { color: #fff; }
 main { max-width: 46rem; margin: 0 auto; padding: clamp(0.6rem, 3vw, 1.6rem) clamp(16px, 4vw, 24px) 4rem; }
-.cform { margin: 0; width: 15rem; height: 2.5rem; }
-.cform input { display: block; width: 100%; height: 100%; margin: 0; padding: 0 1rem 0 2.5rem; border-radius: 999px; border: 1px solid var(--line2);
-  background: rgba(255,255,255,0.04) no-repeat 0.95rem 50% / 0.95rem
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
-  color: #fff; font: 13px 'JetBrains Mono', ui-monospace, monospace; outline: none; -webkit-appearance: none; appearance: none; transition: border-color 0.2s, background-color 0.2s; }
-.cform input::placeholder { color: var(--tx3); opacity: 1; }
-.cform input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-.cform input:focus { border-color: rgba(160,113,255,0.7); background-color: rgba(14,13,20,0.96); }
-/* телефон: одна лупа, без кружка (владелец 11.12: «ПОИСК БЕЗ ФОНА КРУЖКА»), место под палец — прежнее; нажал — строка на всю шапку
-   поверх лого и языка */
 @media (max-width: 600px) {
   .hdr { height: 60px; }
   .logo img { width: 2.4rem; height: 2.4rem; }
   .hdr-r { gap: 0.3rem; }
-  .cform { width: 40px; height: 40px; }
-  .cform input { padding: 0; border-color: transparent; background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
-    background-position: 50% 50%; background-size: 1.1rem; color: transparent; cursor: pointer; }
-  .cform input::placeholder { color: transparent; }
-  .cform input:focus { position: fixed; z-index: 30; left: 14px; right: 14px; top: 8px; width: auto; height: 44px; padding: 0 1rem 0 2.6rem;
-    background-position: 1rem 50%; background-size: 0.95rem; color: #fff; font-size: 16px; cursor: text; }
-  .cform input:focus::placeholder { color: var(--tx3); }
 }
-.cnone { margin: 0 0 1rem; color: var(--tx2); }
+/*SO-CSS*/
 h1 { margin: 0 0 0.6rem; font-size: clamp(24px, 4.6vw, 34px); line-height: 1.2; font-weight: 800; color: #fff; text-wrap: balance; }
 /* FR-SITE289: картинка сценария — над заголовком, во всю колонку (человек справа, слева тёмное место) */
 .cov { margin: 0 0 1.3rem; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0b0b10; }
@@ -518,23 +523,18 @@ def head(lang, title, desc, p_en, p_ru, og_type, ld_obj, og_title=None, css=CSS_
                '<meta name="twitter:image" content="%s">' % (SITE + img) if img else '', ld=ld(ld_obj), css=css)
     cur = '<button type="button" class="on" aria-current="true">%s</button>' % lang.upper()
     langs = (cur + '<a href="%s" hreflang="ru" lang="ru">RU</a>' % p_ru) if lang == 'en' else ('<a href="%s" hreflang="en" lang="en">EN</a>' % p_en + cur)
-    return out + (HDR.format(home=home(lang), logo=LOGO, form=search_form(lang), lang_label=UI[lang]['lang'], cur=lang.upper(), caret=CARET,
-                             langs=langs) if hdr else '')
+    return out + (HDR.format(home=home(lang), logo=LOGO, qbtn=search_btn(lang), lang_label=UI[lang]['lang'], cur=lang.upper(), caret=CARET,
+                             langs=langs) + search_overlay(lang) if hdr else '')
 
 
-def search(lang):
+def search_btn(lang):
+    return QBTN.format(hub=hub(lang), label=e(UI[lang]['search']))
+
+
+def search_overlay(lang):
     ui = UI[lang]
-    return SEARCH.format(hub=hub(lang), ph=e(ui['ph']), label=e(ui['search']), none=e(ui['none']), lang=lang, write=ui['write'])
-
-
-def search_form(lang):
-    ui = UI[lang]
-    return FORM.format(hub=hub(lang), ph=e(ui['ph']), label=e(ui['search']))
-
-
-def search_none(lang):
-    ui = UI[lang]
-    return '  ' + NONE.format(none=e(ui['none']), lang=lang, write=ui['write'])
+    return OVERLAY.format(hub=hub(lang), ph=e(ui['ph']), label=e(ui['search']), close=e(ui['close']), none=e(ui['none']), lang=lang,
+                          write=ui['write'])
 
 
 def card(lang, d, c):
@@ -583,8 +583,6 @@ def case_page(lang, d, c, sc=None):
     graph = case_graph(lang, d, c)
     body = [
         '<main class="case">',
-        search_none(lang),
-        '  <ul class="list" id="cres" hidden></ul>',
         '  <article id="case">',
         '  ' + cover_img(cid),
         '  <h1>%s</h1>' % e(c[2]),
@@ -748,10 +746,7 @@ def scrolly_page(lang, d, c, x):
         '  <div class="hdr-in">',
         '    <a class="logo" href="%s" aria-label="Andre AI Technologies"><img src="%s" alt="AIT" width="44" height="44"></a>' % (home(lang), LOGO),
         '    <div class="hdr-r">',
-        '      <div class="cs">',
-        '      ' + search(lang).strip().replace('\n  ', '\n      '),
-        '      <ul class="cres" id="cres" hidden></ul>',
-        '      </div>',
+        '      ' + search_btn(lang),
         '      <div class="lang" id="lang">',
         '        <button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="%s"><span>%s</span>%s</button>'
         % (ui['lang'], lang.upper(), CARET),
@@ -761,6 +756,7 @@ def scrolly_page(lang, d, c, x):
         '    </div>',
         '  </div>',
         '</header>',
+        search_overlay(lang).rstrip('\n'),
         '<main class="sc">',
         '<div class="wrap">',
         '<section class="intro%s" id="top" aria-labelledby="h1">' % (' im' if case_img(cid) else ''),
@@ -823,7 +819,7 @@ def hub_page(lang, d):
     by_sub = {}
     for c in d['cases']:
         by_sub.setdefault(sub_of(c[0]), []).append(c)
-    body = ['<main class="hub">', '  <h1>%s</h1>' % ui['hub_h1'], search_none(lang)]
+    body = ['<main class="hub">', '  <h1>%s</h1>' % ui['hub_h1']]
     for code in sorted(by_sub, key=lambda k: (SEGS.index(seg_of(k + '-')), k)):
         name, ex = d['subs'][code]
         body.append('  <section class="cs-sub" id="%s" data-k="%s">' % (code, e(name + ' ' + ex)))
@@ -866,7 +862,7 @@ SC_SRC = os.path.join(ROOT, 'tools', 'cases', 'scrolly')
 
 def outputs():
     data = load()
-    out = {'cases/cases.css': CSS, 'cases/cases.js': JS, 'sitemap.xml': sitemap(data), 'robots.txt': ROBOTS}
+    out = {'cases/cases.css': CSS.replace('/*SO-CSS*/\n', SO_CSS), 'cases/cases.js': JS, 'sitemap.xml': sitemap(data), 'robots.txt': ROBOTS}
     # кейсы со схемой (FR-SITE288) — страница-скроллителлинг; у остальных, пока нет пошаговых данных, — прежняя страница
     ready, _ = BF.scrolly_cases({lang: {c[0]: c for c in d['cases']} for lang, d in data.items()})
     for name in ('page.css', 'page.js'):

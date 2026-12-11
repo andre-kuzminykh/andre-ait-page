@@ -2,12 +2,15 @@
 """Оценка поиска кейсов (FR-SITE295): какой текст кейса векторизовать и как смешивать смысл со словами.
 
 Запросы — по 2 случайные нечётные фразы людей на кейс (tools/cases/q), их нет в тексте кейса; чётные фразы входят в текст кейса
-(вариант C, как на сайте) и в словарный поиск. Меряет место своего кейса в выдаче:
-  A — заголовок, вопрос, хук, бизнес, функция, метрика;  B — A + «как было» и «как стало»;  C — A + фразы людей.
+(варианты C и D) и в словарный поиск. Меряет место своего кейса в выдаче:
+  A — заголовок, вопрос, хук, бизнес, функция, метрика;  B — A + «как было» и «как стало» (как на сайте);  C — A + фразы людей;
+  D — C + «было/стало».
 Потом для варианта --var: словарный поиск (порт главной, вес фраз 0 и 3), только смысл с порогами FLOOR/DELTA, смесь с LEX —
-отсюда числа в tools/case-search/sem.js.
+отсюда числа в tools/case-search/sem.js. FLOOR — ещё и отсечка мусора: посторонние запросы (OFF: погода, рецепты, набор букв)
+не должны находить кейсы, их место — «Такого кейса пока нет — напишите Андрею»; «мусор» — доля таких запросов, у которых лучший
+кейс выше FLOOR, «пусто» — доля настоящих запросов, у которых по смыслу не нашлось ничего.
 
-  python3 tools/case-search/eval.py [ru|en] [--var C] [--cache <папка>]   (нужны numpy и sentence-transformers, BAAI/bge-m3; ~15 мин на CPU)
+  python3 tools/case-search/eval.py [ru|en] [--var B] [--vars ABCD] [--cache <папка>]   (нужны numpy и sentence-transformers, BAAI/bge-m3; ~15 мин на CPU)
 """
 import argparse, glob, json, math, os, random, re, sys, time
 
@@ -19,7 +22,8 @@ import build_case_search as BS  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('lang', nargs='?', default='ru')
-ap.add_argument('--var', default='C')
+ap.add_argument('--var', default='B')
+ap.add_argument('--vars', default='ABCD')
 ap.add_argument('--cache', default=os.path.join(os.environ.get('TMPDIR', '/tmp'), 'case-search-eval'))
 a = ap.parse_args()
 LANG = a.lang
@@ -41,14 +45,23 @@ for i, c in enumerate(cases):
     for p in random.sample(ps[1::2], min(2, len(ps[1::2]))):
         qs.append((p, i))
 print('запросов', len(qs), '| кейсов с фразами', len(phr), flush=True)
+OFF = {
+    'ru': ['погода в москве', 'рецепт борща', 'купить iphone 15', 'футбол счёт матча', 'ъъъ щщщ', 'asdf qwer', 'котики',
+           'как выучить английский', 'смешные видео', 'гороскоп на завтра', 'билеты в кино', 'курс доллара', 'как похудеть',
+           'песни 90-х', 'привет как дела', 'новости политики', 'лучший фильм года', 'как завязать галстук', 'тест', 'ааааа',
+           'сколько лет луне', 'рыбалка на щуку', 'сериалы онлайн', 'игры для детей', 'пицца рядом', 'ремонт ноутбука самому',
+           'что подарить маме', 'расписание электричек', 'анекдоты', 'стихи пушкина'],
+    'en': ['weather in london', 'borscht recipe', 'buy iphone 15', 'football score', 'asdf qwer', 'cute cats',
+           'how to learn spanish', 'funny videos', 'horoscope tomorrow', 'movie tickets', 'dollar exchange rate', 'how to lose weight',
+           '90s songs', 'hi how are you', 'politics news', 'best movie of the year', 'how to tie a tie', 'test', 'aaaaa',
+           'how old is the moon', 'pike fishing', 'tv series online', 'games for kids', 'pizza near me', 'fix my laptop myself',
+           'gift for mom', 'train schedule', 'jokes', 'shakespeare poems'],
+}[LANG]
 
 
 def doc(c, var):
-    """Текст кейса: C — ровно как на сайте (build_case_search.doc_text), только с чётными фразами."""
-    if var == 'C':
-        return BS.doc_text(LANG, d, c, (phr.get(c[0]) or [])[0::2])
-    t = BS.doc_text(LANG, d, c, [])
-    return t + (' ' + c[6] + ' ' + c[7] if var == 'B' else '')
+    """Текст кейса: B — ровно как на сайте (build_case_search.doc_text); C и D — с чётными фразами."""
+    return BS.doc_text(LANG, d, c, (phr.get(c[0]) or [])[0::2] if var in 'CD' else (), story=var in 'BD')
 
 
 _m = []
@@ -84,8 +97,9 @@ def report(name, ranks, lens=None):
 
 
 QV = enc([q for q, _ in qs], 'q')
+OV = enc(OFF, 'off')
 S = {}
-for var in ('A', 'B', 'C'):
+for var in sorted(set(a.vars + a.var)):
     DV = enc([doc(c, var) for c in cases], 'doc' + var)
     # как на сайте: int8 с масштабом на кейс
     sc = np.abs(DV).max(1, keepdims=True) / 127
@@ -93,8 +107,13 @@ for var in ('A', 'B', 'C'):
     s = S[var]
     report('смысл ' + var, [int((s[k] > s[k][i]).sum()) + 1 for k, (_, i) in enumerate(qs)])
     pos = np.array([s[k][i] for k, (_, i) in enumerate(qs)])
-    print('   косинус своего: p10 %.3f p50 %.3f p90 %.3f | лучший p50 %.3f | все p50 %.3f p99 %.3f' % (
-        np.percentile(pos, 10), np.median(pos), np.percentile(pos, 90), np.median(s.max(1)), np.median(s), np.percentile(s, 99)))
+    print('   косинус своего: p10 %.3f p50 %.3f p90 %.3f | лучший p5 %.3f p10 %.3f p50 %.3f | все p50 %.3f p99 %.3f' % (
+        np.percentile(pos, 10), np.median(pos), np.percentile(pos, 90), np.percentile(s.max(1), 5), np.percentile(s.max(1), 10),
+        np.median(s.max(1)), np.median(s), np.percentile(s, 99)))
+    O = OV @ DV.T
+    print('   посторонние запросы, лучший кейс: p50 %.3f p90 %.3f max %.3f' % (
+        np.median(O.max(1)), np.percentile(O.max(1), 90), O.max()))
+    S['off' + var] = O
 
 # ---- словарный поиск главной (index.html, cxIndex/score): основа, стоп-слова, поля и веса
 RU_END = re.compile(r'(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|ают|яют|уют|ать|ять|ить|еть|уть|ешь|ет|ит|ют|ут|ат|ят|ла|ли|ло|ся|сь|ия|ие|ий|ый|ой|ая|яя|ое|ее|ые|ии|ов|ев|ей|ам|ям|ах|ях|ом|ем|ую|юю|а|я|о|е|ы|и|у|ю|ь)$')
@@ -144,6 +163,8 @@ def lex(q, wq):
             if h:
                 hit += k
             s += h * k
+        if wq and len(qw) > 1 and ' ' + ' '.join(qw) in o['q']:
+            s += 4 * al                              # запрос целиком — фраза людей кейса (как на главной)
         out[i] = s * (0.4 + hit / al) if hit else 0
     if out.max() > 0:
         out[out < out.max() * 0.34] = 0
@@ -152,8 +173,8 @@ def lex(q, wq):
 
 print('\nсловарный поиск и смесь, вариант', a.var)
 Sv = S[a.var]
-LX = None
-for wq in (0, 3):
+LX = {}
+for wq in (0, 1, 3):
     L = [lex(q, wq) for q, _ in qs]
     ranks, lens = [], []
     for k, (_, i) in enumerate(qs):
@@ -162,9 +183,19 @@ for wq in (0, 3):
         ranks.append(rank_of(order, i))
         lens.append(len(order))
     report('слова, вес фраз %d' % wq, ranks, lens)
-    LX = L
+    LX[wq] = L
+# запрос, слово в слово совпавший с фразой людей из поиска (чётная фраза): свой кейс должен быть первым
+random.seed(11)
+qi = [(random.choice((phr.get(c[0]) or [''])[0::2]), i) for i, c in enumerate(cases) if phr.get(c[0])]
+for wq in (0, 1, 3):
+    ranks = []
+    for q, i in qi:
+        l = lex(q, wq)
+        idx = np.where(l > 0)[0]
+        ranks.append(rank_of(idx[np.argsort(-l[idx], kind='stable')], i))
+    report('слова, фраза из поиска, вес %d' % wq, ranks)
 for delta in (0.08, 0.12, 0.16):
-    for floor in (0.35, 0.40, 0.45):
+    for floor in (0.40, 0.45, 0.48, 0.50, 0.52):
         ranks, lens = [], []
         for k, (_, i) in enumerate(qs):
             s = Sv[k]
@@ -173,16 +204,15 @@ for delta in (0.08, 0.12, 0.16):
             ranks.append(rank_of(order, i))
             lens.append(len(order))
         report('смысл DELTA %.2f FLOOR %.2f' % (delta, floor), ranks, lens)
-for A in (0.05, 0.1, 0.2):
-    for delta in (0.1, 0.12, 0.14):
-        for floor in (0.4,):
-            ranks, lens = [], []
-            for k, (_, i) in enumerate(qs):
-                s, l = Sv[k], LX[k]
-                inc = (s >= max(floor, s.max() - delta)) | (l > 0)
-                f = s + A * l / (l.max() or 1)
-                idx = np.where(inc)[0]
-                order = idx[np.argsort(-f[idx])]
-                ranks.append(rank_of(order, i))
-                lens.append(len(order))
-            report('смесь LEX %.2f DELTA %.2f FLOOR %.2f' % (A, delta, floor), ranks, lens)
+        print('   пусто %.3f мусор %.2f' % ((Sv.max(1) < floor).mean(), (S['off' + a.var].max(1) >= floor).mean()))
+for wq, A, delta, floor in [(w, x, 0.1, f) for w in (0, 1, 3) for x in (0.1, 0.2, 0.3, 0.5, 1.0) for f in (0.48, 0.50)]:
+    ranks, lens = [], []
+    for k, (_, i) in enumerate(qs):
+        s, l = Sv[k], LX[wq][k]
+        inc = (s >= max(floor, s.max() - delta)) | (l > 0)
+        f = s + A * l / (l.max() or 1)
+        idx = np.where(inc)[0]
+        order = idx[np.argsort(-f[idx])]
+        ranks.append(rank_of(order, i))
+        lens.append(len(order))
+    report('смесь фразы %d LEX %.2f DELTA %.2f FLOOR %.2f' % (wq, A, delta, floor), ranks, lens)

@@ -941,19 +941,22 @@
   .cx { position: fixed; inset: 0; z-index: 95; overflow-y: auto; overscroll-behavior: contain; background: rgba(5,5,7,0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     animation: cxIn 0.32s var(--ease); scrollbar-width: thin; }
   @keyframes cxIn { from { opacity: 0; } }
-  .cx-in { width: min(100%, 980px); margin: 0 auto; padding: clamp(1rem, 3cqh, 2rem) var(--gut) 5rem; }
+  /* владелец 11.12 (скрин окна поиска): «по два будут в ряд, а не три, и сам элемент поиска огромный — посмотри размеры в меню»:
+     строка поиска — как элементы шапки (44 px, текст 14 px, как пункты меню), карточки — по две в ряд, на телефоне — по одной */
+  .cx-in { width: min(100%, 860px); margin: 0 auto; padding: clamp(1rem, 3cqh, 2rem) var(--gut) 5rem; }
   .cx-top { position: sticky; top: 0; z-index: 2; padding: 0.4rem 0 0.9rem; background: linear-gradient(rgba(5,5,7,0.98) 80%, rgba(5,5,7,0)); }
-  .cx-q { display: flex; align-items: center; gap: 0.7rem; height: 60px; padding: 0 0.5rem 0 1.3rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+  .cx-q { display: flex; align-items: center; gap: 0.6rem; height: 44px; padding: 0 0.3rem 0 1.05rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
     background: #100d18; transition: border-color 0.2s ease; }
-  .cx-q > i { color: var(--tx3); }
-  .cx-q input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; color: #fff; font: 17px var(--fm); }
+  .cx-q > i { color: var(--tx3); font-size: 13px; }
+  .cx-q input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; color: #fff; font: 14px var(--fm); }
   .cx-q input::-webkit-search-cancel-button { display: none; }
-  .cx-x { width: 44px; height: 44px; flex: 0 0 auto; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; font-size: 16px; }
+  .cx-x { width: 34px; height: 34px; flex: 0 0 auto; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; font-size: 14px; }
   .cx-x:hover { background: rgba(255,255,255,0.16); }
   .cx-n:empty { display: none; }
   .cx-n { margin: 0.4rem 0 0.9rem; font-size: 12px; letter-spacing: 0.08em; color: var(--tx3); }
-  .cx-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
-  @container stage (max-width:700px) { .cx-list { grid-template-columns: minmax(0, 1fr); } .cx-q { height: 52px; } .cx-q input { font-size: 16px; } }
+  .cx-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  /* телефон: по одной; текст строки — 16 px, иначе iPhone увеличивает страницу при вводе */
+  @container stage (max-width:560px) { .cx-list { grid-template-columns: minmax(0, 1fr); } .cx-q input { font-size: 16px; } }
   /* карточка — картинка сценария и заголовок, ничего больше (владелец 07.12: «просто иконку и тайтл и никаких фильтров, только поиск»;
      10.12: «карточки с картинками… без описаний, только тайтлы и картинка», FR-SITE290): заголовок — внизу поверх картинки,
      над затемнением, как на титуле кейса */
@@ -970,7 +973,11 @@
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0.85; transition: transform 0.2s, opacity 0.2s; }
   .cx-it:hover::before { transform: translateX(3px); opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .cx-it, .cx-it > img { transition: none; } }
-  .cx-empty { padding: 2rem 0; text-align: center; color: var(--tx3); font-size: 14px; }
+  /* «нет такого кейса» — во всю ширину сетки и по центру, кнопка — под текстом (FR-SITE296; владелец 11.12: «Такого кейса пока нет…
+     Написать Андрею — по середине надо»): в сетке карточек он вставал в левую колонку */
+  .cx-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 30rem; margin: 0 auto; padding: 2rem 0;
+    text-align: center; color: var(--tx3); font-size: 14px; line-height: 1.6; }
+  .cx-empty p { margin: 0; }
   .cx-tail { grid-column: 1 / -1; height: 1px; } /* метка конца списка: подошла к экрану — догружаются следующие карточки */
 
   /* ===== цены 30.11: число сотрудников ползунком или цифрами ===== */
@@ -4639,8 +4646,13 @@
     var s = 0, hit = 0, all = 0;
     qs.forEach(function (w) { var h = 0, p = ' ' + w, k = W ? W[w] : 1; all += k;
       if (c._t.indexOf(p) >= 0) h += 4; if (c._g.indexOf(p) >= 0) h += 4; if (c._p.indexOf(p) >= 0) h += 2; if (c._w.indexOf(p) >= 0) h += 1.5; if (c._r.indexOf(p) >= 0) h += 0.7;
-      if (c._q.indexOf(p) >= 0) h += 3;
+      /* фраза людей весит 1, не 3: на отложенных фразах с весом 3 свой кейс первым реже (48 % против 52 %) — общие слова фраз
+         («клиенты», «заявки») тянут чужие кейсы; находит фраза то же (tools/case-search/eval.py, FR-SITE295) */
+      if (c._q.indexOf(p) >= 0) h += 1;
       if (h) hit += k; s += h * k; });
+    /* запрос целиком — фраза людей этого кейса («пациенты не приходят» → неявки в стоматологии): весит как заголовок, иначе кейс
+       с «пациента» в заголовке обгонял тот, который так и ищут; сервер поиска по смыслу не нужен */
+    if (qs.length > 1 && c._q.indexOf(' ' + qs.join(' ')) >= 0) s += 4 * all;
     return hit ? s * (0.4 + hit / all) : 0;
   }
   /* карточка — картинка сценария и заголовок, ничего больше (владелец 07.12: «вот так хрень полная, это нейрослоп, надо просто иконку
