@@ -392,6 +392,26 @@ def test_case_toggle_icons():
     assert BP.TOGGLE.count("<svg") == 2 and "→" not in BP.TOGGLE and "arrow" not in BP.TOGGLE
 
 
+def test_case_header_cta():
+    """FR-SITE300: кнопка в шапке кейса — «ИИ-трансформация» / «AI Transformation», как на главной (владелец 11.12: «"ИИ диагностика"
+    неровно и пусть будет ИИ-трансформация»). Неразрывного дефиса «‑» на страницах кейсов нет: в JetBrains Mono его нет, и он
+    рисовался чужим шрифтом."""
+    want = {"ru": "ИИ-трансформация", "en": "AI Transformation"}
+    cta = re.compile(r'<a class="btn cta" href="([^"]+)">([^<]+)<')
+    nb = []
+    for lang, top in (("en", os.path.join(_ROOT, "cases")), ("ru", os.path.join(_ROOT, "cases", "ru"))):
+        for cid in sorted(os.listdir(top)):
+            p = os.path.join(top, cid, "index.html")
+            if not re.match(r"^[a-z]+\d\d-\d\d$", cid) or not os.path.exists(p):
+                continue
+            h = open(p, encoding="utf-8").read()
+            m = cta.search(h)
+            assert m and m.group(2) == want[lang] and "maturity.andre.technology" in m.group(1), (lang, cid, m and m.group(2))
+            if "\u2011" in h:
+                nb.append((lang, cid))
+    assert not nb, nb[:5]
+
+
 def test_case_without_flow_keeps_old_page():
     """FR-SITE288: пока у кейса нет пошаговых данных (или они устарели) — прежняя страница FR-SITE287. С FR-SITE292 схема есть у всех
     1000 кейсов, поэтому запасную страницу собираем сами — сборка должна уметь её и дальше (новый сценарий в каталоге без схемы)."""
@@ -1178,6 +1198,22 @@ def test_render_case_toggle():
             _clean(pg, (lang, cid, size))
         finally:
             ctx.close()
+
+
+def test_render_header_cta_fits():
+    """FR-SITE300: шапка кейса с кнопкой «ИИ-трансформация» — в один ряд, кнопка в одну строку и в экране, без бокового скролла."""
+    for lang in ("ru", "en"):
+        for size in ((320, 568), (390, 844), (1440, 900)):
+            ctx, pg = _open(lang, "m09-04", size)
+            try:
+                r = pg.evaluate("""() => { const c = document.querySelector('.cta'), b = c.getBoundingClientRect(),
+                    l = document.querySelector('.hdr .logo').getBoundingClientRect(), g = document.querySelector('.hdr-r').getBoundingClientRect();
+                    return { t: c.textContent.trim(), r: b.right, h: b.height, gap: g.left - l.right, fit: c.scrollWidth <= c.clientWidth }; }""")
+                assert r["t"] == ("ИИ-трансформация" if lang == "ru" else "AI Transformation"), (lang, size, r)
+                assert r["r"] <= size[0] and r["h"] < 70 and r["gap"] >= 8 and r["fit"], (lang, size, r)
+                _clean(pg, (lang, size))
+            finally:
+                ctx.close()
 
 
 def test_render_nuance():

@@ -62,7 +62,9 @@ UI = {
         'cta': 'Начать с бесплатной диагностики', 'talk': 'Обсудить такой процесс',
         'rel': 'Похожие кейсы', 'prev': 'Назад', 'next': 'Дальше',
         # страница-скроллителлинг (FR-SITE288)
-        'kicker': 'Кейс', 'read': 'Читать кейс', 'go': 'Начать ИИ‑трансформацию', 'diag': 'ИИ‑диагностика', 'up': 'Наверх', 'lang': 'Язык',
+        # кнопка шапки — как на главной (FR-SITE263): «ИИ-трансформация»; дефис обычный — неразрывного «‑» нет в JetBrains Mono,
+        # он рисовался чужим шрифтом и надпись была неровной (владелец 11.12, FR-SITE300); перенос и так запрещён (.btn nowrap)
+        'kicker': 'Кейс', 'read': 'Читать кейс', 'go': 'Начать ИИ-трансформацию', 'diag': 'ИИ-трансформация', 'up': 'Наверх', 'lang': 'Язык',
         'scheme': 'Схема процесса', 'frame': 'Схема процесса «было → стало»', 'was2': 'Как было', 'now': 'Как стало',
         'people': 'Что остаётся людям', 'total': 'Итог', 'agents': 'ИИ-агенты', 'nu': 'Нюанс',
         'overview': 'Итого в месяц — {h} работы людей и {m} стоимости труда. {k} — {v}.',
@@ -83,7 +85,7 @@ UI = {
         'note': 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.',
         'cta': 'Start with the free assessment', 'talk': 'Discuss this process',
         'rel': 'Similar cases', 'prev': 'Back', 'next': 'Next',
-        'kicker': 'Case', 'read': 'Read the case', 'go': 'Start AI transformation', 'diag': 'AI Assessment', 'up': 'Top', 'lang': 'Language',
+        'kicker': 'Case', 'read': 'Read the case', 'go': 'Start AI transformation', 'diag': 'AI Transformation', 'up': 'Top', 'lang': 'Language',
         'scheme': 'Process diagram', 'frame': 'Process diagram: before → after', 'was2': 'How it was', 'now': 'How it works now',
         'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents', 'nu': 'The catch',
         'overview': 'In total — {h} of people’s work and {m} of labour a month. {k}: {v}.',
