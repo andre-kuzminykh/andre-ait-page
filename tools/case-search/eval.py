@@ -3,11 +3,11 @@
 
 Запросы — по 2 случайные нечётные фразы людей на кейс (tools/cases/q), их нет в тексте кейса; чётные фразы входят в текст кейса
 (вариант C, как на сайте) и в словарный поиск. Меряет место своего кейса в выдаче:
-  A — заголовок, вопрос, хук, бизнес, функция, метрика;  B — A + «как было» и «как стало»;  C — A + фразы людей.
+  A — заголовок, вопрос, хук, бизнес, функция, метрика;  B — A + «как было» и «как стало»;  C — A + фразы людей;  D — C + B.
 Потом для варианта --var: словарный поиск (порт главной, вес фраз 0 и 3), только смысл с порогами FLOOR/DELTA, смесь с LEX —
 отсюда числа в tools/case-search/sem.js.
 
-  python3 tools/case-search/eval.py [ru|en] [--var C] [--cache <папка>]   (нужны numpy и sentence-transformers, BAAI/bge-m3; ~15 мин на CPU)
+  python3 tools/case-search/eval.py [ru|en] [--var C] [--vars ABCD] [--cache <папка>]   (нужны numpy и sentence-transformers, BAAI/bge-m3; ~15 мин на CPU)
 """
 import argparse, glob, json, math, os, random, re, sys, time
 
@@ -20,6 +20,7 @@ import build_case_search as BS  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument('lang', nargs='?', default='ru')
 ap.add_argument('--var', default='C')
+ap.add_argument('--vars', default='ABCD')
 ap.add_argument('--cache', default=os.path.join(os.environ.get('TMPDIR', '/tmp'), 'case-search-eval'))
 a = ap.parse_args()
 LANG = a.lang
@@ -45,8 +46,9 @@ print('запросов', len(qs), '| кейсов с фразами', len(phr),
 
 def doc(c, var):
     """Текст кейса: C — ровно как на сайте (build_case_search.doc_text), только с чётными фразами."""
-    if var == 'C':
-        return BS.doc_text(LANG, d, c, (phr.get(c[0]) or [])[0::2])
+    if var in 'CD':
+        t = BS.doc_text(LANG, d, c, (phr.get(c[0]) or [])[0::2])
+        return t + (' ' + c[6] + ' ' + c[7] if var == 'D' else '')
     t = BS.doc_text(LANG, d, c, [])
     return t + (' ' + c[6] + ' ' + c[7] if var == 'B' else '')
 
@@ -85,7 +87,7 @@ def report(name, ranks, lens=None):
 
 QV = enc([q for q, _ in qs], 'q')
 S = {}
-for var in ('A', 'B', 'C'):
+for var in sorted(set(a.vars + a.var)):
     DV = enc([doc(c, var) for c in cases], 'doc' + var)
     # как на сайте: int8 с масштабом на кейс
     sc = np.abs(DV).max(1, keepdims=True) / 127

@@ -231,7 +231,8 @@ def test_scrolly_case_pages():
                 assert ref in p, (where, ref)
             # шапка: поиск и язык — в шапке, до заголовка
             hdr = p[p.index('<header class="hdr"'):p.index("</header>")]
-            assert 'id="cq"' in hdr and 'id="lang"' in hdr and 'class="btn cta"' in hdr, where
+            assert 'id="cq-b"' in hdr and 'id="cq"' not in hdr and 'id="lang"' in hdr and 'class="btn cta"' in hdr, where
+            assert p.index('<div class="cso" id="cso" hidden') > p.index("</header>"), (where, "окно поиска — после шапки")
             intro = p[p.index('<section class="intro'):p.index('</section>', p.index('<section class="intro'))]
             # на титуле — картинка сценария, схемы нет (владелец 10.12: «схема появляется, только когда листать уже начинаешь»)
             assert intro.startswith('<section class="intro im"'), where
@@ -378,7 +379,8 @@ def test_case_cards_and_header_search():
             strip = strip[:strip.index("</ul>")]
             assert len(card.findall(strip)) == 24, (where, "лента похожих — карточки с картинками")
             hdr = p[p.index('<header class="hdr"'):p.index("</header>")]
-            assert 'id="cq"' in hdr and 'id="lang-b"' in hdr and 'id="lang-m"' in hdr, (where, "поиск и язык списком — в шапке")
+            assert 'id="cq-b"' in hdr and 'id="lang-b"' in hdr and 'id="lang-m"' in hdr, (where, "лупа и язык списком — в шапке")
+            assert 'id="cq"' in p[p.index('<div class="cso" id="cso" hidden'):], (where, "строка поиска — в окне поиска")
             assert '<span class="lang"><a' not in p, (where, "без «EN | RU»")
     js = _read("cases/cases.js")
     assert "a.innerHTML = '<img src=\"/assets/cases/thumb/' + h[2][0] + '.jpg\"" in js, "найденное — карточками с картинкой"
@@ -394,6 +396,37 @@ def test_case_cards_and_header_search():
     assert "function cxMore() {" in home and "new IntersectionObserver(" in home, "окно кейсов догружается при листании"
     assert "hits.slice(0, 40)" not in js and "var more = function () {" in js, "найденное на страницах кейсов — без потолка, догрузкой"
     assert "if ($('#hdr-q')) $('#hdr-q').addEventListener('click', function () { cxOpen(''); });" in home
+
+
+def test_search_is_icon_and_overlay():
+    """FR-SITE296 (владелец 11.12: «таак не должно быть, просто иконка поиска и нажимаешь»; «по два будут в ряд, а не три, и сам элемент
+    поиска огромный — посмотри размеры в меню»; «Такого кейса пока нет… по середине надо»; «из статьи… уйти из поиска по крестику — и ты
+    в статье окажешься»): в шапке страниц кейсов и оглавлений — только лупа; поиск — окно на весь экран после шапки: строка 44 px с крестиком,
+    найденное — по две карточки в ряд, «нет такого кейса» — по центру; стили окна одни и те же у страниц-скроллителлингов и прочих
+    (page.css берёт их из build_case_pages.SO_CSS); окно кейсов главной — тех же размеров и тоже по две в ряд."""
+    import build_case_pages as BP
+    for lang, hub in (("ru", "cases/ru/index.html"), ("en", "cases/index.html")):
+        pages = [(hub, _read(hub))] + [(cid, _page(lang, cid)) for cid in ("s01-01", "m09-03", "lg20-10")]
+        for where, p in pages:
+            hdr = p[p.index('<header class="hdr"'):p.index("</header>")]
+            assert '<a class="cq-b" id="cq-b" href="' in hdr and 'aria-controls="cso"' in hdr, (lang, where, "в шапке — лупа")
+            assert "<form" not in hdr and "<input" not in hdr, (lang, where, "в шапке — без строки поиска")
+            ov = p[p.index('<div class="cso" id="cso" hidden role="dialog" aria-modal="true"'):]
+            ov = ov[:ov.index('<ul class="cres list" id="cres" hidden></ul>')]
+            assert 'id="cq"' in ov and 'class="cso-x" id="cso-x"' in ov and 'class="cnone" id="cnone" hidden' in ov, (lang, where)
+            assert p.count('id="cres"') == 1 and p.count('id="cnone"') == 1, (lang, where, "найденное и «нет кейса» — только в окне")
+    assert BP.SO_CSS in _read("cases/cases.css") and BP.SO_CSS in _read("tools/cases/scrolly/page.css"), "стили окна — одни на все страницы"
+    for rule in (".cso .cform{display:flex;align-items:center;gap:.6rem;width:auto;height:44px;",
+                 ".cso .cres{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));",
+                 "text-align:center;", "@media (max-width:600px){.cso .cres{grid-template-columns:minmax(0,1fr)}"):
+        assert rule in BP.SO_CSS, rule
+    js = _read("cases/cases.js")
+    for code in ("var openS = function (q) {", "var closeS = function () {", "qx.addEventListener('click', closeS);",
+                 "if (ev.key === 'Escape' && !ov.hidden) closeS();"):
+        assert code in js, code
+    home = _read("index.html")
+    assert ".cx-q { display: flex; align-items: center; gap: 0.6rem; height: 44px;" in home, "строка поиска главной — 44 px"
+    assert ".cx-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }" in home, "главная — по две в ряд"
 
 
 def test_web_diagram_formats_kpi():
@@ -724,14 +757,16 @@ def test_render_search_cards_and_header():
             pg.click("#lang-b")
             assert pg.evaluate("() => !document.getElementById('lang-m').hidden"), (size, "язык — списком")
             pg.mouse.click(5, size[1] - 5)
-            pg.click("#cq")
-            pg.keyboard.type("стоматолог")
-            pg.wait_for_timeout(500)
-            r = pg.evaluate("""() => { scrollTo(0, 2000); const v = [...document.querySelectorAll('.list li')].filter((x) => x.offsetParent);
-                return { n: v.length, img: v.every((li) => li.querySelector('img')), sw: document.documentElement.scrollWidth - innerWidth }; }""")
+            pg.evaluate("() => scrollTo(0, 2000)")
             pg.wait_for_timeout(200)
             top = pg.evaluate("() => document.querySelector('.hdr').getBoundingClientRect().top")
-            assert r["n"] >= 10 and r["img"] and r["sw"] <= 0 and abs(top) < 1, (size, r, top)
+            assert abs(top) < 1, (size, "шапка с лупой не уезжает", top)
+            pg.click("#cq-b")
+            pg.keyboard.type("стоматолог")
+            pg.wait_for_function("() => document.querySelectorAll('#cres li:not(.tail)').length >= 10", timeout=8000)
+            r = pg.evaluate("""() => { const v = [...document.querySelectorAll('#cres li:not(.tail)')];
+                return { n: v.length, img: v.every((li) => li.querySelector('img')), sw: document.documentElement.scrollWidth - innerWidth }; }""")
+            assert r["n"] >= 10 and r["img"] and r["sw"] <= 0, (size, r)
             assert not pg.errors, (size, pg.errors[:3])
         finally:
             ctx.close()
@@ -763,19 +798,75 @@ def test_render_search_opens_full_case_and_loads_on_scroll():
                 pg.click("#cx-list .cx-it")
             r = pg.evaluate("() => ({ path: location.pathname, sc: !!document.querySelector('main.sc'), h1: (document.querySelector('h1') || {}).textContent || '' })")
             assert r["path"] == href and r["sc"] and r["h1"].strip(), (size, "карточка — на страницу кейса со схемой", r)
-            q = pg.evaluate("() => { const s = getComputedStyle(document.getElementById('cq')); return [s.backgroundColor, s.borderTopColor]; }")
-            if size[0] < 600:
-                assert q == ["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"], (size, "лупа на странице кейса — без кружка", q)
-            pg.click("#cq")
+            q = pg.evaluate("() => { const s = getComputedStyle(document.getElementById('cq-b')); return [s.backgroundColor, s.borderTopWidth]; }")
+            assert q == ["rgba(0, 0, 0, 0)", "0px"], (size, "лупа на странице кейса — без кружка", q)
+            pg.click("#cq-b")
             pg.keyboard.type("клиент")
             pg.wait_for_function("() => document.querySelectorAll('#cres li:not(.tail)').length >= 24", timeout=8000)
             m0 = pg.evaluate("() => document.querySelectorAll('#cres li:not(.tail)').length")
             for _ in range(4):
-                pg.evaluate("() => { const c = document.getElementById('cres'); c.scrollTop = c.scrollHeight; }")
+                pg.evaluate("() => { const c = document.getElementById('cso'); c.scrollTop = c.scrollHeight; }")
                 pg.wait_for_timeout(350)
             m1 = pg.evaluate("() => document.querySelectorAll('#cres li:not(.tail)').length")
             assert m1 > max(m0, 40), (size, "найденное на странице кейса — без потолка 40, догрузкой", m0, m1)
             assert not pg.errors, (size, pg.errors[:3])
+        finally:
+            ctx.close()
+
+
+def test_render_search_overlay():
+    """FR-SITE296: со страницы кейса лупа открывает окно поиска (курсор — в строке), найденное — по две карточки в ряд на компьютере и по
+    одной на телефоне; ничего не нашлось — «Такого кейса пока нет» и кнопка по центру; крестик и Esc закрывают окно — и ты в статье на том
+    же месте. На главной строка поиска — 44 px, найденное — по две в ряд."""
+    e = _env()
+    for size in ((390, 844), (1440, 900)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang="ru")
+        _semantic_route(ctx, status=503)
+        where = size
+        try:
+            pg.goto(e["base"] + "/cases/ru/m09-01/", wait_until="load")
+            pg.wait_for_timeout(400)
+            y0 = pg.evaluate("() => { scrollTo(0, 1800); return scrollY; }")
+            pg.wait_for_timeout(300)
+            y0 = pg.evaluate("() => scrollY")
+            pg.click("#cq-b")
+            r = pg.evaluate("""() => ({ open: !document.getElementById('cso').hidden, focus: document.activeElement.id,
+                lock: document.documentElement.classList.contains('cso-on'),
+                h: document.querySelector('#cso .cform').getBoundingClientRect().height })""")
+            assert r["open"] and r["focus"] == "cq" and r["lock"] and abs(r["h"] - 44) <= 1, (where, r)
+            pg.keyboard.type("клиент")
+            pg.wait_for_function("() => document.querySelectorAll('#cres li:not(.tail)').length >= 3", timeout=8000)
+            b = pg.evaluate("() => [...document.querySelectorAll('#cres li:not(.tail)')].slice(0, 3).map((li) => { const r = li.getBoundingClientRect(); return [r.left, r.top, r.width]; })")
+            if size[0] >= 1024:
+                assert abs(b[0][1] - b[1][1]) < 1 and b[1][0] > b[0][0] + b[0][2] - 1 and b[2][1] > b[0][1], (where, "по две в ряд", b)
+            else:
+                assert b[1][1] > b[0][1] and abs(b[0][0] - b[1][0]) < 1, (where, "на телефоне — по одной", b)
+            pg.click("#cso-x")
+            pg.wait_for_timeout(200)
+            r = pg.evaluate("""() => ({ open: !document.getElementById('cso').hidden, y: scrollY, focus: document.activeElement.id,
+                lock: document.documentElement.classList.contains('cso-on') })""")
+            assert not r["open"] and not r["lock"] and abs(r["y"] - y0) <= 2 and r["focus"] == "cq-b", (where, "крестик — назад в статью", y0, r)
+            pg.click("#cq-b")
+            pg.keyboard.type("ъъъ щщщ")
+            pg.wait_for_function("() => !document.getElementById('cnone').hidden", timeout=8000)
+            c = pg.evaluate("""() => { const n = document.getElementById('cnone'), a = n.querySelector('a'), r = n.getBoundingClientRect(),
+                ar = a.getBoundingClientRect(); return { mid: r.left + r.width / 2 - innerWidth / 2, amid: ar.left + ar.width / 2 - innerWidth / 2,
+                below: ar.top >= r.top + 10, href: a.getAttribute('href'), ta: getComputedStyle(n).textAlign }; }""")
+            assert abs(c["mid"]) <= 8 and abs(c["amid"]) <= 8 and c["below"] and c["ta"] == "center" and "ask=1" in c["href"], (where, "«нет кейса» — по центру", c)
+            pg.keyboard.press("Escape")
+            pg.wait_for_timeout(200)
+            assert pg.evaluate("() => document.getElementById('cso').hidden") and abs(pg.evaluate("() => scrollY") - y0) <= 2, (where, "Esc — назад в статью")
+            pg.goto(e["base"] + "/?lang=ru", wait_until="load")
+            pg.wait_for_timeout(500)
+            pg.click("#hdr-q")
+            pg.wait_for_function("() => document.querySelectorAll('#cx-list .cx-it').length >= 3", timeout=8000)
+            h = pg.evaluate("() => document.querySelector('.cx-q').getBoundingClientRect().height")
+            b = pg.evaluate("() => [...document.querySelectorAll('#cx-list .cx-it')].slice(0, 3).map((x) => { const r = x.getBoundingClientRect(); return [r.left, r.top]; })")
+            sk = pg.evaluate("() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sk')) || 1")
+            assert abs(h - 44 * sk) <= 2, (where, "строка поиска главной — 44 px", h, sk)
+            if size[0] >= 1024:
+                assert abs(b[0][1] - b[1][1]) < 1 and b[2][1] > b[0][1], (where, "главная — по две в ряд", b)
+            assert not pg.errors, (where, pg.errors[:3])
         finally:
             ctx.close()
 
@@ -845,7 +936,7 @@ def test_render_semantic_search_and_fallback():
             assert calls and "embed?q=" in calls[-1], (size, "главная спросила воркер", calls[-3:])
             pg.goto(e["base"] + "/cases/ru/m09-01/", wait_until="load")
             pg.wait_for_timeout(400)
-            pg.click("#cq")
+            pg.click("#cq-b")
             pg.keyboard.type(nonce)
             pg.wait_for_function("(id) => { const a = document.querySelector('#cres li a'); return a && a.getAttribute('href').indexOf('/' + id + '/') >= 0; }",
                                  arg=target, timeout=8000)

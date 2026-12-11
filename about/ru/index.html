@@ -914,19 +914,22 @@
   .cx { position: fixed; inset: 0; z-index: 95; overflow-y: auto; overscroll-behavior: contain; background: rgba(5,5,7,0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
     animation: cxIn 0.32s var(--ease); scrollbar-width: thin; }
   @keyframes cxIn { from { opacity: 0; } }
-  .cx-in { width: min(100%, 980px); margin: 0 auto; padding: clamp(1rem, 3cqh, 2rem) var(--gut) 5rem; }
+  /* владелец 11.12 (скрин окна поиска): «по два будут в ряд, а не три, и сам элемент поиска огромный — посмотри размеры в меню»:
+     строка поиска — как элементы шапки (44 px, текст 14 px, как пункты меню), карточки — по две в ряд, на телефоне — по одной */
+  .cx-in { width: min(100%, 860px); margin: 0 auto; padding: clamp(1rem, 3cqh, 2rem) var(--gut) 5rem; }
   .cx-top { position: sticky; top: 0; z-index: 2; padding: 0.4rem 0 0.9rem; background: linear-gradient(rgba(5,5,7,0.98) 80%, rgba(5,5,7,0)); }
-  .cx-q { display: flex; align-items: center; gap: 0.7rem; height: 60px; padding: 0 0.5rem 0 1.3rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+  .cx-q { display: flex; align-items: center; gap: 0.6rem; height: 44px; padding: 0 0.3rem 0 1.05rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
     background: #100d18; transition: border-color 0.2s ease; }
-  .cx-q > i { color: var(--tx3); }
-  .cx-q input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; color: #fff; font: 17px var(--fm); }
+  .cx-q > i { color: var(--tx3); font-size: 13px; }
+  .cx-q input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; color: #fff; font: 14px var(--fm); }
   .cx-q input::-webkit-search-cancel-button { display: none; }
-  .cx-x { width: 44px; height: 44px; flex: 0 0 auto; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; font-size: 16px; }
+  .cx-x { width: 34px; height: 34px; flex: 0 0 auto; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; font-size: 14px; }
   .cx-x:hover { background: rgba(255,255,255,0.16); }
   .cx-n:empty { display: none; }
   .cx-n { margin: 0.4rem 0 0.9rem; font-size: 12px; letter-spacing: 0.08em; color: var(--tx3); }
-  .cx-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
-  @container stage (max-width:700px) { .cx-list { grid-template-columns: minmax(0, 1fr); } .cx-q { height: 52px; } .cx-q input { font-size: 16px; } }
+  .cx-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  /* телефон: по одной; текст строки — 16 px, иначе iPhone увеличивает страницу при вводе */
+  @container stage (max-width:560px) { .cx-list { grid-template-columns: minmax(0, 1fr); } .cx-q input { font-size: 16px; } }
   /* карточка — картинка сценария и заголовок, ничего больше (владелец 07.12: «просто иконку и тайтл и никаких фильтров, только поиск»;
      10.12: «карточки с картинками… без описаний, только тайтлы и картинка», FR-SITE290): заголовок — внизу поверх картинки,
      над затемнением, как на титуле кейса */

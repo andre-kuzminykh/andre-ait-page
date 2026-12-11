@@ -27,29 +27,38 @@ a { color: var(--p2); text-decoration: none; } a:hover { color: #fff; }
 .lang-m .on { color: #fff; background: rgba(255,255,255,0.08); }
 .lang-m a:hover, .lang-m button:hover { color: #fff; }
 main { max-width: 46rem; margin: 0 auto; padding: clamp(0.6rem, 3vw, 1.6rem) clamp(16px, 4vw, 24px) 4rem; }
-.cform { margin: 0; width: 15rem; height: 2.5rem; }
-.cform input { display: block; width: 100%; height: 100%; margin: 0; padding: 0 1rem 0 2.5rem; border-radius: 999px; border: 1px solid var(--line2);
-  background: rgba(255,255,255,0.04) no-repeat 0.95rem 50% / 0.95rem
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
-  color: #fff; font: 13px 'JetBrains Mono', ui-monospace, monospace; outline: none; -webkit-appearance: none; appearance: none; transition: border-color 0.2s, background-color 0.2s; }
-.cform input::placeholder { color: var(--tx3); opacity: 1; }
-.cform input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
-.cform input:focus { border-color: rgba(160,113,255,0.7); background-color: rgba(14,13,20,0.96); }
-/* телефон: одна лупа, без кружка (владелец 11.12: «ПОИСК БЕЗ ФОНА КРУЖКА»), место под палец — прежнее; нажал — строка на всю шапку
-   поверх лого и языка */
 @media (max-width: 600px) {
   .hdr { height: 60px; }
   .logo img { width: 2.4rem; height: 2.4rem; }
   .hdr-r { gap: 0.3rem; }
-  .cform { width: 40px; height: 40px; }
-  .cform input { padding: 0; border-color: transparent; background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
-    background-position: 50% 50%; background-size: 1.1rem; color: transparent; cursor: pointer; }
-  .cform input::placeholder { color: transparent; }
-  .cform input:focus { position: fixed; z-index: 30; left: 14px; right: 14px; top: 8px; width: auto; height: 44px; padding: 0 1rem 0 2.6rem;
-    background-position: 1rem 50%; background-size: 0.95rem; color: #fff; font-size: 16px; cursor: text; }
-  .cform input:focus::placeholder { color: var(--tx3); }
 }
-.cnone { margin: 0 0 1rem; color: var(--tx2); }
+/* поиск (FR-SITE296; владелец 11.12: «просто иконка поиска и нажимаешь»; «по два в ряд, а не три, и сам элемент поиска огромный —
+   посмотри размеры в меню»; «из статьи уйти из поиска по крестику — и ты в статье»): в шапке — лупа без кружка; нажал — окно на весь
+   экран, как на главной: строка — как элементы шапки (44 px, текст 14 px), найденное — по две карточки в ряд (телефон — по одной),
+   «Такого кейса пока нет» — по центру, кнопка под текстом; крестик и Esc — назад на страницу, туда же, где был */
+.cq-b{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer;transition:color .2s}
+.cq-b svg{width:17px;height:17px}
+@media (hover:hover){.cq-b:hover{color:#b794ff}}
+html.cso-on,html.cso-on body{overflow:hidden}
+.cso{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;background:rgba(5,5,7,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:csoIn .28s ease}
+@keyframes csoIn{from{opacity:0}}
+.cso-in{width:min(100%,860px);margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 1rem) clamp(14px,4vw,32px) 4rem}
+.cso-top{position:sticky;top:0;z-index:2;padding:.4rem 0 .9rem;background:linear-gradient(rgba(5,5,7,.98) 80%,rgba(5,5,7,0))}
+.cso .cform{display:flex;align-items:center;gap:.6rem;width:auto;height:44px;margin:0;padding:0 .3rem 0 1.05rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#100d18;transition:border-color .2s}
+.cso .cform:focus-within{border-color:rgba(255,255,255,.5)}
+.cso .cform>svg{flex:none;width:14px;height:14px;color:#94a3b8}
+.cso .cform input{display:block;flex:1;min-width:0;width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:none;background:none;color:#fff;font:14px 'JetBrains Mono',ui-monospace,monospace;-webkit-appearance:none;appearance:none}
+.cso .cform input::placeholder{color:#94a3b8;opacity:1}
+.cso .cform input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.cso-x{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.cso-x svg{width:14px;height:14px}
+@media (hover:hover){.cso-x:hover{background:rgba(255,255,255,.16)}}
+.cso .cres{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;width:auto;max-height:none;overflow:visible;margin:0;padding:0;list-style:none;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cso .cres .tail{grid-column:1/-1;height:1px}
+.cso .cnone{position:static;width:auto;max-width:30rem;margin:2.2rem auto 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center;color:#94a3b8;font-size:14px;line-height:1.6}
+.cso .cnone a{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;height:44px;margin:1rem auto 0;padding:0 1.4rem;border-radius:999px;background:#fff;color:#050505;font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+@media (hover:hover){.cso .cnone a:hover{background:#e9e3ff;color:#050505}}
+@media (max-width:600px){.cso .cres{grid-template-columns:minmax(0,1fr)}.cso .cform input{font-size:16px}}
 h1 { margin: 0 0 0.6rem; font-size: clamp(24px, 4.6vw, 34px); line-height: 1.2; font-weight: 800; color: #fff; text-wrap: balance; }
 /* FR-SITE289: картинка сценария — над заголовком, во всю колонку (человек справа, слева тёмное место) */
 .cov { margin: 0 0 1.3rem; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0b0b10; }
