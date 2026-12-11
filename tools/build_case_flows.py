@@ -83,6 +83,25 @@ ENGINE_PATCH = [
      '  }\n'
      '  function fitText() {\n'
      '    fitKpi();\n'),
+    # FR-SITE299: переключатель «Было / Стало» — значки человека и робота, без стрелки и меньше (владелец 11.12 по образцу
+    # другого приложения: «сделай как тут было стало только вот человек и робот но без стрелки и скролл поменьше размер»;
+    # уточнил: меньше — сам переключатель). Слова остаются подсказкой (title) и для чтения с экрана
+    # на странице верх кадра режет шапку на 13 единиц выше переключателя (он и прежний был срезан сверху) — опускаем его
+    # целиком в кадр; до цифр итогов остаётся 20 единиц
+    ('  .toggle { position: relative; display: inline-flex; margin-top: 18px; height: 68px; padding: 5px;',
+     '  .toggle { position: relative; display: inline-flex; margin-top: 40px; height: 60px; padding: 4px;'),
+    ('  .toggle .knob { position: absolute; top: 5px; left: 5px; height: 54px; width: 180px; border-radius: 999px; background: #251c3d; }',
+     '  .toggle .knob { position: absolute; top: 4px; left: 4px; height: 48px; width: 62px; border-radius: 999px; background: #2c2150; }'),
+    ('  .toggle .seg { position: relative; width: 180px; height: 54px; display: flex;',
+     '  .toggle .seg svg { width: 28px; height: 28px; display: block; }\n'
+     '  .toggle .seg { position: relative; width: 62px; height: 48px; display: flex;'),
+    ('$("segA").textContent = C.seg[0]; $("segB").textContent = C.seg[1];',
+     '$("segA").innerHTML = icon("human", "#F97316"); $("segB").innerHTML = icon("ai", "#a071ff");\n'
+     '  $("segA").title = C.seg[0]; $("segB").title = C.seg[1]; $("segA").setAttribute("aria-label", C.seg[0]); $("segB").setAttribute("aria-label", C.seg[1]);'),
+    ('    $("knob").style.transform = "translateX(" + (180 * g) + "px)";\n'
+     '    $("segA").style.color = mix(VIOLET, INK2, g); $("segB").style.color = mix(INK2, VIOLET, g);',
+     '    $("knob").style.transform = "translateX(" + (62 * g) + "px)";\n'
+     '    $("segA").style.opacity = 1 - 0.55 * g; $("segB").style.opacity = 0.45 + 0.55 * g;'),
 ]
 # деньги — в рублях: кейсы про российский бизнес (и в английском переводе — ₽350k)
 MONEY = re.compile(r'money: function \(v\) \{ return "\$" \+ .*? \}\n')

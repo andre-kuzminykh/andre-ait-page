@@ -370,6 +370,28 @@ def test_no_whatsapp_in_cases():
     assert not bad, "WhatsApp: " + ", ".join(bad[:10])
 
 
+def test_case_toggle_icons():
+    """FR-SITE299: переключатель «Было / Стало» у схемы — значки человека и робота, без стрелки и меньше (владелец 11.12: «сделай как
+    тут было стало только вот человек и робот но без стрелки и скролл поменьше размер», «поменьше» — сам переключатель). На ноутбуке —
+    в кадре схемы (правка сборки движка), на телефоне — над цифрами панели; слова остаются подсказкой."""
+    import build_case_pages as BP
+    reel = _read("cases/scrolly/reel.html")
+    assert '$("segA").innerHTML = icon("human", "#F97316"); $("segB").innerHTML = icon("ai", "#a071ff");' in reel
+    assert '$("segA").title = C.seg[0]; $("segB").title = C.seg[1];' in reel and "textContent = C.seg" not in reel
+    assert ".toggle .seg { position: relative; width: 62px; height: 48px;" in reel and 'translateX(" + (62 * g) + "px)' in reel
+    assert "180 * g" not in reel
+    css, js = _read("cases/scrolly/page.css"), _read("cases/scrolly/page.js")
+    assert ".tg{display:none}" in css and ".pl.st .tk{transform:translateX(34px)}" in css
+    assert 'pl.classList.toggle("st", after(i))' in js and "dg.set(i, force)" in js
+    for lang in ("ru", "en"):
+        for cid in PILOT[:3] + ["s05-03", "lg19-07"]:
+            h = _page(lang, cid)
+            assert h.count(BP.TOGGLE) == 1, (lang, cid)
+            assert h.index(BP.TOGGLE) < h.index('<div class="panel"></div>'), (lang, cid)
+    # без стрелки: в переключателе только ползунок и два значка
+    assert BP.TOGGLE.count("<svg") == 2 and "→" not in BP.TOGGLE and "arrow" not in BP.TOGGLE
+
+
 def test_case_without_flow_keeps_old_page():
     """FR-SITE288: пока у кейса нет пошаговых данных (или они устарели) — прежняя страница FR-SITE287. С FR-SITE292 схема есть у всех
     1000 кейсов, поэтому запасную страницу собираем сами — сборка должна уметь её и дальше (новый сценарий в каталоге без схемы)."""
@@ -1118,6 +1140,41 @@ def test_render_scrolly_phone():
             pg.wait_for_selector(".pl.in", timeout=4000)
             fam = pg.evaluate("() => getComputedStyle(document.querySelector('.pl .panel .nm')).fontFamily")
             assert "JetBrains Mono" in fam, (lang, cid, fam)
+            _clean(pg, (lang, cid, size))
+        finally:
+            ctx.close()
+
+
+def test_render_case_toggle():
+    """FR-SITE299: переключатель «человек / робот». Ноутбук: в кадре схемы два значка вместо слов, переключатель узкий. Телефон: над
+    цифрами панели, маленький; на шагах «Было» — человек, на шагах «Стало» — робот."""
+    ctx, pg = _open("ru", "m09-06", (1440, 900))
+    try:
+        pg.wait_for_function("() => { const w = document.getElementById('reel').contentWindow; return w && w.ANIM && w.__MODEL; }",
+                             timeout=15000)
+        r = pg.evaluate("""() => { const d = document.getElementById('reel').contentDocument, t = d.querySelector('.toggle');
+            return { w: t.offsetWidth, h: t.offsetHeight, svg: t.querySelectorAll('.seg svg').length, txt: t.textContent.trim(),
+                     tips: [d.getElementById('segA').title, d.getElementById('segB').title] }; }""")
+        assert r["svg"] == 2 and not r["txt"] and r["tips"] == ["Было", "Стало"], r
+        assert r["w"] <= 140 and r["h"] <= 60, r
+        _clean(pg, ("ru", "m09-06", "laptop"))
+    finally:
+        ctx.close()
+    for lang, cid, size in (("ru", "m09-06", (390, 844)), ("en", "m09-02", (320, 568))):
+        ctx, pg = _open(lang, cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            for a, st in (("ops:1", False), ("tobe:1", True)):
+                y = pg.evaluate("(a) => document.querySelector('.step[data-a=\"' + a + '\"]').getBoundingClientRect().top + scrollY", a)
+                pg.evaluate("(y) => scrollTo(0, y)", y - size[1] / 2)
+                pg.wait_for_selector(".pl.in", timeout=4000)
+                pg.wait_for_timeout(1200)
+                r = pg.evaluate("""() => { const t = document.querySelector('.pl .tg'), b = t.getBoundingClientRect(),
+                    m = document.querySelector('.pl .bar').getBoundingClientRect();
+                    return { st: document.querySelector('.pl').classList.contains('st'), w: b.width, h: b.height,
+                             c: (b.left + b.right) / 2, above: b.bottom <= m.top + 0.5, vis: getComputedStyle(t).display }; }""")
+                assert r["vis"] == "flex" and r["st"] == st and r["above"], (lang, cid, a, r)
+                assert r["w"] <= 90 and r["h"] <= 32 and abs(r["c"] - size[0] / 2) < 2, (lang, cid, a, r)
             _clean(pg, (lang, cid, size))
         finally:
             ctx.close()

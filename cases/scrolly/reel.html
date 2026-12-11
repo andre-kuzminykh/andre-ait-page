@@ -45,9 +45,10 @@
   .kicker { max-width: 760px; margin: 0 auto; white-space: nowrap; overflow: hidden;
             font-size: 24px; line-height: 29px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
   .ptitle { margin-top: 8px; font-size: 46px; line-height: 56px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
-  .toggle { position: relative; display: inline-flex; margin-top: 18px; height: 68px; padding: 5px; border-radius: 999px; background: #0b0b0f; border: 2px solid var(--line); }
-  .toggle .knob { position: absolute; top: 5px; left: 5px; height: 54px; width: 180px; border-radius: 999px; background: #251c3d; }
-  .toggle .seg { position: relative; width: 180px; height: 54px; display: flex; align-items: center; justify-content: center; font-size: 27px; font-weight: 800; letter-spacing: .04em; color: var(--ink-2); }
+  .toggle { position: relative; display: inline-flex; margin-top: 40px; height: 60px; padding: 4px; border-radius: 999px; background: #0b0b0f; border: 2px solid var(--line); }
+  .toggle .knob { position: absolute; top: 4px; left: 4px; height: 48px; width: 62px; border-radius: 999px; background: #2c2150; }
+  .toggle .seg svg { width: 28px; height: 28px; display: block; }
+  .toggle .seg { position: relative; width: 62px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 27px; font-weight: 800; letter-spacing: .04em; color: var(--ink-2); }
 
   /* живые итоги */
   .totals { position: absolute; left: 20px; right: 20px; top: 285px; height: 112px; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -452,7 +453,8 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var $ = function (id) { return document.getElementById(id); };
-  $("kicker").textContent = C.kicker; $("ptitle").textContent = C.title; $("segA").textContent = C.seg[0]; $("segB").textContent = C.seg[1];
+  $("kicker").textContent = C.kicker; $("ptitle").textContent = C.title; $("segA").innerHTML = icon("human", "#F97316"); $("segB").innerHTML = icon("ai", "#a071ff");
+  $("segA").title = C.seg[0]; $("segB").title = C.seg[1]; $("segA").setAttribute("aria-label", C.seg[0]); $("segB").setAttribute("aria-label", C.seg[1]);
   $("outro1").textContent = C.outro1; $("outro2").textContent = C.outro2;
   $("linkTxt").textContent = C.link; $("wordmark").textContent = C.brand; $("logo").alt = C.brand;
   if (!HEAD) $("head").style.display = "none";
@@ -1149,8 +1151,8 @@
     var cam = camera(t);
     $("world").style.transform = "translate(" + cam.tx + "px," + cam.ty + "px) scale(" + cam.s + ")";
     var hp = easeOut(prog(t, T.header, 0.7));
-    $("knob").style.transform = "translateX(" + (180 * g) + "px)";
-    $("segA").style.color = mix(VIOLET, INK2, g); $("segB").style.color = mix(INK2, VIOLET, g);
+    $("knob").style.transform = "translateX(" + (62 * g) + "px)";
+    $("segA").style.opacity = 1 - 0.55 * g; $("segB").style.opacity = 0.45 + 0.55 * g;
 
     groups.forEach(function (gr, si) {
       var A = LA.groups[si], B = LB.groups[si];
