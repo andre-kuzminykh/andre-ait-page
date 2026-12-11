@@ -171,8 +171,8 @@ def lex(q, wq):
 
 print('\nсловарный поиск и смесь, вариант', a.var)
 Sv = S[a.var]
-LX = None
-for wq in (0, 3):
+LX = {}
+for wq in (0, 1, 3):
     L = [lex(q, wq) for q, _ in qs]
     ranks, lens = [], []
     for k, (_, i) in enumerate(qs):
@@ -181,7 +181,7 @@ for wq in (0, 3):
         ranks.append(rank_of(order, i))
         lens.append(len(order))
     report('слова, вес фраз %d' % wq, ranks, lens)
-    LX = L
+    LX[wq] = L
 for delta in (0.08, 0.12, 0.16):
     for floor in (0.40, 0.45, 0.48, 0.50, 0.52):
         ranks, lens = [], []
@@ -193,16 +193,14 @@ for delta in (0.08, 0.12, 0.16):
             lens.append(len(order))
         report('смысл DELTA %.2f FLOOR %.2f' % (delta, floor), ranks, lens)
         print('   пусто %.3f мусор %.2f' % ((Sv.max(1) < floor).mean(), (S['off' + a.var].max(1) >= floor).mean()))
-for A in (0.05, 0.1, 0.2):
-    for delta in (0.1, 0.12, 0.14):
-        for floor in (0.45, 0.48, 0.50):
-            ranks, lens = [], []
-            for k, (_, i) in enumerate(qs):
-                s, l = Sv[k], LX[k]
-                inc = (s >= max(floor, s.max() - delta)) | (l > 0)
-                f = s + A * l / (l.max() or 1)
-                idx = np.where(inc)[0]
-                order = idx[np.argsort(-f[idx])]
-                ranks.append(rank_of(order, i))
-                lens.append(len(order))
-            report('смесь LEX %.2f DELTA %.2f FLOOR %.2f' % (A, delta, floor), ranks, lens)
+for wq, A, delta, floor in [(w, x, 0.1, f) for w in (0, 1, 3) for x in (0.1, 0.2, 0.3, 0.5, 1.0) for f in (0.48, 0.50)]:
+    ranks, lens = [], []
+    for k, (_, i) in enumerate(qs):
+        s, l = Sv[k], LX[wq][k]
+        inc = (s >= max(floor, s.max() - delta)) | (l > 0)
+        f = s + A * l / (l.max() or 1)
+        idx = np.where(inc)[0]
+        order = idx[np.argsort(-f[idx])]
+        ranks.append(rank_of(order, i))
+        lens.append(len(order))
+    report('смесь фразы %d LEX %.2f DELTA %.2f FLOOR %.2f' % (wq, A, delta, floor), ranks, lens)
