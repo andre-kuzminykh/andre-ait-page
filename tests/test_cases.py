@@ -323,7 +323,8 @@ def test_case_images():
             cov = '<div class="cov" aria-hidden="true"><img src="/assets/cases/img/%s.jpg" alt="" width="1600" height="900"' % cid
             assert p.count(cov) == 1 and p.index(cov) < p.index("<h1"), where
     home = _read("index.html")
-    assert "ii.src = '/assets/cases/img/' + id + '.jpg';" in home and ".cx-img { margin:" in home, "картинка в окне кейса на главной"
+    # с FR-SITE293 кейс из окна поиска главной открывается своей страницей — картинка на её обложке (проверено выше), в окне — миниатюры
+    assert "function cxShow(" not in home and "b.innerHTML = '<img src=\"/assets/cases/thumb/' + c[0] + '.jpg\"" in home, "окно кейсов — миниатюры, кейс — страницей"
 
 
 def test_case_cards_and_header_search():
@@ -359,6 +360,10 @@ def test_case_cards_and_header_search():
     home = _read("index.html")
     hdr = home[home.index('<header class="hdr">'):home.index("</header>")]
     assert hdr.index('id="hdr-q"') < hdr.index('id="lang"'), "лупа — справа вверху, перед языком"
+    # FR-SITE293: кейс из поиска и с экрана кейсов — полная страница со схемой, не короткая карточка в окне; списки — без «Показать ещё»
+    assert "function cxShow(" not in home and 'id="cx-case"' not in home and "cx-more" not in home, "кейс в окне поиска убран"
+    assert "function cxMore() {" in home and "new IntersectionObserver(" in home, "окно кейсов догружается при листании"
+    assert "hits.slice(0, 40)" not in js and "var more = function () {" in js, "найденное на страницах кейсов — без потолка, догрузкой"
     assert "if ($('#hdr-q')) $('#hdr-q').addEventListener('click', function () { cxOpen(''); });" in home
 
 
@@ -665,6 +670,49 @@ def test_render_search_cards_and_header():
             pg.wait_for_timeout(200)
             top = pg.evaluate("() => document.querySelector('.hdr').getBoundingClientRect().top")
             assert r["n"] >= 10 and r["img"] and r["sw"] <= 0 and abs(top) < 1, (size, r, top)
+            assert not pg.errors, (size, pg.errors[:3])
+        finally:
+            ctx.close()
+
+
+def test_render_search_opens_full_case_and_loads_on_scroll():
+    """FR-SITE293 (владелец 11.12: «ГДЕ СХЕМА?? ГДЕ МЕТРИКИ… ОБЛОЖКА… И НА НЕЙ ТЕКСТ» — кейс из поиска открывался короткой карточкой в окне;
+    «не надо "показать еще" при листании — просто пагинация листай»; «кнопка лупа поиска без кружка сзади»): лупа — без фона и рамки;
+    в окне кейсов главной и в найденном на странице кейса листаешь — карточки догружаются сами, кнопки нет; карточка ведёт на страницу
+    кейса со схемой (обложка с заголовком, метрики). Телефон и ноутбук."""
+    e = _env()
+    for size in ((390, 844), (1440, 900)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang="ru")
+        try:
+            pg.goto(e["base"] + "/?lang=ru", wait_until="load")
+            pg.wait_for_timeout(500)
+            q = pg.evaluate("() => { const s = getComputedStyle(document.getElementById('hdr-q')); return [s.backgroundColor, s.borderTopWidth]; }")
+            assert q == ["rgba(0, 0, 0, 0)", "0px"], (size, "лупа на главной — без кружка", q)
+            pg.click("#hdr-q")
+            pg.wait_for_function("() => document.querySelectorAll('#cx-list .cx-it').length >= 24", timeout=8000)
+            n0 = pg.evaluate("() => document.querySelectorAll('#cx-list .cx-it').length")
+            for _ in range(4):
+                pg.evaluate("() => { const c = document.getElementById('cx'); c.scrollTop = c.scrollHeight; }")
+                pg.wait_for_timeout(350)
+            n1 = pg.evaluate("() => document.querySelectorAll('#cx-list .cx-it').length")
+            assert n1 > n0 and not pg.query_selector(".cx-more"), (size, "окно кейсов догружается при листании", n0, n1)
+            href = pg.evaluate("() => document.querySelector('#cx-list .cx-it').getAttribute('href')")
+            with pg.expect_navigation(wait_until="load"):
+                pg.click("#cx-list .cx-it")
+            r = pg.evaluate("() => ({ path: location.pathname, sc: !!document.querySelector('main.sc'), h1: (document.querySelector('h1') || {}).textContent || '' })")
+            assert r["path"] == href and r["sc"] and r["h1"].strip(), (size, "карточка — на страницу кейса со схемой", r)
+            q = pg.evaluate("() => { const s = getComputedStyle(document.getElementById('cq')); return [s.backgroundColor, s.borderTopColor]; }")
+            if size[0] < 600:
+                assert q == ["rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"], (size, "лупа на странице кейса — без кружка", q)
+            pg.click("#cq")
+            pg.keyboard.type("клиент")
+            pg.wait_for_function("() => document.querySelectorAll('#cres li:not(.tail)').length >= 24", timeout=8000)
+            m0 = pg.evaluate("() => document.querySelectorAll('#cres li:not(.tail)').length")
+            for _ in range(4):
+                pg.evaluate("() => { const c = document.getElementById('cres'); c.scrollTop = c.scrollHeight; }")
+                pg.wait_for_timeout(350)
+            m1 = pg.evaluate("() => document.querySelectorAll('#cres li:not(.tail)').length")
+            assert m1 > max(m0, 40), (size, "найденное на странице кейса — без потолка 40, догрузкой", m0, m1)
             assert not pg.errors, (size, pg.errors[:3])
         finally:
             ctx.close()

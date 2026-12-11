@@ -220,11 +220,11 @@
   .burger { display: flex; align-items: center; justify-content: center; width: clamp(2.3rem, 10cqw, 40px); height: clamp(2.3rem, 10cqw, 40px); border-radius: 999px;
     background: rgba(10,10,16,0.55); border: 1px solid var(--line2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); cursor: pointer; padding: 0; color: #fff; }
   @container stage (min-width:1280px) { .burger { display: none; } }
-  /* лупа — поиск кейсов (FR-SITE291): кружок, как у кнопки меню */
+  /* лупа — поиск кейсов (FR-SITE291): одна иконка, без кружка (владелец 11.12: «кнопка лупа поиска без кружка сзади»); место под палец —
+     прежнее, кнопка того же размера, только прозрачная */
   .hdr-q { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: clamp(2.3rem, 10cqw, 40px); height: clamp(2.3rem, 10cqw, 40px); padding: 0;
-    border-radius: 999px; background: rgba(10,10,16,0.55); border: 1px solid var(--line2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-    cursor: pointer; color: #fff; font-size: 14px; transition: border-color 0.2s, background 0.2s; }
-  @media (hover:hover) { .hdr-q:hover { border-color: rgba(160,113,255,0.6); background: rgba(255,255,255,0.07); } }
+    border: 0; border-radius: 999px; background: none; cursor: pointer; color: #fff; font-size: 16px; transition: color 0.2s; }
+  @media (hover:hover) { .hdr-q:hover { color: #b794ff; } }
   @container stage (max-width:380px) { .cta .cta-long { display: none; } .cta { padding: 0 0.75rem; } }
 
   .menu { position: fixed; inset: 0; z-index: 80; background: var(--bg); display: none; flex-direction: column; justify-content: center; align-items: center;
@@ -943,45 +943,8 @@
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0.85; transition: transform 0.2s, opacity 0.2s; }
   .cx-it:hover::before { transform: translateX(3px); opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .cx-it, .cx-it > img { transition: none; } }
-  /* было → стало (FR-SITE286): было — зачёркнуто, стало — оранжевым */
-  .cx-vv s { color: var(--tx3); text-decoration-color: rgba(148,163,184,0.6); }
-  .cx-vv i { font-size: 0.75em; color: var(--tx3); }
   .cx-empty { padding: 2rem 0; text-align: center; color: var(--tx3); font-size: 14px; }
-  .cx-more { grid-column: 1 / -1; justify-self: center; margin-top: 0.4rem; height: 40px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--line2); background: none; color: #fff; cursor: pointer; font: 600 11px var(--fm); letter-spacing: 0.12em; text-transform: uppercase; }
-  .cx-case { max-width: 46rem; }
-  .cx-img { margin: 0 0 1.1rem; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #0b0b10; }
-  .cx-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .cx-back { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0 1.2rem; padding: 0; border: 0; background: none; color: var(--tx3); cursor: pointer; font: 13px var(--fm); }
-  .cx-back:hover { color: #fff; }
-  .cx-case h3 { margin: 0.5rem 0 0.6rem; font-size: clamp(22px, 2.6cqw, 30px); line-height: 1.2; font-weight: 800; color: #fff; text-wrap: balance; }
-  .cx-prob { margin: 0 0 1.4rem; font-size: 16px; line-height: 1.65; color: var(--tx2); }
-  /* подписи разделов — обычным текстом, без капса (владелец 08.12: подписи капсом, крошки и т. п. — «нейрослоп», FR-SITE287) */
-  .cx-h { margin: 1.8rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700; color: #fff; }
-  .cx-out { margin: 0; padding: 1rem 1.1rem; border-radius: 14px; border-left: 2px solid var(--o2); background: rgba(249,115,22,0.07); font-size: 15px; line-height: 1.6; color: #fff; }
-  .cx-co { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tx3); }
-  .cx-kpi { display: flex; flex-direction: column; gap: 0.35rem; margin: 1.1rem 0 0.2rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); }
-  .cx-kl { font-size: 13px; line-height: 1.45; color: var(--tx3); }
-  .cx-vv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; font-size: clamp(20px, 2.2cqw, 26px); font-weight: 800; color: #fff; }
-  .cx-vv s { font-weight: 600; }
-  .cx-vv em { font-style: normal; color: var(--o2); }
-  .cx-ag { list-style: none; margin: 0.7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .cx-ag li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid rgba(136,84,243,0.45); background: rgba(136,84,243,0.12); font-size: 13px; line-height: 1.3; color: #fff; }
-  .cx-ag i { color: var(--p2); font-size: 12px; }
-  .cx-sys { margin: 0.7rem 0 0; font-size: 13px; line-height: 1.6; color: var(--tx3); }
-  .cx-qq { margin: 0 0 0.6rem; font-size: 16px; line-height: 1.55; font-weight: 600; color: #fff; }
-  .cx-note { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.6; color: var(--tx3); }
-  .cx-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 2.4rem; }
-  .cx-act .link { font-size: 12px; font-family: var(--fm); }
-  /* похожие кейсы — лентой вбок перед кнопками, сначала этот же бизнес (FR-SITE287); стрелки — для мыши */
-  .cx-rh { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.6rem; }
-  .cx-rh .cx-h { margin: 0 0 0.8rem; }
-  .cx-arr { display: none; gap: 0.4rem; margin-bottom: 0.8rem; }
-  @media (hover:hover) and (pointer:fine) { .cx-arr { display: flex; } }
-  .cx-arr button { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--tx2); cursor: pointer; font-size: 12px; }
-  .cx-arr button:hover { border-color: rgba(160,113,255,0.6); color: #fff; }
-  .cx-rel { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 0.2rem; }
-  .cx-rel::-webkit-scrollbar { display: none; }
-  .cx-rel .cx-it { flex: 0 0 min(19rem, 78%); scroll-snap-align: start; }
+  .cx-tail { grid-column: 1 / -1; height: 1px; } /* метка конца списка: подошла к экрану — догружаются следующие карточки */
 
   /* ===== цены 30.11: число сотрудников ползунком или цифрами ===== */
   .emp-in { flex: 0 0 auto; width: 4.2em; height: 32px; margin: 0; padding: 0 0.6rem; border-radius: 10px; border: 1px solid var(--line2); background: rgba(255,255,255,0.03); color: #fff;
@@ -1609,7 +1572,6 @@
     </div>
     <p class="cx-n" id="cx-n" aria-live="polite"></p>
     <div class="cx-list" id="cx-list"></div>
-    <article class="cx-case" id="cx-case" hidden></article>
   </div>
 </div>
 
@@ -1727,7 +1689,7 @@
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
           ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'],
                  map: ['Сначала бесплатная ИИ-диагностика?', 'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью'] },
-          cs: { none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', more: 'Показать ещё', back: 'Все кейсы',
+          cs: { none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', back: 'Все кейсы',
                 how: 'Как это делают ИИ-агенты', hum: 'Что остаётся человеку', was: 'Как было', sys: 'Системы',
                 note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.',
                 cta: 'Начать с бесплатной диагностики', talk: 'Обсудить такой процесс',
@@ -1740,7 +1702,7 @@
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
           ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'],
                  map: ['Start with the free AI assessment?', 'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview'] },
-          cs: { none: 'No such case yet — message Andre and we’ll work through your task.', more: 'Show more', back: 'All cases',
+          cs: { none: 'No such case yet — message Andre and we’ll work through your task.', back: 'All cases',
                 how: 'How AI agents do it', hum: 'What stays with people', was: 'How it was', sys: 'Systems',
                 note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.',
                 cta: 'Start with the free assessment', talk: 'Discuss this process',
@@ -4470,7 +4432,7 @@
      словам задачи с основами слов («клиенты» найдёт «клиентов»), по виду бизнеса («стоматология», «кофейня») и по системам; фильтров нет,
      в списке — значок и заголовок (владелец 07.12: «никаких фильтров, только поиск»). Кейс открывается здесь же: было → стало, как это делают ИИ-агенты, что остаётся человеку, как было.
      Компании — собирательные, цифры — оценка: так кейс и подписан */
-  var CX = { data: {}, q: '', shown: 24 }, cxEl = $('#cx'), cxIn = $('#cx-in');
+  var CX = { data: {}, q: '', shown: 0, list: null, io: null }, cxEl = $('#cx'), cxIn = $('#cx-in');
   function cxLoad() {
     var L = state.lang;
     if (CX.data[L]) return Promise.resolve(CX.data[L]);
@@ -4517,22 +4479,16 @@
       if (h) hit += k; s += h * k; });
     return hit ? s * (0.4 + hit / all) : 0;
   }
-  /* «было → стало» в кейсе: было — зачёркнуто, стало — оранжевым */
-  function cxKV(c, to) {
-    var k = document.createElement('div'); k.className = 'cx-vv';
-    k.innerHTML = '<s></s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em></em>';
-    k.firstChild.textContent = c[12]; k.lastChild.textContent = c[13]; to.appendChild(k); return k;
-  }
   /* карточка — картинка сценария и заголовок, ничего больше (владелец 07.12: «вот так хрень полная, это нейрослоп, надо просто иконку
      и тайтл и никаких фильтров и т. д., только поиск»; 10.12: «карточки с картинками… только тайтлы и картинка», FR-SITE290) */
-  /* карточка — ссылка на страницу кейса (FR-SITE287): её можно открыть в новой вкладке и переслать; обычное нажатие — кейс здесь же */
+  /* карточка — ссылка на страницу кейса со схемой (FR-SITE287, FR-SITE292): обложка с заголовком, метрики, схема «было → стало»
+     (владелец 11.12: «ГДЕ СХЕМА?? ГДЕ МЕТРИКИ ВСЕ И ЧТОБЫ У МЕНЯ ОБЛОЖКА БЫЛА И НА НЕЙ ТЕКСТ?? … Я ТАК ОЖИДАЮ»); прежний короткий
+     кейс прямо в окне поиска убран — он был без схемы */
   function cxPage(id) { return '/cases/' + (state.lang === 'ru' ? 'ru/' : '') + id + '/'; }
-  function cxPlain(e) { return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button); }
   function cxCard(c, d) {
     var b = document.createElement('a');
     b.href = cxPage(c[0]); b.className = 'cx-it'; b.setAttribute('data-id', c[0]);
     b.innerHTML = '<img src="/assets/cases/thumb/' + c[0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><b></b>'; b.lastChild.textContent = c[2];
-    b.addEventListener('click', function (e) { if (!cxPlain(e)) return; e.preventDefault(); cxShow(c[0]); });
     return b;
   }
   function cxRender() {
@@ -4545,79 +4501,53 @@
       list = sc.filter(function (x) { return x[0] > 0 && x[0] >= top * 0.34; }).map(function (x) { return x[2]; });
     }
     $('#cx-n').textContent = '';
-    var box = $('#cx-list'); box.innerHTML = '';
+    var box = $('#cx-list'); if (CX.io) CX.io.disconnect(); box.innerHTML = '';
     if (!list.length) {
       var em = document.createElement('div'); em.className = 'cx-empty'; em.innerHTML = '<p></p><button class="btn btn-s" type="button"></button>';
       em.firstChild.textContent = P.none; em.lastChild.textContent = P.write; em.lastChild.addEventListener('click', function () { var q = CX.q; cxClose(); openMsg(q); });
       box.appendChild(em); return;
     }
-    list.slice(0, CX.shown).forEach(function (c) { box.appendChild(cxCard(c, d)); });
-    if (list.length > CX.shown) { var m = document.createElement('button'); m.type = 'button'; m.className = 'cx-more'; m.textContent = P.more;
-      m.addEventListener('click', function () { CX.shown += 24; cxRender(); }); box.appendChild(m); }
+    CX.list = list; CX.shown = 0; cxMore();
   }
-  function cxList() { if (!cxEl) return; $('#cx-case').hidden = true; $('#cx-case').removeAttribute('data-id'); $('#cx-list').hidden = false; $('#cx-n').hidden = false; }
-  /* похожие сначала: весь этот вид бизнеса, дальше — та же функция у бизнеса того же размера, потом соседних; при равенстве — порядок индекса */
-  function cxSimilar(d, c) {
-    var S = d.segs.map(function (g) { return g[0]; }), si = S.indexOf(c._s);
-    return d.cases.map(function (x, i) { return [x._u === c._u ? 0 : x[1] === c[1] ? 1 + Math.abs(S.indexOf(x._s) - si) : 9, i, x]; })
-      .filter(function (t) { return t[2] !== c; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; })
-      .slice(0, 24).map(function (t) { return t[2]; });
-  }
-  function cxShow(id) {
-    var d = CX.data[state.lang], c = d && d.byId[id]; if (!c) return;
-    var P = TXT[state.lang].cs, el = $('#cx-case');
-    el.innerHTML = ''; el.setAttribute('data-id', id);
-    function add(tag, cls, text, to) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; (to || el).appendChild(n); return n; }
-    var back = add('button', 'cx-back'); back.type = 'button'; back.innerHTML = '<i class="fa-solid fa-arrow-left"></i>'; add('span', '', P.back, back); back.addEventListener('click', cxList);
-    /* картинка сценария — та же, что на титуле страницы кейса и в превью ссылки (FR-SITE289); нет файла — блок убирается */
-    var im = add('div', 'cx-img'), ii = add('img', '', null, im); ii.alt = ''; ii.width = 1600; ii.height = 900; ii.decoding = 'async';
-    ii.onerror = function () { im.remove(); }; ii.src = '/assets/cases/img/' + id + '.jpg';
-    /* сначала — что получается (заголовок и метрика), потом как это делают агенты и что у человека, потом — как было (владелец 01.12) */
-    add('h3', 'cx-res', c[2]); add('p', 'cx-co', c[4] + ' · ' + c[5]);
-    var kp = add('div', 'cx-kpi'); add('span', 'cx-kl', c[11], kp); cxKV(c, kp);
-    add('p', 'cx-h', P.how); add('p', 'cx-out', c[7]);
-    var ag = add('ul', 'cx-ag'); c[9].forEach(function (a) { var li = add('li', '', null, ag); li.innerHTML = '<i class="fa-solid fa-robot" aria-hidden="true"></i>'; add('span', '', a, li); });
-    add('p', 'cx-sys', P.sys + ': ' + c[10]);
-    add('p', 'cx-h', P.hum); add('p', 'cx-prob', c[8]);
-    add('p', 'cx-h', P.was); add('p', 'cx-qq', c[3]); add('p', 'cx-prob', c[6]);
-    add('p', 'cx-note', P.note);
-    /* в конце, перед кнопками, — лента похожих кейсов вбок (владелец 08.12: «листать другие кейсы, в том числе похожие сначала,
-       в конце до оффера, горизонтально»); тот же порядок — на страницах кейсов (tools/build_case_pages.py, similar) */
-    var rh = add('div', 'cx-rh'), rg; add('p', 'cx-h', P.rel, rh);
-    var arr = add('span', 'cx-arr', null, rh);
-    [[-1, 'left', P.prev], [1, 'right', P.next]].forEach(function (a) { var bt = add('button', '', null, arr); bt.type = 'button'; bt.setAttribute('aria-label', a[2]);
-      bt.innerHTML = '<i class="fa-solid fa-arrow-' + a[1] + '" aria-hidden="true"></i>';
-      bt.addEventListener('click', function () { rg.scrollBy({ left: a[0] * rg.clientWidth * 0.8, behavior: 'smooth' }); }); });
-    rg = add('div', 'cx-rel'); cxSimilar(d, c).forEach(function (x) { rg.appendChild(cxCard(x, d)); });
-    var act = add('div', 'cx-act'), a1 = add('a', 'btn btn-s', null, act), a2 = add('button', 'link', null, act);
-    a1.href = diagUrl(); add('span', '', P.cta, a1); a1.insertAdjacentHTML('beforeend', '<i class="fa-solid fa-arrow-right"></i>');
-    a2.type = 'button'; add('span', '', P.talk, a2); a2.insertAdjacentHTML('beforeend', '<i class="fa-regular fa-paper-plane"></i>');
-    a2.addEventListener('click', function () { cxClose(); openMsg(P.ask(c[2])); });
-    $('#cx-list').hidden = true; $('#cx-n').hidden = true; el.hidden = false; cxEl.scrollTop = 0;
+  /* листаешь — карточки догружаются сами, по 24, без кнопки «Показать ещё» (владелец 11.12: «не надо "показать еще" при листании —
+     просто пагинация листай»): в конце списка — метка; за 600 px до экрана — следующая порция. Окно кейсов прокручивается само (.cx),
+     поэтому метку ловим в нём. Нет IntersectionObserver — весь список сразу */
+  function cxMore() {
+    var d = CX.data[state.lang], box = $('#cx-list'), list = CX.list, tail = box && box.querySelector('.cx-tail');
+    if (!d || !list || !box) return;
+    var n = Math.min(list.length, CX.shown + 24);
+    for (var i = CX.shown; i < n; i++) box.insertBefore(cxCard(list[i], d), tail);
+    CX.shown = n;
+    if (n >= list.length) { if (tail) { if (CX.io) CX.io.unobserve(tail); tail.remove(); } return; }
+    if (!('IntersectionObserver' in window)) return cxMore();
+    if (!CX.io) CX.io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) cxMore(); },
+      { root: cxEl, rootMargin: '0px 0px 600px 0px' });
+    if (!tail) { tail = document.createElement('div'); tail.className = 'cx-tail'; tail.setAttribute('aria-hidden', 'true'); box.appendChild(tail); }
+    /* заново следим — иначе метка, оставшаяся в зоне после порции, второго сигнала не даст */
+    CX.io.unobserve(tail); CX.io.observe(tail);
   }
   function cxQuery(q) {
-    q = (q || '').trim(); CX.shown = 24;
-    CX.q = q; cxList(); cxRender();
+    q = (q || '').trim();
+    CX.q = q; cxRender();
   }
   function cxOpen(q) {
     if (!cxEl) return;
     closeMenu(); askClose();
-    cxEl.hidden = false; state.cxOpen = true; cxList();
+    cxEl.hidden = false; state.cxOpen = true;
     if (q != null) cxIn.value = q;
     try { cxIn.focus({ preventScroll: true }); } catch (e) {}
     $('#cx-n').textContent = TXT[state.lang].cs.loading;
     return cxLoad().then(function (d) { cxQuery(cxIn.value); return d; }, function () { $('#cx-n').textContent = TXT[state.lang].cs.fail; });
   }
   function cxClose() { if (!cxEl || cxEl.hidden) return; cxEl.hidden = true; state.cxOpen = false; lock = Date.now() + 500; }
-  /* смена языка: тот же список, открытый кейс — на новом языке */
-  function cxLang() { if (!state.cxOpen) return; var open = !$('#cx-case').hidden && $('#cx-case').getAttribute('data-id');
-    cxLoad().then(function () { cxRender(); if (open) cxShow(open); }); }
+  /* смена языка: тот же список на новом языке */
+  function cxLang() { if (state.cxOpen) cxLoad().then(function () { cxRender(); }); }
   if (cxEl) {
     var cxT = 0;
     cxIn.addEventListener('input', function () { clearTimeout(cxT); var v = cxIn.value; cxT = setTimeout(function () { cxQuery(v); }, 90); });
     $('#cx-q').addEventListener('submit', function (e) { e.preventDefault(); cxQuery(cxIn.value); });
     $('#cx-x').addEventListener('click', cxClose);
-    document.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || !state.cxOpen) return; if (!$('#cx-case').hidden) cxList(); else cxClose(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.cxOpen) cxClose(); });
   }
   /* лупа в шапке — поиск кейсов с любого экрана (FR-SITE291) */
   if ($('#hdr-q')) $('#hdr-q').addEventListener('click', function () { cxOpen(''); });
@@ -4625,9 +4555,6 @@
     $('#cs-q').addEventListener('submit', function (e) { e.preventDefault(); cxOpen($('#cs-in').value); });
     $('#cs-in').addEventListener('focus', function () { var v = this.value; this.blur(); cxOpen(v); });
   }
-  /* карточки на слайде открывают свой кейс */
-  document.addEventListener('click', function (e) { var m = e.target.closest && e.target.closest('.mc[data-case]'); if (!m || !cxPlain(e)) return; e.preventDefault();
-    var id = m.getAttribute('data-case'), p = cxOpen(''); if (id && p) p.then(function () { cxShow(id); }); });
   /* со страницы кейса (FR-SITE287): «Обсудить такой процесс» — /?ask=<кейс>, письмо Андрею с готовым текстом; «Написать» из поиска по
      оглавлению — /?ask=1, пустое письмо. Адрес читается до первого показа: тот переписывает его на ?lang=… */
   var ASK = (/[?&]ask=([a-z]{1,2}\d\d-\d\d|1)(?=&|#|$)/.exec(window.AIT_Q || location.search) || [])[1];

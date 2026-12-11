@@ -90,6 +90,7 @@ a{color:inherit;text-decoration:none}
    в три колонки под строкой поиска, на телефоне — во всю ширину, по карточке в ряд */
 .cres{position:fixed;top:calc(var(--hdt) + .4rem);right:var(--pad);list-style:none;width:min(62rem,calc(100vw - 2 * var(--pad)));max-height:calc(100svh - var(--hdt) - 1.5rem);overflow:auto;overscroll-behavior:contain;padding:.6rem;
   display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.6rem;align-content:start}
+.cres .tail{grid-column:1/-1;height:1px;padding:0;border:0} /* метка конца списка: подошла — догружаются следующие кейсы */
 .cres a,.row a{position:relative;isolation:isolate;display:flex;align-items:flex-end;aspect-ratio:16/9;overflow:hidden;padding:.8rem .95rem;border-radius:16px;
   border:1px solid var(--line-c);background:#0b0b10;font-size:.8rem;line-height:1.4;font-weight:700;color:#fff;transition:border-color .2s}
 .cres a::after,.row a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,5,7,.96) 0%,rgba(5,5,7,.74) 38%,rgba(5,5,7,0) 76%)}
@@ -259,12 +260,13 @@ main.sc{position:relative;z-index:0}
   .hdr-r{gap:.3rem}
   .lang-b{height:2.25rem;padding:0 .6rem}
   .cta{height:clamp(2.2rem,9vw,40px);padding:0 clamp(.8rem,3vw,1.15rem);font-size:clamp(9.5px,2.6vw,11.5px)}
-  /* поиск: лупа размером с кнопку; нажал — строка на всю шапку поверх лого и кнопок, найденное — под шапкой */
+  /* поиск: одна лупа, без кружка (владелец 11.12: «ПОИСК БЕЗ ФОНА КРУЖКА»), место под палец — прежнее; нажал — строка на всю шапку
+     поверх лого и кнопок, найденное — под шапкой */
   .cform{width:clamp(2.2rem,9vw,40px);height:clamp(2.2rem,9vw,40px)}
-  .cform input{padding:0;background-position:50% 50%;color:transparent;cursor:pointer}
+  .cform input{padding:0;border-color:transparent;background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");background-position:50% 50%;background-size:1.1rem;color:transparent;cursor:pointer}
   .cform input::placeholder{color:transparent}
   .cform input:focus{position:fixed;z-index:4;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + (var(--hdr) - 44px) / 2);width:auto;height:44px;
-    padding:0 1rem 0 2.6rem;background-position:1rem 50%;color:#fff;font-size:16px;cursor:text}
+    padding:0 1rem 0 2.6rem;background-position:1rem 50%;background-size:.95rem;color:#fff;font-size:16px;cursor:text}
   .cform input:focus::placeholder{color:var(--ink3)}
   .cres,.cnone{position:fixed;left:14px;right:14px;top:calc(var(--hdt) + 2px);width:auto}
   .cres a{font-size:13px}

@@ -58,6 +58,28 @@
       });
       return wait;
     };
+    /* найденное — все кейсы, порциями по 24: листаешь — следующая порция подгружается сама, без «Показать ещё» и без потолка
+       (владелец 11.12: «не надо "показать еще" при листании - просто пагинация листай»). Метка в конце списка ловится в том, что
+       прокручивается: у выпадающего списка в шапке — в нём самом, иначе — в окне. Нет IntersectionObserver — весь список сразу */
+    var list = [], shown = 0, io = null, tail = document.createElement('li');
+    tail.className = 'tail'; tail.setAttribute('aria-hidden', 'true');
+    var card = function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      /* карточка — картинка сценария и заголовок (FR-SITE290) */
+      a.href = base + h[2][0] + '/'; a.innerHTML = '<img src="/assets/cases/thumb/' + h[2][0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span></span>';
+      a.lastChild.textContent = h[2][2]; li.appendChild(a); return li;
+    };
+    var more = function () {
+      var n = Math.min(list.length, shown + 24);
+      for (; shown < n; shown++) res.insertBefore(card(list[shown]), tail.parentNode === res ? tail : null);
+      if (shown >= list.length) { if (tail.parentNode) { if (io) io.unobserve(tail); tail.remove(); } return; }
+      if (!('IntersectionObserver' in window)) return more();
+      if (!io) io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) more(); },
+        { root: /auto|scroll/.test(getComputedStyle(res).overflowY) ? res : null, rootMargin: '0px 0px 600px 0px' });
+      res.appendChild(tail);
+      /* заново следим — иначе метка, оставшаяся в зоне после порции, второго сигнала не даст */
+      io.unobserve(tail); io.observe(tail);
+    };
     /* страница-скроллителлинг (FR-SITE288): кейса-блока нет — найденное списком под строкой в шапке, кейс остаётся на месте */
     var hide = function () { res.hidden = true; none.hidden = true; if (art) art.hidden = false; };
     run = function () {
@@ -71,13 +93,8 @@
           hits.push([s, i, o.x]);
         });
         hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
-        res.innerHTML = '';
-        hits.slice(0, 40).forEach(function (h) {
-          var li = document.createElement('li'), a = document.createElement('a');
-          /* карточка — картинка сценария и заголовок (FR-SITE290) */
-          a.href = base + h[2][0] + '/'; a.innerHTML = '<img src="/assets/cases/thumb/' + h[2][0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span></span>';
-          a.lastChild.textContent = h[2][2]; li.appendChild(a); res.appendChild(li);
-        });
+        if (io) io.disconnect();
+        res.innerHTML = ''; list = hits; shown = 0; more();
         res.hidden = !hits.length; none.hidden = !!hits.length; if (art) art.hidden = true;
       }, function () { inp.form.submit(); });
     };
