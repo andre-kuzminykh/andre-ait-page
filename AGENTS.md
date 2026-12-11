@@ -29,6 +29,13 @@
   кейса на главной, FR-SITE289; миниатюра для карточек `assets/cases/thumb/<id>.jpg` (640 × 360) — карточки кейсов везде картинка + заголовок
   со стрелкой, FR-SITE290; сжимает обе из andre-ai-cases (`reels/covers/scenarios/out/<id>.jpg`, та же ветка) `python3 tools/build_case_images.py`
   (нужен Pillow), руками не правятся. Поиск кейсов — всегда справа вверху (на главной — лупа в шапке), язык — списком, FR-SITE291.
+  Цифры кейсов (метрика, заголовок, хук, тексты с цифрами) правятся поверх сценариев — `tools/cases/num/<подсегмент>.json`
+  (`{id: {поле: русский текст}}`, английский — в `tools/cases/en/`, часы и ставки — в `tools/cases/flow/`), FR-SITE294; правила и
+  помощник — `tools/cases/kit/` (`BRIEF-num.md`, `numkit.py`). Поиск по смыслу, FR-SITE295: фразы, которыми люди ищут каждый кейс, —
+  `tools/cases/q/<подсегмент>.json` (`BRIEF-q.md`, `qkit.py`); `assets/cases/{q,sem}-<язык>.json`, `vec-<язык>.i8` и `sem.js` (источник —
+  `tools/case-search/sem.js`) собирает `python3 tools/build_case_search.py --embed` (нужны sentence-transformers и модель BAAI/bge-m3),
+  руками не правятся; вектор запроса считает воркер `tools/case-search/` (Cloudflare Workers AI, бесплатный лимит; развёртывание —
+  его README). Воркер не ответил — страница ищет по словам и фразам. Незаконченное и открытые вопросы — `HANDOFF.md`.
 - `tools/contact-relay/` — ретранслятор всех форм сайта в Telegram (и почту через Resend): Cloudflare Worker, развёртывание —
   его README; адрес — `RELAY`, один и тот же в `index.html`, `partners/mail.js` и `partners/partners.js` (FR-SITE283; FormSubmit
   с 07.12 не используется). Токен бота и ключ почты — только секретами воркера в Cloudflare, в репозиторий (он открыт) — никогда.
@@ -85,6 +92,7 @@
    python3 tools/build_pages.py --check && python3 tools/build_cases.py --check && python3 tools/build_case_pages.py --check
    python3 tools/build_case_flows.py --check   # схемы кейсов пересчитаны (без andre-ai-cases — без сравнения движка)
    python3 tools/build_case_images.py --check  # картинка у каждого сценария (при andre-ai-cases рядом — и свежая)
+   python3 tools/build_case_search.py --check  # фразы, векторы и sem.js поиска кейсов свежие (FR-SITE295)
    python3 tools/cut_heads.py --check   # ролики экранов на месте, субтитры совпадают с расшифровкой
    ```
 5. **Вёрстку проверяй в реальном браузере** (Playwright/Chromium): десктоп

@@ -211,55 +211,122 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
   }
   var inp = document.getElementById('cq'), none = document.getElementById('cnone');
   if (!inp) return;
+  /* поиск по смыслу и фразы людей к кейсам (FR-SITE295) — общий с главной код /assets/cases/sem.js, грузится при первом вводе;
+     не загрузился или воркер не ответил — ищем по словам, как раньше */
+  var semP = null, ph = null;
+  var sem = function () {
+    return semP || (semP = new Promise(function (ok, no) {
+      if (window.caseSem) return ok(window.caseSem);
+      var s = document.createElement('script'); s.src = '/assets/cases/sem.js'; s.async = true;
+      s.onload = function () { if (window.caseSem) ok(window.caseSem); else no(new Error('sem')); };
+      s.onerror = function () { no(new Error('sem')); };
+      document.head.appendChild(s);
+    }).catch(function (e) { semP = null; throw e; }));
+  };
+  var phrases = function () {
+    return sem().then(function (S) { return S.phrases(L); }).then(function (p) { ph = p; return p; }, function () { return ph || {}; });
+  };
+  /* по смыслу — через четверть секунды тишины; done(порядок id) — только если запрос всё тот же */
+  var deep = function (q, ids, lex, done) {
+    clearTimeout(deep.t);
+    if (q.length < 3) return;
+    deep.t = setTimeout(function () {
+      sem().then(function (S) {
+        return S.scores(L, q).then(function (sc) { if (inp.value.trim() === q) done(S.blend(ids, lex, sc)); });
+      }).catch(function () {});
+    }, 250);
+  };
   var subs = [].slice.call(document.querySelectorAll('.cs-sub')), t = 0, run;
   if (subs.length) {
-    /* оглавление: прячем кейсы без слов запроса */
+    /* оглавление: прячем кейсы без слов запроса; найденное по смыслу — показываем тоже */
+    var lis = [];
     subs.forEach(function (s) { s._k = ' ' + norm(s.getAttribute('data-k'));
-      [].forEach.call(s.querySelectorAll('li'), function (li) { li._t = ' ' + norm(li.textContent); }); });
-    run = function () {
-      var ws = words(inp.value), any = false;
-      subs.forEach(function (s) {
-        var n = 0;
-        [].forEach.call(s.querySelectorAll('li'), function (li) {
-          var ok = ws.every(function (w) { return li._t.indexOf(w) >= 0 || s._k.indexOf(w) >= 0; });
-          li.hidden = !ok; if (ok) n++;
-        });
-        s.hidden = !n; if (n) any = true;
-      });
+      [].forEach.call(s.querySelectorAll('li'), function (li) {
+        var a = li.querySelector('a');
+        li._t = ' ' + norm(li.textContent); li._q = ''; li._s = s;
+        li._id = a ? a.getAttribute('href').split('/').filter(Boolean).pop() : '';
+        lis.push(li);
+      }); });
+    var show = function (ok) {
+      var any = false;
+      subs.forEach(function (s) { s._n = 0; });
+      lis.forEach(function (li) { var y = ok(li); li.hidden = !y; if (y) li._s._n++; });
+      subs.forEach(function (s) { s.hidden = !s._n; if (s._n) any = true; });
       none.hidden = any;
     };
+    run = function () {
+      var ws = words(inp.value), lex = {};
+      show(function (li) {
+        var y = ws.every(function (w) { return li._t.indexOf(w) >= 0 || li._q.indexOf(w) >= 0 || li._s._k.indexOf(w) >= 0; });
+        if (y && ws.length) lex[li._id] = 1;
+        return y;
+      });
+      if (ws.length) deep(inp.value.trim(), lis.map(function (li) { return li._id; }), lex, function (order) {
+        var hit = {}; order.forEach(function (id) { hit[id] = 1; });
+        show(function (li) { return !!hit[li._id]; });
+      });
+    };
+    inp.addEventListener('focus', function () {
+      if (ph) return;
+      phrases().then(function (p) { lis.forEach(function (li) { li._q = ' ' + norm(p[li._id] || ''); }); if (inp.value) run(); });
+    });
     var q = /[?&]q=([^&#]*)/.exec(location.search);
     if (q) { try { inp.value = decodeURIComponent(q[1].replace(/\\+/g, ' ')); } catch (e) {} run(); }
   } else {
     /* страница кейса: найденное — списком вместо кейса; пустой запрос — снова кейс */
     var res = document.getElementById('cres'), art = document.getElementById('case'), idx = null, wait = null;
     var load = function () {
-      if (!wait) wait = fetch(base + 'search.json').then(function (r) { return r.json(); }).then(function (d) {
-        idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]) }; });
+      if (!wait) wait = Promise.all([fetch(base + 'search.json').then(function (r) { return r.json(); }), phrases()]).then(function (r) {
+        var d = r[0], p = r[1] || {};
+        idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]), q: ' ' + norm(p[x[0]] || '') }; });
       });
       return wait;
     };
+    /* найденное — все кейсы, порциями по 24: листаешь — следующая порция подгружается сама, без «Показать ещё» и без потолка
+       (владелец 11.12: «не надо "показать еще" при листании - просто пагинация листай»). Метка в конце списка ловится в том, что
+       прокручивается: у выпадающего списка в шапке — в нём самом, иначе — в окне. Нет IntersectionObserver — весь список сразу */
+    var list = [], shown = 0, io = null, tail = document.createElement('li');
+    tail.className = 'tail'; tail.setAttribute('aria-hidden', 'true');
+    var card = function (h) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      /* карточка — картинка сценария и заголовок (FR-SITE290) */
+      a.href = base + h[2][0] + '/'; a.innerHTML = '<img src="/assets/cases/thumb/' + h[2][0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span></span>';
+      a.lastChild.textContent = h[2][2]; li.appendChild(a); return li;
+    };
+    var more = function () {
+      var n = Math.min(list.length, shown + 24);
+      for (; shown < n; shown++) res.insertBefore(card(list[shown]), tail.parentNode === res ? tail : null);
+      if (shown >= list.length) { if (tail.parentNode) { if (io) io.unobserve(tail); tail.remove(); } return; }
+      if (!('IntersectionObserver' in window)) return more();
+      if (!io) io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) more(); },
+        { root: /auto|scroll/.test(getComputedStyle(res).overflowY) ? res : null, rootMargin: '0px 0px 600px 0px' });
+      res.appendChild(tail);
+      /* заново следим — иначе метка, оставшаяся в зоне после порции, второго сигнала не даст */
+      io.unobserve(tail); io.observe(tail);
+    };
     /* страница-скроллителлинг (FR-SITE288): кейса-блока нет — найденное списком под строкой в шапке, кейс остаётся на месте */
     var hide = function () { res.hidden = true; none.hidden = true; if (art) art.hidden = false; };
+    var put = function (hits) {
+      if (io) io.disconnect();
+      res.innerHTML = ''; list = hits; shown = 0; more();
+      res.hidden = !hits.length; none.hidden = !!hits.length; if (art) art.hidden = true;
+    };
     run = function () {
-      var ws = words(inp.value);
+      var ws = words(inp.value), q = inp.value.trim();
       if (!ws.length) return hide();
       load().then(function () {
-        var hits = [];
+        var hits = [], lex = {}, byId = {};
         idx.forEach(function (o, i) {
           var s = 0;
-          for (var j = 0; j < ws.length; j++) { if (o.t.indexOf(ws[j]) >= 0) s += 2; else if (o.k.indexOf(ws[j]) >= 0) s += 1; else return; }
-          hits.push([s, i, o.x]);
+          byId[o.x[0]] = o.x;
+          for (var j = 0; j < ws.length; j++) { if (o.t.indexOf(ws[j]) >= 0) s += 2; else if (o.k.indexOf(ws[j]) >= 0 || o.q.indexOf(ws[j]) >= 0) s += 1; else return; }
+          hits.push([s, i, o.x]); lex[o.x[0]] = s;
         });
         hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
-        res.innerHTML = '';
-        hits.slice(0, 40).forEach(function (h) {
-          var li = document.createElement('li'), a = document.createElement('a');
-          /* карточка — картинка сценария и заголовок (FR-SITE290) */
-          a.href = base + h[2][0] + '/'; a.innerHTML = '<img src="/assets/cases/thumb/' + h[2][0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span></span>';
-          a.lastChild.textContent = h[2][2]; li.appendChild(a); res.appendChild(li);
+        put(hits);
+        deep(q, idx.map(function (o) { return o.x[0]; }), lex, function (order) {
+          put(order.map(function (id, i) { return [0, i, byId[id]]; }));
         });
-        res.hidden = !hits.length; none.hidden = !!hits.length; if (art) art.hidden = true;
       }, function () { inp.form.submit(); });
     };
     inp.addEventListener('focus', load);
@@ -311,16 +378,18 @@ main { max-width: 46rem; margin: 0 auto; padding: clamp(0.6rem, 3vw, 1.6rem) cla
 .cform input::placeholder { color: var(--tx3); opacity: 1; }
 .cform input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .cform input:focus { border-color: rgba(160,113,255,0.7); background-color: rgba(14,13,20,0.96); }
-/* телефон: лупа размером с кнопку; нажал — строка на всю шапку поверх лого и языка */
+/* телефон: одна лупа, без кружка (владелец 11.12: «ПОИСК БЕЗ ФОНА КРУЖКА»), место под палец — прежнее; нажал — строка на всю шапку
+   поверх лого и языка */
 @media (max-width: 600px) {
   .hdr { height: 60px; }
   .logo img { width: 2.4rem; height: 2.4rem; }
   .hdr-r { gap: 0.3rem; }
   .cform { width: 40px; height: 40px; }
-  .cform input { padding: 0; background-position: 50% 50%; color: transparent; cursor: pointer; }
+  .cform input { padding: 0; border-color: transparent; background-color: transparent; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
+    background-position: 50% 50%; background-size: 1.1rem; color: transparent; cursor: pointer; }
   .cform input::placeholder { color: transparent; }
   .cform input:focus { position: fixed; z-index: 30; left: 14px; right: 14px; top: 8px; width: auto; height: 44px; padding: 0 1rem 0 2.6rem;
-    background-position: 1rem 50%; color: #fff; font-size: 16px; cursor: text; }
+    background-position: 1rem 50%; background-size: 0.95rem; color: #fff; font-size: 16px; cursor: text; }
   .cform input:focus::placeholder { color: var(--tx3); }
 }
 .cnone { margin: 0 0 1rem; color: var(--tx2); }
@@ -345,6 +414,7 @@ h2 { margin: 2rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700;
 .qq { margin: 0 0 0.6rem; font-size: 16px; line-height: 1.55; font-weight: 600; color: #fff; }
 .note { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.6; color: var(--tx3); }
 .list, .row { list-style: none; margin: 0; padding: 0; }
+.list .tail { grid-column: 1 / -1; height: 1px; } /* метка конца списка: подошла к экрану — догружаются следующие кейсы */
 /* карточка кейса — картинка сценария и заголовок, без описаний (владелец 10.12: «карточки с картинками… только тайтлы и картинка»,
    FR-SITE290): заголовок — внизу поверх картинки, над затемнением, как заголовок на титуле кейса */
 .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.7rem; }

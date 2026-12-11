@@ -247,11 +247,11 @@
   .burger { display: flex; align-items: center; justify-content: center; width: clamp(2.3rem, 10cqw, 40px); height: clamp(2.3rem, 10cqw, 40px); border-radius: 999px;
     background: rgba(10,10,16,0.55); border: 1px solid var(--line2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); cursor: pointer; padding: 0; color: #fff; }
   @container stage (min-width:1280px) { .burger { display: none; } }
-  /* лупа — поиск кейсов (FR-SITE291): кружок, как у кнопки меню */
+  /* лупа — поиск кейсов (FR-SITE291): одна иконка, без кружка (владелец 11.12: «кнопка лупа поиска без кружка сзади»); место под палец —
+     прежнее, кнопка того же размера, только прозрачная */
   .hdr-q { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: clamp(2.3rem, 10cqw, 40px); height: clamp(2.3rem, 10cqw, 40px); padding: 0;
-    border-radius: 999px; background: rgba(10,10,16,0.55); border: 1px solid var(--line2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-    cursor: pointer; color: #fff; font-size: 14px; transition: border-color 0.2s, background 0.2s; }
-  @media (hover:hover) { .hdr-q:hover { border-color: rgba(160,113,255,0.6); background: rgba(255,255,255,0.07); } }
+    border: 0; border-radius: 999px; background: none; cursor: pointer; color: #fff; font-size: 16px; transition: color 0.2s; }
+  @media (hover:hover) { .hdr-q:hover { color: #b794ff; } }
   @container stage (max-width:380px) { .cta .cta-long { display: none; } .cta { padding: 0 0.75rem; } }
 
   .menu { position: fixed; inset: 0; z-index: 80; background: var(--bg); display: none; flex-direction: column; justify-content: center; align-items: center;
@@ -970,45 +970,8 @@
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0.85; transition: transform 0.2s, opacity 0.2s; }
   .cx-it:hover::before { transform: translateX(3px); opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .cx-it, .cx-it > img { transition: none; } }
-  /* было → стало (FR-SITE286): было — зачёркнуто, стало — оранжевым */
-  .cx-vv s { color: var(--tx3); text-decoration-color: rgba(148,163,184,0.6); }
-  .cx-vv i { font-size: 0.75em; color: var(--tx3); }
   .cx-empty { padding: 2rem 0; text-align: center; color: var(--tx3); font-size: 14px; }
-  .cx-more { grid-column: 1 / -1; justify-self: center; margin-top: 0.4rem; height: 40px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid var(--line2); background: none; color: #fff; cursor: pointer; font: 600 11px var(--fm); letter-spacing: 0.12em; text-transform: uppercase; }
-  .cx-case { max-width: 46rem; }
-  .cx-img { margin: 0 0 1.1rem; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #0b0b10; }
-  .cx-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .cx-back { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0.2rem 0 1.2rem; padding: 0; border: 0; background: none; color: var(--tx3); cursor: pointer; font: 13px var(--fm); }
-  .cx-back:hover { color: #fff; }
-  .cx-case h3 { margin: 0.5rem 0 0.6rem; font-size: clamp(22px, 2.6cqw, 30px); line-height: 1.2; font-weight: 800; color: #fff; text-wrap: balance; }
-  .cx-prob { margin: 0 0 1.4rem; font-size: 16px; line-height: 1.65; color: var(--tx2); }
-  /* подписи разделов — обычным текстом, без капса (владелец 08.12: подписи капсом, крошки и т. п. — «нейрослоп», FR-SITE287) */
-  .cx-h { margin: 1.8rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700; color: #fff; }
-  .cx-out { margin: 0; padding: 1rem 1.1rem; border-radius: 14px; border-left: 2px solid var(--o2); background: rgba(249,115,22,0.07); font-size: 15px; line-height: 1.6; color: #fff; }
-  .cx-co { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tx3); }
-  .cx-kpi { display: flex; flex-direction: column; gap: 0.35rem; margin: 1.1rem 0 0.2rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); }
-  .cx-kl { font-size: 13px; line-height: 1.45; color: var(--tx3); }
-  .cx-vv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; font-size: clamp(20px, 2.2cqw, 26px); font-weight: 800; color: #fff; }
-  .cx-vv s { font-weight: 600; }
-  .cx-vv em { font-style: normal; color: var(--o2); }
-  .cx-ag { list-style: none; margin: 0.7rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .cx-ag li { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.8rem; border-radius: 999px; border: 1px solid rgba(136,84,243,0.45); background: rgba(136,84,243,0.12); font-size: 13px; line-height: 1.3; color: #fff; }
-  .cx-ag i { color: var(--p2); font-size: 12px; }
-  .cx-sys { margin: 0.7rem 0 0; font-size: 13px; line-height: 1.6; color: var(--tx3); }
-  .cx-qq { margin: 0 0 0.6rem; font-size: 16px; line-height: 1.55; font-weight: 600; color: #fff; }
-  .cx-note { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.6; color: var(--tx3); }
-  .cx-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 2.4rem; }
-  .cx-act .link { font-size: 12px; font-family: var(--fm); }
-  /* похожие кейсы — лентой вбок перед кнопками, сначала этот же бизнес (FR-SITE287); стрелки — для мыши */
-  .cx-rh { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.6rem; }
-  .cx-rh .cx-h { margin: 0 0 0.8rem; }
-  .cx-arr { display: none; gap: 0.4rem; margin-bottom: 0.8rem; }
-  @media (hover:hover) and (pointer:fine) { .cx-arr { display: flex; } }
-  .cx-arr button { width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--tx2); cursor: pointer; font-size: 12px; }
-  .cx-arr button:hover { border-color: rgba(160,113,255,0.6); color: #fff; }
-  .cx-rel { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 0.2rem; }
-  .cx-rel::-webkit-scrollbar { display: none; }
-  .cx-rel .cx-it { flex: 0 0 min(19rem, 78%); scroll-snap-align: start; }
+  .cx-tail { grid-column: 1 / -1; height: 1px; } /* метка конца списка: подошла к экрану — догружаются следующие карточки */
 
   /* ===== цены 30.11: число сотрудников ползунком или цифрами ===== */
   .emp-in { flex: 0 0 auto; width: 4.2em; height: 32px; margin: 0; padding: 0 0.6rem; border-radius: 10px; border: 1px solid var(--line2); background: rgba(255,255,255,0.03); color: #fff;
@@ -1620,33 +1583,33 @@
         <div class="mq" role="list" aria-label="Задачи, которые решают ИИ-сотрудники" data-i18n-aria="mq">
 <!-- cases:mq:start -->
         <div class="mq-row"><div class="mq-track">
-          <a class="mc" href="/cases/ru/s02-01/" data-href-ru="/cases/ru/s02-01/" data-href-en="/cases/s02-01/" data-case="s02-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.1">Как доводить до консультации на 40% больше заявок</span></a>
-          <a class="mc" href="/cases/ru/m03-01/" data-href-ru="/cases/ru/m03-01/" data-href-en="/cases/m03-01/" data-case="m03-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.2">Как запускать пилот ИИ-автоматизации за 1 неделю вместо 2</span></a>
+          <a class="mc" href="/cases/ru/s02-01/" data-href-ru="/cases/ru/s02-01/" data-href-en="/cases/s02-01/" data-case="s02-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.1">Как доводить до консультации на 60% больше заявок</span></a>
+          <a class="mc" href="/cases/ru/m03-01/" data-href-ru="/cases/ru/m03-01/" data-href-en="/cases/m03-01/" data-case="m03-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.2">Как запускать пилот ИИ-автоматизации за 3 дня вместо 15</span></a>
           <a class="mc" href="/cases/ru/sm07-01/" data-href-ru="/cases/ru/sm07-01/" data-href-en="/cases/sm07-01/" data-case="sm07-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.3">Как подтверждать бронь стола за 1 минуту вместо 40</span></a>
-          <a class="mc" href="/cases/ru/md05-01/" data-href-ru="/cases/ru/md05-01/" data-href-en="/cases/md05-01/" data-case="md05-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.4">Как планировать пополнение аптеки в 2 раза быстрее</span></a>
-          <a class="mc" href="/cases/ru/lg14-01/" data-href-ru="/cases/ru/lg14-01/" data-href-en="/cases/lg14-01/" data-case="lg14-01"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.5">Как снизить месячный отток абонентов на 20%</span></a>
-          <a class="mc" href="/cases/ru/s13-03/" data-href-ru="/cases/ru/s13-03/" data-href-en="/cases/s13-03/" data-case="s13-03"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.6">Как делать 5 сборок в день вместо 4 за счёт маршрута</span></a>
-          <a class="mc" href="/cases/ru/m14-04/" data-href-ru="/cases/ru/m14-04/" data-href-en="/cases/m14-04/" data-case="m14-04"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.7">Как снизить фудкост пиццерии на 4 процентных пункта</span></a>
-          <a class="mc" href="/cases/ru/sm14-02/" data-href-ru="/cases/ru/sm14-02/" data-href-en="/cases/sm14-02/" data-case="sm14-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.8">Как сократить списания готовой еды на 40%</span></a>
-          <a class="mc" href="/cases/ru/md14-07/" data-href-ru="/cases/ru/md14-07/" data-href-en="/cases/md14-07/" data-case="md14-07"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.9">Как на 40% снизить стоимость найма оператора</span></a>
-          <a class="mc" href="/cases/ru/lg06-01/" data-href-ru="/cases/ru/lg06-01/" data-href-en="/cases/lg06-01/" data-case="lg06-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.10">Как выпускать карточки продавцов в продажу в 6 раз быстрее</span></a>
-          <a class="mc" href="/cases/ru/s03-01/" data-href-ru="/cases/ru/s03-01/" data-href-en="/cases/s03-01/" data-case="s03-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.11">Как продавать пакет после диагностики на 35% чаще</span></a>
-          <a class="mc" href="/cases/ru/m08-01/" data-href-ru="/cases/ru/m08-01/" data-href-en="/cases/m08-01/" data-case="m08-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.12">Как записывать клиента в салон за 8 минут вместо 20</span></a>
-          <a class="mc" href="/cases/ru/sm16-01/" data-href-ru="/cases/ru/sm16-01/" data-href-en="/cases/sm16-01/" data-case="sm16-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.13">Как в 2,5 раза реже оставлять ходовые товары без остатка</span></a>
+          <a class="mc" href="/cases/ru/md05-01/" data-href-ru="/cases/ru/md05-01/" data-href-en="/cases/md05-01/" data-case="md05-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.4">Как планировать пополнение аптеки в 8 раз быстрее</span></a>
+          <a class="mc" href="/cases/ru/lg03-02/" data-href-ru="/cases/ru/lg03-02/" data-href-en="/cases/lg03-02/" data-case="lg03-02"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.5">Как выигрывать на 60% больше споров по чарджбэкам</span></a>
+          <a class="mc" href="/cases/ru/s11-02/" data-href-ru="/cases/ru/s11-02/" data-href-en="/cases/s11-02/" data-case="s11-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.6">Как в 4 раза сократить слитый рекламный бюджет клиентов</span></a>
+          <a class="mc" href="/cases/ru/m18-03/" data-href-ru="/cases/ru/m18-03/" data-href-en="/cases/m18-03/" data-case="m18-03"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.7">Как поднять число выездов на мастера с 4 до 6 в день</span></a>
+          <a class="mc" href="/cases/ru/sm14-02/" data-href-ru="/cases/ru/sm14-02/" data-href-en="/cases/sm14-02/" data-case="sm14-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.8">Как сократить списания готовой еды в 3 раза</span></a>
+          <a class="mc" href="/cases/ru/md14-07/" data-href-ru="/cases/ru/md14-07/" data-href-en="/cases/md14-07/" data-case="md14-07"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.9">Как в 3 раза снизить стоимость найма оператора</span></a>
+          <a class="mc" href="/cases/ru/lg08-01/" data-href-ru="/cases/ru/lg08-01/" data-href-en="/cases/lg08-01/" data-case="lg08-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.10">Как выдавать заключение МРТ и КТ за 4 часа вместо суток</span></a>
+          <a class="mc" href="/cases/ru/s03-01/" data-href-ru="/cases/ru/s03-01/" data-href-en="/cases/s03-01/" data-case="s03-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.11">Как продавать пакет после диагностики в 2 раза чаще</span></a>
+          <a class="mc" href="/cases/ru/m08-01/" data-href-ru="/cases/ru/m08-01/" data-href-en="/cases/m08-01/" data-case="m08-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.12">Как записывать клиента в салон за 5 минут вместо 4 часов</span></a>
+          <a class="mc" href="/cases/ru/sm16-01/" data-href-ru="/cases/ru/sm16-01/" data-href-en="/cases/sm16-01/" data-case="sm16-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.13">Как в 4 раза реже оставлять ходовые товары без остатка</span></a>
         </div></div>
         <div class="mq-row rev"><div class="mq-track">
-          <a class="mc" href="/cases/ru/md18-02/" data-href-ru="/cases/ru/md18-02/" data-href-en="/cases/md18-02/" data-case="md18-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.14">Как подводить итоги A/B-теста за 2 дня вместо 5</span></a>
-          <a class="mc" href="/cases/ru/lg03-02/" data-href-ru="/cases/ru/lg03-02/" data-href-en="/cases/lg03-02/" data-case="lg03-02"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.15">Как выигрывать на 40% больше споров по чарджбэкам</span></a>
-          <a class="mc" href="/cases/ru/s11-02/" data-href-ru="/cases/ru/s11-02/" data-href-en="/cases/s11-02/" data-case="s11-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.16">Как в 2 раза сократить слитый рекламный бюджет клиентов</span></a>
-          <a class="mc" href="/cases/ru/m18-03/" data-href-ru="/cases/ru/m18-03/" data-href-en="/cases/m18-03/" data-case="m18-03"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.17">Как поднять число выездов на мастера с 4 до 5 в день</span></a>
-          <a class="mc" href="/cases/ru/sm03-04/" data-href-ru="/cases/ru/sm03-04/" data-href-en="/cases/sm03-04/" data-case="sm03-04"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.18">Как доводить до собеседования на 40% больше откликов</span></a>
-          <a class="mc" href="/cases/ru/md01-01/" data-href-ru="/cases/ru/md01-01/" data-href-en="/cases/md01-01/" data-case="md01-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.19">Как готовить плановый визит к врачу в 2 раза быстрее</span></a>
+          <a class="mc" href="/cases/ru/md18-02/" data-href-ru="/cases/ru/md18-02/" data-href-en="/cases/md18-02/" data-case="md18-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.14">Как подводить итоги A/B-теста за 1 день вместо 5</span></a>
+          <a class="mc" href="/cases/ru/lg04-02/" data-href-ru="/cases/ru/lg04-02/" data-href-en="/cases/lg04-02/" data-case="lg04-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.15">Как в 4 раза сократить промо-акции, убыточные для сети</span></a>
+          <a class="mc" href="/cases/ru/s18-04/" data-href-ru="/cases/ru/s18-04/" data-href-en="/cases/s18-04/" data-case="s18-04"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.16">Как сократить опоздания к клиентам в 5 раз</span></a>
+          <a class="mc" href="/cases/ru/m11-05/" data-href-ru="/cases/ru/m11-05/" data-href-en="/cases/m11-05/" data-case="m11-05"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.17">Как рассчитывать оплату педагогов за 4 часа вместо 28</span></a>
+          <a class="mc" href="/cases/ru/sm03-04/" data-href-ru="/cases/ru/sm03-04/" data-href-en="/cases/sm03-04/" data-case="sm03-04"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.18">Как доводить до собеседования на 80% больше откликов</span></a>
+          <a class="mc" href="/cases/ru/md01-01/" data-href-ru="/cases/ru/md01-01/" data-href-en="/cases/md01-01/" data-case="md01-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.19">Как готовить плановый визит к врачу в 5 раз быстрее</span></a>
           <a class="mc" href="/cases/ru/lg17-01/" data-href-ru="/cases/ru/lg17-01/" data-href-en="/cases/lg17-01/" data-case="lg17-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.20">Как отвечать пассажирам за 1 минуту вместо 25</span></a>
-          <a class="mc" href="/cases/ru/s05-01/" data-href-ru="/cases/ru/s05-01/" data-href-en="/cases/s05-01/" data-case="s05-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.21">Как брать в ученики на 30% больше заявок от родителей</span></a>
-          <a class="mc" href="/cases/ru/m11-05/" data-href-ru="/cases/ru/m11-05/" data-href-en="/cases/m11-05/" data-case="m11-05"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.22">Как рассчитывать оплату педагогов за 3 часа вместо 12</span></a>
-          <a class="mc" href="/cases/ru/sm17-01/" data-href-ru="/cases/ru/sm17-01/" data-href-en="/cases/sm17-01/" data-case="sm17-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.23">Как в 2 раза сократить пустые полки в магазинах сети</span></a>
-          <a class="mc" href="/cases/ru/md02-04/" data-href-ru="/cases/ru/md02-04/" data-href-en="/cases/md02-04/" data-case="md02-04"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.24">Как замечать просадку точки в 3 раза быстрее</span></a>
-          <a class="mc" href="/cases/ru/lg04-02/" data-href-ru="/cases/ru/lg04-02/" data-href-en="/cases/lg04-02/" data-case="lg04-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.25">Как на 40% сократить промо-акции, убыточные для сети</span></a>
+          <a class="mc" href="/cases/ru/s05-01/" data-href-ru="/cases/ru/s05-01/" data-href-en="/cases/s05-01/" data-case="s05-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.21">Как брать в ученики на 60% больше заявок от родителей</span></a>
+          <a class="mc" href="/cases/ru/m14-06/" data-href-ru="/cases/ru/m14-06/" data-href-en="/cases/m14-06/" data-case="m14-06"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.22">Как отвечать на 95% отзывов о кофейне вместо 33%</span></a>
+          <a class="mc" href="/cases/ru/sm17-01/" data-href-ru="/cases/ru/sm17-01/" data-href-en="/cases/sm17-01/" data-case="sm17-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.23">Как в 4 раза сократить пустые полки в магазинах сети</span></a>
+          <a class="mc" href="/cases/ru/md19-02/" data-href-ru="/cases/ru/md19-02/" data-href-en="/cases/md19-02/" data-case="md19-02"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.24">Как рассматривать лизинговую заявку за 1 день вместо 5</span></a>
+          <a class="mc" href="/cases/ru/lg10-03/" data-href-ru="/cases/ru/lg10-03/" data-href-en="/cases/lg10-03/" data-case="lg10-03"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.25">Как повысить точность прогноза спроса с 55% до 83%</span></a>
         </div></div>
 <!-- cases:mq:end -->
         </div>
@@ -1757,7 +1720,6 @@
     </div>
     <p class="cx-n" id="cx-n" aria-live="polite"></p>
     <div class="cx-list" id="cx-list"></div>
-    <article class="cx-case" id="cx-case" hidden></article>
   </div>
 </div>
 
@@ -1875,7 +1837,7 @@
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
           ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'],
                  map: ['Сначала бесплатная ИИ-диагностика?', 'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью'] },
-          cs: { none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', more: 'Показать ещё', back: 'Все кейсы',
+          cs: { none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', back: 'Все кейсы',
                 how: 'Как это делают ИИ-агенты', hum: 'Что остаётся человеку', was: 'Как было', sys: 'Системы',
                 note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.',
                 cta: 'Начать с бесплатной диагностики', talk: 'Обсудить такой процесс',
@@ -1888,7 +1850,7 @@
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
           ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'],
                  map: ['Start with the free AI assessment?', 'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview'] },
-          cs: { none: 'No such case yet — message Andre and we’ll work through your task.', more: 'Show more', back: 'All cases',
+          cs: { none: 'No such case yet — message Andre and we’ll work through your task.', back: 'All cases',
                 how: 'How AI agents do it', hum: 'What stays with people', was: 'How it was', sys: 'Systems',
                 note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.',
                 cta: 'Start with the free assessment', talk: 'Discuss this process',
@@ -1945,7 +1907,7 @@
   };
   /* английские заголовки лент кейсов — пишет tools/build_cases.py */
   /* cases:mq-en:start */
-  var MQ_EN = { 'mq.1': "How to get 40% more inquiries to a consultation", 'mq.2': "How to launch an AI automation pilot in 1 week instead of 2", 'mq.3': "How to confirm a table booking in 1 minute instead of 40", 'mq.4': "How to plan pharmacy restocking 2x faster", 'mq.5': "How to cut monthly subscriber churn by 20%", 'mq.6': "How to do 5 assemblies a day instead of 4 through routing", 'mq.7': "How to cut pizzeria food cost by 4 percentage points", 'mq.8': "How to cut ready-food write-offs by 40%", 'mq.9': "How to cut the cost of hiring an operator by 40%", 'mq.10': "How to publish seller listings 6 times faster", 'mq.11': "How to sell a package after diagnostics 35% more often", 'mq.12': "How to book a salon client in 8 minutes instead of 20", 'mq.13': "How to run out of fast-moving products 2.5x less often", 'mq.14': "How to wrap up an A/B test in 2 days instead of 5", 'mq.15': "How to win 40% more chargeback disputes", 'mq.16': "How to cut clients’ wasted ad budget 2x", 'mq.17': "How to raise visits per technician from 4 to 5 a day", 'mq.18': "How to get 40% more applicants to an interview", 'mq.19': "How to prepare a scheduled doctor visit 2x faster", 'mq.20': "How to answer passengers in 1 minute instead of 25", 'mq.21': "How to turn 30% more parent inquiries into students", 'mq.22': "How to calculate teacher pay in 3 hours instead of 12", 'mq.23': "How to cut empty shelves in chain stores 2x", 'mq.24': "How to spot a location's slump 3x faster", 'mq.25': "How to cut promotions that lose the chain money by 40%" };
+  var MQ_EN = { 'mq.1': "How to get 60% more inquiries to a consultation", 'mq.2': "How to launch an AI automation pilot in 3 days instead of 15", 'mq.3': "How to confirm a table booking in 1 minute instead of 40", 'mq.4': "How to plan pharmacy restocking 8 times faster", 'mq.5': "How to win 60% more chargeback disputes", 'mq.6': "How to cut clients’ wasted ad budget 4x", 'mq.7': "How to raise visits per technician from 4 to 6 a day", 'mq.8': "How to cut ready-food write-offs 3x", 'mq.9': "How to cut the cost of hiring an operator 3x", 'mq.10': "How to issue MRI and CT reports in 4 hours instead of a day", 'mq.11': "How to sell a package after diagnostics twice as often", 'mq.12': "How to book a salon client in 5 minutes instead of 4 hours", 'mq.13': "How to run out of fast-moving products 4x less often", 'mq.14': "How to wrap up an A/B test in 1 day instead of 5", 'mq.15': "How to cut promotions that lose the chain money 4x", 'mq.16': "How to cut late arrivals to clients 5x", 'mq.17': "How to calculate teacher pay in 4 hours instead of 28", 'mq.18': "How to get 80% more applicants to an interview", 'mq.19': "How to prepare a scheduled doctor visit 5 times faster", 'mq.20': "How to answer passengers in 1 minute instead of 25", 'mq.21': "How to turn 60% more parent inquiries into students", 'mq.22': "How to answer 95% of coffee shop reviews instead of 33%", 'mq.23': "How to cut empty shelves in chain stores 4x", 'mq.24': "How to review a lease application in 1 day instead of 5", 'mq.25': "How to raise demand forecast accuracy from 55% to 83%" };
   /* cases:mq-en:end */
   Object.keys(MQ_EN).forEach(function (k) { EN[k] = MQ_EN[k]; });
   var ARIA = {
@@ -4618,13 +4580,26 @@
      словам задачи с основами слов («клиенты» найдёт «клиентов»), по виду бизнеса («стоматология», «кофейня») и по системам; фильтров нет,
      в списке — значок и заголовок (владелец 07.12: «никаких фильтров, только поиск»). Кейс открывается здесь же: было → стало, как это делают ИИ-агенты, что остаётся человеку, как было.
      Компании — собирательные, цифры — оценка: так кейс и подписан */
-  var CX = { data: {}, q: '', shown: 24 }, cxEl = $('#cx'), cxIn = $('#cx-in');
+  var CX = { data: {}, q: '', shown: 0, list: null, io: null, lex: {}, sem: null, st: 0 }, cxEl = $('#cx'), cxIn = $('#cx-in');
+  /* поиск по смыслу и фразы людей к кейсам (FR-SITE295; владелец 11.12: «можно поиск на сайте семантический сделать? … и так и
+     так должно работать») — общий с страницами кейсов код /assets/cases/sem.js, грузится при первом открытии поиска */
+  function cxSem() {
+    return CX.sem || (CX.sem = new Promise(function (ok, no) {
+      if (window.caseSem) return ok(window.caseSem);
+      var s = document.createElement('script'); s.src = '/assets/cases/sem.js'; s.async = true;
+      s.onload = function () { if (window.caseSem) ok(window.caseSem); else no(new Error('sem')); };
+      s.onerror = function () { no(new Error('sem')); };
+      document.head.appendChild(s);
+    }).catch(function (e) { CX.sem = null; throw e; }));
+  }
   function cxLoad() {
     var L = state.lang;
     if (CX.data[L]) return Promise.resolve(CX.data[L]);
     if (!window.fetch) return Promise.reject(new Error('no fetch'));
-    return fetch('/assets/cases/' + L + '.json').then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .then(function (d) { cxIndex(d); CX.data[L] = d; return d; });
+    /* фразы — тем же заходом, что и кейсы; не пришли — ищем по словам кейсов, как раньше */
+    var ph = cxSem().then(function (S) { return S.phrases(L); }).catch(function () { return null; });
+    return Promise.all([fetch('/assets/cases/' + L + '.json').then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }), ph])
+      .then(function (r) { var d = r[0]; d.ph = r[1] || {}; cxIndex(d); CX.data[L] = d; return d; });
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9+#]+/g, ' ').trim(); }
   /* окончания существительных, прилагательных и глаголов: «отвечают», «отвечает» и «ответить» сходятся к одной основе */
@@ -4648,7 +4623,9 @@
       c._u = u; c._s = u.replace(/\d+$/, '');
       c._t = ws(c[2]); c._g = ws(sb[0] + ' ' + sb[1] + ' ' + f[1] + ' ' + f[2] + ' ' + c[9].join(' ') + ' ' + c[11]);
       c._p = ws(c[3] + ' ' + c[4] + ' ' + c[15]); c._w = ws(c[6] + ' ' + c[7]); c._r = ws(c[8] + ' ' + c[10] + ' ' + c[5]);
-      c._a = c._t + c._g + c._p + c._w + c._r;
+      /* как люди своими словами ищут этот кейс («пациенты не приходят», «администратор зашивается») — FR-SITE295 */
+      c._q = ws(d.ph && d.ph[c[0]] || '');
+      c._a = c._t + c._g + c._p + c._w + c._r + c._q;
     });
     d.byId = {}; d.cases.forEach(function (c) { d.byId[c[0]] = c; });
   }
@@ -4662,110 +4639,101 @@
     var s = 0, hit = 0, all = 0;
     qs.forEach(function (w) { var h = 0, p = ' ' + w, k = W ? W[w] : 1; all += k;
       if (c._t.indexOf(p) >= 0) h += 4; if (c._g.indexOf(p) >= 0) h += 4; if (c._p.indexOf(p) >= 0) h += 2; if (c._w.indexOf(p) >= 0) h += 1.5; if (c._r.indexOf(p) >= 0) h += 0.7;
+      if (c._q.indexOf(p) >= 0) h += 3;
       if (h) hit += k; s += h * k; });
     return hit ? s * (0.4 + hit / all) : 0;
   }
-  /* «было → стало» в кейсе: было — зачёркнуто, стало — оранжевым */
-  function cxKV(c, to) {
-    var k = document.createElement('div'); k.className = 'cx-vv';
-    k.innerHTML = '<s></s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em></em>';
-    k.firstChild.textContent = c[12]; k.lastChild.textContent = c[13]; to.appendChild(k); return k;
-  }
   /* карточка — картинка сценария и заголовок, ничего больше (владелец 07.12: «вот так хрень полная, это нейрослоп, надо просто иконку
      и тайтл и никаких фильтров и т. д., только поиск»; 10.12: «карточки с картинками… только тайтлы и картинка», FR-SITE290) */
-  /* карточка — ссылка на страницу кейса (FR-SITE287): её можно открыть в новой вкладке и переслать; обычное нажатие — кейс здесь же */
+  /* карточка — ссылка на страницу кейса со схемой (FR-SITE287, FR-SITE292): обложка с заголовком, метрики, схема «было → стало»
+     (владелец 11.12: «ГДЕ СХЕМА?? ГДЕ МЕТРИКИ ВСЕ И ЧТОБЫ У МЕНЯ ОБЛОЖКА БЫЛА И НА НЕЙ ТЕКСТ?? … Я ТАК ОЖИДАЮ»); прежний короткий
+     кейс прямо в окне поиска убран — он был без схемы */
   function cxPage(id) { return '/cases/' + (state.lang === 'ru' ? 'ru/' : '') + id + '/'; }
-  function cxPlain(e) { return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button); }
   function cxCard(c, d) {
     var b = document.createElement('a');
     b.href = cxPage(c[0]); b.className = 'cx-it'; b.setAttribute('data-id', c[0]);
     b.innerHTML = '<img src="/assets/cases/thumb/' + c[0] + '.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><b></b>'; b.lastChild.textContent = c[2];
-    b.addEventListener('click', function (e) { if (!cxPlain(e)) return; e.preventDefault(); cxShow(c[0]); });
     return b;
   }
   function cxRender() {
     var d = CX.data[state.lang]; if (!d || !cxEl) return;
-    var P = TXT[state.lang].cs, qs = words(CX.q), list = d.cases;
+    var qs = words(CX.q), list = d.cases;
+    CX.lex = {};
     if (qs.length) {
       var W = weights(d, qs), sc = list.map(function (c, i) { return [score(c, qs, W), i, c]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
       /* слабые совпадения (меньше трети лучшего) не показываем */
       var top = sc.length ? sc[0][0] : 0;
-      list = sc.filter(function (x) { return x[0] > 0 && x[0] >= top * 0.34; }).map(function (x) { return x[2]; });
+      list = sc.filter(function (x) { return x[0] > 0 && x[0] >= top * 0.34; }).map(function (x) { CX.lex[x[2][0]] = x[0]; return x[2]; });
     }
     $('#cx-n').textContent = '';
-    var box = $('#cx-list'); box.innerHTML = '';
+    cxPut(list);
+    if (qs.length) cxDeep(CX.q, d);
+  }
+  /* по смыслу: через четверть секунды тишины — вектор запроса у воркера и порядок выдачи заново (найденное по словам остаётся в
+     ней); воркер не ответил — так и остаётся найденное по словам */
+  function cxDeep(q, d) {
+    clearTimeout(CX.st);
+    if (q.length < 3) return;
+    var L = state.lang;
+    CX.st = setTimeout(function () {
+      cxSem().then(function (S) {
+        return S.scores(L, q).then(function (sem) {
+          if (CX.q !== q || state.lang !== L || !state.cxOpen) return;
+          var ids = d.cases.map(function (c) { return c[0]; });
+          cxPut(S.blend(ids, CX.lex, sem).map(function (id) { return d.byId[id]; }));
+        });
+      }).catch(function () {});
+    }, 250);
+  }
+  function cxPut(list) {
+    var P = TXT[state.lang].cs;
+    var box = $('#cx-list'); if (CX.io) CX.io.disconnect(); box.innerHTML = '';
     if (!list.length) {
       var em = document.createElement('div'); em.className = 'cx-empty'; em.innerHTML = '<p></p><button class="btn btn-s" type="button"></button>';
       em.firstChild.textContent = P.none; em.lastChild.textContent = P.write; em.lastChild.addEventListener('click', function () { var q = CX.q; cxClose(); openMsg(q); });
       box.appendChild(em); return;
     }
-    list.slice(0, CX.shown).forEach(function (c) { box.appendChild(cxCard(c, d)); });
-    if (list.length > CX.shown) { var m = document.createElement('button'); m.type = 'button'; m.className = 'cx-more'; m.textContent = P.more;
-      m.addEventListener('click', function () { CX.shown += 24; cxRender(); }); box.appendChild(m); }
+    CX.list = list; CX.shown = 0; cxMore();
   }
-  function cxList() { if (!cxEl) return; $('#cx-case').hidden = true; $('#cx-case').removeAttribute('data-id'); $('#cx-list').hidden = false; $('#cx-n').hidden = false; }
-  /* похожие сначала: весь этот вид бизнеса, дальше — та же функция у бизнеса того же размера, потом соседних; при равенстве — порядок индекса */
-  function cxSimilar(d, c) {
-    var S = d.segs.map(function (g) { return g[0]; }), si = S.indexOf(c._s);
-    return d.cases.map(function (x, i) { return [x._u === c._u ? 0 : x[1] === c[1] ? 1 + Math.abs(S.indexOf(x._s) - si) : 9, i, x]; })
-      .filter(function (t) { return t[2] !== c; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; })
-      .slice(0, 24).map(function (t) { return t[2]; });
-  }
-  function cxShow(id) {
-    var d = CX.data[state.lang], c = d && d.byId[id]; if (!c) return;
-    var P = TXT[state.lang].cs, el = $('#cx-case');
-    el.innerHTML = ''; el.setAttribute('data-id', id);
-    function add(tag, cls, text, to) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; (to || el).appendChild(n); return n; }
-    var back = add('button', 'cx-back'); back.type = 'button'; back.innerHTML = '<i class="fa-solid fa-arrow-left"></i>'; add('span', '', P.back, back); back.addEventListener('click', cxList);
-    /* картинка сценария — та же, что на титуле страницы кейса и в превью ссылки (FR-SITE289); нет файла — блок убирается */
-    var im = add('div', 'cx-img'), ii = add('img', '', null, im); ii.alt = ''; ii.width = 1600; ii.height = 900; ii.decoding = 'async';
-    ii.onerror = function () { im.remove(); }; ii.src = '/assets/cases/img/' + id + '.jpg';
-    /* сначала — что получается (заголовок и метрика), потом как это делают агенты и что у человека, потом — как было (владелец 01.12) */
-    add('h3', 'cx-res', c[2]); add('p', 'cx-co', c[4] + ' · ' + c[5]);
-    var kp = add('div', 'cx-kpi'); add('span', 'cx-kl', c[11], kp); cxKV(c, kp);
-    add('p', 'cx-h', P.how); add('p', 'cx-out', c[7]);
-    var ag = add('ul', 'cx-ag'); c[9].forEach(function (a) { var li = add('li', '', null, ag); li.innerHTML = '<i class="fa-solid fa-robot" aria-hidden="true"></i>'; add('span', '', a, li); });
-    add('p', 'cx-sys', P.sys + ': ' + c[10]);
-    add('p', 'cx-h', P.hum); add('p', 'cx-prob', c[8]);
-    add('p', 'cx-h', P.was); add('p', 'cx-qq', c[3]); add('p', 'cx-prob', c[6]);
-    add('p', 'cx-note', P.note);
-    /* в конце, перед кнопками, — лента похожих кейсов вбок (владелец 08.12: «листать другие кейсы, в том числе похожие сначала,
-       в конце до оффера, горизонтально»); тот же порядок — на страницах кейсов (tools/build_case_pages.py, similar) */
-    var rh = add('div', 'cx-rh'), rg; add('p', 'cx-h', P.rel, rh);
-    var arr = add('span', 'cx-arr', null, rh);
-    [[-1, 'left', P.prev], [1, 'right', P.next]].forEach(function (a) { var bt = add('button', '', null, arr); bt.type = 'button'; bt.setAttribute('aria-label', a[2]);
-      bt.innerHTML = '<i class="fa-solid fa-arrow-' + a[1] + '" aria-hidden="true"></i>';
-      bt.addEventListener('click', function () { rg.scrollBy({ left: a[0] * rg.clientWidth * 0.8, behavior: 'smooth' }); }); });
-    rg = add('div', 'cx-rel'); cxSimilar(d, c).forEach(function (x) { rg.appendChild(cxCard(x, d)); });
-    var act = add('div', 'cx-act'), a1 = add('a', 'btn btn-s', null, act), a2 = add('button', 'link', null, act);
-    a1.href = diagUrl(); add('span', '', P.cta, a1); a1.insertAdjacentHTML('beforeend', '<i class="fa-solid fa-arrow-right"></i>');
-    a2.type = 'button'; add('span', '', P.talk, a2); a2.insertAdjacentHTML('beforeend', '<i class="fa-regular fa-paper-plane"></i>');
-    a2.addEventListener('click', function () { cxClose(); openMsg(P.ask(c[2])); });
-    $('#cx-list').hidden = true; $('#cx-n').hidden = true; el.hidden = false; cxEl.scrollTop = 0;
+  /* листаешь — карточки догружаются сами, по 24, без кнопки «Показать ещё» (владелец 11.12: «не надо "показать еще" при листании —
+     просто пагинация листай»): в конце списка — метка; за 600 px до экрана — следующая порция. Окно кейсов прокручивается само (.cx),
+     поэтому метку ловим в нём. Нет IntersectionObserver — весь список сразу */
+  function cxMore() {
+    var d = CX.data[state.lang], box = $('#cx-list'), list = CX.list, tail = box && box.querySelector('.cx-tail');
+    if (!d || !list || !box) return;
+    var n = Math.min(list.length, CX.shown + 24);
+    for (var i = CX.shown; i < n; i++) box.insertBefore(cxCard(list[i], d), tail);
+    CX.shown = n;
+    if (n >= list.length) { if (tail) { if (CX.io) CX.io.unobserve(tail); tail.remove(); } return; }
+    if (!('IntersectionObserver' in window)) return cxMore();
+    if (!CX.io) CX.io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) cxMore(); },
+      { root: cxEl, rootMargin: '0px 0px 600px 0px' });
+    if (!tail) { tail = document.createElement('div'); tail.className = 'cx-tail'; tail.setAttribute('aria-hidden', 'true'); box.appendChild(tail); }
+    /* заново следим — иначе метка, оставшаяся в зоне после порции, второго сигнала не даст */
+    CX.io.unobserve(tail); CX.io.observe(tail);
   }
   function cxQuery(q) {
-    q = (q || '').trim(); CX.shown = 24;
-    CX.q = q; cxList(); cxRender();
+    q = (q || '').trim();
+    CX.q = q; cxRender();
   }
   function cxOpen(q) {
     if (!cxEl) return;
     closeMenu(); askClose();
-    cxEl.hidden = false; state.cxOpen = true; cxList();
+    cxEl.hidden = false; state.cxOpen = true;
     if (q != null) cxIn.value = q;
     try { cxIn.focus({ preventScroll: true }); } catch (e) {}
     $('#cx-n').textContent = TXT[state.lang].cs.loading;
     return cxLoad().then(function (d) { cxQuery(cxIn.value); return d; }, function () { $('#cx-n').textContent = TXT[state.lang].cs.fail; });
   }
   function cxClose() { if (!cxEl || cxEl.hidden) return; cxEl.hidden = true; state.cxOpen = false; lock = Date.now() + 500; }
-  /* смена языка: тот же список, открытый кейс — на новом языке */
-  function cxLang() { if (!state.cxOpen) return; var open = !$('#cx-case').hidden && $('#cx-case').getAttribute('data-id');
-    cxLoad().then(function () { cxRender(); if (open) cxShow(open); }); }
+  /* смена языка: тот же список на новом языке */
+  function cxLang() { if (state.cxOpen) cxLoad().then(function () { cxRender(); }); }
   if (cxEl) {
     var cxT = 0;
     cxIn.addEventListener('input', function () { clearTimeout(cxT); var v = cxIn.value; cxT = setTimeout(function () { cxQuery(v); }, 90); });
     $('#cx-q').addEventListener('submit', function (e) { e.preventDefault(); cxQuery(cxIn.value); });
     $('#cx-x').addEventListener('click', cxClose);
-    document.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || !state.cxOpen) return; if (!$('#cx-case').hidden) cxList(); else cxClose(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.cxOpen) cxClose(); });
   }
   /* лупа в шапке — поиск кейсов с любого экрана (FR-SITE291) */
   if ($('#hdr-q')) $('#hdr-q').addEventListener('click', function () { cxOpen(''); });
@@ -4773,9 +4741,6 @@
     $('#cs-q').addEventListener('submit', function (e) { e.preventDefault(); cxOpen($('#cs-in').value); });
     $('#cs-in').addEventListener('focus', function () { var v = this.value; this.blur(); cxOpen(v); });
   }
-  /* карточки на слайде открывают свой кейс */
-  document.addEventListener('click', function (e) { var m = e.target.closest && e.target.closest('.mc[data-case]'); if (!m || !cxPlain(e)) return; e.preventDefault();
-    var id = m.getAttribute('data-case'), p = cxOpen(''); if (id && p) p.then(function () { cxShow(id); }); });
   /* со страницы кейса (FR-SITE287): «Обсудить такой процесс» — /?ask=<кейс>, письмо Андрею с готовым текстом; «Написать» из поиска по
      оглавлению — /?ask=1, пустое письмо. Адрес читается до первого показа: тот переписывает его на ?lang=… */
   var ASK = (/[?&]ask=([a-z]{1,2}\d\d-\d\d|1)(?=&|#|$)/.exec(window.AIT_Q || location.search) || [])[1];
