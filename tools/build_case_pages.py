@@ -64,7 +64,7 @@ UI = {
         # страница-скроллителлинг (FR-SITE288)
         'kicker': 'Кейс', 'read': 'Читать кейс', 'go': 'Начать ИИ‑трансформацию', 'diag': 'ИИ‑диагностика', 'up': 'Наверх', 'lang': 'Язык',
         'scheme': 'Схема процесса', 'frame': 'Схема процесса «было → стало»', 'was2': 'Как было', 'now': 'Как стало',
-        'people': 'Что остаётся людям', 'total': 'Итог', 'agents': 'ИИ-агенты',
+        'people': 'Что остаётся людям', 'total': 'Итог', 'agents': 'ИИ-агенты', 'nu': 'Нюанс',
         'overview': 'Итого в месяц — {h} работы людей и {m} стоимости труда. {k} — {v}.',
         'totals': '{k}: {a} → {b}. Людям нужно {h1} в месяц вместо {h0}, стоимость труда — {m1} вместо {m0}. ИИ-агенты делают {n} шагов.',
         'offer': 'Постройте AI-First компанию. Начните с ИИ-диагностики и ИИ-стратегии вашего бизнеса.',
@@ -85,7 +85,7 @@ UI = {
         'rel': 'Similar cases', 'prev': 'Back', 'next': 'Next',
         'kicker': 'Case', 'read': 'Read the case', 'go': 'Start AI transformation', 'diag': 'AI Assessment', 'up': 'Top', 'lang': 'Language',
         'scheme': 'Process diagram', 'frame': 'Process diagram: before → after', 'was2': 'How it was', 'now': 'How it works now',
-        'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents',
+        'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents', 'nu': 'The catch',
         'overview': 'In total — {h} of people’s work and {m} of labour a month. {k}: {v}.',
         'totals': '{k}: {a} → {b}. People need {h1} a month instead of {h0}, labour costs {m1} instead of {m0}. AI agents do {n} steps.',
         'offer': 'Build an AI-First company. Start with an AI assessment and AI strategy for your business.',
@@ -675,10 +675,35 @@ def anchor_time(a, T, freeze):
     return None if at is None else min(at, freeze)
 
 
+NU_DIR = os.path.join(ROOT, 'tools', 'cases', 'nuance')
+_NU = []
+
+
+def nuances():
+    """Нюансы кейсов (FR-SITE297): tools/cases/nuance/<подсегмент>.json — {id: {tobe: шаг «Стало», n: его имя, ru, en}}."""
+    if not _NU:
+        got = {}
+        for name in sorted(os.listdir(NU_DIR)) if os.path.isdir(NU_DIR) else []:
+            if name.endswith('.json'):
+                got.update(json.load(open(os.path.join(NU_DIR, name), encoding='utf-8')))
+        _NU.append(got)
+    return _NU[0]
+
+
+def nu_html(lang, s, nu):
+    """«Нюанс» у шага «Стало»: чего агент тут не видит или почему шаг остаётся человеку. Владелец 11.12: «чтобы было что сказать
+    интересного о нюансах, но не много» — одна-две фразы; реальные истории компаний («Так уже было») — «не надо»."""
+    li = 0 if lang == 'ru' else 1
+    return ('<aside class="nu"><p class="nu-k">%s<span> · %s</span></p><p>%s</p></aside>'
+            % (UI[lang]['nu'], e(s['n'][li]), e(nu[lang])))
+
+
 def sc_blocks(lang, c, x):
     """Статья кейса блоками @якорь → [(якорь, [(вид, html)])]: вступление (кто, вопрос, как было), шаги «Было», общий план, «Как стало»
-    (что делают агенты, их имена, системы), шаги «Стало», что остаётся людям, итог. Тексты шагов — из данных схемы, остальное — сценарий."""
+    (что делают агенты, их имена, системы), шаги «Стало» (у одного — нюанс, FR-SITE297), что остаётся людям, итог. Тексты шагов — из
+    данных схемы, остальное — сценарий."""
     ui, li, f, m = UI[lang], 0 if lang == 'ru' else 1, x['flow'], x['mets']
+    nu = nuances().get(c[0])
     P = lambda t: ('p', e(t))  # noqa: E731
     out = [('start', [('co', '%s · %s' % (e(c[4]), e(c[5]))), ('q', e(c[3])), P(c[6])])]
     for i, s in enumerate(f['ops']):
@@ -687,7 +712,7 @@ def sc_blocks(lang, c, x):
     out.append(('switch', [('h', ui['now']), P(c[7]),
                            ('ag', ''.join('<li>%s</li>' % e(a) for a in c[9])), ('sys', '%s: %s' % (ui['sys'], e(c[10])))]))
     for j, s in enumerate(f['tobe']):
-        out.append(('tobe:%d' % j, [P(s['t'][li])]))
+        out.append(('tobe:%d' % j, [P(s['t'][li])] + ([('nu', nu_html(lang, s, nu))] if nu and nu['tobe'] == j else [])))
     out.append(('human', [('h', ui['people']), P(c[8])]))
     out.append(('totals', [('h', ui['total']),
                            P(ui['totals'].format(k=c[11], a=c[12], b=c[13], h0=m[1]['old'], h1=m[1]['now'], m0=m[2]['old'], m1=m[2]['now'], n=m[3]['now'])),
@@ -697,7 +722,7 @@ def sc_blocks(lang, c, x):
 
 def sc_html(items):
     tag = {'h': '<h2>%s</h2>', 'q': '<p class="q">%s</p>', 'p': '<p>%s</p>', 'co': '<p class="co">%s</p>', 'ag': '<ul class="ag">%s</ul>',
-           'sys': '<p class="sys">%s</p>', 'note': '<p class="note">%s</p>'}
+           'sys': '<p class="sys">%s</p>', 'note': '<p class="note">%s</p>', 'nu': '%s'}
     return ''.join(tag[k] % v for k, v in items)
 
 
