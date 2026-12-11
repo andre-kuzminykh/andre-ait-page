@@ -163,6 +163,8 @@ def lex(q, wq):
             if h:
                 hit += k
             s += h * k
+        if wq and len(qw) > 1 and ' ' + ' '.join(qw) in o['q']:
+            s += 4 * al                              # запрос целиком — фраза людей кейса (как на главной)
         out[i] = s * (0.4 + hit / al) if hit else 0
     if out.max() > 0:
         out[out < out.max() * 0.34] = 0
@@ -182,6 +184,16 @@ for wq in (0, 1, 3):
         lens.append(len(order))
     report('слова, вес фраз %d' % wq, ranks, lens)
     LX[wq] = L
+# запрос, слово в слово совпавший с фразой людей из поиска (чётная фраза): свой кейс должен быть первым
+random.seed(11)
+qi = [(random.choice((phr.get(c[0]) or [''])[0::2]), i) for i, c in enumerate(cases) if phr.get(c[0])]
+for wq in (0, 1, 3):
+    ranks = []
+    for q, i in qi:
+        l = lex(q, wq)
+        idx = np.where(l > 0)[0]
+        ranks.append(rank_of(idx[np.argsort(-l[idx], kind='stable')], i))
+    report('слова, фраза из поиска, вес %d' % wq, ranks)
 for delta in (0.08, 0.12, 0.16):
     for floor in (0.40, 0.45, 0.48, 0.50, 0.52):
         ranks, lens = [], []
