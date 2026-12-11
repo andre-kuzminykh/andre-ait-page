@@ -303,45 +303,24 @@ def test_case_conclusion_is_agent_then_human():
 
 # ── нюанс у шага «Стало» (FR-SITE297) ──────────────────────────────────────
 
-NU_RU, NU_EN = 220, 240   # знаков: одна-две фразы (владелец 11.12: «что сказать интересного о нюансах, но не много»)
-NU_BANAL = re.compile(r"может ошибаться|человек проверяет|can make mistakes|a human checks", re.I)
-
-
 def _nuances():
     import build_case_pages as P
     return P.nuances()
 
 
-def _stems(t):
-    return {w[:5] for w in re.findall(r"[а-яё]{5,}", t.lower())}
-
-
 def test_case_nuances_data():
-    """FR-SITE297: нюанс — у шага «Стало», который есть в схеме кейса (имя шага сверяется: шаг сдвинули — тест падает); одна-две фразы,
-    по-английски без кириллицы; цифры — только из самого кейса; без общих слов; о своём кейсе (есть слово из его текстов); у пилота —
-    у всех десяти."""
+    """FR-SITE297: нюанс есть у каждого из 1000 кейсов — у шага «Стало», который есть в схеме (имя шага сверяется: шаг сдвинули —
+    тест падает); одна-две фразы, по-русски до 220 знаков, по-английски до 240 и без кириллицы; цифры — только из самого кейса; без
+    общих слов и канцелярита; о своём кейсе (есть слово из его текстов); тексты не повторяются. Проверки — tools/cases/kit/nukit.py."""
     import build_case_flows as BF
-    flows, idx, nu = BF.load_flows(), _index(), _nuances()
+    sys.path.insert(0, os.path.join(_ROOT, "tools", "cases", "kit"))
+    import nukit
+    flows, nu = BF.load_flows(), _nuances()
     assert set(PILOT) <= set(nu), sorted(set(PILOT) - set(nu))
-    seen = {}
-    for cid, x in sorted(nu.items()):
-        assert set(x) == {"tobe", "n", "ru", "en"}, (cid, sorted(x))
-        f = flows[cid]
-        assert isinstance(x["tobe"], int) and 0 <= x["tobe"] < len(f["tobe"]), cid
-        assert f["tobe"][x["tobe"]]["n"][0] == x["n"], (cid, "шаг сдвинулся в схеме", x["n"])
-        ru, en = x["ru"], x["en"]
-        assert 0 < len(ru) <= NU_RU and 0 < len(en) <= NU_EN, (cid, len(ru), len(en))
-        import build_case_pages as P
-        assert len(P.sentences(ru)) <= 2 and len(P.sentences(en)) <= 2, (cid, "больше двух фраз")
-        assert CYR.search(ru) and not CYR.search(en), (cid, CYR.findall(en)[:5])
-        assert not NU_BANAL.search(ru) and not NU_BANAL.search(en), (cid, "общие слова")
-        own = json.dumps([f, idx["ru"][cid], idx["en"][cid]], ensure_ascii=False)
-        for lang, t in (("ru", ru), ("en", en)):
-            for num in re.findall(r"\d+(?:[.,]\d+)?", t):
-                assert num in own, (cid, lang, "цифры нет в кейсе", num)
-        assert _stems(ru) & _stems(own), (cid, "ни одного слова кейса — нюанс подходит куда угодно")
-        assert ru not in seen, (cid, "тот же текст, что у", seen.get(ru))
-        seen[ru] = cid
+    miss = sorted(set(flows) - set(nu))
+    assert not miss, ("нет нюанса", len(miss), miss[:10])
+    bad = nukit.problems()
+    assert not bad, (len(bad), bad[:10])
 
 
 def test_case_nuance_on_page():
@@ -358,9 +337,9 @@ def test_case_nuance_on_page():
             want = ('<p>%s</p><aside class="nu" aria-label="%s"><p>%s</p></aside>'
                     % (P.e(s["t"][li]), P.UI[lang]["nu"], P.e(x[lang])))
             assert p.count('class="nu"') == 1 and want in art, (lang, cid)
-    bare = next(cid for cid in sorted(flows) if cid not in nu)
-    for lang in ("ru", "en"):
-        assert 'class="nu"' not in _page(lang, bare), (lang, bare)
+    for bare in [cid for cid in sorted(flows) if cid not in nu][:1]:   # пока не у всех: страница без нюанса — без врезки
+        for lang in ("ru", "en"):
+            assert 'class="nu"' not in _page(lang, bare), (lang, bare)
 
 
 def test_case_without_flow_keeps_old_page():
