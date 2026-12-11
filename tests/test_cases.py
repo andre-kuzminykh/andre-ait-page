@@ -301,6 +301,68 @@ def test_case_conclusion_is_agent_then_human():
         assert any("end[%d]" % li in b for b in BF.problems_of("m09-03", g, idx)), end
 
 
+# ── нюанс у шага «Стало» (FR-SITE297) ──────────────────────────────────────
+
+NU_RU, NU_EN = 220, 240   # знаков: одна-две фразы (владелец 11.12: «что сказать интересного о нюансах, но не много»)
+NU_BANAL = re.compile(r"может ошибаться|человек проверяет|can make mistakes|a human checks", re.I)
+
+
+def _nuances():
+    import build_case_pages as P
+    return P.nuances()
+
+
+def _stems(t):
+    return {w[:5] for w in re.findall(r"[а-яё]{5,}", t.lower())}
+
+
+def test_case_nuances_data():
+    """FR-SITE297: нюанс — у шага «Стало», который есть в схеме кейса (имя шага сверяется: шаг сдвинули — тест падает); одна-две фразы,
+    по-английски без кириллицы; цифры — только из самого кейса; без общих слов; о своём кейсе (есть слово из его текстов); у пилота —
+    у всех десяти."""
+    import build_case_flows as BF
+    flows, idx, nu = BF.load_flows(), _index(), _nuances()
+    assert set(PILOT) <= set(nu), sorted(set(PILOT) - set(nu))
+    seen = {}
+    for cid, x in sorted(nu.items()):
+        assert set(x) == {"tobe", "n", "ru", "en"}, (cid, sorted(x))
+        f = flows[cid]
+        assert isinstance(x["tobe"], int) and 0 <= x["tobe"] < len(f["tobe"]), cid
+        assert f["tobe"][x["tobe"]]["n"][0] == x["n"], (cid, "шаг сдвинулся в схеме", x["n"])
+        ru, en = x["ru"], x["en"]
+        assert 0 < len(ru) <= NU_RU and 0 < len(en) <= NU_EN, (cid, len(ru), len(en))
+        import build_case_pages as P
+        assert len(P.sentences(ru)) <= 2 and len(P.sentences(en)) <= 2, (cid, "больше двух фраз")
+        assert CYR.search(ru) and not CYR.search(en), (cid, CYR.findall(en)[:5])
+        assert not NU_BANAL.search(ru) and not NU_BANAL.search(en), (cid, "общие слова")
+        own = json.dumps([f, idx["ru"][cid], idx["en"][cid]], ensure_ascii=False)
+        for lang, t in (("ru", ru), ("en", en)):
+            for num in re.findall(r"\d+(?:[.,]\d+)?", t):
+                assert num in own, (cid, lang, "цифры нет в кейсе", num)
+        assert _stems(ru) & _stems(own), (cid, "ни одного слова кейса — нюанс подходит куда угодно")
+        assert ru not in seen, (cid, "тот же текст, что у", seen.get(ru))
+        seen[ru] = cid
+
+
+def test_case_nuance_on_page():
+    """FR-SITE297: врезка нюанса — в статье сразу за абзацем своего шага «Стало», одна на страницу, на обоих языках, без подписи
+    «Нюанс · шаг» (слово «Нюанс» — только aria-label); у кейса без нюанса её нет."""
+    import build_case_flows as BF
+    import build_case_pages as P
+    flows, nu = BF.load_flows(), _nuances()
+    for cid, x in sorted(nu.items()):
+        s = flows[cid]["tobe"][x["tobe"]]
+        for lang in ("ru", "en"):
+            li, p = (0 if lang == "ru" else 1), _page(lang, cid)
+            art = p[p.index('<article class="txt" id="story">'):p.index("</article>")]
+            want = ('<p>%s</p><aside class="nu" aria-label="%s"><p>%s</p></aside>'
+                    % (P.e(s["t"][li]), P.UI[lang]["nu"], P.e(x[lang])))
+            assert p.count('class="nu"') == 1 and want in art, (lang, cid)
+    bare = next(cid for cid in sorted(flows) if cid not in nu)
+    for lang in ("ru", "en"):
+        assert 'class="nu"' not in _page(lang, bare), (lang, bare)
+
+
 def test_case_without_flow_keeps_old_page():
     """FR-SITE288: пока у кейса нет пошаговых данных (или они устарели) — прежняя страница FR-SITE287. С FR-SITE292 схема есть у всех
     1000 кейсов, поэтому запасную страницу собираем сами — сборка должна уметь её и дальше (новый сценарий в каталоге без схемы)."""
@@ -1049,6 +1111,27 @@ def test_render_scrolly_phone():
             pg.wait_for_selector(".pl.in", timeout=4000)
             fam = pg.evaluate("() => getComputedStyle(document.querySelector('.pl .panel .nm')).fontFamily")
             assert "JetBrains Mono" in fam, (lang, cid, fam)
+            _clean(pg, (lang, cid, size))
+        finally:
+            ctx.close()
+
+
+def test_render_nuance():
+    """FR-SITE297: врезка нюанса видна, когда до неё долистали, не шире статьи и экрана — ноутбук, телефон, узкий телефон."""
+    for lang, cid, size in (("ru", "m09-01", (1440, 900)), ("en", "m09-05", (390, 844)), ("ru", "m09-03", (320, 568))):
+        ctx, pg = _open(lang, cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            y = pg.evaluate("() => document.querySelector('.nu').getBoundingClientRect().top + scrollY")
+            pg.evaluate("([y, h]) => scrollTo(0, y - h * 0.55)", [y, size[1]])
+            pg.wait_for_selector(".step.on .nu", timeout=4000)
+            pg.wait_for_timeout(900)
+            r = pg.evaluate("""() => { const n = document.querySelector('.nu'), b = n.getBoundingClientRect(),
+                p = n.closest('.step').querySelector('p').getBoundingClientRect();
+                return {op: +getComputedStyle(n).opacity, l: b.left, r: b.right, pl: p.left, w: innerWidth,
+                        line: getComputedStyle(n).borderLeftWidth, kids: n.children.length}; }""")
+            assert r["op"] == 1 and r["line"] == "2px" and r["kids"] == 1, (lang, cid, size, r)
+            assert r["l"] >= r["pl"] - 0.5 and r["r"] <= r["w"], (lang, cid, size, r)
             _clean(pg, (lang, cid, size))
         finally:
             ctx.close()

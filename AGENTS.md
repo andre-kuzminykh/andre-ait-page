@@ -34,7 +34,8 @@
   страницы; стили окна страниц кейсов — `SO_CSS` в `build_case_pages.py`, его же содержит `tools/cases/scrolly/page.css`, FR-SITE296; язык — списком.
   Цифры кейсов (метрика, заголовок, хук, тексты с цифрами) правятся поверх сценариев — `tools/cases/num/<подсегмент>.json`
   (`{id: {поле: русский текст}}`, английский — в `tools/cases/en/`, часы и ставки — в `tools/cases/flow/`), FR-SITE294; правила и
-  помощник — `tools/cases/kit/` (`BRIEF-num.md`, `numkit.py`). Поиск по смыслу, FR-SITE295: фразы, которыми люди ищут каждый кейс, —
+  помощник — `tools/cases/kit/` (`BRIEF-num.md`, `numkit.py`). Нюанс у одного шага «Стало» — врезка в статье, одна-две фразы
+  о том, чего агент не видит: `tools/cases/nuance/<подсегмент>.json` (`{id: {tobe, n, ru, en}}`), FR-SITE297. Поиск по смыслу, FR-SITE295: фразы, которыми люди ищут каждый кейс, —
   `tools/cases/q/<подсегмент>.json` (`BRIEF-q.md`, `qkit.py`); `assets/cases/{q,sem}-<язык>.json`, `vec-<язык>.i8` и `sem.js` (источник —
   `tools/case-search/sem.js`) собирает `python3 tools/build_case_search.py --embed` (нужны sentence-transformers и модель BAAI/bge-m3),
   руками не правятся; вектор запроса считает воркер `tools/case-search/` (Cloudflare Workers AI, бесплатный лимит; развёртывание —
