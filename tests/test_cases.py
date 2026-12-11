@@ -427,6 +427,7 @@ def test_search_is_icon_and_overlay():
     home = _read("index.html")
     assert ".cx-q { display: flex; align-items: center; gap: 0.6rem; height: 44px;" in home, "строка поиска главной — 44 px"
     assert ".cx-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }" in home, "главная — по две в ряд"
+    assert ".cx-empty { grid-column: 1 / -1;" in home, "главная: «нет кейса» — во всю ширину сетки"
 
 
 def test_web_diagram_formats_kpi():
@@ -866,6 +867,12 @@ def test_render_search_overlay():
             assert abs(h - 44 * sk) <= 2, (where, "строка поиска главной — 44 px", h, sk)
             if size[0] >= 1024:
                 assert abs(b[0][1] - b[1][1]) < 1 and b[2][1] > b[0][1], (where, "главная — по две в ряд", b)
+            pg.fill("#cx-in", "ъъъ щщщ")
+            pg.wait_for_selector(".cx-empty", timeout=8000)
+            c = pg.evaluate("""() => { const n = document.querySelector('.cx-empty'), a = n.querySelector('button'), r = n.getBoundingClientRect(),
+                ar = a.getBoundingClientRect(), w = document.getElementById('cx-list').getBoundingClientRect(), m = w.left + w.width / 2;
+                return { mid: r.left + r.width / 2 - m, amid: ar.left + ar.width / 2 - m, below: ar.top >= r.top + 10 }; }""")
+            assert abs(c["mid"]) <= 8 and abs(c["amid"]) <= 8 and c["below"], (where, "главная: «нет кейса» — по центру", c)
             assert not pg.errors, (where, pg.errors[:3])
         finally:
             ctx.close()

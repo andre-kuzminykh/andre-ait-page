@@ -973,7 +973,11 @@
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0.85; transition: transform 0.2s, opacity 0.2s; }
   .cx-it:hover::before { transform: translateX(3px); opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .cx-it, .cx-it > img { transition: none; } }
-  .cx-empty { padding: 2rem 0; text-align: center; color: var(--tx3); font-size: 14px; }
+  /* «нет такого кейса» — во всю ширину сетки и по центру, кнопка — под текстом (FR-SITE296; владелец 11.12: «Такого кейса пока нет…
+     Написать Андрею — по середине надо»): в сетке карточек он вставал в левую колонку */
+  .cx-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 1rem; max-width: 30rem; margin: 0 auto; padding: 2rem 0;
+    text-align: center; color: var(--tx3); font-size: 14px; line-height: 1.6; }
+  .cx-empty p { margin: 0; }
   .cx-tail { grid-column: 1 / -1; height: 1px; } /* метка конца списка: подошла к экрану — догружаются следующие карточки */
 
   /* ===== цены 30.11: число сотрудников ползунком или цифрами ===== */
