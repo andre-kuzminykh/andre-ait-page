@@ -385,6 +385,10 @@ def test_message_envelope_like_the_main_page():
     assert "if (hp.value) { f.hidden = true; done.hidden = false; return; }" in mail, "бот в ловушке ничего не отправляет"
     assert "function L() { return document.documentElement.lang === 'en' ? 'en' : 'ru'; }" in mail
     assert "ru: { l: 'Написать', t: 'Написать Андрею'" in mail and "en: { l: 'Message', t: 'Message Andre'" in mail
+    # ред. 10.12 (владелец: «ну давай кнопку делай»): на телефоне конверт 44 px — палец попадает (NFR-SITE107), как и на главной;
+    # центр письма на главной — в 14 + 22 px от угла (--mwc), чтобы конверт по-прежнему сидел на ободке кружка
+    assert "@media (max-width:600px){.amw{right:14px;bottom:14px;--amwb:44px}" in mail
+    assert "@container stage (max-width:600px) { #cv { --mwc: 36px; } .mw {" in main and "env(safe-area-inset-bottom, 0px))); --mwb: 44px; }" in main
 
 
 # ── FR-SITE139: языки ───────────────────────────────────────────────────────

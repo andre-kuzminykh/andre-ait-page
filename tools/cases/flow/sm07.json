@@ -1,0 +1,2924 @@
+{
+  "sm07-01": {
+    "ru": "157ee1c358",
+    "unit": "hour",
+    "title": [
+      "Как подтверждать бронь стола / за 1 минуту вместо 40",
+      "How to confirm a table booking / in 1 minute instead of 40"
+    ],
+    "kc": [
+      "время ответа",
+      "response time"
+    ],
+    "stages": [
+      [
+        "Запрос",
+        "Request"
+      ],
+      [
+        "Бронь",
+        "Booking"
+      ],
+      [
+        "День визита",
+        "Day of the visit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать сообщения",
+          "Sort through messages"
+        ],
+        "w": [
+          "Хостес",
+          "Host"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.67,
+          50
+        ],
+        "t": [
+          "Брони из WhatsApp, Telegram и с сайта хостес разбирала между встречей гостей и звонками — около 60 запросов в день, в пятницу до 150.",
+          "The host went through bookings from WhatsApp, Telegram and the website between greeting guests and taking calls — about 60 requests a day, up to 150 on Fridays."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Уточнить дату и гостей",
+          "Ask date and party size"
+        ],
+        "w": [
+          "Хостес",
+          "Host"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.3,
+          30
+        ],
+        "t": [
+          "Дату, время и число гостей уточняли в переписке. В пятницу вечером гость ждал ответа по 40 минут и бронировал у соседей.",
+          "The date, time and party size were clarified in a chat. On a Friday evening a guest waited 40 minutes for a reply and booked next door."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти стол по тетради",
+          "Find a table on paper"
+        ],
+        "w": [
+          "Хостес",
+          "Host"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Свободный стол искали по схеме зала в тетради, и бывало, что один стол бронировали дважды.",
+          "A free table was looked up on the floor plan in a notebook, and sometimes the same table was booked twice."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подтвердить бронь",
+          "Confirm the booking"
+        ],
+        "w": [
+          "Хостес",
+          "Host"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.1,
+          15
+        ],
+        "t": [
+          "Бронь подтверждали сообщением, а пожелания — день рождения, детский стул, аллергия — терялись в переписке.",
+          "The booking was confirmed by message, while requests — a birthday, a high chair, an allergy — got lost in the chat."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Звонить опаздывающим",
+          "Call late guests"
+        ],
+        "w": [
+          "Хостес",
+          "Host"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.25,
+          10
+        ],
+        "t": [
+          "В день визита напоминаний не было: опаздывающим звонили уже в разгар вечера, а стол держали пустым.",
+          "There were no reminders on the day: late guests were called in the middle of a busy evening, while the table stood empty."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Рассадить гостей",
+          "Seat the guests"
+        ],
+        "w": [
+          "Хостес",
+          "Host"
+        ],
+        "x": "human",
+        "r": 350,
+        "ns": 1,
+        "t": [
+          "Хостес встречала и рассаживала гостей — с телефоном в руке.",
+          "The host greeted and seated guests — with a phone in hand."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Понять запрос из текста",
+          "Parse the request"
+        ],
+        "w": [
+          "Агент броней",
+          "Booking agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент броней отвечает в WhatsApp и Telegram сразу и понимает из свободного текста дату, время и число гостей.",
+          "The booking agent replies in WhatsApp and Telegram at once and picks out the date, time and party size from free text."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Найти свободный стол",
+          "Find a free table"
+        ],
+        "w": [
+          "Агент броней",
+          "Booking agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Свободные столы агент проверяет в iiko и предлагает гостю варианты — двойных броней больше нет.",
+          "The agent checks free tables in iiko and offers the guest options — no more double bookings."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Подтвердить бронь",
+          "Confirm the booking"
+        ],
+        "w": [
+          "Агент броней",
+          "Booking agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Бронь агент подтверждает за минуту вместо 40, а пожелания — день рождения, детский стул, аллергию — пишет в заметку к брони.",
+          "The agent confirms the booking in a minute instead of 40 and writes requests — a birthday, a high chair, an allergy — into the booking note."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить спорную бронь",
+          "Settle a tricky booking"
+        ],
+        "w": [
+          "Хостес",
+          "Host"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.2,
+          8
+        ],
+        "t": [
+          "Большие компании, брони с депозитом и просьбы о конкретном столе на вечер пятницы агент отдаёт хостес — решает она.",
+          "Large groups, bookings with a deposit and requests for a specific table on a Friday evening go to the host, who decides."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Уточнить, всё ли в силе",
+          "Check it’s still on"
+        ],
+        "w": [
+          "Агент напоминаний гостям",
+          "Guest reminder agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "В день визита агент напоминаний гостям уточняет, всё ли в силе: об отмене узнают заранее, и стол можно отдать.",
+          "On the day of the visit the guest reminder agent checks that plans still stand: cancellations are known in advance, and the table can be given away."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Рассадить гостей",
+          "Seat the guests"
+        ],
+        "w": [
+          "Хостес",
+          "Host"
+        ],
+        "x": "human",
+        "r": 350,
+        "ns": 1,
+        "t": [
+          "Хостес встречает и рассаживает гостей — теперь без телефона в руке.",
+          "The host greets and seats guests — now without a phone in hand."
+        ]
+      }
+    ],
+    "end": [
+      "Брони и напоминания — агентам. Спорные брони — хостес.",
+      "Bookings and reminders — to the agents. Tricky bookings — to the host."
+    ]
+  },
+  "sm07-02": {
+    "ru": "f962583841",
+    "unit": "day",
+    "title": [
+      "Как доводить до предоплаты банкета / 30% заявок вместо 20%",
+      "How to get 30% of banquet inquiries / to a deposit instead of 20%"
+    ],
+    "kc": [
+      "дошли до предоплаты",
+      "reached a deposit"
+    ],
+    "stages": [
+      [
+        "Заявка",
+        "Inquiry"
+      ],
+      [
+        "Расчёт и КП",
+        "Pricing and quote"
+      ],
+      [
+        "Показ и договор",
+        "Viewing and contract"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ответить на заявку",
+          "Reply to an inquiry"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Банкет-менеджер отвечал на заявки с сайта, Авито и звонков — около 120 в месяц, между показами и банкетами.",
+          "The banquet manager answered inquiries from the website, Avito and phone calls — about 120 a month, between viewings and banquets."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Проверить, свободен ли зал",
+          "Check the hall is free"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.2,
+          10
+        ],
+        "t": [
+          "Свободна ли дата, менеджер смотрел по календарю банкетов и потом перезванивал клиенту.",
+          "The manager checked the banquet calendar to see if the date was free and then called the client back."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать меню в Excel",
+          "Build the menu in Excel"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Меню под каждую заявку собирали вручную в Excel и каждый раз заново считали цену на гостя.",
+          "For every inquiry the menu was put together by hand in Excel, and the price per guest was worked out from scratch each time."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отправить КП",
+          "Send the quote"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          20
+        ],
+        "t": [
+          "КП с фото зала уходило через 1–2 дня, и к этому времени клиент часто уже выбирал другой зал.",
+          "The quote with photos of the hall went out in 1–2 days, and by then the client had often chosen another venue."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Напомнить о показе",
+          "Remind about the viewing"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          8
+        ],
+        "t": [
+          "О показе и предоплате напоминали, если оставалось время, — до предоплаты доходила одна заявка из пяти.",
+          "Reminders about the viewing and deposit went out only when there was time — one inquiry in five reached a deposit."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Показать зал и подписать",
+          "Show the hall and sign"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          2,
+          40
+        ],
+        "t": [
+          "Показ зала, торг о скидке и договор вёл банкет-менеджер — около 40 показов в месяц.",
+          "The banquet manager handled viewings, discount talks and the contract — about 40 viewings a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Уточнить заявку и дату",
+          "Clarify the inquiry and date"
+        ],
+        "w": [
+          "Агент банкетных заявок",
+          "Banquet inquiry agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент банкетных заявок сразу уточняет дату, число гостей, формат и бюджет и проверяет, свободен ли зал. Заявки с сайта и Авито попадают в amoCRM.",
+          "The banquet inquiry agent immediately clarifies the date, guest count, format and budget and checks whether the hall is free. Inquiries from the website and Avito land in amoCRM."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать меню под бюджет",
+          "Build a menu to budget"
+        ],
+        "w": [
+          "Агент расчёта меню и КП",
+          "Menu pricing and quote agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Агент расчёта собирает меню под бюджет из банкетных позиций iiko и считает цену на гостя с напитками, обслуживанием и декором.",
+          "The pricing agent builds a menu to budget from the banquet items in iiko and calculates the price per guest with drinks, service and decor."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Нестандартное меню?",
+          "Non-standard menu?"
+        ],
+        "n": [
+          "Согласовать с шефом",
+          "Agree with the chef"
+        ],
+        "w": [
+          "Банкет-менеджер + шеф",
+          "Banquet manager + chef"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Если клиент просит блюда, которых нет в банкетном меню, менеджер согласует их с шефом.",
+          "If the client asks for dishes that are not on the banquet menu, the manager agrees them with the chef."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Отправить КП с фото",
+          "Send a quote with photos"
+        ],
+        "w": [
+          "Агент расчёта меню и КП",
+          "Menu pricing and quote agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.04,
+          1
+        ],
+        "t": [
+          "КП с фото зала уходит клиенту в течение часа, пока он ещё выбирает зал.",
+          "The quote with photos of the hall reaches the client within an hour, while they are still choosing a venue."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Напомнить о показе",
+          "Remind about the viewing"
+        ],
+        "w": [
+          "Агент дожима до предоплаты",
+          "Deposit follow-up agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          2,
+          0.5
+        ],
+        "t": [
+          "Агент дожима до предоплаты напоминает о показе, а после него — о предоплате.",
+          "The deposit follow-up agent reminds the client about the viewing and, after it, about the deposit."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Показать зал и подписать",
+          "Show the hall and sign"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          2,
+          40
+        ],
+        "t": [
+          "Показ, торг о скидке и договор остаются за банкет-менеджером. До предоплаты доходят 30% заявок вместо 20%.",
+          "Viewings, discount talks and the contract stay with the banquet manager. 30% of inquiries now reach a deposit instead of 20%."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёт и дожим — агентам. Показ и договор — менеджеру.",
+      "Quotes and follow-ups — to the agents. Viewing and contract — to the manager."
+    ]
+  },
+  "sm07-03": {
+    "ru": "2b47933f1d",
+    "unit": "day",
+    "title": [
+      "Как сократить долю банкетов с накладками / с 15% до 3%",
+      "How to cut the share of banquets with mix-ups / from 15% to 3%"
+    ],
+    "kc": [
+      "накладки",
+      "mix-ups"
+    ],
+    "stages": [
+      [
+        "Правки заказчика",
+        "Client changes"
+      ],
+      [
+        "Банкетный лист",
+        "Banquet sheet"
+      ],
+      [
+        "Проверка и банкет",
+        "Check and banquet"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять правку в WhatsApp",
+          "Take a change in WhatsApp"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          38
+        ],
+        "t": [
+          "Заказчик слал правки в WhatsApp: плюс 8 гостей, двое без глютена, торт свой. До 15 правок на банкет, около 30 банкетов в месяц.",
+          "The client sent changes in WhatsApp: 8 more guests, two gluten-free, their own cake. Up to 15 changes per banquet, about 30 banquets a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Пересчитать меню и смету",
+          "Recalculate menu and cost"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "После каждой правки менеджер вручную пересчитывал меню и стоимость.",
+          "After every change the manager recalculated the menu and the cost by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перенести в банкетный лист",
+          "Copy into the banquet sheet"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          25
+        ],
+        "t": [
+          "Правки переносили в банкетный лист вручную, и часть терялась по дороге.",
+          "Changes were copied into the banquet sheet by hand, and some got lost along the way."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить раскладку",
+          "Approve the kitchen plan"
+        ],
+        "w": [
+          "Шеф-повар",
+          "Head chef"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Шеф-повар утверждал раскладку по кухне по тому листу, который успели собрать.",
+          "The head chef approved the kitchen plan based on whatever sheet had been put together."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить лист с договором",
+          "Check the sheet vs contract"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          15
+        ],
+        "t": [
+          "За 3 дня до банкета менеджер сверял лист с договором, если хватало времени.",
+          "Three days before the banquet the manager checked the sheet against the contract, if there was time."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести банкет",
+          "Run the banquet"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "На каждом седьмом банкете случалась накладка: не хватило порций, перепутали рассадку или забыли про торт.",
+          "Every seventh banquet had a mix-up: not enough portions, mixed-up seating or a forgotten cake."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать правки в карточку",
+          "Collect changes in the card"
+        ],
+        "w": [
+          "Агент правок по банкету",
+          "Banquet changes agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент правок собирает изменения заказчика из переписки и звонков в карточку банкета в amoCRM и сразу пересчитывает меню и стоимость.",
+          "The changes agent gathers the client’s changes from chats and calls into the banquet card in amoCRM and recalculates the menu and cost straight away."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Согласовать правку",
+          "Agree the change"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          10
+        ],
+        "t": [
+          "Правки с заказчиком и шефом согласует менеджер — уже по готовому пересчёту, а не по памяти.",
+          "The manager agrees changes with the client and the chef — working from a ready recalculation, not from memory."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать банкетный лист",
+          "Build the banquet sheet"
+        ],
+        "w": [
+          "Агент банкетного листа",
+          "Banquet sheet agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "За 3 дня до события агент банкетного листа готовит листы для кухни, бара и зала: порции, особые блюда, тайминг подачи, рассадку.",
+          "Three days before the event the banquet sheet agent prepares sheets for the kitchen, bar and floor: portions, special dishes, serving times, seating."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Утвердить раскладку",
+          "Approve the kitchen plan"
+        ],
+        "w": [
+          "Шеф-повар",
+          "Head chef"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          6
+        ],
+        "t": [
+          "Раскладку по кухне утверждает шеф-повар — по листу, где уже учтены все правки.",
+          "The head chef approves the kitchen plan from a sheet that already has every change in it."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Показать расхождения",
+          "Flag discrepancies"
+        ],
+        "w": [
+          "Агент банкетного листа",
+          "Banquet sheet agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Тот же агент сверяет листы с договором и показывает менеджеру расхождения — до банкета, а не во время него.",
+          "The same agent checks the sheets against the contract and shows the manager any discrepancies — before the banquet, not during it."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Есть расхождение?",
+          "A discrepancy?"
+        ],
+        "n": [
+          "Уточнить у заказчика",
+          "Check with the client"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Если расхождение есть, менеджер уточняет у заказчика и правит карточку, а агент пересобирает лист.",
+          "If there is a discrepancy, the manager checks with the client and updates the card, and the agent rebuilds the sheet."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Провести банкет",
+          "Run the banquet"
+        ],
+        "w": [
+          "Банкет-менеджер",
+          "Banquet manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Банкет ведёт менеджер. Накладки теперь на 3% банкетов вместо 15%.",
+          "The manager runs the banquet. Mix-ups now happen at 3% of banquets instead of 15%."
+        ]
+      }
+    ],
+    "end": [
+      "Правки и листы — агентам. Согласования — менеджеру.",
+      "Changes and sheets — to the agents. Approvals — to the manager."
+    ]
+  },
+  "sm07-04": {
+    "ru": "620290b528",
+    "unit": "day",
+    "title": [
+      "Как поднять долю выгодных блюд в заказах / с 14% до 25%",
+      "How to grow profitable dishes / from 14% to 25% of orders"
+    ],
+    "kc": [
+      "доля выгодных блюд",
+      "profitable dishes"
+    ],
+    "stages": [
+      [
+        "Продажи и маржа",
+        "Sales and margin"
+      ],
+      [
+        "Решение по меню",
+        "Menu decision"
+      ],
+      [
+        "Зал и кухня",
+        "Floor and kitchen"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить продажи блюд",
+          "Export dish sales"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Раз в полгода управляющий выгружал из iiko продажи 120 блюд — около 4 800 гостей в месяц.",
+          "Once every six months the manager exported sales of 120 dishes from iiko — about 4,800 guests a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Свести с себестоимостью",
+          "Match with food cost"
+        ],
+        "w": [
+          "Шеф-повар",
+          "Head chef"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          5,
+          6
+        ],
+        "t": [
+          "Продажи с техкартами шеф сводил вручную и не до конца: что на деле кормит ресторан, никто не считал.",
+          "The chef matched sales against recipe cards by hand and never quite finished: nobody worked out what actually fed the restaurant."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать, что менять",
+          "Choose what to change"
+        ],
+        "w": [
+          "Шеф-повар",
+          "Head chef"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          4
+        ],
+        "t": [
+          "Что убрать или переоценить, решали по ощущениям шефа, а самые выгодные блюда стояли в конце меню.",
+          "What to drop or reprice was decided on the chef’s gut feel, while the most profitable dishes sat at the end of the menu."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Рассказать залу",
+          "Brief the floor"
+        ],
+        "w": [
+          "Старший официант",
+          "Senior waiter"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Официанты советовали гостям то, что нравилось им самим, а выгодные блюда не предлагали — их брали лишь в 14% заказов.",
+          "Waiters recommended what they liked themselves and did not offer the profitable dishes — they made up only 14% of orders."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Планировать заготовки",
+          "Plan the prep"
+        ],
+        "w": [
+          "Су-шеф",
+          "Sous-chef"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "Заготовки су-шеф планировал на все 120 позиций, и блюда, которые берут пару раз в месяц, уходили в списание.",
+          "The sous-chef planned prep for all 120 items, and dishes ordered a couple of times a month ended up written off."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Свести продажи и маржу",
+          "Combine sales and margin"
+        ],
+        "w": [
+          "Агент анализа меню",
+          "Menu analysis agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Раз в месяц агент анализа меню сводит продажи блюд из iiko с себестоимостью по техкартам и делит меню по популярности и марже.",
+          "Once a month the menu analysis agent combines dish sales from iiko with recipe-card costs and sorts the menu by popularity and margin."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить шаг по блюду",
+          "Suggest a move per dish"
+        ],
+        "w": [
+          "Агент расчёта эффекта",
+          "Effect calculation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Для каждого блюда агент расчёта эффекта предлагает шаг — убрать, поднять цену, упростить рецепт, переставить или дать в продажу — и считает эффект.",
+          "For each dish the effect calculation agent suggests a move — drop it, raise the price, simplify the recipe, move it or push it — and calculates the effect."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить по блюдам",
+          "Decide on dishes"
+        ],
+        "w": [
+          "Шеф-повар",
+          "Head chef"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          3
+        ],
+        "t": [
+          "Какие блюда менять и как, решает шеф-повар — теперь по цифрам, а не по ощущениям.",
+          "The head chef decides which dishes to change and how — now by the numbers, not by gut feel."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить цены и меню",
+          "Approve prices and menu"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Новые цены и меню утверждает управляющий, а меню обновляется в Яндекс Таблицах и iiko.",
+          "The manager approves the new prices and menu, which are then updated in Yandex Tables and iiko."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Объяснить залу",
+          "Brief the floor"
+        ],
+        "w": [
+          "Старший официант",
+          "Senior waiter"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Старший официант объясняет залу, что советовать гостям, — выгодные блюда больше не прячутся в конце меню.",
+          "The senior waiter explains to the floor what to recommend to guests — profitable dishes no longer hide at the end of the menu."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Пересчитать заготовки",
+          "Recalculate the prep"
+        ],
+        "w": [
+          "Агент заготовок под меню",
+          "Menu prep agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент заготовок пересчитывает план заготовок под новое меню. Выгодные блюда — 25% заказов вместо 14%, валовая прибыль кухни — 3,96 млн ₽ вместо 3,7.",
+          "The menu prep agent recalculates the prep plan for the new menu. Profitable dishes are 25% of orders instead of 14%, and kitchen gross profit is ₽3.96M instead of ₽3.7M."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор и расчёт — агентам. Решение по меню — шефу.",
+      "Analysis and math — to the agents. Menu decisions — to the chef."
+    ]
+  },
+  "sm07-05": {
+    "ru": "5afc3a6402",
+    "unit": "hour",
+    "title": [
+      "Как сократить списания продуктов / на 135 тысяч рублей в месяц",
+      "How to cut food write-offs / by ₽135k a month"
+    ],
+    "kc": [
+      "списания",
+      "write-offs"
+    ],
+    "stages": [
+      [
+        "Остатки и прогноз",
+        "Stock and forecast"
+      ],
+      [
+        "Заявки",
+        "Orders"
+      ],
+      [
+        "Поставка",
+        "Delivery"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Обойти холодильники",
+          "Walk the fridges"
+        ],
+        "w": [
+          "Су-шеф",
+          "Sous-chef"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Вечером су-шеф обходил холодильники и на глаз прикидывал остатки — около часа каждый день.",
+          "In the evening the sous-chef walked round the fridges and estimated stock by eye — about an hour every day."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Прикинуть гостей на завтра",
+          "Guess tomorrow’s guests"
+        ],
+        "w": [
+          "Су-шеф",
+          "Sous-chef"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.2,
+          5
+        ],
+        "t": [
+          "Сколько придёт гостей, прикидывали по памяти, а под выходные заказывали с запасом.",
+          "How many guests would come was guessed from memory, and before weekends orders were padded."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать заявки по памяти",
+          "Write orders from memory"
+        ],
+        "w": [
+          "Су-шеф",
+          "Sous-chef"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          25
+        ],
+        "t": [
+          "Заявки 12 поставщикам — около 25 в неделю — су-шеф писал в WhatsApp по памяти.",
+          "The sous-chef wrote orders to 12 suppliers — about 25 a week — in WhatsApp from memory."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Дозаказать недостающее",
+          "Top up what ran out"
+        ],
+        "w": [
+          "Су-шеф",
+          "Sous-chef"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          2,
+          8
+        ],
+        "loop": [
+          "не хватило — дозаказ",
+          "ran out — reorder"
+        ],
+        "t": [
+          "В пятницу блюда уходили в стоп-лист, и су-шеф срочно дозаказывал то, чего не хватило.",
+          "On Fridays dishes went on the stop list, and the sous-chef rushed to reorder whatever had run out."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять поставку",
+          "Receive the delivery"
+        ],
+        "w": [
+          "Су-шеф",
+          "Sous-chef"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.5,
+          15
+        ],
+        "t": [
+          "Поставку су-шеф принимал и проверял на качество.",
+          "The sous-chef received each delivery and checked its quality."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Списать испорченное",
+          "Write off spoiled food"
+        ],
+        "w": [
+          "Су-шеф",
+          "Sous-chef"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.5,
+          6
+        ],
+        "t": [
+          "В понедельник списывали рыбу и зелень — около 180 тысяч рублей в месяц.",
+          "On Mondays fish and herbs were written off — about ₽180k a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Спрогнозировать гостей",
+          "Forecast guests"
+        ],
+        "w": [
+          "Агент прогноза гостей",
+          "Guest forecast agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент прогноза гостей считает гостей на завтра по броням, банкетам, дню недели и погоде.",
+          "The guest forecast agent estimates tomorrow’s guests from bookings, banquets, the day of the week and the weather."
+        ]
+      },
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Взять остатки из iiko",
+          "Take stock from iiko"
+        ],
+        "w": [
+          "iiko",
+          "iiko"
+        ],
+        "x": "system",
+        "r": 900,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Остатки берутся из iiko — обходить холодильники с блокнотом больше не нужно.",
+          "Stock levels come from iiko — no more walking round the fridges with a notepad."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать заявки поставщикам",
+          "Draft supplier orders"
+        ],
+        "w": [
+          "Агент заявок поставщикам",
+          "Supplier order agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент заявок по остаткам и техкартам считает, что и сколько нужно, и готовит заявку каждому поставщику с учётом минимальной партии и графика доставки.",
+          "From stock and recipe cards the supplier order agent works out what is needed and how much, and drafts an order for each supplier, allowing for minimum lots and delivery schedules."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить и отправить",
+          "Check and send"
+        ],
+        "w": [
+          "Су-шеф",
+          "Sous-chef"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.3,
+          8
+        ],
+        "t": [
+          "Су-шеф правит заявку и отправляет одним нажатием — минут пятнадцать вместо вечера с блокнотом.",
+          "The sous-chef edits the order and sends it with one tap — about fifteen minutes instead of an evening with a notepad."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Принять поставку",
+          "Receive the delivery"
+        ],
+        "w": [
+          "Су-шеф",
+          "Sous-chef"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.5,
+          15
+        ],
+        "t": [
+          "Поставку су-шеф принимает и проверяет на качество, как раньше, а документы приходят по ЭДО.",
+          "The sous-chef receives and checks each delivery as before, and the paperwork arrives via EDI."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Поставщик подвёл?",
+          "Supplier let us down?"
+        ],
+        "n": [
+          "Решить о смене поставщика",
+          "Decide on a new supplier"
+        ],
+        "w": [
+          "Шеф-повар",
+          "Head chef"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Если поставщик раз за разом подводит, решение о замене принимает шеф-повар.",
+          "If a supplier keeps letting the kitchen down, the head chef decides whether to replace them."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Списать испорченное",
+          "Write off spoiled food"
+        ],
+        "w": [
+          "Су-шеф",
+          "Sous-chef"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.3,
+          3
+        ],
+        "t": [
+          "Списывать приходится в 4 раза меньше: 45 тысяч рублей в месяц вместо 180.",
+          "Write-offs are four times lower: ₽45k a month instead of ₽180k."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и заявки — агентам. Качество поставок — су-шефу.",
+      "Forecasts and orders — to the agents. Delivery quality — to the sous-chef."
+    ]
+  },
+  "sm07-06": {
+    "ru": "5fa4440de5",
+    "unit": "day",
+    "title": [
+      "Как сократить расхождения остатков в ЕГАИС / с 12% до 3%",
+      "How to cut stock discrepancies in EGAIS / from 12% to 3%"
+    ],
+    "kc": [
+      "расхождения",
+      "discrepancies"
+    ],
+    "stages": [
+      [
+        "Приход",
+        "Receipt"
+      ],
+      [
+        "Вскрытие и продажи",
+        "Opening and sales"
+      ],
+      [
+        "Сверка",
+        "Reconciliation"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Подтвердить ТТН в ЕГАИС",
+          "Confirm waybills in EGAIS"
+        ],
+        "w": [
+          "Бар-менеджер",
+          "Bar manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          13
+        ],
+        "t": [
+          "Около 40 ТТН в месяц подтверждали в ЕГАИС с опозданием, сверяя накладную с заказом вручную.",
+          "About 40 waybills a month were confirmed in EGAIS late, with each one checked against the order by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отметить бутылки и кеги",
+          "Log bottles and kegs"
+        ],
+        "w": [
+          "Бармен",
+          "Bartender"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          0.01,
+          8
+        ],
+        "t": [
+          "Бармены забывали сканировать марку при вскрытии бутылки и отмечать подключение кеги в «Честном знаке» — а это около 300 бутылок и 60 кег в месяц.",
+          "Bartenders forgot to scan the stamp when opening a bottle and to log keg hookups in Chestny Znak — about 300 bottles and 60 kegs a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Дописать журнал продаж",
+          "Back-fill the sales log"
+        ],
+        "w": [
+          "Бар-менеджер",
+          "Bar manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          7,
+          16
+        ],
+        "t": [
+          "Журнал продаж бар-менеджер заполнял задним числом, восстанавливая, что вскрыли за неделю.",
+          "The bar manager filled in the sales log after the fact, piecing together what had been opened during the week."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести инвентаризацию",
+          "Take inventory"
+        ],
+        "w": [
+          "Бар-менеджер",
+          "Bar manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Инвентаризацию бара проводил бар-менеджер.",
+          "The bar manager took inventory of the bar."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить остатки за месяц",
+          "Reconcile monthly stock"
+        ],
+        "w": [
+          "Бар-менеджер",
+          "Bar manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          14
+        ],
+        "t": [
+          "К концу месяца каждая восьмая позиция в ЕГАИС не сходилась с баром — это риск штрафа и лицензии.",
+          "By the end of the month one item in eight in EGAIS did not match the bar — a risk of fines and of losing the license."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Составить акты",
+          "Draw up the acts"
+        ],
+        "w": [
+          "Бар-менеджер",
+          "Bar manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          8
+        ],
+        "t": [
+          "Акты на расхождения составляли вручную, когда находили время.",
+          "Discrepancy acts were drawn up by hand whenever someone found the time."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить ТТН с заказом",
+          "Match waybills to orders"
+        ],
+        "w": [
+          "Агент ТТН в ЕГАИС",
+          "EGAIS waybill agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент ТТН сверяет накладные в ЕГАИС с заказом и напоминает подтвердить их через УТМ в срок.",
+          "The EGAIS waybill agent checks waybills in EGAIS against the order and reminds staff to confirm them through UTM on time."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Отметить бутылки и кеги",
+          "Log bottles and kegs"
+        ],
+        "w": [
+          "Бармен",
+          "Bartender"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.01,
+          8
+        ],
+        "t": [
+          "Марки и кеги по-прежнему отмечает бармен — это его работа.",
+          "The bartender still scans stamps and logs kegs — that is their job."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить о неотмеченном",
+          "Flag what isn’t logged"
+        ],
+        "w": [
+          "Агент отметок о вскрытии",
+          "Opened items marking agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "loop": [
+          "не отмечено — отметить",
+          "not logged — log it"
+        ],
+        "t": [
+          "Агент отметок сравнивает продажи в iiko с отметками о вскрытии бутылок и кег и в конце смены пишет бармену в Telegram, что не отмечено.",
+          "The marking agent compares iiko sales with the bottle and keg opening records and at the end of the shift tells the bartender in Telegram what is missing."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Провести инвентаризацию",
+          "Take inventory"
+        ],
+        "w": [
+          "Бар-менеджер",
+          "Bar manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          8
+        ],
+        "t": [
+          "Инвентаризацию по-прежнему проводит бар-менеджер.",
+          "The bar manager still takes inventory of the bar."
+        ]
+      },
+      {
+        "from": [
+          4,
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Сверить и готовить акты",
+          "Reconcile and draft acts"
+        ],
+        "w": [
+          "Агент сверки остатков",
+          "Stock reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Раз в неделю агент сверки сравнивает остатки ЕГАИС с инвентаризацией и готовит акты. Расхождений — 3% позиций вместо 12%.",
+          "Once a week the reconciliation agent compares EGAIS stock with the inventory and drafts the acts. Discrepancies are down to 3% of items from 12%."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать акты",
+          "Sign the acts"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Акты подписывает управляющий — он же отвечает за лицензию.",
+          "The manager signs the acts and is responsible for the license."
+        ]
+      }
+    ],
+    "end": [
+      "Сверки и напоминания — агентам. Акты и лицензия — управляющему.",
+      "Checks and reminders — to the agents. Acts and license — to the manager."
+    ]
+  },
+  "sm07-07": {
+    "ru": "c447fcc744",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить / перерасход продуктов на выездном банкете",
+      "How to cut food overspend / at an off-site banquet 4x"
+    ],
+    "kc": [
+      "перерасход",
+      "overspend"
+    ],
+    "stages": [
+      [
+        "Расчёт",
+        "Calculation"
+      ],
+      [
+        "Закупка и погрузка",
+        "Buying and loading"
+      ],
+      [
+        "После банкета",
+        "After the banquet"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Посчитать закупку на глаз",
+          "Estimate purchasing by eye"
+        ],
+        "w": [
+          "Шеф-повар",
+          "Head chef"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Закупку под банкет шеф считал на глаз и с запасом — около 20 выездов в месяц, от 30 до 400 гостей.",
+          "The chef estimated purchasing for each banquet by eye and with a margin — about 20 events a month, from 30 to 400 guests."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Пересчитать под изменения",
+          "Redo after changes"
+        ],
+        "w": [
+          "Шеф-повар",
+          "Head chef"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          10
+        ],
+        "loop": [
+          "меню поменялось — заново",
+          "menu changed — redo"
+        ],
+        "t": [
+          "Число гостей и меню менялись до последнего дня, и расчёт приходилось переделывать.",
+          "The guest count and menu kept changing until the last day, and the calculation had to be redone."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Расписать план цеха",
+          "Write the kitchen plan"
+        ],
+        "w": [
+          "Шеф-повар",
+          "Head chef"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.5,
+          10
+        ],
+        "t": [
+          "План заготовок для цеха шеф расписывал отдельно от закупки.",
+          "The chef wrote the prep plan for the kitchen separately from the purchase list."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать посуду по памяти",
+          "Pack dishes from memory"
+        ],
+        "w": [
+          "Старший смены",
+          "Shift lead"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Посуду, текстиль и оборудование собирали по памяти, и забытый на базе мармит везли отдельным рейсом.",
+          "Dishes, linen and equipment were packed from memory, and a chafing dish left at the base meant an extra trip."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выбросить остатки",
+          "Throw out leftovers"
+        ],
+        "w": [
+          "Старший смены",
+          "Shift lead"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.2,
+          4
+        ],
+        "t": [
+          "После банкета остатки выбрасывали, не разбирая, — перерасход продуктов держался около 14% к расчёту.",
+          "After the banquet leftovers were thrown out without review — food overspend stayed at about 14% over the estimate."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Рассчитать граммовку",
+          "Calculate portions"
+        ],
+        "w": [
+          "Агент расчёта порций и закупки",
+          "Portion and purchasing calculation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент расчёта по меню, числу гостей и формату — фуршет или посадка — считает выход и граммовку по техкартам и пересчитывает при каждом изменении.",
+          "From the menu, guest count and format — buffet or seated — the calculation agent works out yields and portion weights from recipe cards and recalculates with every change."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Утвердить граммовку",
+          "Approve portions"
+        ],
+        "w": [
+          "Шеф-повар",
+          "Head chef"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.2,
+          5
+        ],
+        "t": [
+          "Граммовку и меню утверждает шеф-повар — по расчёту, а не на глаз.",
+          "The head chef approves portion weights and the menu — from a calculation, not by eye."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Согласовать с заказчиком",
+          "Agree with the client"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          8
+        ],
+        "par": 1,
+        "t": [
+          "Тем временем менеджер согласует изменения с заказчиком в amoCRM.",
+          "Meanwhile the manager agrees changes with the client in amoCRM."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать закупку и план цеха",
+          "Build purchase list and plan"
+        ],
+        "w": [
+          "Агент расчёта порций и закупки",
+          "Portion and purchasing calculation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Тот же агент собирает закупочный лист и план заготовок для цеха.",
+          "The same agent puts together the purchase list and the prep plan for the kitchen."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Составить погрузочный лист",
+          "Make the loading list"
+        ],
+        "w": [
+          "Агент погрузочного листа",
+          "Loading list agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент погрузочного листа готовит список посуды, текстиля и оборудования — мармит больше не остаётся на базе.",
+          "The loading list agent prepares a list of dishes, linen and equipment — the chafing dish no longer stays behind."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить погрузку",
+          "Check the loading"
+        ],
+        "w": [
+          "Старший смены",
+          "Shift lead"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.3,
+          8
+        ],
+        "t": [
+          "Старший смены проверяет погрузку по листу, а не по памяти.",
+          "The shift lead checks the loading against the list, not from memory."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать остатки",
+          "Review leftovers"
+        ],
+        "w": [
+          "Агент разбора остатков",
+          "Leftovers review agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "После банкета агент разбора остатков сверяет, что вернулось, и показывает лишние порции. Перерасход — 3% вместо 14%.",
+          "After the banquet the leftovers review agent checks what came back and shows the extra portions. Overspend is 3% instead of 14%."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёты и списки — агентам. Меню и граммовка — шефу.",
+      "Calculations and lists — to the agents. Menu and portions — to the chef."
+    ]
+  },
+  "sm07-08": {
+    "ru": "a3b26fdd19",
+    "unit": "day",
+    "title": [
+      "Как составлять график смен под загрузку зала / в 8 раз быстрее",
+      "How to schedule shifts around dining room load / 8 times faster"
+    ],
+    "kc": [
+      "время на график",
+      "scheduling time"
+    ],
+    "stages": [
+      [
+        "Прогноз",
+        "Forecast"
+      ],
+      [
+        "График",
+        "Schedule"
+      ],
+      [
+        "Смены и табель",
+        "Shifts and timesheet"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Прикинуть загрузку",
+          "Guess the workload"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Сколько будет гостей, управляющий прикидывал по ощущениям: брони и продажи прошлых недель не смотрели.",
+          "The manager guessed how many guests there would be; bookings and past weeks’ sales were not looked at."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать пожелания",
+          "Collect requests"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          6
+        ],
+        "t": [
+          "Пожелания 25 сотрудников зала и бара собирали в личных сообщениях и на словах.",
+          "Requests from 25 floor and bar staff were collected in private messages and by word of mouth."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить график в Excel",
+          "Build the schedule in Excel"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          16
+        ],
+        "t": [
+          "График на неделю составляли в Excel: в будний вечер официанты стояли без дела, а в пятницу гости ждали счёт по 20 минут.",
+          "The weekly schedule was built in Excel: on weekday evenings waiters stood idle, while on Fridays guests waited 20 minutes for the bill."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти замену в чате",
+          "Find a cover in the chat"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.2,
+          8
+        ],
+        "t": [
+          "Если кто-то заболел, замену искали в общем чате и обзванивали, пока кто-нибудь не соглашался.",
+          "When someone fell ill, a cover was sought in the group chat and by phone until someone agreed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Свести табель",
+          "Compile the timesheet"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          8
+        ],
+        "t": [
+          "Табель сводили в конце месяца по памяти и переписке — всего график, замены и табель отнимали 40 часов в месяц.",
+          "The timesheet was compiled at month end from memory and old messages — in all, schedules, covers and timesheets took 40 hours a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Спрогнозировать по часам",
+          "Forecast by the hour"
+        ],
+        "w": [
+          "Агент прогноза загрузки зала",
+          "Dining room load forecast agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент прогноза считает загрузку зала по часам из броней, банкетов и продаж прошлых недель в iiko.",
+          "The forecast agent calculates the dining room load by the hour from bookings, banquets and past weeks’ sales in iiko."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать пожелания",
+          "Collect requests"
+        ],
+        "w": [
+          "Агент графика смен",
+          "Shift schedule agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Агент графика смен собирает пожелания сотрудников в Telegram.",
+          "The shift schedule agent collects staff requests in Telegram."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Разложить смены",
+          "Lay out the shifts"
+        ],
+        "w": [
+          "Агент графика смен",
+          "Shift schedule agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "По прогнозу и пожеланиям агент раскладывает смены: в будний вечер — меньше людей, в пятницу — больше.",
+          "Using the forecast and requests, the agent lays out the shifts: fewer people on weekday evenings, more on Fridays."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить график",
+          "Approve the schedule"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          3
+        ],
+        "t": [
+          "Управляющий утверждает график, решает конфликты и ставит стажёров.",
+          "The manager approves the schedule, resolves conflicts and places trainees."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Найти замену",
+          "Find a cover"
+        ],
+        "w": [
+          "Агент графика смен",
+          "Shift schedule agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Если кто-то заболел, агент сам ищет замену среди свободных и сообщает управляющему, кто выйдет.",
+          "If someone falls ill, the agent finds a cover among those who are free and tells the manager who will come in."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Собрать табель",
+          "Compile the timesheet"
+        ],
+        "w": [
+          "1С:ЗУП",
+          "1C:ZUP"
+        ],
+        "x": "system",
+        "r": 2000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Табель собирается из отметок о выходе на смену и уходит в 1С:ЗУП. Управляющему хватает 5 часов в месяц вместо 40, а затраты на зал — 13% выручки вместо 16%.",
+          "The timesheet builds itself from shift check-ins and goes to 1C:ZUP. The manager needs 5 hours a month instead of 40, and floor labor costs are 13% of revenue instead of 16%."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и график — агентам. Решения по людям — управляющему.",
+      "Forecast and roster — to the agents. People decisions — to the manager."
+    ]
+  },
+  "sm07-09": {
+    "ru": "3c4b3f96f1",
+    "unit": "day",
+    "title": [
+      "Как поднять загрузку кабинок в будни / с 30% до 48%",
+      "How to raise weekday room utilization / from 30% to 48%"
+    ],
+    "kc": [
+      "загрузка в будни",
+      "weekday utilization"
+    ],
+    "stages": [
+      [
+        "База гостей",
+        "Guest base"
+      ],
+      [
+        "Предложения",
+        "Offers"
+      ],
+      [
+        "Бронь и отклик",
+        "Booking and results"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить всю базу",
+          "Export the whole base"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Базу из iiko выгружали целиком — около 9 000 гостей. Дни рождения в ней были, но их никто не использовал.",
+          "The whole base was exported from iiko — about 9,000 guests. Birthdays were in it, but nobody used them."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Придумать акцию на квартал",
+          "Plan the quarter’s promo"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          5,
+          3
+        ],
+        "t": [
+          "Акции на будни управляющий придумывал раз в квартал.",
+          "The manager came up with weekday promotions once a quarter."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разослать всем одно",
+          "Send everyone the same"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          4
+        ],
+        "t": [
+          "Всей базе рассылали одно и то же сообщение, и большинство его просто пролистывало.",
+          "The whole base got the same message, and most people simply scrolled past it."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять бронь",
+          "Take a booking"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.2,
+          20
+        ],
+        "t": [
+          "Брони принимали по телефону и в мессенджерах. Загрузка 8 кабинок в будни держалась около 30%.",
+          "Bookings were taken by phone and in messengers. Weekday utilization of the 8 rooms stayed at about 30%."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оценить акцию на глаз",
+          "Judge the promo by feel"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          5,
+          2
+        ],
+        "t": [
+          "Сработала ли акция, оценивали на глаз — отклик никто не считал.",
+          "Whether a promotion worked was judged by feel — nobody measured the response."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разделить базу",
+          "Segment the base"
+        ],
+        "w": [
+          "Агент сегментов базы",
+          "Database segment agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент сегментов делит базу из iiko: дни рождения в ближайший месяц, компании, которые пели в будни, давно не приходившие.",
+          "The segment agent splits the iiko base: birthdays in the coming month, groups that sang on weekdays, guests who haven’t come in a while."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Утвердить скидки и бюджет",
+          "Approve discounts and budget"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Скидки и бюджет акций утверждает управляющий.",
+          "The manager approves discounts and the promotion budget."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать каждому своё",
+          "Write each guest their own"
+        ],
+        "w": [
+          "Агент персональных предложений",
+          "Personal offers agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент предложений пишет каждому своё — кабинка со скидкой во вторник, депозит на день рождения, корпоратив в четверг — в WhatsApp, Telegram или SMS.",
+          "The offers agent writes to each guest individually — a discounted room on Tuesday, a birthday deposit, a Thursday office party — via WhatsApp, Telegram or SMS."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Принять бронь",
+          "Take a booking"
+        ],
+        "w": [
+          "Агент персональных предложений",
+          "Personal offers agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Ответил гость — тот же агент сразу принимает бронь.",
+          "When a guest replies, the same agent takes the booking right away."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Бронь с депозитом?",
+          "Booking with a deposit?"
+        ],
+        "n": [
+          "Подтвердить депозит",
+          "Confirm the deposit"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "t": [
+          "Брони с депозитом подтверждает администратор — он же встречает компании.",
+          "The administrator confirms bookings with a deposit and welcomes the groups."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Посчитать, что сработало",
+          "Measure what worked"
+        ],
+        "w": [
+          "Агент отчёта по акциям",
+          "Promotion report agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.2,
+          0.5
+        ],
+        "t": [
+          "Раз в неделю агент отчёта считает, какие предложения сработали. Загрузка кабинок в будни — 48% вместо 30%.",
+          "Once a week the report agent measures which offers worked. Weekday room utilization is 48% instead of 30%."
+        ]
+      }
+    ],
+    "end": [
+      "Сегменты и предложения — агентам. Скидки и бюджет — управляющему.",
+      "Segments and offers — to the agents. Discounts and budget — to the manager."
+    ]
+  },
+  "sm07-10": {
+    "ru": "c1179821c7",
+    "unit": "day",
+    "title": [
+      "Как поднять долю столов с десертом / с 14% до 26%",
+      "How to grow dessert orders / from 14% to 26% of tables"
+    ],
+    "kc": [
+      "столы с десертом",
+      "tables with dessert"
+    ],
+    "stages": [
+      [
+        "Чеки",
+        "Checks"
+      ],
+      [
+        "Разбор",
+        "Review"
+      ],
+      [
+        "Рейтинг и премии",
+        "Ranking and bonuses"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Посмотреть чек по залу",
+          "Check the floor average"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          4
+        ],
+        "t": [
+          "Средний чек управляющий смотрел в iiko в целом по залу — около 6 000 чеков в месяц без разбивки по официантам.",
+          "The manager looked at the average check in iiko for the whole floor — about 6,000 checks a month with no breakdown by waiter."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Угадать, кто не продаёт",
+          "Guess who isn’t selling"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          7,
+          3
+        ],
+        "t": [
+          "Кто из 14 официантов не предлагает напитки и десерты, было видно только по ощущениям.",
+          "Which of the 14 waiters did not offer drinks and desserts was only a matter of gut feel."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать на собрании",
+          "Review at the meeting"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          30,
+          4
+        ],
+        "t": [
+          "Разбор был раз в месяц на общем собрании — общими словами, без цифр по каждому.",
+          "The review happened once a month at a staff meeting — in general terms, with no figures for each person."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о премиях",
+          "Decide on bonuses"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          2,
+          3
+        ],
+        "t": [
+          "Премии решали по ощущениям: десерт брали 14% столов, а средний чек стоял на 1 800 рублях.",
+          "Bonuses were decided by feel: 14% of tables ordered dessert, and the average check stayed at ₽1,800."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать чеки по официантам",
+          "Break down checks by waiter"
+        ],
+        "w": [
+          "Агент аналитики чеков",
+          "Check analytics agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждый день агент аналитики разбирает чеки iiko по официантам: доля столов с напитками, десертами и закусками, чек на гостя, отказы и скидки.",
+          "Every day the analytics agent breaks down iiko checks by waiter: the share of tables with drinks, desserts and starters, check per guest, voids and discounts."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать позиции для продаж",
+          "Pick items to push"
+        ],
+        "w": [
+          "Шеф + бар-менеджер",
+          "Chef + bar manager"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          7,
+          1
+        ],
+        "t": [
+          "Какие позиции советовать гостям, выбирают шеф и бар-менеджер.",
+          "The chef and the bar manager choose which items to recommend to guests."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Прислать итог смены",
+          "Send the shift summary"
+        ],
+        "w": [
+          "Агент разбора смены",
+          "Shift review agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент разбора смены отправляет каждому официанту в Telegram короткий итог смены и одну подсказку, что предложить завтра.",
+          "The shift review agent sends each waiter a short shift summary in Telegram and one tip on what to offer tomorrow."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать недельный рейтинг",
+          "Build the weekly ranking"
+        ],
+        "w": [
+          "Агент разбора смены",
+          "Shift review agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Раз в неделю тот же агент присылает управляющему рейтинг официантов.",
+          "Once a week the same agent sends the manager a ranking of the waiters."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Поговорить с отстающими",
+          "Talk to those lagging"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          2,
+          3
+        ],
+        "t": [
+          "Управляющий разговаривает с отстающими, решает о премиях и меняет мотивацию — уже по цифрам. Десерт берут 26% столов вместо 14%, средний чек — 1 980 рублей.",
+          "The manager talks to those lagging behind, decides on bonuses and adjusts incentives — now by the numbers. 26% of tables order dessert instead of 14%, and the average check is ₽1,980."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор чеков — агентам. Мотивация — управляющему.",
+      "Check reviews — to the agents. Incentives — to the manager."
+    ]
+  }
+}

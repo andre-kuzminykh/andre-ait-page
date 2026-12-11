@@ -1,0 +1,2878 @@
+{
+  "s08-01": {
+    "ru": "9c432dd142",
+    "unit": "hour",
+    "title": [
+      "Как превращать в бронь даты / на 80% больше заявок",
+      "How to turn 80% more inquiries / into date bookings"
+    ],
+    "kc": [
+      "дошли до брони",
+      "reached booking"
+    ],
+    "stages": [
+      [
+        "Заявка",
+        "Inquiry"
+      ],
+      [
+        "Дата и пакет",
+        "Date and package"
+      ],
+      [
+        "Созвон",
+        "Call"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ответить после свадьбы",
+          "Reply after the wedding"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          24,
+          4
+        ],
+        "t": [
+          "Заявки приходили в WhatsApp и ВКонтакте в выходные, когда фотограф снимал свадьбу, — около 20 в месяц, в пик до 15 в неделю. Отвечал он через сутки.",
+          "Inquiries came in on WhatsApp and VK at weekends while the photographer was shooting a wedding — about 20 a month, up to 15 a week at peak. He replied a day later."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Уточнить дату и город",
+          "Ask date and city"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          4,
+          3
+        ],
+        "t": [
+          "Дату, город и часы съёмки уточнял в переписке — по нескольку сообщений на пару.",
+          "The date, city and shooting hours were clarified in chat — several messages per couple."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить календарь",
+          "Check the calendar"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          1.5
+        ],
+        "t": [
+          "Свободна ли дата, сверял в Яндекс Календаре вручную.",
+          "Whether the date was free he checked in Yandex Calendar by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пересказать пакеты",
+          "Retell the packages"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          6.5
+        ],
+        "t": [
+          "Пакеты и цены каждый раз пересказывал заново — по 20 минут на пару. Пара тем временем писала ещё пятерым фотографам и бронировала того, кто ответил первым.",
+          "He retold the packages and prices every time — 20 minutes per couple. Meanwhile the couple wrote to five other photographers and booked whoever answered first."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Созвониться с парой",
+          "Call the couple"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          48,
+          6
+        ],
+        "t": [
+          "До созвона доходили немногие, а до брони даты — 15% заявок.",
+          "Few got as far as a call, and only 15% of inquiries reached a date booking."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать заявку сразу",
+          "Read the inquiry at once"
+        ],
+        "w": [
+          "Агент ответа на заявки",
+          "Inquiry reply agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент ответа на заявки сразу вытаскивает из сообщения дату, город и формат — даже если фотограф в этот момент на съёмке.",
+          "The inquiry reply agent pulls the date, city and format out of the message at once — even if the photographer is on a shoot."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить календарь",
+          "Check the calendar"
+        ],
+        "w": [
+          "Агент проверки даты и пакета",
+          "Date and package check agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент проверки даты и пакета смотрит Яндекс Календарь фотографа.",
+          "The date and package check agent looks at the photographer’s Yandex Calendar."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Прислать пакет и цену",
+          "Send package and price"
+        ],
+        "w": [
+          "Агент проверки даты и пакета",
+          "Date and package check agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Если дата свободна, он присылает подходящий пакет с ценой и суммой предоплаты, если занята — соседние даты или коллегу.",
+          "If the date is free, it sends a suitable package with the price and prepayment; if not, nearby dates or a colleague."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Нестандартная съёмка?",
+          "A non-standard shoot?"
+        ],
+        "n": [
+          "Решить, браться ли",
+          "Decide whether to take it"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Выезд в другой город или свадьбу в два дня агент не обещает: браться ли, решает фотограф.",
+          "The agent does not promise travel to another city or a two-day wedding: the photographer decides whether to take it."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Позвать на созвон",
+          "Invite to a call"
+        ],
+        "w": [
+          "Агент ответа на заявки",
+          "Inquiry reply agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент записывает заявку в Яндекс Таблицы и зовёт пару на созвон.",
+          "The agent logs the inquiry in Yandex Sheets and invites the couple to a call."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Созвониться с парой",
+          "Call the couple"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          24,
+          6
+        ],
+        "t": [
+          "На созвоне фотограф обсуждает с парой идеи — до брони теперь доходят 27% заявок.",
+          "On the call the photographer discusses ideas with the couple — 27% of inquiries now reach a booking."
+        ]
+      }
+    ],
+    "end": [
+      "Ответы и цены — агентам. Созвон и идеи — фотографу.",
+      "Replies and prices — to the agents. Calls and ideas — to the photographer."
+    ]
+  },
+  "s08-02": {
+    "ru": "b6112769ad",
+    "unit": "day",
+    "title": [
+      "Как собирать выбор фото для выпускного альбома / за 4 дня вместо 3 недель",
+      "How to collect photo choices for a graduation album / in 4 days instead of 3 weeks"
+    ],
+    "kc": [
+      "срок сбора выбора",
+      "selection time"
+    ],
+    "stages": [
+      [
+        "Галерея",
+        "Gallery"
+      ],
+      [
+        "Выбор кадров",
+        "Photo choice"
+      ],
+      [
+        "Оплата и печать",
+        "Payment and print"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выложить общую галерею",
+          "Post a shared gallery"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "Общую галерею класса фотограф выкладывал в чат родителей — около 10 классов в месяц в сезон, по 25 семей в каждом.",
+          "The photographer posted a shared class gallery in the parents’ chat — about 10 classes a month in season, 25 families each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать номера кадров",
+          "Collect frame numbers"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          14,
+          40
+        ],
+        "t": [
+          "Номера кадров он собирал в личных сообщениях и сводил в таблицу, а родители их путали.",
+          "He collected frame numbers in private messages and copied them into a spreadsheet, and parents mixed them up."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить молчащим",
+          "Chase the silent ones"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          7,
+          12
+        ],
+        "loop": [
+          "не выбрали — снова",
+          "no choice — again"
+        ],
+        "t": [
+          "Половина семей отвечала только после третьего напоминания.",
+          "Half the families answered only after the third reminder."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить оплаты",
+          "Match payments"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          10
+        ],
+        "t": [
+          "Оплату сверял вручную по переводам, семья за семьёй.",
+          "Payments were matched against transfers by hand, family by family."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить споры с комитетом",
+          "Settle disputes"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          3,
+          4
+        ],
+        "t": [
+          "Спорные случаи и скидки обсуждал с родительским комитетом. В печать альбомы класса уходили через 3 недели.",
+          "Disputed cases and discounts were discussed with the parents’ committee. Class albums went to print after 3 weeks."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ретушь и макет",
+          "Retouch and layout"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "ns": 1,
+        "t": [
+          "Ретушь и макет альбома фотограф делал сам — это его основная работа.",
+          "The photographer did the retouching and album layout himself — that is his core work."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разослать личные ссылки",
+          "Send personal links"
+        ],
+        "w": [
+          "Агент личных галерей",
+          "Personal gallery agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент личных галерей присылает каждой семье личную ссылку на фото её ребёнка на Яндекс Диске.",
+          "The personal gallery agent sends each family a personal link to photos of their child on Yandex Disk."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Принять выбор и обложку",
+          "Take picks and cover"
+        ],
+        "w": [
+          "Агент выбора кадров",
+          "Photo selection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          2,
+          1
+        ],
+        "t": [
+          "Агент выбора кадров принимает выбор кадров и обложки и проверяет, сколько фото выбрано, — номера больше не путают.",
+          "The photo selection agent takes the choice of frames and cover and checks how many photos were picked — no more mixed-up numbers."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить не выбравшим",
+          "Remind those yet to pick"
+        ],
+        "w": [
+          "Агент оплат и напоминаний",
+          "Payment and reminder agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          0
+        ],
+        "t": [
+          "Тем, кто ещё не выбрал, агент оплат и напоминаний напоминает сам.",
+          "The payment and reminder agent reminds those who have not chosen yet."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прислать ссылку на оплату",
+          "Send a payment link"
+        ],
+        "w": [
+          "Агент оплат и напоминаний",
+          "Payment and reminder agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          0.5
+        ],
+        "t": [
+          "После выбора тот же агент присылает ссылку на оплату через ЮKassa, и сверять переводы больше не нужно.",
+          "After the choice the same agent sends a YooKassa payment link, so transfers no longer need matching."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Слать сводку вечером",
+          "Send a nightly summary"
+        ],
+        "w": [
+          "Агент оплат и напоминаний",
+          "Payment and reminder agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "par": 1,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждый вечер родительскому комитету и фотографу агент шлёт сводку: кто выбрал, кто оплатил.",
+          "Every evening the agent sends the parents’ committee and the photographer a summary: who has chosen, who has paid."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить споры с комитетом",
+          "Settle disputes"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "Спорные случаи и скидки фотограф по-прежнему решает с родительским комитетом.",
+          "The photographer still settles disputed cases and discounts with the parents’ committee."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Ретушь и макет",
+          "Retouch and layout"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "ns": 1,
+        "t": [
+          "Ретушь и макет — за фотографом, а выбор класса собран за 4 дня вместо трёх недель.",
+          "Retouching and layout stay with the photographer, and a class’s choices are in within 4 days instead of three weeks."
+        ]
+      }
+    ],
+    "end": [
+      "Галереи и оплаты — агентам. Спорные случаи — фотографу.",
+      "Galleries and payments — to the agents. Disputes — to the photographer."
+    ]
+  },
+  "s08-03": {
+    "ru": "8737a1d6d1",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить / накладки в день свадебной съёмки",
+      "How to cut mishaps on a wedding shoot day / 4x"
+    ],
+    "kc": [
+      "накладки",
+      "mishaps"
+    ],
+    "stages": [
+      [
+        "Анкета",
+        "Questionnaire"
+      ],
+      [
+        "План съёмки",
+        "Shooting plan"
+      ],
+      [
+        "Проверки",
+        "Checks"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Расспросить в переписке",
+          "Ask around in chat"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          14,
+          6
+        ],
+        "t": [
+          "Детали дня фотограф выяснял в переписке урывками — около 6 свадеб в месяц в сезон, по часу переписки на каждую.",
+          "The photographer picked up details of the day in chat in bits and pieces — about 6 weddings a month in season, an hour of messages each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Переспросить забытое",
+          "Ask again what was missed"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          3,
+          3
+        ],
+        "loop": [
+          "забыл — снова",
+          "forgot — again"
+        ],
+        "t": [
+          "Половину он забывал и переспрашивал, а что-то так и оставалось невыясненным.",
+          "He forgot half of it and asked again, and some things were never clarified."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Набросать тайминг",
+          "Sketch the timing"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "Тайминг, адреса и контакты сводил в заметках телефона сам.",
+          "He put the timing, addresses and contacts together in his phone notes."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать локации прогулки",
+          "Choose walk locations"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          6
+        ],
+        "t": [
+          "Локации прогулки выбирал сам, но не всегда знал, что прогулка совпадает с закатом.",
+          "He chose the walk locations himself but did not always know the walk would coincide with sunset."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Узнать правила на месте",
+          "Learn the rules on site"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Что в ЗАГСе нельзя снимать со вспышкой, а бабушку надо снять с молодыми, он узнавал на месте — накладки были на каждой пятой свадьбе.",
+          "He learned on site that flash was banned at the registry office or that grandma had to be in a shot with the couple — every fifth wedding had mishaps."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Прислать анкету",
+          "Send the form"
+        ],
+        "w": [
+          "Агент анкеты пары",
+          "Couple questionnaire agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "За 3 недели до свадьбы агент анкеты пары присылает паре в Telegram анкету в Яндекс Формах.",
+          "Three weeks before the wedding the couple questionnaire agent sends the couple a Yandex Forms questionnaire in Telegram."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Напомнить до заполнения",
+          "Remind until it’s filled"
+        ],
+        "w": [
+          "Агент анкеты пары",
+          "Couple questionnaire agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          3,
+          0
+        ],
+        "t": [
+          "Пока анкета не заполнена, агент напоминает — ничего не теряется в переписке.",
+          "Until the form is filled in, the agent keeps reminding — nothing gets lost in chat."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать план съёмки",
+          "Build the shooting plan"
+        ],
+        "w": [
+          "Агент плана съёмки",
+          "Shooting plan agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент плана съёмки собирает тайминг, адреса и дорогу между ними по Яндекс Картам, контакты организатора и ведущего и список групповых фото с именами.",
+          "The shooting plan agent puts together the timing, addresses and travel between them via Yandex Maps, the planner’s and host’s contacts and a list of group shots with names."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Созвон и локации",
+          "Call and locations"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          6
+        ],
+        "t": [
+          "Фотограф созванивается с парой по готовому плану и выбирает локации прогулки.",
+          "The photographer calls the couple with the plan in hand and chooses the walk locations."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сверить ЗАГС и закат",
+          "Check venue and sunset"
+        ],
+        "w": [
+          "Агент проверки погоды и площадки",
+          "Weather and venue check agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент проверки погоды и площадки заранее сверяет правила ЗАГСа и площадки и время заката.",
+          "The weather and venue check agent checks the registry office and venue rules and the sunset time in advance."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Прогноз и запасной план",
+          "Forecast and backup plan"
+        ],
+        "w": [
+          "Агент проверки погоды и площадки",
+          "Weather and venue check agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Накануне он присылает прогноз погоды и запасной план.",
+          "The day before, it sends the weather forecast and a backup plan."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Дождь или сдвиг?",
+          "Rain or a delay?"
+        ],
+        "n": [
+          "Решить, как снимать",
+          "Decide how to shoot"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Как снимать при дожде или сдвиге тайминга, решает фотограф. Накладки теперь на 5% свадеб вместо 20%.",
+          "How to shoot in rain or if the timing shifts is the photographer’s call. Mishaps now hit 5% of weddings instead of 20%."
+        ]
+      }
+    ],
+    "end": [
+      "Анкета и план — агентам. Решения на месте — фотографу.",
+      "Forms and planning — to the agents. Decisions on site — to the photographer."
+    ]
+  },
+  "s08-04": {
+    "ru": "2e96fb2b61",
+    "unit": "hour",
+    "title": [
+      "Как отбирать кадры со свадьбы / в 6 раз быстрее",
+      "How to cull wedding photos / 6 times faster"
+    ],
+    "kc": [
+      "время отбора",
+      "culling time"
+    ],
+    "stages": [
+      [
+        "Брак",
+        "Rejects"
+      ],
+      [
+        "Серии и дубли",
+        "Series and dupes"
+      ],
+      [
+        "Финальный отбор",
+        "Final selection"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Отбраковать смаз",
+          "Reject blurry shots"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1.25,
+          15
+        ],
+        "t": [
+          "После свадьбы фотограф листал 3–4 тысячи кадров в Lightroom и руками отбраковывал смазанные — около 12 съёмок в месяц в сезон.",
+          "After a wedding the photographer scrolled through 3–4 thousand frames in Lightroom and rejected blurry ones by hand — about 12 shoots a month in season."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти закрытые глаза",
+          "Spot closed eyes"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.75,
+          9
+        ],
+        "t": [
+          "Отдельно выискивал кадры с закрытыми глазами и пересветом.",
+          "Separately he hunted for closed eyes and overexposed frames."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать серии",
+          "Sort out the series"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1.5,
+          18
+        ],
+        "t": [
+          "Серии одинаковых кадров разбирал вручную, сравнивая кадр за кадром.",
+          "Series of near-identical frames were sorted by hand, frame by frame."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать лучший в серии",
+          "Pick the best of a series"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          12
+        ],
+        "t": [
+          "В каждой серии выбирал лучший по резкости и лицам — к этому моменту глаз уже уставал.",
+          "In each series he picked the best for sharpness and faces — by then his eyes were tired."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Финальный отбор",
+          "Final selection"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1.5,
+          18
+        ],
+        "t": [
+          "Финальный отбор занимал ещё полтора часа: на одну свадьбу уходило 6 часов, и в сезон отбор копился неделями.",
+          "The final selection took another hour and a half: one wedding took 6 hours, and in season culling piled up for weeks."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Отсеять брак",
+          "Weed out rejects"
+        ],
+        "w": [
+          "Агент отбраковки кадров",
+          "Frame rejection agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.2,
+          0
+        ],
+        "t": [
+          "Сразу после загрузки агент отбраковки кадров убирает смаз, закрытые глаза и пересвет.",
+          "Right after the upload the frame rejection agent removes blur, closed eyes and overexposure."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сгруппировать серии",
+          "Group the series"
+        ],
+        "w": [
+          "Агент отбора лучших в серии",
+          "Best-of-series selection agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент отбора лучших в серии группирует серии и дубли и раскладывает их по частям дня.",
+          "The best-of-series selection agent groups series and duplicates and sorts them by part of the day."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Отметить лучшие",
+          "Flag the best"
+        ],
+        "w": [
+          "Агент отбора лучших в серии",
+          "Best-of-series selection agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "В каждой серии он отмечает лучшие кадры по резкости и выражению лиц.",
+          "In each series it flags the best frames by sharpness and facial expression."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Пересмотреть подборку",
+          "Review the selection"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.4,
+          4.8
+        ],
+        "t": [
+          "Фотограф получает в Lightroom готовую подборку с отметками и пересматривает её.",
+          "The photographer gets a ready, flagged selection in Lightroom and reviews it."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Финальный отбор",
+          "Final selection"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.6,
+          7.2
+        ],
+        "t": [
+          "Финальный отбор — эмоции, сюжет, важные гости — за фотографом: на свадьбу теперь уходит час вместо 6.",
+          "The final selection — emotions, story, key guests — stays with the photographer: a wedding now takes an hour instead of 6."
+        ]
+      }
+    ],
+    "end": [
+      "Брак и дубли — агентам. Финальный отбор — фотографу.",
+      "Rejects and dupes — to the agents. Final selection — to the photographer."
+    ]
+  },
+  "s08-05": {
+    "ru": "17df675053",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза реже срывать / сроки сдачи фотографий",
+      "How to miss photo delivery deadlines / 4x less often"
+    ],
+    "kc": [
+      "сдано позже срока",
+      "delivered late"
+    ],
+    "stages": [
+      [
+        "Сроки",
+        "Deadlines"
+      ],
+      [
+        "Обработка",
+        "Editing"
+      ],
+      [
+        "Сдача",
+        "Delivery"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Держать сроки в голове",
+          "Keep deadlines in mind"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "a": [
+          1,
+          1
+        ],
+        "t": [
+          "Сроки сдачи у всех разные: свадьба — 45 дней, love story — 14, — и фотограф держал в голове до 15 съёмок сразу.",
+          "Every deadline was different — 45 days for a wedding, 14 for a love story — and the photographer kept up to 15 shoots in his head at once."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Взять, о чём напомнили",
+          "Edit whoever chased"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "a": [
+          7,
+          3
+        ],
+        "t": [
+          "Обрабатывал он то, о чём громче напомнили, а не то, у чего ближе срок.",
+          "He edited whatever someone chased loudest, not what was due soonest."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обработать съёмку",
+          "Edit the shoot"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "ns": 1,
+        "t": [
+          "Саму обработку фотограф делал сам — по нескольку дней на съёмку.",
+          "The photographer did the editing on his own — several days per shoot."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить «где наши фото»",
+          "Answer “where are they?”"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "a": [
+          1,
+          5
+        ],
+        "loop": [
+          "не успел — снова",
+          "missed — again"
+        ],
+        "t": [
+          "Клиенты писали «где наши фото», а он отвечал «на этой неделе» и снова не успевал.",
+          "Clients asked “where are our photos?”, and he answered “this week” and missed it again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Договориться о переносе",
+          "Agree a later date"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "a": [
+          3,
+          2
+        ],
+        "t": [
+          "Каждая третья съёмка уходила позже срока, и перенос приходилось выпрашивать задним числом.",
+          "Every third shoot was delivered late, and the delay had to be negotiated after the fact."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Вести сроки по договорам",
+          "Track contract deadlines"
+        ],
+        "w": [
+          "Агент сроков сдачи",
+          "Delivery deadline agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент сроков сдачи ведёт все съёмки со сроками из договоров в Яндекс Таблицах.",
+          "The delivery deadline agent tracks every shoot with its contract deadline in Yandex Sheets."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Расписать обработку",
+          "Schedule the editing"
+        ],
+        "w": [
+          "Агент плана обработки",
+          "Editing plan agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент плана обработки раскладывает обработку по неделям с учётом новых съёмок и присылает фотографу план на неделю в Яндекс Календарь.",
+          "The editing plan agent spreads the editing across weeks, allowing for new shoots, and sends the photographer a weekly plan in Yandex Calendar."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Предупредить о риске",
+          "Flag a risk"
+        ],
+        "w": [
+          "Агент сроков сдачи",
+          "Delivery deadline agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Если съёмка выбивается из графика, агент сроков сдачи заранее предупреждает фотографа.",
+          "If a shoot falls behind schedule, the delivery deadline agent warns the photographer in advance."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Не успевает?",
+          "Falling behind?"
+        ],
+        "n": [
+          "Позвать ретушёра",
+          "Call in a retoucher"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "t": [
+          "Тогда фотограф решает: сдвинуть задачи или отдать часть ретушёру.",
+          "The photographer then decides whether to shift tasks or hand part of the work to a retoucher."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Обработать съёмку",
+          "Edit the shoot"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "ns": 1,
+        "t": [
+          "Обрабатывает фотограф, но теперь в порядке сроков, а не громкости напоминаний.",
+          "The photographer does the editing, but now in order of deadlines rather than of who chases loudest."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сообщить статус",
+          "Send a status update"
+        ],
+        "w": [
+          "Агент статусов клиентам",
+          "Client status agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент статусов клиентам сам пишет в WhatsApp и Telegram: отбор, обработка, дата сдачи — вопросов «где наши фото» почти нет.",
+          "The client status agent writes to clients in WhatsApp and Telegram itself: culling, editing, delivery date — “where are our photos” has all but stopped."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Договориться о переносе",
+          "Agree a later date"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "b": [
+          3,
+          1
+        ],
+        "t": [
+          "Если перенос всё же нужен, фотограф договаривается заранее. Позже срока теперь сдаются 7% съёмок.",
+          "If a delay is unavoidable, the photographer agrees it in advance. Only 7% of shoots are now delivered late."
+        ]
+      }
+    ],
+    "end": [
+      "Сроки и статусы — агентам. Очерёдность — фотографу.",
+      "Deadlines and updates — to the agents. Priorities — to the photographer."
+    ]
+  },
+  "s08-06": {
+    "ru": "7ce3528efe",
+    "unit": "day",
+    "title": [
+      "Как поднять средний чек семейной съёмки / с 9 до 14 тысяч рублей",
+      "How to raise the average family shoot check / from ₽9,000 to ₽14,000"
+    ],
+    "kc": [
+      "средний чек",
+      "average check"
+    ],
+    "stages": [
+      [
+        "Отбор кадров",
+        "Frame selection"
+      ],
+      [
+        "Доплата",
+        "Extra payment"
+      ],
+      [
+        "Галерея",
+        "Gallery"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Отправить превью",
+          "Send previews"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "После съёмки фотограф отправлял превью — около 25 семей в месяц.",
+          "After a shoot the photographer sent out previews — about 25 families a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Сверить номера кадров",
+          "Match frame numbers"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          2,
+          6
+        ],
+        "loop": [
+          "поменяли выбор — снова",
+          "changed their minds — again"
+        ],
+        "t": [
+          "Клиенты присылали номера кадров в WhatsApp списком, путались и меняли выбор, а фотограф сверял всё вручную.",
+          "Clients sent frame numbers as a list in WhatsApp, got confused and changed their minds, and the photographer checked it all by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать про доплату",
+          "Bring up the extra fee"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Про доплату за кадры сверх пакета он писал неловко, и многие брали ровно 20, хотя нравилось больше: средний чек — 9 тысяч.",
+          "He wrote awkwardly about the fee for frames beyond the package, and many took exactly 20 though they liked more: the average check was ₽9,000."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить перевод",
+          "Check the transfer"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          1,
+          1.5
+        ],
+        "t": [
+          "Оплату по СБП сверял по переводам в банке.",
+          "SBP payments were matched against bank transfers."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отретушировать кадры",
+          "Retouch the frames"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "ns": 1,
+        "t": [
+          "Ретушь — 20 кадров по пакету и всё сверх него — фотограф делал сам.",
+          "The photographer did the retouching himself — 20 frames in the package and any extras."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить галерею",
+          "Send the gallery"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          0.5,
+          1.5
+        ],
+        "t": [
+          "Готовую галерею отправлял ссылкой на Яндекс Диск.",
+          "The finished gallery went out as a Yandex Disk link."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Галерея с отметками",
+          "Click-to-pick gallery"
+        ],
+        "w": [
+          "Агент отбора кадров клиентом",
+          "Client frame selection agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.5,
+          0.5
+        ],
+        "t": [
+          "Агент отбора кадров клиентом отправляет галерею превью, где кадры отмечают одним нажатием, — номера больше не путают.",
+          "The client frame selection agent sends a preview gallery where frames are picked with one tap — no more mixed-up numbers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Задать цены на допкадры",
+          "Set extra-frame prices"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Цены на дополнительные кадры и печать задаёт фотограф.",
+          "The photographer sets the prices for extra frames and prints."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать доплату",
+          "Work out the extra fee"
+        ],
+        "w": [
+          "Агент расчёта и оплаты",
+          "Calculation and payment agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент расчёта и оплаты считает доплату за кадры сверх пакета и предлагает печать и фотокнигу.",
+          "The calculation and payment agent works out the fee for frames beyond the package and offers prints and a photo book."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Спорный выбор?",
+          "A disputed pick?"
+        ],
+        "n": [
+          "Решить с клиентом",
+          "Settle with the client"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "t": [
+          "Спорные случаи с выбором решает фотограф.",
+          "Disputed selections are settled by the photographer."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Прислать ссылку на оплату",
+          "Send a payment link"
+        ],
+        "w": [
+          "Агент расчёта и оплаты",
+          "Calculation and payment agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.5,
+          0
+        ],
+        "t": [
+          "Тот же агент присылает ссылку на оплату через СБП или ЮKassa — средний чек вырос до 14 тысяч.",
+          "The same agent sends an SBP or YooKassa payment link — the average check has risen to ₽14,000."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отретушировать кадры",
+          "Retouch the frames"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "ns": 1,
+        "t": [
+          "После оплаты фотограф получает список на ретушь и ретуширует кадры.",
+          "Once paid, the photographer gets the retouching list and retouches the frames."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Отправить галерею",
+          "Send the gallery"
+        ],
+        "w": [
+          "Агент выдачи галереи",
+          "Gallery delivery agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Когда галерея готова, агент выдачи галереи отправляет клиенту ссылку на Яндекс Диск.",
+          "When the gallery is ready, the gallery delivery agent sends the client a Yandex Disk link."
+        ]
+      }
+    ],
+    "end": [
+      "Отбор и оплата — агентам. Ретушь — фотографу.",
+      "Selection and payment — to the agents. Retouching — to the photographer."
+    ]
+  },
+  "s08-07": {
+    "ru": "4481bad2e5",
+    "unit": "day",
+    "title": [
+      "Как публиковать работы в портфолио / в 3 раза чаще",
+      "How to publish portfolio work / 3x more often"
+    ],
+    "kc": [
+      "публикаций в месяц",
+      "posts a month"
+    ],
+    "stages": [
+      [
+        "Кадры",
+        "Frames"
+      ],
+      [
+        "Пост",
+        "Post"
+      ],
+      [
+        "Публикация",
+        "Publishing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Найти и экспортировать",
+          "Find and export"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          2
+        ],
+        "t": [
+          "Лучшие кадры оставались в каталоге Lightroom: для поста их надо было найти и экспортировать, а съёмок — около 20 в месяц.",
+          "The best frames stayed in the Lightroom catalog: for a post they had to be found and exported, with about 20 shoots a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вспомнить про согласие",
+          "Recall the consent"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Перед постом фотограф вспоминал, разрешил ли клиент публикацию, и иногда переспрашивал.",
+          "Before a post the photographer tried to recall whether the client had allowed publication, and sometimes had to ask."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Придумать текст",
+          "Come up with a caption"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          3
+        ],
+        "t": [
+          "Текст к посту придумывал вечером, по 40–45 минут на каждый.",
+          "He came up with the caption in the evening, 40–45 minutes per post."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выложить вручную",
+          "Post by hand"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          1
+        ],
+        "t": [
+          "Выкладывал во ВКонтакте и Telegram-канал вручную — выходило 3–4 поста в месяц, и казалось, что он снимает редко.",
+          "He posted to VK and the Telegram channel by hand — 3–4 posts a month, and it looked as if he rarely shot."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Отметить звёздочкой",
+          "Flag with a star"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Фотограф ставит лучшим кадрам звёздочку в Lightroom — несколько секунд на кадр.",
+          "The photographer gives the best frames a star in Lightroom — a few seconds a frame."
+        ]
+      },
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать в очередь",
+          "Pull into the queue"
+        ],
+        "w": [
+          "Агент очереди публикаций",
+          "Publication queue agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент очереди публикаций забирает отмеченные кадры в очередь.",
+          "The publication queue agent pulls the starred frames into the queue."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Проверить согласие",
+          "Check consent"
+        ],
+        "w": [
+          "Агент проверки согласий",
+          "Consent check agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент проверки согласий сверяет по таблице съёмок, разрешил ли клиент публикацию.",
+          "The consent check agent checks the shoot spreadsheet to see whether the client allowed publication."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать подпись",
+          "Write a caption"
+        ],
+        "w": [
+          "Агент подписей",
+          "Caption agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент подписей пишет короткую подпись по описанию кадра в тоне, который задал фотограф.",
+          "The caption agent writes a short caption from the frame description, in the tone the photographer set."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Важная публикация?",
+          "An important post?"
+        ],
+        "n": [
+          "Поправить текст",
+          "Edit the text"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Тексты к важным публикациям фотограф правит сам.",
+          "The photographer edits the texts for important posts himself."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Опубликовать по графику",
+          "Publish on schedule"
+        ],
+        "w": [
+          "Агент очереди публикаций",
+          "Publication queue agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент очереди публикаций выкладывает во ВКонтакте и Telegram по расписанию, отмечает вышедшее и не ставит одну съёмку подряд — 12 публикаций в месяц вместо 4.",
+          "The publication queue agent posts to VK and Telegram on schedule, marks what has gone out and never runs one shoot twice in a row — 12 posts a month instead of 4."
+        ]
+      }
+    ],
+    "end": [
+      "Очередь и подписи — агентам. Тон и важные тексты — фотографу.",
+      "Queue and captions — to the agents. Tone and key texts — to the photographer."
+    ]
+  },
+  "s08-08": {
+    "ru": "fdb9778c9c",
+    "unit": "day",
+    "title": [
+      "Как получать от организаторов свадеб / на 75% больше заявок",
+      "How to get 75% more inquiries / from wedding planners"
+    ],
+    "kc": [
+      "заявок от партнёров",
+      "partner inquiries"
+    ],
+    "stages": [
+      [
+        "Подрядчики",
+        "Vendors"
+      ],
+      [
+        "Подборки",
+        "Photo sets"
+      ],
+      [
+        "Рекомендации",
+        "Referrals"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Вспомнить подрядчиков",
+          "Recall the vendors"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          7,
+          1.5
+        ],
+        "t": [
+          "Кто работал на свадьбе — декоратор, площадка, организатор, — фотограф вспоминал по памяти, около 6 свадеб в месяц в сезон.",
+          "Who worked at the wedding — decorator, venue, planner — the photographer recalled from memory, about 6 weddings a month in season."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать подборку вечером",
+          "Build a set at night"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          14,
+          7.5
+        ],
+        "t": [
+          "Подрядчики просили фото для портфолио, фотограф обещал и забывал: на подборки нужен был отдельный вечер.",
+          "Vendors asked for photos for their portfolios, and the photographer promised and forgot: the sets needed a whole evening."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отправить подрядчикам",
+          "Send to vendors"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          1.5
+        ],
+        "t": [
+          "Готовую подборку отправляли без просьбы отметить фотографа, а организаторы рекомендовали тех, кто прислал кадры быстро.",
+          "A finished set went out without asking to tag the photographer, and planners recommended whoever sent frames quickly."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Спросить, откуда заявка",
+          "Ask where it came from"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Кто кого привёл, нигде не записывалось: заявок от организаторов и площадок было 12 за сезон.",
+          "Who referred whom was never written down: planners and venues sent 12 inquiries a season."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поддерживать отношения",
+          "Keep in touch"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          7,
+          3
+        ],
+        "t": [
+          "Отношения с организаторами фотограф поддерживал сам — когда хватало времени.",
+          "The photographer kept in touch with planners himself — when there was time."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Найти подрядчиков",
+          "Find the vendors"
+        ],
+        "w": [
+          "Агент подборок для подрядчиков",
+          "Vendor selection agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "После сдачи галереи агент подборок для подрядчиков находит по анкете пары всех подрядчиков свадьбы.",
+          "After the gallery is delivered, the vendor selection agent finds all the wedding’s vendors from the couple’s questionnaire."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отобрать кадры партнёрам",
+          "Pick frames for partners"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          1.5
+        ],
+        "t": [
+          "Фотограф отбирает кадры для партнёров на Яндекс Диске — минут пятнадцать на свадьбу.",
+          "The photographer picks frames for partners on Yandex Disk — about fifteen minutes per wedding."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Разложить по подрядчикам",
+          "Split by vendor"
+        ],
+        "w": [
+          "Агент подборок для подрядчиков",
+          "Vendor selection agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Тот же агент раскладывает их по подрядчикам: декор — декоратору, зал — площадке, тайминг — организатору.",
+          "The same agent splits them by vendor: decor to the decorator, the hall to the venue, the timeline to the planner."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Отправить подборки",
+          "Send the sets"
+        ],
+        "w": [
+          "Агент подборок для подрядчиков",
+          "Vendor selection agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Подборки уходят в Telegram, WhatsApp или ВКонтакте с просьбой отметить фотографа — в тот же день.",
+          "The sets go out on Telegram, WhatsApp or VK with a request to tag the photographer — the same day."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Отметить, кто привёл",
+          "Log who referred"
+        ],
+        "w": [
+          "Агент учёта рекомендаций",
+          "Referral tracking agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент учёта рекомендаций ведёт таблицу партнёров, отмечает, кто привёл заявку, и раз в квартал напоминает поблагодарить самых активных.",
+          "The referral tracking agent keeps the partner spreadsheet, logs who brought each inquiry and reminds the photographer quarterly to thank the most active."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Поддерживать отношения",
+          "Keep in touch"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          7,
+          3
+        ],
+        "t": [
+          "Отношения с организаторами фотограф поддерживает сам и решает, кому дать партнёрскую скидку. Заявок от партнёров — 21 за сезон.",
+          "The photographer keeps up relationships with planners personally and decides who gets a partner discount. Partners now send 21 inquiries a season."
+        ]
+      }
+    ],
+    "end": [
+      "Подборки и учёт — агентам. Отношения — фотографу.",
+      "Photo sets and tracking — to the agents. Relationships — to the photographer."
+    ]
+  },
+  "s08-09": {
+    "ru": "596da8402c",
+    "unit": "day",
+    "title": [
+      "Как сдавать фото для 20 карточек товара / за 1 день вместо 5",
+      "How to deliver photos for 20 product listings / in 1 day instead of 5"
+    ],
+    "kc": [
+      "срок сдачи",
+      "delivery time"
+    ],
+    "stages": [
+      [
+        "Съёмка",
+        "Shooting"
+      ],
+      [
+        "Сцены",
+        "Scenes"
+      ],
+      [
+        "Файлы",
+        "Files"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Снять на белом",
+          "Shoot on white"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Товары по описи фотограф снимал на белом — около 6 заказов и 110 артикулов в месяц.",
+          "The photographer shot the products from the inventory list on white — about 6 orders and 110 SKUs a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Снять сцены в студии",
+          "Shoot scenes in a studio"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2.5,
+          48
+        ],
+        "t": [
+          "Под каждую сцену в интерьере он арендовал студию с реквизитом и снимал отдельно — по целому дню на заказ.",
+          "For each interior scene he rented a studio with props and shot it separately — a full day per order."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Нарезать под 3:4",
+          "Crop to 3:4"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          9
+        ],
+        "t": [
+          "Потом вручную резал кадры под 3:4 — по 5 минут на артикул.",
+          "Then he cropped frames to 3:4 by hand — 5 minutes per SKU."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переименовать по артикулам",
+          "Rename by SKU"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.5,
+          6
+        ],
+        "t": [
+          "Переименовывал файлы по артикулам и раскладывал по папкам. На заказ из 20 товаров уходило 5 дней.",
+          "He renamed files by SKU and sorted them into folders. An order of 20 products took 5 days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать с селлером",
+          "Agree with the seller"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          0.5,
+          6
+        ],
+        "loop": [
+          "правки — снова",
+          "edits — again"
+        ],
+        "t": [
+          "Стиль согласовывал с селлером по готовым кадрам, и правки возвращали к пересъёмке.",
+          "He agreed the style with the seller on finished frames, and edits sent him back to reshoots."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Снять на белом",
+          "Shoot on white"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Фотограф снимает товар только на белом — студию под сцены больше не арендует.",
+          "The photographer shoots the product on white only — no more studio rentals for scenes."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Поставить в сцены",
+          "Place into scenes"
+        ],
+        "w": [
+          "Агент сцен для товара",
+          "Product scene agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "По брифу селлера агент сцен для товара ставит товар в нужные сцены: кухня, ванная, детская.",
+          "Following the seller’s brief, the product scene agent places the product into the scenes needed: kitchen, bathroom, nursery."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отбраковать сцены",
+          "Reject bad scenes"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.1,
+          4
+        ],
+        "t": [
+          "Сцены с искажённой формой, логотипом или цветом фотограф отбраковывает.",
+          "The photographer rejects scenes with a distorted shape, logo or color."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Проверить под WB и Ozon",
+          "Check for WB and Ozon"
+        ],
+        "w": [
+          "Агент требований маркетплейсов",
+          "Marketplace requirements agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент требований маркетплейсов проверяет размер и пропорции под Wildberries и Ozon.",
+          "The marketplace requirements agent checks size and proportions for Wildberries and Ozon."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Разложить по артикулам",
+          "Sort by SKU"
+        ],
+        "w": [
+          "Агент выдачи файлов",
+          "File delivery agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.03,
+          0
+        ],
+        "t": [
+          "Агент выдачи файлов называет файлы по артикулам, раскладывает по папкам на Яндекс Диске и готовит лист согласования.",
+          "The file delivery agent names files by SKU, sorts them into Yandex Disk folders and prepares an approval sheet."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать с селлером",
+          "Agree with the seller"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.3,
+          2
+        ],
+        "t": [
+          "Стиль с селлером фотограф согласует по листу — заказ из 20 товаров сдаётся за 1 день вместо 5.",
+          "The photographer agrees the style with the seller from the sheet — an order of 20 products is delivered in 1 day instead of 5."
+        ]
+      }
+    ],
+    "end": [
+      "Сцены и файлы — агентам. Съёмка и стиль — фотографу.",
+      "Scenes and files — to the agents. Shooting and style — to the photographer."
+    ]
+  },
+  "s08-10": {
+    "ru": "bdd99d2322",
+    "unit": "day",
+    "title": [
+      "Как на 80% чаще возвращать семьи / на следующую съёмку",
+      "How to bring families back for the next shoot / 80% more often"
+    ],
+    "kc": [
+      "вернулись за год",
+      "came back in a year"
+    ],
+    "stages": [
+      [
+        "Даты семьи",
+        "Family dates"
+      ],
+      [
+        "Приглашение",
+        "Invitation"
+      ],
+      [
+        "Запись",
+        "Booking"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать семью в телефон",
+          "Save in the phone"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Базу семей фотограф вёл в телефоне — около 20 новых съёмок в месяц — без дат рождения детей и истории съёмок.",
+          "The photographer kept the family base on the phone — about 20 new shoots a month — without children’s birthdays or shoot history."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать перед Новым годом",
+          "Write before New Year"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          30,
+          6
+        ],
+        "t": [
+          "Постоянным клиентам он писал только перед Новым годом, когда график и так полный.",
+          "He wrote to regular clients only before New Year, when the schedule was full anyway."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать дату впритык",
+          "Find a last-minute date"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          3
+        ],
+        "t": [
+          "О фото в годик семьи вспоминали за неделю до праздника, и дату искали, когда всё уже занято.",
+          "Families remembered the first-birthday photos a week before the party, and a date was hunted for when everything was taken."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать с предоплатой",
+          "Book with prepayment"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "Запись и предоплату по СБП фотограф вёл в переписке сам. Возвращались за год 20% семей.",
+          "The photographer handled booking and SBP prepayment in chat himself. 20% of families came back within a year."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обсудить особую съёмку",
+          "Discuss a custom shoot"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          2,
+          2
+        ],
+        "t": [
+          "Просьбы о нестандартных съёмках разбирал в переписке сам.",
+          "He handled requests for non-standard shoots in chat himself."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Вести даты семей",
+          "Track family dates"
+        ],
+        "w": [
+          "Агент семейных дат",
+          "Family dates agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент семейных дат ведёт базу из 600 семей в Яндекс Таблицах с датами рождения детей и прошлыми съёмками.",
+          "The family dates agent keeps a base of 600 families in Yandex Sheets with children’s birthdays and past shoots."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать за месяц",
+          "Write a month ahead"
+        ],
+        "w": [
+          "Агент семейных дат",
+          "Family dates agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "За месяц до полугода, года или дня рождения агент пишет родителям в WhatsApp с примерами кадров и свободными датами, к Новому году предлагает мини-съёмку.",
+          "A month before a child turns six months, one year or has a birthday, the agent writes to the parents in WhatsApp with sample shots and free dates, and offers a mini-shoot for New Year."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Постоянная семья?",
+          "A regular family?"
+        ],
+        "n": [
+          "Решить о скидке",
+          "Decide on a discount"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Кому из постоянных семей дать скидку, решает фотограф.",
+          "The photographer decides which regular families get a discount."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить через неделю",
+          "Remind after a week"
+        ],
+        "w": [
+          "Агент повторной записи",
+          "Rebooking agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          7,
+          0
+        ],
+        "t": [
+          "Тем, кто промолчал, агент повторной записи напоминает через неделю.",
+          "Those who stay silent get a reminder from the rebooking agent a week later."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Записать с предоплатой",
+          "Book with prepayment"
+        ],
+        "w": [
+          "Агент повторной записи",
+          "Rebooking agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Тот же агент записывает семью и берёт предоплату через СБП.",
+          "The same agent books the family and takes the prepayment via SBP."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Обсудить особую съёмку",
+          "Discuss a custom shoot"
+        ],
+        "w": [
+          "Фотограф",
+          "Photographer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          2
+        ],
+        "t": [
+          "На просьбы о нестандартных съёмках фотограф отвечает сам. Возвращаются за год теперь 36% семей.",
+          "The photographer answers requests for non-standard shoots personally. 36% of families now come back within a year."
+        ]
+      }
+    ],
+    "end": [
+      "Даты и запись — агентам. Скидки — фотографу.",
+      "Dates and booking — to the agents. Discounts — to the photographer."
+    ]
+  }
+}

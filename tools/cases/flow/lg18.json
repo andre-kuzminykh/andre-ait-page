@@ -1,0 +1,3010 @@
+{
+  "lg18-01": {
+    "ru": "36ceaf966d",
+    "unit": "hour",
+    "title": [
+      "Как обрабатывать заявку гостя / за 3 минуты вместо часа",
+      "How to process a guest request / in 3 minutes instead of an hour"
+    ],
+    "kc": [
+      "время обработки",
+      "processing time"
+    ],
+    "stages": [
+      [
+        "Сообщение гостя",
+        "Guest message"
+      ],
+      [
+        "Бронь и ответ",
+        "Booking and reply"
+      ],
+      [
+        "Задача и контроль",
+        "Task and follow-up"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять звонок или сообщение",
+          "Take a call or message"
+        ],
+        "w": [
+          "Администратор ресепшена",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          3000
+        ],
+        "t": [
+          "Около 3 тысяч заявок в сутки по сети. Гости писали в мессенджеры, звонили на ресепшен и в отдел бронирования.",
+          "About 3,000 guest requests a day across the chain. Guests wrote in messengers and called the front desk and the reservations team."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти номер в PMS",
+          "Find a room in the PMS"
+        ],
+        "w": [
+          "Менеджер бронирования",
+          "Reservations clerk"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.3,
+          3000
+        ],
+        "t": [
+          "Свободные номера менеджер бронирования искал в PMS вручную и отвечал гостю, когда доходили руки.",
+          "The reservations clerk searched the PMS for free rooms by hand and replied to the guest when there was a moment."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить по правилам отеля",
+          "Answer per hotel rules"
+        ],
+        "w": [
+          "Администратор ресепшена",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.2,
+          4500
+        ],
+        "t": [
+          "На вопросы о завтраке, парковке и позднем выезде администратор отвечал по правилам своего отеля — в каждом из 25 они свои.",
+          "The receptionist answered questions on breakfast, parking and late check-out by the rules of their hotel — each of the 25 has its own."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Передать службе по телефону",
+          "Phone it through to staff"
+        ],
+        "w": [
+          "Администратор ресепшена",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.5,
+          3000
+        ],
+        "t": [
+          "Просьбу гостя передавали горничной или технику по телефону. От сообщения до задачи службе проходил около часа.",
+          "The guest’s request was phoned through to a housekeeper or technician. About an hour passed from message to task."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить выполнение",
+          "Check it was done"
+        ],
+        "w": [
+          "Администратор ресепшена",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          1000
+        ],
+        "loop": [
+          "не сделали — напомнить",
+          "not done — remind again"
+        ],
+        "t": [
+          "Выполнение проверяли не всегда: если гость писал снова, просьбу передавали ещё раз.",
+          "Completion was not always checked: if the guest wrote again, the request was passed on once more."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять сообщение",
+          "Receive the message"
+        ],
+        "w": [
+          "Агент общения с гостями",
+          "Guest communication agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент общения с гостями принимает сообщения в Telegram, WhatsApp и чате на сайте в любое время — без очереди на телефоне.",
+          "The guest communication agent receives messages in Telegram, WhatsApp and the website chat at any hour — with no phone queue."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Забронировать по PMS",
+          "Book via the PMS"
+        ],
+        "w": [
+          "Агент бронирования",
+          "Booking agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.03,
+          60
+        ],
+        "t": [
+          "Агент бронирования видит актуальную доступность в PMS Shelter и бронирует номер сам.",
+          "The booking agent sees live availability in PMS Shelter and books the room itself."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Ответить по правилам отеля",
+          "Answer per hotel rules"
+        ],
+        "w": [
+          "Агент общения с гостями",
+          "Guest communication agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          90
+        ],
+        "t": [
+          "На вопросы агент общения с гостями отвечает по правилам конкретного отеля, а администраторы выборочно проверяют ответы.",
+          "The guest communication agent answers questions by the rules of the specific hotel, and receptionists spot-check the answers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить сложную ситуацию",
+          "Resolve a tricky situation"
+        ],
+        "w": [
+          "Дежурный администратор",
+          "Duty manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.5,
+          900
+        ],
+        "t": [
+          "Сложные ситуации агент передаёт дежурному администратору вместе с перепиской — он решает их сам.",
+          "The agent passes tricky situations to the duty manager together with the conversation, and the manager resolves them."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Поставить задачу службе",
+          "Assign the task to staff"
+        ],
+        "w": [
+          "Агент координации служб",
+          "Department coordination agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент координации служб сам ставит задачу в системе задач служб: уборка, ремонт, поздний выезд, столик в ресторане.",
+          "The department coordination agent creates the task in the staff task system itself: cleaning, repairs, late check-out, a restaurant table."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Следить за выполнением",
+          "Track completion"
+        ],
+        "w": [
+          "Агент координации служб",
+          "Department coordination agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.2,
+          0
+        ],
+        "t": [
+          "Гость видит статус просьбы, а агент напоминает службе, если задача зависла. От сообщения до задачи — 3 минуты вместо часа.",
+          "The guest sees the request status, and the agent nudges staff if a task stalls. Message to task now takes 3 minutes instead of an hour."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выполнить просьбу гостя",
+          "Fulfill the guest’s request"
+        ],
+        "w": [
+          "Горничная или техник",
+          "Housekeeper or technician"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Убирают, чинят и встречают гостей по-прежнему сотрудники отеля — теперь с понятной задачей и сроком.",
+          "Hotel staff still clean, repair and welcome guests — now with a clear task and deadline."
+        ]
+      }
+    ],
+    "end": [
+      "Брони, ответы и задачи — агентам. Сложные случаи — администратору.",
+      "Bookings, replies, tasks — to the agents. Tricky cases — to the duty manager."
+    ]
+  },
+  "lg18-02": {
+    "ru": "76b0aa9c30",
+    "unit": "day",
+    "title": [
+      "Как в 3 раза сократить долю / негативных отзывов о сети отелей",
+      "How to cut the share of negative / hotel chain reviews 3x"
+    ],
+    "kc": [
+      "негативные отзывы",
+      "negative reviews"
+    ],
+    "stages": [
+      [
+        "Опрос гостя",
+        "Guest survey"
+      ],
+      [
+        "Решение проблемы",
+        "Fixing the issue"
+      ],
+      [
+        "Отзывы",
+        "Reviews"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разослать анкету после выезда",
+          "Send a post-stay survey"
+        ],
+        "w": [
+          "Менеджер по качеству",
+          "Quality manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          160
+        ],
+        "t": [
+          "Анкету отправляли после выезда — около 80 тысяч проживаний в месяц, а заполнял её каждый двадцатый гость.",
+          "The survey went out after check-out — about 80,000 stays a month, and only one guest in twenty filled it in."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Свести анкеты",
+          "Compile the surveys"
+        ],
+        "w": [
+          "Менеджер по качеству",
+          "Quality manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          7,
+          400
+        ],
+        "t": [
+          "Ответы анкет сводили вручную раз в неделю, когда гость давно уехал.",
+          "Survey answers were compiled by hand once a week, long after the guest had left."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать жалобу на месте",
+          "Handle a complaint on site"
+        ],
+        "w": [
+          "Дежурный менеджер",
+          "Duty manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          0.5,
+          2400
+        ],
+        "t": [
+          "Жалобы на месте разбирал дежурный менеджер — если гость сам доходил до ресепшена. Многие молчали до отзыва.",
+          "The duty manager dealt with complaints on site — if the guest came to the front desk. Many said nothing until the review."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Узнать о проблеме из отзыва",
+          "Learn of issues from reviews"
+        ],
+        "w": [
+          "Управляющий отелем",
+          "Hotel manager"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          7,
+          400
+        ],
+        "t": [
+          "О сломанном кондиционере или шуме управляющий узнавал из отзыва на Яндекс Путешествиях или Островке, когда исправить было уже нельзя.",
+          "The hotel manager learned about a broken air conditioner or noise from a review on Yandex Travel or Ostrovok, when it was too late to fix."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на отзыв",
+          "Reply to a review"
+        ],
+        "w": [
+          "Менеджер по качеству",
+          "Quality manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          7,
+          1000
+        ],
+        "t": [
+          "Ответы на отзывы писали вручную, через неделю. Негативных отзывов на площадках было 10%.",
+          "Replies to reviews were written by hand a week later. Negative reviews made up 10% on the platforms."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Спросить в первый вечер",
+          "Ask on the first evening"
+        ],
+        "w": [
+          "Агент опроса гостей",
+          "Guest survey agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "В первый вечер агент опроса гостей спрашивает в Telegram или WhatsApp, всё ли в порядке, — пока гость ещё в отеле.",
+          "On the first evening the guest survey agent asks in Telegram or WhatsApp whether everything is all right — while the guest is still at the hotel."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Оценить настроение",
+          "Gauge mood and urgency"
+        ],
+        "w": [
+          "Агент оценки жалоб",
+          "Complaint assessment agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент оценки жалоб оценивает настроение и срочность и сразу ставит проблему службе в PMS.",
+          "The complaint assessment agent gauges mood and urgency and immediately puts the problem to the right team in the PMS."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Решить проблему гостя",
+          "Fix the guest’s problem"
+        ],
+        "w": [
+          "Дежурный менеджер",
+          "Duty manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.3,
+          600
+        ],
+        "t": [
+          "Дежурный менеджер лично ведёт серьёзные жалобы, остальное служба исправляет по задаче — пока гость ещё в номере.",
+          "The duty manager personally handles serious complaints; the rest is fixed by staff from the task — while the guest is still in the room."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Предложить компенсацию",
+          "Suggest compensation"
+        ],
+        "w": [
+          "Агент вариантов компенсации",
+          "Compensation option agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Для недовольного гостя агент вариантов компенсации предлагает дежурному варианты из утверждённого списка — решает дежурный.",
+          "For an unhappy guest the compensation option agent offers the duty manager options from the approved list, and the manager decides."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Попросить об отзыве",
+          "Ask for a review"
+        ],
+        "w": [
+          "Агент просьб об отзыве",
+          "Review request agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Довольных гостей агент просьб об отзыве просит оставить отзыв на Яндекс Путешествиях, Островке или в 2ГИС.",
+          "The review request agent asks happy guests to leave a review on Yandex Travel, Ostrovok or 2GIS."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на отзыв",
+          "Reply to a review"
+        ],
+        "w": [
+          "Менеджер по качеству",
+          "Quality manager"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          2,
+          650
+        ],
+        "t": [
+          "На отзывы менеджер по качеству отвечает за пару дней. Негативных отзывов — 3% вместо 10%: проблемы решают ещё в отеле, а довольные гости чаще пишут отзывы.",
+          "The quality manager replies to reviews within a couple of days. Negative reviews are down to 3% from 10%: problems are fixed during the stay, and happy guests review more often."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать повторяющиеся",
+          "Fix recurring problems"
+        ],
+        "w": [
+          "Управляющий отелем",
+          "Hotel manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          7,
+          160
+        ],
+        "t": [
+          "Раз в неделю агент оценки жалоб сводит жалобы по отелям сети, и управляющий разбирает повторяющиеся проблемы.",
+          "Once a week the complaint assessment agent sums up complaints across the chain’s hotels, and the hotel manager works through recurring problems."
+        ]
+      }
+    ],
+    "end": [
+      "Опрос, жалобы, отзывы — агентам. Компенсации — дежурному менеджеру.",
+      "Surveys and reviews — to the agents. Compensation — to the duty manager."
+    ]
+  },
+  "lg18-03": {
+    "ru": "d1f6bdb33f",
+    "unit": "day",
+    "title": [
+      "Как устранять утечки и перерасход / в отелях за 1 день вместо 45",
+      "How to fix leaks and overuse in hotels / in 1 day instead of 45"
+    ],
+    "kc": [
+      "срок устранения",
+      "time to fix"
+    ],
+    "stages": [
+      [
+        "Показания",
+        "Meter readings"
+      ],
+      [
+        "Анализ расхода",
+        "Usage analysis"
+      ],
+      [
+        "Устранение",
+        "Fix and check"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Переписать показания",
+          "Copy meter readings"
+        ],
+        "w": [
+          "Главный инженер отеля",
+          "Hotel chief engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          300
+        ],
+        "t": [
+          "Раз в месяц главные инженеры 28 отелей переписывали показания около 600 счётчиков в таблицу.",
+          "Once a month the chief engineers of 28 hotels copied readings from about 600 meters into a spreadsheet."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сравнить счета с прошлым годом",
+          "Compare bills with last year"
+        ],
+        "w": [
+          "Финансист",
+          "Finance analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          10,
+          160
+        ],
+        "t": [
+          "Финансисты сравнивали счета с прошлым годом — без поправки на погоду и загрузку.",
+          "Finance analysts compared bills with last year — without adjusting for weather or occupancy."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать причину перерасхода",
+          "Hunt for the overuse"
+        ],
+        "w": [
+          "Главный инженер отеля",
+          "Hotel chief engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          30,
+          560
+        ],
+        "t": [
+          "Течь в бойлерной или кондиционеры в пустых номерах находили по счёту через месяц-два — и искали причину по всему зданию.",
+          "A boiler room leak or air conditioners running in empty rooms showed up on the bill a month or two later, and the cause was hunted down across the whole building."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Устранить причину",
+          "Fix the cause"
+        ],
+        "w": [
+          "Главный инженер отеля",
+          "Hotel chief engineer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          3,
+          840
+        ],
+        "t": [
+          "Причину устраняли, когда находили, — в среднем через 45 дней после начала перерасхода. Расход на номер в отелях одного класса различался на треть.",
+          "The cause was fixed once found — on average 45 days after the overuse began. Use per room differed by a third between hotels of the same class."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о ремонте",
+          "Decide on repairs"
+        ],
+        "w": [
+          "Технический директор",
+          "Technical director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          10,
+          40
+        ],
+        "t": [
+          "О ремонте и замене оборудования технический директор решал по жалобам инженеров, а не по цифрам расхода.",
+          "The technical director decided on repairs and equipment replacement from engineers’ complaints, not from consumption figures."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать показания",
+          "Collect readings"
+        ],
+        "w": [
+          "Агент сбора показаний",
+          "Meter reading agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.04,
+          0
+        ],
+        "t": [
+          "Каждый час агент сбора показаний забирает данные счётчиков из АСКУЭ и диспетчеризации здания.",
+          "Every hour the meter reading agent pulls meter data from the automated metering system and the building management system."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать расход на номер",
+          "Calculate per-room use"
+        ],
+        "w": [
+          "Агент расхода на занятый номер",
+          "Per occupied room consumption agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.04,
+          20
+        ],
+        "t": [
+          "Агент расхода на занятый номер считает расход с поправкой на погоду и загрузку из PMS и сравнивает отели одного класса.",
+          "The per occupied room consumption agent calculates use adjusted for weather and PMS occupancy and compares hotels of the same class."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "par": 1,
+        "n": [
+          "Найти утечку и перерасход",
+          "Find leaks and overuse"
+        ],
+        "w": [
+          "Агент поиска утечек и перерасхода",
+          "Leak and overuse detection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.04,
+          0
+        ],
+        "t": [
+          "Одновременно агент поиска утечек и перерасхода ловит ночной расход воды без гостей, перетоп в тёплые дни и кондиционеры в свободных номерах.",
+          "At the same time the leak and overuse detection agent catches night-time water use with no guests, overheating on warm days and air conditioning in empty rooms."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Устранить причину",
+          "Fix the cause"
+        ],
+        "w": [
+          "Главный инженер отеля",
+          "Hotel chief engineer"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          450
+        ],
+        "t": [
+          "Инженер отеля получает задачу в Telegram с графиком и местом и устраняет причину в тот же день, а не через полтора месяца.",
+          "The hotel engineer gets a task in Telegram with a chart and the location and fixes the cause the same day, not six weeks later."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о ремонте",
+          "Decide on repairs"
+        ],
+        "w": [
+          "Технический директор",
+          "Technical director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          5,
+          40
+        ],
+        "t": [
+          "Технический директор сети решает о ремонтах и замене оборудования — теперь по цифрам расхода.",
+          "The chain’s technical director decides on repairs and equipment replacement — now based on consumption figures."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Показать рейтинг и экономию",
+          "Report ranking and savings"
+        ],
+        "w": [
+          "Агент расхода на занятый номер",
+          "Per occupied room consumption agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          30,
+          10
+        ],
+        "t": [
+          "Раз в месяц агент расхода на занятый номер показывает в BI рейтинг отелей и экономию: 440 ₽ на занятый номер в сутки вместо 500.",
+          "Once a month the per occupied room consumption agent shows a hotel ranking and savings in BI: ₽440 per occupied room a day instead of ₽500."
+        ]
+      }
+    ],
+    "end": [
+      "Показания и утечки — агентам. Ремонт — главному инженеру.",
+      "Readings and leaks — to the agents. Repairs — to the chief engineer."
+    ]
+  },
+  "lg18-04": {
+    "ru": "5b1390fc71",
+    "unit": "day",
+    "title": [
+      "Как вести цены по спросу / во всех 35 отелях сети, а не в 8 крупных",
+      "How to run demand-based pricing / in all 35 hotels, not just 8 large ones"
+    ],
+    "kc": [
+      "отелей по спросу",
+      "demand-priced hotels"
+    ],
+    "stages": [
+      [
+        "Спрос и рынок",
+        "Demand and market"
+      ],
+      [
+        "Цены",
+        "Pricing"
+      ],
+      [
+        "Каналы продаж",
+        "Sales channels"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить загрузку",
+          "Export occupancy"
+        ],
+        "w": [
+          "Менеджер по доходам",
+          "Revenue manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Раз в неделю трое менеджеров по доходам выгружали загрузку 35 отелей — около 75 тысяч цен на год вперёд.",
+          "Once a week three revenue managers exported occupancy for 35 hotels — about 75,000 prices a year ahead."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Смотреть цены конкурентов",
+          "Check competitor prices"
+        ],
+        "w": [
+          "Менеджер по доходам",
+          "Revenue manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          150
+        ],
+        "t": [
+          "Цены конкурентов смотрели вручную на Островке и Яндекс Путешествиях — успевали только по крупным отелям.",
+          "Competitor prices were checked by hand on Ostrovok and Yandex Travel — there was time only for the large hotels."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сдвинуть цены вручную",
+          "Adjust prices by hand"
+        ],
+        "w": [
+          "Менеджер по доходам",
+          "Revenue manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          200
+        ],
+        "t": [
+          "Ценами по спросу управляли только в 8 крупных отелях, остальные 27 жили по сезонной сетке и упускали выставки и концерты.",
+          "Demand-based pricing covered only the 8 large hotels; the other 27 ran on a seasonal grid and missed trade fairs and concerts."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Согласовать групповые тарифы",
+          "Agree group rates"
+        ],
+        "w": [
+          "Директор по продажам",
+          "Sales director"
+        ],
+        "x": "human",
+        "r": 2800,
+        "a": [
+          3,
+          30
+        ],
+        "t": [
+          "Групповые и корпоративные тарифы директор по продажам согласовывал отдельно.",
+          "The sales director agreed group and corporate rates separately."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Внести цены в каналы",
+          "Enter prices into channels"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Reservations manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          420
+        ],
+        "t": [
+          "Новые цены менеджеры по бронированию в отелях вносили в каналы продаж вручную.",
+          "Reservations managers at the hotels entered new prices into the sales channels by hand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить цены на площадках",
+          "Check prices on OTAs"
+        ],
+        "w": [
+          "Менеджер по бронированию",
+          "Reservations manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          7,
+          350
+        ],
+        "t": [
+          "Цены на площадках проверяли от случая к случаю, и там бывало дешевле, чем на сайте. Доход на номер — 5 тыс. ₽ в сутки.",
+          "Platform prices were checked now and then, and they were sometimes lower than on the website. Revenue per room was ₽5k a day."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Спрогнозировать спрос",
+          "Forecast demand"
+        ],
+        "w": [
+          "Агент прогноза спроса",
+          "Demand forecast agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Каждый день агент прогноза спроса считает спрос по каждому отелю, дате и категории номера — по темпу бронирований и событиям в городе.",
+          "Every day the demand forecast agent forecasts demand for each hotel, date and room type from booking pace and city events."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "par": 1,
+        "n": [
+          "Собрать цены конкурентов",
+          "Collect competitor prices"
+        ],
+        "w": [
+          "Агент цен конкурентов",
+          "Competitor price agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Одновременно агент цен конкурентов собирает цены на Островке и Яндекс Путешествиях — по всем 35 отелям.",
+          "At the same time the competitor price agent collects prices on Ostrovok and Yandex Travel — for all 35 hotels."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить цены",
+          "Propose prices"
+        ],
+        "w": [
+          "Агент рекомендаций цен",
+          "Price recommendation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент рекомендаций цен предлагает цены и ограничения по сроку проживания для каждого отеля, а не только для крупных.",
+          "The price recommendation agent proposes prices and length-of-stay restrictions for every hotel, not just the large ones."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить стратегию и пики",
+          "Approve strategy and peaks"
+        ],
+        "w": [
+          "Менеджер по доходам",
+          "Revenue manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          180
+        ],
+        "t": [
+          "Менеджер по доходам утверждает стратегию и цены на пиковые даты — теперь по всем 35 отелям, а не по восьми.",
+          "The revenue manager approves the strategy and prices for peak dates — now for all 35 hotels, not just eight."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Решить по групповым тарифам",
+          "Decide on group rates"
+        ],
+        "w": [
+          "Директор по продажам",
+          "Sales director"
+        ],
+        "x": "human",
+        "r": 2800,
+        "b": [
+          3,
+          30
+        ],
+        "t": [
+          "По групповым и корпоративным тарифам по-прежнему решает директор по продажам.",
+          "The sales director still decides on group and corporate rates."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отправить в менеджер каналов",
+          "Send to the channel manager"
+        ],
+        "w": [
+          "Агент рекомендаций цен",
+          "Price recommendation agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Утверждённые цены агент рекомендаций цен сам отправляет в менеджер каналов TravelLine.",
+          "The price recommendation agent sends the approved prices to the TravelLine channel manager itself."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Следить за паритетом",
+          "Watch price parity"
+        ],
+        "w": [
+          "Агент паритета цен",
+          "Price parity agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент паритета цен следит, чтобы цены на площадках не были ниже сайта. Доход на номер — 5,45 тыс. ₽ в сутки вместо 5 тыс.",
+          "The price parity agent makes sure platform prices are not below the website’s. Revenue per room is ₽5.45k a day instead of ₽5k."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и цены — агентам. Стратегия — менеджеру по доходам.",
+      "Forecasts and prices — to the agents. Strategy — to the revenue manager."
+    ]
+  },
+  "lg18-05": {
+    "ru": "ac9534c47e",
+    "unit": "day",
+    "title": [
+      "Как отвечать на запрос мероприятия / за 3 часа вместо 2 дней",
+      "How to answer an event inquiry / in 3 hours instead of 2 days"
+    ],
+    "kc": [
+      "время до КП",
+      "time to quote"
+    ],
+    "stages": [
+      [
+        "Запрос",
+        "Inquiry"
+      ],
+      [
+        "Расчёт и КП",
+        "Quote"
+      ],
+      [
+        "Переговоры",
+        "Negotiation"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать запрос",
+          "Read the inquiry"
+        ],
+        "w": [
+          "Менеджер по мероприятиям",
+          "Events manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.25,
+          500
+        ],
+        "t": [
+          "Около тысячи запросов мероприятий и групп в месяц. Менеджер разбирал каждое письмо: даты, участники, залы, номера, питание.",
+          "About 1,000 event and group inquiries a month. The events manager went through each email: dates, attendees, halls, rooms, catering."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Уточнить детали",
+          "Clarify the details"
+        ],
+        "w": [
+          "Менеджер по мероприятиям",
+          "Events manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          500
+        ],
+        "t": [
+          "Недостающее уточняли у заказчика письмами и звонками — по нескольку на запрос.",
+          "Missing details were clarified with the client by email and phone — several per inquiry."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить номера и залы",
+          "Request rooms and halls"
+        ],
+        "w": [
+          "Менеджер по мероприятиям",
+          "Events manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          750
+        ],
+        "t": [
+          "Свободные номера менеджер запрашивал у бронирования, залы — у банкетной службы, и ждал ответа.",
+          "The manager asked reservations for free rooms and the banquet team for halls, and waited for answers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать меню и цены",
+          "Price the menu"
+        ],
+        "w": [
+          "Менеджер банкетной службы",
+          "Banquet manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          500
+        ],
+        "t": [
+          "Меню и цены ресторан и банкетная служба считали отдельно для каждого запроса.",
+          "The restaurant and banquet team priced the menu separately for every inquiry."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести КП вручную",
+          "Assemble the quote by hand"
+        ],
+        "w": [
+          "Менеджер по мероприятиям",
+          "Events manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.25,
+          1000
+        ],
+        "t": [
+          "Всё сводили в КП вручную. Ответ занимал 2 дня, и заказчик к этому времени уже получал предложения конкурентов.",
+          "Everything was pulled together into a quote by hand. The answer took 2 days, and by then the client already had competitors’ offers."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вести переговоры",
+          "Negotiate"
+        ],
+        "w": [
+          "Менеджер по мероприятиям",
+          "Events manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          5,
+          1500
+        ],
+        "t": [
+          "Переговоры и скидки менеджер вёл сам — с теми заказчиками, кто ещё не ушёл к конкурентам.",
+          "The manager handled negotiations and discounts personally — with the clients who had not yet gone to competitors."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать и уточнить",
+          "Parse and clarify"
+        ],
+        "w": [
+          "Агент разбора запросов",
+          "Inquiry parsing agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент разбора запросов разбирает письмо или форму и сам уточняет у заказчика, чего не хватает.",
+          "The inquiry parsing agent reads the email or form and asks the client for whatever is missing."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить номера и залы",
+          "Check rooms and halls"
+        ],
+        "w": [
+          "Агент доступности номеров и залов",
+          "Room and hall availability agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент доступности номеров и залов смотрит свободные номера в PMS и залы в системе бронирования залов — без писем другим отделам.",
+          "The room and hall availability agent checks free rooms in the PMS and halls in the hall booking system — no emails to other departments."
+        ]
+      },
+      {
+        "from": [
+          3,
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать и собрать КП",
+          "Price and build the quote"
+        ],
+        "w": [
+          "Агент расчёта и КП",
+          "Calculation and quote agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент расчёта и КП считает стоимость по групповым тарифам и меню банкета и собирает КП по шаблону сети.",
+          "The calculation and quote agent prices the event at group rates and the banquet menu and builds the quote on the chain’s template."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить и отправить КП",
+          "Check and send the quote"
+        ],
+        "w": [
+          "Менеджер по мероприятиям",
+          "Events manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.1,
+          250
+        ],
+        "t": [
+          "Менеджер по мероприятиям проверяет КП и отправляет его заказчику — через 3 часа после запроса, а не через 2 дня.",
+          "The events manager checks the quote and sends it to the client — 3 hours after the inquiry, not 2 days."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Крупная конференция?",
+          "A major conference?"
+        ],
+        "n": [
+          "Согласовать особые условия",
+          "Agree special terms"
+        ],
+        "w": [
+          "Директор по продажам",
+          "Sales director"
+        ],
+        "x": "human",
+        "r": 2800,
+        "t": [
+          "Крупные конференции и особые условия решает директор по продажам.",
+          "The sales director decides on major conferences and special terms."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Вести переговоры",
+          "Negotiate"
+        ],
+        "w": [
+          "Менеджер по мероприятиям",
+          "Events manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          4,
+          1200
+        ],
+        "t": [
+          "Переговоры и скидки по-прежнему ведёт менеджер — но теперь он отвечает первым, а варианты пересчитывает агент расчёта и КП.",
+          "The manager still handles negotiations and discounts — but now answers first, and the calculation and quote agent recalculates the options."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Напомнить о сроке брони",
+          "Remind of the hold deadline"
+        ],
+        "w": [
+          "Агент расчёта и КП",
+          "Calculation and quote agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент расчёта и КП напоминает заказчику о сроке брони, чтобы залы и номера не держали впустую.",
+          "The calculation and quote agent reminds the client of the hold deadline so rooms and halls are not held for nothing."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор и расчёт — агентам. Переговоры — менеджеру по мероприятиям.",
+      "Parsing and pricing — to the agents. Negotiations — to the events manager."
+    ]
+  },
+  "lg18-06": {
+    "ru": "a6bd47cb7d",
+    "unit": "day",
+    "title": [
+      "Как отвечать франчайзи / за 2 часа вместо 2 дней",
+      "How to answer franchisees / in 2 hours instead of 2 days"
+    ],
+    "kc": [
+      "время ответа",
+      "response time"
+    ],
+    "stages": [
+      [
+        "Вопрос",
+        "Request"
+      ],
+      [
+        "Ответ или заявка",
+        "Answer or ticket"
+      ],
+      [
+        "Контроль",
+        "Follow-up"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять вопрос франчайзи",
+          "Take a franchisee question"
+        ],
+        "w": [
+          "Менеджер по партнёрам",
+          "Partner manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.5,
+          330
+        ],
+        "t": [
+          "Около 4 тысяч запросов в месяц от франчайзи 360 ресторанов. Писали менеджеру по партнёрам в мессенджер и на почту.",
+          "About 4,000 requests a month from franchisees running 360 restaurants. They wrote to the partner manager in messengers and by email."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти ответ в регламентах",
+          "Search the regulations"
+        ],
+        "w": [
+          "Менеджер по партнёрам",
+          "Partner manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          1300
+        ],
+        "t": [
+          "Как готовить новое блюдо или когда стартует акция, менеджер искал в стандартах, техкартах и регламентах сам.",
+          "How to make a new dish or when a promotion starts — the manager looked it up in the standards, recipe cards and regulations personally."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переслать вопрос отделу",
+          "Forward to a department"
+        ],
+        "w": [
+          "Менеджер по партнёрам",
+          "Partner manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          230
+        ],
+        "t": [
+          "Вопросы про оборудование, закупки и маркетинг пересылали в отделы письмом.",
+          "Questions on equipment, purchasing and marketing were forwarded to departments by email."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить из отдела",
+          "Answer from the department"
+        ],
+        "w": [
+          "Специалист отдела",
+          "Department specialist"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          1,
+          700
+        ],
+        "t": [
+          "В отделе вопрос разбирали без контекста и часто переспрашивали.",
+          "The department handled the question without context and often had to ask again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Напомнить отделу о сроке",
+          "Chase the department"
+        ],
+        "w": [
+          "Менеджер по партнёрам",
+          "Partner manager"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.5,
+          350
+        ],
+        "loop": [
+          "не ответили — снова",
+          "no reply — chase again"
+        ],
+        "t": [
+          "Менеджер напоминал отделам о сроке по нескольку раз. Ответ занимал до 2 дней, рестораны тем временем работали не по стандарту.",
+          "The manager chased departments several times. An answer took up to 2 days, and meanwhile restaurants worked off-standard."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять вопрос",
+          "Take the question"
+        ],
+        "w": [
+          "Агент ответов по стандартам",
+          "Standards answer agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент ответов по стандартам принимает вопросы в Telegram и на портале партнёров круглосуточно.",
+          "The standards answer agent takes questions in Telegram and on the partner portal around the clock."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Ответить по стандартам",
+          "Answer per the standards"
+        ],
+        "w": [
+          "Агент ответов по стандартам",
+          "Standards answer agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.02,
+          40
+        ],
+        "t": [
+          "Он отвечает по стандартам, техкартам, регламентам и графику акций — со ссылкой на документ.",
+          "It answers from the standards, recipe cards, regulations and promotion calendar — with a link to the document."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Спорный вопрос?",
+          "A disputed issue?"
+        ],
+        "n": [
+          "Решить спорный вопрос",
+          "Settle the dispute"
+        ],
+        "w": [
+          "Менеджер по партнёрам",
+          "Partner manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "t": [
+          "Спорные вопросы агент передаёт менеджеру по партнёрам — он ведёт отношения с франчайзи и решает сам.",
+          "The agent passes disputed issues to the partner manager, who manages the relationship with the franchisee and decides."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Поставить заявку в отдел",
+          "File a ticket with the dept"
+        ],
+        "w": [
+          "Агент заявок франчайзи",
+          "Franchisee request agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Заявки на оборудование, закупки и маркетинг агент заявок франчайзи сам ставит в систему заявок профильного отдела — со всеми деталями.",
+          "The franchisee request agent files requests for equipment, purchasing and marketing in the relevant department’s ticket system itself — with all the details."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Выполнить заявку",
+          "Handle the ticket"
+        ],
+        "w": [
+          "Специалист отдела",
+          "Department specialist"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1,
+          600
+        ],
+        "t": [
+          "Отдел получает заявку с контекстом и выполняет её без переспросов.",
+          "The department receives the ticket with context and handles it without asking again."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Следить за сроком",
+          "Track the deadline"
+        ],
+        "w": [
+          "Агент заявок франчайзи",
+          "Franchisee request agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Срок заявки агент отслеживает сам и напоминает отделу. В среднем ответ приходит за 2 часа вместо 2 дней.",
+          "The agent tracks each ticket’s deadline and reminds the department. On average an answer now comes in 2 hours instead of 2 days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Показать частые вопросы",
+          "Report frequent questions"
+        ],
+        "w": [
+          "Агент частых вопросов",
+          "Frequent question agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          7,
+          10
+        ],
+        "t": [
+          "Агент частых вопросов показывает руководителю франчайзинга, о чём спрашивают чаще всего, — по ним правят стандарты.",
+          "The frequent question agent shows the head of franchising what is asked most often, and the standards are updated accordingly."
+        ]
+      }
+    ],
+    "end": [
+      "Ответы и заявки — агентам. Отношения — менеджеру по партнёрам.",
+      "Answers and tickets — to the agents. Relationships — to the partner manager."
+    ]
+  },
+  "lg18-07": {
+    "ru": "49fbe4cb8f",
+    "unit": "day",
+    "title": [
+      "Как оценивать помещение под новый ресторан / за 3 дня вместо 3 недель",
+      "How to evaluate a site for a new restaurant / in 3 days instead of 3 weeks"
+    ],
+    "kc": [
+      "срок оценки",
+      "evaluation time"
+    ],
+    "stages": [
+      [
+        "Данные о локации",
+        "Location data"
+      ],
+      [
+        "Прогноз выручки",
+        "Revenue forecast"
+      ],
+      [
+        "Решение",
+        "Decision"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать трафик и конкурентов",
+          "Gather traffic and rivals"
+        ],
+        "w": [
+          "Специалист по развитию",
+          "Development specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          5,
+          1500
+        ],
+        "t": [
+          "Около 150 предложений помещений в месяц. Трафик, конкурентов в 2ГИС и данные о районе специалисты по развитию собирали вручную.",
+          "About 150 site offers a month. Development specialists gathered traffic, competitors on 2GIS and neighborhood data by hand."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Осмотреть помещение",
+          "Inspect the site"
+        ],
+        "w": [
+          "Специалист по развитию",
+          "Development specialist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          2,
+          600
+        ],
+        "t": [
+          "Помещение специалист осматривал сам и вёл переговоры с арендодателем.",
+          "The specialist inspected the site personally and negotiated with the landlord."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Построить прогноз в Excel",
+          "Build a forecast in Excel"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          5,
+          1200
+        ],
+        "t": [
+          "Аналитик строил прогноз выручки в Excel, подбирая похожие рестораны сети вручную.",
+          "An analyst built the revenue forecast in Excel, picking similar restaurants in the chain by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать окупаемость",
+          "Calculate the payback"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          450
+        ],
+        "t": [
+          "Окупаемость при предложенной аренде считали отдельно, по нескольку вариантов на помещение.",
+          "Payback at the proposed rent was calculated separately, several scenarios per site."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подготовить записку комитету",
+          "Prepare the committee memo"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          300
+        ],
+        "t": [
+          "Записку для комитета собирали из таблиц и скриншотов. Оценка занимала до 3 недель, и хорошие помещения уходили.",
+          "The committee memo was put together from spreadsheets and screenshots. Evaluation took up to 3 weeks, and good sites were lost."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить об открытии",
+          "Decide on opening"
+        ],
+        "w": [
+          "Инвестиционный комитет",
+          "Investment committee"
+        ],
+        "x": "human",
+        "r": 4000,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "Инвестиционный комитет решал об открытии, но каждое пятое открытие не выходило на план.",
+          "The investment committee decided on opening, but one opening in five missed its plan."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать данные о локации",
+          "Gather location data"
+        ],
+        "w": [
+          "Агент данных о локации",
+          "Location data agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.2,
+          30
+        ],
+        "t": [
+          "По адресу агент данных о локации собирает пешеходный и автомобильный трафик, конкурентов и их средний чек, жилые дома, офисы и вузы рядом.",
+          "From the address the location data agent gathers foot and car traffic, competitors and their average bill, and nearby homes, offices and universities."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "par": 1,
+        "n": [
+          "Осмотреть помещение",
+          "Inspect the site"
+        ],
+        "w": [
+          "Специалист по развитию",
+          "Development specialist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          2,
+          600
+        ],
+        "t": [
+          "Одновременно специалист по развитию осматривает помещение и ведёт переговоры с арендодателем.",
+          "At the same time the development specialist inspects the site and negotiates with the landlord."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Спрогнозировать выручку",
+          "Forecast revenue"
+        ],
+        "w": [
+          "Агент прогноза выручки",
+          "Revenue forecast agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.3,
+          60
+        ],
+        "t": [
+          "Агент прогноза выручки сравнивает локацию с похожими ресторанами сети и считает выручку и срок окупаемости при предложенной аренде.",
+          "The revenue forecast agent compares the location with similar restaurants in the chain and calculates revenue and payback at the proposed rent."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Собрать карточку",
+          "Build the committee card"
+        ],
+        "w": [
+          "Агент карточки для комитета",
+          "Committee card agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент карточки для комитета собирает карту, расчёт и риски в одну карточку.",
+          "The committee card agent puts the map, the calculation and the risks into a single card."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить об открытии",
+          "Decide on opening"
+        ],
+        "w": [
+          "Инвестиционный комитет",
+          "Investment committee"
+        ],
+        "x": "human",
+        "r": 4000,
+        "b": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Комитет решает об открытии по готовой карточке. Оценка помещения занимает 3 дня вместо 3 недель.",
+          "The committee decides on opening from the ready card. Evaluating a site takes 3 days instead of 3 weeks."
+        ]
+      }
+    ],
+    "end": [
+      "Данные и прогноз — агентам. Решение — инвестиционному комитету.",
+      "Data and forecast — to the agents. Decision — to the investment committee."
+    ]
+  },
+  "lg18-08": {
+    "ru": "1484bc7d66",
+    "unit": "day",
+    "title": [
+      "Как в 3 раза сократить критические нарушения / на кухнях ресторанов сети",
+      "How to cut critical violations / in chain restaurant kitchens 3x"
+    ],
+    "kc": [
+      "точки с нарушениями",
+      "failing restaurants"
+    ],
+    "stages": [
+      [
+        "Журналы и датчики",
+        "Logs and sensors"
+      ],
+      [
+        "Отклонения",
+        "Deviations"
+      ],
+      [
+        "Аудит",
+        "Audit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Заполнить журнал ХАССП",
+          "Fill in the HACCP log"
+        ],
+        "w": [
+          "Сотрудник смены",
+          "Shift crew member"
+        ],
+        "x": "human",
+        "r": 350,
+        "ns": 1,
+        "t": [
+          "Около 20 тысяч чек-листов в сутки по 650 ресторанам. Смены заполняли журналы ХАССП на бумаге или в планшете, часто задним числом.",
+          "About 20,000 checklists a day across 650 restaurants. Shifts filled in HACCP logs on paper or a tablet, often after the fact."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать тревоги датчиков",
+          "Handle sensor alarms"
+        ],
+        "w": [
+          "Директор ресторана",
+          "Restaurant manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          650
+        ],
+        "t": [
+          "Датчики холодильников слали тревоги, но их почти никто не разбирал: директор ресторана смотрел их, когда было время.",
+          "Fridge sensors sent alarms, but hardly anyone dealt with them: the restaurant manager looked when there was time."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить журналы",
+          "Check the logs"
+        ],
+        "w": [
+          "Территориальный управляющий",
+          "Area manager"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          7,
+          2600
+        ],
+        "t": [
+          "Территориальные управляющие проверяли журналы на визитах — выборочно и не каждую неделю.",
+          "Area managers checked the logs during visits — selectively and not every week."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести выездной аудит",
+          "Run an on-site audit"
+        ],
+        "w": [
+          "Аудитор по качеству",
+          "Quality auditor"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          90,
+          5200
+        ],
+        "t": [
+          "Нарушения всплывали на выездном аудите раз в квартал или на проверке Роспотребнадзора: критические — у 16% ресторанов.",
+          "Violations surfaced at the quarterly on-site audit or a Rospotrebnadzor inspection: critical ones at 16% of restaurants."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Устранить нарушения",
+          "Fix the violations"
+        ],
+        "w": [
+          "Директор ресторана",
+          "Restaurant manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          7,
+          1300
+        ],
+        "t": [
+          "Нарушения после аудита ресторан устранял неделями, а до следующего аудита никто не проверял.",
+          "After an audit the restaurant took weeks to fix violations, and nobody checked until the next audit."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Заполнить чек-лист смены",
+          "Fill in the shift checklist"
+        ],
+        "w": [
+          "Сотрудник смены",
+          "Shift crew member"
+        ],
+        "x": "human",
+        "r": 350,
+        "ns": 1,
+        "t": [
+          "Смена заполняет электронный чек-лист как раньше, только в момент проверки, а не в конце дня.",
+          "The shift fills in the electronic checklist as before, but at the moment of the check rather than at the end of the day."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Следить за температурами",
+          "Watch temperatures"
+        ],
+        "w": [
+          "Агент контроля температур",
+          "Temperature control agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент контроля температур следит за датчиками холодильников и тепловых линий и ловит отклонение в ту же минуту.",
+          "The temperature control agent watches fridge and hot line sensors and catches a deviation within the minute."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "par": 1,
+        "n": [
+          "Проверить чек-листы",
+          "Check the checklists"
+        ],
+        "w": [
+          "Агент проверки чек-листов",
+          "Checklist check agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Одновременно агент проверки чек-листов находит пропуски и записи задним числом.",
+          "At the same time the checklist check agent finds gaps and backdated entries."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Исправить с фото",
+          "Fix it with a photo"
+        ],
+        "w": [
+          "Директор ресторана",
+          "Restaurant manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.2,
+          900
+        ],
+        "t": [
+          "Ресторан сразу получает задачу в системе заявок и закрывает её фото исправления — в тот же день, а не после аудита.",
+          "The restaurant gets a task in the ticket system straight away and closes it with a photo of the fix — the same day, not after an audit."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Составить риск-рейтинг",
+          "Rank restaurants by risk"
+        ],
+        "w": [
+          "Агент риск-рейтинга ресторанов",
+          "Restaurant risk ranking agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          7,
+          10
+        ],
+        "t": [
+          "Каждую неделю агент риск-рейтинга ресторанов составляет рейтинг в BI — аудиторы видят, где проблемы.",
+          "Every week the restaurant risk ranking agent builds a ranking in BI, so auditors can see where the problems are."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить ресторан на месте",
+          "Inspect at-risk restaurants"
+        ],
+        "w": [
+          "Аудитор по качеству",
+          "Quality auditor"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          30,
+          2200
+        ],
+        "t": [
+          "Аудитор по качеству едет прежде всего в рестораны из зоны риска, в остальные — реже. Критические нарушения — у 5% ресторанов вместо 16%.",
+          "The quality auditor goes first to restaurants in the risk zone and less often to the rest. Critical violations are found at 5% of restaurants instead of 16%."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Закрыть точку?",
+          "Close the location?"
+        ],
+        "n": [
+          "Решить о закрытии",
+          "Decide on closure"
+        ],
+        "w": [
+          "Директор по качеству",
+          "Quality director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "t": [
+          "Закрыть точку или сменить поставщика решает директор по качеству.",
+          "Whether to close a location or change a supplier is up to the quality director."
+        ]
+      }
+    ],
+    "end": [
+      "Датчики и чек-листы — агентам. Проверки на месте — аудитору.",
+      "Sensors and checklists — to the agents. On-site checks — to the auditor."
+    ]
+  },
+  "lg18-09": {
+    "ru": "bdd0d43a37",
+    "unit": "day",
+    "title": [
+      "Как сократить потери на сверке с агрегаторами / доставки с 30 до 8 млн ₽",
+      "How to cut delivery aggregator reconciliation losses / from ₽30M to ₽8M"
+    ],
+    "kc": [
+      "потери на сверке",
+      "losses on errors"
+    ],
+    "stages": [
+      [
+        "Отчёт агрегатора",
+        "Aggregator report"
+      ],
+      [
+        "Сверка",
+        "Reconciliation"
+      ],
+      [
+        "Претензии и 1С",
+        "Claims and posting"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Скачать отчёты агрегаторов",
+          "Download aggregator reports"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          120
+        ],
+        "t": [
+          "Около 15 тысяч заказов доставки в сутки через три агрегатора. Бухгалтеры скачивали отчёты из личных кабинетов вручную.",
+          "About 15,000 delivery orders a day through three aggregators. Accountants downloaded the reports from the partner accounts by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить выборку заказов",
+          "Spot-check orders"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          1600
+        ],
+        "t": [
+          "С кассой в iiko сверяли только выборку: заказов слишком много, чтобы проверить каждый.",
+          "Only a sample was checked against the iiko till data: there were too many orders to check each one."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать расхождения",
+          "Investigate discrepancies"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          600
+        ],
+        "t": [
+          "Двойные комиссии, штрафы за опоздания чужих курьеров и возвраты без причины чаще всего проходили незамеченными.",
+          "Double commissions, fines for other couriers’ delays and refunds without reason mostly went unnoticed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать претензию",
+          "Write a claim"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          10,
+          200
+        ],
+        "t": [
+          "Претензии агрегаторам писали редко и поздно — потери на расхождениях доходили до 30 млн ₽ в год.",
+          "Claims to aggregators were written rarely and late — discrepancy losses reached ₽30M a year."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разнести проводки в 1С",
+          "Post entries in 1C"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          800
+        ],
+        "t": [
+          "Суммы по каждому агрегатору и ресторану разносили в 1С:Бухгалтерию вручную.",
+          "Amounts for each aggregator and restaurant were posted in 1C:Accounting by hand."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать отчёты",
+          "Pull the reports"
+        ],
+        "w": [
+          "Агент построчной сверки заказов",
+          "Order line reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждый день агент построчной сверки заказов забирает отчёты из личных кабинетов агрегаторов.",
+          "Every day the order line reconciliation agent pulls reports from the aggregators’ partner accounts."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить каждый заказ",
+          "Reconcile every order"
+        ],
+        "w": [
+          "Агент построчной сверки заказов",
+          "Order line reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент сверяет отчёты с заказами в iiko построчно — все 15 тысяч в сутки: комиссию по договору, промокоды, штрафы, возвраты и отмены.",
+          "The agent reconciles the reports with iiko orders line by line — all 15,000 a day: contract commission, promo codes, fines, refunds and cancellations."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Найти ошибки удержаний",
+          "Find withholding errors"
+        ],
+        "w": [
+          "Агент поиска ошибок удержаний",
+          "Withholding error search agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент поиска ошибок удержаний находит двойные комиссии, чужие штрафы и возвраты без причины и собирает доказательства.",
+          "The withholding error search agent finds double commissions, other couriers’ fines and refunds without reason, and gathers evidence."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить претензию",
+          "Draft a claim"
+        ],
+        "w": [
+          "Агент претензий агрегаторам",
+          "Aggregator claim agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          0
+        ],
+        "t": [
+          "Агент претензий агрегаторам готовит претензию с доказательствами по каждой ошибке.",
+          "The aggregator claim agent drafts a claim with evidence for each error."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить претензию",
+          "Review the claim"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          250
+        ],
+        "t": [
+          "Бухгалтер проверяет претензию перед отправкой по ЭДО или почте. Потери — 8 млн ₽ в год вместо 30.",
+          "The accountant reviews each claim before it goes out via EDI or email. Losses are ₽8M a year instead of ₽30M."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Ошибки повторяются?",
+          "Errors keep recurring?"
+        ],
+        "n": [
+          "Обсудить условия",
+          "Renegotiate terms"
+        ],
+        "w": [
+          "Финансовый директор",
+          "Finance director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "t": [
+          "Если ошибки повторяются из месяца в месяц, финансовый директор обсуждает с агрегатором условия договора.",
+          "If errors recur month after month, the finance director renegotiates the contract terms with the aggregator."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить проводки",
+          "Prepare 1C entries"
+        ],
+        "w": [
+          "Агент построчной сверки заказов",
+          "Order line reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Сверенные суммы агент построчной сверки заказов готовит к проводке в 1С — бухгалтеру остаётся проверить и провести.",
+          "The order line reconciliation agent prepares the reconciled amounts for posting in 1C — the accountant only checks and posts them."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и претензии — агентам. Проверка претензий — бухгалтеру.",
+      "Reconciliation, claims — to the agents. Claim review — to the accountant."
+    ]
+  },
+  "lg18-10": {
+    "ru": "f27e181a88",
+    "unit": "day",
+    "title": [
+      "Как заказывать заготовки на фабрике-кухне / за 5 минут вместо 30",
+      "How to order prepped items from the central kitchen / in 5 minutes instead of 30"
+    ],
+    "kc": [
+      "время на заказ",
+      "order time"
+    ],
+    "stages": [
+      [
+        "Заказ ресторанов",
+        "Restaurant orders"
+      ],
+      [
+        "Производство",
+        "Production"
+      ],
+      [
+        "Остатки и списания",
+        "Stock and write-offs"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Заказать заготовки на глаз",
+          "Order prepped items by eye"
+        ],
+        "w": [
+          "Шеф-повар ресторана",
+          "Restaurant head chef"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.0625,
+          2100
+        ],
+        "t": [
+          "Каждый вечер шеф-повара 140 ресторанов заказывали заготовки на глаз, с запасом, — по полчаса на заказ.",
+          "Every evening the head chefs of 140 restaurants ordered prepped items by eye, with a margin — half an hour per order."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести заказы в план",
+          "Add up orders into a plan"
+        ],
+        "w": [
+          "Технолог производства",
+          "Production planner"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.3,
+          300
+        ],
+        "t": [
+          "Фабрика-кухня производила по сумме заказов: технолог сводил 140 заказов в план цехов вручную.",
+          "The central kitchen produced to the sum of orders: a planner added up 140 orders into a plan for the shops by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить заявку на сырьё",
+          "Request raw materials"
+        ],
+        "w": [
+          "Специалист по закупкам",
+          "Buyer"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          180
+        ],
+        "t": [
+          "Заявку на сырьё считали отдельно от плана, и о нехватке узнавали в последний момент.",
+          "The raw material request was worked out separately from the plan, and shortages came to light at the last moment."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Произвести заготовки",
+          "Produce the items"
+        ],
+        "w": [
+          "Повара фабрики-кухни",
+          "Central kitchen cooks"
+        ],
+        "x": "human",
+        "r": 500,
+        "ns": 1,
+        "t": [
+          "Около 25 тонн продукции в сутки повара фабрики-кухни производили по сумме заказов.",
+          "The central kitchen cooks produced about 25 tonnes a day to the sum of orders."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Списать излишки",
+          "Write off surplus"
+        ],
+        "w": [
+          "Су-шеф ресторана",
+          "Restaurant sous-chef"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          1260
+        ],
+        "t": [
+          "Излишки в ресторанах списывали по сроку годности — 6% заготовок, а хиты к вечеру заканчивались.",
+          "Restaurants wrote off surplus at expiry — 6% of prepped items — while bestsellers ran out by evening."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Спрогнозировать продажи",
+          "Forecast dish sales"
+        ],
+        "w": [
+          "Агент прогноза продаж блюд",
+          "Dish sales forecast agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент прогноза продаж блюд прогнозирует продажи каждого блюда в каждом ресторане по данным iiko с учётом дня недели, погоды и акций.",
+          "The dish sales forecast agent forecasts sales of every dish in every restaurant from iiko data, allowing for the day of the week, weather and promotions."
+        ]
+      },
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Предложить заказ",
+          "Suggest the order"
+        ],
+        "w": [
+          "Агент заказа заготовок",
+          "Prepped item order agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент заказа заготовок считает заказ с учётом остатков и предлагает его шеф-повару.",
+          "The prepped item order agent works out the order allowing for stock on hand and suggests it to the head chef."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Подтвердить заказ",
+          "Confirm the order"
+        ],
+        "w": [
+          "Шеф-повар ресторана",
+          "Restaurant head chef"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.01,
+          350
+        ],
+        "t": [
+          "Шеф-повар ресторана проверяет и подтверждает заказ — за 5 минут вместо получаса.",
+          "The restaurant head chef checks and confirms the order — in 5 minutes instead of half an hour."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Спланировать цеха и сырьё",
+          "Plan shops and materials"
+        ],
+        "w": [
+          "Агент плана производства",
+          "Production plan agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Из подтверждённых заказов агент плана производства собирает план по цехам и заявку на сырьё в 1С:ERP и заранее предупреждает о риске нехватки.",
+          "From confirmed orders the production plan agent builds the plan for each shop and the raw material request in 1C:ERP, and warns of shortage risks in advance."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить план смен",
+          "Approve the shift plan"
+        ],
+        "w": [
+          "Директор производства",
+          "Production director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          0.2,
+          60
+        ],
+        "t": [
+          "Директор производства утверждает план смен и решает, что делать при нехватке сырья.",
+          "The production director approves the shift plan and decides what to do when raw materials run short."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Произвести заготовки",
+          "Produce the items"
+        ],
+        "w": [
+          "Повара фабрики-кухни",
+          "Central kitchen cooks"
+        ],
+        "x": "human",
+        "r": 500,
+        "ns": 1,
+        "t": [
+          "Фабрика-кухня производит по плану — столько, сколько рестораны продадут завтра.",
+          "The central kitchen produces to plan — as much as the restaurants will sell tomorrow."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Списать излишки",
+          "Write off surplus"
+        ],
+        "w": [
+          "Су-шеф ресторана",
+          "Restaurant sous-chef"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          760
+        ],
+        "t": [
+          "Излишков меньше, и списывать приходится реже: 3,6% заготовок вместо 6%, а хиты не кончаются к вечеру.",
+          "There is less surplus to write off: 3.6% of prepped items instead of 6%, and bestsellers no longer run out by evening."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и заказ — агентам. Подтверждение — шеф-повару.",
+      "Forecast and orders — to the agents. Confirmation — to the head chef."
+    ]
+  }
+}

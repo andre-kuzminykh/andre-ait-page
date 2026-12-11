@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#050505">
 <meta name="color-scheme" content="dark">
 <!-- FR-SITE287: собрано tools/build_case_pages.py из assets/cases/en.json — правьте их, не этот файл -->
-<title>How to triage a cloud outage in 20 minutes instead of an hour — AI transformation case | Andre AI</title>
-<meta name="description" content="The on-call engineer spent an hour in the logs before understanding the cause of an outage. Now agents collect the context and cost options in 20 minutes.">
+<title>How to triage a cloud outage in 10 minutes instead of an hour — AI transformation case | Andre AI</title>
+<meta name="description" content="The on-call engineer spent an hour in the logs before understanding the cause of an outage. Now agents collect the context and cost options, and triage takes 10 minutes.">
 <link rel="canonical" href="https://andre.technology/cases/md15-03/">
 <link rel="alternate" hreflang="en" href="https://andre.technology/cases/md15-03/">
 <link rel="alternate" hreflang="ru" href="https://andre.technology/cases/ru/md15-03/">
@@ -21,78 +21,131 @@
 <meta property="og:url" content="https://andre.technology/cases/md15-03/">
 <meta property="og:site_name" content="Andre AI Technologies">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="How to triage a cloud outage in 20 minutes instead of an hour">
-<meta property="og:description" content="The on-call engineer spent an hour in the logs before understanding the cause of an outage. Now agents collect the context and cost options in 20 minutes.">
-<meta property="og:image" content="https://andre.technology/assets/og/andre-ai-technologies.png">
+<meta property="og:title" content="How to triage a cloud outage in 10 minutes instead of an hour">
+<meta property="og:description" content="The on-call engineer spent an hour in the logs before understanding the cause of an outage. Now agents collect the context and cost options, and triage takes 10 minutes.">
+<meta property="og:image" content="https://andre.technology/assets/cases/img/md15-03.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:image" content="https://andre.technology/assets/cases/img/md15-03.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
 <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
-<link rel="stylesheet" href="/cases/cases.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Andre AI Technologies","item":"https://andre.technology/"},{"@type":"ListItem","position":2,"name":"1,000 AI transformation cases","item":"https://andre.technology/cases/"},{"@type":"ListItem","position":3,"name":"How to triage a cloud outage in 20 minutes instead of an hour"}]},{"@type":"Article","headline":"How to triage a cloud outage in 20 minutes instead of an hour","description":"The on-call engineer spent an hour in the logs before understanding the cause of an outage. Now agents collect the context and cost options in 20 minutes.","inLanguage":"en","url":"https://andre.technology/cases/md15-03/","mainEntityOfPage":"https://andre.technology/cases/md15-03/","image":"https://andre.technology/assets/og/andre-ai-technologies.png","articleSection":"IT integrator, hosting and ISP","author":{"@type":"Person","name":"Andre Kuzminykh","url":"https://andre.technology/about/"},"publisher":{"@type":"Organization","name":"Andre AI Technologies","url":"https://andre.technology/","logo":{"@type":"ImageObject","url":"https://andre.technology/icon-512.png"}}}]}</script>
+<script>document.documentElement.className += " js top";</script>
+<link rel="stylesheet" href="/cases/scrolly/diagram.css">
+<link rel="stylesheet" href="/cases/scrolly/page.css">
+<link rel="preload" as="image" href="/assets/cases/img/md15-03.jpg" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Andre AI Technologies","item":"https://andre.technology/"},{"@type":"ListItem","position":2,"name":"1,000 AI transformation cases","item":"https://andre.technology/cases/"},{"@type":"ListItem","position":3,"name":"How to triage a cloud outage in 10 minutes instead of an hour"}]},{"@type":"Article","headline":"How to triage a cloud outage in 10 minutes instead of an hour","description":"The on-call engineer spent an hour in the logs before understanding the cause of an outage. Now agents collect the context and cost options, and triage takes 10 minutes.","inLanguage":"en","url":"https://andre.technology/cases/md15-03/","mainEntityOfPage":"https://andre.technology/cases/md15-03/","image":"https://andre.technology/assets/cases/img/md15-03.jpg","articleSection":"IT integrator, hosting and ISP","author":{"@type":"Person","name":"Andre Kuzminykh","url":"https://andre.technology/about/"},"publisher":{"@type":"Organization","name":"Andre AI Technologies","url":"https://andre.technology/","logo":{"@type":"ImageObject","url":"https://andre.technology/icon-512.png"}}}]}</script>
 </head>
 <body>
-<header class="hdr">
-  <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="42" height="42"></a>
-  <span class="lang"><a class="on" href="/cases/md15-03/" hreflang="en">EN</a><span>|</span><a class="" href="/cases/ru/md15-03/" hreflang="ru">RU</a></span>
+<div class="grain" aria-hidden="true"></div>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="/?lang=en" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT" width="44" height="44"></a>
+    <div class="hdr-r">
+      <a class="cq-b" id="cq-b" href="/cases/" role="button" aria-haspopup="dialog" aria-controls="cso" aria-label="Search cases"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></a>
+      <div class="lang" id="lang">
+        <button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span>EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg></button>
+        <div class="lang-m" id="lang-m" hidden><a href="/cases/ru/md15-03/" hreflang="ru" lang="ru">RU</a><button type="button" class="on" aria-current="true">EN</button></div>
+      </div>
+      <a class="btn cta" href="https://maturity.andre.technology/">AI Assessment<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+    </div>
+  </div>
 </header>
-<main class="case">
-  <form class="cform" id="cform" role="search" action="/cases/"><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"></form>
-  <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Write</a></p>
-  <ul class="list" id="cres" hidden></ul>
-  <article id="case">
-  <h1>How to triage a cloud outage in 20 minutes instead of an hour</h1>
-  <p class="co">Cloud infrastructure provider with managed services, 300 client projects · ≈150 alerts a day</p>
-  <div class="kpi"><span class="kl">Time of first triage of a cloud alert</span><div class="vv"><s>60 min</s><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><em>20 min</em></div></div>
-  <h2>How AI agents do it</h2>
-  <p class="out">Agents collect the context of the outage: logs, metrics, recent releases and settings changes, propose fixes and carry out permitted operations — restart, rollback, scaling within limits. The engineer approves risky changes, and the agent calculates costs from cloud data.</p>
-  <ul class="ag">
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Monitoring agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Outage investigation agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Operations agent</span></li>
-    <li><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Cloud cost analysis agent</span></li>
-  </ul>
-  <p class="sys">Systems: Zabbix, Grafana, Kubernetes, Telegram, Yandex Tracker</p>
-  <h2>What stays with people</h2>
-  <p class="prob">The engineer chooses the architecture, handles complex outages and approves risky changes. The manager agrees the budget and service level.</p>
-  <h2>How it was</h2>
-  <p class="qq">How can we find the cause of an outage in a client’s cloud faster without inflating their resource bill?</p>
-  <p class="prob">The on-call engineer looks through logs, metrics and recent changes by hand to understand the cause of the outage, and then separately estimates how much it will cost the client to add resources. First triage takes an hour, and the client waits.</p>
-  <p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p>
+<div class="cso" id="cso" hidden role="dialog" aria-modal="true" aria-label="Search cases"><div class="cso-in">
+  <div class="cso-top"><form class="cform" id="cform" role="search" action="/cases/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="cq" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Describe your task" aria-label="Search cases"><button type="button" class="cso-x" id="cso-x" aria-label="Close search"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form></div>
+  <p class="cnone" id="cnone" hidden>No such case yet — message Andre and we’ll work through your task. <a href="/?lang=en&amp;ask=1#cases">Message Andre</a></p>
+  <ul class="cres list" id="cres" hidden></ul>
+</div></div>
+<main class="sc">
+<div class="wrap">
+<section class="intro im" id="top" aria-labelledby="h1">
+  <div class="cov" aria-hidden="true"><img src="/assets/cases/img/md15-03.jpg" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></div>
+  <div class="in-c">
+    <p class="kicker rise" style="--d:0">Case</p>
+    <h1 class="h1 rise" id="h1" style="--d:1"><span class="l">How to triage a cloud outage</span> <span class="l go">in 10 minutes instead of an hour</span></h1>
+    <p class="lead rise" style="--d:2"><span class="s">The on-call engineer spent an hour in the logs before understanding the cause of an outage.</span> <span class="s">Now agents collect the context and cost options, and triage takes 10 minutes.</span></p>
+    <div class="kpis"><div class="kpi" style="--i:0"><s class="ko">60 min</s><b class="kn">10 min</b><span class="kc">first triage</span></div><div class="kpi" style="--i:1"><s class="ko">3150 h</s><b class="kn">459 h</b><span class="kc">people hours a month</span></div><div class="kpi" style="--i:2"><s class="ko">₽4,095,000</s><b class="kn">₽596,700</b><span class="kc">labour a month</span></div><div class="kpi" style="--i:3"><s class="ko" aria-hidden="true"></s><b class="kn">5 of 6</b><span class="kc">done by AI agents</span></div></div>
+    <div class="actions rise" style="--d:7">
+      <a class="btn" href="https://maturity.andre.technology/">Start AI transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+      <a class="link more" href="#story">Read the case<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v14M6.2 13 12 18.8 17.8 13"/></svg></a>
+    </div>
+  </div>
+</section>
+  <article class="txt" id="story">
+<section class="step" data-a="start"><p class="co">Cloud infrastructure provider with managed services, 300 client projects · ≈150 alerts a day</p><p class="q">How can we find the cause of an outage in a client’s cloud faster without inflating their resource bill?</p><p>The on-call engineer looks through logs, metrics and recent changes by hand to understand the cause of the outage, and then separately estimates how much it will cost the client to add resources. First triage takes an hour, and the client waits.</p></section>
+<section class="step" data-a="ops:0"><h2>How it was</h2><p>The on-call engineer went through logs and metrics in Zabbix and Grafana by hand — about 150 alerts a day across 300 projects.</p></section>
+<section class="step" data-a="ops:1"><p>They separately looked for recent deployments and configuration changes in Kubernetes.</p></section>
+<section class="step" data-a="ops:2"><p>The cause was guessed from timing; if a theory did not hold up, they started over.</p></section>
+<section class="step" data-a="ops:3"><p>Then they separately estimated what adding resources would cost the client. First triage took an hour while the client waited.</p></section>
+<section class="step" data-a="ops:4"><p>The engineer did restarts, rollbacks and scaling by hand, even when it was a routine operation.</p></section>
+<section class="step" data-a="overview"><p>In total — 3150 h of people’s work and ₽4,095,000 of labour a month. Time of first triage of a cloud alert: 60 min.</p></section>
+<section class="step" data-a="switch"><h2>How it works now</h2><p>Agents collect the context of the outage: logs, metrics, recent releases and settings changes, propose fixes and carry out permitted operations — restart, rollback, scaling within limits. The engineer approves risky changes, and the agent calculates costs from cloud data.</p><ul class="ag"><li>Monitoring agent</li><li>Outage investigation agent</li><li>Operations agent</li><li>Cloud cost analysis agent</li></ul><p class="sys">Systems: Zabbix, Grafana, Kubernetes, Telegram, Yandex Tracker</p></section>
+<section class="step" data-a="tobe:0"><p>On an alert, the monitoring agent immediately gathers logs and metrics of the affected service from Zabbix and Grafana.</p></section>
+<section class="step" data-a="tobe:1"><p>The outage investigation agent pulls up the latest deployments and configuration changes in Kubernetes.</p></section>
+<section class="step" data-a="tobe:2"><p>It matches them against the outage and suggests a likely cause and fix.</p></section>
+<section class="step" data-a="tobe:3"><p>The engineer checks the agent’s theory — first triage takes 10 minutes; complex outages they handle personally and approve risky changes.</p></section>
+<section class="step" data-a="tobe:4"><p>The cloud cost analysis agent uses cloud data to calculate what each option will cost the client.</p></section>
+<section class="step" data-a="tobe:5"><p>If scaling goes beyond the limit, the agent does not decide: the manager agrees the budget and service level with the client.</p></section>
+<section class="step" data-a="tobe:6"><p>Allowed operations — restart, rollback, scaling within the limit — the operations agent carries out itself and reports in Telegram.</p></section>
+<section class="step" data-a="human"><h2>What stays with people</h2><p>The engineer chooses the architecture, handles complex outages and approves risky changes. The manager agrees the budget and service level.</p></section>
+<section class="step" data-a="totals"><h2>Result</h2><p>Time of first triage of a cloud alert: 60 min → 10 min. People need 459 h a month instead of 3150 h, labour costs ₽596,700 instead of ₽4,095,000. AI agents do 5 of 6 steps.</p><p class="note">A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.</p></section>
+    <div class="tail"></div>
+  </article>
+  <aside class="pl" aria-label="Process diagram">
+    <div class="frame"><iframe id="reel" data-src="/cases/scrolly/reel.html" scrolling="no" title="Process diagram: before → after"></iframe></div>
+    <div class="panel"></div>
+  </aside>
+</div>
+<div class="rel">
   <section class="strip">
   <div class="strip-h"><h2>Similar cases</h2><span class="arr"><button type="button" data-d="-1" aria-label="Back"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-d="1" aria-label="Next"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></span></div>
-  <ul class="row">
-    <li><a href="/cases/md15-01/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to deliver a CRM–1C integration in 1 week instead of 2</span></a></li>
-    <li><a href="/cases/md15-02/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to triage a security alert in 15 minutes instead of an hour</span></a></li>
-    <li><a href="/cases/md15-04/"><i class="fa-solid fa-server" aria-hidden="true"></i><span>How to close critical vulnerabilities at clients in 8 days instead of 21</span></a></li>
-    <li><a href="/cases/md15-05/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to cut SLA breaches on client tickets from 12% to 5%</span></a></li>
-    <li><a href="/cases/md15-06/"><i class="fa-solid fa-truck" aria-hidden="true"></i><span>How to cut technician visits for “no internet” tickets by 40%</span></a></li>
-    <li><a href="/cases/md15-07/"><i class="fa-solid fa-headset" aria-hidden="true"></i><span>How to retain 40% more subscribers who decided to disconnect</span></a></li>
-    <li><a href="/cases/md15-08/"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>How to cut service shutoffs for unpaid renewals 2x</span></a></li>
-    <li><a href="/cases/md15-09/"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span>How to take 30% more project requests through to a contract</span></a></li>
-    <li><a href="/cases/md15-10/"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><span>How to prepare a client’s 152-FZ documents in 4 days instead of 10</span></a></li>
-    <li><a href="/cases/md01-01/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to prepare a scheduled doctor visit 2x faster</span></a></li>
-    <li><a href="/cases/md08-01/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to turn chain orders into a batch plan in 4 hours instead of 8</span></a></li>
-    <li><a href="/cases/md09-01/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to prepare a collection capsule in 3 days instead of 5</span></a></li>
-    <li><a href="/cases/md12-01/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to prepare a shipping plan in 1 business day instead of 2</span></a></li>
-    <li><a href="/cases/md17-01/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to cut the wait for homework review from 3 days to 1</span></a></li>
-    <li><a href="/cases/md19-01/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to prepare an issuer analytics package in 3 days instead of 5</span></a></li>
-    <li><a href="/cases/md03-02/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to raise treatment room utilization from 65% to 80%</span></a></li>
-    <li><a href="/cases/md09-02/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to prepare a new product launch package in 3 days instead of 5</span></a></li>
-    <li><a href="/cases/md11-02/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to ship 97% of orders on time for marketplaces instead of 94%</span></a></li>
-    <li><a href="/cases/md13-02/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to prepare a repair after diagnostics in 45 minutes instead of 2 hours</span></a></li>
-    <li><a href="/cases/md02-03/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to serve dishes at the lunch peak in 14 minutes instead of 22</span></a></li>
-    <li><a href="/cases/md07-03/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to release a robot software change in 7 days instead of 10</span></a></li>
-    <li><a href="/cases/md09-03/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to prepare a detergent batch package in 1 day instead of 3</span></a></li>
-    <li><a href="/cases/md14-03/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to process a client document in 5 minutes instead of 20</span></a></li>
-    <li><a href="/cases/md20-03/"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>How to start disease treatment in 2 days instead of 6</span></a></li>
+  <ul class="row" tabindex="0" aria-label="Similar cases">
+    <li><a href="/cases/md15-01/"><img src="/assets/cases/thumb/md15-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to deliver a CRM–1C integration in 2 days instead of 10</span></a></li>
+    <li><a href="/cases/md15-02/"><img src="/assets/cases/thumb/md15-02.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to triage a security alert in 5 minutes instead of an hour</span></a></li>
+    <li><a href="/cases/md15-04/"><img src="/assets/cases/thumb/md15-04.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to close critical vulnerabilities at clients in 4 days instead of 21</span></a></li>
+    <li><a href="/cases/md15-05/"><img src="/assets/cases/thumb/md15-05.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to cut SLA breaches on client tickets from 12% to 3%</span></a></li>
+    <li><a href="/cases/md15-06/"><img src="/assets/cases/thumb/md15-06.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to cut unnecessary technician visits to subscribers 6x</span></a></li>
+    <li><a href="/cases/md15-07/"><img src="/assets/cases/thumb/md15-07.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to retain twice as many subscribers who decided to disconnect</span></a></li>
+    <li><a href="/cases/md15-08/"><img src="/assets/cases/thumb/md15-08.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to cut service shutoffs for unpaid renewals 4x</span></a></li>
+    <li><a href="/cases/md15-09/"><img src="/assets/cases/thumb/md15-09.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to take 60% more project requests through to a contract</span></a></li>
+    <li><a href="/cases/md15-10/"><img src="/assets/cases/thumb/md15-10.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to prepare a client’s 152-FZ documents in 2 days instead of 10</span></a></li>
+    <li><a href="/cases/md01-01/"><img src="/assets/cases/thumb/md01-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to prepare a scheduled doctor visit 5 times faster</span></a></li>
+    <li><a href="/cases/md08-01/"><img src="/assets/cases/thumb/md08-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to turn chain orders into a batch plan in 1 hour instead of 8</span></a></li>
+    <li><a href="/cases/md09-01/"><img src="/assets/cases/thumb/md09-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to prepare a collection capsule in 2 days instead of 10</span></a></li>
+    <li><a href="/cases/md12-01/"><img src="/assets/cases/thumb/md12-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to prepare a shipping plan in 3 hours instead of 2 business days</span></a></li>
+    <li><a href="/cases/md17-01/"><img src="/assets/cases/thumb/md17-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to cut the wait for homework review from 3 days to 6 hours</span></a></li>
+    <li><a href="/cases/md19-01/"><img src="/assets/cases/thumb/md19-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to prepare an issuer analytics package in 1 day instead of 5</span></a></li>
+    <li><a href="/cases/md03-02/"><img src="/assets/cases/thumb/md03-02.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to raise afternoon treatment room utilization from 40% to 75%</span></a></li>
+    <li><a href="/cases/md09-02/"><img src="/assets/cases/thumb/md09-02.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to prepare a new product launch package in 2 days instead of 10</span></a></li>
+    <li><a href="/cases/md11-02/"><img src="/assets/cases/thumb/md11-02.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to ship 95% of urgent orders by the marketplace deadline instead of 55%</span></a></li>
+    <li><a href="/cases/md13-02/"><img src="/assets/cases/thumb/md13-02.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to prepare a repair after diagnostics in 20 minutes instead of 3 hours</span></a></li>
+    <li><a href="/cases/md02-03/"><img src="/assets/cases/thumb/md02-03.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to cut long dish waits at the lunch peak 5x</span></a></li>
+    <li><a href="/cases/md07-03/"><img src="/assets/cases/thumb/md07-03.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to release a robot software change 4 times faster</span></a></li>
+    <li><a href="/cases/md09-03/"><img src="/assets/cases/thumb/md09-03.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to prepare a detergent batch package in 4 hours instead of 3 days</span></a></li>
+    <li><a href="/cases/md14-03/"><img src="/assets/cases/thumb/md14-03.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to process a client document in 3 minutes instead of 20</span></a></li>
+    <li><a href="/cases/md20-03/"><img src="/assets/cases/thumb/md20-03.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>How to start disease treatment the next day instead of in 6</span></a></li>
   </ul>
   </section>
-  <div class="act"><a class="btn" href="https://maturity.andre.technology/"><span>Start with the free assessment</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a class="link" href="/?lang=en&amp;ask=md15-03#cases"><span>Discuss this process</span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></a></div>
-  </article>
+</div>
+<section class="offer" id="offer" aria-labelledby="of-h">
+  <h2 class="of-h of-r" id="of-h" style="--d:0;--n:33"><span class="ln">Context and fixes — <em class="go">to the agents</em></span><span class="ln">Risky changes — <em class="pv">to the engineer</em></span></h2>
+  <div class="of-cw of-r" style="--d:1"><div class="of-card">
+    <p class="of-t">Build an <span class="nw"><span class="pv">AI</span>-First</span> company</p><p class="of-s">Start with an <span class="pv">AI</span> assessment and <span class="pv">AI</span> strategy for your business.</p>
+    <a class="btn" href="https://maturity.andre.technology/">Start AI transformation<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></a>
+  </div></div>
+  <p class="by of-r" style="--d:2">2026 &copy; Andre AI Technologies</p>
+</section>
 </main>
+<button class="up" id="up" type="button" aria-label="Top"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 19.5v-14M6.2 11 12 5.2 17.8 11"/></svg><span>Top</span></button>
+<div class="progress" aria-hidden="true"><i></i><b></b></div>
+<script id="data" type="application/json">{"poster":50.246,"steps":[[50.246,50.246],[0.9,3.431],[3.431,5.961],[5.961,8.492],[8.492,11.023],[11.023,14.053],[14.053,16.153],[16.153,19.903],[19.903,21.318],[21.318,22.733],[22.733,24.148],[24.148,25.562],[25.562,26.08],[26.08,27.495],[27.495,31.316],[31.316,40.539],[40.539,50.246]],"lead":1,"s0":0.0}</script>
+<script id="model" type="application/json">{"A":[{"alt":null,"auto":true,"carry":0,"chips":[["⏳","18 min"],["🧑‍💻","1000 h"],["🪙","₽1,300,000"]],"days":0,"fuse":-1,"gone":false,"h":1000,"loop":null,"ns":false,"par":false,"ru":"Check logs and metrics","stage":0,"usd":1300000,"w":"On-call engineer","x":"ai"},{"alt":null,"auto":true,"carry":1,"chips":[["⏳","12 min"],["🧑‍💻","600 h"],["🪙","₽780,000"]],"days":0,"fuse":-1,"gone":false,"h":600,"loop":null,"ns":false,"par":false,"ru":"Find recent changes","stage":0,"usd":780000,"w":"On-call engineer","x":"ai"},{"alt":null,"auto":true,"carry":2,"chips":[["⏳","12 min"],["🧑‍💻","700 h"],["🪙","₽910,000"]],"days":0,"fuse":-1,"gone":false,"h":700,"loop":"not confirmed — again","ns":false,"par":false,"ru":"Find the cause","stage":1,"usd":910000,"w":"On-call engineer","x":"ai"},{"alt":null,"auto":true,"carry":4,"chips":[["⏳","18 min"],["🧑‍💻","350 h"],["🪙","₽455,000"]],"days":0,"fuse":-1,"gone":false,"h":350,"loop":null,"ns":false,"par":false,"ru":"Estimate resource costs","stage":2,"usd":455000,"w":"On-call engineer","x":"ai"},{"alt":null,"auto":true,"carry":6,"chips":[["⏳","12 min"],["🧑‍💻","500 h"],["🪙","₽650,000"]],"days":0,"fuse":-1,"gone":false,"h":500,"loop":null,"ns":false,"par":false,"ru":"Restart or roll back","stage":2,"usd":650000,"w":"On-call engineer","x":"ai"}],"B":[{"alt":null,"auto":true,"chips":[["⚡","1 min"],["🔍","2 h"],["🪙","₽2,600"]],"dlt":{"days":-0.2,"h":998,"usd":1297400},"from":[0],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Gather logs and metrics","stage":0,"w":"Monitoring agent","x":"ai"},{"alt":null,"auto":true,"chips":[["⚡","1 min"],["🔍","2 h"],["🪙","₽2,600"]],"dlt":{"days":-0.2,"h":598,"usd":777400},"from":[1],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Find deploys and changes","stage":0,"w":"Outage investigation agent","x":"ai"},{"alt":null,"auto":true,"chips":[["⚡","1 min"],["🔍","2 h"],["🪙","₽2,600"]],"dlt":{"days":-0.2,"h":698,"usd":907400},"from":[2],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Suggest the cause","stage":1,"w":"Outage investigation agent","x":"ai"},{"alt":null,"auto":false,"chips":[["⚡","6 min"],["🤝","450 h"],["🪙","₽585,000"]],"dlt":{"days":0,"h":-450,"usd":-585000},"from":[],"hum":true,"isNew":true,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Check the cause","stage":1,"w":"On-call engineer","x":"human"},{"alt":null,"auto":true,"chips":[["⚡","1 min"],["🔍","1 h"],["🪙","₽1,300"]],"dlt":{"days":-0.2,"h":349,"usd":453700},"from":[3],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Calculate the costs","stage":2,"w":"Cloud cost analysis agent","x":"ai"},{"alt":"Over the limit?","auto":false,"chips":null,"dlt":{"days":0,"h":0,"usd":0},"from":[],"hum":true,"isNew":true,"loop":null,"merged":false,"ns":true,"par":false,"ru":"Agree the budget","stage":2,"w":"Manager","x":"human"},{"alt":null,"auto":true,"chips":[["⚡","2 min"],["🔍","2 h"],["🪙","₽2,600"]],"dlt":{"days":-0.2,"h":498,"usd":647400},"from":[4],"hum":false,"isNew":false,"loop":null,"merged":false,"ns":false,"par":false,"ru":"Run the allowed fix","stage":2,"w":"Operations agent","x":"ai"}],"SA":{"auto":5,"days":0,"h":3150,"n":5,"usd":4095000},"SB":{"auto":5,"days":1,"h":459,"n":6,"usd":596700},"added":"new step","caps":[["first triage","first triage"],["people hours a month","people hours a month"],["labour a month","labour a month"],["could go to AI","done by AI agents"]],"em":["⚡","🤝","🪙","🤖"],"goneD":{"days":0,"h":0,"usd":0},"kpi":["60 min","10 min"],"lang":"en","merged":"in 1","no":"no","of":" of ","par":"in parallel","rowsA":[[0],[1],[2],[3],[4]],"rowsB":[[0],[1],[2],[3],[4,5],[6]],"stages":["Outage context","Root cause","Actions"],"unit":"hour","yes":"yes","mets":[{"caps":["first triage","first triage"],"now":"10 min","old":"60 min"},{"caps":["people hours a month","people hours a month"],"now":"459 h","old":"3150 h"},{"caps":["labour a month","labour a month"],"now":"₽596,700","old":"₽4,095,000"},{"caps":["could go to AI","done by AI agents"],"now":"5 of 6","old":""}],"states":[{"k":"hero","n":-1},{"k":"ops","n":0},{"k":"ops","n":1},{"k":"ops","n":2},{"k":"ops","n":3},{"k":"ops","n":4},{"k":"overview","n":-1},{"k":"switch","n":-1},{"k":"tobe","n":0},{"k":"tobe","n":1},{"k":"tobe","n":2},{"k":"tobe","n":3},{"k":"tobe","n":4},{"k":"tobe","n":5},{"k":"tobe","n":6},{"k":"human","n":-1},{"k":"totals","n":4}]}</script>
+<script id="case-js" type="application/json">"  var UNIT = \"hour\";\n  var LANG0 = \"en\";\n  var KPI = [\"60 min\", \"10 min\"];\n  var RATE = 400;\n  var OPS = [\n    {\"stage\": 0, \"ru\": \"Check logs and metrics\", \"en\": \"Check logs and metrics\", \"x\": \"ai\", \"r\": 1300, \"w\": [\"On-call engineer\", \"On-call engineer\"], \"a\": [0.3, 1000]},\n    {\"stage\": 0, \"ru\": \"Find recent changes\", \"en\": \"Find recent changes\", \"x\": \"ai\", \"r\": 1300, \"w\": [\"On-call engineer\", \"On-call engineer\"], \"a\": [0.2, 600]},\n    {\"stage\": 1, \"ru\": \"Find the cause\", \"en\": \"Find the cause\", \"x\": \"ai\", \"r\": 1300, \"w\": [\"On-call engineer\", \"On-call engineer\"], \"a\": [0.2, 700], \"loop\": \"not confirmed — again\"},\n    {\"stage\": 2, \"ru\": \"Estimate resource costs\", \"en\": \"Estimate resource costs\", \"x\": \"ai\", \"r\": 1300, \"w\": [\"On-call engineer\", \"On-call engineer\"], \"a\": [0.3, 350]},\n    {\"stage\": 2, \"ru\": \"Restart or roll back\", \"en\": \"Restart or roll back\", \"x\": \"ai\", \"r\": 1300, \"w\": [\"On-call engineer\", \"On-call engineer\"], \"a\": [0.2, 500]}\n  ];\n  var TOBE = [\n    {\"stage\": 0, \"ru\": \"Gather logs and metrics\", \"en\": \"Gather logs and metrics\", \"x\": \"ai\", \"r\": 1300, \"w\": \"Monitoring agent\", \"from\": [0], \"b\": [0.02, 2]},\n    {\"stage\": 0, \"ru\": \"Find deploys and changes\", \"en\": \"Find deploys and changes\", \"x\": \"ai\", \"r\": 1300, \"w\": \"Outage investigation agent\", \"from\": [1], \"b\": [0.02, 2]},\n    {\"stage\": 1, \"ru\": \"Suggest the cause\", \"en\": \"Suggest the cause\", \"x\": \"ai\", \"r\": 1300, \"w\": \"Outage investigation agent\", \"from\": [2], \"b\": [0.02, 2]},\n    {\"stage\": 1, \"ru\": \"Check the cause\", \"en\": \"Check the cause\", \"x\": \"human\", \"r\": 1300, \"w\": \"On-call engineer\", \"b\": [0.1, 450]},\n    {\"stage\": 2, \"ru\": \"Calculate the costs\", \"en\": \"Calculate the costs\", \"x\": \"ai\", \"r\": 1300, \"w\": \"Cloud cost analysis agent\", \"from\": [3], \"b\": [0.01, 1]},\n    {\"stage\": 2, \"ru\": \"Agree the budget\", \"en\": \"Agree the budget\", \"x\": \"human\", \"r\": 2500, \"w\": \"Manager\", \"alt\": \"Over the limit?\"},\n    {\"stage\": 2, \"ru\": \"Run the allowed fix\", \"en\": \"Run the allowed fix\", \"x\": \"ai\", \"r\": 1300, \"w\": \"Operations agent\", \"from\": [4], \"b\": [0.03, 2]}\n  ];\n  var COPY = { ru: {\"kicker\": \"\", \"title\": \"How to triage a cloud outage in 10 minutes instead of an hour\", \"stages\": [\"Outage context\", \"Root cause\", \"Actions\"], \"caps\": [[\"first triage\", \"first triage\"], [\"people hours a month\", \"people hours a month\"], [\"labour a month\", \"labour a month\"], [\"could go to AI\", \"done by AI agents\"]], \"outro1\": \"Context and fixes — to the agents.\", \"outro2\": \"Risky changes — to the engineer.\"}, en: {\"kicker\": \"\", \"title\": \"How to triage a cloud outage in 10 minutes instead of an hour\", \"stages\": [\"Outage context\", \"Root cause\", \"Actions\"], \"caps\": [[\"first triage\", \"first triage\"], [\"people hours a month\", \"people hours a month\"], [\"labour a month\", \"labour a month\"], [\"could go to AI\", \"done by AI agents\"]], \"outro1\": \"Context and fixes — to the agents.\", \"outro2\": \"Risky changes — to the engineer.\"} };\n  var EM = {\"time\": [\"⏳\", \"⚡\"], \"hour\": [\"🧑‍💻\", \"🔍\", \"🤝\"], \"cash\": [\"🪙\", \"🪙\"]};\n  var VOICE = {\"intro\": \"How to triage a cloud outage in 10 minutes instead of an hour\", \"asis\": \"Check logs and metrics. Find recent changes. Find the cause. Estimate resource costs. Restart or roll back.\", \"tobe\": \"Gather logs and metrics. Find deploys and changes. Suggest the cause. Check the cause. Calculate the costs. Agree the budget. Run the allowed fix.\", \"human\": \"The engineer chooses the architecture, handles complex outages and approves risky changes. The manager agrees the budget and service level.\", \"totals\": \"Time of first triage of a cloud alert: 60 min → 10 min. People need 459 hours instead of 3150.\", \"outro\": \"Context and fixes — to the agents. Risky changes — to the engineer.\"};\n"</script>
+<script src="/cases/scrolly/diagram.js"></script>
+<script src="/cases/scrolly/page.js"></script>
 <script src="/cases/cases.js" defer></script>
 <script>
   /* язык страницы запоминается для главной, биографии и курса — общий ключ ait_lang (как у юридических страниц, FR-SITE96) */

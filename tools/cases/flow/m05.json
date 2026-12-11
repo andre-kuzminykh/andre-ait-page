@@ -1,0 +1,2713 @@
+{
+  "m05-01": {
+    "ru": "70a1cbf517",
+    "unit": "day",
+    "title": [
+      "Как закрывать месяц по клиенту / за 1 день вместо 5",
+      "How to close a client’s month / in 1 day instead of 5"
+    ],
+    "kc": [
+      "срок закрытия",
+      "close time"
+    ],
+    "stages": [
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Сверки",
+        "Reconciliations"
+      ],
+      [
+        "Закрытие",
+        "Close"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать первичку",
+          "Gather source documents"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1.5,
+          330
+        ],
+        "t": [
+          "В конце месяца бухгалтер собирал первичку — у малого клиента до ста документов — из Контур.Диадока, почты и чатов. Клиентов — 220.",
+          "At month-end the accountant gathered source documents — up to a hundred for a small client — from Kontur.Diadoc, email and chats. There were 220 clients."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Ввести недостающее в 1С",
+          "Key in the rest in 1C"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          330
+        ],
+        "t": [
+          "Документы, пришедшие не через ЭДО, вводил в 1С:Бухгалтерию вручную.",
+          "Documents that did not come through e-document exchange were keyed into 1C:Accounting by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить банк и расчёты",
+          "Check bank and balances"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          220
+        ],
+        "t": [
+          "Банк, кассу и расчёты с контрагентами сверял сам, строка за строкой.",
+          "The bank, cash and counterparty balances were reconciled by hand, line by line."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выпросить акты",
+          "Chase lost documents"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          110
+        ],
+        "loop": [
+          "не прислали — снова",
+          "not sent — ask again"
+        ],
+        "t": [
+          "Про потерянные акты и накладные писал клиенту в последние дни месяца — и часто ещё раз, когда ответа не было.",
+          "The accountant wrote to the client about lost certificates and waybills in the last days of the month — and often again when there was no reply."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Закрыть месяц",
+          "Close the month"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          0.5,
+          220
+        ],
+        "t": [
+          "Месяц закрывали, когда находилось всё, — у малого клиента через пять рабочих дней.",
+          "The month was closed once everything turned up — for a small client after five business days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принимать документы",
+          "Take in documents"
+        ],
+        "w": [
+          "Агент первичных документов",
+          "Source documents agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          4
+        ],
+        "t": [
+          "Агент первичных документов забирает документы из Контур.Диадока и Telegram по мере поступления, а не в конце месяца.",
+          "The source documents agent picks up documents from Kontur.Diadoc and Telegram as they arrive, not at month-end."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Подготовить записи в 1С",
+          "Prepare entries in 1C"
+        ],
+        "w": [
+          "Агент подготовки учётных записей",
+          "Accounting entries preparation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          4
+        ],
+        "t": [
+          "Агент подготовки учётных записей готовит записи в 1С:Бухгалтерии по поступившим документам.",
+          "The accounting entries preparation agent prepares entries in 1C:Accounting from the documents received."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить банк и кассу",
+          "Reconcile bank and cash"
+        ],
+        "w": [
+          "Агент сверок",
+          "Reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          4
+        ],
+        "t": [
+          "Агент сверок сверяет банк-клиент, кассу и расчёты с контрагентами и показывает расхождения.",
+          "The reconciliation agent reconciles online banking, cash and counterparty balances and shows the discrepancies."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Запросить недостающее",
+          "Request what’s missing"
+        ],
+        "w": [
+          "Агент первичных документов",
+          "Source documents agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.15,
+          2
+        ],
+        "t": [
+          "Недостающие акты и накладные агент первичных документов сам запрашивает у клиента в Telegram — сразу, а не в последний день.",
+          "The source documents agent requests missing certificates and waybills from the client in Telegram itself — right away, not on the last day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать нестандартное",
+          "Handle unusual items"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.3,
+          110
+        ],
+        "t": [
+          "Бухгалтер разбирает нестандартные операции и существенные расхождения — то, где нужно профессиональное суждение.",
+          "The accountant handles non-standard operations and material discrepancies — where professional judgment is needed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подготовить отчётность",
+          "Draft the reports"
+        ],
+        "w": [
+          "Агент отчётности",
+          "Reporting agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент отчётности готовит проект отчётности по закрытому месяцу.",
+          "The reporting agent prepares draft reports for the closed month."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить учёт",
+          "Approve the books"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.25,
+          110
+        ],
+        "t": [
+          "Бухгалтер проверяет учёт и утверждает отчётность — месяц малого клиента закрыт за один рабочий день.",
+          "The accountant checks the books and approves the reports — a small client’s month is closed in one business day."
+        ]
+      }
+    ],
+    "end": [
+      "Первичка и сверки — агентам. Учёт и отчётность — бухгалтеру.",
+      "Source docs and checks — to the agents. Books and reports — to the accountant."
+    ]
+  },
+  "m05-02": {
+    "ru": "55c255d434",
+    "unit": "day",
+    "title": [
+      "Как проверять участок учёта при аудите / в 5 раз быстрее",
+      "How to test an accounting area in an audit / 5 times faster"
+    ],
+    "kc": [
+      "время аудитора",
+      "auditor time"
+    ],
+    "stages": [
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Сверки и тесты",
+        "Testing"
+      ],
+      [
+        "Выводы",
+        "Conclusions"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Спланировать участок",
+          "Plan the area"
+        ],
+        "w": [
+          "Аудитор",
+          "Auditor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          0.5,
+          64
+        ],
+        "t": [
+          "Аудитор определял процедуры и существенность по участку — в сезон таких участков около 60 в месяц.",
+          "The auditor set the procedures and materiality for the area — about 60 such areas a month in the season."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Запросить документы",
+          "Request documents"
+        ],
+        "w": [
+          "Аудитор",
+          "Auditor"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.5,
+          64
+        ],
+        "t": [
+          "Список документов по выборке составлял вручную и отправлял клиенту письмом через Яндекс 360.",
+          "The list of documents for the sample was put together by hand and emailed to the client via Yandex 360."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Дозапрашивать сканы",
+          "Chase the scans"
+        ],
+        "w": [
+          "Аудитор",
+          "Auditor"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1.5,
+          64
+        ],
+        "loop": [
+          "не всё прислали — снова",
+          "items missing — ask again"
+        ],
+        "t": [
+          "Сканы приходили по частям, и аудитор дозапрашивал недостающее — по нескольку писем на участок.",
+          "Scans arrived in batches, and the auditor chased the missing ones — several emails per area."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить выборку с 1С",
+          "Match sample to 1C"
+        ],
+        "w": [
+          "Аудитор",
+          "Auditor"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          384
+        ],
+        "t": [
+          "Тридцать операций выборки сверял с регистрами 1С:Бухгалтерии и первичкой вручную, в Excel.",
+          "The thirty sampled transactions were matched against 1C:Accounting registers and source documents by hand in Excel."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оформить рабочие документы",
+          "Write up working papers"
+        ],
+        "w": [
+          "Аудитор",
+          "Auditor"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.5,
+          192
+        ],
+        "t": [
+          "Рабочие документы оформлял сам, переписывая результаты сверки.",
+          "The working papers were written up by hand, copying over the testing results."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сделать выводы",
+          "Draw conclusions"
+        ],
+        "w": [
+          "Аудитор",
+          "Auditor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          128
+        ],
+        "t": [
+          "Выводы по участку аудитор делал в конце — проверка одного участка занимала пять рабочих дней и 14 часов его работы.",
+          "The auditor drew conclusions on the area at the end — testing one area took five business days and 14 hours of his work."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Спланировать участок",
+          "Plan the area"
+        ],
+        "w": [
+          "Аудитор",
+          "Auditor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          64
+        ],
+        "t": [
+          "Процедуры и существенность по-прежнему определяет аудитор.",
+          "The auditor still sets the procedures and materiality."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Сформировать запрос",
+          "Build the request"
+        ],
+        "w": [
+          "Агент сбора доказательств",
+          "Evidence collection agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сбора доказательств формирует запрос документов по плану проверки и сразу отправляет его клиенту.",
+          "The evidence collection agent builds the document request from the audit plan and sends it to the client at once."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 0,
+        "n": [
+          "Проверить комплектность",
+          "Check completeness"
+        ],
+        "w": [
+          "Агент сбора доказательств",
+          "Evidence collection agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Присланное тот же агент проверяет на комплектность и сам дозапрашивает недостающее через Контур.Диадок и почту.",
+          "The same agent checks what arrives for completeness and chases missing items via Kontur.Diadoc and email."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Сверить выборку с 1С",
+          "Match sample to 1C"
+        ],
+        "w": [
+          "Агент сверок",
+          "Reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент сверок сверяет тридцать операций выборки с регистрами 1С и первичкой и отмечает расхождения.",
+          "The reconciliation agent matches the thirty sampled transactions against 1C registers and source documents and flags discrepancies."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Есть расхождение?",
+          "A discrepancy?"
+        ],
+        "n": [
+          "Разобрать нарушение",
+          "Look into the breach"
+        ],
+        "w": [
+          "Аудитор",
+          "Auditor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Каждое расхождение аудитор разбирает сам: ошибка это, нарушение или нормальная операция.",
+          "The auditor looks into each discrepancy personally to decide whether it is an error, a breach or a normal transaction."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить рабочие документы",
+          "Prepare working papers"
+        ],
+        "w": [
+          "Агент подготовки рабочих документов",
+          "Working papers preparation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент подготовки рабочих документов оформляет их по шаблону фирмы в Excel.",
+          "The working papers preparation agent prepares them using the firm’s Excel template."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Оценить доказательства",
+          "Assess the evidence"
+        ],
+        "w": [
+          "Аудитор",
+          "Auditor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          89
+        ],
+        "t": [
+          "Аудитор оценивает, достаточно ли доказательств, и делает выводы — на участок у него уходит 2,5 часа вместо 14.",
+          "The auditor judges whether the evidence is sufficient and draws conclusions — an area now takes him 2.5 hours instead of 14."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка выборки — агентам. Выводы — аудитору.",
+      "Sample testing — to the agents. Conclusions — to the auditor."
+    ]
+  },
+  "m05-03": {
+    "ru": "863c38f572",
+    "unit": "hour",
+    "title": [
+      "Как сверять продажи клиентов на маркетплейсах / в 8 раз быстрее",
+      "How to reconcile clients’ marketplace sales / 8 times faster"
+    ],
+    "kc": [
+      "время на продавца",
+      "time per seller"
+    ],
+    "stages": [
+      [
+        "Отчёты площадок",
+        "Platform reports"
+      ],
+      [
+        "Сверка с банком",
+        "Bank check"
+      ],
+      [
+        "Проводки",
+        "Entries"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Скачать отчёты",
+          "Download reports"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Бухгалтер скачивал еженедельные отчёты о реализации из личных кабинетов Wildberries и Ozon — по 60 продавцам, четыре-пять в месяц на площадку.",
+          "The accountant downloaded weekly sales reports from the Wildberries and Ozon seller accounts — for 60 sellers, four or five a month per platform."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Разложить по статьям",
+          "Split into line items"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          6,
+          360
+        ],
+        "t": [
+          "Выручку, комиссию, логистику, хранение и штрафы раскладывал вручную — это была самая долгая часть работы.",
+          "Revenue, commission, logistics, storage and fines were split out by hand — the longest part of the job."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить выплаты с банком",
+          "Match payouts to bank"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2.5,
+          150
+        ],
+        "t": [
+          "Выплаты площадок сверял с выпиской из банк-клиента, и недоплаты замечали редко.",
+          "Platform payouts were matched against the bank statement, and underpayments were rarely spotted."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Внести проводки в 1С",
+          "Post entries in 1C"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          120
+        ],
+        "t": [
+          "Проводки по договору комиссии вносил в 1С:Бухгалтерию вручную.",
+          "Commission agreement entries were posted in 1C:Accounting by hand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сообщить о расхождениях",
+          "Report discrepancies"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Если расхождение всё же находили, писали клиенту по каждому случаю отдельно. Всего на продавца уходило двенадцать часов в месяц.",
+          "If a discrepancy was found, the client got a separate message for each case. In all, one seller took twelve hours a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Забрать отчёты по API",
+          "Pull reports via API"
+        ],
+        "w": [
+          "Агент загрузки отчётов площадок",
+          "Platform report loading agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент загрузки отчётов площадок забирает отчёты Wildberries, Ozon и Яндекс Маркета по API и сам раскладывает их по статьям.",
+          "The platform report loading agent pulls Wildberries, Ozon and Yandex Market reports via API and splits them into line items itself."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с поступлениями",
+          "Match with receipts"
+        ],
+        "w": [
+          "Агент сверки с банком",
+          "Bank reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент сверки с банком сверяет начисленное с поступлениями на счёт и находит недоплаты площадок.",
+          "The bank reconciliation agent matches what was accrued with what reached the account and finds platform underpayments."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить проводки",
+          "Prepare entries"
+        ],
+        "w": [
+          "Агент проводок по комиссии",
+          "Commission entries agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент проводок по комиссии готовит проводки в 1С:Бухгалтерии по договору комиссии.",
+          "The commission entries agent prepares commission agreement entries in 1C:Accounting."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Собрать расхождения",
+          "Collect discrepancies"
+        ],
+        "w": [
+          "Агент сверки с банком",
+          "Bank reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Расхождения, недоплаты и спорные штрафы агент сверки с банком собирает в один отчёт бухгалтеру и клиенту.",
+          "The bank reconciliation agent gathers discrepancies, underpayments and disputed fines into one report for the accountant and the client."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить проводки",
+          "Check the entries"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1.3,
+          85
+        ],
+        "t": [
+          "Бухгалтер проверяет проводки и спорные удержания — полтора часа на продавца в месяц вместо двенадцати.",
+          "The accountant checks the entries and disputed deductions — an hour and a half per seller a month instead of twelve."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Штраф спорный?",
+          "A disputed fine?"
+        ],
+        "n": [
+          "Решить, оспаривать ли",
+          "Decide on a dispute"
+        ],
+        "w": [
+          "Клиент",
+          "Client"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Оспаривать ли штраф площадки, решает клиент — по отчёту, где у каждого удержания есть сумма и основание.",
+          "The client decides whether to contest a platform fine — using the report, where every deduction has an amount and a reason."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка отчётов — агентам. Спорные удержания — бухгалтеру.",
+      "Report matching — to the agents. Disputed deductions — to the accountant."
+    ]
+  },
+  "m05-04": {
+    "ru": "72b3413eda",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить пени клиентов / из-за расхождений по ЕНС",
+      "How to cut client penalties / from tax account mismatches 4x"
+    ],
+    "kc": [
+      "пени за квартал",
+      "quarterly penalties"
+    ],
+    "stages": [
+      [
+        "Выписка ЕНС",
+        "Tax account"
+      ],
+      [
+        "Сверка с 1С",
+        "1C check"
+      ],
+      [
+        "Платёж к сроку",
+        "Payment on time"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ждать требования ФНС",
+          "Wait for a tax demand"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          20,
+          10
+        ],
+        "t": [
+          "ЕНС сверяли, только когда приходило требование или клиент жаловался на пени, — расхождение успевало пролежать несколько недель.",
+          "The unified tax account was checked only when a tax demand arrived or a client complained about penalties — a mismatch could sit for weeks."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить операции ЕНС",
+          "Pull account operations"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Операции из личного кабинета ФНС бухгалтер выгружал и разбирал вручную, по одному клиенту.",
+          "The accountant pulled operations from the tax office online account and went through them by hand, one client at a time."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с 1С вручную",
+          "Match with 1C by hand"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          100
+        ],
+        "t": [
+          "Сверка с начислениями в 1С шла строка за строкой: платёж ушёл на старую недоимку, переплата есть в 1С, но не в налоговой.",
+          "Matching against 1C accruals went line by line: a payment had gone to an old arrear, an overpayment showed in 1C but not at the tax office."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Исправить уведомления",
+          "Fix the notifications"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          40
+        ],
+        "t": [
+          "Ошибки в уведомлениях об исчисленных налогах исправляли, когда пени уже набежали.",
+          "Errors in tax notifications were fixed after the penalties had already built up."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Объяснить пени клиенту",
+          "Explain the penalties"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Клиенту приходилось объяснять, откуда долг и пени, — за квартал у клиентов набегало 160 тысяч рублей.",
+          "Clients had to be told where the debt and penalties came from — they added up to ₽160,000 a quarter."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Забирать ЕНС еженедельно",
+          "Pull the account weekly"
+        ],
+        "w": [
+          "Агент выписок ЕНС",
+          "Unified tax account statement agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент выписок ЕНС раз в неделю забирает сальдо и операции каждого из 150 клиентов через Контур.Экстерн.",
+          "Once a week the unified tax account statement agent pulls the balance and operations of each of the 150 clients via Kontur.Extern."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с 1С",
+          "Match with 1C"
+        ],
+        "w": [
+          "Агент сверки с 1С",
+          "1C reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент сверки с 1С сравнивает их с начислениями и уведомлениями в 1С и находит неразнесённые платежи, ошибки, недоимки и переплаты.",
+          "The 1C reconciliation agent compares them with the accruals and notifications in 1C and finds unallocated payments, errors, arrears and overpayments."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить сумму к 28-му",
+          "Check funds by the 28th"
+        ],
+        "w": [
+          "Агент контроля суммы к сроку уплаты",
+          "Payment amount versus due date agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "За пять дней до 28-го числа агент контроля суммы к сроку уплаты проверяет, хватит ли сальдо ЕНС на платёж, и ставит задачу в Битрикс24.",
+          "Five days before the 28th the payment amount versus due date agent checks whether the account balance covers the payment and sets a task in Bitrix24."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Исправить уведомления",
+          "Fix the notifications"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          25
+        ],
+        "t": [
+          "Бухгалтер исправляет уведомления и учёт до срока платежа, а не после требования.",
+          "The accountant corrects notifications and the books before the payment date, not after a demand."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Есть переплата?",
+          "An overpayment?"
+        ],
+        "n": [
+          "Решить с клиентом",
+          "Decide with the client"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Если есть переплата, бухгалтер решает с клиентом, зачесть её или вернуть.",
+          "If there is an overpayment, the accountant decides with the client whether to offset it or get a refund."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Объяснить долг",
+          "Explain the debt"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          8
+        ],
+        "t": [
+          "Откуда взялся долг, бухгалтер объясняет клиенту сразу. Пеней за квартал вчетверо меньше — 40 тысяч рублей.",
+          "The accountant explains where a debt came from right away. Penalties per quarter are down fourfold — ₽40,000."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка ЕНС — агентам. Уведомления и учёт — бухгалтеру.",
+      "Tax account checks — to the agents. Notices and books — to the accountant."
+    ]
+  },
+  "m05-05": {
+    "ru": "d1e35828e5",
+    "unit": "day",
+    "title": [
+      "Как в 5 раз реже срывать сдачу отчётности / из-за истёкшей подписи",
+      "How to miss report filings 5x less often / because of an expired signature"
+    ],
+    "kc": [
+      "сорванные сдачи",
+      "missed filings"
+    ],
+    "stages": [
+      [
+        "Реестр",
+        "Register"
+      ],
+      [
+        "Напоминание",
+        "Reminder"
+      ],
+      [
+        "Выпуск и проверка",
+        "Issue and check"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Узнать в день сдачи",
+          "Find out on filing day"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          10
+        ],
+        "t": [
+          "Сроки подписей директоров и МЧД у 190 клиентов никто не вёл — об истёкшей подписи узнавали в день сдачи, когда отчёт не уходил.",
+          "Nobody tracked when directors’ signatures and MCHDs expired for 190 clients — it came out on filing day, when the report would not go through."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Дозвониться до директора",
+          "Reach the director"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          20
+        ],
+        "loop": [
+          "не взял трубку — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Директору звонили срочно, а он часто был в отъезде — набирали по нескольку раз.",
+          "The director was called urgently but was often away — it took several calls."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объяснить, что выпустить",
+          "Explain what to issue"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          15
+        ],
+        "t": [
+          "По телефону объясняли, какую подпись выпустить и куда прийти, — каждому директору заново.",
+          "Over the phone the accountant explained which signature to get and where to go — from scratch for every director."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выпустить подпись",
+          "Get a new signature"
+        ],
+        "w": [
+          "Директор клиента",
+          "Client’s director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "ns": 1,
+        "t": [
+          "Новую подпись в налоговой выпускали несколько дней, и сдача за это время срывалась — до десяти раз за квартал.",
+          "A new signature took several days to issue at the tax office, and the filing was missed meanwhile — up to ten times a quarter."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оформить новую МЧД",
+          "Draw up a new MCHD"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "После выпуска бухгалтер оформлял новую доверенность и проверял, попала ли она в реестр ФНС.",
+          "After issue the accountant drew up a new power of attorney and checked that it appeared in the tax office register."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Вести реестр сроков",
+          "Keep a register of dates"
+        ],
+        "w": [
+          "Агент реестра подписей и МЧД",
+          "Signature and MCHD register agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент реестра подписей и МЧД ведёт сроки подписей и доверенностей всех 190 клиентов по данным Контур.Экстерна.",
+          "The signature and MCHD register agent tracks expiry dates of signatures and powers of attorney for all 190 clients from Kontur.Extern data."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить за 30 дней",
+          "Remind 30 days ahead"
+        ],
+        "w": [
+          "Агент напоминаний директорам",
+          "Director reminder agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "За 30 дней агент напоминаний директорам пишет в WhatsApp или Telegram, что выпустить и куда прийти.",
+          "Thirty days ahead the director reminder agent writes in WhatsApp or Telegram what to get issued and where to go."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Не продлил за 10 дней?",
+          "Not renewed 10 days out?"
+        ],
+        "n": [
+          "Позвонить директору",
+          "Call the director"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Кто не продлил за 10 дней до сдачи, тех агент передаёт бухгалтеру в Битрикс24: он звонит директору и решает, как сдать отчёт, если подпись не успеют выпустить.",
+          "Directors who haven’t renewed 10 days before filing go to the accountant in Bitrix24, who calls them and decides how to file if the signature isn’t ready in time."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Выпустить подпись",
+          "Get a new signature"
+        ],
+        "w": [
+          "Директор клиента",
+          "Client’s director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "ns": 1,
+        "t": [
+          "Подпись директор по-прежнему выпускает сам — но заранее, а не в день сдачи.",
+          "The director still gets the signature issued in person — but in advance, not on filing day."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить новую МЧД",
+          "Check the new MCHD"
+        ],
+        "w": [
+          "Агент проверки новой МЧД",
+          "New MCHD check agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          6
+        ],
+        "t": [
+          "Агент проверки новой МЧД готовит проект доверенности, а после выпуска проверяет подпись и запись МЧД в реестре ФНС. Срывов — два за квартал вместо десяти.",
+          "The new MCHD check agent drafts the power of attorney and, after issue, checks the signature and the MCHD record in the tax register. Missed filings: two a quarter, not ten."
+        ]
+      }
+    ],
+    "end": [
+      "Сроки и напоминания — агентам. Звонки директорам — бухгалтеру.",
+      "Dates and reminders — to the agents. Calls to directors — to the accountant."
+    ]
+  },
+  "m05-06": {
+    "ru": "ec6561a783",
+    "unit": "day",
+    "title": [
+      "Как в 5 раз сократить / уточнённые декларации клиентов",
+      "How to cut clients’ / amended tax returns 5x"
+    ],
+    "kc": [
+      "доля уточнённых",
+      "share amended"
+    ],
+    "stages": [
+      [
+        "Проверка баз",
+        "Database check"
+      ],
+      [
+        "Исправление",
+        "Fixes"
+      ],
+      [
+        "Сдача",
+        "Filing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выборочно смотреть базы",
+          "Spot-check databases"
+        ],
+        "w": [
+          "Главный бухгалтер",
+          "Chief accountant"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          5,
+          100
+        ],
+        "t": [
+          "Перед квартальной отчётностью главный бухгалтер выборочно смотрел базы 1С и успевал только треть из 200.",
+          "Before quarterly reporting the chief accountant spot-checked the 1C databases and managed only a third of the 200."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Передать ошибки устно",
+          "Pass on errors verbally"
+        ],
+        "w": [
+          "Главный бухгалтер",
+          "Chief accountant"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          10
+        ],
+        "t": [
+          "Найденные ошибки — сальдо по 60 и 62 счетам, неразнесённые выписки — передавал бухгалтерам на словах или в чате.",
+          "Errors found — balances on accounts 60 and 62, unposted bank statements — were passed to the accountants verbally or in chat."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Исправить учёт",
+          "Fix the books"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          2,
+          100
+        ],
+        "t": [
+          "Бухгалтеры исправляли то, что нашлось, а ошибки в остальных двух третях баз оставались.",
+          "The accountants fixed what was found, while errors in the other two thirds of the databases stayed put."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Уточнить декларацию",
+          "Amend the return"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          10,
+          40
+        ],
+        "t": [
+          "Эти ошибки находила ФНС — разрывы по НДС, расхождения с банком, — и каждую десятую декларацию приходилось уточнять.",
+          "The tax office found those errors — VAT gaps, mismatches with the bank — and one return in ten had to be amended."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проверить все 200 баз",
+          "Check all 200 databases"
+        ],
+        "w": [
+          "Агент проверки баз 1С",
+          "1C database check agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Перед каждой сдачей агент проверки баз 1С прогоняет все базы 1С:Бухгалтерии и 1С:Фреш по чек-листу фирмы: отрицательные остатки, незакрытые счета, разрывы по НДС.",
+          "Before every filing the 1C database check agent runs all 1C:Accounting and 1C:Fresh databases through the firm’s checklist: negative balances, open accounts, VAT gaps."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Разослать списки ошибок",
+          "Send out error lists"
+        ],
+        "w": [
+          "Агент списков ошибок",
+          "Error list agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент списков ошибок присылает каждому бухгалтеру в Telegram ошибки по его клиентам, главбуху — сводку.",
+          "The error list agent sends each accountant the errors for their clients in Telegram, and the chief accountant a summary."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Ошибка существенная?",
+          "A material error?"
+        ],
+        "n": [
+          "Разобрать трактовку",
+          "Settle disputed points"
+        ],
+        "w": [
+          "Главный бухгалтер",
+          "Chief accountant"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Существенные ошибки и спорные трактовки разбирает главный бухгалтер.",
+          "The chief accountant handles material errors and disputed interpretations."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Исправить учёт",
+          "Fix the books"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          2,
+          50
+        ],
+        "t": [
+          "Бухгалтер исправляет учёт клиента по готовому списку — не ищет ошибку, а сразу правит.",
+          "The accountant corrects the client’s books from a ready list — not hunting for errors, just fixing them."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить повторно",
+          "Recheck"
+        ],
+        "w": [
+          "Агент повторной проверки",
+          "Recheck agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент повторной проверки прогоняет исправленные базы ещё раз и до сдачи через Контур.Экстерн отправляет главбуху итог.",
+          "The recheck agent runs the corrected databases again and sends the chief accountant the result before filing via Kontur.Extern."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Уточнить декларацию",
+          "Amend the return"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          10,
+          8
+        ],
+        "t": [
+          "Уточнять теперь приходится 2% деклараций, а не 10%.",
+          "Now only 2% of returns need amending, not 10%."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка баз — агентам. Спорные трактовки — главбуху.",
+      "Database checks — to the agents. Judgment calls — to the chief accountant."
+    ]
+  },
+  "m05-07": {
+    "ru": "067cb992d9",
+    "unit": "day",
+    "title": [
+      "Как поднять выручку с текущих клиентов / на 40% пересмотром тарифов",
+      "How to raise revenue from current clients / by 40% by revisiting plans"
+    ],
+    "kc": [
+      "выручка с клиента",
+      "revenue per client"
+    ],
+    "stages": [
+      [
+        "Объём работ",
+        "Workload"
+      ],
+      [
+        "Пересчёт тарифа",
+        "New plan"
+      ],
+      [
+        "Решение и письмо",
+        "Decision, letter"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Заметить переработку",
+          "Notice the overload"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          30,
+          10
+        ],
+        "t": [
+          "Тариф считали при заключении договора и потом не трогали. Что клиент его перерос, понимали, когда бухгалтер месяцами работал сверх тарифа.",
+          "The plan was set when the contract was signed and never revisited. A client outgrowing it showed only after the accountant had worked beyond it for months."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Посчитать операции",
+          "Count operations by hand"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          20
+        ],
+        "t": [
+          "Если руководитель просил цифры, бухгалтер вручную считал операции и сотрудников клиента по 1С:Бухгалтерии и 1С:ЗУП.",
+          "If the director asked for numbers, the accountant counted the client’s operations and employees by hand in 1C:Accounting and 1C:Payroll."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прикинуть новый тариф",
+          "Estimate a new plan"
+        ],
+        "w": [
+          "Руководитель",
+          "Director"
+        ],
+        "x": "ai",
+        "r": 3000,
+        "a": [
+          3,
+          5
+        ],
+        "t": [
+          "Новый тариф руководитель прикидывал сам, без сравнения с лимитами, и решение часто откладывал.",
+          "The director estimated a new plan personally, without checking the plan limits, and often put off the decision."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решиться поднять цену",
+          "Decide on a price rise"
+        ],
+        "w": [
+          "Руководитель",
+          "Director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          10,
+          4
+        ],
+        "t": [
+          "Поднимать цену без цифр руководитель не решался, хотя у трети из 260 клиентов операций и сотрудников стало вдвое больше.",
+          "The director did not dare raise prices without figures, although a third of the 260 clients had twice as many operations and staff."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать клиенту",
+          "Write to the client"
+        ],
+        "w": [
+          "Руководитель",
+          "Director"
+        ],
+        "x": "ai",
+        "r": 3000,
+        "a": [
+          2,
+          6
+        ],
+        "t": [
+          "Письмо о новом тарифе писали с нуля, и редкий клиент получал понятный расчёт.",
+          "Letters about a new plan were written from scratch, and few clients got a clear calculation."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать объём по 1С",
+          "Count workload from 1C"
+        ],
+        "w": [
+          "Агент учёта объёма работ",
+          "Workload tracking agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Раз в квартал агент учёта объёма работ считает по 1С фактические операции, сотрудников и разовые услуги каждого из 260 клиентов.",
+          "Once a quarter the workload tracking agent counts the actual operations, employees and one-off services of each of the 260 clients from 1C."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Пересчитать тариф",
+          "Recalculate the plan"
+        ],
+        "w": [
+          "Агент пересчёта тарифов",
+          "Plan recalculation agent"
+        ],
+        "x": "ai",
+        "r": 3000,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент пересчёта тарифов сравнивает объём с лимитами тарифа и готовит руководителю список с расчётом нового тарифа.",
+          "The plan recalculation agent compares the workload with the plan limits and gives the director a list with the new plan worked out."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить, кому поднять",
+          "Decide who gets a rise"
+        ],
+        "w": [
+          "Руководитель",
+          "Director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          2,
+          4
+        ],
+        "t": [
+          "Кому и насколько поднять тариф, руководитель решает по цифрам, а историю клиента видит в amoCRM.",
+          "The director decides who gets a plan increase and by how much based on figures, with the client’s history in amoCRM."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Ключевой клиент?",
+          "A key client?"
+        ],
+        "n": [
+          "Поговорить лично",
+          "Talk in person"
+        ],
+        "w": [
+          "Руководитель",
+          "Director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "t": [
+          "С ключевыми клиентами руководитель говорит сам.",
+          "The director talks to key clients personally."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить письмо",
+          "Prepare the letter"
+        ],
+        "w": [
+          "Агент писем клиентам",
+          "Client letter agent"
+        ],
+        "x": "ai",
+        "r": 3000,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Остальным агент писем клиентам готовит письмо с цифрами: сколько было операций, сколько стало, что изменится в цене. Средний чек — 35 тысяч рублей вместо 25.",
+          "For the rest the client letter agent prepares a letter with figures: operations then and now, and what changes in price. Average revenue per client: ₽35,000, not ₽25,000."
+        ]
+      }
+    ],
+    "end": [
+      "Подсчёт объёма — агентам. Решение о цене — руководителю.",
+      "Workload counts — to the agents. Price decisions — to the director."
+    ]
+  },
+  "m05-08": {
+    "ru": "64aeaabc3b",
+    "unit": "day",
+    "title": [
+      "Как доводить изменения закона до бухгалтеров / за 3 дня вместо 3 недель",
+      "How to get law changes to accountants / in 3 days instead of 3 weeks"
+    ],
+    "kc": [
+      "срок до инструкции",
+      "time to guidance"
+    ],
+    "stages": [
+      [
+        "Изменение",
+        "Change"
+      ],
+      [
+        "Кого касается",
+        "Affected clients"
+      ],
+      [
+        "Инструкция",
+        "Guidance"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Читать новости и письма",
+          "Read news and letters"
+        ],
+        "w": [
+          "Главный бухгалтер",
+          "Chief accountant"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          16
+        ],
+        "t": [
+          "Главный бухгалтер сам читал новости и письма ФНС в КонсультантПлюс — три-пять значимых изменений в месяц.",
+          "The chief accountant read the news and tax office letters in ConsultantPlus personally — three to five significant changes a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Пересказать на планёрке",
+          "Retell at the meeting"
+        ],
+        "w": [
+          "Главный бухгалтер",
+          "Chief accountant"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          3,
+          8
+        ],
+        "t": [
+          "Изменения пересказывал на планёрке, и бухгалтеры разбирались кто как понял.",
+          "The changes were retold at the team meeting, and each accountant understood them in their own way."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать клиентов вручную",
+          "Find clients by hand"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          6,
+          96
+        ],
+        "t": [
+          "Кого это касается — например, кто на УСН перешёл порог по НДС, — каждый бухгалтер выяснял по своим базам 1С вручную.",
+          "Who was affected — say, which simplified-tax clients had crossed the VAT threshold — each accountant worked out by hand from their own 1C databases."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобраться, что делать",
+          "Work out what to do"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          48
+        ],
+        "t": [
+          "Что перенастроить в 1С и какие заявления подать, каждый решал сам — через две-три недели после выхода изменения.",
+          "What to reconfigure in 1C and which applications to file, each accountant decided alone — two to three weeks after the change came out."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Описать изменение",
+          "Describe the change"
+        ],
+        "w": [
+          "Агент мониторинга изменений",
+          "Change monitoring agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Агент мониторинга изменений следит за НК, письмами ФНС и Минфина и для каждого изменения описывает, что и с какой даты меняется в учёте.",
+          "The change monitoring agent follows the Tax Code and letters from the tax office and Ministry of Finance, and describes what each change means for the books and from when."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Проверить трактовку",
+          "Check the interpretation"
+        ],
+        "w": [
+          "Главный бухгалтер",
+          "Chief accountant"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          8
+        ],
+        "t": [
+          "Главный бухгалтер проверяет трактовку в КонсультантПлюс и проводит разбор с командой — по одному тексту, а не по пересказу.",
+          "The chief accountant checks the interpretation in ConsultantPlus and briefs the team — from one text, not a retelling."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Найти клиентов в 1С",
+          "Find affected clients"
+        ],
+        "w": [
+          "Агент поиска затронутых клиентов",
+          "Affected client search agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент поиска затронутых клиентов по режиму, выручке и видам операций из 1С находит всех, кого касается изменение.",
+          "The affected client search agent uses tax regime, revenue and operation types from 1C to find everyone the change applies to."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Дать инструкцию и задачи",
+          "Issue guide and tasks"
+        ],
+        "w": [
+          "Агент инструкций и задач",
+          "Instruction and task agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.3,
+          12
+        ],
+        "t": [
+          "Агент инструкций и задач пишет бухгалтерам, что перенастроить в 1С и какие заявления подать, и ставит задачи в Битрикс24 — за три дня вместо трёх недель.",
+          "The instruction and task agent tells accountants what to reconfigure in 1C and which applications to file, and sets tasks in Bitrix24 — in three days instead of three weeks."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Клиенту нужен выбор?",
+          "Client has to choose?"
+        ],
+        "n": [
+          "Обсудить с клиентом",
+          "Discuss with the client"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Если клиенту предстоит выбор — ставка, режим, сроки, — бухгалтер обсуждает его с клиентом сам.",
+          "If the client has a choice to make — rate, regime, timing — the accountant discusses it with them personally."
+        ]
+      }
+    ],
+    "end": [
+      "Мониторинг и задачи — агентам. Трактовка — главбуху.",
+      "Monitoring and tasks — to the agents. Interpretation — to the chief accountant."
+    ]
+  },
+  "m05-09": {
+    "ru": "bf1746e096",
+    "unit": "hour",
+    "title": [
+      "Как сообщать абоненту о входящем письме / за 1 час вместо 2 дней",
+      "How to notify a subscriber of incoming mail / in 1 hour instead of 2 days"
+    ],
+    "kc": [
+      "срок уведомления",
+      "time to notify"
+    ],
+    "stages": [
+      [
+        "Скан",
+        "Scan"
+      ],
+      [
+        "Разбор",
+        "Sorting"
+      ],
+      [
+        "Уведомление",
+        "Notification"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сканировать раз в день",
+          "Scan once a day"
+        ],
+        "w": [
+          "Секретарь",
+          "Secretary"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          16,
+          50
+        ],
+        "t": [
+          "Секретарь раз в день разбирал почту на юридический адрес — около 1 500 писем в месяц для 400 абонентов — и сканировал её.",
+          "Once a day the secretary went through the mail sent to the registered address — about 1,500 letters a month for 400 subscribers — and scanned it."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти абонента в таблице",
+          "Find the subscriber"
+        ],
+        "w": [
+          "Секретарь",
+          "Secretary"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          8,
+          75
+        ],
+        "t": [
+          "Компанию искали в таблице абонентов по названию — по три минуты на письмо.",
+          "Each company was looked up in the subscriber spreadsheet by name — three minutes per letter."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отсеять рекламу",
+          "Filter out ads"
+        ],
+        "w": [
+          "Секретарь",
+          "Secretary"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          8,
+          25
+        ],
+        "t": [
+          "Важное тонуло среди рекламы: требование налоговой или извещение суда приходило в таком же конверте.",
+          "Important mail drowned in advertising: a tax demand or a court notice came in the same kind of envelope."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переслать на почту",
+          "Forward by email"
+        ],
+        "w": [
+          "Секретарь",
+          "Secretary"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          16,
+          50
+        ],
+        "t": [
+          "Сканы пересылали абоненту на почту пачкой — требование доходило через два дня, а срок ответа уже шёл.",
+          "Scans were forwarded to the subscriber by email in a batch — a demand arrived two days later, with the response deadline already running."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сканировать по приходу",
+          "Scan on arrival"
+        ],
+        "w": [
+          "Секретарь",
+          "Secretary"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.7,
+          25
+        ],
+        "t": [
+          "Секретарь пачкой сканирует конверты и письма по мере поступления почты — сортировать их больше не нужно, а оригиналы выдаёт абоненту, как и раньше.",
+          "The secretary batch-scans envelopes and letters as the mail comes in — no sorting needed any more — and hands the originals to the subscriber as before."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Распознать и разобрать",
+          "Read and sort"
+        ],
+        "w": [
+          "Агент разбора входящей почты",
+          "Incoming mail sorting agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент разбора входящей почты распознаёт скан, находит абонента по названию и ИНН, отличает письма ФНС, судов, фондов и банков от рекламы и выписывает срок ответа.",
+          "The incoming mail sorting agent reads the scan, finds the subscriber by name and tax ID, tells letters from the tax office, courts, funds and banks from ads, and notes the deadline."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Уведомить с копией",
+          "Notify with a copy"
+        ],
+        "w": [
+          "Агент уведомлений абонентам",
+          "Subscriber notification agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент уведомлений абонентам сразу отправляет сообщение в Telegram или на почту с копией письма — в течение часа после поступления, а не через два дня.",
+          "The subscriber notification agent immediately sends a message in Telegram or by email with a copy of the letter — within an hour of arrival, not two days later."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проследить за срочным",
+          "Track urgent letters"
+        ],
+        "w": [
+          "Агент контроля срочных писем",
+          "Urgent letter control agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Срочные письма агент контроля срочных писем отмечает в Битрикс24 и следит, чтобы абонент подтвердил получение.",
+          "The urgent letter control agent flags urgent letters in Bitrix24 and makes sure the subscriber confirms receipt."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Не прочитал срочное?",
+          "Urgent letter unread?"
+        ],
+        "n": [
+          "Позвонить абоненту",
+          "Call the subscriber"
+        ],
+        "w": [
+          "Секретарь",
+          "Secretary"
+        ],
+        "x": "human",
+        "r": 400,
+        "t": [
+          "Если абонент не прочитал срочное письмо, секретарь звонит ему сам, а бухгалтер помогает подготовить ответ на требование.",
+          "If a subscriber hasn’t read an urgent letter, the secretary calls them, and an accountant helps prepare a response to a demand."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор и уведомления — агентам. Оригиналы и звонки — секретарю.",
+      "Sorting and alerts — to the agents. Originals and calls — to the secretary."
+    ]
+  },
+  "m05-10": {
+    "ru": "d668e93133",
+    "unit": "day",
+    "title": [
+      "Как подключать нового клиента на обслуживание / за 3 дня вместо 15",
+      "How to onboard a new client for service / in 3 days instead of 15"
+    ],
+    "kc": [
+      "срок подключения",
+      "onboarding time"
+    ],
+    "stages": [
+      [
+        "Доступы",
+        "Access"
+      ],
+      [
+        "Приём базы",
+        "Database intake"
+      ],
+      [
+        "Восстановление",
+        "Restoring books"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать анкету",
+          "Gather client details"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          16
+        ],
+        "t": [
+          "Сведения о налогах и операциях менеджер собирал у клиента по телефону и в переписке — шесть-десять новых клиентов в месяц.",
+          "The manager collected tax and operations details from the client by phone and chat — six to ten new clients a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Выпросить доступы и МЧД",
+          "Chase access and MCHD"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          32
+        ],
+        "loop": [
+          "не прислали — снова",
+          "not sent — ask again"
+        ],
+        "t": [
+          "Доступы к банку и ЭДО и доверенности собирали неделю: каждое напоминание — вручную.",
+          "Bank and e-document access and the powers of attorney took a week to collect, with every reminder sent by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Получить базу 1С",
+          "Get the 1C database"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          16
+        ],
+        "t": [
+          "Прежний бухгалтер отвечал через раз, и выгрузка базы 1С приходила через неделю, а то и позже.",
+          "The previous accountant replied only now and then, and the 1C database export came a week later, or even later."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Принять остатки как есть",
+          "Accept balances as is"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Остатки принимали как есть, без проверки и без сверки с ФНС.",
+          "Balances were accepted as they were, with no check and no match against the tax office."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Править при отчётности",
+          "Fix errors at filing"
+        ],
+        "w": [
+          "Главный бухгалтер",
+          "Chief accountant"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          2,
+          40
+        ],
+        "t": [
+          "Ошибки прошлых лет всплывали при первой отчётности, и их исправляли в спешке. Подключение занимало 15 рабочих дней.",
+          "Errors from past years surfaced at the first filing and were fixed in a rush. Onboarding took 15 business days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Провести по анкете",
+          "Run the questionnaire"
+        ],
+        "w": [
+          "Агент подключения клиента",
+          "Client onboarding agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.3,
+          1
+        ],
+        "t": [
+          "Агент подключения клиента ведёт клиента по чек-листу и начинает с анкеты о налогах и операциях.",
+          "The client onboarding agent walks the client through a checklist, starting with a questionnaire on taxes and operations."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать доступы и МЧД",
+          "Collect access and MCHD"
+        ],
+        "w": [
+          "Агент подключения клиента",
+          "Client onboarding agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Он же собирает доступы к банку и ЭДО, помогает оформить МЧД через Контур.Экстерн и сам напоминает в Telegram, если чего-то не хватает.",
+          "It also collects bank and e-document access, helps set up the MCHD via Kontur.Extern and sends reminders in Telegram if anything is missing."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Видеть, где застряло",
+          "See where it’s stuck"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "par": 1,
+        "b": [
+          0.5,
+          8
+        ],
+        "t": [
+          "Менеджер видит, на каком шаге подключение застряло, и вмешивается только там.",
+          "The manager sees which step the onboarding is stuck at and steps in only there."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Принять выгрузку базы",
+          "Take in the database"
+        ],
+        "w": [
+          "Агент приёма базы",
+          "Database intake agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент приёма базы получает выгрузку 1С:Бухгалтерии и проверяет, что она полная.",
+          "The database intake agent receives the 1C:Accounting export and checks that it is complete."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Проверить остатки и ЕНС",
+          "Check balances and taxes"
+        ],
+        "w": [
+          "Агент проверки остатков",
+          "Balance check agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент проверки остатков сверяет остатки, сальдо ЕНС и расхождения с ФНС и готовит план восстановления учёта.",
+          "The balance check agent checks balances, the unified tax account and gaps with the tax office, and drafts a plan to restore the books."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Оценить ошибки",
+          "Assess the errors"
+        ],
+        "w": [
+          "Главный бухгалтер",
+          "Chief accountant"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          12
+        ],
+        "t": [
+          "Главный бухгалтер оценивает найденные ошибки и согласует с клиентом объём и цену восстановления — до первой отчётности. Клиент в работе за три дня.",
+          "The chief accountant assesses the errors and agrees the scope and price of restoring the books with the client — before the first filing. Onboarded in three days."
+        ]
+      }
+    ],
+    "end": [
+      "Чек-лист и проверка базы — агентам. Восстановление учёта — главбуху.",
+      "Checklist and DB check — to the agents. Restoration — to the chief accountant."
+    ]
+  }
+}

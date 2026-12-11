@@ -1,0 +1,2800 @@
+{
+  "md05-01": {
+    "ru": "c9bcf2ff11",
+    "unit": "hour",
+    "title": [
+      "Как планировать пополнение аптеки / в 8 раз быстрее",
+      "How to plan pharmacy restocking / 8 times faster"
+    ],
+    "kc": [
+      "время на план",
+      "planning time"
+    ],
+    "stages": [
+      [
+        "Спрос и остатки",
+        "Demand and stock"
+      ],
+      [
+        "Заявки",
+        "Orders"
+      ],
+      [
+        "Сроки годности",
+        "Expiry dates"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Свести продажи и остатки",
+          "Match sales to stock"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2.5,
+          487
+        ],
+        "t": [
+          "Заведующая вручную сравнивала продажи с остатками в 1С:Розница. Аптека — около двух с половиной часов в неделю на каждую из 45 аптек.",
+          "The pharmacy manager compared sales with stock in 1C:Retail. Pharmacy by hand — about two and a half hours a week for each of the 45 pharmacies."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Вспомнить отказы",
+          "Recall refusals"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          195
+        ],
+        "t": [
+          "О чём спрашивали покупатели и чего не оказалось на полке, заведующая вспоминала по памяти: отказы из-за дефектуры никто не записывал.",
+          "What customers had asked for and not found on the shelf, the manager recalled from memory: nobody recorded stockout refusals."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести прайсы",
+          "Merge price lists"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          3,
+          585
+        ],
+        "t": [
+          "Прайсы четырёх дистрибьюторов сводила в Excel и по каждой позиции выбирала цену и срок поставки — около трёх часов на аптеку.",
+          "She merged the price lists of four distributors in Excel and picked the price and delivery time for each item — about three hours per pharmacy."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить сроки годности",
+          "Check expiry dates"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1.5,
+          292
+        ],
+        "t": [
+          "Сроки годности смотрела отдельно. План одной аптеки занимал 8 часов в неделю, а отказы из-за дефектуры всё равно случались.",
+          "Expiry dates were checked separately. One pharmacy’s plan took 8 hours a week, and stockout refusals still happened."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать спрос",
+          "Calculate demand"
+        ],
+        "w": [
+          "Агент спроса и остатков",
+          "Demand and stock agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент спроса и остатков считает спрос по продажам и сверяет его с остатками в 1С:Розница. Аптека.",
+          "The demand and stock agent calculates demand from sales and checks it against stock in 1C:Retail. Pharmacy."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Учесть отказы и сезон",
+          "Add refusals and season"
+        ],
+        "w": [
+          "Агент спроса и остатков",
+          "Demand and stock agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Тот же агент учитывает отказы покупателей и сезон простуд — то, что раньше держали в памяти.",
+          "The same agent accounts for customer refusals and the cold season — what used to be kept in memory."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить заявки",
+          "Prepare the orders"
+        ],
+        "w": [
+          "Агент пополнения",
+          "Restocking agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.3,
+          2
+        ],
+        "t": [
+          "Агент пополнения готовит заявки дистрибьюторам: по каждой позиции — лучшая цена и срок поставки из их прайсов.",
+          "The restocking agent prepares orders to distributors, with the best price and delivery time for each item from their price lists."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить и утвердить",
+          "Review and approve"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1,
+          190
+        ],
+        "t": [
+          "Заведующая проверяет и утверждает заявки — на недельный план теперь уходит 1 час вместо 8, а фармацевт занят покупателями.",
+          "The manager reviews and approves the orders — a weekly plan now takes 1 hour instead of 8, and the pharmacist is free for customers."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Закупка сверх лимита?",
+          "Over the purchase limit?"
+        ],
+        "n": [
+          "Утвердить у руководителя",
+          "Get the head’s approval"
+        ],
+        "w": [
+          "Руководитель сети",
+          "Head of the chain"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Крупные закупки сверх лимита утверждает руководитель — он же задаёт правила хранения.",
+          "Large purchases over the limit are approved by the head, who also sets the storage rules."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Вести календарь сроков",
+          "Keep the expiry calendar"
+        ],
+        "w": [
+          "Агент контроля сроков годности",
+          "Expiry control agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент контроля сроков годности ведёт календарь сроков и заранее пишет в Telegram, что продать в первую очередь.",
+          "The expiry control agent keeps the expiry calendar and messages in Telegram in advance about what to sell first."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёт заявок — агентам. Утверждение — заведующей.",
+      "Order planning — to the agents. Approval — to the manager."
+    ]
+  },
+  "md05-02": {
+    "ru": "cc36db0a1a",
+    "unit": "day",
+    "title": [
+      "Как сократить списания по срокам годности / в 4 раза",
+      "How to cut expiry write-offs / 4x"
+    ],
+    "kc": [
+      "списания в месяц",
+      "monthly write-offs"
+    ],
+    "stages": [
+      [
+        "Сроки партий",
+        "Batch dates"
+      ],
+      [
+        "Риск списания",
+        "Write-off risk"
+      ],
+      [
+        "Спасти партию",
+        "Save the batch"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Обойти полки",
+          "Walk the shelves"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          30,
+          240
+        ],
+        "t": [
+          "Сроки годности проверяли обходом полок раз в месяц — около 9000 позиций, по 6 часов на каждую из 40 аптек.",
+          "Expiry dates were checked by walking the shelves once a month — about 9,000 items, six hours for each of the 40 pharmacies."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выписать короткие сроки",
+          "List short-dated items"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          80
+        ],
+        "t": [
+          "Препараты с истекающим сроком выписывали после обхода — часто, когда вернуть их дистрибьютору было уже нельзя.",
+          "Drugs nearing expiry were listed after the walk — often when it was too late to return them to the distributor."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обзвонить аптеки сети",
+          "Call other pharmacies"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          3,
+          120
+        ],
+        "loop": [
+          "не берут — звонить дальше",
+          "no taker — call the next"
+        ],
+        "t": [
+          "Перемещение в другую аптеку сети согласовывали звонками: кому нужен препарат, искали по очереди.",
+          "A transfer to another pharmacy in the chain was agreed by phone, going down the list to find one that needed the drug."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Списать препарат",
+          "Write off the drug"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Что не успели переместить, списывали — на 1,5 млн ₽ в месяц.",
+          "Whatever could not be moved in time was written off — ₽1.5M a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить партии и продажи",
+          "Match batches to sales"
+        ],
+        "w": [
+          "Агент риска списания",
+          "Write-off risk agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Каждое утро агент риска списания сравнивает остаток каждой партии в 1С:Розница. Аптека со скоростью продаж.",
+          "Every morning the write-off risk agent compares the stock of each batch in 1C:Retail. Pharmacy with its sales rate."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти риск списания",
+          "Spot write-off risk"
+        ],
+        "w": [
+          "Агент риска списания",
+          "Write-off risk agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент находит то, что не продастся до конца срока, пока препарат ещё можно переместить или вернуть, и ставит стоп на повторный заказ.",
+          "The agent finds what will not sell before expiry while the drug can still be moved or returned, and stops repeat orders for it."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Подобрать аптеку",
+          "Find a faster pharmacy"
+        ],
+        "w": [
+          "Агент перемещений между аптеками",
+          "Inter-pharmacy transfer agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент перемещений находит аптеку сети, где препарат расходится быстрее, и готовит заявку на перемещение — без звонков.",
+          "The transfer agent finds a pharmacy in the chain where the drug sells faster and prepares a transfer request — no phone calls."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вернуть дистрибьютору",
+          "Return to distributor"
+        ],
+        "w": [
+          "Агент возвратов дистрибьюторам",
+          "Distributor return agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Если продать не успеть, агент возвратов готовит возврат дистрибьютору по договору — пока срок это ещё позволяет.",
+          "If the drug will not sell in time, the return agent prepares a return to the distributor under the contract while the dates still allow it."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Возврат вне договора?",
+          "Off-contract return?"
+        ],
+        "n": [
+          "Договориться о возврате",
+          "Negotiate the return"
+        ],
+        "w": [
+          "Категорийный менеджер",
+          "Category manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Возвраты сверх договора агент не решает: о них с дистрибьютором договаривается категорийный менеджер.",
+          "The agent does not handle returns beyond the contract: the category manager negotiates them with the distributor."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать заявки",
+          "Approve the requests"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Перемещения и возвраты согласует заведующая — после этого агенты сами отправляют заявки по почте и в Telegram.",
+          "The pharmacy manager approves transfers and returns, after which the agents send the requests by email and Telegram themselves."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Списать остаток",
+          "Write off the rest"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          1,
+          15
+        ],
+        "t": [
+          "Списывать приходится в 4 раза меньше: 350 тыс. ₽ в месяц вместо 1,5 млн ₽. За условия хранения по-прежнему отвечает провизор.",
+          "Four times less is written off: ₽350k a month instead of ₽1.5M. The pharmacist is still responsible for storage conditions."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск риска — агентам. Согласование — заведующей.",
+      "Spotting risk — to the agents. Approval — to the manager."
+    ]
+  },
+  "md05-03": {
+    "ru": "f774165ce7",
+    "unit": "day",
+    "title": [
+      "Как сократить невыкуп интернет-заказов / с 16% до 4%",
+      "How to cut unclaimed online orders / from 16% to 4%"
+    ],
+    "kc": [
+      "невыкуп",
+      "unclaimed"
+    ],
+    "stages": [
+      [
+        "Заказ и резерв",
+        "Order and hold"
+      ],
+      [
+        "Напоминания",
+        "Reminders"
+      ],
+      [
+        "Выдача",
+        "Pickup"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать заказ",
+          "Pick the order"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "ns": 1,
+        "t": [
+          "Заказы с сайта, из приложения и агрегаторов провизоры собирали и ставили в резерв — около 2500 в день в 50 аптеках.",
+          "Pharmacists picked orders from the website, the app and aggregators and put them on hold — about 2,500 a day across 50 pharmacies."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сообщить о готовности",
+          "Send a ready notice"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          0.1,
+          62
+        ],
+        "t": [
+          "О готовности покупатель получал одно SMS — и часто забывал о заказе.",
+          "The customer got a single SMS saying the order was ready — and often forgot about it."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отказать без рецепта",
+          "Refuse without Rx"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "a": [
+          0.01,
+          125
+        ],
+        "t": [
+          "За рецептурными препаратами приходили без рецепта — провизор отказывал, и собранный заказ пропадал.",
+          "Customers came for prescription drugs without a prescription — the pharmacist had to refuse, and the picked order went to waste."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Расформировать заказ",
+          "Break up the order"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "a": [
+          3,
+          600
+        ],
+        "t": [
+          "Через 3 дня невыкупленный заказ расформировывали и возвращали товар на полку. Невыкуп — 16%, время на сборку — впустую.",
+          "After 3 days an unclaimed order was broken up and the goods went back on the shelf. 16% went unclaimed, and the picking time was wasted."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Подтвердить заказ",
+          "Confirm the order"
+        ],
+        "w": [
+          "Агент подтверждения заказов",
+          "Order confirmation agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент подтверждения заказов подтверждает заказ в WhatsApp или Telegram и сразу предупреждает, если для препарата нужен рецепт.",
+          "The order confirmation agent confirms the order in WhatsApp or Telegram and warns at once if a drug needs a prescription."
+        ]
+      },
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать заказ",
+          "Pick the order"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "ns": 1,
+        "t": [
+          "Собирает заказ и ставит его в резерв по-прежнему провизор.",
+          "The pharmacist still picks the order and puts it on hold."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сообщить о готовности",
+          "Send a ready notice"
+        ],
+        "w": [
+          "Агент уведомлений о готовности",
+          "Ready-notification agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Как только заказ собран в 1С:Розница. Аптека, агент уведомлений пишет о готовности в тот же мессенджер, где покупатель подтверждал заказ.",
+          "As soon as the order is picked in 1C:Retail. Pharmacy, the ready-notification agent says so in the messenger the customer confirmed in."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Продлить или перенести",
+          "Extend or move"
+        ],
+        "w": [
+          "Агент продления резервов",
+          "Reservation extension agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "За день до конца хранения агент продления резервов напоминает о заказе и предлагает продлить резерв или перенести заказ в аптеку ближе к дому.",
+          "A day before the hold expires, the reservation extension agent reminds the customer and offers to extend it or move the order to a pharmacy closer to home."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Вопрос о препарате?",
+          "A question about the drug?"
+        ],
+        "n": [
+          "Проконсультировать",
+          "Advise the customer"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "t": [
+          "Вопросы о препаратах агент не решает: их получает провизор и консультирует сам.",
+          "The agent does not answer questions about drugs: they go to the pharmacist, who advises personally."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Проверить рецепт",
+          "Check the prescription"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          0.01,
+          40
+        ],
+        "t": [
+          "Рецепт провизор проверяет на выдаче, но без рецепта теперь почти не приходят — агент предупредил заранее.",
+          "The pharmacist checks the prescription at pickup, but people rarely come without one now — the agent warned them in advance."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Расформировать заказ",
+          "Break up the order"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          3,
+          150
+        ],
+        "t": [
+          "Расформировывать заказы приходится вчетверо реже: невыкуп — 4% вместо 16%. Спорные возвраты решает заведующая аптекой.",
+          "Orders need breaking up four times less often: 4% go unclaimed instead of 16%. Disputed returns are decided by the pharmacy manager."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания — агентам. Рецепты — провизору.",
+      "Reminders — to the agents. Prescriptions — to the pharmacist."
+    ]
+  },
+  "md05-04": {
+    "ru": "c18508d40a",
+    "unit": "hour",
+    "title": [
+      "Как поднять долю чеков с комплексной продажей / с 12% до 25%",
+      "How to raise the share of receipts with an add-on sale / from 12% to 25%"
+    ],
+    "kc": [
+      "чеки с допродажей",
+      "add-on receipts"
+    ],
+    "stages": [
+      [
+        "Касса",
+        "Checkout"
+      ],
+      [
+        "Совет",
+        "Advice"
+      ],
+      [
+        "Итоги",
+        "Results"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Пробить чек",
+          "Ring up the sale"
+        ],
+        "w": [
+          "Фармацевт",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 500,
+        "ns": 1,
+        "t": [
+          "Фармацевт-первостольник пробивал чек — около 9000 чеков в день в 30 аптеках.",
+          "The counter pharmacist rang up the sale — about 9,000 receipts a day across 30 pharmacies."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вспомнить о допродаже",
+          "Think of an add-on"
+        ],
+        "w": [
+          "Фармацевт",
+          "Pharmacist"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.01,
+          150
+        ],
+        "t": [
+          "О комплексной продаже вспоминали, только когда не было очереди: к антибиотику не предлагали пробиотик, к спрею от насморка — солевой раствор.",
+          "Add-on sales came to mind only when there was no queue: no probiotic with an antibiotic, no saline rinse with a nasal spray."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посоветовать покупателю",
+          "Advise the customer"
+        ],
+        "w": [
+          "Фармацевт",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 500,
+        "ns": 1,
+        "t": [
+          "Что посоветовать, зависело от опыта сотрудника: комплексная продажа была лишь в 12% чеков, и средний чек стоял на 720 ₽.",
+          "What to recommend depended on each employee’s experience: only 12% of receipts had an add-on, and the average ticket was stuck at ₽720."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Свести итоги месяца",
+          "Compile monthly results"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          4,
+          60
+        ],
+        "t": [
+          "Итоги заведующая видела раз в месяц по выручке — какие советы работают и у кого, было не понять.",
+          "The manager saw results once a month as revenue — which recommendations worked, and for whom, was impossible to tell."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Пробить чек",
+          "Ring up the sale"
+        ],
+        "w": [
+          "Фармацевт",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 500,
+        "ns": 1,
+        "t": [
+          "Чек фармацевт пробивает как раньше — по его составу и работает агент.",
+          "The pharmacist rings up the sale as before — the agent works from what is in the receipt."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подсказать на кассе",
+          "Prompt at the register"
+        ],
+        "w": [
+          "Агент подсказок на кассе",
+          "Register prompt agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.001,
+          0
+        ],
+        "t": [
+          "По составу чека агент подсказок показывает на экране кассы одну уместную рекомендацию: сопутствующий товар, средство ухода или упаковку выгоднее.",
+          "From the receipt, the register prompt agent shows one relevant suggestion on the register screen: a related product, a care product or a better-value pack."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посоветовать покупателю",
+          "Advise the customer"
+        ],
+        "w": [
+          "Фармацевт",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 500,
+        "ns": 1,
+        "t": [
+          "Уместна ли подсказка, решает фармацевт: противопоказания и выбор препарата остаются за ним.",
+          "The pharmacist decides whether the suggestion fits: contraindications and the choice of drug stay with them."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прислать итог дня",
+          "Send the daily summary"
+        ],
+        "w": [
+          "Агент итогов допродаж",
+          "Add-on sales summary agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Вечером агент итогов допродаж присылает каждой аптеке в Telegram, где советы сработали — по аптекам и сотрудникам.",
+          "In the evening the add-on sales summary agent sends each pharmacy a Telegram summary of where recommendations worked, by pharmacy and employee."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить на завтра",
+          "Suggest for tomorrow"
+        ],
+        "w": [
+          "Агент рекомендаций по аптекам",
+          "Pharmacy recommendation agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.2,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент рекомендаций по аптекам пишет, что предлагать завтра, — по тому, что сработало в похожих аптеках сети.",
+          "At the same time the pharmacy recommendation agent says what to offer tomorrow, based on what worked in similar pharmacies of the chain."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать с командой",
+          "Review with the team"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.25,
+          30
+        ],
+        "t": [
+          "Итоги заведующая разбирает с командой раз в неделю — по готовой сводке. Комплексная продажа — уже в 25% чеков вместо 12%.",
+          "The manager reviews the results with the team once a week from a ready summary. 25% of receipts now include an add-on, up from 12%."
+        ]
+      }
+    ],
+    "end": [
+      "Подсказки и итоги — агентам. Совет — фармацевту.",
+      "Prompts and summaries — to the agents. Advice — to the pharmacist."
+    ]
+  },
+  "md05-05": {
+    "ru": "61050a7c6e",
+    "unit": "day",
+    "title": [
+      "Как поднять возврат на повторный подбор стелек / с 18% до 33%",
+      "How to raise repeat insole fitting / from 18% to 33%"
+    ],
+    "kc": [
+      "вернулись за год",
+      "returned in a year"
+    ],
+    "stages": [
+      [
+        "Диагностика",
+        "Diagnostics"
+      ],
+      [
+        "Напоминание",
+        "Reminder"
+      ],
+      [
+        "Повторный визит",
+        "Repeat visit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Провести плантоскопию",
+          "Do the foot scan"
+        ],
+        "w": [
+          "Ортопед-консультант",
+          "Orthopedic consultant"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Ортопед-консультант проводил плантоскопию и подбирал стельки — около 2500 пар в месяц в 22 салонах.",
+          "The orthopedic consultant did the foot scan and fitted insoles — about 2,500 pairs a month across 22 salons."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Записать в карту салона",
+          "Note in the salon file"
+        ],
+        "w": [
+          "Ортопед-консультант",
+          "Orthopedic consultant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.01,
+          125
+        ],
+        "t": [
+          "Данные плантоскопии записывали в карточку своего салона — в другом салоне сети их уже не видели.",
+          "Foot scan results went into the salon’s own file — other salons of the chain could not see them."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить, если спросят",
+          "Answer if asked"
+        ],
+        "w": [
+          "Ортопед-консультант",
+          "Orthopedic consultant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "Напоминаний не было. Что детям стельки меняют каждые полгода, знали только родители, которые сами спросили.",
+          "There were no reminders. Only parents who asked knew that children’s insoles are replaced every six months."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать по телефону",
+          "Book by phone"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Кто всё же возвращался, того записывали по телефону как нового. Остальные через год брали стельки где попало — вернулись 18%.",
+          "Those who did come back were booked by phone like new clients. The rest bought insoles anywhere a year later — 18% returned."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подобрать из наличия",
+          "Pick from stock"
+        ],
+        "w": [
+          "Ортопед-консультант",
+          "Orthopedic consultant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.05,
+          75
+        ],
+        "t": [
+          "Обувь и изделия под стопу консультант искал в наличии уже при клиенте.",
+          "The consultant searched the stock for shoes and products to fit the foot with the client already waiting."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Провести плантоскопию",
+          "Do the foot scan"
+        ],
+        "w": [
+          "Ортопед-консультант",
+          "Orthopedic consultant"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Диагностику по-прежнему проводит ортопед-консультант.",
+          "The orthopedic consultant still does the diagnostics."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Вести карту клиента",
+          "Keep the customer record"
+        ],
+        "w": [
+          "Агент карты клиента",
+          "Customer record agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "Агент карты клиента ведёт общую карту по результатам плантоскопии в 1С:Розница — её видит любой салон сети.",
+          "The customer record agent keeps a shared record of foot scan results in 1C:Retail — any salon of the chain can see it."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить о замене",
+          "Remind to replace"
+        ],
+        "w": [
+          "Агент напоминаний о замене",
+          "Replacement reminder agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент напоминаний сам пишет в WhatsApp или Telegram, когда пора менять стельки: детям — через 6 месяцев, взрослым — через год.",
+          "The replacement reminder agent writes in WhatsApp or Telegram when insoles are due: after 6 months for children, after a year for adults."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Записать в удобный салон",
+          "Book at a nearby salon"
+        ],
+        "w": [
+          "Агент напоминаний о замене",
+          "Replacement reminder agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Тот же агент записывает на повторную диагностику в удобный салон через онлайн-запись на сайте.",
+          "The same agent books a repeat diagnostics visit at a convenient salon through online booking on the website."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить акции",
+          "Approve promotions"
+        ],
+        "w": [
+          "Управляющий салоном",
+          "Salon manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.1,
+          22
+        ],
+        "t": [
+          "Какие акции агент предложит к визиту, решает управляющий салоном — раз в месяц, около часа на салон.",
+          "The salon manager decides which promotions the agent may offer for the visit — once a month, about an hour per salon."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить подборку",
+          "Prepare a selection"
+        ],
+        "w": [
+          "Агент подбора изделий",
+          "Product selection agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "К визиту агент подбора изделий готовит подборку обуви и изделий под стопу клиента из наличия салона.",
+          "Before the visit the product selection agent prepares shoes and products for the client’s foot from the salon’s stock."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Повторно подобрать",
+          "Do the repeat fitting"
+        ],
+        "w": [
+          "Ортопед-консультант",
+          "Orthopedic consultant"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Повторную диагностику и подбор проводит консультант, он же решает, нужен ли корсет или визит к врачу. За год возвращаются 33% клиентов вместо 18%.",
+          "The consultant does the repeat diagnostics and fitting and decides whether a corset or a doctor’s visit is needed. 33% of clients come back within a year instead of 18%."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и запись — агентам. Подбор — ортопеду-консультанту.",
+      "Reminders and booking — to the agents. Fitting — to the consultant."
+    ]
+  },
+  "md05-06": {
+    "ru": "f86f8435e6",
+    "unit": "day",
+    "title": [
+      "Как поднять повторные покупки линз / с 40% до 64%",
+      "How to raise repeat lens purchases / from 40% to 64%"
+    ],
+    "kc": [
+      "купили повторно",
+      "bought again"
+    ],
+    "stages": [
+      [
+        "Подбор и покупка",
+        "Fit and buy"
+      ],
+      [
+        "Повторный заказ",
+        "Repeat order"
+      ],
+      [
+        "Проверка зрения",
+        "Eye exam"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Подобрать линзы",
+          "Fit the lenses"
+        ],
+        "w": [
+          "Оптометрист",
+          "Optometrist"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Линзы подбирал оптометрист — около 4000 покупателей линз в месяц в 20 салонах.",
+          "An optometrist fitted the lenses — about 4,000 lens buyers a month across 20 salons."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Оформить покупку",
+          "Ring up the purchase"
+        ],
+        "w": [
+          "Продавец-консультант",
+          "Sales assistant"
+        ],
+        "x": "human",
+        "r": 450,
+        "ns": 1,
+        "t": [
+          "Продавец оформлял линзы в 1С:Розница — и на этом забывал о клиенте.",
+          "A sales assistant rang up the lenses in 1C:Retail — and that was the last the chain heard of the client."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Принять повторный заказ",
+          "Take a repeat order"
+        ],
+        "w": [
+          "Продавец-консультант",
+          "Sales assistant"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          135
+        ],
+        "t": [
+          "Повторный заказ продавец принимал вручную: искал параметры в 1С, проверял наличие, заказывал, перезванивал. Повторно у сети покупали 40%, остальные — на маркетплейсе, без проверки параметров.",
+          "Repeat orders were taken by hand: the assistant looked up parameters in 1C, checked stock, ordered and called back. 40% bought again from the chain; the rest went to a marketplace with no parameter check."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить зрение",
+          "Test vision"
+        ],
+        "w": [
+          "Оптометрист",
+          "Optometrist"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "На ежегодную проверку зрения почти никто не приходил — звать клиентов было некому.",
+          "Almost nobody came for the annual eye exam — there was no one to invite them."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Подобрать линзы",
+          "Fit the lenses"
+        ],
+        "w": [
+          "Оптометрист",
+          "Optometrist"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Линзы по-прежнему подбирает оптометрист.",
+          "The optometrist still fits the lenses, as before."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Оформить покупку",
+          "Ring up the purchase"
+        ],
+        "w": [
+          "Продавец-консультант",
+          "Sales assistant"
+        ],
+        "x": "human",
+        "r": 450,
+        "ns": 1,
+        "t": [
+          "Покупку оформляет продавец — дата покупки, модель и режим замены остаются в 1С:Розница.",
+          "The sales assistant rings up the purchase — the date, model and replacement schedule stay in 1C:Retail."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать дату замены",
+          "Work out the end date"
+        ],
+        "w": [
+          "Агент расчёта замены линз",
+          "Lens replacement calculation agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "По дате покупки и режиму замены агент расчёта замены линз считает, когда у клиента закончится упаковка.",
+          "From the purchase date and replacement schedule, the lens replacement calculation agent works out when the pack will run out."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить ту же модель",
+          "Offer the same model"
+        ],
+        "w": [
+          "Агент повторных заказов",
+          "Repeat order agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "За неделю до этого агент повторных заказов пишет в WhatsApp или Telegram: та же модель и параметры, заказ в один клик, доставка или самовывоз.",
+          "A week before, the repeat order agent writes in WhatsApp or Telegram: the same model and parameters, one-click ordering, delivery or pickup."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить скидки",
+          "Approve discounts"
+        ],
+        "w": [
+          "Управляющий салоном",
+          "Salon manager"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Какие скидки агент может предложить постоянным клиентам, решает управляющий салоном — раз в месяц, около часа на салон.",
+          "The salon manager decides which discounts the agent may offer regular clients — once a month, about an hour per salon."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Позвать на проверку",
+          "Invite to an eye exam"
+        ],
+        "w": [
+          "Агент приглашений на проверку",
+          "Exam invitation agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Если параметры давно не проверялись, агент приглашений раз в год зовёт клиента к оптометристу и записывает через онлайн-запись.",
+          "If the parameters have not been checked for a while, the exam invitation agent invites the client to the optometrist once a year and books online."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить зрение",
+          "Test vision"
+        ],
+        "w": [
+          "Оптометрист",
+          "Optometrist"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Зрение проверяет оптометрист и при жалобах направляет к офтальмологу. Повторно покупают линзы 64% клиентов.",
+          "The optometrist tests vision and refers to an ophthalmologist on complaints. 64% of clients now buy lenses again."
+        ]
+      }
+    ],
+    "end": [
+      "Повторные заказы — агентам. Зрение — оптометристу.",
+      "Reorders — to the agents. Eyesight — to the optometrist."
+    ]
+  },
+  "md05-07": {
+    "ru": "f47dfc3cf1",
+    "unit": "hour",
+    "title": [
+      "Как принимать поставку в аптеке / за 15 минут вместо часа",
+      "How to receive a pharmacy delivery / in 15 minutes instead of an hour"
+    ],
+    "kc": [
+      "время приёмки",
+      "receiving time"
+    ],
+    "stages": [
+      [
+        "Накладная",
+        "Invoice"
+      ],
+      [
+        "Маркировка",
+        "Labeling"
+      ],
+      [
+        "Серии и цены",
+        "Batches, prices"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить накладную",
+          "Check the invoice"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          0.25,
+          900
+        ],
+        "t": [
+          "Провизор сверял накладную с заказом и коробками вручную — по 15 минут на каждую из 120 поставок в день.",
+          "The pharmacist checked the invoice against the order and the boxes by hand — 15 minutes for each of 120 deliveries a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отсканировать коды",
+          "Scan the codes"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "a": [
+          0.17,
+          600
+        ],
+        "t": [
+          "Коды маркировки провизор сканировал ТСД коробка за коробкой.",
+          "The pharmacist scanned the labeling codes with a handheld terminal, box by box."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Исправить МДЛП вручную",
+          "Fix MDLP by hand"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          0.25,
+          900
+        ],
+        "loop": [
+          "код не принят — снова",
+          "code rejected — again"
+        ],
+        "t": [
+          "Расхождения в МДЛП «Честный знак» исправлял вручную: код не принят — проверить и отправить снова.",
+          "Discrepancies in MDLP Chestny ZNAK were fixed by hand: a code rejected — check it and send it again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить серии по памяти",
+          "Recall rejected batches"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          0.17,
+          600
+        ],
+        "t": [
+          "Письма Росздравнадзора о забракованных сериях провизор проверял по памяти — подозрительную серию легко было пропустить.",
+          "Roszdravnadzor letters about rejected batches were checked from memory — a suspicious batch was easy to miss."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить цены ЖНВЛП",
+          "Check ZhNVLP prices"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          0.17,
+          600
+        ],
+        "t": [
+          "Предельные цены ЖНВЛП сверял по таблице. Приёмка занимала час, а покупатели ждали у кассы.",
+          "ZhNVLP price caps were checked against a table. Receiving took an hour while customers waited at the register."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить накладную",
+          "Check the invoice"
+        ],
+        "w": [
+          "Агент сверки накладных",
+          "Invoice reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент сверки накладных сверяет электронную накладную из ЭДО с заказом заранее — ещё до приезда машины.",
+          "The invoice reconciliation agent matches the electronic invoice from e-document exchange to the order in advance — before the truck arrives."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Отсканировать коды",
+          "Scan the codes"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          0.17,
+          600
+        ],
+        "t": [
+          "Коробки провизор по-прежнему сканирует ТСД.",
+          "The pharmacist still scans the boxes with a handheld terminal."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить акцепт",
+          "Prepare the acceptance"
+        ],
+        "w": [
+          "Агент акцепта в МДЛП",
+          "MDLP acceptance agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент акцепта сверяет отсканированные коды с данными МДЛП и готовит акцепт — исправлять вручную почти нечего.",
+          "The MDLP acceptance agent checks the scanned codes against MDLP data and prepares the acceptance — almost nothing is left to fix by hand."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить каждую серию",
+          "Check every batch"
+        ],
+        "w": [
+          "Агент проверки серий",
+          "Batch check agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Агент проверки серий сверяет каждую серию с базой забракованных и недоброкачественных серий на сайте Росздравнадзора.",
+          "The batch check agent checks every batch against the database of rejected and substandard batches on the Roszdravnadzor website."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Подозрительная серия?",
+          "A suspicious batch?"
+        ],
+        "n": [
+          "Решить по серии",
+          "Decide on the batch"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "t": [
+          "Расхождения и подозрительные серии агент сразу показывает провизору — решает он. Претензии дистрибьютору ведёт заведующая.",
+          "The agent shows discrepancies and suspicious batches to the pharmacist at once, and the pharmacist decides. The manager handles distributor claims."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Посчитать цены ЖНВЛП",
+          "Calculate ZhNVLP prices"
+        ],
+        "w": [
+          "Агент цен ЖНВЛП",
+          "ZhNVLP price agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Агент цен ЖНВЛП считает розничные цены в пределах предельных надбавок прямо в 1С:Розница. Аптека.",
+          "The ZhNVLP price agent calculates retail prices within the allowed markups right in 1C:Retail. Pharmacy."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать акцепт",
+          "Sign the acceptance"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          0.08,
+          300
+        ],
+        "t": [
+          "Провизор принимает товар и подписывает акцепт. Приёмка занимает 15 минут вместо часа.",
+          "The pharmacist receives the goods and signs the acceptance. Receiving now takes 15 minutes instead of an hour."
+        ]
+      }
+    ],
+    "end": [
+      "Сверки и цены — агентам. Акцепт — провизору.",
+      "Checks and pricing — to the agents. Acceptance — to the pharmacist."
+    ]
+  },
+  "md05-08": {
+    "ru": "4de49f96c3",
+    "unit": "day",
+    "title": [
+      "Как сократить нарушения на проверках аптек / в 4 раза",
+      "How to cut violations found in pharmacy inspections / 4x"
+    ],
+    "kc": [
+      "нарушений",
+      "violations"
+    ],
+    "stages": [
+      [
+        "Журналы",
+        "Logs"
+      ],
+      [
+        "Сроки документов",
+        "Deadlines"
+      ],
+      [
+        "Аудит",
+        "Audit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Вести бумажные журналы",
+          "Keep paper logs"
+        ],
+        "w": [
+          "Фармацевт",
+          "Pharmacist"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          100
+        ],
+        "t": [
+          "Журналы температуры и влажности вели на бумаге и часто заполняли задним числом — около 100 часов в месяц на 50 аптек.",
+          "Temperature and humidity logs were kept on paper and often filled in after the fact — about 100 hours a month across 50 pharmacies."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вести таблицу сроков",
+          "Keep a deadline sheet"
+        ],
+        "w": [
+          "Уполномоченный по качеству",
+          "Quality officer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          30,
+          30
+        ],
+        "t": [
+          "Сроки аккредитации специалистов и поверки термогигрометров отдел качества отслеживал в таблице — просрочку замечали поздно.",
+          "The quality department tracked staff accreditation and thermohygrometer calibration in a spreadsheet — lapses were noticed late."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Объехать аптеки",
+          "Tour the pharmacies"
+        ],
+        "w": [
+          "Уполномоченный по качеству",
+          "Quality officer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          180,
+          120
+        ],
+        "t": [
+          "Отдел качества из двух провизоров объезжал каждую аптеку раз в полгода — между визитами нарушения копились.",
+          "The quality department of two pharmacists visited each pharmacy once every six months — violations piled up in between."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать папку к проверке",
+          "Put together the file"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          3,
+          24
+        ],
+        "t": [
+          "Папку документов собирали накануне проверки. Внешняя проверка находила в среднем 6 нарушений.",
+          "The document file was put together on the eve of an inspection. External inspections found 6 violations on average."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Вести журнал по датчикам",
+          "Log from the sensors"
+        ],
+        "w": [
+          "Агент журналов хранения",
+          "Storage log agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент журналов хранения сам собирает показания датчиков температуры и влажности и ведёт электронные журналы.",
+          "The storage log agent collects readings from the temperature and humidity sensors and keeps electronic logs."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Прислать фото зон",
+          "Send storage photos"
+        ],
+        "w": [
+          "Фармацевт",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.1,
+          25
+        ],
+        "par": 1,
+        "t": [
+          "Фармацевт присылает в Telegram фото зон хранения — агент прикладывает их к журналу.",
+          "The pharmacist sends photos of the storage areas in Telegram, and the agent attaches them to the log."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Следить за сроками",
+          "Track deadlines"
+        ],
+        "w": [
+          "Агент сроков документов",
+          "Document deadline agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сроков документов следит за аккредитацией сотрудников, поверкой приборов и договорами на дезинсекцию и напоминает заранее.",
+          "The document deadline agent tracks staff accreditation, instrument calibration and pest control contracts and reminds in advance."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Провести удалённый аудит",
+          "Run a remote audit"
+        ],
+        "w": [
+          "Агент внутреннего аудита",
+          "Internal audit agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          30,
+          2
+        ],
+        "t": [
+          "Раз в месяц агент внутреннего аудита проверяет каждую аптеку по чек-листу удалённо и ставит нарушения заведующей задачей с фото.",
+          "Once a month the internal audit agent checks each pharmacy remotely against a checklist and sets violations as tasks with photos for the manager."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Нужен выезд?",
+          "On-site visit needed?"
+        ],
+        "n": [
+          "Провести выездной аудит",
+          "Run an on-site audit"
+        ],
+        "w": [
+          "Уполномоченный по качеству",
+          "Quality officer"
+        ],
+        "x": "human",
+        "r": 900,
+        "t": [
+          "Выездные аудиты проводит уполномоченный по качеству — он же решает по нарушениям.",
+          "On-site audits are run by the quality officer, who also decides on violations."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Исправить нарушения",
+          "Fix the violations"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          3,
+          25
+        ],
+        "t": [
+          "Заведующая исправляет нарушения по задаче — сразу, а не накануне проверки.",
+          "The manager fixes violations from the task right away, not on the eve of an inspection."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Держать папку готовой",
+          "Keep the file ready"
+        ],
+        "w": [
+          "Агент внутреннего аудита",
+          "Internal audit agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Папку документов к проверке агент держит готовой на Яндекс Диске, проверку сопровождает юрист. Нарушений — 1,5 в среднем вместо 6.",
+          "The agent keeps the inspection file ready on Yandex Disk, and a lawyer supports the inspection. Violations are down to 1.5 on average from 6."
+        ]
+      }
+    ],
+    "end": [
+      "Журналы и сроки — агентам. Решения — уполномоченному по качеству.",
+      "Logs and deadlines — to the agents. Decisions — to the quality officer."
+    ]
+  },
+  "md05-09": {
+    "ru": "669dbe8c8c",
+    "unit": "day",
+    "title": [
+      "Как получать на 50% больше / маркетинговых выплат от производителей",
+      "How to get 50% more / marketing payments from manufacturers"
+    ],
+    "kc": [
+      "доход в месяц",
+      "monthly income"
+    ],
+    "stages": [
+      [
+        "Условия",
+        "Terms"
+      ],
+      [
+        "Продажи и планы",
+        "Sales and plans"
+      ],
+      [
+        "Отчёты и оплата",
+        "Reports, payment"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить условия",
+          "Check contract terms"
+        ],
+        "w": [
+          "Менеджер по маркетингу",
+          "Trade marketing manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          25
+        ],
+        "t": [
+          "Условия 60 маркетинговых договоров менеджер сверял вручную: у каждого производителя свои пороги и форматы отчётов.",
+          "The manager checked the terms of 60 marketing contracts by hand: each manufacturer had its own thresholds and report formats."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выгрузить продажи",
+          "Export the sales"
+        ],
+        "w": [
+          "Менеджер по маркетингу",
+          "Trade marketing manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          50
+        ],
+        "t": [
+          "Продажи по каждому производителю выгружали из 1С:Розница. Аптека вручную — около 150 отчётов в квартал по 40 аптекам.",
+          "Sales for each manufacturer were exported from 1C:Retail. Pharmacy by hand — about 150 reports a quarter across 40 pharmacies."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать выполнение",
+          "Check plan progress"
+        ],
+        "w": [
+          "Менеджер по маркетингу",
+          "Trade marketing manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          25
+        ],
+        "t": [
+          "Выполнение планов считали в конце периода, когда добрать пару процентов было уже нельзя.",
+          "Plan progress was counted at the end of the period, when it was too late to make up the missing couple of percent."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать отчёт",
+          "Build the report"
+        ],
+        "w": [
+          "Менеджер по маркетингу",
+          "Trade marketing manager"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          100
+        ],
+        "loop": [
+          "не тот формат — переделать",
+          "wrong format — redo"
+        ],
+        "t": [
+          "Отчёты в форматах разных производителей собирали в Excel и переделывали — они опаздывали.",
+          "Reports in each manufacturer’s format were built in Excel and redone — and they came late."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить счёт",
+          "Issue the invoice"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          30,
+          15
+        ],
+        "t": [
+          "Акты и счета бухгалтер выставлял после отчётов, оплату не отслеживал. Маркетинговый доход — 4 млн ₽ в месяц вместо возможных шести.",
+          "The accountant issued statements and invoices after the reports and did not track payment. Marketing income was ₽4M a month, not a possible ₽6M."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать условия",
+          "Parse the terms"
+        ],
+        "w": [
+          "Агент условий договоров",
+          "Contract terms agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Агент условий договоров разбирает каждый договор: пороги, приоритетные препараты, формат и сроки отчёта.",
+          "The contract terms agent parses every contract: thresholds, priority drugs, report format and deadlines."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать продажи",
+          "Collect the sales"
+        ],
+        "w": [
+          "Агент выполнения планов",
+          "Plan fulfillment agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждую неделю агент выполнения планов берёт из 1С продажи приоритетных препаратов по аптекам.",
+          "Every week the plan fulfillment agent pulls sales of priority drugs by pharmacy from 1C."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предупредить о пороге",
+          "Warn about a shortfall"
+        ],
+        "w": [
+          "Агент выполнения планов",
+          "Plan fulfillment agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Тот же агент считает выполнение планов и предупреждает заведующих в Telegram, где до порога не хватает продаж.",
+          "The same agent tracks plan progress and warns pharmacy managers in Telegram where sales fall short of the threshold."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, как добрать план",
+          "Decide how to catch up"
+        ],
+        "w": [
+          "Заведующая аптекой",
+          "Pharmacy manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          2,
+          20
+        ],
+        "t": [
+          "Как выполнить план без навязывания покупателю, решают заведующие.",
+          "Pharmacy managers decide how to hit the plan without pushing products on customers."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить отчёт",
+          "Prepare the report"
+        ],
+        "w": [
+          "Агент отчётов и счетов",
+          "Report and invoice agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "В конце периода агент отчётов и счетов готовит отчёт в формате производителя, акт и счёт.",
+          "At the end of the period the report and invoice agent prepares the report in the manufacturer’s format, the statement and the invoice."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить отчёт",
+          "Approve the report"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          8
+        ],
+        "t": [
+          "Отчёты утверждает коммерческий директор — он же ведёт переговоры с производителями.",
+          "The commercial director approves the reports and negotiates with manufacturers."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Следить за оплатой",
+          "Track payment"
+        ],
+        "w": [
+          "Агент отчётов и счетов",
+          "Report and invoice agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          10,
+          1
+        ],
+        "t": [
+          "Акты и счета уходят через ЭДО, агент следит за оплатой и напоминает о задержках. Маркетинговый доход — 6 млн ₽ в месяц.",
+          "Statements and invoices go out via e-document exchange, and the agent tracks payment and chases delays. Marketing income is ₽6M a month."
+        ]
+      }
+    ],
+    "end": [
+      "Планы и отчёты — агентам. Переговоры — коммерческому директору.",
+      "Plans and reports — to the agents. Negotiations — to the director."
+    ]
+  },
+  "md05-10": {
+    "ru": "b2f703ee8a",
+    "unit": "day",
+    "title": [
+      "Как выводить новый товар в интернет-аптеку / за 1 день вместо 6",
+      "How to launch a new product in the online pharmacy / in 1 day instead of 6"
+    ],
+    "kc": [
+      "срок вывода",
+      "time to listing"
+    ],
+    "stages": [
+      [
+        "Инструкция, ГРЛС",
+        "Leaflet and GRLS"
+      ],
+      [
+        "Карточка",
+        "Listing"
+      ],
+      [
+        "Выгрузка",
+        "Publishing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Найти инструкцию",
+          "Find the leaflet"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          42
+        ],
+        "t": [
+          "Инструкцию к каждой новинке контент-менеджер искал сам — около 250 новых товаров в месяц.",
+          "The content manager looked up the leaflet for every new product — about 250 new products a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переписать описание",
+          "Rewrite the description"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          188
+        ],
+        "t": [
+          "Описание переписывал из инструкции вручную — так появлялись ошибки в дозировке и пропущенная пометка о рецептурном отпуске.",
+          "The description was rewritten from the leaflet by hand — which is how dosage errors and missing prescription-only notes crept in."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти фото",
+          "Find photos"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          1,
+          63
+        ],
+        "t": [
+          "Фото к карточке контент-менеджер тоже искал сам.",
+          "The content manager also hunted for photos for each listing."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выложить на сайт",
+          "Publish on the site"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          21
+        ],
+        "t": [
+          "Карточку выкладывали на сайт на 1С-Битрикс вручную.",
+          "The listing was published on the 1C-Bitrix website by hand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заполнить агрегаторы",
+          "Fill in aggregators"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          250
+        ],
+        "loop": [
+          "не прошла модерацию — снова",
+          "rejected — fix and resend"
+        ],
+        "t": [
+          "Поля каждого из четырёх агрегаторов заполняли по-своему, после отказа модерации — заново. Новинка выходила почти через неделю.",
+          "Each of the four aggregators had its own fields, filled in again after a moderation rejection. A new product went live almost a week later."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Найти инструкцию и ГРЛС",
+          "Find leaflet and GRLS"
+        ],
+        "w": [
+          "Агент сверки с ГРЛС",
+          "GRLS check agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент сверки с ГРЛС берёт новый товар из 1С:Розница и находит инструкцию и запись в ГРЛС.",
+          "The GRLS check agent takes the new product from 1C:Retail and finds the leaflet and the GRLS entry."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать карточку",
+          "Build the listing"
+        ],
+        "w": [
+          "Агент карточек товаров",
+          "Product listing agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент карточек товаров заполняет вещество, форму, дозировку, условия отпуска и хранения и пишет описание без рекламных обещаний.",
+          "The product listing agent fills in the substance, form, dosage, dispensing and storage conditions and writes a description without advertising promises."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить правила",
+          "Check the rules"
+        ],
+        "w": [
+          "Агент проверки правил",
+          "Rules check agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент проверки правил сверяет карточку с правилами для лекарств и БАДов.",
+          "The rules check agent checks the listing against the rules for drugs and supplements."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Рецептурный или спорный?",
+          "Rx or disputed?"
+        ],
+        "n": [
+          "Проверить карточку",
+          "Review the listing"
+        ],
+        "w": [
+          "Провизор",
+          "Pharmacist"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Карточки рецептурных препаратов и спорные формулировки агент отдаёт провизору — он проверяет и правит.",
+          "Listings of prescription drugs and disputed wording go to the pharmacist, who checks and corrects them."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Утвердить фото и очередь",
+          "Approve photos and queue"
+        ],
+        "w": [
+          "Контент-менеджер",
+          "Content manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Контент-менеджер утверждает фото и порядок вывода новинок — заполнять поля ему больше не нужно.",
+          "The content manager approves photos and the order of new launches — no more filling in fields."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Выгрузить на сайт",
+          "Upload to the site"
+        ],
+        "w": [
+          "Агент карточек товаров",
+          "Product listing agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент карточек выгружает карточку на сайт на 1С-Битрикс.",
+          "The product listing agent uploads the listing to the 1C-Bitrix website."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Выгрузить в агрегаторы",
+          "Upload to aggregators"
+        ],
+        "w": [
+          "Агент карточек товаров",
+          "Product listing agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно — в кабинеты четырёх агрегаторов, в их форматах. Новинка на сайте через 1 день вместо 6.",
+          "At the same time it goes to the four aggregator accounts in their formats. A new product is online in 1 day instead of 6."
+        ]
+      }
+    ],
+    "end": [
+      "Карточки и сверка — агентам. Спорные формулировки — провизору.",
+      "Listings and checks — to the agents. Disputed wording — to the pharmacist."
+    ]
+  }
+}

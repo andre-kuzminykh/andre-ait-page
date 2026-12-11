@@ -1,0 +1,372 @@
+/* FR-SITE288: страница кейса — скроллителлинг по шаблону andre-ai-cases (reels/scrolly/page.html, вариант v1, его выбрал владелец):
+   титул (заголовок, хук, итоги «было → стало»), статья слева, справа — схема движка рилса (cases/scrolly/reel.html), в конце — экран-оффер;
+   на телефоне цифры и процесс — лентой (cases/scrolly/diagram.js). От шаблона: поиск по кейсам — в шапке, после финала — лента «Похожие
+   кейсы» (FR-SITE287), первая цифра итогов — метрика кейса. Перед этим файлом страница подключает cases/scrolly/diagram.css.
+   Источник — tools/cases/scrolly/page.css; tools/build_case_pages.py копирует его в cases/scrolly/ — правьте источник.
+   VOICE  статья-кейс «было → стало», которую читают в своём темпе
+   IDEA   страница в стиле главной andre.technology и ИИ-диагностики: первый экран — титул кейса по центру (как вступление теста
+          ИИ-диагностики): заголовок и итоги, рядом весь процесс издалека; листаешь — титул уходит вверх с размытием, а статья
+          проявляется снизу из размытия (переход экранов теста), схема приближается и проигрывается по блокам статьи; в конце —
+          экран-оффер без схемы
+   PICTURE шапка как на главной и в тесте: лого слева, язык и кнопка справа, без меню. Титул: «Кейс», заголовок капсом (AI —
+          фиолетовым, процесс — оранжевым), хук — по фразе в строке, четыре итога «было → стало» (число докручивается), по центру
+          «Начать ИИ-трансформацию», под ней «Читать кейс». Рядом — живая схема процесса (HTML-движок рилса), дальше статья;
+          в конце на весь экран — вывод кейса и предложение
+   COLOUR как на главной: фон #050505, текст #E5E7EB / #cbd5e1 / #94a3b8, фиолетовый #8854F3 (#a071ff), оранжевый #F97316 (#ff8a33);
+          люди — фиолетовым, AI-агенты — оранжевым (как в схеме)
+   TYPE   JetBrains Mono, как вся главная: заголовки — 800 капсом, кнопки и подписи — капсом с разрядкой
+   LAYOUT ноутбук: титул и цифры слева, схема рилса справа колонкой (владелец 07.12: «на вебе вертикально, на мобиле
+          горизонтально, слева числа и справа схема»), под титулом статья; телефон: титул и весь процесс лентой под цифрами,
+          дальше сверху под шапкой прилипает панель — цифры и процесс лентой (веб-схема scrolly/diagram.js), под ней статья. Справа внизу — стрелка «наверх»
+          (как конверт «Написать» на главной), внизу — лента прогресса чтения */
+:root{color-scheme:dark;--bg:#050505;--line-c:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#E5E7EB;--ink2:#cbd5e1;--ink3:#94a3b8;
+  --violet:#8854F3;--orange:#F97316;--p2:#a071ff;--o2:#ff8a33;--fm:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);--ar:.7479;--line:45vh;--ph:0px;--tail:30vh;--out:0;--near:0;--col:40rem;
+  --hdr:4.5rem;--hdt:calc(var(--hdr) + env(safe-area-inset-top,0px));--gap:clamp(32px,5vw,5rem);--pad:max(4vw,16px);
+  --fw:min(calc((100svh - var(--hdt) - 28px) * var(--ar)),46vw,40rem)}
+*{box-sizing:border-box;min-width:0}
+/* шире 1440 всё плавно крупнее, до ×1,35 на 2560 — как холст главной */
+html{background:var(--bg);font-size:clamp(16px,calc(.5vw + 8.8px),21.6px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.75 var(--fm);-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+.pv{color:var(--p2)}.go{color:var(--o2)}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.035;background-size:180px 180px;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* кнопки — как на главной: белая пилюля, на наведении — переливающийся градиент бренда */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;white-space:nowrap;cursor:pointer;background:#fff;color:#050505;border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;font:700 .75rem/1.6 var(--fm);text-transform:uppercase;letter-spacing:.14em;padding:.82rem 1.55rem;box-shadow:0 4px 15px rgba(0,0,0,.18);
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.btn svg{flex:none;width:1.05em;height:1.05em}
+@keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@media (hover:hover){.btn:hover{background:linear-gradient(100deg,#8854F3 0%,#F97316 50%,#8854F3 100%);background-size:250% 250%;color:#fff;border-color:transparent;
+  box-shadow:0 10px 25px -5px rgba(136,84,243,.45);transform:translateY(-2px);animation:shimmer 4.5s ease infinite}}
+.link{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 0;font:500 .75rem/1 var(--fm);text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.55);transition:color .3s}
+.link svg{width:1.1em;height:1.1em;animation:nudge 1.8s var(--ease) infinite}
+@media (hover:hover){.link:hover{color:#fff}}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(4px)}}
+
+/* ── шапка: как на главной и в тесте ИИ-диагностики — лого слева, язык и кнопка справа, без меню; всегда на месте.
+   Над статьёй — фон страницы с мягким краем снизу (как шапка теста на вопросах): текст уходит под неё, а не под кнопки ── */
+.hdr{position:fixed;z-index:40;top:0;left:0;right:0;height:var(--hdt);padding:env(safe-area-inset-top,0px) var(--pad) 0;pointer-events:none}
+.hdr::before{content:"";position:absolute;inset:0 0 -12px;z-index:-1;background:linear-gradient(to bottom,var(--bg) 0,var(--bg) calc(100% - 12px),rgba(5,5,5,0));
+  opacity:0;transition:opacity .35s ease}
+.hdr.sc::before{opacity:1}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:100%;max-width:calc(var(--col) + var(--gap) + var(--fw));margin:0 auto}
+.hdr-in>*{pointer-events:auto}
+.logo{display:block;border-radius:10px}
+.logo img{display:block;width:2.75rem;height:2.75rem;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.hdr-r{display:flex;align-items:center;gap:.9rem}
+.lang{position:relative;display:flex;align-items:center}
+.lang-b{display:inline-flex;align-items:center;gap:.4rem;height:2.4rem;padding:0 .7rem;border:0;border-radius:999px;background:none;cursor:pointer;
+  font:600 .75rem/1 var(--fm);letter-spacing:.1em;color:#fff;transition:background .2s}
+.lang-b svg{width:9px;height:9px;color:var(--ink3);transition:transform .25s ease}
+.lang-b[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (hover:hover){.lang-b:hover{background:rgba(255,255,255,.07)}}
+.lang-m{position:absolute;z-index:5;top:calc(100% + .4rem);left:50%;min-width:4.6rem;padding:.3rem;border-radius:14px;border:1px solid var(--line2);background:rgba(12,12,17,.96);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:.15rem;
+  transform:translateX(-50%);animation:langIn .18s ease}
+.lang-m[hidden]{display:none}
+@keyframes langIn{from{opacity:0;transform:translate(-50%,-4px)}to{opacity:1;transform:translateX(-50%)}}
+.lang-m a,.lang-m button{display:block;background:none;border:0;padding:.55rem .8rem;border-radius:10px;cursor:pointer;text-align:center;font:600 12px/1 var(--fm);letter-spacing:.1em;color:var(--ink3)}
+.lang-m .on{color:#fff;background:rgba(255,255,255,.08)}
+@media (hover:hover){.lang-m a:hover,.lang-m button:hover{color:#fff}}
+.cta{height:2.5rem;padding:0 1.15rem;font-size:.72rem;letter-spacing:.1em;gap:.45rem}
+/* поиск (FR-SITE296; владелец 11.12: «просто иконка поиска и нажимаешь»; «по два в ряд, а не три, и сам элемент поиска огромный —
+   посмотри размеры в меню»; «из статьи уйти из поиска по крестику — и ты в статье»): в шапке — лупа без кружка; нажал — окно на весь
+   экран, как на главной: строка — как элементы шапки (44 px, текст 14 px), найденное — по две карточки в ряд (телефон — по одной),
+   «Такого кейса пока нет» — по центру, кнопка под текстом; крестик и Esc — назад на страницу, туда же, где был */
+.cq-b{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer;transition:color .2s}
+.cq-b svg{width:17px;height:17px}
+@media (hover:hover){.cq-b:hover{color:#b794ff}}
+html.cso-on,html.cso-on body{overflow:hidden}
+.cso{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;background:rgba(5,5,7,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:csoIn .28s ease}
+@keyframes csoIn{from{opacity:0}}
+.cso-in{width:min(100%,860px);margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 1rem) clamp(14px,4vw,32px) 4rem}
+.cso-top{position:sticky;top:0;z-index:2;padding:.4rem 0 .9rem;background:linear-gradient(rgba(5,5,7,.98) 80%,rgba(5,5,7,0))}
+.cso .cform{display:flex;align-items:center;gap:.6rem;width:auto;height:44px;margin:0;padding:0 .3rem 0 1.05rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#100d18;transition:border-color .2s}
+.cso .cform:focus-within{border-color:rgba(255,255,255,.5)}
+.cso .cform>svg{flex:none;width:14px;height:14px;color:#94a3b8}
+.cso .cform input{display:block;flex:1;min-width:0;width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:none;background:none;color:#fff;font:14px 'JetBrains Mono',ui-monospace,monospace;-webkit-appearance:none;appearance:none}
+.cso .cform input::placeholder{color:#94a3b8;opacity:1}
+.cso .cform input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.cso-x{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.cso-x svg{width:14px;height:14px}
+@media (hover:hover){.cso-x:hover{background:rgba(255,255,255,.16)}}
+.cso .cres{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;width:auto;max-height:none;overflow:visible;margin:0;padding:0;list-style:none;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cso .cres .tail{grid-column:1/-1;height:1px}
+.cso .cnone{position:static;width:auto;max-width:30rem;margin:2.2rem auto 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center;color:#94a3b8;font-size:14px;line-height:1.6}
+.cso .cnone a{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;height:44px;margin:1rem auto 0;padding:0 1.4rem;border-radius:999px;background:#fff;color:#050505;font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+@media (hover:hover){.cso .cnone a:hover{background:#e9e3ff;color:#050505}}
+@media (max-width:600px){.cso .cres{grid-template-columns:minmax(0,1fr)}.cso .cform input{font-size:16px}}
+/* найденное — карточками с картинкой сценария и заголовком, без описаний (владелец 10.12, FR-SITE290) — те же, что в ленте «Похожие кейсы» */
+.cres a,.row a{position:relative;isolation:isolate;display:flex;align-items:flex-end;aspect-ratio:16/9;overflow:hidden;padding:.8rem .95rem;border-radius:16px;
+  border:1px solid var(--line-c);background:#0b0b10;font-size:.8rem;line-height:1.4;font-weight:700;color:#fff;transition:border-color .2s}
+.cres a::after,.row a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,5,7,.96) 0%,rgba(5,5,7,.74) 38%,rgba(5,5,7,0) 76%)}
+.cres img,.row img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:70% 30%;transition:transform .6s var(--ease)}
+.cres span,.row span{text-wrap:balance;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* стрелка — карточку можно нажать (владелец 10.12: «стрелка… минималистичная»): справа внизу, на строке заголовка */
+.cres a,.row a{padding-right:2.7rem}
+.cres a::before,.row a::before{content:"";position:absolute;right:.95rem;bottom:1rem;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity:.85;transition:transform .2s,opacity .2s}
+.cres i,.row i{flex:none;width:1.15rem;margin-right:.7rem;text-align:center;font-size:.9rem;color:var(--p2)}
+@media (hover:hover){.cres a:hover,.row a:hover{border-color:rgba(160,113,255,.6)}.cres a:hover img,.row a:hover img{transform:scale(1.04)}
+  .cres a:hover::before,.row a:hover::before{transform:translateX(3px);opacity:1}}
+[hidden]{display:none!important}
+
+/* ── титул кейса: первый экран, по центру колонки (как вступление теста ИИ-диагностики); справа — схема ── */
+.wrap{display:grid;grid-template-columns:minmax(0,var(--col)) var(--fw);grid-template-rows:auto auto;justify-content:center;column-gap:var(--gap);padding:0 var(--pad)}
+.intro{grid-column:1;grid-row:1;position:static;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100svh;padding:calc(var(--hdt) + 1.2rem) 0 1.2rem;text-align:center}
+/* титул — отдельный первый экран, содержимое ровно посередине между шапкой и низом экрана (владелец 09.12: «хорошо выровненная») */
+/* картинка сценария на титуле (FR-SITE289; владелец 10.12: «картинки будут на первом тайтле, а схема появляется, только когда
+   листать уже начинаешь»): ноутбук — во весь первый экран за обеими колонками, слева затемнена под заголовок (человек на ней
+   справа), снизу растворяется в фон; уходит вместе с титулом — в прозрачность с лёгким наездом (наезжает сама картинка внутри
+   рамки: увеличенная рамка вылезала за край окна — боковой скролл) */
+main.sc{position:relative;z-index:0}
+.cov{position:absolute;z-index:-1;top:0;left:0;right:0;height:100svh;overflow:hidden;pointer-events:none;background:var(--bg);opacity:calc(1 - var(--out))}
+.cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 30%;transform:scale(calc(1 + var(--out) * .04))}
+.cov::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(5,5,5,.9) 30%,rgba(5,5,5,.5) 48%,rgba(5,5,5,0) 66%),
+  linear-gradient(0deg,var(--bg) 0%,rgba(5,5,5,0) 26%),linear-gradient(180deg,rgba(5,5,5,.75) 0%,rgba(5,5,5,0) calc(var(--hdt) + 48px))}
+/* ноутбук: кадр рилса справа — не на титуле, а как только начали листать (на титуле там человек с картинки) */
+@media (min-width:860px),(min-width:560px) and (min-aspect-ratio:5/4){
+  .pl{transition:opacity .5s ease,transform .7s var(--ease)}
+  .js.top .pl{opacity:0;transform:translateY(18px);pointer-events:none}
+}
+/* уход титула при прокрутке — как смена экрана в тесте: вверх, в прозрачность и размытие */
+.in-c{display:flex;flex-direction:column;align-items:center;width:100%;opacity:calc(1 - var(--out));transform:translateY(calc(var(--out) * -28px));
+  filter:blur(calc(var(--out) * 6px))}
+.kicker{margin:0 0 1rem;font:500 .75rem/1.4 var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.h1{margin:0;font-size:clamp(1.6rem,2.9vw,2.5rem);line-height:1.15;letter-spacing:-.01em;font-weight:800;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5);text-wrap:balance}
+.h1 .l{display:block}
+.lead{margin:1.1rem auto 0;max-width:40rem;font-size:1rem;line-height:1.6;color:var(--ink2);text-wrap:pretty}
+.lead .s{display:inline}   /* хук — описанием по центру, без переносов по фразам (владелец 09.12) */
+.lead:empty{display:none}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;width:100%;max-width:36rem;margin-top:1.9rem}
+.kpi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.85rem .9rem .9rem;border:1px solid var(--line-c);border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008)) #08080c}
+.ko{position:relative;height:1.3rem;font-size:.8rem;font-weight:600;line-height:1.3rem;color:var(--ink3);text-decoration:none;white-space:nowrap}
+.ko::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:var(--orange);transform-origin:0 50%}
+.ko:empty{display:none}   /* «3 из 5» без «было» — по центру карточки, как остальные (владелец 09.12) */
+.kn{display:block;font-size:clamp(1.45rem,2.2vw,2.1rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi:last-child .kn{color:var(--o2)}
+.kc{display:block;margin-top:.4rem;font-size:.625rem;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+/* весь процесс издалека лентой (веб-схема) — только на телефоне; на ноутбуке его показывает кадр рилса справа */
+/* кнопка по центру, «Читать кейс» — под ней (как «Начать тест» и ссылка под ним в тесте) */
+.actions{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin-top:1.9rem}
+/* появление титула: строки поднимаются по очереди, итоги докручивает скрипт */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.js .rise{animation:rise .9s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms + 80ms)}
+.js .kpi{animation:rise .9s var(--ease) both;animation-delay:calc(330ms + var(--i,0) * 80ms)}
+.js .kpi .ko::after{transform:scaleX(0)}
+.kpi.go .ko::after{transform:scaleX(1);transition:transform .55s var(--ease)}
+
+/* проявление дальше — как экраны теста: снизу, из прозрачности и размытия (анимируется содержимое блока, не сам блок: от его места
+   считается линия чтения) */
+.js .step>*,.js .offer .of-r{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .5s ease,transform .7s var(--ease),filter .5s ease}
+.js .step.on>*,.js .offer.on .of-r{opacity:1;transform:none;filter:none}
+.js .step.on>*:nth-child(2){transition-delay:.08s}
+.js .step.on>*:nth-child(3){transition-delay:.16s}
+.js .offer.on .of-r{transition-delay:calc(var(--d,0) * 120ms)}
+/* финал проявляется, как блоки статьи, — как только дошёл до экрана; статья перед ним не растворяется (без чёрной пустоты) */
+
+/* ── статья ── */
+.txt{grid-column:1;grid-row:2}
+.step{padding:0 0 2px}
+.step h2{margin:0 0 1rem;padding-top:3.2rem;font-size:clamp(1.35rem,1.9vw,1.75rem);line-height:1.18;letter-spacing:.01em;font-weight:800;text-transform:uppercase;color:#fff;text-wrap:balance}
+/* разделы — цветом исполнителей схемы: «как было» и люди — фиолетовым, «как стало» (агенты) — оранжевым, итог — переходом */
+.step[data-a^="ops"] h2,.step[data-a="asis"] h2,.step[data-a="overview"] h2,.step[data-a="human"] h2{color:var(--p2)}
+.step[data-a="switch"] h2,.step[data-a^="tobe"] h2{color:var(--o2)}
+.step[data-a^="totals"] h2{width:fit-content;background:linear-gradient(90deg,var(--p2),var(--o2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step p{margin:0 0 1.15em;max-width:62ch;color:var(--ink2);text-wrap:pretty}
+.step .q{margin-top:.8em;font-size:clamp(1.2rem,1.75vw,1.55rem);line-height:1.32;letter-spacing:.01em;font-weight:800;text-transform:uppercase;color:#fff;text-wrap:balance}
+.tail{height:var(--tail)}
+/* кто и сколько — строкой над вопросом кейса; ИИ-агенты — оранжевым, как в схеме; системы и сноска — мельче */
+.step .co{margin:0 0 .2rem;max-width:62ch;font-size:.8rem;line-height:1.55;letter-spacing:.04em;color:var(--ink3)}
+.step .co+.q{margin-top:.5em}
+.step .ag{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.15em;padding:0}
+.step .ag li{display:inline-flex;align-items:center;gap:.55rem;padding:.42rem .85rem;border-radius:999px;border:1px solid rgba(249,115,22,.42);background:rgba(249,115,22,.09);
+  font-size:.8rem;line-height:1.3;color:#fff}
+.step .ag li::before{content:"";flex:none;width:.42rem;height:.42rem;border-radius:50%;background:var(--o2);box-shadow:0 0 8px rgba(249,115,22,.8)}
+.step .sys{font-size:.85rem;color:var(--ink3)}
+.step .note{font-size:.75rem;line-height:1.6;color:var(--ink3)}
+
+/* ── схема: ноутбук — кадр рилса прилип справа под шапкой; на титуле — издалека и приближается, пока листаешь к статье;
+   при загрузке проявляется снизу из размытия, как экраны теста ── */
+.pl{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:var(--hdt);height:calc(100svh - var(--hdt));width:var(--fw);display:flex;align-items:center;padding:4px 0 24px}
+.frame{position:relative;width:var(--fw);aspect-ratio:var(--ar);overflow:hidden;transform:scale(calc(.9 + .1 * var(--near)));opacity:calc(.8 + .2 * var(--near));transform-origin:50% 50%;
+  transition:opacity .55s ease,filter .55s ease}
+/* скачок по ролику (с общего плана в «Как было», назад по статье) — не резкой сменой кадра, а через короткое растворение */
+.frame.cut{opacity:0;filter:blur(6px);transition-duration:.3s}
+.js .pl:not(.on) .frame{opacity:0;transform:translateY(24px) scale(.9);filter:blur(8px)}
+.pl.boot .frame{transition:opacity .7s ease,transform 1s var(--ease),filter .7s ease}
+.frame iframe{position:absolute;inset:0;width:1px;min-width:100%;height:1px;min-height:100%;border:0;display:block}
+.pl .panel{display:none}
+/* грань «Было» карточки веб-схемы — класс .fa, как у Font Awesome (значки ленты «Похожие кейсы» и поиска): без сброса шрифт карточки —
+   шрифт значков, и на телефоне название шага рисуется чужими буквами */
+.panel .fa{font-family:inherit;font-weight:inherit;font-style:inherit;font-variant:inherit;line-height:inherit;-webkit-font-smoothing:inherit;-moz-osx-font-smoothing:inherit}
+
+/* ── финал: вывод кейса и предложение сразу после ленты похожих — без пустого экрана вокруг и без пятен свечения (владелец 09.12) ── */
+.offer{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:clamp(3rem,9svh,6rem) var(--pad) calc(18px + 46px + 2.6rem + env(safe-area-inset-bottom,0px));text-align:center;container-type:inline-size}
+/* вывод — всегда две строки (агенту / человеку, FR-SITE288): строка не переносится, кегль — по самой длинной: --n знаков по .6em
+   моноширинного шрифта во всю ширину финала (100cqi) */
+.of-h{margin:0;font-size:min(clamp(1.9rem,4.1vw,3.4rem),calc(100cqi / var(--n,20) / .6));line-height:1.1;letter-spacing:-.015em;font-weight:800;text-transform:uppercase;color:#fff}
+.of-h .ln{display:block;white-space:nowrap}
+.of-h em{font-style:normal}
+.of-h:empty{display:none}
+.of-cw{position:relative;width:100%;max-width:44rem;margin-top:clamp(2rem,5svh,3.2rem)}
+.of-card{position:relative;padding:clamp(1.6rem,3.2vw,2.4rem) clamp(1.2rem,3.4vw,2.6rem);border-radius:28px;border:1px solid transparent;
+  background:linear-gradient(180deg,rgba(18,16,26,.94),rgba(9,9,13,.94)) padding-box,linear-gradient(120deg,rgba(160,113,255,.75),rgba(255,255,255,.08) 45%,rgba(255,138,51,.7)) border-box}
+.of-t{margin:0;font-size:clamp(1.15rem,1.9vw,1.55rem);line-height:1.25;letter-spacing:.01em;font-weight:800;text-transform:uppercase;color:#fff;text-wrap:balance}
+.of-s{margin:.7rem auto 0;max-width:34rem;font-size:1rem;line-height:1.6;color:#fff;text-wrap:balance}
+.of-s:empty{display:none}
+.nw{white-space:nowrap}
+.of-card .btn{margin-top:1.6rem}
+/* лента «Похожие кейсы» (FR-SITE287) — после статьи, до финала (владелец 08.12: «в конце до оффера»), по сетке страницы: сначала этот же
+   бизнес, дальше та же задача у бизнеса близкого размера */
+.rel{max-width:calc(var(--col) + var(--gap) + var(--fw) + 2 * var(--pad));margin:0 auto;padding:clamp(2.5rem,7svh,4.5rem) var(--pad) clamp(1rem,4svh,2.5rem)}
+.strip-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.strip-h h2{margin:0;font:500 .75rem/1.4 var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.arr{display:none;gap:.45rem}
+@media (hover:hover) and (pointer:fine){.arr{display:flex}}
+.arr button{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--ink2);cursor:pointer;
+  font-size:.75rem;transition:border-color .2s,color .2s}
+@media (hover:hover){.arr button:hover{border-color:rgba(160,113,255,.6);color:#fff}}
+.row{list-style:none;display:flex;gap:.75rem;margin:0 calc(-1 * var(--pad));padding:0 var(--pad) .3rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  scroll-padding:0 var(--pad);scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+/* карточки ленты — те же, что у поиска: картинка сценария и заголовок поверх неё внизу (FR-SITE290) */
+.row li{flex:0 0 min(19rem,78vw);scroll-snap-align:start;display:flex}
+.row a{flex:1 1 auto}
+/* копирайт — в самом низу по центру, на одной линии со стрелкой «наверх» (та же высота и отступ снизу, что у стрелки; владелец 09.12) */
+.by{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));height:46px;margin:0;display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+
+/* ── наверх (как конверт «Написать» на главной: серый круг, на наведении выезжает подпись) и лента прогресса ── */
+.up{position:fixed;z-index:20;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;gap:0;
+  height:46px;min-width:46px;padding:0 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(38,38,42,.72);color:#fff;cursor:pointer;
+  font:500 12px/1 var(--fm);box-shadow:0 10px 30px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  opacity:0;visibility:hidden;transform:translateY(12px) scale(.88);
+  transition:opacity .3s ease,transform .45s var(--ease),visibility 0s linear .3s,gap .42s var(--ease),background .25s ease,border-color .25s ease}
+.up.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s,gap .42s var(--ease),background .25s ease,border-color .25s ease}
+.up svg{flex:none;width:17px;height:17px}
+.up span{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;opacity:0;transition:max-width .42s var(--ease),opacity .3s ease}
+@media (hover:hover){.up:hover,.up:focus-visible{gap:10px;background:rgba(58,58,64,.82);border-color:rgba(255,255,255,.22)}.up:hover span,.up:focus-visible span{max-width:120px;opacity:1}}
+.up:active{transform:scale(.95)}
+.progress{position:fixed;z-index:19;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:2px;background:rgba(255,255,255,.08);pointer-events:none}
+.progress i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8b55f6 0%,#c43cf2 34%,#f2449a 66%,#f9894b 100%)}
+.progress b{position:absolute;left:0;top:-4px;width:72px;height:10px;margin-left:-60px;background:radial-gradient(closest-side,rgba(249,137,75,.75),transparent);filter:blur(3px)}
+
+/* ── телефон и планшет стоя ── */
+@media (max-width:859px) and (max-aspect-ratio:5/4),(max-width:559px){
+  :root{--hdr:60px}
+  body{font-size:15px;line-height:1.7}
+  .grain{display:none}
+  .hdr{padding:env(safe-area-inset-top,0px) 14px 0}
+  .logo img{width:2.4rem;height:2.4rem}
+  .hdr-r{gap:.3rem}
+  .lang-b{height:2.25rem;padding:0 .6rem}
+  .cta{height:clamp(2.2rem,9vw,40px);padding:0 clamp(.8rem,3vw,1.15rem);font-size:clamp(9.5px,2.6vw,11.5px)}
+  .cres a{font-size:13px}
+  .wrap{display:block;padding:0 16px}
+  /* титул — отдельный первый экран (владелец 09.12: «титул — страница отдельная, хорошо выровненная, потом её листать начинаем
+     красиво»): ровно на экран, без пустот. С картинкой сценария (владелец 10.12) — она сверху, под шапкой, во всю ширину и на всё
+     место над текстом, снизу растворяется в фон; схемы на титуле нет — панель выезжает, как только начали листать */
+  .intro{min-height:100svh;justify-content:center;padding:calc(var(--hdt) + 16px) 0 18px}
+  .intro.im{justify-content:flex-start;padding:0 0 18px}
+  .cov{position:relative;z-index:auto;top:auto;height:auto;flex:1 1 0;min-height:0;align-self:stretch;margin:0 -16px}
+  .cov img{object-position:72% 26%;transform:none}
+  .cov::after{background:linear-gradient(180deg,rgba(5,5,5,.8) 0%,rgba(5,5,5,0) calc(var(--hdt) + 36px)),linear-gradient(0deg,var(--bg) 0%,rgba(5,5,5,0) 42%)}
+  .im .in-c{position:relative;margin-top:-1.4rem}
+  .kicker{margin-bottom:.7rem;font-size:11.5px}
+  .h1{font-size:min(30px,calc((100vw - 32px) / 13))}
+  .lead{margin-top:.8rem;max-width:30rem;font-size:14px;line-height:1.55}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));max-width:30rem;gap:8px;margin-top:1.3rem}
+  .kpi{padding:.62rem .6rem .7rem;border-radius:14px}
+  .ko{height:18px;font-size:11.5px;line-height:18px}
+  .kn{font-size:min(26px,6.7vw)}
+  .kc{margin-top:.25rem;font-size:9.5px;letter-spacing:.1em}
+  .actions{gap:.4rem;margin-top:1.1rem}
+  .actions .btn{padding:.82rem 1.4rem}
+  .txt{max-width:40rem;margin:0 auto}
+  .step h2{padding-top:2.1rem;font-size:20px}
+  .step .q{font-size:19px}
+  /* панель со схемой: выезжает из-под шапки, когда титул ушёл; на финальном экране — уезжает */
+  .pl{position:fixed;z-index:5;left:0;right:0;top:var(--hdt);bottom:auto;height:auto;width:auto;flex-direction:column;align-items:stretch;padding:2px 10px 4px;background:var(--bg);
+    border-bottom:1px solid #15151b;visibility:hidden;transform:translateY(calc(-100% - var(--hdt) - 32px));transition:transform .5s var(--ease),visibility 0s linear .5s}
+  .pl.in{visibility:visible;transform:none;transition:transform .5s var(--ease)}
+  .pl::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+  .frame{display:none}
+  .pl{opacity:1;filter:none;translate:none}
+  .pl .panel{display:flex;flex:none;height:auto;transition:opacity .5s ease .1s,filter .5s ease .1s}
+  .pl:not(.in) .panel{opacity:0;filter:blur(6px)}
+  /* общий план ↔ шаги — через растворение (как экраны теста), без резкого наезда */
+  .pl .panel.cut{opacity:0;filter:blur(6px);transition:opacity .28s ease,filter .28s ease}
+  /* камера и карточки панели — медленнее и мягче, чем в веб-схеме v2: наезд на шаг плавный */
+  .pl .world{transition:transform 1.6s cubic-bezier(.45,0,.2,1),opacity .6s,filter .6s}
+  .pl .card{transition-duration:1.4s,1.4s,.5s,.5s,.5s,.5s}
+  .pl .fr{transition-duration:1.4s,1.4s,1.4s,.5s}
+  /* цифры над лентой — в постоянных колонках (в веб-схеме они по ширине числа и ёрзают, пока число докручивается); деньгам — шире */
+  .pl .panel.hz .bar{grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,1.35fr) minmax(0,.95fr);column-gap:8px}
+  .offer{padding:2.6rem 18px calc(14px + 42px + 2rem + env(safe-area-inset-bottom,0px))}
+  .of-h{font-size:min(34px,calc(100cqi / var(--n,20) / .6))}
+  .of-cw{margin-top:1.8rem}
+  .of-card{padding:1.5rem 1.1rem 1.4rem;border-radius:22px}
+  .of-t{font-size:17px}
+  .of-s{font-size:14px}
+  .of-card .btn{margin-top:1.3rem;padding:.82rem 1.3rem}
+  .rel{padding:2.4rem 16px 1rem}
+  .row{margin:0 -16px;padding:0 16px .3rem;scroll-padding:0 16px}
+  .row a{font-size:13px}
+  /* телефон: копирайт по центру, на одной линии со стрелкой «наверх» */
+  .by{bottom:calc(14px + env(safe-area-inset-bottom,0px));height:42px;font-size:11px;letter-spacing:.12em}
+  .up{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));height:42px;min-width:42px;padding:0 12px}
+}
+@media (max-width:380px){.cta svg{display:none}.cta{padding:0 .75rem}
+  .by{font-size:10px;letter-spacing:.08em}
+  /* подписи цифр над лентой — до трёх строк: «people hours a month» в узкой колонке иначе обрезается */
+  .pl .panel.hz .mc{-webkit-line-clamp:3}
+  /* финал на самом узком телефоне: кнопка в карточке целиком */
+  .of-card{padding-left:.75rem;padding-right:.75rem}.of-card .btn{padding:.82rem .95rem;gap:.45rem;letter-spacing:.08em}}
+/* невысокий телефон (SE, 375 × 667): титул плотнее — кнопка и «Читать кейс» на первом экране */
+@media (max-width:859px) and (max-aspect-ratio:5/4) and (max-height:740px),(max-width:559px) and (max-height:740px){
+  .intro{padding:calc(var(--hdt) + 10px) 0 12px}
+  .kicker{margin-bottom:.45rem}
+  .lead{margin-top:.55rem;font-size:13px;line-height:1.5}
+  .kpis{margin-top:.9rem;gap:7px}
+  .kpi{padding:.42rem .55rem .52rem}
+  .intro.im{padding-bottom:12px}
+  .actions{gap:.2rem;margin-top:.8rem}
+}
+/* самый маленький телефон (320 × 568) и невысокий в браузере с панелями (SE: 375 × ~550): у длинных английских заголовков
+   кнопка и «Читать кейс» — всё равно на первом экране, а картинке сценария остаётся место под шапкой — без надписи «Кейс»
+   (кейс видно и так), хук и цифры плотнее */
+@media (max-width:559px) and (max-height:600px){
+  .intro{padding-top:calc(var(--hdt) + 6px)}
+  .kicker{margin-bottom:.3rem}
+  .kpis{margin-top:.55rem}
+  .actions{margin-top:.5rem}
+  .im .kicker{display:none}
+  .im .lead{margin-top:.45rem;font-size:12.5px;line-height:1.45}
+  .im .kpi{padding:.32rem .5rem .4rem}
+  .im .kc{margin-top:.1rem}
+  .im .h1{font-size:min(24px,calc((100vw - 32px) / 13))}
+}
+/* невысокий ноутбук (1366 × 768, 1280 × 720): титул плотнее */
+@media (min-width:860px) and (max-height:820px),(min-width:560px) and (min-aspect-ratio:5/4) and (max-height:820px){
+  .kicker{margin-bottom:.7rem}
+  .lead{margin-top:.8rem}
+  .kpis{margin-top:1.3rem}
+  .kpi{padding:.6rem .8rem .68rem}
+  .actions{margin-top:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .rise,.js .kpi{animation:none}
+  .link svg{animation:none}
+  .in-c,.txt,.pl{opacity:1;transform:none;filter:none;translate:none}
+  .js .step>*,.js .offer .of-r,.js .pl:not(.on) .frame,.frame{opacity:1;transform:none;filter:none;transition:none}
+  .row a,.arr button,.row img,.cres img{transition:none}
+}
+</style>

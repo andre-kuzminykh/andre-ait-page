@@ -1,0 +1,3088 @@
+{
+  "m12-01": {
+    "ru": "1510716571",
+    "unit": "day",
+    "title": [
+      "Как в 5 раз сократить звонки / «когда будет готово» в химчистку",
+      "How to cut “is it ready?” calls / to the dry cleaner 5x"
+    ],
+    "kc": [
+      "звонков в день",
+      "calls a day"
+    ],
+    "stages": [
+      [
+        "Приём",
+        "Intake"
+      ],
+      [
+        "Цех",
+        "Workshop"
+      ],
+      [
+        "Готовность",
+        "Ready"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выписать квитанцию",
+          "Write a paper receipt"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          0.01,
+          75
+        ],
+        "t": [
+          "Приёмщицы трёх пунктов принимали около 1 800 заказов в месяц и от руки выписывали бумажные квитанции — две-три минуты на каждую.",
+          "Receptionists at three points took in about 1,800 orders a month and wrote paper receipts by hand — two to three minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вести журнал цеха",
+          "Keep the workshop log"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          3,
+          30
+        ],
+        "t": [
+          "Вещи возили в цех раз в день, а статусы жили в бумажных квитанциях и журнале, куда технолог записывал, что в чистке, а что на доработке.",
+          "Items went to the workshop once a day, and statuses lived in paper receipts and a log where the technologist noted what was being cleaned or redone."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на звонок",
+          "Answer a call"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.01,
+          32
+        ],
+        "t": [
+          "Клиенты звонили узнать, готова ли вещь и на каком она пункте, — до 32 звонков в день на три пункта.",
+          "Customers called to ask whether an item was ready and which point it was at — up to 32 calls a day across three points."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти заказ по журналу",
+          "Find the order in the log"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.05,
+          48
+        ],
+        "t": [
+          "Приёмщица искала заказ по журналу и, если не находила, звонила в цех.",
+          "The receptionist looked the order up in the log and, if she couldn’t find it, phoned the workshop."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перезвонить клиенту",
+          "Call the customer back"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.1,
+          32
+        ],
+        "loop": [
+          "не дозвонилась — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Потом она перезванивала клиенту с ответом — и часто не дозванивалась с первого раза.",
+          "Then she called the customer back with the answer — and often didn’t get through the first time."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать просрочки",
+          "Handle overdue orders"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          2,
+          6
+        ],
+        "t": [
+          "О просроченных заказах собственник узнавал от рассерженных клиентов и разбирался с каждым по телефону.",
+          "The owner learned of overdue orders from angry customers and dealt with each one by phone."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять вещь",
+          "Take in the item"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.01,
+          30
+        ],
+        "t": [
+          "Приёмщица по-прежнему принимает вещь, но вместо бумажной квитанции заводит заказ в Агбис Химчистка — минута вместо двух-трёх.",
+          "The receptionist still takes in the item, but logs the order in Agbis Dry Cleaning instead of writing a paper receipt — one minute instead of two or three."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Сообщить номер и срок",
+          "Send number and due date"
+        ],
+        "w": [
+          "Агент приёма заказов",
+          "Order intake agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.01,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Агент приёма заказов сразу присылает клиенту в WhatsApp номер заказа и срок готовности.",
+          "The order intake agent immediately sends the customer the order number and due date in WhatsApp."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Отметить этап в Telegram",
+          "Mark the stage in Telegram"
+        ],
+        "w": [
+          "Технолог и водитель",
+          "Technologist and driver"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          3,
+          15
+        ],
+        "t": [
+          "Технолог и водитель отмечают этапы одной кнопкой в Telegram: в чистке, на доработке, едет на пункт, на пункте.",
+          "The technologist and driver mark stages with one tap in Telegram: cleaning, being redone, on the way, at the point."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Сообщить о готовности",
+          "Announce it’s ready"
+        ],
+        "w": [
+          "Агент статусов заказа",
+          "Order status agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент статусов заказа сообщает клиенту, что вещь готова и на каком пункте её забрать, а о задержке предупреждает заранее.",
+          "The order status agent tells the customer the item is ready and which point to collect it from, and warns of delays in advance."
+        ]
+      },
+      {
+        "from": [
+          3,
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Ответить «где мой заказ»",
+          "Answer “where’s my order”"
+        ],
+        "w": [
+          "Агент ответов «где мой заказ»",
+          "“Where is my order” reply agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент ответов «где мой заказ» отвечает клиенту в WhatsApp сам, по статусу в Агбис, — искать по журналу и перезванивать больше не нужно.",
+          "The “where is my order” reply agent answers in WhatsApp itself, from the status in Agbis — no more searching the log and calling back."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Взять оставшиеся звонки",
+          "Take the remaining calls"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.01,
+          12
+        ],
+        "t": [
+          "Оставшиеся 6 звонков в день берёт приёмщица — чаще всего это разговор о задержке, где клиенту нужен живой человек.",
+          "The receptionist takes the remaining 6 calls a day — mostly about delays, where the customer needs a real person."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать просрочки",
+          "Handle overdue orders"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          4
+        ],
+        "t": [
+          "Просроченные заказы агент передаёт собственнику списком, и он разбирается, пока клиент не рассердился.",
+          "The agent passes overdue orders to the owner as a list, and the owner deals with them before the customer gets angry."
+        ]
+      }
+    ],
+    "end": [
+      "Статусы и ответы — агентам. Задержки — приёмщице.",
+      "Statuses and replies — to the agents. Delays — to the receptionist."
+    ]
+  },
+  "m12-02": {
+    "ru": "cc6fd5c203",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить выплаты / по претензиям химчистки",
+      "How to cut dry cleaning claim payouts / 4x"
+    ],
+    "kc": [
+      "выплаты в месяц",
+      "payouts a month"
+    ],
+    "stages": [
+      [
+        "Приём",
+        "Intake"
+      ],
+      [
+        "Претензия",
+        "Claim"
+      ],
+      [
+        "Решение",
+        "Decision"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать «износ»",
+          "Write “worn”"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          0.01,
+          15
+        ],
+        "t": [
+          "Приёмщица в спешке писала в квитанции «износ» — без фото и без отметки о рисках по составу ткани, около 900 заказов в месяц.",
+          "In a hurry the receptionist wrote “worn” on the receipt — no photos and no note of fabric risks, for about 900 orders a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать доказательства",
+          "Hunt for evidence"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          3,
+          18
+        ],
+        "t": [
+          "С претензией о пятне или севшей ткани приходили 10–15 клиентов в месяц, и квитанцию с режимом чистки искали по журналу полтора часа.",
+          "Each month 10–15 customers came with a claim about a stain or shrunken fabric, and finding the receipt and cleaning mode in the log took an hour and a half."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Дать заключение",
+          "Give an expert opinion"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          2,
+          12
+        ],
+        "t": [
+          "Технолог осматривал вещь и давал заключение, но без фото при приёме доказать, что дефект был до чистки, было нечем.",
+          "The technologist examined the item and gave an opinion, but without intake photos there was nothing to prove the defect came before cleaning."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать ответ клиенту",
+          "Write to the customer"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          5,
+          12
+        ],
+        "t": [
+          "Письменный ответ собственник писал сам и часто не успевал к сроку.",
+          "The owner wrote the written reply personally and often missed the deadline."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить и заплатить",
+          "Decide and pay out"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          12
+        ],
+        "t": [
+          "Чтобы не было гневного отзыва, собственник чаще просто платил — около 80 тысяч рублей в месяц.",
+          "To avoid an angry review, the owner usually just paid — about 80,000 rubles a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сфотографировать ярлык",
+          "Photograph the label"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.01,
+          15
+        ],
+        "t": [
+          "Приёмщица фотографирует ярлык и дефекты вещи при клиенте вместо записи «износ» — та же минута на заказ.",
+          "The receptionist photographs the label and any defects in front of the customer instead of writing “worn” — the same minute per order."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Отметить риски по ярлыку",
+          "Flag risks from the label"
+        ],
+        "w": [
+          "Агент рисков при приёме",
+          "Intake risk agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент рисков при приёме по фото ярлыка определяет состав и символы ухода и отмечает риски: линька, усадка, отслоение фурнитуры.",
+          "The intake risk agent reads the fabric and care symbols from the label photo and flags risks: bleeding, shrinkage, trims coming off."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Отправить на согласие",
+          "Send for consent"
+        ],
+        "w": [
+          "Агент рисков при приёме",
+          "Intake risk agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Перечень рисков агент шлёт клиенту в WhatsApp или Telegram на согласие до чистки.",
+          "The agent sends the customer the list of risks in WhatsApp or Telegram to agree to before cleaning."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать доказательства",
+          "Gather the evidence"
+        ],
+        "w": [
+          "Агент доказательств по претензии",
+          "Claim evidence agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "По претензии агент доказательств собирает фото при приёме, квитанцию, режим чистки из Агбис и согласие клиента.",
+          "For a claim, the claim evidence agent gathers intake photos, the receipt, the cleaning mode from Agbis and the customer’s consent."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Провести экспертизу",
+          "Examine the item"
+        ],
+        "w": [
+          "Технолог",
+          "Technologist"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          2,
+          4.5
+        ],
+        "t": [
+          "Технолог по-прежнему проводит экспертизу, но сверяет вещь с фото при приёме — и претензий меньше: о рисках клиент знал заранее.",
+          "The technologist still examines the item, but against the intake photos — and there are fewer claims, since the customer knew the risks in advance."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить проект ответа",
+          "Draft the reply"
+        ],
+        "w": [
+          "Агент ответов на претензии",
+          "Claim reply agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.2,
+          0
+        ],
+        "t": [
+          "Агент ответов на претензии следит за 10-дневным сроком и готовит проект ответа с доказательствами.",
+          "The claim reply agent watches the 10-day deadline and drafts a reply with the evidence."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о компенсации",
+          "Decide on compensation"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "Собственник решает о компенсации или переделке и сам говорит с клиентом в конфликтных случаях. Выплат — 20 тысяч в месяц.",
+          "The owner decides on compensation or redoing the work and talks to the customer in conflicts. Payouts are down to 20,000 rubles a month."
+        ]
+      }
+    ],
+    "end": [
+      "Риски и доказательства — агентам. Компенсация — собственнику.",
+      "Risks and evidence — to the agents. Compensation — to the owner."
+    ]
+  },
+  "m12-03": {
+    "ru": "c6f788cfbc",
+    "unit": "day",
+    "title": [
+      "Как на 50% чаще получать согласие на ремонт / после диагностики",
+      "How to get 50% more repair approvals / after diagnostics"
+    ],
+    "kc": [
+      "согласия на ремонт",
+      "repair approvals"
+    ],
+    "stages": [
+      [
+        "Диагностика",
+        "Diagnostics"
+      ],
+      [
+        "Смета",
+        "Estimate"
+      ],
+      [
+        "Согласие",
+        "Approval"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Провести диагностику",
+          "Run diagnostics"
+        ],
+        "w": [
+          "Мастер",
+          "Technician"
+        ],
+        "x": "human",
+        "r": 800,
+        "ns": 1,
+        "t": [
+          "Четыре мастера диагностировали около 400 смартфонов и ноутбуков в месяц.",
+          "Four technicians diagnosed about 400 smartphones and laptops a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать смету",
+          "Work out the estimate"
+        ],
+        "w": [
+          "Мастер",
+          "Technician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          33
+        ],
+        "t": [
+          "Сумму мастер прикидывал сам по прайсам поставщиков запчастей — один вариант, без выбора, минут пять на устройство.",
+          "The technician worked out the price himself from suppliers’ price lists — one option, no choice, about five minutes per device."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Позвонить и назвать сумму",
+          "Call and quote the price"
+        ],
+        "w": [
+          "Мастер",
+          "Technician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          33
+        ],
+        "loop": [
+          "не дозвонился — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Потом звонил клиенту и называл сумму, не объясняя, что сломано и почему так дорого.",
+          "Then he called the customer and quoted the price without explaining what was broken or why it cost so much."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на вопросы",
+          "Answer questions"
+        ],
+        "w": [
+          "Мастер",
+          "Technician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          12
+        ],
+        "t": [
+          "Про данные и сроки клиент спрашивал, когда приходил за телефоном, — и чаще уходил подумать.",
+          "The customer asked about data and timing when picking up the phone — and more often left to think it over."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заказать запчасть",
+          "Order the part"
+        ],
+        "w": [
+          "Мастер",
+          "Technician"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          0.5,
+          11
+        ],
+        "t": [
+          "На ремонт соглашались 55% — около 220 устройств в месяц, остальные платили только за диагностику.",
+          "55% agreed to the repair — about 220 devices a month; the rest paid only for diagnostics."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Провести диагностику",
+          "Run diagnostics"
+        ],
+        "w": [
+          "Мастер",
+          "Technician"
+        ],
+        "x": "human",
+        "r": 800,
+        "ns": 1,
+        "t": [
+          "Диагноз по-прежнему ставит мастер и сам выбирает варианты ремонта.",
+          "The technician still makes the diagnosis and chooses the repair options."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Оставить заметку и фото",
+          "Leave a note and photo"
+        ],
+        "w": [
+          "Мастер",
+          "Technician"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.05,
+          13
+        ],
+        "t": [
+          "После диагностики мастер оставляет в RemOnline заметку и фото платы — две минуты вместо расчёта и звонка.",
+          "After diagnostics the technician leaves a note and a photo of the board in RemOnline — two minutes instead of pricing and phoning."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Прислать смету",
+          "Send the estimate"
+        ],
+        "w": [
+          "Агент сметы после диагностики",
+          "Post-diagnostics estimate agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент сметы после диагностики собирает смету в WhatsApp: что сломано, фото платы и 2–3 варианта — оригинал, копия, восстановление — со сроком и гарантией.",
+          "The post-diagnostics estimate agent sends an estimate in WhatsApp: what’s broken, a board photo and 2–3 options — original, copy, refurbishment — with timing and warranty."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на вопросы",
+          "Answer questions"
+        ],
+        "w": [
+          "Агент ответов клиенту",
+          "Customer reply agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент ответов клиенту объясняет, что будет с данными и сколько займёт ремонт.",
+          "The customer reply agent explains what will happen to the data and how long the repair will take."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Напомнить через сутки",
+          "Remind after a day"
+        ],
+        "w": [
+          "Агент повторного напоминания",
+          "Follow-up reminder agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          1,
+          0
+        ],
+        "t": [
+          "Если клиент молчит, агент повторного напоминания через сутки напоминает о смете.",
+          "If the customer goes quiet, the follow-up reminder agent reminds them of the estimate a day later."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Позвонить по дорогим",
+          "Call on costly repairs"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          5
+        ],
+        "t": [
+          "По дорогим ремонтам менеджер звонит сам и решает о скидке — около 40 звонков в месяц.",
+          "For expensive repairs the manager calls personally and decides on a discount — about 40 calls a month."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Заказать запчасть",
+          "Order the part"
+        ],
+        "w": [
+          "Агент сметы после диагностики",
+          "Post-diagnostics estimate agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Согласие агент сразу ставит в заказ запчасти. Соглашаются уже 83% — около 330 устройств в месяц.",
+          "As soon as the customer approves, the agent puts the part on order. Approvals are up to 83% — about 330 devices a month."
+        ]
+      }
+    ],
+    "end": [
+      "Смета и напоминания — агентам. Диагноз — мастеру.",
+      "Estimates and reminders — to the agents. Diagnosis — to the technician."
+    ]
+  },
+  "m12-04": {
+    "ru": "9e07349107",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить / просрочки возврата инструмента",
+      "How to cut late tool returns / 4x"
+    ],
+    "kc": [
+      "опоздания",
+      "late returns"
+    ],
+    "stages": [
+      [
+        "Бронь",
+        "Booking"
+      ],
+      [
+        "Выдача",
+        "Handover"
+      ],
+      [
+        "Возврат",
+        "Return"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять заявку",
+          "Take a request"
+        ],
+        "w": [
+          "Сотрудник проката",
+          "Rental clerk"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.05,
+          45
+        ],
+        "t": [
+          "Заявки принимали по телефону, в WhatsApp и на Авито — около 450 выдач в месяц, по шесть минут на каждую.",
+          "Requests came in by phone, WhatsApp and Avito — about 450 rentals a month, six minutes each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Свериться с тетрадью",
+          "Check the notebook"
+        ],
+        "w": [
+          "Сотрудник проката",
+          "Rental clerk"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.05,
+          30
+        ],
+        "loop": [
+          "занято — другая дата",
+          "taken — another date"
+        ],
+        "t": [
+          "Свободен ли инструмент, смотрели в тетради или спрашивали старшего: брони жили у него в голове.",
+          "Whether a tool was free was checked in a notebook or by asking the senior clerk: bookings lived in his head."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оформить договор и залог",
+          "Draw up contract, deposit"
+        ],
+        "w": [
+          "Сотрудник проката",
+          "Rental clerk"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.02,
+          45
+        ],
+        "t": [
+          "Договор и залог оформляли на месте, при клиенте, — минут по шесть на выдачу.",
+          "The contract and deposit were drawn up on the spot, in front of the customer — about six minutes per rental."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выдать с инструктажем",
+          "Hand over with a briefing"
+        ],
+        "w": [
+          "Старший пункта",
+          "Senior clerk"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          0.02,
+          38
+        ],
+        "t": [
+          "Инструмент выдавал и объяснял, как с ним работать, старший пункта.",
+          "The senior clerk handed over the tool and explained how to use it."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обзванивать опоздавших",
+          "Chase late renters"
+        ],
+        "w": [
+          "Сотрудник проката",
+          "Rental clerk"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          2,
+          23
+        ],
+        "t": [
+          "О сроке возврата никто не напоминал: каждый пятый инструмент возвращали с опозданием, и следующему арендатору отказывали.",
+          "No one reminded renters of the return date: every fifth tool came back late, and the next renter was turned away."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять на бегу",
+          "Accept in a rush"
+        ],
+        "w": [
+          "Сотрудник проката",
+          "Rental clerk"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          0.02,
+          38
+        ],
+        "t": [
+          "Возврат принимали на бегу, и поломку замечали только при следующей выдаче.",
+          "Returns were accepted in a rush, and damage was noticed only at the next rental."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Забронировать инструмент",
+          "Book the tool"
+        ],
+        "w": [
+          "Агент бронирования инструмента",
+          "Tool booking agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Агент бронирования инструмента принимает заявки в WhatsApp и на Авито и проверяет свободные даты по каждой из 180 единиц.",
+          "The tool booking agent takes requests in WhatsApp and on Avito and checks free dates for each of the 180 tools."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 0,
+        "n": [
+          "Прислать договор и залог",
+          "Send contract and deposit"
+        ],
+        "w": [
+          "Агент бронирования инструмента",
+          "Tool booking agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Тот же агент присылает договор и сумму залога, а накануне выдачи напоминает клиенту, когда приходить.",
+          "The same agent sends the contract and deposit amount and reminds the customer the day before pickup."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Выдать с инструктажем",
+          "Hand over with a briefing"
+        ],
+        "w": [
+          "Старший пункта",
+          "Senior clerk"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.02,
+          30
+        ],
+        "t": [
+          "Выдаёт инструмент и проводит инструктаж старший пункта — договор уже готов, и на выдачу уходит меньше времени.",
+          "The senior clerk hands over the tool and gives the briefing — the contract is ready, so handover takes less time."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Напомнить о возврате",
+          "Remind about the return"
+        ],
+        "w": [
+          "Агент напоминаний о возврате",
+          "Return reminder agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "В день возврата агент напоминаний о возврате пишет клиенту и предлагает продление, если инструмент свободен. Опаздывают теперь 5%.",
+          "On the return day the return reminder agent messages the renter and offers an extension if the tool is free. Now only 5% are late."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Принять и проверить",
+          "Accept and inspect"
+        ],
+        "w": [
+          "Сотрудник проката",
+          "Rental clerk"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.02,
+          38
+        ],
+        "t": [
+          "Сотрудник принимает инструмент и проверяет его при клиенте, отмечая поломку в Telegram.",
+          "A clerk accepts the tool and inspects it in front of the customer, noting any damage in Telegram."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сообщить о поломке",
+          "Report the damage"
+        ],
+        "w": [
+          "Агент приёмки возвратов",
+          "Return acceptance agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент приёмки возвратов сразу сообщает о поломке мастеру и отмечает инструмент в Яндекс Таблице, чтобы его не выдали следующему.",
+          "The return acceptance agent reports the damage to the mechanic at once and flags the tool in a Yandex Sheet so it isn’t rented out again."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Спор о залоге?",
+          "Deposit dispute?"
+        ],
+        "n": [
+          "Решить спор о залоге",
+          "Settle a deposit dispute"
+        ],
+        "w": [
+          "Старший пункта",
+          "Senior clerk"
+        ],
+        "x": "human",
+        "r": 500,
+        "t": [
+          "Споры о залоге и поломках решает старший пункта — он же решает, что ремонтировать, а что списать.",
+          "The senior clerk settles deposit and damage disputes and decides what to repair and what to write off."
+        ]
+      }
+    ],
+    "end": [
+      "Брони и напоминания — агентам. Споры о залоге — старшему.",
+      "Bookings and reminders — to the agents. Deposit disputes — to the senior clerk."
+    ]
+  },
+  "m12-05": {
+    "ru": "5e084d711f",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить неявки / в груминг-салоне",
+      "How to cut no-shows at a grooming salon / 4x"
+    ],
+    "kc": [
+      "неявки",
+      "no-shows"
+    ],
+    "stages": [
+      [
+        "Запись",
+        "Booking"
+      ],
+      [
+        "Подтверждение",
+        "Confirmation"
+      ],
+      [
+        "Визит",
+        "Visit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать в YCLIENTS",
+          "Book in YCLIENTS"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          0.01,
+          20
+        ],
+        "t": [
+          "Администратор записывал питомцев в YCLIENTS — около 300 записей в месяц на три стола.",
+          "The administrator booked pets into YCLIENTS — about 300 appointments a month across three tables."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать напоминание",
+          "Send a reminder"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Напоминания администратор писал вручную, когда успевал, — до части хозяев они так и не доходили.",
+          "The administrator wrote reminders by hand when there was time — some owners never got one."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перенести запись",
+          "Reschedule a visit"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.5,
+          5
+        ],
+        "t": [
+          "Переносы согласовывали в переписке, подбирая свободное время мастера вручную.",
+          "Reschedules were agreed in chat, looking for a groomer’s free time by hand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Простоять без клиента",
+          "Sit idle without a client"
+        ],
+        "w": [
+          "Мастер",
+          "Groomer"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          0.1,
+          105
+        ],
+        "t": [
+          "14% хозяев не приходили или опаздывали на час: стол простаивал 2–3 часа, а мастер на сдельной оплате терял деньги.",
+          "14% of owners didn’t come or were an hour late: the table stood idle for 2–3 hours, and the piece-rate groomer lost money."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подстричь питомца",
+          "Groom the pet"
+        ],
+        "w": [
+          "Мастер",
+          "Groomer"
+        ],
+        "x": "human",
+        "r": 500,
+        "ns": 1,
+        "t": [
+          "Стрижку мастер делал как обычно, а о следующем визите с хозяином не договаривались.",
+          "The groomer did the grooming as usual, and the next visit was never arranged with the owner."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Записать в YCLIENTS",
+          "Book in YCLIENTS"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.01,
+          20
+        ],
+        "t": [
+          "Запись осталась прежней: администратор записывает питомца в YCLIENTS.",
+          "Booking stays the same: the administrator books the pet into YCLIENTS."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить с советами",
+          "Remind with tips"
+        ],
+        "w": [
+          "Агент напоминаний о стрижке",
+          "Grooming reminder agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "За сутки агент напоминаний о стрижке пишет хозяину в WhatsApp с советами: выгулять перед визитом, не кормить за 3 часа, взять ветпаспорт.",
+          "A day ahead the grooming reminder agent messages the owner in WhatsApp with tips: walk the pet first, no food for 3 hours, bring the vet passport."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Позвонить неподтвердившим",
+          "Call the unconfirmed"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.2,
+          4
+        ],
+        "t": [
+          "Тем, кто не подтвердил, администратор звонит сам — 4 часа в месяц вместо ручных напоминаний всем.",
+          "The administrator calls those who haven’t confirmed — 4 hours a month instead of reminding everyone by hand."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Перенести на свободное",
+          "Move to a free slot"
+        ],
+        "w": [
+          "Агент переносов",
+          "Rescheduling agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Отмену агент переносов сразу переносит на свободное время в YCLIENTS и присылает мастерам план дня.",
+          "The rescheduling agent moves a cancellation to a free slot in YCLIENTS right away and sends the groomers the day’s plan."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Простоять без клиента",
+          "Sit idle without a client"
+        ],
+        "w": [
+          "Мастер",
+          "Groomer"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.1,
+          22
+        ],
+        "t": [
+          "Неявок теперь 3%: стол простаивает в четыре с лишним раза реже, и мастер на сдельной оплате почти не теряет.",
+          "No-shows are now 3%: the table sits idle over four times less often, and the piece-rate groomer barely loses money."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подстричь питомца",
+          "Groom the pet"
+        ],
+        "w": [
+          "Мастер",
+          "Groomer"
+        ],
+        "x": "human",
+        "r": 500,
+        "ns": 1,
+        "t": [
+          "Мастер стрижёт и сам решает, брать ли агрессивное или больное животное.",
+          "The groomer does the grooming and decides whether to take an aggressive or sick animal."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать на следующий раз",
+          "Book the next visit"
+        ],
+        "w": [
+          "Агент повторной записи",
+          "Rebooking agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "После стрижки агент повторной записи отправляет хозяину фото питомца и предлагает дату следующего визита по породе.",
+          "After grooming the rebooking agent sends the owner a photo of the pet and suggests the next visit date based on the breed."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и переносы — агентам. Стрижка — мастеру.",
+      "Reminders and rebooking — to the agents. Grooming — to the groomer."
+    ]
+  },
+  "m12-06": {
+    "ru": "c1e2b16f52",
+    "unit": "hour",
+    "title": [
+      "Как в 8 раз сократить время / на отчёты хозяевам питомцев",
+      "How to cut time spent on pet owner reports / 8x"
+    ],
+    "kc": [
+      "время на отчёты",
+      "time on reports"
+    ],
+    "stages": [
+      [
+        "Заметки",
+        "Notes"
+      ],
+      [
+        "Отчёт",
+        "Report"
+      ],
+      [
+        "Тревожные знаки",
+        "Warning signs"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сфотографировать питомцев",
+          "Photograph every pet"
+        ],
+        "w": [
+          "Смотритель",
+          "Caretaker"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          0.5,
+          20
+        ],
+        "t": [
+          "В конце дня смотрители фотографировали каждого питомца — около 20 в день, в праздники до 25.",
+          "At the end of the day the caretakers photographed every pet — about 20 a day, up to 25 on holidays."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с графиком хозяина",
+          "Check the owner’s schedule"
+        ],
+        "w": [
+          "Смотритель",
+          "Caretaker"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.5,
+          15
+        ],
+        "t": [
+          "Кормление, лекарства и прогулки сверяли по памяти и путались в кличках и графиках.",
+          "Feeding, medicine and walks were checked from memory, and names and schedules got mixed up."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать каждому хозяину",
+          "Write to each owner"
+        ],
+        "w": [
+          "Смотритель",
+          "Caretaker"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          1,
+          25
+        ],
+        "t": [
+          "Каждому хозяину писали в WhatsApp отдельно — вместе с фото на отчёты уходило 2 часа в день.",
+          "Each owner got a separate WhatsApp message — together with the photos, reports took 2 hours a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отвечать на звонки",
+          "Answer owners’ calls"
+        ],
+        "w": [
+          "Смотритель",
+          "Caretaker"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          0.1,
+          15
+        ],
+        "t": [
+          "Хозяева всё равно звонили с вопросами, и смотрителя отрывали от вольеров.",
+          "Owners still called with questions, pulling the caretaker away from the enclosures."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сказать старшему на словах",
+          "Tell the senior in passing"
+        ],
+        "w": [
+          "Смотритель",
+          "Caretaker"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          4,
+          3
+        ],
+        "t": [
+          "Об отказе от еды или вялости старшему говорили на словах, если вспоминали, — и о проблеме он узнавал поздно.",
+          "Refusal to eat or lethargy was mentioned to the senior caretaker in passing, if anyone remembered — so he learned of problems late."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Позвонить хозяину",
+          "Call the owner"
+        ],
+        "w": [
+          "Старший смотритель",
+          "Senior caretaker"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "Если питомец заболел или тосковал, старший решал, вызывать ли ветеринара, и звонил хозяину.",
+          "If a pet fell ill or was pining, the senior caretaker decided whether to call a vet and phoned the owner."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Отправить фото и голосовые",
+          "Send photos, voice notes"
+        ],
+        "w": [
+          "Смотритель",
+          "Caretaker"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.25,
+          7.5
+        ],
+        "t": [
+          "Смотритель по ходу дня отправляет агенту в Telegram фото и голосовые заметки — четверть часа в день вместо двух часов.",
+          "During the day the caretaker sends photos and voice notes to the agent in Telegram — a quarter of an hour a day instead of two hours."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Разложить по питомцам",
+          "Sort by pet"
+        ],
+        "w": [
+          "Агент сбора заметок смотрителей",
+          "Caretaker note collection agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент сбора заметок смотрителей раскладывает фото и заметки по питомцам и сверяет с графиком хозяина: корм, лекарства, прогулки.",
+          "The caretaker note collection agent sorts photos and notes by pet and checks them against the owner’s schedule: food, medicine, walks."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Отправить отчёт с фото",
+          "Send a report with photos"
+        ],
+        "w": [
+          "Агент ежедневных отчётов",
+          "Daily report agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент ежедневных отчётов отправляет каждому хозяину в WhatsApp короткий отчёт с фото.",
+          "The daily report agent sends each owner a short report with photos in WhatsApp."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Отвечать на звонки",
+          "Answer owners’ calls"
+        ],
+        "w": [
+          "Смотритель",
+          "Caretaker"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.1,
+          6
+        ],
+        "t": [
+          "Звонят теперь реже: что питомец ел и как гулял, хозяин видит в отчёте.",
+          "Owners call less often: they can see in the report what the pet ate and how its walks went."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Пометить тревожное",
+          "Flag warning signs"
+        ],
+        "w": [
+          "Агент тревожных признаков",
+          "Warning signs agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Отказ от еды или вялость агент тревожных признаков помечает и сразу передаёт старшему смотрителю.",
+          "The warning signs agent flags refusal to eat or lethargy and passes it straight to the senior caretaker."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить и позвонить хозяину",
+          "Decide and call the owner"
+        ],
+        "w": [
+          "Старший смотритель",
+          "Senior caretaker"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.5,
+          3
+        ],
+        "t": [
+          "Старший смотритель решает, вызывать ли ветеринара, и звонит хозяину, если питомец заболел или тоскует.",
+          "The senior caretaker decides whether to call a vet and phones the owner if a pet is sick or pining."
+        ]
+      }
+    ],
+    "end": [
+      "Отчёты и сверка — агентам. Решения о здоровье — старшему.",
+      "Reports and checks — to the agents. Vet decisions — to the senior caretaker."
+    ]
+  },
+  "m12-07": {
+    "ru": "318c15040c",
+    "unit": "day",
+    "title": [
+      "Как в 5 раз сократить расхождения / кассы и счётчиков в копицентре",
+      "How to cut cash register and printer counter mismatches / at a copy center 5x"
+    ],
+    "kc": [
+      "расхождения в месяц",
+      "mismatch a month"
+    ],
+    "stages": [
+      [
+        "Смена",
+        "Shift"
+      ],
+      [
+        "Сверка",
+        "Reconciliation"
+      ],
+      [
+        "Сводка",
+        "Summary"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Переписать счётчики",
+          "Copy down the counters"
+        ],
+        "w": [
+          "Сотрудник смены",
+          "Shift clerk"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.02,
+          10
+        ],
+        "t": [
+          "В конце смены сотрудники переписывали счётчики восьми аппаратов на двух точках — если не забывали.",
+          "At the end of a shift the staff copied down the counters of eight machines at two points — when they remembered."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объехать точки и сверить",
+          "Visit and reconcile"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          5,
+          12
+        ],
+        "t": [
+          "Раз в неделю собственник объезжал точки и сверял кассу Эвотор со счётчиками аппаратов — около 2 500 чеков в месяц.",
+          "Once a week the owner drove round the points and reconciled the Evotor register with machine counters — about 2,500 receipts a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить бумагу и тонер",
+          "Check paper and toner"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          5,
+          2
+        ],
+        "t": [
+          "Остатки бумаги и тонера смотрели на месте при объезде, и закупку часто делали в спешке.",
+          "Paper and toner stock was checked on site during visits, and supplies were often bought in a rush."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обзвонить смены",
+          "Phone the shifts"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Вечером собственник обзванивал смены: сколько выручки, что с аппаратами, хватит ли бумаги.",
+          "In the evening the owner phoned the shifts: how much revenue, how the machines were, whether paper would last."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать расхождение",
+          "Investigate a mismatch"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          10,
+          6
+        ],
+        "t": [
+          "Расхождения всплывали через недели, когда уже не понять, где брак, где бесплатная перепечатка, а где печать мимо кассы, — 30 тысяч в месяц.",
+          "Mismatches surfaced weeks later, when no one could tell defects from free reprints or printing off the register — 30,000 rubles a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Закупить расходники",
+          "Buy supplies"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Закупку расходников собственник утверждал на глаз, по тому, что увидел при объезде.",
+          "The owner approved supply purchases by eye, based on what he saw during his visits."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Выгрузить чеки и счётчики",
+          "Pull receipts and counters"
+        ],
+        "w": [
+          "Агент сверки кассы и счётчиков",
+          "Register and counter reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "В конце смены агент сверки кассы и счётчиков сам выгружает чеки из Эвотора и счётчики МФУ.",
+          "At the end of each shift the register and counter reconciliation agent pulls receipts from Evotor and the MFP counters itself."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить отпечатки с чеками",
+          "Match prints to receipts"
+        ],
+        "w": [
+          "Агент сверки кассы и счётчиков",
+          "Register and counter reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент сверяет число отпечатков с чеками и заказами из мессенджеров и показывает расхождения по каждой смене.",
+          "The agent matches the print count against receipts and messenger orders and shows the mismatches for each shift."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать остатки",
+          "Count stock left"
+        ],
+        "w": [
+          "Агент остатков расходников",
+          "Supplies stock agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.02,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент остатков расходников считает, сколько бумаги и тонера осталось на каждой точке.",
+          "Meanwhile the supplies stock agent works out how much paper and toner is left at each point."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прислать вечернюю сводку",
+          "Send the evening summary"
+        ],
+        "w": [
+          "Агент вечерней сводки",
+          "Evening summary agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Вечером агент вечерней сводки присылает собственнику в Telegram выручку по услугам, расхождения, незабранные заказы и остатки.",
+          "In the evening the evening summary agent sends the owner a Telegram summary: revenue by service, mismatches, uncollected orders and stock."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать со сменой",
+          "Go over it with the shift"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          7
+        ],
+        "t": [
+          "Собственник читает сводку и на следующий день разбирает расхождения со сменой, решая, что считать браком. Потерь — 6 тысяч в месяц.",
+          "The owner reads the summary and goes over mismatches with the shift the next day, deciding what counts as a defect. Losses are down to 6,000 a month."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить закупку",
+          "Approve the purchase"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Закупку расходников собственник утверждает по остаткам из сводки, а не на глаз.",
+          "The owner approves supply purchases from the stock figures in the summary, not by eye."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и сводка — агентам. Разбор со сменой — собственнику.",
+      "Checks and summaries — to the agents. Shift reviews — to the owner."
+    ]
+  },
+  "m12-08": {
+    "ru": "4fa574cf48",
+    "unit": "day",
+    "title": [
+      "Как готовить новичка ПВЗ к самостоятельной смене / за 3 дня вместо 14",
+      "How to get a new pickup point hire solo-ready / in 3 days instead of 14"
+    ],
+    "kc": [
+      "срок до своей смены",
+      "time to solo shift"
+    ],
+    "stages": [
+      [
+        "Обучение",
+        "Training"
+      ],
+      [
+        "Смены",
+        "Shifts"
+      ],
+      [
+        "Допуск",
+        "Sign-off"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Объяснять между выдачами",
+          "Explain between handovers"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          12
+        ],
+        "t": [
+          "Новичка учил собственник или старший смены между выдачами — 1–2 новичка в месяц при высокой текучести.",
+          "The owner or shift lead taught each newcomer between handovers — 1–2 newcomers a month with high turnover."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Искать правила по чатам",
+          "Dig rules out of chats"
+        ],
+        "w": [
+          "Новичок",
+          "Newcomer"
+        ],
+        "x": "ai",
+        "r": 300,
+        "a": [
+          1,
+          9
+        ],
+        "t": [
+          "Правила Wildberries и Ozon менялись, а инструкции были разбросаны по чатам — новичок искал их сам или спрашивал.",
+          "Wildberries and Ozon rules kept changing, and the instructions were scattered across chats — newcomers hunted for them or asked around."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Работать в паре",
+          "Work in a pair"
+        ],
+        "w": [
+          "Старший смены",
+          "Shift lead"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          9,
+          32
+        ],
+        "t": [
+          "Две недели новичок работал только в паре: старший смены отвлекался на него на каждой приёмке и возврате.",
+          "For two weeks the newcomer worked only in a pair: the shift lead was pulled away at every intake and return."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отвечать по правилам",
+          "Answer rule questions"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.5,
+          8
+        ],
+        "t": [
+          "На вопросы по правилам маркетплейсов отвечал собственник — по телефону, с трёх точек, в любое время.",
+          "The owner answered marketplace rule questions — by phone, from three points, at any time."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать удержания",
+          "Go over deductions"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          5,
+          6
+        ],
+        "t": [
+          "Ошибки новичка при приёмке и возвратах потом оборачивались удержаниями, и собственник разбирал их задним числом.",
+          "The newcomer’s mistakes at intake and returns later turned into deductions, which the owner went over after the fact."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Допустить к смене",
+          "Clear for solo shifts"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          1.5
+        ],
+        "t": [
+          "Допуск к самостоятельной смене давали на глаз — в среднем через 14 дней.",
+          "Clearance for solo shifts was given by eye — after 14 days on average."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Вести по коротким урокам",
+          "Run short lessons"
+        ],
+        "w": [
+          "Агент обучения новичков",
+          "Newcomer training agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.5,
+          0
+        ],
+        "t": [
+          "Агент обучения новичков ведёт новичка в Telegram по коротким урокам: приёмка, выдача по коду, примерка, возврат брака — с вопросами и фото типовых ситуаций.",
+          "The newcomer training agent takes the newcomer through short Telegram lessons: intake, code handover, fitting, defect returns — with quizzes and photos of typical cases."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Пройти уроки",
+          "Complete the lessons"
+        ],
+        "w": [
+          "Новичок",
+          "Newcomer"
+        ],
+        "x": "human",
+        "r": 300,
+        "b": [
+          0.5,
+          6
+        ],
+        "t": [
+          "Новичок проходит уроки между выдачами — около четырёх часов вместо поисков по чатам.",
+          "The newcomer works through the lessons between handovers — about four hours instead of searching the chats."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Провести первую смену",
+          "Share the first shift"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          9
+        ],
+        "t": [
+          "Первую смену собственник проводит вместе с новичком и показывает приёмку и возвраты на живых посылках.",
+          "The owner works the first shift together with the newcomer and shows intake and returns on real parcels."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Отвечать по правилам",
+          "Answer rule questions"
+        ],
+        "w": [
+          "Агент ответов по правилам",
+          "Rules Q&A agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "На смене агент ответов по правилам отвечает по актуальным правилам маркетплейсов из Яндекс Документов — без звонков собственнику.",
+          "On shift the rules Q&A agent answers from the current marketplace rules in Yandex Docs — no calls to the owner."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разослать изменения правил",
+          "Send out rule changes"
+        ],
+        "w": [
+          "Агент рассылки изменений",
+          "Rule change broadcast agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Когда Wildberries или Ozon меняют правила, агент рассылки изменений сразу сообщает всем девяти сотрудникам.",
+          "When Wildberries or Ozon change their rules, the rule change broadcast agent tells all nine staff right away."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать ошибки",
+          "Go over mistakes"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          3
+        ],
+        "t": [
+          "Первые ошибки новичка собственник разбирает сразу, пока они не стали удержаниями.",
+          "The owner goes over the newcomer’s first mistakes right away, before they turn into deductions."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Допустить к смене",
+          "Clear for solo shifts"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          1.5
+        ],
+        "t": [
+          "Кто готов к самостоятельной смене, агент показывает собственнику, а решение остаётся за ним — в среднем на 3-й день.",
+          "The agent shows the owner who is ready for solo shifts, and the decision stays with the owner — on day 3 on average."
+        ]
+      }
+    ],
+    "end": [
+      "Уроки и правила — агентам. Первая смена — собственнику.",
+      "Lessons and rules — to the agents. First shift — to the owner."
+    ]
+  },
+  "m12-09": {
+    "ru": "ab9c8c58c4",
+    "unit": "day",
+    "title": [
+      "Как в 5 раз сократить неоспоренные удержания / маркетплейсов на ПВЗ",
+      "How to cut unchallenged marketplace deductions / at a pickup point 5x"
+    ],
+    "kc": [
+      "потери на штрафах",
+      "unchallenged fines"
+    ],
+    "stages": [
+      [
+        "Удержания",
+        "Deductions"
+      ],
+      [
+        "Доказательства",
+        "Evidence"
+      ],
+      [
+        "Оспаривание",
+        "Dispute"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Листать отчёт раз в неделю",
+          "Browse the weekly report"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          5,
+          4
+        ],
+        "t": [
+          "Владелец раз в неделю листал отчёт в кабинете и видел удержания за утерю и подмену, когда срок оспаривания почти истёк.",
+          "Once a week the owner browsed the report in the account and saw deductions for loss and substitution when the dispute deadline had nearly passed."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Сверить с приёмкой",
+          "Check against intake"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          5
+        ],
+        "t": [
+          "Сканы приёмки и акты расхождений искал вручную — успевал проверить меньше половины из 30–50 удержаний в месяц при 12 000 выдач.",
+          "He searched intake scans and discrepancy reports by hand — checking fewer than half of the 30–50 monthly deductions on 12,000 handovers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать запись камер",
+          "Search camera footage"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          5
+        ],
+        "t": [
+          "Нужный фрагмент записи камер искали по часу на удержание, поэтому чаще не искали вовсе.",
+          "Finding the right camera footage took an hour per deduction, so mostly no one looked at all."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать в поддержку",
+          "Write to support"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          5
+        ],
+        "loop": [
+          "отказ — искать ещё",
+          "rejected — search again"
+        ],
+        "t": [
+          "Обращения в поддержку он писал сам; без доказательств их часто отклоняли, и приходилось искать заново.",
+          "He wrote to support himself; without evidence the appeals were often rejected, and the search began again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать ошибки выдачи",
+          "Review handover mistakes"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          3,
+          3
+        ],
+        "t": [
+          "Ошибки при выдаче разбирали с сотрудниками от случая к случаю. Без спора оставалось 35 тысяч в месяц.",
+          "Handover mistakes were reviewed with staff now and then. 35,000 rubles a month went unchallenged."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать удержания за день",
+          "Pull the day’s deductions"
+        ],
+        "w": [
+          "Агент сверки удержаний",
+          "Deduction reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент сверки удержаний каждый день забирает удержания из кабинетов ПВЗ Wildberries и Ozon.",
+          "Every day the deduction reconciliation agent pulls deductions from the Wildberries and Ozon pickup point accounts."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Сверить с приёмкой",
+          "Check against intake"
+        ],
+        "w": [
+          "Агент сверки удержаний",
+          "Deduction reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждое удержание агент сверяет со сканами приёмки, актами расхождений и временем выдачи — все 30–50 в месяц, а не половину.",
+          "The agent checks every deduction against intake scans, discrepancy reports and handover time — all 30–50 a month, not half."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Найти фрагмент записи",
+          "Find the footage clip"
+        ],
+        "w": [
+          "Агент поиска доказательств",
+          "Evidence search agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент поиска доказательств находит в видеонаблюдении фрагмент записи на момент приёмки или выдачи.",
+          "The evidence search agent finds the surveillance clip for the moment of intake or handover."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить обращение",
+          "Draft the appeal"
+        ],
+        "w": [
+          "Агент оспаривания штрафов",
+          "Fine dispute agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент оспаривания штрафов готовит обращение в поддержку с доказательствами, следит за сроками и ведёт учёт ответов в Яндекс Таблицах.",
+          "The fine dispute agent prepares an appeal to support with the evidence, tracks deadlines and logs replies in Yandex Sheets."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить крупные суммы",
+          "Check large claims"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "Обращения по крупным суммам владелец проверяет перед отправкой и решает, какие штрафы признать.",
+          "The owner checks appeals for large amounts before they go out and decides which fines to accept."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать ошибки выдачи",
+          "Review handover mistakes"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          3
+        ],
+        "t": [
+          "Ошибки при выдаче, найденные агентом, владелец разбирает с сотрудниками. Без спора остаётся 7 тысяч в месяц.",
+          "The owner goes over the handover mistakes the agent found with the staff. Only 7,000 rubles a month goes unchallenged."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и обращения — агентам. Крупные суммы — владельцу.",
+      "Checks and appeals — to the agents. Large sums — to the owner."
+    ]
+  },
+  "m12-10": {
+    "ru": "16d4d4047f",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза реже срывать / сроки заказов в ателье",
+      "How to miss atelier order deadlines / 4x less often"
+    ],
+    "kc": [
+      "заказы с опозданием",
+      "late orders"
+    ],
+    "stages": [
+      [
+        "Приём",
+        "Intake"
+      ],
+      [
+        "Пошив",
+        "Sewing"
+      ],
+      [
+        "Выдача",
+        "Pickup"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять заказ",
+          "Take the order"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "human",
+        "r": 350,
+        "ns": 1,
+        "t": [
+          "Приёмщица принимала около 500 заказов в месяц — подшив, замена молнии, ушив, пошив: осматривала вещь и снимала мерки.",
+          "The receptionist took in about 500 orders a month — hems, zip replacements, taking in, tailoring: inspecting each item and taking measurements."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Назвать срок наугад",
+          "Guess a deadline"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.01,
+          8
+        ],
+        "t": [
+          "Срок называли «через неделю», не зная загрузки швей.",
+          "The deadline was always “in a week”, with no idea how busy the seamstresses were."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Раздать заказы швеям",
+          "Hand out orders"
+        ],
+        "w": [
+          "Закройщица",
+          "Cutter"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          17
+        ],
+        "t": [
+          "Заказы раздавали швеям по очереди, а срочные — 15% — ставили вперёд, и обычные копились.",
+          "Orders were handed to the seamstresses in turn, while rush ones — 15% — jumped the queue, and regular ones piled up."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, чей срочный вперёд",
+          "Prioritize rush orders"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          0.5,
+          6
+        ],
+        "t": [
+          "Какой срочный заказ брать первым, владелица решала на ходу — по звонку клиента.",
+          "The owner decided which rush order went first on the fly — whenever a customer called."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Звать на примерку",
+          "Call for a fitting"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          2,
+          20
+        ],
+        "t": [
+          "На примерку клиентов звали по телефону, и примерки срывались, если клиент не брал трубку или забывал.",
+          "Customers were called in for fittings by phone, and fittings fell through if they didn’t answer or forgot."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Извиниться за срыв",
+          "Apologize for the delay"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.05,
+          31
+        ],
+        "t": [
+          "Каждый четвёртый заказ не был готов к обещанному дню: клиенты приходили зря, приёмщица извинялась, а потом появлялись плохие отзывы.",
+          "Every fourth order wasn’t ready on the promised day: customers came for nothing, the receptionist apologized, and bad reviews followed."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять заказ",
+          "Take the order"
+        ],
+        "w": [
+          "Приёмщица",
+          "Receptionist"
+        ],
+        "x": "human",
+        "r": 350,
+        "ns": 1,
+        "t": [
+          "Заказ по-прежнему принимает приёмщица: что сделать, какие мерки, когда примерка.",
+          "The receptionist still takes the order: what needs doing, which measurements, when the fitting is."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Назвать реальный срок",
+          "Give a real deadline"
+        ],
+        "w": [
+          "Агент сроков заказа",
+          "Order deadline agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент сроков заказа оценивает трудоёмкость по виду работ, смотрит загрузку каждой швеи и называет реальный срок и наценку за срочность.",
+          "The order deadline agent estimates the labor by type of work, checks each seamstress’s load and gives a real deadline and a rush surcharge."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Распределить по загрузке",
+          "Assign by workload"
+        ],
+        "w": [
+          "Агент загрузки швей",
+          "Seamstress workload agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент загрузки швей распределяет заказы по загрузке в Яндекс Таблицах, а не по очереди.",
+          "The seamstress workload agent assigns orders by load in Yandex Sheets, not in turn."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Сложный заказ?",
+          "A complex order?"
+        ],
+        "n": [
+          "Взять сложный заказ",
+          "Take the complex order"
+        ],
+        "w": [
+          "Закройщица",
+          "Cutter"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Сложные заказы и спорные примерки берёт закройщица.",
+          "The cutter takes complex orders and disputed fittings."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Решить, чей срочный вперёд",
+          "Prioritize rush orders"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.3,
+          4
+        ],
+        "t": [
+          "Чьи срочные заказы ставить вперёд, по-прежнему решает владелица — но уже видя загрузку каждой швеи.",
+          "The owner still decides whose rush orders go first — but now with each seamstress’s load in view."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить о примерке",
+          "Remind about a fitting"
+        ],
+        "w": [
+          "Агент примерок и выдачи",
+          "Fitting and pickup agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент примерок и выдачи напоминает клиенту о примерке в WhatsApp или Telegram.",
+          "The fitting and pickup agent reminds the customer about the fitting in WhatsApp or Telegram."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Проверить готовность",
+          "Check readiness early"
+        ],
+        "w": [
+          "Агент примерок и выдачи",
+          "Fitting and pickup agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          1,
+          4
+        ],
+        "t": [
+          "За день до срока агент проверяет готовность и при риске заранее предупреждает клиента. Опаздывают теперь 6% заказов.",
+          "A day before the deadline the agent checks readiness and warns the customer early if there’s a risk. Now 6% of orders are late."
+        ]
+      }
+    ],
+    "end": [
+      "Сроки и примерки — агентам. Срочные заказы — владелице.",
+      "Deadlines and fittings — to the agents. Rush orders — to the owner."
+    ]
+  }
+}

@@ -1,0 +1,3023 @@
+{
+  "lg17-01": {
+    "ru": "baeb0c01e6",
+    "unit": "hour",
+    "title": [
+      "Как отвечать пассажирам / за 1 минуту вместо 25",
+      "How to answer passengers / in 1 minute instead of 25"
+    ],
+    "kc": [
+      "время ответа",
+      "response time"
+    ],
+    "stages": [
+      [
+        "Вопрос и тема",
+        "Question and topic"
+      ],
+      [
+        "Ответ",
+        "Answer"
+      ],
+      [
+        "Оценка и оператор",
+        "Rating and handoff"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать тему вопроса",
+          "Work out the topic"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.3,
+          12500
+        ],
+        "t": [
+          "Вопросы шли в чат, Telegram и на сайт — около 25 тысяч в сутки, в сезон вдвое больше. Оператор сначала разбирался, о чём речь: багаж, возврат, животные, документы.",
+          "Questions came in via chat, Telegram and the website — about 25,000 a day, twice that in season. An operator first worked out the topic: baggage, refunds, pets, documents."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти ответ в правилах",
+          "Look up the rules"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          22500
+        ],
+        "t": [
+          "Ответ оператор искал в правилах перевозки и тарифах сам. Правила менялись, и у разных операторов ответы расходились.",
+          "The operator looked up the answer in the carriage rules and fares. The rules kept changing, and different operators gave different answers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оформить доплату или возврат",
+          "Process a fee or refund"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.15,
+          30000
+        ],
+        "t": [
+          "Доплату за багаж, выбор места и возврат по возвратному тарифу оператор оформлял вручную в системе бронирования.",
+          "Baggage fees, seat selection and refunds on refundable fares were processed by hand in the booking system."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить на повторный вопрос",
+          "Answer a repeat question"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.3,
+          11000
+        ],
+        "loop": [
+          "ответ разошёлся — снова",
+          "answers differ — asks again"
+        ],
+        "t": [
+          "Если ответы расходились, пассажир писал снова, и вопрос проходил круг заново. В сезон и при сбоях ожидание в чате доходило до 25 минут.",
+          "When answers differed, the passenger wrote again and the question went round once more. In season and during disruptions the chat wait reached 25 minutes."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать жалобу",
+          "Handle a complaint"
+        ],
+        "w": [
+          "Старший оператор",
+          "Senior operator"
+        ],
+        "x": "human",
+        "r": 550,
+        "a": [
+          24,
+          9000
+        ],
+        "t": [
+          "Жалобы на долгое ожидание и нестандартные случаи разбирали старшие операторы — за сутки и дольше.",
+          "Complaints about long waits and non-standard cases were handled by senior operators — within a day or longer."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Определить тему",
+          "Identify the topic"
+        ],
+        "w": [
+          "Агент ответов по правилам перевозки",
+          "Carriage rules answer agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент ответов по правилам перевозки сам определяет тему вопроса в чате, Telegram, на сайте и в приложении.",
+          "The carriage rules answer agent identifies the topic of each question in chat, Telegram, on the website and in the app."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Ответить по правилам",
+          "Answer by the rules"
+        ],
+        "w": [
+          "Агент ответов по правилам перевозки",
+          "Carriage rules answer agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.02,
+          1000
+        ],
+        "t": [
+          "Он отвечает по действующим правилам перевозки и тарифам — всем одинаково и за минуту. Операторы выборочно проверяют ответы.",
+          "It answers by the current carriage rules and fares — the same for everyone and within a minute. Operators spot-check the answers."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Доплата, место, возврат",
+          "Fee, seat, refund"
+        ],
+        "w": [
+          "Агент действий с бронированием",
+          "Booking action agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.03,
+          600
+        ],
+        "t": [
+          "Агент действий с бронированием проверяет бронь по номеру и сам оформляет доплату за багаж, выбор места и возврат по возвратному тарифу.",
+          "The booking action agent checks the booking by its number and handles baggage fees, seat selection and refunds on refundable fares itself."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Спросить оценку",
+          "Ask for a rating"
+        ],
+        "w": [
+          "Агент оценки и передачи оператору",
+          "Rating and operator handoff agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "После ответа агент оценки и передачи оператору спрашивает оценку, а недовольных и сложные случаи передаёт оператору с историей в CRM контакт-центра.",
+          "After the answer the rating and operator handoff agent asks for a rating and passes unhappy passengers and complex cases to an operator with the history in the contact center CRM."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить сложный случай",
+          "Resolve a complex case"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.3,
+          7500
+        ],
+        "t": [
+          "Оператор получает только нестандартные случаи и жалобы — сразу с историей и бронью, без расспросов.",
+          "The operator gets only non-standard cases and complaints — with the history and booking attached, no need to ask again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обновить правила для агента",
+          "Update the agent’s rules"
+        ],
+        "w": [
+          "Юрист и коммерческий отдел",
+          "Legal and commercial team"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          8,
+          160
+        ],
+        "t": [
+          "Юристы и коммерческий отдел отвечают за правила перевозки и тарифы, по которым работает агент, и обновляют их при каждом изменении.",
+          "Lawyers and the commercial department own the carriage rules and fares the agent works by and update them with every change."
+        ]
+      }
+    ],
+    "end": [
+      "Ответы и брони — агентам. Сложные случаи — оператору.",
+      "Answers and bookings — to the agents. Complex cases — to the operator."
+    ]
+  },
+  "lg17-02": {
+    "ru": "e2949b4734",
+    "unit": "hour",
+    "title": [
+      "Как переоформить пассажиров отменённого рейса / за 20 минут вместо 4 часов",
+      "How to rebook passengers of a canceled flight / in 20 minutes instead of 4 hours"
+    ],
+    "kc": [
+      "срок переоформления",
+      "rebooking time"
+    ],
+    "stages": [
+      [
+        "Сбой и пассажиры",
+        "Disruption"
+      ],
+      [
+        "Переоформление",
+        "Rebooking"
+      ],
+      [
+        "Уведомление и отель",
+        "Notice and hotel"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать список пассажиров",
+          "Pull the passenger list"
+        ],
+        "w": [
+          "Сотрудник перевозок",
+          "Passenger service officer"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.5,
+          600
+        ],
+        "t": [
+          "При отмене или долгой задержке — их около 40 и 200 в неделю — сотрудники перевозок вручную собирали список пассажиров и стыковок.",
+          "For each cancellation or long delay — about 40 and 200 a week — passenger service officers compiled the list of passengers and connections by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти места на рейсах",
+          "Find seats on other flights"
+        ],
+        "w": [
+          "Сотрудник перевозок",
+          "Passenger service officer"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1.5,
+          4000
+        ],
+        "t": [
+          "Места на ближайших рейсах искали в системе бронирования для каждого пассажира по очереди, начиная с тех, кто стоял у стойки.",
+          "Seats on the next flights were searched for in the booking system one passenger at a time, starting with those at the desk."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переоформить билет",
+          "Reissue the ticket"
+        ],
+        "w": [
+          "Сотрудник перевозок",
+          "Passenger service officer"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.5,
+          4000
+        ],
+        "t": [
+          "Билет переоформляли вручную, по нескольку минут на каждый. Семьи с детьми и пассажиры со стыковками часами ждали у стойки.",
+          "Tickets were reissued by hand, several minutes each. Families with children and connecting passengers waited at the desk for hours."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обзвонить пассажиров",
+          "Phone the passengers"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          5000
+        ],
+        "loop": [
+          "не дозвонились — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Тем, кто ещё не приехал в аэропорт, звонили операторы колл-центра; до многих не дозванивались, и звонок повторяли.",
+          "Call center operators phoned those not yet at the airport; many could not be reached, and the call was repeated."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Объяснить правила у стойки",
+          "Explain the rules at the desk"
+        ],
+        "w": [
+          "Сотрудник в аэропорту",
+          "Airport staff"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.5,
+          6000
+        ],
+        "t": [
+          "Про гостиницу и питание пассажиры узнавали у стойки, в очереди, а новости о рейсе — с табло. Переоформление занимало 4 часа.",
+          "Passengers learned about hotels and meals at the desk, in a queue, and flight news from the departure board. Rebooking took 4 hours."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Оценить сбой",
+          "Assess the disruption"
+        ],
+        "w": [
+          "Агент оценки сбоя",
+          "Disruption assessment agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент оценки сбоя получает событие об отмене или задержке и сразу собирает пассажиров рейса со стыковками и статусом.",
+          "The disruption assessment agent receives the cancellation or delay event and immediately gathers the flight’s passengers with their connections and status."
+        ]
+      },
+      {
+        "s": 0,
+        "par": 1,
+        "n": [
+          "Решить о резервном борте",
+          "Decide on a backup aircraft"
+        ],
+        "w": [
+          "Старший смены",
+          "Shift lead"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          120
+        ],
+        "t": [
+          "Одновременно старший смены решает, ставить ли резервный самолёт и кого переоформлять в первую очередь.",
+          "At the same time the shift lead decides whether to put on a backup aircraft and whom to rebook first."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать места",
+          "Find seats"
+        ],
+        "w": [
+          "Агент подбора и переоформления",
+          "Seat selection and reissue agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.15,
+          150
+        ],
+        "t": [
+          "Агент подбора и переоформления подбирает места на ближайших рейсах сразу для всех пассажиров рейса.",
+          "The seat selection and reissue agent finds seats on the next flights for all the flight’s passengers at once."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Переоформить билет",
+          "Reissue the ticket"
+        ],
+        "w": [
+          "Агент подбора и переоформления",
+          "Seat selection and reissue agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          100
+        ],
+        "t": [
+          "Стандартные случаи он переоформляет сам в системе бронирования и регистрации.",
+          "It reissues standard cases itself in the booking and check-in system."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переоформить сложные случаи",
+          "Rebook complex cases"
+        ],
+        "w": [
+          "Старший смены",
+          "Shift lead"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          600
+        ],
+        "t": [
+          "Сложные стыковки и бизнес-класс агент передаёт старшему смены — он переоформляет их сам.",
+          "The agent passes complex connections and business class to the shift lead, who rebooks them personally."
+        ]
+      },
+      {
+        "from": [
+          3,
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Уведомить пассажира",
+          "Notify the passenger"
+        ],
+        "w": [
+          "Агент уведомлений пассажиров",
+          "Passenger notification agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент уведомлений пассажиров сразу присылает новый посадочный и правила о гостинице и питании в приложение, СМС и Telegram — через 20 минут после отмены.",
+          "The passenger notification agent immediately sends the new boarding pass and the hotel and meal rules to the app, SMS and Telegram — 20 minutes after the cancellation."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Помочь семьям с детьми",
+          "Help families with children"
+        ],
+        "w": [
+          "Сотрудник в аэропорту",
+          "Airport staff"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          1,
+          1500
+        ],
+        "t": [
+          "Сотрудники в аэропорту помогают тем, кому это нужно: семьям с детьми, маломобильным пассажирам и бизнес-классу.",
+          "Airport staff help those who need it: families with children, passengers with reduced mobility and business class."
+        ]
+      }
+    ],
+    "end": [
+      "Переоформление — агентам. Резервный борт — старшему смены.",
+      "Rebooking — to the agents. Backup aircraft — to the shift lead."
+    ]
+  },
+  "lg17-03": {
+    "ru": "6612474820",
+    "unit": "day",
+    "title": [
+      "Как вести гибкие цены на всех 180 поездах, / а не на 30 популярных",
+      "How to run flexible pricing on all 180 trains, / not just 30 popular ones"
+    ],
+    "kc": [
+      "поездов по спросу",
+      "demand-priced trains"
+    ],
+    "stages": [
+      [
+        "Продажи и спрос",
+        "Sales and demand"
+      ],
+      [
+        "Цены",
+        "Prices"
+      ],
+      [
+        "Загрузка и итог",
+        "Upload and results"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить продажи",
+          "Export the sales"
+        ],
+        "w": [
+          "Аналитик",
+          "Pricing analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          400
+        ],
+        "t": [
+          "Раз в неделю аналитики выгружали продажи из хранилища данных: 180 поездов в сутки, продажа за 90 дней до отправления.",
+          "Once a week analysts exported sales from the data warehouse: 180 trains a day, on sale 90 days before departure."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Оценить спрос вручную",
+          "Gauge demand by hand"
+        ],
+        "w": [
+          "Аналитик",
+          "Pricing analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          900
+        ],
+        "t": [
+          "Спрос оценивали вручную и только по 30 популярным поездам, остальные 150 жили по сезонной сетке.",
+          "Demand was gauged by hand and only for 30 popular trains; the other 150 ran on the seasonal price grid."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сдвинуть цены",
+          "Adjust prices"
+        ],
+        "w": [
+          "Аналитик",
+          "Pricing analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          1300
+        ],
+        "t": [
+          "Цены двигали вручную. В праздники места уходили дёшево за месяц до отправления, а в будни купе ехали полупустыми.",
+          "Prices were adjusted by hand. On holidays seats sold cheaply a month before departure, while on weekdays compartment cars ran half empty."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Согласовать изменения",
+          "Approve the changes"
+        ],
+        "w": [
+          "Руководитель тарифной политики",
+          "Head of pricing policy"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          3,
+          100
+        ],
+        "t": [
+          "Каждое изменение руководитель тарифной политики согласовывал отдельно — на это уходило до трёх дней.",
+          "The head of pricing policy approved every change separately, which took up to three days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Загрузить в систему продаж",
+          "Load into the sales system"
+        ],
+        "w": [
+          "Аналитик",
+          "Pricing analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          300
+        ],
+        "t": [
+          "Согласованные цены аналитики загружали в систему продажи билетов вручную, поезд за поездом.",
+          "Analysts loaded the approved prices into the ticketing system by hand, train by train."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Свести итоги продаж",
+          "Sum up the results"
+        ],
+        "w": [
+          "Аналитик",
+          "Pricing analyst"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          5,
+          200
+        ],
+        "t": [
+          "Итоги сводили в конце месяца, и понять, какое изменение цены сработало, было почти нельзя. Выручка с рейса — 2,5 млн ₽.",
+          "Results were summed up at month end, so it was almost impossible to tell which price change worked. Revenue per trip was ₽2.5M."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Спрогнозировать спрос",
+          "Forecast demand"
+        ],
+        "w": [
+          "Агент прогноза спроса по поездам",
+          "Train demand forecast agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Агент прогноза спроса по поездам каждый день прогнозирует спрос по каждому поезду, дате и типу вагона — по темпу продаж, праздникам, событиям и ценам авиа и автобусов.",
+          "Every day the train demand forecast agent forecasts demand for each train, date and car type from sales pace, holidays, events and air and bus fares."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить цены",
+          "Propose prices"
+        ],
+        "w": [
+          "Агент предложений по ценам",
+          "Price proposal agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Агент предложений по ценам предлагает цены по типам вагонов в коридоре тарифной политики для всех 180 поездов, а не только для популярных.",
+          "The price proposal agent proposes prices by car type within the pricing policy corridor for all 180 trains, not just the popular ones."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Изменение нестандартное?",
+          "A non-standard change?"
+        ],
+        "n": [
+          "Согласовать нестандартное",
+          "Approve a non-standard change"
+        ],
+        "w": [
+          "Аналитик",
+          "Pricing analyst"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Если цена выходит за привычные рамки, агент не решает сам: нестандартное изменение согласует аналитик.",
+          "If a price goes beyond the usual range, the agent does not decide alone: an analyst approves the non-standard change."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Утвердить коридоры цен",
+          "Approve price corridors"
+        ],
+        "w": [
+          "Руководитель тарифной политики",
+          "Head of pricing policy"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          2,
+          60
+        ],
+        "t": [
+          "Руководитель тарифной политики утверждает коридоры цен и правила для социальных маршрутов — агент не выходит за эти рамки.",
+          "The head of pricing policy approves price corridors and the rules for social routes, and the agent stays within them."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Загрузить в систему продаж",
+          "Load into the sales system"
+        ],
+        "w": [
+          "Агент предложений по ценам",
+          "Price proposal agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Согласованные цены агент сам загружает в систему продажи билетов.",
+          "The agent loads the approved prices into the ticketing system itself."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Показать итог через неделю",
+          "Report results after a week"
+        ],
+        "w": [
+          "Агент контроля результата",
+          "Result control agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          7,
+          40
+        ],
+        "t": [
+          "Через неделю агент контроля результата показывает в BI, как изменились выручка и заполняемость: поезд приносит 2,7 млн ₽ за рейс вместо 2,5 млн.",
+          "A week later the result control agent shows in BI how revenue and occupancy changed: a train brings in ₽2.7M per trip instead of ₽2.5M."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и цены — агентам. Коридоры цен — руководителю.",
+      "Forecasts and prices — to the agents. Price corridors — to the pricing head."
+    ]
+  },
+  "lg17-04": {
+    "ru": "9b0f9e44f7",
+    "unit": "day",
+    "title": [
+      "Как втрое сократить сходы автобусов / с линии из-за поломок",
+      "How to cut bus breakdowns / on the line 3x"
+    ],
+    "kc": [
+      "сходы с линии",
+      "line breakdowns"
+    ],
+    "stages": [
+      [
+        "Диагностика",
+        "Diagnostics"
+      ],
+      [
+        "Заказ-наряд",
+        "Work order"
+      ],
+      [
+        "Ремонт",
+        "Repair"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать заявки водителей",
+          "Collect drivers’ complaints"
+        ],
+        "w": [
+          "Механик колонны",
+          "Column mechanic"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          1500
+        ],
+        "t": [
+          "Ремонт шёл по пробегу и заявкам водителей: механики колонн собирали жалобы с 1,5 тысячи автобусов. Коды ошибок в телеметрии никто не разбирал.",
+          "Repairs followed mileage and drivers’ complaints: column mechanics collected reports from 1,500 buses. Nobody went through the error codes in the telemetry."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти неисправность",
+          "Find the fault"
+        ],
+        "w": [
+          "Мастер ремзоны",
+          "Repair bay foreman"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.0625,
+          3000
+        ],
+        "t": [
+          "Мастер ремзоны искал неисправность по описанию водителя, часто вслепую, — по получасу и больше на автобус.",
+          "The repair bay foreman searched for the fault from the driver’s description, often blindly — half an hour or more per bus."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оформить заказ-наряд",
+          "Write up a work order"
+        ],
+        "w": [
+          "Механик колонны",
+          "Column mechanic"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          1600
+        ],
+        "t": [
+          "Заказ-наряд в 1С:ТОиР механик оформлял вручную — около 8 тысяч в месяц.",
+          "The mechanic wrote up each work order in 1C:TOiR by hand — about 8,000 a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить очерёдность",
+          "Set the repair order"
+        ],
+        "w": [
+          "Главный механик",
+          "Chief mechanic"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          1,
+          160
+        ],
+        "t": [
+          "Очерёдность ремонтов главный механик решал по заявкам, не видя, какой автобус сломается первым.",
+          "The chief mechanic set the repair order from the complaints, without seeing which bus would break down first."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отремонтировать автобус",
+          "Repair the bus"
+        ],
+        "w": [
+          "Мастер ремзоны",
+          "Repair bay foreman"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Ремонт мастера ремзоны проводили как обычно — часто уже после того, как автобус сошёл с линии.",
+          "Repair bay foremen did repairs as usual — often only after the bus had broken down on the line."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заменить сошедший автобус",
+          "Replace a broken-down bus"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          0.2,
+          700
+        ],
+        "loop": [
+          "снова сошёл — в ремонт",
+          "broke again — to repair"
+        ],
+        "t": [
+          "За месяц с линии сходили 350 автобусов. Диспетчер искал замену, рейсы срывались, заказчик штрафовал за невыполненные рейсы.",
+          "350 buses broke down on the line each month. The dispatcher looked for a replacement, trips were missed and the client fined the company for them."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать телеметрию",
+          "Analyze telemetry"
+        ],
+        "w": [
+          "Агент разбора телеметрии",
+          "Telemetry analysis agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.04,
+          30
+        ],
+        "t": [
+          "Каждый час агент разбора телеметрии разбирает коды ошибок, температуру, давление, расход топлива или заряд батареи и сверяет их с историей ремонтов.",
+          "Every hour the telemetry analysis agent goes through error codes, temperature, pressure, fuel use or battery charge and checks them against repair history."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поставить приоритет",
+          "Set the priority"
+        ],
+        "w": [
+          "Агент приоритета ремонтов",
+          "Repair priority agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.04,
+          10
+        ],
+        "t": [
+          "Агент приоритета ремонтов оценивает, какой автобус сломается раньше, и ставит его выше в очереди.",
+          "The repair priority agent estimates which bus will fail first and moves it up the queue."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Решить о снятии с линии",
+          "Decide on pulling a bus"
+        ],
+        "w": [
+          "Главный механик",
+          "Chief mechanic"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          120
+        ],
+        "t": [
+          "Сложные случаи агент передаёт главному механику: снять автобус с линии сразу или ждать простоя, решает он.",
+          "The agent passes complex cases to the chief mechanic, who decides whether to pull the bus at once or wait for downtime."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Создать заказ-наряд",
+          "Create a work order"
+        ],
+        "w": [
+          "Агент заказ-нарядов",
+          "Work order agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          40
+        ],
+        "t": [
+          "Агент заказ-нарядов создаёт заказ-наряд в 1С:ТОиР на ближайший межсменный простой и сообщает ремзоне в Telegram.",
+          "The work order agent creates a work order in 1C:TOiR for the next between-shift downtime and notifies the repair bay in Telegram."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 2,
+        "n": [
+          "Провести диагностику",
+          "Run diagnostics"
+        ],
+        "w": [
+          "Мастер ремзоны",
+          "Repair bay foreman"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.03,
+          1200
+        ],
+        "t": [
+          "Мастер ремзоны проводит диагностику, уже зная код ошибки и признаки, — за 10–15 минут, а не за полчаса по описанию водителя.",
+          "The repair bay foreman runs diagnostics already knowing the error code and symptoms — in 10–15 minutes, not half an hour from a driver’s description."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отремонтировать автобус",
+          "Repair the bus"
+        ],
+        "w": [
+          "Мастер ремзоны",
+          "Repair bay foreman"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Ремонт проходит в межсменный простой, пока автобус не нужен на линии.",
+          "The repair happens during between-shift downtime, while the bus is not needed on the line."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Заменить сошедший автобус",
+          "Replace a broken-down bus"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.2,
+          230
+        ],
+        "t": [
+          "Сходов стало 115 в месяц вместо 350: диспетчеру втрое реже приходится искать замену, а заказчик реже штрафует.",
+          "Breakdowns fell to 115 a month from 350, so the dispatcher looks for replacements three times less often and the client fines less."
+        ]
+      }
+    ],
+    "end": [
+      "Телеметрия и наряды — агентам. Снятие с линии — главному механику.",
+      "Telemetry, work orders — to the agents. Pulling buses — to the chief mechanic."
+    ]
+  },
+  "lg17-05": {
+    "ru": "ad54c58231",
+    "unit": "hour",
+    "title": [
+      "Как составлять наряд водителей на завтра / за 40 минут вместо 5 часов",
+      "How to build tomorrow's driver roster / in 40 minutes instead of 5 hours"
+    ],
+    "kc": [
+      "время на наряд",
+      "roster time"
+    ],
+    "stages": [
+      [
+        "Водители",
+        "Drivers"
+      ],
+      [
+        "Наряд",
+        "Roster"
+      ],
+      [
+        "Путевые листы",
+        "Waybills"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Свести отпуска и больничные",
+          "Gather leave and sick days"
+        ],
+        "w": [
+          "Нарядчик",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          240
+        ],
+        "t": [
+          "Каждый вечер нарядчики колонн сводили отпуска, больничные и часы отдыха 2,2 тысячи водителей — в Excel, на бумаге и в голове.",
+          "Every evening the column dispatchers pieced together leave, sick days and rest hours for 2,200 drivers — in Excel, on paper and in their heads."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Расставить по выходам",
+          "Assign drivers to runs"
+        ],
+        "w": [
+          "Нарядчик",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          2.5,
+          720
+        ],
+        "t": [
+          "Водителей расставляли по 850 выходам вручную, по маршрутам и машинам. Наряд занимал 5 часов.",
+          "Drivers were assigned to 850 runs by hand, route by route and bus by bus. The roster took 5 hours."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Закрыть пустые выходы",
+          "Fill empty runs"
+        ],
+        "w": [
+          "Нарядчик",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1.5,
+          400
+        ],
+        "loop": [
+          "отказался — звонить другому",
+          "refused — call the next"
+        ],
+        "t": [
+          "Пустые выходы закрывали звонками водителям и переработками: отказался один — звонили следующему.",
+          "Empty runs were filled by phoning drivers and with overtime: if one refused, the next was called."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить режим труда",
+          "Check work-rest hours"
+        ],
+        "w": [
+          "Специалист по безопасности",
+          "Safety officer"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          24,
+          300
+        ],
+        "t": [
+          "Нарушения режима труда и отдыха находила проверка — уже после смены, когда водитель отработал лишнее.",
+          "Work and rest violations were found by an inspection — after the shift, when the driver had already overworked."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выписать путевые листы",
+          "Issue waybills"
+        ],
+        "w": [
+          "Диспетчер выпуска",
+          "Release dispatcher"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.05,
+          1300
+        ],
+        "t": [
+          "Путевые листы на 850 выходов в сутки диспетчеры выписывали по наряду вручную.",
+          "Release dispatchers wrote out waybills for 850 runs a day by hand from the roster."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать доступность",
+          "Collect availability"
+        ],
+        "w": [
+          "Агент доступности водителей",
+          "Driver availability agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент доступности водителей собирает график смен, отпуска и больничные из 1С:ЗУП, допуски к типу автобуса и отработанные часы по табелю.",
+          "The driver availability agent gathers shift schedules, leave and sick days from 1C:ZUP, bus type permits and hours worked from the timesheet."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Составить наряд",
+          "Build the roster"
+        ],
+        "w": [
+          "Агент составления наряда",
+          "Roster building agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент составления наряда расставляет водителей по выходам, маршрутам и машинам и предлагает замены на пустые выходы.",
+          "The roster building agent assigns drivers to runs, routes and buses and suggests replacements for empty runs."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "par": 1,
+        "n": [
+          "Проверить режим труда",
+          "Check work-rest hours"
+        ],
+        "w": [
+          "Агент контроля режима труда и отдыха",
+          "Work and rest rule control agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Одновременно агент контроля режима труда и отдыха проверяет каждую смену в наряде — до выхода на линию, а не после.",
+          "At the same time the work and rest rule control agent checks every shift in the roster — before the bus goes out, not after."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Договориться о заменах",
+          "Agree replacements"
+        ],
+        "w": [
+          "Нарядчик",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.2,
+          55
+        ],
+        "t": [
+          "Нарядчик договаривается с водителями о заменах, которые предложил агент, — звонков стало намного меньше.",
+          "The dispatcher agrees the replacements the agent suggested with the drivers — with far fewer calls."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Нужна переработка?",
+          "Overtime needed?"
+        ],
+        "n": [
+          "Решить о переработке",
+          "Decide on overtime"
+        ],
+        "w": [
+          "Начальник колонны",
+          "Column head"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Спорные случаи и переработки решает не агент и не нарядчик, а начальник колонны.",
+          "Disputed cases and overtime are decided not by the agent or the dispatcher but by the column head."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить и утвердить",
+          "Check and approve"
+        ],
+        "w": [
+          "Нарядчик",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.35,
+          95
+        ],
+        "t": [
+          "Нарядчик проверяет готовый наряд и утверждает его — вместе с заменами на это уходит 40 минут вместо пяти часов.",
+          "The dispatcher checks the finished roster and approves it — together with the swaps, it takes 40 minutes instead of five hours."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить путевые листы",
+          "Prepare waybills"
+        ],
+        "w": [
+          "Агент составления наряда",
+          "Roster building agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          250
+        ],
+        "t": [
+          "По утверждённому наряду агент готовит электронные путевые листы — диспетчеру выпуска остаётся подписать их при выезде.",
+          "From the approved roster the agent prepares electronic waybills — the release dispatcher only has to sign them at departure."
+        ]
+      }
+    ],
+    "end": [
+      "Черновик наряда — агентам. Замены и утверждение — нарядчику.",
+      "Roster draft — to the agents. Swaps and sign-off — to the dispatcher."
+    ]
+  },
+  "lg17-06": {
+    "ru": "ced9783dc8",
+    "unit": "day",
+    "title": [
+      "Как реагировать на опасную езду / водителей такси за 1 день вместо 7",
+      "How to respond to dangerous taxi driving / in 1 day instead of 7"
+    ],
+    "kc": [
+      "срок реакции",
+      "response time"
+    ],
+    "stages": [
+      [
+        "Данные поездок",
+        "Trip data"
+      ],
+      [
+        "Оценка риска",
+        "Risk scoring"
+      ],
+      [
+        "Меры и контроль",
+        "Action and control"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать жалобы пассажиров",
+          "Review passenger complaints"
+        ],
+        "w": [
+          "Специалист поддержки",
+          "Support specialist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          3000
+        ],
+        "t": [
+          "Жалобы пассажиров на опасную езду разбирала поддержка — тысячи в месяц при 1,2 млн поездок в сутки.",
+          "Support went through passenger complaints about dangerous driving — thousands a month with 1.2 million trips a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Смотреть треки выборочно",
+          "Spot-check GPS tracks"
+        ],
+        "w": [
+          "Сотрудник службы безопасности",
+          "Security officer"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          5,
+          2400
+        ],
+        "t": [
+          "Резкие торможения, превышения и смены по 14 часов были видны в данных, но служба безопасности успевала смотреть лишь малую часть поездок.",
+          "Hard braking, speeding and 14-hour shifts were visible in the data, but the security team could only look at a small share of trips."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать поездку после ДТП",
+          "Review the trip after a crash"
+        ],
+        "w": [
+          "Сотрудник службы безопасности",
+          "Security officer"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          3,
+          1500
+        ],
+        "t": [
+          "Поездку подробно разбирали уже после ДТП: опасного водителя замечали, когда авария случилась. ДТП — 1,2 на миллион километров.",
+          "A trip was examined in detail only after a crash: a dangerous driver was noticed once the accident had happened. Crashes ran at 1.2 per million km."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вызвать на беседу",
+          "Call in for a talk"
+        ],
+        "w": [
+          "Сотрудник службы безопасности",
+          "Security officer"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          7,
+          900
+        ],
+        "t": [
+          "Водителей с жалобами вызывали на беседу — через неделю и дольше после нарушения.",
+          "Drivers with complaints were called in for a talk — a week or more after the violation."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отключить водителя",
+          "Deactivate the driver"
+        ],
+        "w": [
+          "Сотрудник службы безопасности",
+          "Security officer"
+        ],
+        "x": "human",
+        "r": 800,
+        "a": [
+          2,
+          300
+        ],
+        "t": [
+          "Грубых нарушителей отключали от заказов — обычно уже после аварии или серьёзной жалобы.",
+          "Serious offenders were cut off from orders — usually after a crash or a serious complaint."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать данные поездок",
+          "Collect trip data"
+        ],
+        "w": [
+          "Агент оценки риска водителей",
+          "Driver risk scoring agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          200
+        ],
+        "t": [
+          "Агент оценки риска водителей каждый день собирает превышения, резкие манёвры, часы за рулём, жалобы и оценки пассажиров из данных поездок и телематики смартфона.",
+          "Every day the driver risk scoring agent collects speeding, harsh maneuvers, hours at the wheel, complaints and passenger ratings from trip data and smartphone telematics."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Оценить риск водителя",
+          "Score driver risk"
+        ],
+        "w": [
+          "Агент оценки риска водителей",
+          "Driver risk scoring agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "По этим данным агент оценивает риск каждого из 45 тысяч водителей — всех, а не выборку.",
+          "From this data the agent scores the risk of every one of the 45,000 drivers — all of them, not a sample."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Предупредить и дать урок",
+          "Warn and give a lesson"
+        ],
+        "w": [
+          "Агент предупреждений и уроков",
+          "Warning and lesson agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Водителям в зоне риска агент предупреждений и уроков отправляет предупреждение и короткий урок в приложении водителя — на следующий день, а не через неделю.",
+          "The warning and lesson agent sends drivers in the risk zone a warning and a short lesson in the driver app — the next day, not a week later."
+        ]
+      },
+      {
+        "s": 2,
+        "par": 1,
+        "n": [
+          "Напомнить об отдыхе",
+          "Remind to rest"
+        ],
+        "w": [
+          "Агент контроля усталости",
+          "Fatigue control agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Одновременно агент контроля усталости следит за часами за рулём и при переработке напоминает водителю об отдыхе.",
+          "At the same time the fatigue control agent tracks hours at the wheel and reminds the driver to rest when they overwork."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о паузе в заказах",
+          "Decide on pausing orders"
+        ],
+        "w": [
+          "Сотрудник службы безопасности",
+          "Security officer"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          1,
+          300
+        ],
+        "t": [
+          "Повторные и грубые нарушения агент передаёт службе безопасности: паузу в заказах или отключение решает она.",
+          "The agent passes repeated and serious violations to the security team, which decides on pausing orders or deactivation."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать ДТП",
+          "Investigate a crash"
+        ],
+        "w": [
+          "Сотрудник службы безопасности",
+          "Security officer"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          3,
+          1000
+        ],
+        "t": [
+          "ДТП по-прежнему разбирает служба безопасности, но их на треть меньше: 0,8 на миллион километров вместо 1,2.",
+          "The security team still investigates crashes, but there are a third fewer: 0.8 per million km instead of 1.2."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обновить правила допуска",
+          "Update access rules"
+        ],
+        "w": [
+          "Руководитель безопасности",
+          "Head of safety"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          5,
+          20
+        ],
+        "t": [
+          "Руководитель отвечает за правила допуска к заказам и меняет их по тому, какие нарушения агент видит чаще.",
+          "The head of safety owns the rules for access to orders and adjusts them to the violations the agent sees most."
+        ]
+      }
+    ],
+    "end": [
+      "Оценка риска — агентам. Отключение — службе безопасности.",
+      "Risk scoring — to the agents. Deactivation — to the security team."
+    ]
+  },
+  "lg17-07": {
+    "ru": "505d0ba064",
+    "unit": "day",
+    "title": [
+      "Как допускать водителя такси к заказам / за 8 часов вместо 5 дней",
+      "How to admit a taxi driver to orders / in 8 hours instead of 5 days"
+    ],
+    "kc": [
+      "срок допуска",
+      "admission time"
+    ],
+    "stages": [
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Сверка с реестрами",
+        "Register checks"
+      ],
+      [
+        "Допуск и сроки",
+        "Admission, expiry"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Проверить фото документов",
+          "Check document photos"
+        ],
+        "w": [
+          "Сотрудник проверки",
+          "Verification officer"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.5,
+          2500
+        ],
+        "t": [
+          "Около 15 тысяч заявок в месяц. Сотрудники вручную разбирали права, СТС и полис ОСАГО на мятых фото.",
+          "About 15,000 applications a month. Staff went through licenses, vehicle registrations and insurance policies by hand on crumpled photos."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Запросить пересъёмку",
+          "Ask for a reshoot"
+        ],
+        "w": [
+          "Сотрудник проверки",
+          "Verification officer"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          1000
+        ],
+        "loop": [
+          "снова нечётко — переснять",
+          "still blurry — reshoot"
+        ],
+        "t": [
+          "Половину заявок отправляли на пересъёмку — и не всегда один раз.",
+          "Half the applications were sent back for new photos — and not always just once."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с реестром такси",
+          "Check the taxi register"
+        ],
+        "w": [
+          "Сотрудник проверки",
+          "Verification officer"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1.5,
+          3750
+        ],
+        "t": [
+          "Водителя и машину вручную искали в региональном реестре такси — в каждом из 20 регионов свой.",
+          "The driver and the car were looked up by hand in the regional taxi register — each of the 20 regions has its own."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить права и ОСАГО",
+          "Check license and insurance"
+        ],
+        "w": [
+          "Сотрудник проверки",
+          "Verification officer"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.5,
+          2500
+        ],
+        "t": [
+          "Лишения прав и полис ОСАГО для такси проверяли отдельно, по сведениям ГИБДД и РСА.",
+          "Licence suspensions and the taxi insurance policy were checked separately, against traffic police and RSA data."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Допустить к заказам",
+          "Admit to orders"
+        ],
+        "w": [
+          "Сотрудник проверки",
+          "Verification officer"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          1,
+          1250
+        ],
+        "t": [
+          "Решение о допуске принимали в конце. Водитель ждал 5 дней и часто уходил в другой сервис.",
+          "The admission decision came at the end. A driver waited 5 days and often went to another service."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти истёкшие документы",
+          "Catch expired documents"
+        ],
+        "w": [
+          "Сотрудник проверки",
+          "Verification officer"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.5,
+          1000
+        ],
+        "t": [
+          "Истёкшие документы замечали при проверке — когда водитель уже возил пассажиров без действующего полиса.",
+          "Expired documents were spotted during checks — when the driver was already carrying passengers without a valid policy."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Распознать документы",
+          "Read the documents"
+        ],
+        "w": [
+          "Агент распознавания документов",
+          "Document recognition agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.05,
+          60
+        ],
+        "t": [
+          "Агент распознавания документов читает права, СТС и полис с фото в приложении водителя и сразу просит переснять нечёткие.",
+          "The document recognition agent reads the license, registration and policy from photos in the driver app and immediately asks for a reshoot of blurry ones."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с реестрами такси",
+          "Check the taxi registers"
+        ],
+        "w": [
+          "Агент сверки с реестрами такси",
+          "Taxi register check agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.02,
+          40
+        ],
+        "t": [
+          "Агент сверки с реестрами такси проверяет водителя и машину по региональным реестрам и ФГИС «Такси».",
+          "The taxi register check agent checks the driver and the car against regional registers and the federal taxi information system."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Проверить права и ОСАГО",
+          "Check license and insurance"
+        ],
+        "w": [
+          "Агент сверки с реестрами такси",
+          "Taxi register check agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.01,
+          20
+        ],
+        "t": [
+          "Тот же агент смотрит сведения ГИБДД о лишении прав и полис ОСАГО для такси в РСА.",
+          "The same agent checks traffic police data on license suspensions and the taxi insurance policy with RSA."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Заявка сомнительная?",
+          "A doubtful application?"
+        ],
+        "n": [
+          "Решить по сомнительной",
+          "Decide a doubtful case"
+        ],
+        "w": [
+          "Сотрудник проверки",
+          "Verification officer"
+        ],
+        "x": "human",
+        "r": 500,
+        "t": [
+          "Сомнительные заявки агент отдаёт с пометками, что не сошлось, — решает по ним сотрудник проверки.",
+          "The agent passes doubtful applications on with notes on what did not match, and a verification officer decides."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Допустить к заказам",
+          "Admit to orders"
+        ],
+        "w": [
+          "Сотрудник проверки",
+          "Verification officer"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          0.7,
+          1200
+        ],
+        "t": [
+          "Чистые заявки сотрудник проверки допускает к заказам за минуты. Водителя допускают за 8 часов, в тот же день, а не через 5 дней.",
+          "A verification officer admits clean applications to orders in minutes. Drivers are admitted in 8 hours, the same day, instead of 5 days."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Напомнить о сроке",
+          "Remind of expiry"
+        ],
+        "w": [
+          "Агент контроля сроков документов",
+          "Document expiry control agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "За неделю до окончания документа агент контроля сроков документов напоминает водителю, и его обновляют заранее.",
+          "A week before a document expires the document expiry control agent reminds the driver, who renews it in advance."
+        ]
+      }
+    ],
+    "end": [
+      "Документы и реестры — агентам. Допуск — сотруднику проверки.",
+      "Documents and registers — to the agents. Admission — to the verification officer."
+    ]
+  },
+  "lg17-08": {
+    "ru": "117a841ca2",
+    "unit": "hour",
+    "title": [
+      "Как поднять долю машин каршеринга / в зонах спроса с 45% до 80%",
+      "How to raise the share of carsharing cars / in demand zones from 45% to 80%"
+    ],
+    "kc": [
+      "машин в зонах спроса",
+      "cars in demand zones"
+    ],
+    "stages": [
+      [
+        "Прогноз спроса",
+        "Demand forecast"
+      ],
+      [
+        "Перегоны",
+        "Relocation"
+      ],
+      [
+        "Скидки и простой",
+        "Discounts, idle time"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Смотреть карту машин",
+          "Watch the car map"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          5000
+        ],
+        "t": [
+          "Диспетчеры круглосуточно смотрели карту 20 тысяч машин в шести городах и на глаз искали, где «кажется пусто».",
+          "Dispatchers watched a map of 20,000 cars in six cities around the clock and guessed by eye where it “looked empty”."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отправить перегонщика",
+          "Dispatch a relocation driver"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.5,
+          3000
+        ],
+        "t": [
+          "Перегонщиков отправляли вручную — около 60 тысяч перегонов в месяц, по нескольку минут диспетчера на каждый.",
+          "Relocation drivers were dispatched by hand — about 60,000 relocations a month, several minutes of a dispatcher’s time each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перегнать машину",
+          "Relocate the car"
+        ],
+        "w": [
+          "Перегонщик",
+          "Relocation driver"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Перегонщик ехал за машиной и перегонял её — около 40 минут на перегон. Утром в центре машин всё равно не хватало: к пику в зонах спроса стояли лишь 45% машин.",
+          "A relocation driver traveled to the car and moved it — about 40 minutes per relocation. In the morning downtown was still short: only 45% of cars stood in demand zones by the peak."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заправить и помыть",
+          "Refuel and wash"
+        ],
+        "w": [
+          "Сотрудник полевого сервиса",
+          "Field service worker"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Заправку и мойку — около 50 тысяч заправок и 80 тысяч моек в месяц — делали отдельными выездами, не связывая с перегонами.",
+          "Refueling and washing — about 50,000 refuels and 80,000 washes a month — were done on separate trips, not combined with relocations."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти долгий простой",
+          "Spot long idle time"
+        ],
+        "w": [
+          "Аналитик",
+          "Analyst"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          24,
+          320
+        ],
+        "t": [
+          "Простой видели только в недельном отчёте: машина стояла по 10 часов и приносила 4 тысячи рублей в сутки.",
+          "Idle time only showed up in a weekly report: a car sat for 10 hours and earned ₽4,000 a day."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Спрогнозировать спрос",
+          "Forecast demand"
+        ],
+        "w": [
+          "Агент прогноза спроса по районам",
+          "District demand forecast agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Каждый час агент прогноза спроса по районам считает спрос на сутки вперёд с учётом погоды, событий и дня недели.",
+          "Every hour the district demand forecast agent forecasts demand a day ahead, taking weather, events and the day of the week into account."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Составить план перегонов",
+          "Plan relocations"
+        ],
+        "w": [
+          "Агент плана перегонов",
+          "Relocation plan agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.2,
+          700
+        ],
+        "t": [
+          "Агент плана перегонов находит машины, которые стоят дольше нормы, и ставит перегон вместе с заправкой и мойкой в приложение полевого сервиса.",
+          "The relocation plan agent finds cars idle longer than normal and puts the relocation, refueling and washing into the field service app as one job."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Концерт или снегопад?",
+          "A concert or snowfall?"
+        ],
+        "n": [
+          "Разобрать срочный перекос",
+          "Fix an urgent imbalance"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 500,
+        "t": [
+          "Срочные перекосы после крупного концерта или снегопада диспетчер разбирает сам.",
+          "The dispatcher handles urgent imbalances after a big concert or a snowfall personally."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Перегнать, заправить, помыть",
+          "Relocate, refuel, wash"
+        ],
+        "w": [
+          "Сотрудник полевого сервиса",
+          "Field service worker"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Сотрудник полевого сервиса за один выезд перегоняет, заправляет и моет машину — пустых поездок стало меньше.",
+          "A field service worker relocates, refuels and washes a car in one trip — with fewer empty runs."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Дать скидку за поездку",
+          "Offer a trip discount"
+        ],
+        "w": [
+          "Агент скидок за поездку в нужный район",
+          "Discount for trips to needed district agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент скидок за поездку в нужный район предлагает клиентам в приложении скидку за поездку туда, где не хватает машин, — часть перегонов делают сами клиенты.",
+          "The trip discount agent offers customers in the app a discount for a trip to a district short of cars, so customers do part of the relocating."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Следить за простоем",
+          "Track idle time"
+        ],
+        "w": [
+          "Агент плана перегонов",
+          "Relocation plan agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Простой агент плана перегонов видит в BI сразу. К утру в зонах спроса стоят 80% машин вместо 45%, и машина приносит 4,6 тысячи рублей в сутки вместо 4.",
+          "The relocation plan agent sees idle time in BI at once. By morning 80% of cars stand in demand zones instead of 45%, and a car earns ₽4,600 a day instead of ₽4,000."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить бюджет и зоны",
+          "Approve budget and zones"
+        ],
+        "w": [
+          "Руководитель операций",
+          "Head of operations"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          5,
+          40
+        ],
+        "t": [
+          "Руководитель операций утверждает бюджет перегонов и зоны, в которых агент двигает машины.",
+          "The head of operations approves the relocation budget and the zones within which the agent moves cars."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и перегоны — агентам. Бюджет и зоны — руководителю.",
+      "Forecast and relocation — to the agents. Budget and zones — to the ops head."
+    ]
+  },
+  "lg17-09": {
+    "ru": "c43e32b0ec",
+    "unit": "day",
+    "title": [
+      "Как в 3 раза сократить невозмещённый ущерб / от повреждений машин",
+      "How to cut unrecovered vehicle damage losses / 3x"
+    ],
+    "kc": [
+      "невозмещённый ущерб",
+      "unrecovered damage"
+    ],
+    "stages": [
+      [
+        "Фото аренды",
+        "Rental photos"
+      ],
+      [
+        "Поиск виновника",
+        "Responsible rental"
+      ],
+      [
+        "Акт и списание",
+        "Report and charge"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Осмотреть машину на мойке",
+          "Inspect the car at the wash"
+        ],
+        "w": [
+          "Техник мойки",
+          "Wash technician"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          3,
+          6000
+        ],
+        "t": [
+          "Клиенты фотографировали машину перед поездкой, но снимки никто не сравнивал. Повреждения замечали техники на мойке — через несколько аренд.",
+          "Customers photographed the car before a trip, but nobody compared the photos. Damage was spotted by technicians at the wash — several rentals later."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать, кто ездил последним",
+          "Trace recent renters"
+        ],
+        "w": [
+          "Специалист по ущербу",
+          "Damage specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          4300
+        ],
+        "t": [
+          "Около 1,2 тысячи новых повреждений в неделю. Специалист по ущербу листал фото нескольких аренд, но виновника часто было уже не найти.",
+          "About 1,200 new damages a week. A damage specialist scrolled through photos of several rentals, but the culprit often could no longer be found."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить претензию",
+          "Issue a claim"
+        ],
+        "w": [
+          "Специалист по ущербу",
+          "Damage specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          1300
+        ],
+        "t": [
+          "Претензию составляли вручную, и честные клиенты получали её за чужие царапины. Ремонт без виновника оплачивала компания.",
+          "Claims were drafted by hand, and honest customers got them for other people’s scratches. Repairs without a culprit were paid for by the company."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать спор клиента",
+          "Handle a customer dispute"
+        ],
+        "w": [
+          "Специалист по ущербу",
+          "Damage specialist"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          5,
+          2600
+        ],
+        "loop": [
+          "не согласен — снова",
+          "disputes — again"
+        ],
+        "t": [
+          "Несогласные клиенты спорили, и претензию пересматривали по кругу.",
+          "Customers who disagreed disputed the claim, and it was reviewed again and again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вести иск",
+          "Handle a lawsuit"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "a": [
+          30,
+          300
+        ],
+        "t": [
+          "По крупному ущербу юрист шёл в суд — без доказательств, в какой аренде появилось повреждение.",
+          "For major damage a lawyer went to court — without proof of which rental the damage occurred in."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сравнить фото до и после",
+          "Compare before/after photos"
+        ],
+        "w": [
+          "Агент сравнения фото",
+          "Photo comparison agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент сравнения фото сравнивает снимки до и после каждой аренды с прошлыми и с данными датчиков удара и находит новые повреждения.",
+          "The photo comparison agent compares before and after photos of each rental with earlier ones and impact sensor data and finds new damage."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти виновную аренду",
+          "Find the responsible rental"
+        ],
+        "w": [
+          "Агент поиска виновной аренды",
+          "Responsible rental search agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент поиска виновной аренды определяет аренду, в которой появилось повреждение, по фото и телематике.",
+          "The responsible rental search agent pinpoints the rental in which the damage appeared, using photos and telematics."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить акт",
+          "Prepare a damage report"
+        ],
+        "w": [
+          "Агент актов о повреждении",
+          "Damage report agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент актов о повреждении готовит акт с фото и расчётом по прайсу ремонта СТО-партнёров.",
+          "The damage report agent prepares a report with photos and a cost estimate based on partner garages’ repair prices."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить акт",
+          "Check the report"
+        ],
+        "w": [
+          "Специалист по ущербу",
+          "Damage specialist"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.5,
+          870
+        ],
+        "t": [
+          "Каждый акт специалист по ущербу проверяет перед отправкой, и только после этого клиент получает уведомление в приложении.",
+          "The damage specialist checks every report before it goes out, and only then does the customer get a notification in the app."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать спорный случай",
+          "Handle a disputed case"
+        ],
+        "w": [
+          "Специалист по ущербу",
+          "Damage specialist"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          3,
+          800
+        ],
+        "t": [
+          "Спорят теперь реже: у претензии есть фото до и после. Спорные случаи специалист по ущербу разбирает с клиентом сам.",
+          "Disputes are rarer now that a claim comes with before and after photos. The damage specialist handles disputed cases with the customer personally."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Вести иск",
+          "Handle a lawsuit"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "b": [
+          30,
+          300
+        ],
+        "t": [
+          "По крупному ущербу юрист ведёт иск — уже с доказательствами. Невозмещённый ущерб — 60 млн ₽ в год вместо 200.",
+          "For major damage a lawyer handles the lawsuit — now with evidence. Unrecovered damage is ₽60M a year instead of ₽200M."
+        ]
+      }
+    ],
+    "end": [
+      "Фото и акты — агентам. Споры — специалисту по ущербу.",
+      "Photos and reports — to the agents. Disputes — to the damage specialist."
+    ]
+  },
+  "lg17-10": {
+    "ru": "5246188476",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить штрафы, / которые таксопарк платит за водителей",
+      "How to cut fines the taxi fleet pays / for drivers 4x"
+    ],
+    "kc": [
+      "невозмещённые штрафы",
+      "unrecovered fines"
+    ],
+    "stages": [
+      [
+        "Постановления",
+        "Rulings"
+      ],
+      [
+        "Поиск водителя",
+        "Driver lookup"
+      ],
+      [
+        "Оплата и удержание",
+        "Payment, deduction"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить штрафы из ГИС ГМП",
+          "Pull fines from GIS GMP"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          200
+        ],
+        "t": [
+          "Около 12 тысяч штрафов в месяц. Бухгалтер выгружал постановления из ГИС ГМП пачками, раз в несколько дней.",
+          "About 12,000 fines a month. An accountant pulled the rulings from GIS GMP in batches every few days."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти арендатора машины",
+          "Find who rented the car"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          10,
+          2000
+        ],
+        "t": [
+          "Кто арендовал машину в момент нарушения, искали вручную по договорам — а тем временем проходили 20 дней скидки.",
+          "Who had rented the car at the time of the violation was looked up by hand in the contracts — and meanwhile the 20-day discount window ran out."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оплатить штраф",
+          "Pay the fine"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          600
+        ],
+        "t": [
+          "Часть штрафов платили уже по полной цене, без скидки 50%.",
+          "Some fines were paid at full price, without the 50% discount."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Внести удержание",
+          "Enter the deduction"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          1000
+        ],
+        "t": [
+          "Удержание вносили в 1С вручную, а водитель к этому времени часто уже ушёл из парка. Каждый третий рубль штрафов оставался на парке.",
+          "The deduction was entered in 1C by hand, and by then the driver had often left the fleet. One rouble in three of fines stayed with the fleet."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать спор водителя",
+          "Handle a driver dispute"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          3,
+          400
+        ],
+        "t": [
+          "Водители оспаривали удержания, и бухгалтер разбирал каждый спор по договору и треку.",
+          "Drivers disputed deductions, and the accountant went through each dispute using the contract and the track."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оспорить крупный штраф",
+          "Contest a large fine"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          10,
+          120
+        ],
+        "t": [
+          "Крупные штрафы юрист оспаривал редко и поздно, а жалобы о передаче ответственности почти не подавали.",
+          "The lawyer contested large fines rarely and late, and complaints to transfer liability were hardly ever filed."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать постановления",
+          "Collect new rulings"
+        ],
+        "w": [
+          "Агент сбора постановлений",
+          "Ruling collection agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждый день агент сбора постановлений забирает новые штрафы из ГИС ГМП и Госуслуг для юрлиц.",
+          "Every day the ruling collection agent pulls new fines from GIS GMP and the Gosuslugi portal for companies."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти водителя по аренде",
+          "Find the driver by rental"
+        ],
+        "w": [
+          "Агент поиска водителя по аренде",
+          "Driver lookup by rental agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          20
+        ],
+        "t": [
+          "Агент поиска водителя по аренде сверяет время нарушения с договорами аренды и треком машины и находит водителя в день постановления.",
+          "The driver lookup by rental agent matches the time of the violation with rental contracts and the car’s track and finds the driver on the day of the ruling."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Оплатить и удержать",
+          "Pay and deduct"
+        ],
+        "w": [
+          "Агент удержаний и жалоб",
+          "Deduction and complaint agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент удержаний и жалоб готовит оплату штрафа со скидкой 50% и удержание из выплаты водителю в 1С, водителю уходит уведомление в Telegram.",
+          "The deduction and complaint agent prepares payment of the fine at the 50% discount and a deduction from the driver’s payout in 1C, and the driver gets a Telegram notice."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить оплату",
+          "Approve the payment"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          300
+        ],
+        "t": [
+          "Бухгалтер утверждает оплату и удержания пачкой, а не ищет водителя по каждому штрафу.",
+          "The accountant approves payments and deductions in a batch instead of looking up the driver for each fine."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подготовить жалобу",
+          "Draft a complaint"
+        ],
+        "w": [
+          "Агент удержаний и жалоб",
+          "Deduction and complaint agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Если водитель уже ушёл из парка, агент готовит жалобу о передаче ответственности с договором аренды.",
+          "If the driver has already left the fleet, the agent drafts a complaint to transfer liability, with the rental contract attached."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать спорное удержание",
+          "Handle a disputed deduction"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          2,
+          250
+        ],
+        "t": [
+          "Спорные удержания бухгалтер разбирает сам, но их меньше: к каждому агент прикладывает трек и договор.",
+          "The accountant handles disputed deductions personally, but there are fewer: the agent attaches the track and the contract to each one."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Оспорить крупный штраф",
+          "Contest a large fine"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          7,
+          120
+        ],
+        "t": [
+          "Юрист подаёт жалобы по крупным штрафам и решает, оспаривать ли постановление. Парк платит без возмещения 10 млн ₽ в год вместо 40.",
+          "The lawyer files complaints on large fines and decides whether to contest a ruling. The fleet pays ₽10M a year without recovery instead of ₽40M."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск и удержания — агентам. Утверждение и споры — бухгалтеру.",
+      "Lookup and deductions — to the agents. Approvals and disputes — to accountant."
+    ]
+  }
+}

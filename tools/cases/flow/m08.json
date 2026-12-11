@@ -1,0 +1,2724 @@
+{
+  "m08-01": {
+    "ru": "79d62932ff",
+    "unit": "hour",
+    "title": [
+      "Как записывать клиента в салон / за 5 минут вместо 4 часов",
+      "How to book a salon client / in 5 minutes instead of 4 hours"
+    ],
+    "kc": [
+      "время до записи",
+      "time to booking"
+    ],
+    "stages": [
+      [
+        "Услуга",
+        "Service"
+      ],
+      [
+        "Мастер и время",
+        "Stylist and time"
+      ],
+      [
+        "Вокруг визита",
+        "Around the visit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ответить на сообщение",
+          "Answer the message"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          2,
+          50
+        ],
+        "t": [
+          "Клиенты писали в WhatsApp, Telegram и ВКонтакте — около 1500 записей в месяц. Вечерние сообщения ждали ответа до утра.",
+          "Clients wrote in WhatsApp, Telegram and VK — about 1,500 bookings a month. Evening messages waited until morning for a reply."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Объяснить разницу услуг",
+          "Explain the services"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.5,
+          100
+        ],
+        "t": [
+          "Разницу между услугами администратор объяснял в переписке, по нескольку сообщений на каждого клиента.",
+          "The administrator explained the difference between services in the chat, several messages per client."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Листать расписание",
+          "Browse schedules"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.3,
+          50
+        ],
+        "t": [
+          "Потом листал расписание двенадцати мастеров в YCLIENTS и искал, кто свободен и умеет нужное.",
+          "Then the twelve stylists’ schedules in YCLIENTS were browsed to find someone free with the right skills."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Согласовать время",
+          "Agree on a time"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1.1,
+          50
+        ],
+        "loop": [
+          "не подошло — другое время",
+          "doesn’t suit — another time"
+        ],
+        "t": [
+          "Время предлагали и ждали ответа. Не подошло — искали другое, и так по кругу: запись растягивалась в среднем на 4 часа.",
+          "A time was offered and the reply awaited. If it didn’t suit, another was found, round and round: a booking dragged on for 4 hours on average."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подтвердить запись",
+          "Confirm the booking"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          25
+        ],
+        "t": [
+          "Запись в YCLIENTS и подтверждение клиенту администратор тоже делал вручную.",
+          "The administrator also created the booking in YCLIENTS and confirmed it to the client by hand."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ответить сразу",
+          "Reply at once"
+        ],
+        "w": [
+          "Агент подбора услуги",
+          "Service selection agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент подбора услуги отвечает в WhatsApp, Telegram и ВКонтакте сразу — и вечером тоже, сообщения больше не ждут утра.",
+          "The service selection agent replies in WhatsApp, Telegram and VK at once — in the evening too, so messages no longer wait for morning."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Подобрать услугу",
+          "Pick the service"
+        ],
+        "w": [
+          "Агент подбора услуги",
+          "Service selection agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.03,
+          2
+        ],
+        "t": [
+          "Он уточняет пожелания и подбирает услугу по каталогу салона — объясняет разницу так, как раньше объяснял администратор.",
+          "It clarifies the client’s wishes and picks a service from the salon’s catalog, explaining the difference the way the administrator used to."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать мастера",
+          "Match a stylist"
+        ],
+        "w": [
+          "Агент записи",
+          "Booking agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент записи подбирает мастера по навыкам и предлагает свободное время из YCLIENTS.",
+          "The booking agent matches a stylist by skills and offers free times from YCLIENTS."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Создать запись",
+          "Create the booking"
+        ],
+        "w": [
+          "Агент записи",
+          "Booking agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.03,
+          1
+        ],
+        "t": [
+          "Когда время подошло, агент сам создаёт запись в YCLIENTS. Запись готова за 5 минут, а не за 4 часа.",
+          "Once a time suits, the agent creates the booking in YCLIENTS itself. A booking is done in 5 minutes, not 4 hours."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать сложный случай",
+          "Handle a tricky case"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Сложные случаи агент передаёт администратору — примерно каждый десятый, и на них теперь есть время.",
+          "The agent passes tricky cases to the administrator — roughly one in ten, and now there is time for them."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Напомнить перед визитом",
+          "Remind before the visit"
+        ],
+        "w": [
+          "Агент записи",
+          "Booking agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Перед визитом агент записи напоминает клиенту, когда и к кому он записан.",
+          "Before the visit the booking agent reminds the client of the time and the stylist."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить новую запись",
+          "Offer the next booking"
+        ],
+        "w": [
+          "Агент повторных визитов",
+          "Repeat visit agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.02,
+          0.5
+        ],
+        "t": [
+          "После визита агент повторных визитов предлагает следующую запись. Образ и пожелания мастер обсуждает с клиентом сам.",
+          "After the visit the repeat visit agent offers the next booking. The stylist discusses the look and wishes with the client personally."
+        ]
+      }
+    ],
+    "end": [
+      "Подбор и запись — агентам. Сложные случаи — администратору.",
+      "Matching and booking — to the agents. Tricky cases — to the administrator."
+    ]
+  },
+  "m08-02": {
+    "ru": "294eb32c7a",
+    "unit": "day",
+    "title": [
+      "Как возвращать клиентов на повторный массаж / на 60% чаще",
+      "How to get clients back for repeat massage / 60% more often"
+    ],
+    "kc": [
+      "вернулись за 30 дней",
+      "back within 30 days"
+    ],
+    "stages": [
+      [
+        "Первый сеанс",
+        "First session"
+      ],
+      [
+        "Курс",
+        "Course"
+      ],
+      [
+        "Повторная запись",
+        "Repeat booking"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Провести первый сеанс",
+          "Hold the first session"
+        ],
+        "w": [
+          "Массажист",
+          "Massage therapist"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Массажист проводил сеанс — около 600 в месяц, треть из них с новыми клиентами.",
+          "The therapist held the session — about 600 a month, a third of them with new clients."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посоветовать курс устно",
+          "Advise a course verbally"
+        ],
+        "w": [
+          "Массажист",
+          "Massage therapist"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          0.01,
+          10
+        ],
+        "t": [
+          "Курс массажист советовал на словах в конце сеанса. Клиент уходил, и о нём забывали.",
+          "The therapist recommended a course verbally at the end of the session. Then the client left and was forgotten."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перезвонить выборочно",
+          "Call back selectively"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          10,
+          12
+        ],
+        "loop": [
+          "не взяли трубку — позже",
+          "no answer — call later"
+        ],
+        "t": [
+          "Администратор перезванивал выборочно, когда было время, — примерно каждому третьему новому клиенту, часто без ответа.",
+          "The administrator called back selectively when there was time — roughly one new client in three, often with no answer."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать на повтор",
+          "Book a repeat visit"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Кто соглашался, того записывали в YCLIENTS к любому свободному мастеру. Повторно за месяц приходили 34% новых клиентов.",
+          "Those who agreed were booked in YCLIENTS with any free therapist. 34% of new clients came back within a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Провести первый сеанс",
+          "Hold the first session"
+        ],
+        "w": [
+          "Массажист",
+          "Massage therapist"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Сеанс массажист проводит как раньше — новые клиенты приходят по-прежнему.",
+          "The therapist holds the session as before — new clients keep coming as they did."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Спросить о самочувствии",
+          "Ask how they feel"
+        ],
+        "w": [
+          "Агент заботы после сеанса",
+          "Post-session care agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          1,
+          0
+        ],
+        "t": [
+          "На следующий день агент заботы после сеанса спрашивает клиента в WhatsApp или Telegram о самочувствии и передаёт ответ массажисту.",
+          "The next day the post-session care agent asks the client in WhatsApp or Telegram how they feel and passes the answer to the therapist."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Решить, какой курс",
+          "Decide on the course"
+        ],
+        "w": [
+          "Массажист",
+          "Massage therapist"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          7
+        ],
+        "t": [
+          "Массажист по ответу решает, какой курс рекомендовать и нет ли противопоказаний.",
+          "Based on the answer, the therapist decides which course to recommend and whether there are contraindications."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прислать рекомендацию",
+          "Send the recommendation"
+        ],
+        "w": [
+          "Агент рекомендаций курса",
+          "Course recommendation agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент рекомендаций курса присылает клиенту рекомендацию мастера и предлагает удобное время и абонемент с оплатой по СБП.",
+          "The course recommendation agent sends the client the therapist’s recommendation and offers a convenient time and a course pass paid via SBP."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Клиент недоволен?",
+          "Client unhappy?"
+        ],
+        "n": [
+          "Разобрать жалобу",
+          "Handle the complaint"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "t": [
+          "Жалобы и недовольных клиентов агент не разбирает: их получает администратор.",
+          "The agent does not deal with complaints or unhappy clients: they go to the administrator."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Напомнить молчащим",
+          "Remind the silent ones"
+        ],
+        "w": [
+          "Агент возврата клиентов",
+          "Client return agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          14,
+          1
+        ],
+        "t": [
+          "Тем, кто молчит, агент возврата клиентов напоминает через 2 и 4 недели и предлагает свободные окна их массажиста.",
+          "Those who stay silent get reminders from the client return agent after 2 and 4 weeks, with free slots of their own therapist."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Записать к массажисту",
+          "Book their therapist"
+        ],
+        "w": [
+          "Агент возврата клиентов",
+          "Client return agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Он же записывает клиента в YCLIENTS к его массажисту. Повторно за 30 дней приходят 55% новых клиентов.",
+          "It also books the client in YCLIENTS with their own therapist. 55% of new clients come back within 30 days."
+        ]
+      }
+    ],
+    "end": [
+      "Забота и напоминания — агентам. Выбор курса — массажисту.",
+      "Care and reminders — to the agents. The course — to the therapist."
+    ]
+  },
+  "m08-03": {
+    "ru": "f18dcd618a",
+    "unit": "hour",
+    "title": [
+      "Как в 2 раза поднять / выручку студии маникюра с допуслуг",
+      "How to raise a nail studio’s add-on revenue / 2x"
+    ],
+    "kc": [
+      "выручка допуслуг",
+      "add-on revenue"
+    ],
+    "stages": [
+      [
+        "Запись",
+        "Booking"
+      ],
+      [
+        "Процедура",
+        "Procedure"
+      ],
+      [
+        "Оплата",
+        "Checkout"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать клиента",
+          "Book the client"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Клиентов записывали в YCLIENTS — около 1200 визитов в месяц, по четыре минуты администратора на каждый.",
+          "Clients were booked into YCLIENTS — about 1,200 visits a month, four minutes of an administrator’s time each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Подтвердить запись",
+          "Confirm the booking"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          3,
+          40
+        ],
+        "t": [
+          "Накануне администратор подтверждал запись в WhatsApp — и ничего сверх неё не предлагал.",
+          "The day before, the administrator confirmed the booking in WhatsApp — and offered nothing beyond it."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вспомнить прошлый визит",
+          "Recall the last visit"
+        ],
+        "w": [
+          "Мастер",
+          "Technician"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.05,
+          40
+        ],
+        "t": [
+          "Мастер не помнил, что клиент делал в прошлый раз, и выяснял это у него же — по паре минут на визит.",
+          "The technician didn’t remember what the client had last time and asked the client — a couple of minutes per visit."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сделать процедуру",
+          "Do the procedure"
+        ],
+        "w": [
+          "Мастер",
+          "Technician"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Процедуру мастер делал по записи и редко предлагал что-то сверх неё: стеснялся.",
+          "The technician did what was booked and rarely offered anything extra: it felt awkward."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять оплату",
+          "Take payment"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Оплату администратор пробивал на онлайн-кассе. Педикюр и уход продавались случайно — около 150 тысяч в месяц.",
+          "The administrator rang up payment on the online till. Pedicures and care sold by chance — about ₽150k a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Записать клиента",
+          "Book the client"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Запись не изменилась: клиента по-прежнему записывают в YCLIENTS.",
+          "Booking stays the same: clients are still booked into YCLIENTS."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Предложить допуслугу",
+          "Offer an add-on"
+        ],
+        "w": [
+          "Агент допродаж при записи",
+          "Booking upsell agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "При подтверждении записи агент допродаж предлагает в WhatsApp или Telegram допуслугу: дизайн к празднику, парафинотерапию, педикюр в соседнее окно.",
+          "When confirming the booking, the upsell agent offers an add-on in WhatsApp or Telegram: holiday nail art, paraffin therapy, a pedicure in the next slot."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Выбрать акции",
+          "Pick promotions"
+        ],
+        "w": [
+          "Управляющая",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          6
+        ],
+        "t": [
+          "Акции для предложений выбирает управляющая и следит, чтобы предложений не было слишком много.",
+          "The manager picks the promotions to offer and makes sure there are not too many offers."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подсказать мастеру утром",
+          "Tip the technician"
+        ],
+        "w": [
+          "Агент подсказок мастеру",
+          "Technician tips agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          5
+        ],
+        "t": [
+          "Утром агент подсказок мастеру показывает по истории каждого клиента, что он делал в прошлый раз и что ему может подойти.",
+          "In the morning the technician tips agent shows, from each client’s history, what they had last time and what might suit them."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Сделать процедуру",
+          "Do the procedure"
+        ],
+        "w": [
+          "Мастер",
+          "Technician"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Мастер общается с клиентом и сам решает, что уместно предложить.",
+          "The technician talks to the client and decides what is appropriate to offer."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Принять оплату",
+          "Take payment"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Оплату по-прежнему принимает администратор на онлайн-кассе.",
+          "The administrator still takes payment on the online till."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подсказать домашний уход",
+          "Suggest home care"
+        ],
+        "w": [
+          "Агент подсказок к оплате",
+          "Checkout tips agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          5
+        ],
+        "par": 1,
+        "t": [
+          "В это время агент подсказок к оплате показывает администратору, какой домашний уход предложить клиенту. Допуслуги и уход — 360 тысяч в месяц.",
+          "Meanwhile the checkout tips agent shows the administrator which home care to offer the client. Add-ons and care bring in ₽360k a month."
+        ]
+      }
+    ],
+    "end": [
+      "Допродажи и подсказки — агентам. Выбор предложения — мастеру.",
+      "Upsells and tips — to the agents. What to offer — to the technician."
+    ]
+  },
+  "m08-04": {
+    "ru": "1b6abcc920",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить расхождения кассы / с записями в барбершопах",
+      "How to cut barbershop cash-versus-booking / discrepancies 4x"
+    ],
+    "kc": [
+      "расхождения",
+      "discrepancies"
+    ],
+    "stages": [
+      [
+        "Закрытие смены",
+        "Shift close"
+      ],
+      [
+        "Сверка",
+        "Reconciliation"
+      ],
+      [
+        "Разбор",
+        "Follow-up"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Закрыть смену",
+          "Close the shift"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Вечером администратор закрывал смену в каждом из двух барбершопов: около 1600 визитов и 200 продаж косметики в месяц.",
+          "In the evening the administrator closed the shift in each of the two barbershops: about 1,600 visits and 200 cosmetics sales a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выгрузить три отчёта",
+          "Export three reports"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          5,
+          6
+        ],
+        "t": [
+          "Раз в неделю владелец выгружал отчёты YCLIENTS, онлайн-кассы и интернет-банка.",
+          "Once a week the owner exported reports from YCLIENTS, the online till and online banking."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести в Excel",
+          "Combine in Excel"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          1,
+          20
+        ],
+        "t": [
+          "Сводил их в Excel построчно — по пять часов каждую неделю.",
+          "He matched them line by line in Excel — five hours every week."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Расспросить смену",
+          "Question the shift"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          3,
+          8
+        ],
+        "t": [
+          "Расхождения находились, когда смену уже никто не помнил: визит без оплаты, скидка «для своих», косметика без чека.",
+          "Discrepancies turned up when nobody remembered the shift anymore: a visit with no payment, a “friends” discount, cosmetics with no receipt."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать с командой",
+          "Go through with the team"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          2,
+          6
+        ],
+        "t": [
+          "Что мог, владелец разбирал с администраторами и барберами, но за месяц набегало около 50 тысяч, которые никто не мог объяснить.",
+          "What he could, the owner went through with administrators and barbers, but about ₽50k a month remained that nobody could explain."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Закрыть смену",
+          "Close the shift"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Смену администратор закрывает как раньше.",
+          "The administrator closes the shift as before."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить каждый визит",
+          "Check every visit"
+        ],
+        "w": [
+          "Агент сверки смены",
+          "Shift reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "После закрытия смены агент сверки сверяет каждый визит в YCLIENTS с чеком онлайн-кассы, оплатой картой и переводами по СБП.",
+          "After the shift closes, the shift reconciliation agent checks every visit in YCLIENTS against the till receipt, card payment and SBP transfers."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Спросить в Telegram",
+          "Ask in Telegram"
+        ],
+        "w": [
+          "Агент вопросов администратору",
+          "Administrator inquiry agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.2,
+          5
+        ],
+        "t": [
+          "Визиты без оплаты, удалённые задним числом записи, скидки сверх правил и продажи без чека агент вопросов сразу отправляет администратору.",
+          "Visits with no payment, bookings deleted after the fact, discounts beyond the rules and sales with no receipt go straight to the administrator."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Прислать сводку утром",
+          "Send a morning summary"
+        ],
+        "w": [
+          "Агент сводки владельцу",
+          "Owner summary agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.3,
+          1
+        ],
+        "t": [
+          "Утром владелец получает от агента сводки одну сводку по обоим барбершопам.",
+          "In the morning the owner gets one summary for both barbershops from the summary agent."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать необъяснённое",
+          "Review the unexplained"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          4
+        ],
+        "t": [
+          "Необъяснённые расхождения владелец разбирает с администраторами и барберами и решает о взысканиях. Их остаётся 12 тысяч в месяц вместо 50.",
+          "The owner goes through unexplained discrepancies with administrators and barbers and decides on penalties. ₽12k a month remains instead of ₽50k."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Правило устарело?",
+          "A rule out of date?"
+        ],
+        "n": [
+          "Поменять правила скидок",
+          "Change discount rules"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Если расхождение — из-за устаревшего правила, владелец сам меняет правила скидок и оплат, по которым сверяет агент.",
+          "If a discrepancy comes from an outdated rule, the owner changes the discount and payment rules the agent checks against."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и вопросы — агентам. Взыскания и правила — владельцу.",
+      "Checks and questions — to the agents. Penalties and rules — to the owner."
+    ]
+  },
+  "m08-05": {
+    "ru": "57cd0e3337",
+    "unit": "day",
+    "title": [
+      "Как продавать на 60% больше / подарочных сертификатов в SPA",
+      "How to sell 60% more / spa gift certificates"
+    ],
+    "kc": [
+      "продажи сертификатов",
+      "certificate sales"
+    ],
+    "stages": [
+      [
+        "Выбор подарка",
+        "Gift choice"
+      ],
+      [
+        "Оплата и выдача",
+        "Pay and issue"
+      ],
+      [
+        "Визит получателя",
+        "Recipient visit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ответить «что подарить»",
+          "Answer “what to give”"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Перед 8 Марта и Новым годом администраторы тонули в вопросах «что подарить» и отвечали между гостями — через несколько часов.",
+          "Before March 8 and New Year the administrators drowned in “what should I give” questions and answered between guests, hours later."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Подобрать программу",
+          "Pick a program"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.3,
+          10
+        ],
+        "t": [
+          "Программу и номинал подбирали в переписке, и часть покупателей не дожидалась ответа.",
+          "The program and amount were chosen in a chat, and some buyers never waited for the reply."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Принять оплату на месте",
+          "Take payment in person"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          2,
+          5
+        ],
+        "t": [
+          "Платить покупатель приезжал на ресепшен — обычно через день-два после переписки.",
+          "The buyer came to the front desk to pay, usually a day or two after the chat."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заполнить сертификат",
+          "Fill in the certificate"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Сертификат заполняли вручную и выдавали там же — около 60 в месяц, а перед праздниками втрое больше.",
+          "The certificate was filled in by hand and handed over on the spot — about 60 a month, three times more before holidays."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать получателя",
+          "Book the recipient"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Получатель звонил сам, когда вспоминал, а многие забывали о сертификате до конца срока. Продажи — 300 тысяч в месяц.",
+          "The recipient called when they remembered, and many forgot the certificate until it expired. Sales were ₽300k a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Придумать программы",
+          "Design the programs"
+        ],
+        "w": [
+          "Управляющая",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          6
+        ],
+        "t": [
+          "Программы и праздничные предложения придумывает управляющая — агент продаёт то, что она утвердила.",
+          "The manager designs the programs and holiday offers — the agent sells what she has approved."
+        ]
+      },
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Подобрать подарок",
+          "Pick a gift"
+        ],
+        "w": [
+          "Агент продажи сертификатов",
+          "Certificate sales agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Агент продажи сертификатов круглосуточно отвечает в WhatsApp, Telegram и на сайте и подбирает программу по поводу и бюджету.",
+          "The certificate sales agent answers around the clock in WhatsApp, Telegram and on the website and picks a program by occasion and budget."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Взять оплату по ссылке",
+          "Take payment by link"
+        ],
+        "w": [
+          "Агент оформления и оплаты",
+          "Issuing and payment agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент оформления и оплаты принимает оплату по ссылке ЮKassa — ехать на ресепшен не нужно.",
+          "The issuing and payment agent takes payment by a YooKassa link — no trip to the front desk."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Прислать сертификат",
+          "Send the certificate"
+        ],
+        "w": [
+          "Агент оформления и оплаты",
+          "Issuing and payment agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "Сразу после оплаты агент присылает покупателю электронный сертификат.",
+          "Right after payment the agent sends the buyer an electronic certificate."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Просят вернуть деньги?",
+          "Asking for a refund?"
+        ],
+        "n": [
+          "Решить спорный возврат",
+          "Decide a disputed refund"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "t": [
+          "Спорные возвраты агент не решает: их получает администратор.",
+          "The agent does not decide disputed refunds: they go to the administrator."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Напомнить и записать",
+          "Remind and book"
+        ],
+        "w": [
+          "Агент записи по сертификату",
+          "Certificate booking agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "За месяц до конца срока агент записи по сертификату напоминает получателю и записывает в YCLIENTS. Продажи — 480 тысяч в месяц.",
+          "A month before expiry the certificate booking agent reminds the recipient and books a time in YCLIENTS. Sales are ₽480k a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Встретить гостя",
+          "Greet the guest"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Гостя по сертификату встречает администратор — как и всех гостей SPA.",
+          "The administrator greets the certificate guest, like every spa guest."
+        ]
+      }
+    ],
+    "end": [
+      "Продажа и оформление — агентам. Программы и акции — управляющей.",
+      "Sales and issuing — to the agents. Programs and offers — to the manager."
+    ]
+  },
+  "m08-06": {
+    "ru": "2dd261d08e",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить / перерасход материалов в салоне",
+      "How to cut salon materials overspend / 4x"
+    ],
+    "kc": [
+      "перерасход",
+      "overspend"
+    ],
+    "stages": [
+      [
+        "Списание",
+        "Write-off"
+      ],
+      [
+        "Остатки",
+        "Stock"
+      ],
+      [
+        "Заказ",
+        "Ordering"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Списать по ведомости",
+          "Write off by ledger"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          15,
+          8
+        ],
+        "t": [
+          "Материалы списывали раз в месяц по общей ведомости — около 1100 услуг разом, без разбивки по мастерам.",
+          "Materials were written off once a month on a general ledger — about 1,100 services in one go, with no breakdown by stylist."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пересчитать остатки",
+          "Count the stock"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          9
+        ],
+        "t": [
+          "Остатки пересчитывали тогда же — 180 позиций. Перерасход краски и оксида по мастерам не был виден.",
+          "Stock was counted at the same time — 180 items. Overuse of dye and developer by stylist could not be seen."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заказать срочно",
+          "Order in a rush"
+        ],
+        "w": [
+          "Управляющая",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          10
+        ],
+        "t": [
+          "Заказывали, когда что-то заканчивалось: срочно и дороже, у того поставщика, кто быстрее ответит в WhatsApp или Telegram.",
+          "Orders went out when something ran out: urgently and at a higher price, from whichever supplier answered first in WhatsApp or Telegram."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выбросить просрочку",
+          "Throw out expired stock"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "А часть банок лежала до истечения срока, и их выбрасывали. Материалы съедали 14% выручки, из них 130 тысяч в месяц — перерасход.",
+          "Meanwhile some jars sat until they expired and were thrown out. Materials ate up 14% of revenue, ₽130k a month of it overspend."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Списать по техкартам",
+          "Recipe card write-off"
+        ],
+        "w": [
+          "Агент списания по техкартам",
+          "Recipe card write-off agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент списания по техкартам каждый день списывает материалы по техкарте каждой услуги из YCLIENTS — по мастерам и услугам.",
+          "Every day the write-off agent writes off materials by each service’s recipe card from YCLIENTS — by stylist and by service."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с остатками",
+          "Check against stock"
+        ],
+        "w": [
+          "Агент контроля остатков",
+          "Stock control agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Раз в неделю агент контроля остатков сверяет списание с остатками в 1С.",
+          "Once a week the stock control agent checks write-offs against stock in 1C."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Показать перерасход",
+          "Show overuse"
+        ],
+        "w": [
+          "Агент контроля остатков",
+          "Stock control agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Он же показывает перерасход краски и оксида по мастерам и услугам.",
+          "It also shows dye and developer overuse by stylist and by service."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать перерасход",
+          "Go through overuse"
+        ],
+        "w": [
+          "Управляющая",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          4
+        ],
+        "t": [
+          "Перерасход управляющая разбирает с мастерами — теперь с цифрами по каждому.",
+          "The manager goes through overuse with the stylists — now with figures for each of them."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить заказ",
+          "Prepare the order"
+        ],
+        "w": [
+          "Агент заказа материалов",
+          "Materials ordering agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.2,
+          0.5
+        ],
+        "t": [
+          "Агент заказа материалов прогнозирует расход на две недели и готовит заказ поставщику по лучшей цене.",
+          "The materials ordering agent forecasts usage two weeks ahead and prepares a supplier order at the best price."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить заказ",
+          "Approve the order"
+        ],
+        "w": [
+          "Управляющая",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Заказ утверждает управляющая, она же выбирает поставщиков. Перерасход — 30 тысяч в месяц вместо 130, материалы — 11% выручки.",
+          "The manager approves the order and chooses the suppliers. Overspend is ₽30k a month instead of ₽130k, and materials are 11% of revenue."
+        ]
+      }
+    ],
+    "end": [
+      "Учёт и прогноз — агентам. Заказ и поставщики — управляющей.",
+      "Tracking and forecasts — to the agents. Orders and suppliers — to the manager."
+    ]
+  },
+  "m08-07": {
+    "ru": "91fb91f8f4",
+    "unit": "hour",
+    "title": [
+      "Как считать зарплату барберов / в 6 раз быстрее",
+      "How to calculate barbers’ pay / 6 times faster"
+    ],
+    "kc": [
+      "время расчёта",
+      "calculation time"
+    ],
+    "stages": [
+      [
+        "Выработка",
+        "Output"
+      ],
+      [
+        "Расчёт",
+        "Calculation"
+      ],
+      [
+        "Расшифровка",
+        "Breakdown"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить отчёты",
+          "Export the reports"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Дважды в месяц управляющий выгружал из YCLIENTS отчёты по услугам и продажам — около 1400 стрижек и косметика за месяц.",
+          "Twice a month the manager exported service and sales reports from YCLIENTS — about 1,400 haircuts plus cosmetics a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Считать проценты в Excel",
+          "Work out pay in Excel"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          3,
+          6
+        ],
+        "t": [
+          "В Excel считал каждому из восьми барберов процент с услуг и косметики — у каждого своя ставка.",
+          "In Excel he worked out each of the eight barbers’ percentage on services and cosmetics — each with their own rate."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вычесть материалы",
+          "Deduct materials"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Потом вычитал материалы и штрафы. На весь расчёт уходило 6 часов.",
+          "Then he deducted materials and fines. The whole calculation took 6 hours."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Объяснить цифры",
+          "Explain the numbers"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1.5,
+          3
+        ],
+        "loop": [
+          "спор — пересчитать",
+          "dispute — recount"
+        ],
+        "t": [
+          "Барберы спорили из-за непонятных цифр, и управляющий объяснял каждому, откуда что взялось, а иногда пересчитывал.",
+          "Barbers argued over unclear numbers, and the manager explained to each where every figure came from, sometimes recalculating."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать выработку",
+          "Collect output"
+        ],
+        "w": [
+          "Агент сбора выработки",
+          "Output collection agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент сбора выработки собирает из YCLIENTS услуги, продажи и опоздания каждого барбера за период.",
+          "The output collection agent gathers each barber’s services, sales and late arrivals for the period from YCLIENTS."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать выплаты",
+          "Calculate pay"
+        ],
+        "w": [
+          "Агент расчёта процентов",
+          "Percentage calculation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент расчёта процентов считает выплаты по ставкам каждого барбера и сверяет выручку с онлайн-кассой.",
+          "The percentage calculation agent works out pay at each barber’s rates and checks revenue against the online till."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить ведомость",
+          "Check the statement"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Управляющий проверяет и утверждает ведомость — час вместо шести.",
+          "The manager checks and approves the statement — one hour instead of six."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прислать расшифровку",
+          "Send the breakdown"
+        ],
+        "w": [
+          "Агент расшифровок барберам",
+          "Barber breakdown agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент расшифровок присылает каждому барберу в Telegram: услуги, процент, бонус за продажи ухода.",
+          "The breakdown agent sends each barber a Telegram breakdown: services, percentage, bonus for care product sales."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Барбер не согласен?",
+          "Barber disagrees?"
+        ],
+        "n": [
+          "Решить спор",
+          "Settle the dispute"
+        ],
+        "w": [
+          "Управляющий",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Спорные начисления решает управляющий — он же меняет правила мотивации.",
+          "Disputed accruals are settled by the manager, who also changes the incentive rules."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёт и расшифровки — агентам. Ведомость и споры — управляющему.",
+      "Pay and breakdowns — to the agents. Approval and disputes — to the manager."
+    ]
+  },
+  "m08-08": {
+    "ru": "8c0e71548b",
+    "unit": "day",
+    "title": [
+      "Как закрывать вакансию мастера / за 10 дней вместо 6 недель",
+      "How to fill a stylist vacancy / in 10 days instead of 6 weeks"
+    ],
+    "kc": [
+      "срок вакансии",
+      "time to fill"
+    ],
+    "stages": [
+      [
+        "Отклики",
+        "Applications"
+      ],
+      [
+        "Интервью",
+        "Interview"
+      ],
+      [
+        "Пробная работа",
+        "Trial work"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Листать отклики вечером",
+          "Browse applications"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          7,
+          8
+        ],
+        "t": [
+          "Владелица по вечерам листала отклики на hh.ru и Авито Работе — около 80 на каждую из двух вакансий в месяц.",
+          "In the evenings the owner went through applications on hh.ru and Avito Jobs — about 80 for each of two vacancies a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Собрать портфолио",
+          "Collect portfolios"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          7,
+          6
+        ],
+        "t": [
+          "Портфолио приходили в разные мессенджеры, и их приходилось собирать по Telegram и WhatsApp.",
+          "Portfolios arrived in different messengers and had to be gathered from Telegram and WhatsApp."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать кандидату",
+          "Message the candidate"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          14,
+          13
+        ],
+        "loop": [
+          "не ответил — снова",
+          "no reply — again"
+        ],
+        "t": [
+          "Кандидатам владелица писала сама, половина не отвечала — приходилось писать снова.",
+          "The owner messaged candidates herself; half did not reply, so she had to write again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Позвать на пробную",
+          "Invite to a trial"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          10,
+          3
+        ],
+        "t": [
+          "На пробную работу на модели доходили единицы.",
+          "Only a handful made it to a trial on a model."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оценить пробную работу",
+          "Assess the trial work"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          4,
+          8
+        ],
+        "t": [
+          "Пробную работу владелица оценивала сама и решала, кого взять. Кресло пустовало полтора месяца.",
+          "The owner assessed the trial work herself and decided whom to hire. The chair stood empty for a month and a half."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ответить за час",
+          "Reply within an hour"
+        ],
+        "w": [
+          "Агент разбора откликов",
+          "Application screening agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент разбора откликов отвечает каждому откликнувшемуся на hh.ru и Авито Работе в течение часа.",
+          "The application screening agent replies to every applicant on hh.ru and Avito Jobs within an hour."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать портфолио",
+          "Collect portfolios"
+        ],
+        "w": [
+          "Агент разбора откликов",
+          "Application screening agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          1,
+          0
+        ],
+        "t": [
+          "Он собирает портфолио в одном месте и отсеивает неподходящих.",
+          "It gathers portfolios in one place and screens out unsuitable candidates."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Провести интервью в чате",
+          "Run a chat interview"
+        ],
+        "w": [
+          "Агент первичного интервью",
+          "Initial interview agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          2,
+          0.5
+        ],
+        "t": [
+          "Агент первичного интервью спрашивает в Telegram или WhatsApp об опыте, техниках и графике.",
+          "The initial interview agent asks about experience, techniques and schedule in Telegram or WhatsApp."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прочитать карточку",
+          "Read the candidate card"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Владелице приходит короткая карточка сильного кандидата — вместо 80 откликов на вакансию.",
+          "The owner gets a short card for each strong candidate — instead of 80 applications per vacancy."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Записать на пробную",
+          "Book a trial"
+        ],
+        "w": [
+          "Агент записи на пробную работу",
+          "Trial booking agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          3,
+          0
+        ],
+        "t": [
+          "Агент записи на пробную работу записывает сильных кандидатов на модель в YCLIENTS.",
+          "The trial booking agent books strong candidates for a trial on a model in YCLIENTS."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Оценить пробную работу",
+          "Assess the trial work"
+        ],
+        "w": [
+          "Владелица или старший мастер",
+          "Owner or senior stylist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          3,
+          8
+        ],
+        "t": [
+          "Пробную оценивает владелица или старший мастер, обсуждает условия и процент и решает, кого взять. Вакансию закрывают за 10 дней.",
+          "The owner or senior stylist assesses the trial, discusses terms and percentage and decides whom to hire. The vacancy is filled in 10 days."
+        ]
+      }
+    ],
+    "end": [
+      "Отклики и интервью — агентам. Выбор мастера — владелице.",
+      "Screening and interviews — to the agents. Hiring — to the owner."
+    ]
+  },
+  "m08-09": {
+    "ru": "7eb4fa35cd",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить / траты на рекламу, которая не приводит клиентов",
+      "How to cut ad spend that brings no clients / 4x"
+    ],
+    "kc": [
+      "реклама впустую",
+      "wasted ad spend"
+    ],
+    "stages": [
+      [
+        "Расходы",
+        "Spend"
+      ],
+      [
+        "Визиты",
+        "Visits"
+      ],
+      [
+        "Бюджет",
+        "Budget"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Прислать отчёт о кликах",
+          "Send a clicks report"
+        ],
+        "w": [
+          "Фрилансер",
+          "Freelancer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          5,
+          3
+        ],
+        "t": [
+          "Рекламу на 80 тысяч в месяц вёл фрилансер и раз в месяц присылал отчёт о кликах и подписчиках.",
+          "A freelancer ran ₽80k a month of ads and sent a monthly report on clicks and followers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Записать клиента",
+          "Book the client"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Новых клиентов — около 55 первых визитов в месяц — администратор записывал, не спрашивая, откуда они.",
+          "The administrator booked new clients — about 55 first visits a month — without asking where they came from."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать промокоды",
+          "Hunt for promo codes"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          6
+        ],
+        "t": [
+          "Промокоды терялись, и кто из кликов дошёл до кресла, не знал никто.",
+          "Promo codes got lost, and nobody knew which clicks made it to the chair."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Продлить все кампании",
+          "Renew every campaign"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Не видя, какая реклама приводит клиентов, владелица продлевала все кампании подряд — около 28 тысяч в месяц уходило впустую.",
+          "Unable to see which ads brought clients, the owner renewed every campaign — about ₽28k a month was wasted."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать расходы",
+          "Collect spend"
+        ],
+        "w": [
+          "Агент сбора расходов",
+          "Spend collection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Каждую неделю агент сбора расходов забирает расходы VK Рекламы и Яндекс Директа по кампаниям.",
+          "Every week the spend collection agent pulls spend by campaign from VK Ads and Yandex Direct."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Отметить источник",
+          "Record the source"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Администратор отмечает источник только у клиентов без метки.",
+          "The administrator records the source only for clients with no tag."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Свести заявки с визитами",
+          "Match leads to visits"
+        ],
+        "w": [
+          "Агент сквозной аналитики",
+          "End-to-end analytics agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент сквозной аналитики сводит заявки с записями и оплатами в YCLIENTS по телефону и метке источника.",
+          "The end-to-end analytics agent matches leads to bookings and payments in YCLIENTS by phone number and source tag."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посчитать первый визит",
+          "Cost each first visit"
+        ],
+        "w": [
+          "Агент сквозной аналитики",
+          "End-to-end analytics agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Он считает в Яндекс Таблицах стоимость первого визита и выручку по кампаниям: какая реклама ведёт на дорогие услуги, а какая — за скидкой.",
+          "In Yandex Tables it works out first-visit cost and revenue by campaign: which ads lead to expensive services and which only to discounts."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить бюджет",
+          "Propose the budget"
+        ],
+        "w": [
+          "Агент предложений по бюджету",
+          "Budget proposal agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент предложений по бюджету присылает в Telegram, куда перенести деньги.",
+          "The budget proposal agent sends a Telegram note on where to move the money."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить, что продлить",
+          "Decide what to renew"
+        ],
+        "w": [
+          "Владелица",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Владелица решает, какие кампании продлевать, и согласует с фрилансером новые объявления. Впустую уходит 6 тысяч в месяц, а не 28.",
+          "The owner decides which campaigns to renew and agrees new ads with the freelancer. Only ₽6k a month is wasted instead of ₽28k."
+        ]
+      }
+    ],
+    "end": [
+      "Сквозная аналитика — агентам. Решения по рекламе — владелице.",
+      "End-to-end analytics — to the agents. Ad decisions — to the owner."
+    ]
+  },
+  "m08-10": {
+    "ru": "13f73ac50d",
+    "unit": "day",
+    "title": [
+      "Как поднять загрузку мастеров салона / с 60% до 80%",
+      "How to raise stylist utilization / from 60% to 80%"
+    ],
+    "kc": [
+      "загрузка мастеров",
+      "utilization"
+    ],
+    "stages": [
+      [
+        "График смен",
+        "Shift schedule"
+      ],
+      [
+        "Пустые окна",
+        "Empty slots"
+      ],
+      [
+        "Предложения",
+        "Offers"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать пожелания",
+          "Collect wishes"
+        ],
+        "w": [
+          "Управляющая",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          5,
+          4
+        ],
+        "t": [
+          "График смен составляли по пожеланиям десяти мастеров, а не по спросу.",
+          "The shift schedule was built from the ten stylists’ wishes, not from demand."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Составить график",
+          "Draw up the schedule"
+        ],
+        "w": [
+          "Управляющая",
+          "Manager"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          2,
+          6
+        ],
+        "t": [
+          "Управляющая сводила его в Excel раз в месяц, и в субботу клиентам отказывали, а во вторник днём кресла пустовали.",
+          "The manager put it together in Excel once a month, and on Saturdays clients were turned away while on Tuesday afternoons chairs sat empty."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти окна на завтра",
+          "Check tomorrow’s gaps"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.2,
+          8
+        ],
+        "t": [
+          "Пустые окна на завтра администратор смотрел в YCLIENTS вечером, если оставалось время.",
+          "In the evening the administrator checked tomorrow’s empty slots in YCLIENTS, if there was time left."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обзвонить постоянных",
+          "Phone the regulars"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.5,
+          30
+        ],
+        "loop": [
+          "не взяли трубку — следующему",
+          "no answer — next one"
+        ],
+        "t": [
+          "Окна закрывали, только если успевали обзвонить постоянных клиентов, — около часа в день. Загрузка мастеров — 60%.",
+          "Slots were filled only if there was time to phone regular clients — about an hour a day. Stylist utilization was 60%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Спрогнозировать спрос",
+          "Forecast demand"
+        ],
+        "w": [
+          "Агент прогноза спроса",
+          "Demand forecast agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент прогноза спроса по истории записей в YCLIENTS — около 1300 визитов в месяц — прогнозирует спрос по дням и часам.",
+          "From the booking history in YCLIENTS — about 1,300 visits a month — the demand forecast agent predicts demand by day and hour."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Предложить график",
+          "Propose the schedule"
+        ],
+        "w": [
+          "Агент графика смен",
+          "Shift schedule agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент графика смен предлагает управляющей график на месяц: больше мастеров в субботу, меньше во вторник днём.",
+          "The shift schedule agent proposes a monthly schedule to the manager: more stylists on Saturday, fewer on Tuesday afternoon."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Согласовать с мастерами",
+          "Agree with stylists"
+        ],
+        "w": [
+          "Управляющая",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          4
+        ],
+        "t": [
+          "Управляющая утверждает график и согласует его с мастерами.",
+          "The manager approves the schedule and agrees it with the stylists."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Найти окна на завтра",
+          "Find tomorrow’s gaps"
+        ],
+        "w": [
+          "Агент заполнения окон",
+          "Slot filling agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждый вечер агент заполнения окон находит пустые окна на завтра.",
+          "Every evening the slot filling agent finds tomorrow’s empty slots."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить о скидке",
+          "Decide on discounts"
+        ],
+        "w": [
+          "Управляющая",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "На какие окна давать скидку, решает управляющая.",
+          "The manager decides which slots get a discount."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Предложить клиентам",
+          "Offer them to clients"
+        ],
+        "w": [
+          "Агент заполнения окон",
+          "Slot filling agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Окна агент предлагает клиентам, которым пора на услугу, а тем, кому отказали в субботу, — будние окна со скидкой. Загрузка — 80%.",
+          "The agent offers slots to clients due for a service, and weekday slots with a discount to those turned away on Saturday. Utilization is 80%."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и окна — агентам. График и скидки — управляющей.",
+      "Forecasts and slots — to the agents. Schedule and discounts — to the manager."
+    ]
+  }
+}

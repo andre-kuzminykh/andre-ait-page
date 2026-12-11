@@ -1,26 +1,68 @@
 /* FR-SITE287: страницы кейсов и оглавление; собрано tools/build_case_pages.py — правьте там, не здесь.
    Минимально (владелец 08.12: крошки и всё подобное — «нейрослоп»): шапка — логотип и язык, сверху поиск, кейс, лента похожих, кнопки.
    Цвета и шрифт — как у главной; карточка кейса — как кейс в оверлее главной (FR-SITE286). */
-:root { --bg: #050505; --tx: #E5E7EB; --tx2: #cbd5e1; --tx3: #94a3b8; --line: rgba(255,255,255,0.12); --p: #8854F3; --p2: #a071ff; --o: #F97316; --o2: #ff8a33; }
+:root { --bg: #050505; --tx: #E5E7EB; --tx2: #cbd5e1; --tx3: #94a3b8; --line: rgba(255,255,255,0.12); --line2: rgba(255,255,255,0.18); --p: #8854F3; --p2: #a071ff; --o: #F97316; --o2: #ff8a33; }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--bg); color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--tx); font: 15px/1.7 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; -webkit-font-smoothing: antialiased; }
 a { color: var(--p2); text-decoration: none; } a:hover { color: #fff; }
 ::selection { background: var(--p); color: #fff; }
 [hidden] { display: none !important; }
-.hdr { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem clamp(16px, 4vw, 48px); }
+/* шапка — липкая: поиск всегда справа вверху, язык — списком (владелец 10.12, FR-SITE291) */
+.hdr { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 66px;
+  padding: 0 clamp(16px, 4vw, 48px); background: linear-gradient(var(--bg) 80%, rgba(5,5,5,0)); }
 .logo img { display: block; width: 2.6rem; height: 2.6rem; object-fit: contain; }
-.lang { display: flex; gap: 0.35rem; align-items: center; font-size: 12px; letter-spacing: 0.08em; }
-.lang a { color: var(--tx3); } .lang a:hover, .lang a.on { color: #fff; } .lang span { color: rgba(255,255,255,0.25); }
+.hdr-r { display: flex; align-items: center; gap: 0.9rem; }
+.lang { position: relative; display: flex; align-items: center; }
+.lang-b { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.4rem; padding: 0 0.7rem; border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font: 600 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.1em; color: #fff; transition: background 0.2s; }
+.lang-b svg { width: 9px; height: 9px; color: var(--tx3); transition: transform 0.25s ease; }
+.lang-b[aria-expanded="true"] svg { transform: rotate(180deg); }
+.lang-b:hover { background: rgba(255,255,255,0.07); }
+.lang-m { position: absolute; z-index: 5; top: calc(100% + 0.4rem); left: 50%; min-width: 4.6rem; padding: 0.3rem; border-radius: 14px; border: 1px solid var(--line2);
+  background: rgba(12,12,17,0.96); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+  display: flex; flex-direction: column; gap: 0.15rem; transform: translateX(-50%); }
+.lang-m a, .lang-m button { display: block; background: none; border: 0; padding: 0.55rem 0.8rem; border-radius: 10px; cursor: pointer; text-align: center;
+  font: 600 12px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: 0.1em; color: var(--tx3); }
+.lang-m .on { color: #fff; background: rgba(255,255,255,0.08); }
+.lang-m a:hover, .lang-m button:hover { color: #fff; }
 main { max-width: 46rem; margin: 0 auto; padding: clamp(0.6rem, 3vw, 1.6rem) clamp(16px, 4vw, 24px) 4rem; }
-.cform { margin: 0 0 clamp(1.6rem, 5vw, 2.6rem); }
-.hub .cform { position: sticky; top: 0; z-index: 4; margin-bottom: 1rem; padding: 0.6rem 0; background: var(--bg); }
-.cform input { width: 100%; padding: 0.9rem 1.1rem 0.9rem 2.8rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04) no-repeat 1.1rem 50% / 1rem
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4'%3E%3Ccircle cx='10.5' cy='10.5' r='7'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E");
-  color: #fff; font: 15px 'JetBrains Mono', ui-monospace, monospace; outline: none; }
-.cform input:focus { border-color: rgba(160,113,255,0.7); }
-.cnone { color: var(--tx2); }
+@media (max-width: 600px) {
+  .hdr { height: 60px; }
+  .logo img { width: 2.4rem; height: 2.4rem; }
+  .hdr-r { gap: 0.3rem; }
+}
+/* поиск (FR-SITE296; владелец 11.12: «просто иконка поиска и нажимаешь»; «по два в ряд, а не три, и сам элемент поиска огромный —
+   посмотри размеры в меню»; «из статьи уйти из поиска по крестику — и ты в статье»): в шапке — лупа без кружка; нажал — окно на весь
+   экран, как на главной: строка — как элементы шапки (44 px, текст 14 px), найденное — по две карточки в ряд (телефон — по одной),
+   «Такого кейса пока нет» — по центру, кнопка под текстом; крестик и Esc — назад на страницу, туда же, где был */
+.cq-b{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer;transition:color .2s}
+.cq-b svg{width:17px;height:17px}
+@media (hover:hover){.cq-b:hover{color:#b794ff}}
+html.cso-on,html.cso-on body{overflow:hidden}
+.cso{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;background:rgba(5,5,7,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:csoIn .28s ease}
+@keyframes csoIn{from{opacity:0}}
+.cso-in{width:min(100%,860px);margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 1rem) clamp(14px,4vw,32px) 4rem}
+.cso-top{position:sticky;top:0;z-index:2;padding:.4rem 0 .9rem;background:linear-gradient(rgba(5,5,7,.98) 80%,rgba(5,5,7,0))}
+.cso .cform{display:flex;align-items:center;gap:.6rem;width:auto;height:44px;margin:0;padding:0 .3rem 0 1.05rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#100d18;transition:border-color .2s}
+.cso .cform:focus-within{border-color:rgba(255,255,255,.5)}
+.cso .cform>svg{flex:none;width:14px;height:14px;color:#94a3b8}
+.cso .cform input{display:block;flex:1;min-width:0;width:auto;height:100%;margin:0;padding:0;border:0;border-radius:0;outline:none;background:none;color:#fff;font:14px 'JetBrains Mono',ui-monospace,monospace;-webkit-appearance:none;appearance:none}
+.cso .cform input::placeholder{color:#94a3b8;opacity:1}
+.cso .cform input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.cso-x{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.cso-x svg{width:14px;height:14px}
+@media (hover:hover){.cso-x:hover{background:rgba(255,255,255,.16)}}
+.cso .cres{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;width:auto;max-height:none;overflow:visible;margin:0;padding:0;list-style:none;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cso .cres .tail{grid-column:1/-1;height:1px}
+.cso .cnone{position:static;width:auto;max-width:30rem;margin:2.2rem auto 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center;color:#94a3b8;font-size:14px;line-height:1.6}
+.cso .cnone a{display:flex;align-items:center;justify-content:center;width:max-content;max-width:100%;height:44px;margin:1rem auto 0;padding:0 1.4rem;border-radius:999px;background:#fff;color:#050505;font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+@media (hover:hover){.cso .cnone a:hover{background:#e9e3ff;color:#050505}}
+@media (max-width:600px){.cso .cres{grid-template-columns:minmax(0,1fr)}.cso .cform input{font-size:16px}}
 h1 { margin: 0 0 0.6rem; font-size: clamp(24px, 4.6vw, 34px); line-height: 1.2; font-weight: 800; color: #fff; text-wrap: balance; }
+/* FR-SITE289: картинка сценария — над заголовком, во всю колонку (человек справа, слева тёмное место) */
+.cov { margin: 0 0 1.3rem; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0b0b10; }
+.cov img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .co { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tx3); }
 .kpi { display: flex; flex-direction: column; gap: 0.3rem; margin: 1.2rem 0 0.2rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.035); }
 .kl { font-size: 13px; line-height: 1.45; color: var(--tx3); }
@@ -38,10 +80,25 @@ h2 { margin: 2rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700;
 .qq { margin: 0 0 0.6rem; font-size: 16px; line-height: 1.55; font-weight: 600; color: #fff; }
 .note { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.6; color: var(--tx3); }
 .list, .row { list-style: none; margin: 0; padding: 0; }
-.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
-.list a, .row a { display: flex; align-items: center; gap: 0.9rem; padding: 0.85rem 1.1rem; border-radius: 16px; border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.012)); color: #fff; font-size: 14px; line-height: 1.4; transition: border-color 0.2s; }
+.list .tail { grid-column: 1 / -1; height: 1px; } /* метка конца списка: подошла к экрану — догружаются следующие кейсы */
+/* карточка кейса — картинка сценария и заголовок, без описаний (владелец 10.12: «карточки с картинками… только тайтлы и картинка»,
+   FR-SITE290): заголовок — внизу поверх картинки, над затемнением, как заголовок на титуле кейса */
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.7rem; }
+.list a, .row a { position: relative; isolation: isolate; display: flex; align-items: flex-end; gap: 0.9rem; aspect-ratio: 16 / 9; overflow: hidden;
+  padding: 0.85rem 1rem; border-radius: 16px; border: 1px solid var(--line); background: #0b0b10; color: #fff;
+  font-size: 14px; line-height: 1.38; font-weight: 700; transition: border-color 0.2s; }
+.list a::after, .row a::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(0deg, rgba(5,5,7,0.96) 0%, rgba(5,5,7,0.74) 38%, rgba(5,5,7,0) 76%); }
+.list img, .row img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; transition: transform 0.6s ease; }
+.list span, .row span { text-wrap: balance; text-shadow: 0 1px 8px rgba(0,0,0,0.7); }
+/* стрелка — карточку можно нажать (владелец 10.12: «стрелка должна быть, что можно нажать, минималистичная»): справа внизу,
+   на строке заголовка; при наведении чуть сдвигается вперёд */
+.list a, .row a { padding-right: 2.7rem; }
+.list a::before, .row a::before { content: ""; position: absolute; right: 0.95rem; bottom: 1rem; width: 15px; height: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0.85; transition: transform 0.2s, opacity 0.2s; }
 .list a:hover, .row a:hover { border-color: rgba(160,113,255,0.6); }
+.list a:hover img, .row a:hover img { transform: scale(1.04); }
+.list a:hover::before, .row a:hover::before { transform: translateX(3px); opacity: 1; }
 .list i, .row i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 16px; color: #fff; }
 .strip { margin-top: 2.6rem; }
 .strip-h { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -54,14 +111,15 @@ h2 { margin: 2rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700;
 .row { display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
   margin: 0 calc(-1 * clamp(16px, 4vw, 24px)); padding: 0 clamp(16px, 4vw, 24px) 0.2rem; scroll-padding: 0 clamp(16px, 4vw, 24px); }
 .row::-webkit-scrollbar { display: none; }
-.row li { flex: 0 0 min(16.5rem, 74vw); scroll-snap-align: start; display: flex; }
-.row a { flex: 1 1 auto; align-items: flex-start; min-height: 6.2rem; }
-.row i { margin-top: 0.15rem; }
+.row li { flex: 0 0 min(18rem, 78vw); scroll-snap-align: start; display: flex; }
+.row a { flex: 1 1 auto; }
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 2.4rem; }
 .btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.4rem; border-radius: 999px; background: #fff; color: #050505; font-size: 13px; font-weight: 700;
   transition: background-color 0.2s, box-shadow 0.2s; }
 .btn:hover { color: #050505; box-shadow: 0 0 0 3px rgba(160,113,255,0.45); }
 .link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 12px; color: var(--tx2); }
+/* оглавление — шире: карточки с картинками в три колонки */
+main.hub { max-width: 64rem; }
 .hub h1 { margin-bottom: 1rem; }
 .cs-sub h2 { margin: 1.8rem 0 0.6rem; font-size: 15px; }
-@media (prefers-reduced-motion: reduce) { .btn, .list a, .row a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .btn, .list a, .row a, .list img, .row img { transition: none; } }

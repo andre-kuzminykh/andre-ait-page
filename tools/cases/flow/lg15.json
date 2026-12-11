@@ -1,0 +1,3052 @@
+{
+  "lg15-01": {
+    "ru": "c487c70e84",
+    "unit": "hour",
+    "title": [
+      "Как сократить отказы карьерных самосвалов / на линии со 150 до 40 в месяц",
+      "How to cut haul truck breakdowns / on the line from 150 to 40 a month"
+    ],
+    "kc": [
+      "отказы на линии",
+      "line breakdowns"
+    ],
+    "stages": [
+      [
+        "Осмотр",
+        "Inspection"
+      ],
+      [
+        "Оценка дефектов",
+        "Defect review"
+      ],
+      [
+        "Выпуск и ремонт",
+        "Release and repair"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Заполнить лист осмотра",
+          "Fill in the check sheet"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 650,
+        "ns": 1,
+        "t": [
+          "Перед сменой водитель заполнял бумажный лист осмотра — около 200 листов в сутки, по 15 минут на каждый.",
+          "Before each shift the driver filled in a paper inspection sheet — about 200 sheets a day, 15 minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Просмотреть листы выборочно",
+          "Spot-check the sheets"
+        ],
+        "w": [
+          "Механик смены",
+          "Shift mechanic"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          300
+        ],
+        "t": [
+          "Механик смены просматривал листы выборочно. Подтёки масла, трещины рамы и износ шин в них были записаны общими словами.",
+          "The shift mechanic checked the sheets selectively. Oil leaks, frame cracks and tire wear were written down in vague terms."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Осмотреть машину самому",
+          "Inspect the truck himself"
+        ],
+        "w": [
+          "Механик смены",
+          "Shift mechanic"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          500
+        ],
+        "t": [
+          "По неясным записям механик шёл к машине и смотрел сам — до полусотни машин в сутки, по 20 минут на каждую.",
+          "When an entry was unclear, the mechanic walked to the truck to look for himself — up to fifty trucks a day, 20 minutes each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о выпуске",
+          "Decide on release"
+        ],
+        "w": [
+          "Механик смены",
+          "Shift mechanic"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.3,
+          300
+        ],
+        "t": [
+          "О выпуске на линию механик решал по листу и по памяти, без истории машины и наработки.",
+          "The mechanic decided on release to the line from the sheet and his memory, without the truck’s history or operating hours."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Завести заявку в ТОиР",
+          "File an MRO request"
+        ],
+        "w": [
+          "Механик смены",
+          "Shift mechanic"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          6,
+          250
+        ],
+        "t": [
+          "Заявка в 1С:ТОИР чаще появлялась уже после поломки на линии — около 500 заявок в месяц, по полчаса на каждую.",
+          "A request in 1C:TOIR usually appeared only after a breakdown on the line — about 500 requests a month, half an hour each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Устранить отказ на линии",
+          "Fix a breakdown on the line"
+        ],
+        "w": [
+          "Ремонтная бригада",
+          "Repair crew"
+        ],
+        "x": "human",
+        "r": 800,
+        "ns": 1,
+        "t": [
+          "Отказов было 150 в месяц: бригада из трёх человек ехала в забой и чинила машину по восемь часов, а час простоя — сотни тонн невывезенной горной массы.",
+          "There were 150 breakdowns a month: a three-person crew drove out to the face and spent eight hours on each, and every hour of downtime meant hundreds of tonnes not hauled."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Пройти чек-лист с фото",
+          "Do a photo checklist"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 650,
+        "ns": 1,
+        "t": [
+          "Водитель проходит чек-лист в планшете и фотографирует узлы — 13 минут, не дольше бумажного листа.",
+          "The driver goes through the checklist on a tablet and photographs the key parts — 13 minutes, no longer than the paper sheet."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Проверить полноту осмотра",
+          "Check nothing is missed"
+        ],
+        "w": [
+          "Агент чек-листа осмотра",
+          "Inspection checklist agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент чек-листа осмотра следит, чтобы все узлы были сняты, и просит переснять смазанное фото.",
+          "The inspection checklist agent makes sure every part has been photographed and asks for a blurred photo to be retaken."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Оценить дефекты по фото",
+          "Assess defects from photos"
+        ],
+        "w": [
+          "Агент оценки дефектов",
+          "Defect assessment agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          60
+        ],
+        "t": [
+          "Агент оценки дефектов разбирает фото и описание, сравнивает с историей машины и наработкой в АСУ горного транспорта и отмечает критичные.",
+          "The defect assessment agent reviews the photos and notes, compares them with the truck’s history and operating hours in the haulage control system and flags critical ones."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить о выпуске",
+          "Decide on release"
+        ],
+        "w": [
+          "Механик смены",
+          "Shift mechanic"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.1,
+          200
+        ],
+        "t": [
+          "Механик смены получает рекомендацию по выпуску с фото дефекта и решает сам — за пару минут на машину.",
+          "The shift mechanic gets a release recommendation with the defect photo and makes the call — a couple of minutes per truck."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Завести заявку в ТОиР",
+          "File an MRO request"
+        ],
+        "w": [
+          "Агент заявок в ТОиР",
+          "MRO request agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент заявок в ТОиР заводит заявку в 1С:ТОИР с приоритетом и резервирует запчасти на складе — до поломки, а не после.",
+          "The MRO request agent files a prioritized request in 1C:TOIR and reserves spare parts in the warehouse — before the breakdown, not after."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поставить ремонт в план",
+          "Schedule the repair"
+        ],
+        "w": [
+          "Начальник ремонтной службы",
+          "Head of repair service"
+        ],
+        "x": "human",
+        "r": 1800,
+        "b": [
+          4,
+          120
+        ],
+        "t": [
+          "Начальник ремонтной службы ставит ремонты в план по приоритету — машина встаёт на ремонт между сменами, а не в забое.",
+          "The head of the repair service puts repairs into the plan by priority, so a truck goes in for repair between shifts, not at the face."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Устранить отказ на линии",
+          "Fix a breakdown on the line"
+        ],
+        "w": [
+          "Ремонтная бригада",
+          "Repair crew"
+        ],
+        "x": "human",
+        "r": 800,
+        "ns": 1,
+        "t": [
+          "Отказов на линии теперь 40 в месяц вместо 150 — бригада выезжает в забой почти вчетверо реже, остальное чинят между сменами.",
+          "There are now 40 breakdowns on the line a month instead of 150, so the crew drives out to the face almost four times less often; the rest is fixed between shifts."
+        ]
+      }
+    ],
+    "end": [
+      "Осмотры и заявки — агентам. Выпуск машины — механику.",
+      "Checklists and requests — to the agents. Release decisions — to the mechanic."
+    ]
+  },
+  "lg15-02": {
+    "ru": "981578502f",
+    "unit": "day",
+    "title": [
+      "Как в 6 раз сократить затягивание / планового ремонта секции фабрики",
+      "How to cut concentrator section / repair overruns 6 times"
+    ],
+    "kc": [
+      "сверх графика",
+      "overrun"
+    ],
+    "stages": [
+      [
+        "Ведомость работ",
+        "Work list"
+      ],
+      [
+        "Ресурсы и график",
+        "Resources and plan"
+      ],
+      [
+        "Ход ремонта",
+        "Repair progress"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать ведомость работ",
+          "Compile the work list"
+        ],
+        "w": [
+          "Инженер-планировщик",
+          "Planning engineer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          7,
+          450
+        ],
+        "t": [
+          "Ведомость собирали из заявок цехов за неделю до останова — около 900 работ, по полчаса инженера на каждую.",
+          "The work list was compiled from shop requests a week before the shutdown — about 900 jobs, half an hour of an engineer’s time each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить запчасти",
+          "Check spare parts"
+        ],
+        "w": [
+          "Инженер-планировщик",
+          "Planning engineer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          3,
+          300
+        ],
+        "t": [
+          "Запчасти, подрядчиков и краны проверяли в последний момент — звонками на склад и подрядчикам.",
+          "Spare parts, contractors and cranes were checked at the last moment, by calling the warehouse and the contractors."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выдать наряды-допуски",
+          "Issue work permits"
+        ],
+        "w": [
+          "Допускающий",
+          "Permit issuer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          2,
+          200
+        ],
+        "t": [
+          "Наряды-допуски допускающий оформлял уже под останов, и бригады ждали их у секции.",
+          "The permit issuer drew up work permits only as the shutdown began, and crews waited for them at the section."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить график",
+          "Build the schedule"
+        ],
+        "w": [
+          "Инженер-планировщик",
+          "Planning engineer"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          2,
+          150
+        ],
+        "t": [
+          "График по часам составляли в Spider Project вручную, и узких мест в нём не было видно.",
+          "The hourly schedule was built by hand in Spider Project, and the bottlenecks did not show up in it."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выполнить ремонт",
+          "Carry out the repair"
+        ],
+        "w": [
+          "Ремонтные бригады",
+          "Repair crews"
+        ],
+        "x": "human",
+        "r": 800,
+        "ns": 1,
+        "t": [
+          "Сам ремонт вели бригады цехов и подрядчиков — 900 работ за 72 часа планового останова.",
+          "The repair itself was done by shop and contractor crews — 900 jobs within a 72-hour planned shutdown."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Искать отставание",
+          "Chase the delays"
+        ],
+        "w": [
+          "Руководитель ремонта",
+          "Repair manager"
+        ],
+        "x": "ai",
+        "r": 2200,
+        "a": [
+          1,
+          220
+        ],
+        "t": [
+          "Об отставании руководитель ремонта узнавал, обходя участки: то нет футеровки, то бригада ждёт наряд, то кран занят. Останов затягивался на 18 часов.",
+          "The repair manager found out about delays by walking the site: no lining, a crew waiting for a permit, a busy crane. The shutdown ran 18 hours over."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать ведомость за месяц",
+          "Compile a month ahead"
+        ],
+        "w": [
+          "Агент ведомости работ",
+          "Work list agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Агент ведомости работ за месяц до останова собирает ведомость из дефектов 1С:ТОИР и заявок цехов.",
+          "A month before the shutdown the work list agent compiles the list from 1C:TOIR defects and shop requests."
+        ]
+      },
+      {
+        "from": [
+          1,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Проверить ресурсы и график",
+          "Check resources and plan"
+        ],
+        "w": [
+          "Агент готовности ресурсов",
+          "Resource readiness agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Агент готовности ресурсов сверяет запчасти в SAP ERP, подрядчиков, наряды-допуски и краны, строит график по часам и показывает узкие места.",
+          "The resource readiness agent checks parts in SAP ERP, contractors, permits and cranes, builds an hourly schedule and shows the bottlenecks."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить объём и график",
+          "Approve scope and schedule"
+        ],
+        "w": [
+          "Главный механик",
+          "Chief mechanic"
+        ],
+        "x": "human",
+        "r": 2800,
+        "b": [
+          2,
+          30
+        ],
+        "t": [
+          "Главный механик утверждает объём и график останова — по готовой ведомости, а не по куче заявок.",
+          "The chief mechanic approves the shutdown scope and schedule from a ready list rather than a pile of requests."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Выдать наряды-допуски",
+          "Issue work permits"
+        ],
+        "w": [
+          "Допускающий",
+          "Permit issuer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          2,
+          180
+        ],
+        "t": [
+          "Наряды-допуски по-прежнему выдаёт допускающий — но до останова: агент показал, какие нужны и к какому часу.",
+          "Work permits are still issued by the permit issuer — but before the shutdown, since the agent has shown which are needed and by what hour."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Выполнить ремонт",
+          "Carry out the repair"
+        ],
+        "w": [
+          "Ремонтные бригады",
+          "Repair crews"
+        ],
+        "x": "human",
+        "r": 800,
+        "ns": 1,
+        "t": [
+          "Ремонт ведут те же бригады — без простоев в ожидании футеровки, наряда или крана.",
+          "The same crews do the repair — without waiting for lining, a permit or a crane."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Следить за ходом",
+          "Track the progress"
+        ],
+        "w": [
+          "Агент хода ремонта",
+          "Repair progress agent"
+        ],
+        "x": "ai",
+        "r": 2200,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент хода ремонта собирает отметки бригад в Telegram, видит отставание от графика и сразу предупреждает руководителя ремонта.",
+          "The repair progress agent collects crew updates in Telegram, spots lags behind schedule and warns the repair manager at once."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перебросить бригады",
+          "Move crews"
+        ],
+        "w": [
+          "Руководитель ремонта",
+          "Repair manager"
+        ],
+        "x": "human",
+        "r": 2200,
+        "b": [
+          0.2,
+          60
+        ],
+        "t": [
+          "Руководитель ремонта перебрасывает бригады туда, где отстают. Сверх графика останов идёт 3 часа вместо 18.",
+          "The repair manager moves crews to where work is lagging. A shutdown now runs 3 hours over schedule instead of 18."
+        ]
+      }
+    ],
+    "end": [
+      "Подготовка останова — агентам. Объём и график — главному механику.",
+      "Shutdown prep — to the agents. Scope and plan — to the chief mechanic."
+    ]
+  },
+  "lg15-03": {
+    "ru": "81a4ce47b3",
+    "unit": "hour",
+    "title": [
+      "Как готовить сменный рапорт / за 10 минут вместо часа",
+      "How to prepare a shift report / in 10 minutes instead of an hour"
+    ],
+    "kc": [
+      "время на рапорт",
+      "report time"
+    ],
+    "stages": [
+      [
+        "Конец смены",
+        "End of shift"
+      ],
+      [
+        "Рапорт",
+        "Report"
+      ],
+      [
+        "Сводка",
+        "Summary"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выписать тонны и метры",
+          "Copy out tonnes and meters"
+        ],
+        "w": [
+          "Горный мастер",
+          "Mine foreman"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          0.3,
+          600
+        ],
+        "t": [
+          "После смены горный мастер выписывал тонны, метры проходки и работу техники — около 60 рапортов в сутки по руднику.",
+          "After the shift the mine foreman copied out tonnes, meters of drifting and equipment hours — about 60 reports a day across the mine."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заполнить рапорт",
+          "Fill in the report"
+        ],
+        "w": [
+          "Горный мастер",
+          "Mine foreman"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          0.7,
+          1200
+        ],
+        "t": [
+          "Рапорт заполняли по форме — в сумме час мастера на каждый. Причины простоев писали как «прочее».",
+          "The report was filled in on a form — an hour of the foreman’s time in all. Downtime causes were written down as “other”."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с диспетчерской",
+          "Check against dispatch"
+        ],
+        "w": [
+          "Горный диспетчер",
+          "Mine dispatcher"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          300
+        ],
+        "loop": [
+          "не сошлось — переписать",
+          "mismatch — rewrite"
+        ],
+        "t": [
+          "Диспетчер сверял рапорт с данными диспетчерской системы. Цифры расходились, и рапорт возвращали мастеру.",
+          "The dispatcher checked the report against the mine dispatch system. The figures did not match, and the report went back to the foreman."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Свести сводку по руднику",
+          "Compile the mine summary"
+        ],
+        "w": [
+          "Горный диспетчер",
+          "Mine dispatcher"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          5,
+          180
+        ],
+        "t": [
+          "Утреннюю сводку по руднику сводили из 60 рапортов вручную — она была готова только к обеду.",
+          "The morning mine summary was put together from 60 reports by hand and was ready only by lunchtime."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать простои",
+          "Review the downtime"
+        ],
+        "w": [
+          "Начальник участка",
+          "Section head"
+        ],
+        "x": "human",
+        "r": 1800,
+        "a": [
+          1,
+          360
+        ],
+        "t": [
+          "Начальник участка разбирал простои по рапортам, но за «прочим» причин было не видно.",
+          "The section head reviewed downtime from the reports, but the causes were hidden behind “other”."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать данные смены",
+          "Pull the shift data"
+        ],
+        "w": [
+          "Агент данных смены",
+          "Shift data agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент данных смены забирает тонны, проходку и работу техники из диспетчерской системы рудника, весов скипового подъёма и системы позиционирования.",
+          "The shift data agent pulls tonnes, drifting and equipment hours from the mine dispatch system, the skip hoist scales and the positioning system."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Надиктовать простои",
+          "Dictate the downtime"
+        ],
+        "w": [
+          "Горный мастер",
+          "Mine foreman"
+        ],
+        "x": "human",
+        "r": 1100,
+        "b": [
+          0.07,
+          120
+        ],
+        "par": 1,
+        "t": [
+          "Тем временем мастер надиктовывает в планшет события смены и причины простоев — четыре минуты вместо часа за столом.",
+          "Meanwhile the foreman dictates the shift’s events and downtime causes into a tablet — four minutes instead of an hour at a desk."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать и сверить рапорт",
+          "Build and check the report"
+        ],
+        "w": [
+          "Агент сменного рапорта",
+          "Shift report agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Агент сменного рапорта собирает рапорт по форме, сверяет цифры с MES и уточняет у мастера причины вместо «прочего».",
+          "The shift report agent builds the report on the standard form, checks the figures against the MES and asks the foreman for causes instead of “other”."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить и подписать",
+          "Check and sign"
+        ],
+        "w": [
+          "Горный мастер",
+          "Mine foreman"
+        ],
+        "x": "human",
+        "r": 1100,
+        "b": [
+          0.1,
+          180
+        ],
+        "t": [
+          "Горный мастер проверяет готовый рапорт и подписывает его — 10 минут на всё вместе с диктовкой.",
+          "The mine foreman checks the finished report and signs it — 10 minutes in total, dictation included."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Отдать сводку к планёрке",
+          "Deliver the summary"
+        ],
+        "w": [
+          "Агент сводки к планёрке",
+          "Planning meeting summary agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          15
+        ],
+        "t": [
+          "Агент сводки к планёрке собирает сводку по руднику в 1С:ERP — она готова к утренней планёрке, а не к обеду.",
+          "The planning meeting summary agent assembles the mine summary in 1C:ERP — it is ready for the morning meeting, not by lunchtime."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать простои",
+          "Review the downtime"
+        ],
+        "w": [
+          "Начальник участка",
+          "Section head"
+        ],
+        "x": "human",
+        "r": 1800,
+        "b": [
+          0.7,
+          240
+        ],
+        "t": [
+          "Начальник участка разбирает простои с понятными причинами и ставит задачи следующей смене.",
+          "The section head reviews downtime with clear causes and sets tasks for the next shift."
+        ]
+      }
+    ],
+    "end": [
+      "Сбор рапорта — агентам. Подпись рапорта — мастеру.",
+      "Report assembly — to the agents. Signing the report — to the foreman."
+    ]
+  },
+  "lg15-04": {
+    "ru": "a0c03f3019",
+    "unit": "day",
+    "title": [
+      "Как на 70 млн ₽ в год сократить / неоплаченные простои по вине заказчика",
+      "How to cut unpaid customer-caused downtime / by ₽70M a year"
+    ],
+    "kc": [
+      "неоплаченный НПВ",
+      "unpaid downtime"
+    ],
+    "stages": [
+      [
+        "Рапорты и НПВ",
+        "Reports and NPT"
+      ],
+      [
+        "Акт и расчёт",
+        "Act and calculation"
+      ],
+      [
+        "Согласование",
+        "Approval"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Свести суточные рапорты",
+          "Compile daily reports"
+        ],
+        "w": [
+          "Инженер проекта",
+          "Project engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          900
+        ],
+        "t": [
+          "Инженеры вручную сводили суточные рапорты буровых мастеров — около 1350 в месяц, по 40 минут на каждый.",
+          "Engineers compiled drilling supervisors’ daily reports by hand — about 1,350 a month, 40 minutes each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Отнести НПВ по памяти",
+          "Assign NPT from memory"
+        ],
+        "w": [
+          "Инженер проекта",
+          "Project engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          450
+        ],
+        "t": [
+          "Непроизводительное время относили на заказчика или на себя по памяти, не сверяясь с договором.",
+          "Non-productive time was assigned to the customer or to the company from memory, without checking the contract."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить акт и расчёт",
+          "Draw up act and calculation"
+        ],
+        "w": [
+          "Инженер проекта",
+          "Project engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          5,
+          360
+        ],
+        "t": [
+          "Акт и расчёт по ставкам договора составляли на каждую из 45 бригад — по восемь часов на акт.",
+          "An act and a calculation at contract rates were drawn up for each of the 45 crews — eight hours per act."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать с заказчиком",
+          "Agree with the customer"
+        ],
+        "w": [
+          "Руководитель проекта",
+          "Project manager"
+        ],
+        "x": "human",
+        "r": 2200,
+        "a": [
+          25,
+          450
+        ],
+        "t": [
+          "Заказчик оспаривал каждый эпизод, и акты согласовывали почти месяц.",
+          "The customer disputed every episode, and acts took almost a month to agree."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Искать подтверждения",
+          "Dig for evidence"
+        ],
+        "w": [
+          "Инженер проекта",
+          "Project engineer"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          7,
+          300
+        ],
+        "loop": [
+          "снова на согласование",
+          "back for approval"
+        ],
+        "t": [
+          "По спорным эпизодам инженер неделями искал записи станции ГТИ и переписку, а часть так и не находил.",
+          "For disputed episodes the engineer spent weeks searching for mud logging records and emails, and some were never found."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о претензии",
+          "Decide on a claim"
+        ],
+        "w": [
+          "Финансовый директор",
+          "Finance director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          5,
+          40
+        ],
+        "t": [
+          "По каким суммам идти в претензию, финансовый директор решал без доказательств, и 90 млн ₽ в год оставались неоплаченными.",
+          "The finance director decided which amounts to claim with no evidence at hand, and ₽90M a year stayed unpaid."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать суточные рапорты",
+          "Parse daily reports"
+        ],
+        "w": [
+          "Агент разбора суточных рапортов",
+          "Daily report analysis agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент разбора суточных рапортов читает каждый рапорт и выделяет эпизоды непроизводительного времени.",
+          "The daily report analysis agent reads every report and picks out episodes of non-productive time."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Отнести НПВ по договору",
+          "Assign NPT by contract"
+        ],
+        "w": [
+          "Агент классификации НПВ",
+          "NPT classification agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Агент классификации НПВ относит каждый эпизод к причине и стороне по условиям договора, пограничные проверяет инженер.",
+          "The NPT classification agent assigns each episode to a cause and a party under the contract terms; the engineer checks borderline ones."
+        ]
+      },
+      {
+        "from": [
+          2,
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Собрать акт и доказательства",
+          "Build act and evidence"
+        ],
+        "w": [
+          "Агент актов и доказательств",
+          "Act and evidence agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Агент актов и доказательств готовит акт и расчёт по ставкам, а к спорным эпизодам — пакет: записи станции ГТИ, акты, переписку.",
+          "The act and evidence agent prepares the act and rate calculation, plus a package for disputed episodes: mud logging records, acts, emails."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать с заказчиком",
+          "Agree with the customer"
+        ],
+        "w": [
+          "Руководитель проекта",
+          "Project manager"
+        ],
+        "x": "human",
+        "r": 2200,
+        "b": [
+          10,
+          300
+        ],
+        "t": [
+          "Руководитель проекта согласует акт с заказчиком на его портале — с доказательствами по каждому эпизоду это дни, а не месяц.",
+          "The project manager agrees the act with the customer on its portal — with evidence for every episode it takes days, not a month."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить о претензии",
+          "Decide on a claim"
+        ],
+        "w": [
+          "Финансовый директор",
+          "Finance director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          3,
+          40
+        ],
+        "t": [
+          "Финансовый директор решает, по каким суммам идти в претензию. Неоплаченных простоев — 20 млн ₽ в год вместо 90.",
+          "The finance director decides which amounts to claim. Unpaid downtime is ₽20M a year instead of ₽90M."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор рапортов и акты — агентам. Согласование — руководителю проекта.",
+      "Reports and acts — to the agents. Negotiation — to the project manager."
+    ]
+  },
+  "lg15-05": {
+    "ru": "7b2dfcee74",
+    "unit": "day",
+    "title": [
+      "Как сократить повторы происшествий / по известным причинам с 35% до 10%",
+      "How to cut repeat incidents from known causes / from 35% to 10%"
+    ],
+    "kc": [
+      "повторы причин",
+      "repeat causes"
+    ],
+    "stages": [
+      [
+        "Сбор фактов",
+        "Fact gathering"
+      ],
+      [
+        "Акт и причины",
+        "Report and causes"
+      ],
+      [
+        "Мероприятия",
+        "Measures"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать объяснения и фото",
+          "Collect statements, photos"
+        ],
+        "w": [
+          "Член комиссии",
+          "Commission member"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          5,
+          1800
+        ],
+        "t": [
+          "Комиссия вручную собирала объяснения, фото и записи — около 150 расследований в месяц, по 12 часов на каждое.",
+          "The commission gathered statements, photos and records by hand — about 150 investigations a month, 12 hours each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать акт",
+          "Write the report"
+        ],
+        "w": [
+          "Специалист по ОТ",
+          "Safety specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          14,
+          1200
+        ],
+        "t": [
+          "Акт расследования писали неделями: восемь часов работы специалиста по ОТ растягивались на две недели.",
+          "The investigation report took weeks: eight hours of a safety specialist’s work stretched over two weeks."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Установить причины",
+          "Establish the causes"
+        ],
+        "w": [
+          "Комиссия",
+          "Commission"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          3,
+          900
+        ],
+        "t": [
+          "Причины комиссия формулировала общими словами вроде «нарушение инструкции».",
+          "The commission put the causes in general terms like “breach of instructions”."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить мероприятия",
+          "Approve the measures"
+        ],
+        "w": [
+          "Руководитель предприятия",
+          "Enterprise head"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          3,
+          150
+        ],
+        "t": [
+          "Мероприятия утверждал руководитель предприятия — по часу на каждое расследование.",
+          "The enterprise head approved the measures — an hour per investigation."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить выполнение",
+          "Check completion"
+        ],
+        "w": [
+          "Специалист по ОТ",
+          "Safety specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          30,
+          300
+        ],
+        "t": [
+          "За выполнением мероприятий следили по таблицам, и многие так и не доводили до конца.",
+          "Measures were tracked in spreadsheets, and many were never completed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать на площадки",
+          "Notify other sites"
+        ],
+        "w": [
+          "Специалист по ОТ",
+          "Safety specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          10,
+          60
+        ],
+        "t": [
+          "Об уроках другим предприятиям писали редко, и похожие случаи повторялись: треть происшествий — по уже известным причинам.",
+          "Other enterprises were rarely told about lessons learned, and similar cases recurred: a third of incidents had already-known causes."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать материалы",
+          "Collect the materials"
+        ],
+        "w": [
+          "Агент материалов расследования",
+          "Investigation materials agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          1,
+          300
+        ],
+        "t": [
+          "Агент материалов расследования собирает сообщения, фото, объяснения, данные АСУ ТП и наряды-допуски в одно дело. Члены комиссии проверяют полноту.",
+          "The investigation materials agent collects messages, photos, statements, process control data and work permits into one file. Commission members check it is complete."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить черновик акта",
+          "Draft the report"
+        ],
+        "w": [
+          "Агент материалов расследования",
+          "Investigation materials agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          75
+        ],
+        "t": [
+          "Тот же агент готовит черновик акта по форме системы управления охраной труда.",
+          "The same agent drafts the report on the form used by the occupational safety management system."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти похожие случаи",
+          "Find similar cases"
+        ],
+        "w": [
+          "Агент причин и похожих случаев",
+          "Cause and similar case agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент причин и похожих случаев раскладывает причины по классификатору и находит похожие происшествия на других предприятиях.",
+          "At the same time the cause and similar case agent sorts the causes by the classifier and finds similar incidents at other enterprises."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Установить причины",
+          "Establish the causes"
+        ],
+        "w": [
+          "Комиссия",
+          "Commission"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          450
+        ],
+        "t": [
+          "Причины и виновных устанавливает комиссия и подписывает акт — уже с классификатором и похожими случаями перед глазами.",
+          "The commission establishes causes and responsibility and signs the report — with the classifier and similar cases in front of it."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить мероприятия",
+          "Approve the measures"
+        ],
+        "w": [
+          "Руководитель предприятия",
+          "Enterprise head"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          2,
+          100
+        ],
+        "t": [
+          "Руководитель предприятия утверждает мероприятия, которые агент предложил по похожим случаям.",
+          "The enterprise head approves the measures the agent proposed based on similar cases."
+        ]
+      },
+      {
+        "from": [
+          4,
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Разослать уроки площадкам",
+          "Send lessons to all sites"
+        ],
+        "w": [
+          "Агент мероприятий и уроков",
+          "Measures and lessons agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Агент мероприятий и уроков следит за выполнением и рассылает уроки на все площадки через корпоративный портал.",
+          "The measures and lessons agent tracks completion and sends lessons to every site through the corporate portal."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести разбор с людьми",
+          "Hold reviews with staff"
+        ],
+        "w": [
+          "Служба ОТ",
+          "Safety team"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          5,
+          300
+        ],
+        "t": [
+          "Служба ОТ проводит разборы с людьми. Происшествий по уже известным причинам — 10% вместо 35%.",
+          "The safety team holds reviews with the people. Incidents with already-known causes are down to 10% from 35%."
+        ]
+      }
+    ],
+    "end": [
+      "Материалы и уроки — агентам. Причины и виновные — комиссии.",
+      "Materials and lessons — to the agents. Causes and blame — to the commission."
+    ]
+  },
+  "lg15-06": {
+    "ru": "6bf163563e",
+    "unit": "day",
+    "title": [
+      "Как в 6 раз сократить долю оборудования / с просроченной экспертизой",
+      "How to cut the share of equipment / with overdue expert review 6 times"
+    ],
+    "kc": [
+      "просрочка ЭПБ",
+      "overdue reviews"
+    ],
+    "stages": [
+      [
+        "Реестр устройств",
+        "Device register"
+      ],
+      [
+        "План и заявки",
+        "Plan and orders"
+      ],
+      [
+        "Заключения",
+        "Conclusions"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Вести сроки в Excel",
+          "Track deadlines in Excel"
+        ],
+        "w": [
+          "Механик цеха",
+          "Shop mechanic"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          5,
+          600
+        ],
+        "t": [
+          "Сроки экспертиз шести тысяч устройств вели в Excel по цехам — около 40 таблиц.",
+          "Review deadlines for six thousand devices were kept in Excel shop by shop — about 40 spreadsheets."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Сверить с паспортами",
+          "Check against passports"
+        ],
+        "w": [
+          "Инженер по промбезопасности",
+          "Industrial safety engineer"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          10,
+          400
+        ],
+        "t": [
+          "Таблицы расходились с паспортами и 1С:ТОИР, и инженер сверял их вручную.",
+          "The spreadsheets did not match the passports and 1C:TOIR, and the engineer reconciled them by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить план экспертиз",
+          "Draw up the review plan"
+        ],
+        "w": [
+          "Инженер по промбезопасности",
+          "Industrial safety engineer"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          10,
+          200
+        ],
+        "t": [
+          "План экспертиз и освидетельствований — около 1500 в год — составляли без привязки к плановым остановам.",
+          "The plan of reviews and inspections — about 1,500 a year — was made without regard to planned shutdowns."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оформить заявки подрядчикам",
+          "Order from contractors"
+        ],
+        "w": [
+          "Инженер по промбезопасности",
+          "Industrial safety engineer"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          7,
+          250
+        ],
+        "t": [
+          "Заявки подрядчикам писали по каждому устройству, часто впритык к сроку.",
+          "Contractor orders were written for each device, often right up against the deadline."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить заключения",
+          "Check the conclusions"
+        ],
+        "w": [
+          "Инженер по промбезопасности",
+          "Industrial safety engineer"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          5,
+          190
+        ],
+        "t": [
+          "Комплектность заключений и их регистрацию в реестре Ростехнадзора проверяли выборочно.",
+          "The completeness of conclusions and their registration in the Rostekhnadzor register were checked selectively."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на предписание",
+          "Respond to an order"
+        ],
+        "w": [
+          "Служба промбезопасности",
+          "Industrial safety team"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          10,
+          300
+        ],
+        "t": [
+          "О просрочке узнавали на проверке Ростехнадзора: штраф, предписание, а иногда остановка крана посреди плана.",
+          "Overdue reviews were discovered at a Rostekhnadzor inspection: a fine, an order, and sometimes a crane stopped mid-plan."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Свести реестр устройств",
+          "Build the device register"
+        ],
+        "w": [
+          "Агент реестра устройств",
+          "Device register agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Агент реестра устройств сводит единый реестр из паспортов, 1С:ТОИР и заключений, расхождения показывает инженеру.",
+          "The device register agent builds a single register from passports, 1C:TOIR and conclusions and shows discrepancies to the engineer."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить план за полгода",
+          "Propose a plan 6 months out"
+        ],
+        "w": [
+          "Агент сроков экспертиз",
+          "Review deadline agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Агент сроков экспертиз следит за сроками ЭПБ, освидетельствований и диагностики и за полгода предлагает план с учётом плановых остановов.",
+          "The review deadline agent tracks expert review, inspection and diagnostic deadlines and proposes a plan six months ahead, fitted to planned shutdowns."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить план экспертиз",
+          "Approve the review plan"
+        ],
+        "w": [
+          "Главный инженер",
+          "Chief engineer"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          3,
+          40
+        ],
+        "t": [
+          "Главный инженер утверждает план экспертиз — уже увязанный с остановами цехов.",
+          "The chief engineer approves the review plan — already aligned with shop shutdowns."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Не успеть к сроку?",
+          "Can’t make the deadline?"
+        ],
+        "n": [
+          "Вывести из работы",
+          "Take out of service"
+        ],
+        "w": [
+          "Главный инженер",
+          "Chief engineer"
+        ],
+        "x": "human",
+        "r": 3000,
+        "t": [
+          "Если экспертизу не успеть до срока, решение о выводе крана или печи из работы принимает главный инженер.",
+          "If a review cannot be done in time, the chief engineer decides whether to take the crane or furnace out of service."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить заявки",
+          "Prepare contractor orders"
+        ],
+        "w": [
+          "Агент сроков экспертиз",
+          "Review deadline agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Заявки подрядчикам тот же агент готовит заранее — по плану, а не впритык.",
+          "The same agent prepares contractor orders early — to plan, not at the last minute."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить заключения",
+          "Check the conclusions"
+        ],
+        "w": [
+          "Агент проверки заключений",
+          "Conclusion check agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Агент проверки заключений проверяет комплектность каждого заключения и его регистрацию в реестре Ростехнадзора.",
+          "The conclusion check agent checks that every conclusion is complete and registered in the Rostekhnadzor register."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Вести проверки надзора",
+          "Handle inspections"
+        ],
+        "w": [
+          "Служба промбезопасности",
+          "Industrial safety team"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          5,
+          120
+        ],
+        "t": [
+          "Служба промбезопасности ведёт проверки Ростехнадзора. Устройств с просрочкой — 0,5% вместо 3%.",
+          "The industrial safety team handles Rostekhnadzor inspections. Devices with overdue reviews are down to 0.5% from 3%."
+        ]
+      }
+    ],
+    "end": [
+      "Реестр и сроки — агентам. Вывод из работы — главному инженеру.",
+      "Register and deadlines — to the agents. Decommissioning — to the chief engineer."
+    ]
+  },
+  "lg15-07": {
+    "ru": "27b8adb14e",
+    "unit": "day",
+    "title": [
+      "Как в 5 раз сократить закупки запчастей, / которые уже есть на складах",
+      "How to cut purchases of spare parts / already in stock 5 times"
+    ],
+    "kc": [
+      "лишние закупки",
+      "needless purchases"
+    ],
+    "stages": [
+      [
+        "Заявка цеха",
+        "Shop request"
+      ],
+      [
+        "Поиск по складам",
+        "Stock search"
+      ],
+      [
+        "Закупка и НСИ",
+        "Purchasing and data"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Оформить заявку на МТР",
+          "Raise a materials request"
+        ],
+        "w": [
+          "Механик цеха",
+          "Shop mechanic"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Цеха пяти предприятий подавали около 12 тысяч заявок на МТР в месяц — по 10 минут механика на каждую.",
+          "Shops at five enterprises raised about 12,000 materials requests a month — 10 minutes of a mechanic’s time each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать остаток по коду",
+          "Search stock by code"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          2,
+          2000
+        ],
+        "t": [
+          "Кладовщик искал деталь только по коду и только на своём складе, а в НСИ одна деталь была заведена под пятью названиями.",
+          "The storekeeper searched for a part only by code and only in his own warehouse, while master data held the same part under five names."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить закупку",
+          "Approve the purchase"
+        ],
+        "w": [
+          "Руководитель снабжения",
+          "Head of supply"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          3,
+          200
+        ],
+        "t": [
+          "Руководитель снабжения утверждал закупки, не видя остатков других предприятий.",
+          "The head of supply approved purchases without seeing other enterprises’ stock."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Закупить по заявке",
+          "Buy what was requested"
+        ],
+        "w": [
+          "Специалист по закупкам",
+          "Buyer"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Заявку отдавали в закупку целиком, хотя деталь могла лежать на соседнем складе, — лишнего покупали на 1,5 млрд ₽ в год.",
+          "The request went to purchasing in full, even if the part was lying in a neighboring warehouse — ₽1.5B a year of needless purchases."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Завести новую позицию",
+          "Create a new item"
+        ],
+        "w": [
+          "Специалист НСИ",
+          "Master data specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          3,
+          1500
+        ],
+        "t": [
+          "Не найдя деталь по коду, заводили новую позицию — так в НСИ на 400 тысяч позиций множились дубли, а неликвиды копились годами.",
+          "When a part was not found by code, a new item was created — so duplicates multiplied in the 400,000-item master data and dead stock piled up for years."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Оформить заявку на МТР",
+          "Raise a materials request"
+        ],
+        "w": [
+          "Механик цеха",
+          "Shop mechanic"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "Заявку цех оформляет как раньше — в SAP ERP или 1С:ERP своего предприятия.",
+          "The shop raises the request as before — in its enterprise’s SAP ERP or 1C:ERP."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Проверить все склады",
+          "Check every warehouse"
+        ],
+        "w": [
+          "Агент проверки заявок на МТР",
+          "Materials request check agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          50
+        ],
+        "t": [
+          "Агент проверки заявок на МТР проверяет каждую заявку по всем восьми центральным складам и предлагает резерв или перемещение.",
+          "The materials request check agent checks each request against all eight central warehouses and proposes a reservation or a transfer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти дубли и аналоги",
+          "Find duplicates and analogs"
+        ],
+        "w": [
+          "Агент поиска дублей и аналогов",
+          "Duplicate and analog search agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент поиска дублей и аналогов ищет ту же деталь под другими названиями — по каталожному номеру, чертежу и описанию.",
+          "At the same time the duplicate and analog search agent looks for the same part under other names — by catalog number, drawing and description."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подтвердить аналог",
+          "Confirm the analog"
+        ],
+        "w": [
+          "Механик цеха",
+          "Shop mechanic"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          300
+        ],
+        "t": [
+          "Замену аналогом подтверждает механик — около 1800 случаев в месяц, по 10 минут.",
+          "A mechanic confirms a replacement with an analog — about 1,800 cases a month, 10 minutes each."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить перемещение",
+          "Approve the transfer"
+        ],
+        "w": [
+          "Руководитель снабжения",
+          "Head of supply"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          200
+        ],
+        "t": [
+          "Руководитель снабжения утверждает перемещения со складов других предприятий и закупки.",
+          "The head of supply approves transfers from other enterprises’ warehouses and purchases."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Закупить недостающее",
+          "Buy only what’s missing"
+        ],
+        "w": [
+          "Специалист по закупкам",
+          "Buyer"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "В закупку уходит только то, чего нет ни на одном складе, — на пятую часть меньше позиций.",
+          "Only what is in no warehouse goes to purchasing — a fifth fewer items."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Объединить дубли в НСИ",
+          "Merge duplicate items"
+        ],
+        "w": [
+          "Агент чистки НСИ",
+          "Master data cleanup agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          2,
+          150
+        ],
+        "t": [
+          "Агент чистки НСИ готовит объединение дублей, служба НСИ его утверждает. Лишних закупок — 0,3 млрд ₽ в год вместо 1,5.",
+          "The master data cleanup agent prepares duplicate merges, and the master data team approves them. Needless purchases are ₽300M a year instead of ₽1.5B."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск по складам — агентам. Замена аналогом — механику.",
+      "Stock search — to the agents. Analog approval — to the mechanic."
+    ]
+  },
+  "lg15-08": {
+    "ru": "df84d8876b",
+    "unit": "day",
+    "title": [
+      "Как сократить переплату за доставку вахты / на 120 млн ₽ в год",
+      "How to cut rotation travel overpayment / by ₽120M a year"
+    ],
+    "kc": [
+      "переплата за вахту",
+      "travel overpayment"
+    ],
+    "stages": [
+      [
+        "График заездов",
+        "Arrival schedule"
+      ],
+      [
+        "Билеты и допуск",
+        "Tickets and medicals"
+      ],
+      [
+        "Заезд и замены",
+        "Arrival and swaps"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать списки бригад",
+          "Collect crew lists"
+        ],
+        "w": [
+          "Специалист по вахте",
+          "Rotation specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          750
+        ],
+        "t": [
+          "Специалисты по вахте собирали списки бригад по телефону — около 1500 поездок в месяц, по полчаса на каждую.",
+          "Rotation specialists collected crew lists by phone — about 1,500 trips a month, half an hour each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Утвердить график",
+          "Approve the schedule"
+        ],
+        "w": [
+          "Начальник отдела вахты",
+          "Head of rotation"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          2,
+          40
+        ],
+        "t": [
+          "Начальник отдела вахты утверждал график заездов, а бюджет поездок видел только по факту.",
+          "The head of rotation approved the arrival schedule but saw the travel budget only after the fact."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Купить билеты",
+          "Buy tickets"
+        ],
+        "w": [
+          "Специалист по вахте",
+          "Rotation specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          750
+        ],
+        "t": [
+          "Билеты покупали за несколько дней до заезда — втридорога.",
+          "Tickets were bought a few days before arrival — at triple the price."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить медосмотры",
+          "Check medicals"
+        ],
+        "w": [
+          "Специалист по вахте",
+          "Rotation specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          375
+        ],
+        "t": [
+          "Медосмотры и допуски проверяли по каждому вахтовику вручную, часто накануне выезда.",
+          "Medicals and clearances were checked by hand for each worker, often the day before departure."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти замену",
+          "Find a replacement"
+        ],
+        "w": [
+          "Мастер бригады",
+          "Crew foreman"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          1,
+          300
+        ],
+        "t": [
+          "Отмены рейсов и болезни решали в последний момент: мастер обзванивал людей и искал замену.",
+          "Cancelled flights and sick leave were handled at the last minute: the foreman phoned around for a replacement."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перебронировать билеты",
+          "Rebook tickets"
+        ],
+        "w": [
+          "Специалист по вахте",
+          "Rotation specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          300
+        ],
+        "loop": [
+          "рейс отменили — снова",
+          "flight cancelled — again"
+        ],
+        "t": [
+          "Под замену перебронировали билеты. Бригада оставалась без пересменки — вместе с поздними билетами это 150 млн ₽ переплаты в год.",
+          "Tickets were rebooked for the replacement. The crew was left without a shift change — together with late tickets that meant ₽150M a year of overpayment."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Построить график заездов",
+          "Build the arrival schedule"
+        ],
+        "w": [
+          "Агент графика заездов",
+          "Arrival schedule agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Агент графика заездов строит график по графику вахт в 1С:ЗУП и потребности объектов.",
+          "The arrival schedule agent builds the schedule from the rotation roster in 1C:ZUP and the sites’ needs."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Утвердить график и бюджет",
+          "Approve schedule and budget"
+        ],
+        "w": [
+          "Начальник отдела вахты",
+          "Head of rotation"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Начальник отдела вахты утверждает график и бюджет поездок заранее, а не по факту.",
+          "The head of rotation approves the schedule and travel budget in advance, not after the fact."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Забронировать заранее",
+          "Book in advance"
+        ],
+        "w": [
+          "Агент билетов и транспорта",
+          "Ticket and transport agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Агент билетов и транспорта заранее бронирует билеты в системе бронирования и места в вахтовом транспорте.",
+          "The ticket and transport agent books tickets in the booking system and seats on rotation transport well in advance."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Проверить медосмотры",
+          "Check medicals"
+        ],
+        "w": [
+          "Агент билетов и транспорта",
+          "Ticket and transport agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          10
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно тот же агент проверяет по медицинской системе медосмотры и допуски каждого.",
+          "At the same time the same agent checks each worker’s medicals and clearances in the medical system."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Предложить замену и маршрут",
+          "Offer a swap and route"
+        ],
+        "w": [
+          "Агент замен и срывов",
+          "Replacement and disruption agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "При отмене рейса или болезни агент замен и срывов предлагает замену и новый маршрут и предупреждает мастера в Telegram.",
+          "When a flight is cancelled or someone falls sick, the replacement and disruption agent offers a stand-in and a new route and alerts the foreman in Telegram."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить, кем заменить",
+          "Decide who replaces"
+        ],
+        "w": [
+          "Мастер бригады",
+          "Crew foreman"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.2,
+          100
+        ],
+        "t": [
+          "Кем заменить человека в бригаде, решает мастер. Переплата за доставку вахты — 30 млн ₽ в год вместо 150.",
+          "The foreman decides who replaces a crew member. Rotation travel overpayment is ₽30M a year instead of ₽150M."
+        ]
+      }
+    ],
+    "end": [
+      "График и билеты — агентам. Замены в бригаде — мастеру.",
+      "Schedules and tickets — to the agents. Crew swaps — to the foreman."
+    ]
+  },
+  "lg15-09": {
+    "ru": "bc23fe2a9b",
+    "unit": "hour",
+    "title": [
+      "Как выдавать сертификат качества на прокат / за 4 часа вместо 2 дней",
+      "How to issue a rolled steel quality certificate / in 4 hours instead of 2 days"
+    ],
+    "kc": [
+      "срок сертификата",
+      "certificate time"
+    ],
+    "stages": [
+      [
+        "Испытания",
+        "Testing"
+      ],
+      [
+        "Сверка с заказом",
+        "Order check"
+      ],
+      [
+        "Сертификат",
+        "Certificate"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Перенести результаты",
+          "Copy the lab results"
+        ],
+        "w": [
+          "Инженер ОТК",
+          "QC engineer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          6,
+          2000
+        ],
+        "t": [
+          "Инженеры ОТК вручную переносили результаты лаборатории в шаблоны — около 400 сертификатов в сутки, по 10 минут на каждый.",
+          "QC engineers copied lab results into templates by hand — about 400 certificates a day, 10 minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить марку с заказом",
+          "Check grade against order"
+        ],
+        "w": [
+          "Инженер ОТК",
+          "QC engineer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          6,
+          2000
+        ],
+        "t": [
+          "Марку стали и результаты сверяли с ГОСТ и требованиями заказа — ещё 10 минут на каждый.",
+          "The steel grade and results were checked against GOST and the order requirements — another 10 minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить по отклонениям",
+          "Decide on deviations"
+        ],
+        "w": [
+          "Инженер ОТК",
+          "QC engineer"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          4,
+          500
+        ],
+        "t": [
+          "Партии с отклонениями инженер разбирал сам — около тысячи в месяц, по полчаса на каждую.",
+          "The engineer handled batches with deviations himself — about a thousand a month, half an hour each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заполнить сертификат",
+          "Fill in the certificate"
+        ],
+        "w": [
+          "Инженер ОТК",
+          "QC engineer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          8,
+          2000
+        ],
+        "t": [
+          "Сертификат заполняли в шаблоне и связывали с отгрузкой вручную.",
+          "The certificate was filled in from a template and linked to the shipment by hand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать и отправить",
+          "Sign and send"
+        ],
+        "w": [
+          "Инженер ОТК",
+          "QC engineer"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          24,
+          400
+        ],
+        "t": [
+          "Подписанный сертификат уходил клиенту через 1–2 дня после отгрузки.",
+          "The signed certificate reached the customer one to two days after shipment."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Исправить по претензии",
+          "Fix after a claim"
+        ],
+        "w": [
+          "Инженер ОТК",
+          "QC engineer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          24,
+          300
+        ],
+        "loop": [
+          "ошибка — переделать",
+          "error — redo"
+        ],
+        "t": [
+          "Ошибки в номерах плавок и цифрах оборачивались претензиями и возвратами, и сертификат переделывали.",
+          "Errors in heat numbers and figures led to claims and returns, and the certificate had to be redone."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать данные ЛИМС",
+          "Pull LIMS data"
+        ],
+        "w": [
+          "Агент результатов испытаний",
+          "Test results agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          0
+        ],
+        "t": [
+          "Агент результатов испытаний забирает химсостав плавки и мехиспытания из ЛИМС, как только лаборатория их внесла.",
+          "The test results agent pulls the heat chemistry and mechanical test results from the LIMS as soon as the lab enters them."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с ГОСТ и заказом",
+          "Check vs GOST and order"
+        ],
+        "w": [
+          "Агент сверки с требованиями",
+          "Requirement reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          20
+        ],
+        "t": [
+          "Агент сверки с требованиями сверяет результаты с ГОСТ и требованиями заказа в SAP ERP и отмечает отклонения.",
+          "The requirement reconciliation agent checks the results against GOST and the order requirements in SAP ERP and flags deviations."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Решить судьбу партии",
+          "Decide on the batch"
+        ],
+        "w": [
+          "Инженер ОТК",
+          "QC engineer"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          2,
+          450
+        ],
+        "t": [
+          "Партии с отклонениями агент отдаёт инженеру ОТК — тот решает их судьбу.",
+          "The agent passes batches with deviations to the QC engineer, who decides their fate."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Отступление от заказа?",
+          "Deviates from the order?"
+        ],
+        "n": [
+          "Согласовать с клиентом",
+          "Agree with the customer"
+        ],
+        "w": [
+          "Менеджер",
+          "Account manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "t": [
+          "Если партия отступает от заказа, менеджер согласует это с клиентом.",
+          "If a batch deviates from the order, the account manager agrees it with the customer."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Заполнить сертификат",
+          "Fill in the certificate"
+        ],
+        "w": [
+          "Агент сертификатов",
+          "Certificate agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент сертификатов заполняет сертификат и связывает его с отгрузкой в MES.",
+          "The certificate agent fills in the certificate and links it to the shipment in the MES."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подписать сертификат",
+          "Sign the certificate"
+        ],
+        "w": [
+          "Инженер ОТК",
+          "QC engineer"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          400
+        ],
+        "t": [
+          "Инженер ОТК проверяет и подписывает готовый сертификат — пара минут вместо получаса ручной работы.",
+          "The QC engineer checks and signs the finished certificate — a couple of minutes instead of half an hour of manual work."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить через ЭДО",
+          "Send via EDI"
+        ],
+        "w": [
+          "Агент сертификатов",
+          "Certificate agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          0
+        ],
+        "t": [
+          "После подписи агент отправляет сертификат клиенту через ЭДО — через 4 часа после отгрузки, а не через два дня.",
+          "Once it is signed, the agent sends the certificate to the customer via EDI — 4 hours after shipment rather than two days."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и сертификат — агентам. Судьба партии — инженеру ОТК.",
+      "Checks and certificates — to the agents. Batch decisions — to the QC engineer."
+    ]
+  },
+  "lg15-10": {
+    "ru": "f6638ba221",
+    "unit": "day",
+    "title": [
+      "Как снизить перерасход топлива карьерной техники / с 6% до 1,5%",
+      "How to cut mining equipment fuel overuse / from 6% to 1.5%"
+    ],
+    "kc": [
+      "перерасход топлива",
+      "fuel overuse"
+    ],
+    "stages": [
+      [
+        "Заправки",
+        "Refueling"
+      ],
+      [
+        "Сверка с нормой",
+        "Norm check"
+      ],
+      [
+        "Отклонения",
+        "Deviations"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать заправку",
+          "Log the refueling"
+        ],
+        "w": [
+          "Заправщик",
+          "Fuel truck operator"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          0.1,
+          875
+        ],
+        "t": [
+          "Заправщики писали каждую заправку в бумажную ведомость — около 350 заправок в сутки в трёх карьерах.",
+          "Fuel truck operators wrote each refueling into a paper log — about 350 refuelings a day across three pits."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Перенести ведомости в 1С",
+          "Enter logs into 1C"
+        ],
+        "w": [
+          "Учётчик",
+          "Tally clerk"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          3,
+          525
+        ],
+        "t": [
+          "Учётчик переносил ведомости в 1С:ERP с опозданием в несколько дней.",
+          "A tally clerk entered the logs into 1C:ERP several days late."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести расход за месяц",
+          "Total monthly consumption"
+        ],
+        "w": [
+          "Инженер по ГСМ",
+          "Fuel engineer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          30,
+          320
+        ],
+        "t": [
+          "Расход 160 машин сводили только по итогам месяца — по два часа инженера на машину.",
+          "Consumption for 160 machines was totaled only at month-end — two engineer hours per machine."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Искать причину расхождений",
+          "Hunt for the cause of gaps"
+        ],
+        "w": [
+          "Инженер по ГСМ",
+          "Fuel engineer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          10,
+          250
+        ],
+        "t": [
+          "Расхождения между выданным топливом, датчиками и нормой были видны только в итогах. Где слив, а где неисправность, понять было уже нельзя.",
+          "Gaps between fuel issued, sensor readings and the norm showed only in the totals. By then it was impossible to tell theft from a faulty machine."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить хищение",
+          "Investigate theft"
+        ],
+        "w": [
+          "Служба безопасности",
+          "Security team"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          10,
+          200
+        ],
+        "t": [
+          "Служба безопасности проверяла подозрения спустя недели, без данных по конкретной смене.",
+          "The security team checked suspicions weeks later, without data for a specific shift."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить машину",
+          "Check the machine"
+        ],
+        "w": [
+          "Механик",
+          "Mechanic"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          3,
+          160
+        ],
+        "t": [
+          "Механики проверяли машины с растущим расходом, когда перерасход уже накопился до 6%.",
+          "Mechanics checked machines with rising consumption only after overuse had built up to 6%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Учесть заправку",
+          "Record the refueling"
+        ],
+        "w": [
+          "Агент учёта заправок",
+          "Refueling accounting agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.01,
+          30
+        ],
+        "t": [
+          "Агент учёта заправок берёт каждую заправку из учёта топливозаправщиков и сверяет с датчиками уровня — без бумажных ведомостей.",
+          "The refueling accounting agent takes each refueling from the fuel truck records and matches it with the level sensors — no paper logs."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с нормой за смену",
+          "Check each shift vs norm"
+        ],
+        "w": [
+          "Агент сверки с нормой",
+          "Norm reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          0
+        ],
+        "t": [
+          "Каждую смену агент сверки с нормой сверяет заправки, датчики, моточасы и объём работ из АСУ горного транспорта с нормой.",
+          "Every shift the norm reconciliation agent checks refuelings, sensors, engine hours and work volume from the haulage control system against the norm."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить карточку случая",
+          "Prepare a case card"
+        ],
+        "w": [
+          "Агент карточек отклонений",
+          "Deviation card agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Агент карточек отклонений готовит карточку случая: слив, приписка или машина с растущим расходом.",
+          "The deviation card agent prepares a case card: a fuel drain, padded figures or a machine with rising consumption."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить хищение",
+          "Investigate theft"
+        ],
+        "w": [
+          "Служба безопасности",
+          "Security team"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          3,
+          180
+        ],
+        "t": [
+          "Служба безопасности проверяет случаи хищений по карточке с данными смены и решает о мерах.",
+          "The security team investigates theft cases using a card with shift data and decides on measures."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать неисправность",
+          "Analyze the fault"
+        ],
+        "w": [
+          "Механик",
+          "Mechanic"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          2,
+          140
+        ],
+        "par": 1,
+        "t": [
+          "Механик тем временем разбирает машины, у которых расход растёт из-за неисправности. Перерасход — 1,5% вместо 6%.",
+          "Meanwhile a mechanic looks into machines whose consumption is rising because of a fault. Overuse is 1.5% instead of 6%."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка расхода — агентам. Хищения — службе безопасности.",
+      "Fuel checks — to the agents. Theft cases — to the security team."
+    ]
+  }
+}

@@ -1,0 +1,2873 @@
+{
+  "sm05-01": {
+    "ru": "9a5b87a301",
+    "unit": "day",
+    "title": [
+      "Как в 5 раз реже переносить / примерки из-за лаборатории",
+      "How to reschedule fittings / 5 times less often because of the lab"
+    ],
+    "kc": [
+      "переносы примерок",
+      "rescheduled fittings"
+    ],
+    "stages": [
+      [
+        "Заказ-наряд",
+        "Work order"
+      ],
+      [
+        "Сроки работ",
+        "Lab deadlines"
+      ],
+      [
+        "Примерка",
+        "Fitting"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Заполнить наряд от руки",
+          "Fill in the order by hand"
+        ],
+        "w": [
+          "Ассистент",
+          "Dental assistant"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          0.5,
+          32
+        ],
+        "t": [
+          "Ассистент заполнял заказ-наряд от руки — около 160 ортопедических работ в месяц, по 12 минут на каждую.",
+          "The assistant filled in each work order by hand — about 160 prosthetic jobs a month, 12 minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Узнать срок по телефону",
+          "Get the date by phone"
+        ],
+        "w": [
+          "Ассистент",
+          "Dental assistant"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          1,
+          13
+        ],
+        "t": [
+          "Срок лаборатория называла по телефону; его записывали в журнал, и дальше за ним никто не следил.",
+          "The lab gave the due date by phone; it went into a logbook, and nobody tracked it after that."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выяснить в день примерки",
+          "Find out on fitting day"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.2,
+          8
+        ],
+        "loop": [
+          "не готово — новый срок",
+          "not ready — new date"
+        ],
+        "t": [
+          "О том, что работа не готова, узнавали в день примерки — звонком в лабораторию, когда пациент уже ехал в клинику.",
+          "That the work was not ready came out on the day of the fitting — with a call to the lab while the patient was already on the way."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перенести примерку",
+          "Reschedule the fitting"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.2,
+          6
+        ],
+        "t": [
+          "Переносили 15% примерок: пациент приезжал зря, кресло простаивало, а новое время подбирали по телефону.",
+          "15% of fittings were rescheduled: the patient came for nothing, the chair stood idle, and a new time was found by phone."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить работу",
+          "Check the work"
+        ],
+        "w": [
+          "Врач-ортопед",
+          "Prosthodontist"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Работу на примерке проверял врач-ортопед — если она была готова.",
+          "The prosthodontist checked the work at the fitting — if it was ready."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Подготовить заказ-наряд",
+          "Prepare the work order"
+        ],
+        "w": [
+          "Агент заказ-нарядов",
+          "Work order agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент заказ-нарядов по записи врача в IDENT готовит заказ-наряд с цветом, материалом и сроком.",
+          "The work order agent prepares the order from the doctor’s notes in IDENT, with shade, material and due date."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Утвердить заказ-наряд",
+          "Approve the work order"
+        ],
+        "w": [
+          "Врач-ортопед",
+          "Prosthodontist"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Врач-ортопед проверяет и утверждает заказ-наряд — пара минут вместо заполнения от руки.",
+          "The prosthodontist checks and approves the order — a couple of minutes instead of filling it in by hand."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Отправить в лабораторию",
+          "Send to the lab"
+        ],
+        "w": [
+          "Агент заказ-нарядов",
+          "Work order agent"
+        ],
+        "x": "ai",
+        "r": 350,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Тот же агент отправляет заказ-наряд на почту лаборатории и записывает срок каждого этапа — без звонков.",
+          "The same agent emails the order to the lab and records the due date of each stage — with no calls."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить за 2 дня",
+          "Check 2 days ahead"
+        ],
+        "w": [
+          "Агент сроков лаборатории",
+          "Lab deadline agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "За 2 дня до примерки агент сроков лаборатории уточняет в лаборатории, готова ли работа, — переносят теперь 3% примерок, а не 15%.",
+          "Two days before the fitting the lab deadline agent checks with the lab whether the work is ready — now 3% of fittings are moved, not 15%."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Перенести визит заранее",
+          "Reschedule in advance"
+        ],
+        "w": [
+          "Агент переноса примерок",
+          "Fitting rescheduling agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "При задержке агент переноса примерок заранее переносит визит в WhatsApp, а освободившееся время отдаёт другим пациентам.",
+          "If the work is late, the fitting rescheduling agent moves the visit in WhatsApp in advance and gives the freed time to other patients."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить работу",
+          "Check the work"
+        ],
+        "w": [
+          "Врач-ортопед",
+          "Prosthodontist"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Работу на примерке проверяет врач-ортопед — пациент приезжает, когда она точно готова.",
+          "The prosthodontist checks the work at the fitting — the patient comes when it is definitely ready."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Нужна переделка?",
+          "Needs a remake?"
+        ],
+        "n": [
+          "Решить о переделке",
+          "Decide on a remake"
+        ],
+        "w": [
+          "Главврач",
+          "Chief physician"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "О переделках и претензиях к лаборатории решает главврач, а не агент.",
+          "Remakes and claims against the lab are decided by the chief physician, not the agent."
+        ]
+      }
+    ],
+    "end": [
+      "Наряды и сроки — агентам. Примерка — врачу-ортопеду.",
+      "Orders and deadlines — to the agents. Fittings — to the prosthodontist."
+    ]
+  },
+  "sm05-02": {
+    "ru": "b1d6b1b760",
+    "unit": "day",
+    "title": [
+      "Как удерживать на полном курсе реабилитации / на 60% больше пациентов",
+      "How to keep 60% more patients / through a full rehabilitation course"
+    ],
+    "kc": [
+      "прошли курс",
+      "completed the course"
+    ],
+    "stages": [
+      [
+        "Курс занятий",
+        "Sessions"
+      ],
+      [
+        "Между занятиями",
+        "Between sessions"
+      ],
+      [
+        "Динамика",
+        "Progress"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать на занятие",
+          "Book a session"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.5,
+          47
+        ],
+        "t": [
+          "Каждое занятие администратор записывал отдельно — около 1 400 занятий в месяц у 180 пациентов на курсах, по 2 минуты на каждое.",
+          "The administrator booked every session separately — about 1,400 sessions a month for 180 patients on courses, two minutes each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Заметить пустое окно",
+          "Notice an empty slot"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          6
+        ],
+        "loop": [
+          "пропустил — записать снова",
+          "missed — book again"
+        ],
+        "t": [
+          "О пропуске узнавали по пустому окну в расписании, а после первого облегчения пациенты пропускали всё чаще.",
+          "A missed session showed up as an empty slot in the schedule, and after the first relief patients skipped more and more."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объяснить на словах",
+          "Explain verbally"
+        ],
+        "w": [
+          "Инструктор ЛФК",
+          "Exercise therapy instructor"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Домашний комплекс инструктор объяснял на словах в конце занятия, и дома пациент половину не помнил.",
+          "The instructor explained the home exercises verbally at the end of a session, and at home the patient forgot half of them."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать шкалы из карт",
+          "Gather scores from records"
+        ],
+        "w": [
+          "Врач-реабилитолог",
+          "Rehabilitation doctor"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Перед повторным осмотром врач-реабилитолог собирал шкалы боли и подвижности из записей в МИС — по 5 минут на пациента.",
+          "Before a follow-up exam the rehabilitation doctor gathered pain and mobility scores from MIS notes — five minutes per patient."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обзвонить пропавших",
+          "Call the dropouts"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "a": [
+          7,
+          3
+        ],
+        "t": [
+          "Обзванивать пропавших было некогда, звонили редко — до конца курса доходила половина пациентов.",
+          "There was no time to call those who dropped out, so calls were rare — only half of patients finished the course."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Закрепить время занятий",
+          "Fix the session times"
+        ],
+        "w": [
+          "Агент расписания курса",
+          "Course schedule agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент расписания курса закрепляет за пациентом постоянное время на весь курс — записывать каждое занятие не нужно.",
+          "The course schedule agent fixes a regular time for the whole course — there is no need to book each session."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Перенести пропуск",
+          "Move a missed session"
+        ],
+        "w": [
+          "Агент расписания курса",
+          "Course schedule agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Если пациент не может прийти, тот же агент переносит занятие в WhatsApp, и окно не пустует.",
+          "If the patient cannot come, the same agent moves the session in WhatsApp, and the slot does not stay empty."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Прислать видео комплекса",
+          "Send the exercise video"
+        ],
+        "w": [
+          "Агент домашних упражнений",
+          "Home exercise agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Агент домашних упражнений присылает видео комплекса от инструктора и спрашивает о самочувствии.",
+          "The home exercise agent sends the instructor’s exercise video and asks how the patient feels."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Жалоба на ухудшение?",
+          "Feeling worse?"
+        ],
+        "n": [
+          "Разобрать жалобу",
+          "Review the complaint"
+        ],
+        "w": [
+          "Врач-реабилитолог",
+          "Rehabilitation doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Жалобы на ухудшение агент сразу передаёт врачу — тот решает, менять ли план.",
+          "The agent passes complaints about feeling worse straight to the doctor, who decides whether to change the plan."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Свести шкалы для врача",
+          "Compile the scores"
+        ],
+        "w": [
+          "Агент контроля динамики",
+          "Progress monitoring agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент контроля динамики сводит шкалы боли и подвижности — врач видит динамику каждого пациента без поиска по карте.",
+          "The progress monitoring agent compiles pain and mobility scores, so the doctor sees each patient’s progress without searching the records."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поправить план",
+          "Adjust the plan"
+        ],
+        "w": [
+          "Врач-реабилитолог",
+          "Rehabilitation doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          6
+        ],
+        "t": [
+          "По сводке врач-реабилитолог ведёт и меняет план восстановления.",
+          "Using the summary, the rehabilitation doctor manages and changes the recovery plan."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Поговорить о мотивации",
+          "Talk about motivation"
+        ],
+        "w": [
+          "Инструктор ЛФК",
+          "Exercise therapy instructor"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          2,
+          4
+        ],
+        "t": [
+          "С теми, кто теряет мотивацию, инструктор говорит сам — и курс теперь завершают 80% пациентов.",
+          "The instructor personally talks to those losing motivation — and 80% of patients now finish the course."
+        ]
+      }
+    ],
+    "end": [
+      "Расписание и динамика — агентам. План курса — врачу.",
+      "Schedule and progress — to the agents. The course plan — to the doctor."
+    ]
+  },
+  "sm05-03": {
+    "ru": "8ae61bc522",
+    "unit": "day",
+    "title": [
+      "Как получать от клиник-партнёров / 500 направлений на МРТ вместо 300",
+      "How to get 500 MRI referrals / from partner clinics instead of 300"
+    ],
+    "kc": [
+      "направлений в месяц",
+      "referrals a month"
+    ],
+    "stages": [
+      [
+        "Запись",
+        "Booking"
+      ],
+      [
+        "Заключение",
+        "Report"
+      ],
+      [
+        "Сверка и счёт",
+        "Billing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Подобрать слот по телефону",
+          "Find a slot by phone"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          25
+        ],
+        "t": [
+          "Около 300 направлений в месяц от 25 клиник записывали по телефону: администратор подбирал слот, по 5 минут на звонок.",
+          "About 300 referrals a month from 25 clinics were booked by phone: the administrator found a slot, five minutes per call."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Объяснить подготовку",
+          "Explain the preparation"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Как готовиться к исследованию, объясняли в том же звонке или перезванивали пациенту отдельно.",
+          "How to prepare for the scan was explained in the same call, or the patient was called back separately."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Описать исследование",
+          "Describe the scan"
+        ],
+        "w": [
+          "Врач-рентгенолог",
+          "Radiologist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "ns": 1,
+        "t": [
+          "Исследование описывал врач-рентгенолог в РИС.",
+          "The radiologist described the scan in the RIS."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отправить заключение",
+          "Send the report"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          3,
+          8
+        ],
+        "t": [
+          "Заключение направившему врачу отправляли не всегда — когда вспоминали, через несколько дней.",
+          "The report did not always reach the referring doctor — it was sent when someone remembered, days later."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать реестр вручную",
+          "Compile register by hand"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          10,
+          16
+        ],
+        "t": [
+          "Раз в месяц бухгалтер вручную собирал реестр направлений и счёт для каждой из 25 клиник — два рабочих дня.",
+          "Once a month the accountant compiled the referral register and an invoice for each of the 25 clinics by hand — two working days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Записать через Telegram",
+          "Book via Telegram"
+        ],
+        "w": [
+          "Агент записи клиник-партнёров",
+          "Partner clinic booking agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Агент записи клиник-партнёров показывает администраторам клиник свободные слоты МРТ и КТ в Telegram и записывает пациента.",
+          "The partner clinic booking agent shows clinic administrators free MRI and CT slots in Telegram and books the patient."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Прислать памятку",
+          "Send the prep guide"
+        ],
+        "w": [
+          "Агент записи клиник-партнёров",
+          "Partner clinic booking agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Тот же агент сразу присылает пациенту памятку подготовки к исследованию.",
+          "The same agent immediately sends the patient a guide on how to prepare for the scan."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Описать исследование",
+          "Describe the scan"
+        ],
+        "w": [
+          "Врач-рентгенолог",
+          "Radiologist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "ns": 1,
+        "t": [
+          "Исследование по-прежнему описывает врач-рентгенолог.",
+          "The radiologist still describes the scan."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Отправить заключение",
+          "Send the report"
+        ],
+        "w": [
+          "Агент отправки заключений",
+          "Report delivery agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Готовое описание агент отправки заключений сразу отправляет направившему врачу — каждое, а не когда вспомнят.",
+          "The report delivery agent sends every finished report to the referring doctor right away, not when someone remembers."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Вопрос от врача-партнёра?",
+          "Partner doctor’s question?"
+        ],
+        "n": [
+          "Проконсультировать врача",
+          "Consult the doctor"
+        ],
+        "w": [
+          "Врач-рентгенолог",
+          "Radiologist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Если у направившего врача есть вопросы, его консультирует врач-рентгенолог.",
+          "If the referring doctor has questions, the radiologist consults them."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Собрать реестр и счёт",
+          "Compile register, invoice"
+        ],
+        "w": [
+          "Агент сверки с партнёрами",
+          "Partner reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "В конце месяца агент сверки собирает из РИС и 1С реестр исследований и счёт для каждой клиники.",
+          "At the end of the month the reconciliation agent compiles the register of scans and an invoice for each clinic from the RIS and 1C."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Договориться об условиях",
+          "Agree on terms"
+        ],
+        "w": [
+          "Руководитель",
+          "Head of the center"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          3,
+          4
+        ],
+        "t": [
+          "Руководитель договаривается с клиниками об условиях и ценах — направлений теперь 500 в месяц вместо 300.",
+          "The head agrees terms and prices with the clinics — referrals are now 500 a month instead of 300."
+        ]
+      }
+    ],
+    "end": [
+      "Запись и счета — агентам. Описания — рентгенологу.",
+      "Booking and billing — to the agents. Reports — to the radiologist."
+    ]
+  },
+  "sm05-04": {
+    "ru": "ebb7f24ad8",
+    "unit": "day",
+    "title": [
+      "Как поднять выручку с пациента косметологии / за полгода на 70%",
+      "How to raise cosmetology revenue per patient / over six months by 70%"
+    ],
+    "kc": [
+      "выручка за 6 мес.",
+      "revenue in 6 months"
+    ],
+    "stages": [
+      [
+        "Консультация",
+        "Consultation"
+      ],
+      [
+        "Курс процедур",
+        "Procedure course"
+      ],
+      [
+        "Домашний уход",
+        "Home care"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Составить план процедур",
+          "Draw up a procedure plan"
+        ],
+        "w": [
+          "Врач-косметолог",
+          "Cosmetologist"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          0.02,
+          33
+        ],
+        "t": [
+          "На консультации врач-косметолог советовал курс из 4–6 процедур — около 200 консультаций в месяц.",
+          "At the consultation the cosmetologist recommended a course of 4–6 procedures — about 200 consultations a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Записать на одну процедуру",
+          "Book a single procedure"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          25
+        ],
+        "t": [
+          "Пациент уходил с советом на словах и записывался на одну процедуру, а не на курс.",
+          "The patient left with spoken advice and booked one procedure, not the course."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обзвонить, если успеют",
+          "Call if time allows"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          30,
+          12
+        ],
+        "t": [
+          "О следующей процедуре в нужный срок никто не напоминал: базу обзванивали изредка, когда было время.",
+          "Nobody reminded patients of the next procedure on time: the base was called only now and then, when there was time."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Записать на следующую",
+          "Book the next one"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          15
+        ],
+        "t": [
+          "На следующую процедуру записывали тех, кто вспоминал сам, — часто уже не к своему врачу.",
+          "Those who remembered on their own were booked for the next procedure — often not with their own doctor."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посоветовать уход",
+          "Advise on home care"
+        ],
+        "w": [
+          "Врач-косметолог",
+          "Cosmetologist"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.01,
+          10
+        ],
+        "t": [
+          "Домашний уход врач советовал на словах, и за полгода пациент приносил 20 тыс. ₽ и уходил в другую клинику.",
+          "The doctor advised home care verbally, and over six months a patient brought in ₽20k and left for another clinic."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Составить план процедур",
+          "Draw up a procedure plan"
+        ],
+        "w": [
+          "Врач-косметолог",
+          "Cosmetologist"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.02,
+          17
+        ],
+        "t": [
+          "План по-прежнему составляет врач-косметолог и решает о противопоказаниях, но только отмечает процедуры — сроки и цены расписывает агент.",
+          "The cosmetologist still draws up the plan and decides on contraindications, but only marks the procedures — the agent writes out dates and prices."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Прислать план и цену",
+          "Send plan and price"
+        ],
+        "w": [
+          "Агент плана процедур",
+          "Procedure plan agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "После консультации агент плана процедур присылает в WhatsApp план врача со сроками и ценой всего курса.",
+          "After the consultation the procedure plan agent sends the doctor’s plan in WhatsApp, with dates and the price of the whole course."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить в нужный день",
+          "Remind on the right day"
+        ],
+        "w": [
+          "Агент повторных визитов",
+          "Repeat visit agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент повторных визитов напоминает о следующей процедуре точно в срок, который назначил врач.",
+          "The repeat visit agent reminds the patient of the next procedure exactly when the doctor scheduled it."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Записать в YCLIENTS",
+          "Book in YCLIENTS"
+        ],
+        "w": [
+          "Агент повторных визитов",
+          "Repeat visit agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Тот же агент сразу записывает пациента в YCLIENTS — к его врачу.",
+          "The same agent books the patient in YCLIENTS right away — with their own doctor."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Пациент недоволен?",
+          "Patient unhappy?"
+        ],
+        "n": [
+          "Поговорить с пациентом",
+          "Talk to the patient"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "t": [
+          "С недовольными пациентами говорит администратор, а не агент.",
+          "The administrator, not the agent, talks to dissatisfied patients."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Собрать набор ухода",
+          "Put together a care kit"
+        ],
+        "w": [
+          "Агент домашнего ухода",
+          "Home care agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент домашнего ухода по назначениям врача собирает набор средств и предлагает заказ — за полгода пациент приносит 34 тыс. ₽ вместо 20.",
+          "The home care agent puts together a kit from the doctor’s prescriptions and offers to order it — a patient now brings in ₽34k over six months, not ₽20k."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и запись — агентам. Процедуры — врачу.",
+      "Reminders and booking — to the agents. Procedures — to the doctor."
+    ]
+  },
+  "sm05-05": {
+    "ru": "80cd352530",
+    "unit": "hour",
+    "title": [
+      "Как в 5 раз реже записывать / пациента не к тому врачу",
+      "How to book a patient with the wrong doctor / 5 times less often"
+    ],
+    "kc": [
+      "не к тому врачу",
+      "wrong doctor"
+    ],
+    "stages": [
+      [
+        "Обращение",
+        "Inquiry"
+      ],
+      [
+        "Запись к врачу",
+        "Booking"
+      ],
+      [
+        "Приём и опрос",
+        "Visit and survey"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ответить между пациентами",
+          "Reply between patients"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1.5,
+          67
+        ],
+        "t": [
+          "Администратор у стойки отвечал в мессенджерах между пациентами — около 2 000 обращений в месяц на троих.",
+          "The front-desk administrator answered messengers between patients — about 2,000 inquiries a month for three people."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Расспросить о жалобах",
+          "Ask about symptoms"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.2,
+          17
+        ],
+        "t": [
+          "О жалобах и возрасте расспрашивали коротко или не расспрашивали вовсе: у стойки стояла очередь.",
+          "Symptoms and age were asked about briefly, or not at all: there was a queue at the desk."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Записать к кому назовут",
+          "Book the doctor named"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          33
+        ],
+        "t": [
+          "Записывали к тому врачу, кого назвал пациент: с болью в груди — к неврологу, с ребёнком — к взрослому врачу.",
+          "Patients were booked with whichever doctor they named: chest pain went to a neurologist, a child to an adult doctor."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перезаписать к нужному",
+          "Rebook with the right one"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          24,
+          17
+        ],
+        "loop": [
+          "не тот врач — заново",
+          "wrong doctor — rebook"
+        ],
+        "t": [
+          "Каждый десятый приходил не к тому специалисту, и его записывали заново — ещё один визит и потерянное время врача.",
+          "One patient in ten came to the wrong specialist and had to be booked again — another visit and a doctor’s time lost."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять пациента",
+          "See the patient"
+        ],
+        "w": [
+          "Врач",
+          "Doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Приём вёл врач — иногда не того профиля, который был нужен пациенту.",
+          "The doctor saw the patient — sometimes not the specialty the patient needed."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ответить сразу",
+          "Reply at once"
+        ],
+        "w": [
+          "Агент приёма обращений",
+          "Inquiry intake agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент приёма обращений сразу отвечает в WhatsApp, Telegram и на сайте — администратору не нужно отрываться от стойки.",
+          "The inquiry intake agent replies at once in WhatsApp, Telegram and on the website — the administrator stays at the desk."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Уточнить жалобы и возраст",
+          "Clarify symptoms and age"
+        ],
+        "w": [
+          "Агент приёма обращений",
+          "Inquiry intake agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Тот же агент уточняет жалобы, возраст и прошлые визиты пациента в МИС.",
+          "The same agent clarifies symptoms, age and the patient’s past visits in the MIS."
+        ]
+      },
+      {
+        "s": 0,
+        "alt": [
+          "Опасные признаки?",
+          "Danger signs?"
+        ],
+        "n": [
+          "Позвать дежурного врача",
+          "Call the doctor on duty"
+        ],
+        "w": [
+          "Администратор + дежурный врач",
+          "Administrator + doctor on duty"
+        ],
+        "x": "human",
+        "r": 400,
+        "t": [
+          "При опасных признаках агент советует вызвать скорую и сразу зовёт администратора; срочные обращения ведут он и дежурный врач.",
+          "At danger signs the agent advises calling an ambulance and alerts the administrator; urgent inquiries go to them and the doctor on duty."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать по правилам",
+          "Route by the rules"
+        ],
+        "w": [
+          "Агент маршрутизации к врачу",
+          "Doctor routing agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент маршрутизации к врачу по правилам, которые утвердил главврач, подбирает специалиста и срочность и записывает в МИС.",
+          "The doctor routing agent picks the specialist and urgency by the rules the chief physician approved, and books in the MIS."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Разобрать спорные случаи",
+          "Handle disputed cases"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          2,
+          8
+        ],
+        "t": [
+          "Спорные обращения агент отдаёт администратору — не к тому врачу теперь попадают 2 пациента из 100, а не каждый десятый.",
+          "The agent passes disputed inquiries to the administrator — now 2 patients in 100 reach the wrong doctor, not one in ten."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Принять пациента",
+          "See the patient"
+        ],
+        "w": [
+          "Врач",
+          "Doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Приём ведёт врач нужного профиля; диагноз ставит он, а не агент.",
+          "A doctor of the right specialty sees the patient; the diagnosis is theirs, not the agent’s."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Спросить, помог ли приём",
+          "Ask if the visit helped"
+        ],
+        "w": [
+          "Агент опроса после приёма",
+          "Post-visit survey agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          24,
+          1
+        ],
+        "t": [
+          "После визита агент опроса спрашивает, помог ли приём, — так видно, где правила маршрутизации стоит поправить.",
+          "After the visit the survey agent asks whether it helped — showing where the routing rules need fixing."
+        ]
+      }
+    ],
+    "end": [
+      "Расспрос и запись — агентам. Диагноз — врачу.",
+      "Intake and booking — to the agents. Diagnosis — to the doctor."
+    ]
+  },
+  "sm05-06": {
+    "ru": "de70e16b19",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить / неоплаченные страховыми услуги по ДМС",
+      "How to cut services unpaid / by VHI insurers 4x"
+    ],
+    "kc": [
+      "не оплачено в месяц",
+      "unpaid a month"
+    ],
+    "stages": [
+      [
+        "Запись по полису",
+        "Policy booking"
+      ],
+      [
+        "Назначения",
+        "Prescriptions"
+      ],
+      [
+        "Реестр",
+        "Register"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить полис со списками",
+          "Check the policy by hand"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          0.1,
+          50
+        ],
+        "t": [
+          "Администратор вручную сверял полис со списками 12 страховых — около 1 500 визитов по ДМС в месяц, по 2 минуты на каждый.",
+          "The administrator checked each policy against the lists of 12 insurers by hand — about 1,500 VHI visits a month, two minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Назначить обследования",
+          "Prescribe tests"
+        ],
+        "w": [
+          "Врач",
+          "Doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Врач назначал обследования и процедуры, не видя, что входит в программу пациента.",
+          "The doctor prescribed tests and procedures without seeing what the patient’s plan covered."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить письмо поздно",
+          "Request a letter late"
+        ],
+        "w": [
+          "Менеджер по ДМС",
+          "VHI manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          10
+        ],
+        "t": [
+          "Назначения сверх программы со страховой почти не согласовывали: гарантийное письмо запрашивали редко и поздно.",
+          "Prescriptions beyond the plan were rarely cleared with the insurer: guarantee letters were requested seldom and late."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать реестр вручную",
+          "Compile register by hand"
+        ],
+        "w": [
+          "Менеджер по ДМС",
+          "VHI manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          30
+        ],
+        "t": [
+          "Реестры для 12 страховых собирали вручную — у каждой свои правила, около 30 часов в месяц.",
+          "Registers for 12 insurers were compiled by hand — each with its own rules, about 30 hours a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Требовать с пациента",
+          "Bill the patient later"
+        ],
+        "w": [
+          "Менеджер по ДМС",
+          "VHI manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          14,
+          20
+        ],
+        "t": [
+          "Неоплаченное страховыми — 300 тыс. ₽ в месяц — требовали с пациентов задним числом или списывали.",
+          "What insurers refused to pay — ₽300k a month — was billed to patients after the fact or written off."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проверить лимиты полиса",
+          "Check policy limits"
+        ],
+        "w": [
+          "Агент проверки полиса",
+          "Policy check agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "При записи агент проверки полиса находит программу и лимиты пациента на портале страховой.",
+          "At booking the policy check agent finds the patient’s plan and limits on the insurer’s portal."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Назначить обследования",
+          "Prescribe tests"
+        ],
+        "w": [
+          "Врач",
+          "Doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "О назначениях по-прежнему решает врач — агент в них не вмешивается.",
+          "The doctor still decides on prescriptions — the agent does not interfere."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Запросить гарантийное письмо",
+          "Request a guarantee letter"
+        ],
+        "w": [
+          "Агент гарантийных писем",
+          "Guarantee letter agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Назначения вне программы агент гарантийных писем отмечает сразу, запрашивает у страховой письмо и объясняет пациенту в WhatsApp или Telegram, что платно.",
+          "The guarantee letter agent flags prescriptions outside the plan at once, requests a letter from the insurer and tells the patient in WhatsApp or Telegram what is paid."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Страховая отказала?",
+          "Insurer refused?"
+        ],
+        "n": [
+          "Оформить согласие",
+          "Get consent to pay"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "human",
+        "r": 400,
+        "t": [
+          "Если страховая отказала, администратор оформляет согласие пациента на платные услуги — до приёма, а не после.",
+          "If the insurer refuses, the administrator obtains the patient’s consent to paid services — before the visit, not after."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Собрать реестр по правилам",
+          "Compile by insurer rules"
+        ],
+        "w": [
+          "Агент реестров для страховых",
+          "Insurer register agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Агент реестров собирает реестр из МИС и 1С по правилам каждой страховой.",
+          "The register agent compiles the register from the MIS and 1C by each insurer’s rules."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Вести спорные случаи",
+          "Handle disputed cases"
+        ],
+        "w": [
+          "Менеджер по ДМС",
+          "VHI manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          7,
+          10
+        ],
+        "t": [
+          "Менеджер по ДМС ведёт только спорные случаи со страховыми — неоплаченных услуг теперь 75 тыс. ₽ в месяц, вчетверо меньше.",
+          "The VHI manager handles only disputed cases with insurers — unpaid services are now ₽75k a month, a quarter of what they were."
+        ]
+      }
+    ],
+    "end": [
+      "Полисы и письма — агентам. Назначения — врачу.",
+      "Policies and letters — to the agents. Prescriptions — to the doctor."
+    ]
+  },
+  "sm05-07": {
+    "ru": "9e4f70cf59",
+    "unit": "hour",
+    "title": [
+      "Как сократить ошибки в схеме препаратов ЭКО / с 10% до 2%",
+      "How to cut errors in the IVF medication schedule / from 10% to 2%"
+    ],
+    "kc": [
+      "протоколы с ошибкой",
+      "flawed protocols"
+    ],
+    "stages": [
+      [
+        "Схема стимуляции",
+        "Stimulation plan"
+      ],
+      [
+        "Мониторинг",
+        "Monitoring"
+      ],
+      [
+        "Смена доз",
+        "Dose changes"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Объяснить схему на приёме",
+          "Explain at the visit"
+        ],
+        "w": [
+          "Врач-репродуктолог",
+          "Reproductive specialist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          0.5,
+          45
+        ],
+        "t": [
+          "Схему и время уколов врач-репродуктолог объяснял на приёме, а пациентка записывала в блокнот — около 90 протоколов в месяц.",
+          "The reproductive specialist explained the schedule and injection times at the visit, and the patient wrote them in a notebook — about 90 protocols a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Записать на УЗИ и анализы",
+          "Book scans and tests"
+        ],
+        "w": [
+          "Координатор",
+          "Coordinator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          4,
+          37
+        ],
+        "t": [
+          "На каждое УЗИ и анализы координатор записывал пациентку по телефону — по четыре-пять визитов на протокол.",
+          "The coordinator booked the patient by phone for every scan and test — four or five visits per protocol."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переслать новые дозы",
+          "Forward new doses"
+        ],
+        "w": [
+          "Координатор",
+          "Coordinator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          37
+        ],
+        "t": [
+          "После каждого УЗИ дозы менялись, и координатор пересылал их в WhatsApp вручную — через несколько часов, между другими делами.",
+          "Doses changed after every scan, and the coordinator forwarded them in WhatsApp by hand — hours later, between other tasks."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на вопросы",
+          "Answer dose questions"
+        ],
+        "w": [
+          "Координатор",
+          "Coordinator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          45
+        ],
+        "loop": [
+          "не поняла — переслать снова",
+          "unclear — resend"
+        ],
+        "t": [
+          "Пациентки переспрашивали дозы и время уколов, и всё равно в каждом десятом протоколе путали дозу, время или пропускали УЗИ.",
+          "Patients asked again about doses and times, and still one protocol in ten had a wrong dose or time or a missed scan."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Назначить схему",
+          "Set the schedule"
+        ],
+        "w": [
+          "Врач-репродуктолог",
+          "Reproductive specialist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.2,
+          18
+        ],
+        "t": [
+          "Протокол ведёт врач-репродуктолог: он назначает схему и меняет дозы, но больше не диктует её под запись — 12 минут вместо получаса.",
+          "The reproductive specialist runs the protocol, sets the schedule and changes doses, but no longer dictates it for notes — 12 minutes instead of half an hour."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Прислать график уколов",
+          "Send the schedule"
+        ],
+        "w": [
+          "Агент схемы препаратов",
+          "Medication schedule agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент схемы препаратов присылает пациентке график уколов и напоминает о каждой дозе с просьбой подтвердить.",
+          "The medication schedule agent sends the patient the injection schedule and reminds her of each dose, asking her to confirm."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Записать на УЗИ и анализы",
+          "Book scans and tests"
+        ],
+        "w": [
+          "Агент записи на мониторинг",
+          "Monitoring booking agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "Агент записи на мониторинг сам записывает на УЗИ и анализы по графику протокола в МИС.",
+          "The monitoring booking agent books scans and tests in the MIS according to the protocol schedule."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Прислать новые дозы",
+          "Send the new doses"
+        ],
+        "w": [
+          "Агент схемы препаратов",
+          "Medication schedule agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.2,
+          1
+        ],
+        "t": [
+          "После каждого решения врача тот же агент присылает новый график — через минуты, а не часы — и ждёт подтверждения.",
+          "After every decision by the doctor the same agent sends the new schedule — in minutes, not hours — and waits for confirmation."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Ответить по памяткам",
+          "Answer from the guides"
+        ],
+        "w": [
+          "Агент вопросов пациенток",
+          "Patient questions agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "На вопросы о препаратах агент вопросов пациенток отвечает по памяткам врача — сразу, в любое время.",
+          "The patient questions agent answers questions about the drugs from the doctor’s guides — at once, at any hour."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Жалоба на самочувствие?",
+          "Feeling unwell?"
+        ],
+        "n": [
+          "Связаться с пациенткой",
+          "Contact the patient"
+        ],
+        "w": [
+          "Врач-репродуктолог",
+          "Reproductive specialist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Жалобы на самочувствие агент не разбирает, а сразу передаёт врачу.",
+          "The agent does not handle complaints about how she feels; it passes them straight to the doctor."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поддержать пациентку",
+          "Support the patient"
+        ],
+        "w": [
+          "Координатор",
+          "Coordinator"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          1,
+          10
+        ],
+        "t": [
+          "Координатор поддерживает пациентку и решает сложные вопросы — ошибки в схеме теперь в 2% протоколов, а не в 10%.",
+          "The coordinator supports the patient and handles complex questions — schedule errors now occur in 2% of protocols, not 10%."
+        ]
+      }
+    ],
+    "end": [
+      "Схема и запись — агентам. Протокол — врачу.",
+      "Schedules and booking — to the agents. The protocol — to the doctor."
+    ]
+  },
+  "sm05-08": {
+    "ru": "d249acdd16",
+    "unit": "hour",
+    "title": [
+      "Как проводить 34 УЗИ / за смену вместо 24",
+      "How to do 34 ultrasounds / per shift instead of 24"
+    ],
+    "kc": [
+      "УЗИ за смену",
+      "scans per shift"
+    ],
+    "stages": [
+      [
+        "Исследование",
+        "Scan"
+      ],
+      [
+        "Протокол",
+        "Report"
+      ],
+      [
+        "Заключение",
+        "Conclusion"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Провести исследование",
+          "Perform the scan"
+        ],
+        "w": [
+          "Врач УЗИ",
+          "Ultrasound doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Исследование врач УЗИ проводил сам — около 3 500 УЗИ в месяц в трёх кабинетах.",
+          "The ultrasound doctor performed each scan — about 3,500 scans a month in three rooms."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Набрать протокол в МИС",
+          "Type up the report"
+        ],
+        "w": [
+          "Врач УЗИ",
+          "Ultrasound doctor"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.07,
+          233
+        ],
+        "t": [
+          "После каждого исследования врач сам набирал протокол в МИС: размеры, структуру, находки — около 4 минут.",
+          "After every scan the doctor typed the report into the MIS — sizes, structure, findings — about four minutes."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с нормами",
+          "Check against norms"
+        ],
+        "w": [
+          "Врач УЗИ",
+          "Ultrasound doctor"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.03,
+          88
+        ],
+        "t": [
+          "Нормы по возрасту врач сверял по таблицам и вписывал отклонения вручную.",
+          "The doctor checked age norms against tables and entered deviations by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти прошлое УЗИ",
+          "Find the previous scan"
+        ],
+        "w": [
+          "Врач УЗИ",
+          "Ultrasound doctor"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "a": [
+          0.03,
+          88
+        ],
+        "t": [
+          "Прошлое исследование для сравнения врач искал в МИС сам — на оформление уходило до 7 минут, пациенты ждали у кабинета.",
+          "The doctor looked up the previous scan in the MIS — paperwork took up to seven minutes while patients waited outside."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать заключение",
+          "Sign the conclusion"
+        ],
+        "w": [
+          "Врач УЗИ",
+          "Ultrasound doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          0.02,
+          30
+        ],
+        "t": [
+          "Заключение врач подписывал и отдавал пациенту на руки — за смену успевал 24 человека.",
+          "The doctor signed the conclusion and handed it to the patient — 24 people per shift."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Провести исследование",
+          "Perform the scan"
+        ],
+        "w": [
+          "Врач УЗИ",
+          "Ultrasound doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Исследование проводит врач УЗИ и по ходу вслух диктует размеры и находки в микрофон.",
+          "The ultrasound doctor performs the scan and dictates sizes and findings into the microphone along the way."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Заполнить по диктовке",
+          "Fill in from dictation"
+        ],
+        "w": [
+          "Агент диктовки протокола",
+          "Report dictation agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Агент диктовки протокола прямо во время исследования переносит слова врача в поля протокола по шаблону органа.",
+          "The report dictation agent moves the doctor’s words into the report fields by the organ template during the scan itself."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подставить нормы",
+          "Insert the norms"
+        ],
+        "w": [
+          "Агент норм и отклонений",
+          "Norms and deviations agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент норм и отклонений подставляет нормы по возрасту и полу и отмечает отклонения.",
+          "The norms and deviations agent inserts norms for age and sex and flags deviations."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Поднять прошлое УЗИ",
+          "Pull the previous scan"
+        ],
+        "w": [
+          "Агент сравнения с прошлым УЗИ",
+          "Comparison with previous ultrasound agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          0.01,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "В то же время агент сравнения поднимает из МИС прошлое исследование и показывает, что изменилось.",
+          "At the same time the comparison agent pulls the previous scan from the MIS and shows what has changed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить протокол",
+          "Check the report"
+        ],
+        "w": [
+          "Врач УЗИ",
+          "Ultrasound doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.02,
+          73
+        ],
+        "t": [
+          "Врач проверяет протокол и сам формулирует заключение — полторы минуты вместо семи.",
+          "The doctor checks the report and writes the conclusion personally — a minute and a half instead of seven."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Сложная находка?",
+          "A complex finding?"
+        ],
+        "n": [
+          "Обсудить с лечащим врачом",
+          "Discuss with the referrer"
+        ],
+        "w": [
+          "Врач УЗИ",
+          "Ultrasound doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "Сложные находки врач УЗИ обсуждает с лечащим врачом сам.",
+          "The ultrasound doctor discusses complex findings with the referring doctor personally."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подписать протокол",
+          "Sign the report"
+        ],
+        "w": [
+          "Врач УЗИ",
+          "Ultrasound doctor"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          0.01,
+          15
+        ],
+        "t": [
+          "Врач подписывает протокол электронной подписью, заключение уходит в личный кабинет, ссылка — в мессенджер. За смену — 34 УЗИ.",
+          "The doctor signs the report electronically; the conclusion goes to the patient’s account, a link to the messenger. That makes 34 scans a shift."
+        ]
+      }
+    ],
+    "end": [
+      "Протокол и нормы — агентам. Заключение — врачу.",
+      "Reports and norms — to the agents. The conclusion — to the doctor."
+    ]
+  },
+  "sm05-09": {
+    "ru": "6a41f95db0",
+    "unit": "day",
+    "title": [
+      "Как доводить отклик врача / до собеседования за 2 дня вместо 10",
+      "How to get a doctor from application / to interview in 2 days instead of 10"
+    ],
+    "kc": [
+      "до собеседования",
+      "to interview"
+    ],
+    "stages": [
+      [
+        "Вакансия",
+        "Vacancy"
+      ],
+      [
+        "Отклики",
+        "Applications"
+      ],
+      [
+        "Собеседование",
+        "Interview"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разместить между сменами",
+          "Post between shifts"
+        ],
+        "w": [
+          "Старшая медсестра",
+          "Head nurse"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          6
+        ],
+        "t": [
+          "Вакансии на hh.ru старшая медсестра размещала между сменами — около 6 открытых вакансий в месяц, описания не обновлялись.",
+          "The head nurse posted vacancies on hh.ru between shifts — about six open vacancies a month, and the postings were never updated."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разбирать раз в неделю",
+          "Review once a week"
+        ],
+        "w": [
+          "Старшая медсестра",
+          "Head nurse"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          7,
+          12
+        ],
+        "t": [
+          "Отклики разбирали раз в неделю, и сильные кандидаты успевали уйти в другие клиники.",
+          "Applications were reviewed once a week, and strong candidates had time to go to other clinics."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Позвать на собеседование",
+          "Invite to an interview"
+        ],
+        "w": [
+          "Старшая медсестра",
+          "Head nurse"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          8
+        ],
+        "t": [
+          "Кандидатов звали на собеседование по телефону, подбирая время под график главврача, — от отклика до встречи проходило 10 дней.",
+          "Candidates were invited to interviews by phone, fitting the time to the chief physician’s schedule — 10 days passed from application to meeting."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить аккредитацию",
+          "Check accreditation"
+        ],
+        "w": [
+          "Главврач",
+          "Chief physician"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          1,
+          15
+        ],
+        "loop": [
+          "не подошёл — следующий",
+          "no fit — next one"
+        ],
+        "t": [
+          "Аккредитацию и стаж проверяли уже на собеседовании — половина кандидатов не подходила, и время главврача уходило впустую.",
+          "Accreditation and experience were checked only at the interview — half the candidates did not qualify, and the chief physician’s time was wasted."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести собеседование",
+          "Hold the interview"
+        ],
+        "w": [
+          "Главврач",
+          "Chief physician"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "С подходящими главврач проводил собеседование; вакансия врача закрывалась в среднем за 60 дней.",
+          "The chief physician interviewed the suitable ones; a doctor vacancy took 60 days on average to fill."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Обновлять описания",
+          "Keep postings up to date"
+        ],
+        "w": [
+          "Агент вакансий",
+          "Vacancy agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Агент вакансий готовит и обновляет описания на hh.ru и в Telegram-каналах врачей.",
+          "The vacancy agent prepares and updates postings on hh.ru and in doctors’ Telegram channels."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Опросить в день отклика",
+          "Screen on the same day"
+        ],
+        "w": [
+          "Агент разбора откликов",
+          "Application screening agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Агент разбора откликов в тот же день спрашивает о специализации, аккредитации и графике и просит сканы документов.",
+          "The application screening agent asks about specialty, accreditation and schedule on the same day and requests scanned documents."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Записать к главврачу",
+          "Book with the chief"
+        ],
+        "w": [
+          "Агент записи на собеседование",
+          "Interview scheduling agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1.5,
+          0.5
+        ],
+        "t": [
+          "Подходящих агент записи ставит к главврачу в Яндекс Календарь и присылает ему сводку по кандидату — собеседование через 2 дня после отклика.",
+          "The scheduling agent books suitable candidates into the chief physician’s Yandex Calendar with a short summary — the interview is 2 days after the application."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Провести собеседование",
+          "Hold the interview"
+        ],
+        "w": [
+          "Главврач",
+          "Chief physician"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          8
+        ],
+        "t": [
+          "Главврач говорит только с теми, кто подходит по документам, и решает о найме.",
+          "The chief physician talks only to those whose documents fit and decides on the hire."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обсудить оплату и условия",
+          "Discuss pay and terms"
+        ],
+        "w": [
+          "Руководитель",
+          "Head of the center"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          2,
+          3
+        ],
+        "t": [
+          "Оплату и условия с кандидатом обсуждает руководитель — вакансия закрывается за 35 дней вместо 60.",
+          "The head discusses pay and terms with the candidate — a vacancy is filled in 35 days instead of 60."
+        ]
+      }
+    ],
+    "end": [
+      "Вакансии и отклики — агентам. Найм — главврачу.",
+      "Vacancies and screening — to the agents. Hiring — to the chief physician."
+    ]
+  },
+  "sm05-10": {
+    "ru": "4922111038",
+    "unit": "day",
+    "title": [
+      "Как сократить простой аппаратов из-за поверки / с 30 до 7 дней",
+      "How to cut equipment downtime for calibration / from 30 to 7 days"
+    ],
+    "kc": [
+      "дней простоя в год",
+      "downtime days a year"
+    ],
+    "stages": [
+      [
+        "Сроки",
+        "Due dates"
+      ],
+      [
+        "Заявка",
+        "Request"
+      ],
+      [
+        "Работы и акт",
+        "Work, sign-off"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Смотреть сроки в журнале",
+          "Check the logbook"
+        ],
+        "w": [
+          "Старшая медсестра",
+          "Head nurse"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          30,
+          3
+        ],
+        "t": [
+          "Сроки поверки и ТО 40 аппаратов были записаны в журнале у старшей медсестры, а напоминаний не было.",
+          "Calibration and maintenance dates for 40 devices were kept in the head nurse’s logbook, with no reminders."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заказать впритык",
+          "Order at the last minute"
+        ],
+        "w": [
+          "Старшая медсестра",
+          "Head nurse"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          14,
+          5
+        ],
+        "t": [
+          "О просроченной поверке узнавали в последний момент, когда сервисная организация уже была занята.",
+          "An overdue calibration was discovered at the last minute, when the service company was already booked up."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Добиваться даты работ",
+          "Chase a work date"
+        ],
+        "w": [
+          "Старшая медсестра",
+          "Head nurse"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          7,
+          5
+        ],
+        "loop": [
+          "занято — снова",
+          "busy — try again"
+        ],
+        "t": [
+          "Дату работ выбивали звонками и письмами, по нескольку раз, а аппаратом тем временем пользоваться было нельзя.",
+          "A work date was chased by calls and emails, several times over, while the device could not be used."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перенести приёмы",
+          "Reschedule appointments"
+        ],
+        "w": [
+          "Администратор",
+          "Administrator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          2,
+          12
+        ],
+        "t": [
+          "Администраторы обзванивали пациентов и переносили приёмы — за год набегало 30 дней простоя.",
+          "Administrators phoned patients and moved their appointments — downtime added up to 30 days a year."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Принять работы",
+          "Accept the work"
+        ],
+        "w": [
+          "Инженер по медтехнике",
+          "Medical equipment engineer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          1,
+          5
+        ],
+        "t": [
+          "Работы принимал инженер по медтехнике, подписывал акт и вносил запись в бумажный журнал.",
+          "The medical equipment engineer accepted the work, signed the certificate and entered it in the paper logbook."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Следить за сроками",
+          "Track the due dates"
+        ],
+        "w": [
+          "Агент реестра медтехники",
+          "Medical equipment register agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент реестра медтехники следит за сроками поверки, ТО и дозиметрического контроля всех 40 аппаратов.",
+          "The medical equipment register agent tracks calibration, maintenance and dosimetry deadlines for all 40 devices."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Заказать за 6 недель",
+          "Order 6 weeks ahead"
+        ],
+        "w": [
+          "Агент заявок на поверку и ТО",
+          "Calibration and maintenance request agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          3,
+          1
+        ],
+        "t": [
+          "За 6 недель агент заявок отправляет заявку на почту сервисной организации и согласует дату работ.",
+          "Six weeks ahead the request agent emails the service company and agrees the work date."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Новый подрядчик?",
+          "A new contractor?"
+        ],
+        "n": [
+          "Утвердить подрядчика",
+          "Approve the contractor"
+        ],
+        "w": [
+          "Главврач",
+          "Chief physician"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "График работ и подрядчиков утверждает главврач — агент только готовит заявку.",
+          "The chief physician approves the work schedule and contractors — the agent only prepares the request."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Выбрать окно и перенести",
+          "Pick a slot, move patients"
+        ],
+        "w": [
+          "Агент окон в расписании",
+          "Schedule window agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          1,
+          1.5
+        ],
+        "t": [
+          "Агент окон в расписании выбирает в МИС окно с наименьшей записью и заранее переносит немногих пациентов.",
+          "The schedule window agent picks the slot with the fewest bookings in the MIS and moves the few patients in advance."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Принять работы",
+          "Accept the work"
+        ],
+        "w": [
+          "Инженер или старшая медсестра",
+          "Engineer or head nurse"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          1,
+          4
+        ],
+        "t": [
+          "Работы принимает и подписывает акт инженер по медтехнике или старшая медсестра.",
+          "The medical equipment engineer or the head nurse accepts the work and signs the certificate."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Положить акт в журнал",
+          "File the certificate"
+        ],
+        "w": [
+          "Агент реестра медтехники",
+          "Medical equipment register agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Акт агент кладёт в электронный журнал к проверке — простоя за год теперь 7 дней вместо 30.",
+          "The agent files the certificate in the electronic log for inspection — downtime is now 7 days a year instead of 30."
+        ]
+      }
+    ],
+    "end": [
+      "Сроки и заявки — агентам. Приёмка работ — инженеру.",
+      "Deadlines and requests — to the agents. Acceptance — to the engineer."
+    ]
+  }
+}

@@ -1,0 +1,3003 @@
+{
+  "lg13-01": {
+    "ru": "d8cad0bf05",
+    "unit": "day",
+    "title": [
+      "Как поднять долю переданных показаний счётчиков / с 58% до 87%",
+      "How to raise the share of submitted meter readings / from 58% to 87%"
+    ],
+    "kc": [
+      "передали показания",
+      "readings submitted"
+    ],
+    "stages": [
+      [
+        "Приём показаний",
+        "Reading intake"
+      ],
+      [
+        "Проверка и ввод",
+        "Check and entry"
+      ],
+      [
+        "Начисление",
+        "Billing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять по телефону",
+          "Take readings by phone"
+        ],
+        "w": [
+          "Оператор контакт-центра",
+          "Contact center operator"
+        ],
+        "x": "ai",
+        "r": 420,
+        "a": [
+          0.1,
+          3750
+        ],
+        "t": [
+          "Показания диктовали по телефону: около 75 тыс. звонков в месяц по три минуты, в конце месяца линия не справлялась.",
+          "Readings were dictated by phone: about 75,000 calls a month at three minutes each, and at month-end the line could not cope."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Разобрать квитанции",
+          "Sort paper slips"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          3,
+          1500
+        ],
+        "t": [
+          "Около 60 тыс. бумажных квитанций в месяц собирали из ящиков в офисах и разбирали вручную — на это уходило три дня.",
+          "About 60,000 paper slips a month were collected from boxes in the offices and sorted by hand, which took three days."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вбить показания в биллинг",
+          "Key readings into billing"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          2,
+          2750
+        ],
+        "t": [
+          "Операторы вручную вбивали в биллинг показания с квитанций, сайта и звонков — около 165 тыс. строк в месяц.",
+          "Operators keyed readings from slips, the website and calls into billing by hand — about 165,000 lines a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Исправить путаницу ХВС/ГВС",
+          "Fix cold/hot mix-ups"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          5,
+          1200
+        ],
+        "loop": [
+          "перепутали — заново",
+          "mixed up — redo"
+        ],
+        "t": [
+          "Счётчики холодной и горячей воды путали при вводе. Ошибку находили по жалобе абонента и вводили показания заново.",
+          "Cold and hot water meters were mixed up during entry. The error surfaced through a customer complaint, and the readings were entered again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать жалобы на средний",
+          "Answer billing complaints"
+        ],
+        "w": [
+          "Специалист абонентского отдела",
+          "Customer service specialist"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          10,
+          4000
+        ],
+        "t": [
+          "Четыре абонента из десяти ничего не передавали, им начисляли по среднему. Потом шли жалобы и перерасчёты — около 8 тыс. в месяц.",
+          "Four customers in ten submitted nothing and were billed by the average. Then came complaints and recalculations — about 8,000 a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Напомнить за 3 дня до срока",
+          "Remind 3 days before due"
+        ],
+        "w": [
+          "Агент напоминаний о показаниях",
+          "Reading reminder agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          20
+        ],
+        "t": [
+          "За три дня до срока агент напоминаний о показаниях пишет в Telegram, VK и личный кабинет тем, кто ещё не передал.",
+          "Three days before the deadline the reading reminder agent writes in Telegram, VK and the personal account to those who have not yet submitted."
+        ]
+      },
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Принять фото счётчика",
+          "Take a meter photo"
+        ],
+        "w": [
+          "Агент приёма показаний",
+          "Reading intake agent"
+        ],
+        "x": "ai",
+        "r": 420,
+        "b": [
+          0.01,
+          60
+        ],
+        "t": [
+          "Абонент присылает фото счётчика в Telegram, VK или на сайт. Агент приёма показаний берёт его в любое время, без звонка и очереди.",
+          "The customer sends a photo of the meter in Telegram, VK or on the website. The reading intake agent takes it at any hour, with no call and no queue."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Распознать и сверить",
+          "Read and cross-check"
+        ],
+        "w": [
+          "Агент проверки показаний",
+          "Reading check agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.02,
+          120
+        ],
+        "t": [
+          "Агент проверки показаний распознаёт цифры и номер прибора и сверяет с лицевым счётом и прошлыми данными — счётчики больше не путают. При сомнении просит переснять.",
+          "The reading check agent reads the digits and the meter number and checks them against the account and past data, so meters are no longer mixed up. If in doubt, it asks for a new photo."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разобрать нечитаемые фото",
+          "Review unreadable photos"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          1,
+          750
+        ],
+        "t": [
+          "Фото, которые агент не прочитал, — около 6% — оператор разбирает сам: 750 часов в месяц вместо 9 тысяч на приём и ввод.",
+          "Photos the agent could not read — about 6% — are reviewed by an operator: 750 hours a month instead of 9,000 on intake and data entry."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Похоже на подмену счётчика?",
+          "Looks like a swapped meter?"
+        ],
+        "n": [
+          "Проверить счётчик на месте",
+          "Inspect the meter on site"
+        ],
+        "w": [
+          "Контролёр",
+          "Inspector"
+        ],
+        "x": "human",
+        "r": 450,
+        "t": [
+          "Если показания похожи на неисправный или подменённый счётчик, оператор отправляет контролёра на проверку.",
+          "If the readings suggest a faulty or swapped meter, the operator sends an inspector out to check."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать и назвать сумму",
+          "Record and quote the amount"
+        ],
+        "w": [
+          "Агент приёма показаний",
+          "Reading intake agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент приёма показаний записывает их в биллинг и сразу отвечает абоненту суммой к оплате. Показания передают 87% абонентов.",
+          "The reading intake agent records the readings in billing and replies with the amount due straight away. 87% of customers now submit readings."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать жалобы на средний",
+          "Answer billing complaints"
+        ],
+        "w": [
+          "Специалист абонентского отдела",
+          "Customer service specialist"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          7,
+          1250
+        ],
+        "t": [
+          "По среднему теперь начисляют втрое меньшему числу абонентов, и жалоб с перерасчётами втрое меньше — около 2,5 тыс. в месяц.",
+          "Three times fewer customers are now billed by the average, so complaints and recalculations are down threefold — about 2,500 a month."
+        ]
+      }
+    ],
+    "end": [
+      "Приём и сверка — агентам. Нечитаемые фото — оператору.",
+      "Intake and checks — to the agents. Unreadable photos — to the operator."
+    ]
+  },
+  "lg13-02": {
+    "ru": "989cde2e04",
+    "unit": "day",
+    "title": [
+      "Как сократить пустые выезды контролёров электросети / в 5 раз",
+      "How to send grid inspectors / on 5 times fewer wasted visits"
+    ],
+    "kc": [
+      "пустые выезды",
+      "wasted visits"
+    ],
+    "stages": [
+      [
+        "Анализ АСКУЭ",
+        "Metering analysis"
+      ],
+      [
+        "Задания и выезды",
+        "Tasks and visits"
+      ],
+      [
+        "Акт и взыскание",
+        "Report and recovery"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выборочно смотреть АСКУЭ",
+          "Spot-check metering data"
+        ],
+        "w": [
+          "Аналитик учёта",
+          "Metering analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          20,
+          1300
+        ],
+        "t": [
+          "Данные АСКУЭ — около 9 млн почасовых показаний в сутки — копились в системе. Аналитики смотрели их выборочно, раз в несколько недель.",
+          "Metering data — about 9 million hourly readings a day — piled up in the system. Analysts looked at it selectively, once every few weeks."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Свести баланс подстанций",
+          "Balance substations"
+        ],
+        "w": [
+          "Аналитик учёта",
+          "Metering analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          30,
+          800
+        ],
+        "t": [
+          "Баланс по трансформаторным подстанциям сводили в Excel раз в месяц и только по участкам с самыми большими потерями.",
+          "The transformer substation balance was put together in Excel once a month, and only for the areas with the largest losses."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить списки адресов",
+          "Make address lists"
+        ],
+        "w": [
+          "Мастер участка",
+          "Area foreman"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          5,
+          600
+        ],
+        "t": [
+          "Списки для объезда мастера составляли по жалобам соседей и старым спискам — без данных о расходе.",
+          "Foremen drew up visit lists from neighbours’ complaints and old lists — with no consumption data."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объехать адреса",
+          "Visit the addresses"
+        ],
+        "w": [
+          "Контролёр",
+          "Inspector"
+        ],
+        "x": "human",
+        "r": 550,
+        "a": [
+          3,
+          14000
+        ],
+        "t": [
+          "Около 90 контролёров объезжали адреса по этим спискам — 14 тыс. часов в месяц, и половина выездов заканчивалась ничем.",
+          "About 90 inspectors visited addresses from these lists — 14,000 hours a month — and half of the visits came to nothing."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Составить акт",
+          "Draw up the report"
+        ],
+        "w": [
+          "Контролёр",
+          "Inspector"
+        ],
+        "x": "human",
+        "r": 550,
+        "a": [
+          5,
+          1500
+        ],
+        "t": [
+          "На найденное нарушение контролёр составлял акт о безучётном потреблении — без почасовых данных объём доказать было трудно.",
+          "For each violation found the inspector drew up an unmetered-consumption report — without hourly data the volume was hard to prove."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о взыскании",
+          "Decide on recovery"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          10,
+          500
+        ],
+        "t": [
+          "Юристы решали о взыскании и обращении в полицию по актам, где доказательства собирали вручную. Сломанные счётчики месяцами висели в потерях.",
+          "Lawyers decided on recovery and on going to the police based on reports with hand-gathered evidence. Broken meters sat in the losses for months."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать показания за час",
+          "Scan each hour’s readings"
+        ],
+        "w": [
+          "Агент аномалий АСКУЭ",
+          "Metering anomaly agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.04,
+          80
+        ],
+        "t": [
+          "Агент аномалий АСКУЭ каждый час разбирает показания: резкие провалы, нулевой расход при нагрузке, вскрытие крышки, «застывшие» счётчики.",
+          "Every hour the metering anomaly agent scans the readings: sharp drops, zero consumption under load, opened covers, “frozen” meters."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "par": 1,
+        "n": [
+          "Свести баланс подстанций",
+          "Balance substations"
+        ],
+        "w": [
+          "Агент баланса подстанций",
+          "Substation balance agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Одновременно агент баланса подстанций каждый день сравнивает отпуск в сеть с суммой счётчиков за каждой трансформаторной подстанцией.",
+          "At the same time the substation balance agent compares, every day, the energy fed into each transformer substation with the sum of the meters behind it."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Выдать задания с маршрутом",
+          "Issue routed tasks"
+        ],
+        "w": [
+          "Агент заданий контролёрам",
+          "Inspector task agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.5,
+          100
+        ],
+        "t": [
+          "Агент заданий контролёрам ранжирует случаи по объёму потерь и отправляет в приложение контролёра задание с маршрутом по ГИС сетей и доказательствами для акта.",
+          "The inspector task agent ranks cases by the volume of losses and sends a task to the inspector’s app with a route from the grid GIS and evidence for the report."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Выехать по заданию",
+          "Go out on a task"
+        ],
+        "w": [
+          "Контролёр",
+          "Inspector"
+        ],
+        "x": "human",
+        "r": 550,
+        "b": [
+          2,
+          4800
+        ],
+        "t": [
+          "Контролёры едут только туда, где потери подтверждены данными, и по готовому маршруту: пустых выездов 10% вместо половины, на объезд уходит 4,8 тыс. часов вместо 14.",
+          "Inspectors go only where the losses are backed by data, along a ready route: 10% of visits are wasted instead of half, and visits take 4,800 hours instead of 14,000."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Составить акт",
+          "Draw up the report"
+        ],
+        "w": [
+          "Контролёр",
+          "Inspector"
+        ],
+        "x": "human",
+        "r": 550,
+        "b": [
+          2,
+          800
+        ],
+        "t": [
+          "Нарушение контролёр фиксирует и составляет акт о безучётном потреблении — с почасовым графиком из задания.",
+          "The inspector records the violation and draws up an unmetered-consumption report — with the hourly chart from the task."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить о взыскании",
+          "Decide on recovery"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          7,
+          300
+        ],
+        "t": [
+          "О взыскании и обращении в полицию решает юрист — по актам с почасовыми данными. Пустых выездов — 10% вместо 50%, коммерческие потери — 4% вместо 5%.",
+          "A lawyer decides on recovery and on going to the police — based on reports backed by hourly data. Only 10% of visits are wasted instead of 50%, and commercial losses are 4% instead of 5%."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск аномалий — агентам. Выезды и акты — контролёру.",
+      "Anomaly search — to the agents. Visits and reports — to the inspector."
+    ]
+  },
+  "lg13-03": {
+    "ru": "9ea182822e",
+    "unit": "hour",
+    "title": [
+      "Как сократить звонки операторам при отключениях тепла / в 10 раз",
+      "How to handle heat outages / with 10 times fewer calls to operators"
+    ],
+    "kc": [
+      "звонки операторам",
+      "calls to operators"
+    ],
+    "stages": [
+      [
+        "Отключение",
+        "Outage"
+      ],
+      [
+        "Оповещение",
+        "Notification"
+      ],
+      [
+        "Звонки и сроки",
+        "Calls and updates"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Найти дома по схеме",
+          "Find houses on the map"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          2,
+          200
+        ],
+        "t": [
+          "Какие дома затронет отключение, диспетчер искал по схемам теплосетей — около двух часов на каждое из 100 отключений в месяц.",
+          "The dispatcher worked out which houses an outage would hit from the network maps — about two hours for each of 100 outages a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обзвонить УК",
+          "Phone management firms"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          3,
+          300
+        ],
+        "t": [
+          "Потом диспетчер по одной обзванивал управляющие компании — по десятку на отключение, два-три часа.",
+          "Then the dispatcher phoned the management companies one by one — about ten per outage, two to three hours."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выложить объявление",
+          "Post a notice online"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          4,
+          100
+        ],
+        "t": [
+          "Объявление на сайте появлялось через несколько часов, когда жители уже сидели у остывших батарей.",
+          "The notice appeared on the website hours later, when residents were already sitting by cold radiators."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отвечать на звонки жителей",
+          "Answer residents’ calls"
+        ],
+        "w": [
+          "Оператор аварийной службы",
+          "Emergency line operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.1,
+          1500
+        ],
+        "t": [
+          "Жители узнавали об аварии по батареям и звонили в аварийную — около 150 звонков на отключение. Линия была занята, сроков никто не знал.",
+          "Residents learned of the outage from their radiators and called the emergency line — about 150 calls per outage. The line was busy and nobody knew the timing."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сообщить новые сроки",
+          "Pass on new times"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 650,
+        "a": [
+          3,
+          120
+        ],
+        "t": [
+          "Если сроки восстановления сдвигались, обзвон управляющих компаний начинался заново, а жители снова звонили.",
+          "If the restoration time slipped, the round of calls to management companies started again, and residents called again too."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Найти дома по схеме",
+          "Find houses on the map"
+        ],
+        "w": [
+          "Агент зоны отключения",
+          "Outage zone agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент зоны отключения по ГИС теплосетей и данным SCADA за минуты находит дома, которые затронет авария или плановое отключение.",
+          "Using the heating network GIS and SCADA data, the outage zone agent finds within minutes the houses an incident or planned outage will hit."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Подтвердить границы и сроки",
+          "Confirm area and times"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          0.5,
+          50
+        ],
+        "t": [
+          "Диспетчер проверяет список домов и подтверждает границы отключения и срок восстановления — полчаса вместо часов обзвона.",
+          "The dispatcher checks the list of houses and confirms the outage boundaries and restoration time — half an hour instead of hours on the phone."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Оповестить жителей и УК",
+          "Notify residents and firms"
+        ],
+        "w": [
+          "Агент оповещений",
+          "Notification agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.2,
+          10
+        ],
+        "t": [
+          "Агент оповещений рассылает уведомления жителям в Telegram и СМС, управляющим компаниям, в ЕДДС, на сайт и в ГИС ЖКХ — раньше, чем остынут батареи.",
+          "The notification agent alerts residents by Telegram and SMS, the management companies, the city emergency service, the website and GIS ZhKH — before the radiators go cold."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на звонки",
+          "Answer calls"
+        ],
+        "w": [
+          "Агент голосовых ответов",
+          "Voice answer agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.05,
+          150
+        ],
+        "t": [
+          "Звонков втрое меньше, и на них по адресу отвечает агент голосовых ответов: что случилось и когда дадут тепло. До оператора доходят 15 звонков из 150.",
+          "There are three times fewer calls, and the voice answer agent handles them by address: what happened and when the heat will be back. Only 15 calls in 150 reach an operator."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подтвердить новые сроки",
+          "Confirm new times"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 650,
+        "b": [
+          0.3,
+          30
+        ],
+        "t": [
+          "Если сроки сдвигаются, диспетчер подтверждает новые — без обзвона.",
+          "If the timing slips, the dispatcher confirms the new times — with no phone round."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сообщить новые сроки",
+          "Pass on new times"
+        ],
+        "w": [
+          "Агент оповещений",
+          "Notification agent"
+        ],
+        "x": "ai",
+        "r": 650,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Агент оповещений сразу сообщает новые сроки всем жителям и управляющим компаниям ещё раз.",
+          "The notification agent immediately sends the new times to all residents and management companies again."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Крупная авария?",
+          "A major incident?"
+        ],
+        "n": [
+          "Выйти к администрации и СМИ",
+          "Brief officials and media"
+        ],
+        "w": [
+          "Начальник аварийной службы",
+          "Head of emergency service"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "При крупной аварии с администрацией и СМИ говорит начальник аварийной службы — с картой домов и сроками от агента.",
+          "In a major incident the head of the emergency service speaks with the administration and the media — with the map of houses and timing from the agent."
+        ]
+      }
+    ],
+    "end": [
+      "Оповещения и звонки — агентам. Сроки — диспетчеру.",
+      "Alerts and calls — to the agents. Timing — to the dispatcher."
+    ]
+  },
+  "lg13-04": {
+    "ru": "27a27bc828",
+    "unit": "hour",
+    "title": [
+      "Как отправлять бригаду на порыв / за 7 минут вместо 50",
+      "How to dispatch a crew to a pipe burst / in 7 minutes instead of 50"
+    ],
+    "kc": [
+      "время до выезда",
+      "time to dispatch"
+    ],
+    "stages": [
+      [
+        "Сигналы",
+        "Signals"
+      ],
+      [
+        "Авария",
+        "Incident"
+      ],
+      [
+        "Бригада",
+        "Crew"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять звонок о воде",
+          "Take a call about water"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          0.1,
+          1500
+        ],
+        "t": [
+          "Диспетчеры четырёх аварийных служб принимали звонки и вручную писали заявки в журнал — около 2500 заявок в месяц.",
+          "Dispatchers at four emergency services took calls and wrote requests into a log by hand — about 2,500 requests a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти дубли по адресам",
+          "Spot duplicates by address"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          0.4,
+          600
+        ],
+        "t": [
+          "По одному порыву приходили десятки обращений с разных адресов. Понять, что это одна авария, диспетчер мог только по памяти.",
+          "A single burst brought dozens of calls from different addresses. The dispatcher could only tell from memory that it was one incident."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать порыв на магистрали",
+          "Locate the main burst"
+        ],
+        "w": [
+          "Мастер",
+          "Foreman"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1.5,
+          1000
+        ],
+        "t": [
+          "Порыв на магистрали искали по подсказкам звонящих: мастер ехал на адрес, не находил и ехал на следующий.",
+          "A burst on a water main was located from callers’ hints: the foreman drove to an address, found nothing and drove on to the next."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить бригаду",
+          "Send a crew"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          0.3,
+          400
+        ],
+        "t": [
+          "Бригаду диспетчер выбирал по рации, не видя, кто ближе. Бригады ездили по дублям, на один порыв — до трёх машин.",
+          "The dispatcher picked a crew by radio without seeing who was closest. Crews chased duplicates — up to three trucks per burst."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отключить и отремонтировать",
+          "Shut off and repair"
+        ],
+        "w": [
+          "Мастер",
+          "Foreman"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "На месте мастер решал, какие задвижки закрывать. Дома тем временем часами оставались без воды.",
+          "On site the foreman decided which valves to close. Meanwhile homes went without water for hours."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять звонки и сигналы",
+          "Take calls and signals"
+        ],
+        "w": [
+          "Агент приёма заявок",
+          "Request intake agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.02,
+          100
+        ],
+        "t": [
+          "Агент приёма заявок принимает звонки, сообщения в Telegram и сигналы датчиков давления из SCADA — все сразу, без очереди на линии.",
+          "The request intake agent takes calls, Telegram messages and pressure sensor alarms from SCADA — all at once, with no queue on the line."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Объединить в одну аварию",
+          "Merge into one incident"
+        ],
+        "w": [
+          "Агент объединения в аварии",
+          "Incident merging agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.03,
+          50
+        ],
+        "t": [
+          "Агент объединения в аварии собирает обращения с разных адресов в одну аварию по схеме сети в ГИС и показывает участок и задвижки для отключения.",
+          "The incident merging agent groups calls from different addresses into one incident using the network GIS and shows the section and valves to shut."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подобрать бригаду и наряд",
+          "Pick a crew and order"
+        ],
+        "w": [
+          "Агент нарядов аварийным бригадам",
+          "Emergency crew work order agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.02,
+          20
+        ],
+        "t": [
+          "Агент нарядов аварийным бригадам предлагает ближайшую бригаду по GPS-мониторингу, готовит наряд и оповещение жителей.",
+          "The emergency crew work order agent suggests the nearest crew from GPS tracking and prepares the work order and the notice to residents."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подтвердить и отправить",
+          "Confirm and dispatch"
+        ],
+        "w": [
+          "Диспетчер",
+          "Dispatcher"
+        ],
+        "x": "human",
+        "r": 550,
+        "b": [
+          0.05,
+          350
+        ],
+        "t": [
+          "Диспетчер подтверждает аварию и отправляет одну бригаду, а не три. От первого сигнала до выезда — 7 минут вместо 50.",
+          "The dispatcher confirms the incident and sends one crew instead of three. From the first signal to dispatch takes 7 minutes instead of 50."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отключить и отремонтировать",
+          "Shut off and repair"
+        ],
+        "w": [
+          "Мастер",
+          "Foreman"
+        ],
+        "x": "human",
+        "r": 900,
+        "ns": 1,
+        "t": [
+          "На месте мастер решает, какие задвижки закрывать и как ремонтировать, — участок и задвижки он уже видит в наряде.",
+          "On site the foreman decides which valves to close and how to repair — the section and valves are already in the work order."
+        ]
+      }
+    ],
+    "end": [
+      "Сбор звонков в аварию — агентам. Выезд — диспетчеру.",
+      "Merging calls — to the agents. Dispatch — to the dispatcher."
+    ]
+  },
+  "lg13-05": {
+    "ru": "fe376b6416",
+    "unit": "day",
+    "title": [
+      "Как поднять долю должников, оплативших долг за месяц, / с 40% до 72%",
+      "How to raise the share of debtors who pay within a month / from 40% to 72%"
+    ],
+    "kc": [
+      "погасили за месяц",
+      "paid within a month"
+    ],
+    "stages": [
+      [
+        "Долг и сегмент",
+        "Debt and segment"
+      ],
+      [
+        "Напоминание",
+        "Reminder"
+      ],
+      [
+        "Ограничение",
+        "Disconnection"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить крупных должников",
+          "List large debtors"
+        ],
+        "w": [
+          "Специалист по долгам",
+          "Debt specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          200
+        ],
+        "t": [
+          "Раз в месяц из биллинга выгружали крупных должников для обзвона. Остальным из 180 тыс. должников уходила только строка в квитанции.",
+          "Once a month large debtors were exported from billing for calls. The rest of the 180,000 debtors got just a line on their bill."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обзвонить крупных должников",
+          "Phone large debtors"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 420,
+        "a": [
+          5,
+          6000
+        ],
+        "t": [
+          "Операторы 40 офисов обзванивали крупных должников, часто по два-три раза, — около 6 тыс. часов в месяц.",
+          "Operators in 40 offices phoned large debtors, often two or three times — about 6,000 hours a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Договориться о рассрочке",
+          "Agree on installments"
+        ],
+        "w": [
+          "Специалист по долгам",
+          "Debt specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          7,
+          1500
+        ],
+        "t": [
+          "Рассрочку обсуждали в офисе или по телефону и оформляли вручную, а обещания заплатить нигде не записывали.",
+          "Installments were discussed in the office or by phone and drawn up by hand, while promises to pay were not recorded anywhere."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Напечатать уведомления",
+          "Print disconnection notices"
+        ],
+        "w": [
+          "Специалист по долгам",
+          "Debt specialist"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          10,
+          2500
+        ],
+        "t": [
+          "Уведомления об ограничении печатали и рассылали заказными письмами пачками — около 25 тыс. в месяц, законные сроки сбивались.",
+          "Disconnection notices were printed and sent by registered mail in batches — about 25,000 a month, and the legal deadlines slipped."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить оплаты",
+          "Check payments"
+        ],
+        "w": [
+          "Специалист по долгам",
+          "Debt specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          1200
+        ],
+        "t": [
+          "Перед ограничением оплату сверяли вручную по биллингу, и списки уходили с опозданием.",
+          "Before disconnection, payments were checked by hand against billing, and the lists went out late."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить списки",
+          "Approve the lists"
+        ],
+        "w": [
+          "Начальник отдела долгов",
+          "Head of debt collection"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          3,
+          160
+        ],
+        "t": [
+          "Начальник отдела утверждал списки на ограничение, собранные вручную из 40 офисов.",
+          "The head of the department approved disconnection lists collected by hand from 40 offices."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разделить должников",
+          "Segment debtors"
+        ],
+        "w": [
+          "Агент сегментации должников",
+          "Debtor segmentation agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Агент сегментации должников каждый день делит всех 180 тыс. должников по сумме, сроку и истории платежей — не только крупных.",
+          "Every day the debtor segmentation agent splits all 180,000 debtors by amount, age of debt and payment history — not just the large ones."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Написать напоминание",
+          "Send a reminder"
+        ],
+        "w": [
+          "Агент напоминаний должникам",
+          "Debtor reminder agent"
+        ],
+        "x": "ai",
+        "r": 420,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Агент напоминаний должникам пишет каждому в Telegram, СМС, на почту и в личный кабинет — с суммой и ссылкой на оплату.",
+          "The debtor reminder agent writes to each debtor in Telegram, by SMS, by email and in the personal account — with the amount and a payment link."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить рассрочку",
+          "Offer installments"
+        ],
+        "w": [
+          "Агент рассрочек и обещаний",
+          "Installment and promise agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Агент рассрочек и обещаний готовит рассрочку по утверждённым правилам, записывает обещание платежа и в срок проверяет, пришли ли деньги.",
+          "The installment and promise agent prepares installments under approved rules, records promises to pay and checks on time whether the money arrived."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Взять трудные случаи",
+          "Take the hard cases"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 420,
+        "b": [
+          2,
+          1500
+        ],
+        "t": [
+          "Оператор говорит с должниками только в трудных случаях — 1500 часов в месяц вместо 6000 на обзвон.",
+          "An operator speaks with debtors only in difficult cases — 1,500 hours a month instead of 6,000 on calls."
+        ]
+      },
+      {
+        "from": [
+          3,
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Направить уведомления",
+          "Send notices"
+        ],
+        "w": [
+          "Агент напоминаний должникам",
+          "Debtor reminder agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          1,
+          300
+        ],
+        "t": [
+          "Тот же агент в законный срок направляет уведомления об ограничении через «Госуслуги» и заказными письмами, перед списком сверяя оплату.",
+          "The same agent sends disconnection notices on time via Gosuslugi and registered mail, checking payments before the list is drawn up."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить рассрочки и списки",
+          "Approve plans and lists"
+        ],
+        "w": [
+          "Начальник отдела долгов",
+          "Head of debt collection"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          2,
+          120
+        ],
+        "t": [
+          "Начальник отдела утверждает рассрочки и списки на ограничение. За месяц долг гасят 72% должников вместо 40%.",
+          "The head of the department approves installment plans and disconnection lists. 72% of debtors pay within a month instead of 40%."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и рассрочки — агентам. Списки — начальнику отдела.",
+      "Reminders and plans — to the agents. Disconnection lists — to the head."
+    ]
+  },
+  "lg13-06": {
+    "ru": "af1e3d555a",
+    "unit": "day",
+    "title": [
+      "Как сократить возвраты заявлений о судебном приказе / в 5 раз",
+      "How to get court order applications returned / 5 times less often"
+    ],
+    "kc": [
+      "возвраты судом",
+      "returned by court"
+    ],
+    "stages": [
+      [
+        "Собственник",
+        "Owner check"
+      ],
+      [
+        "Расчёт и заявление",
+        "Debt and filing"
+      ],
+      [
+        "Исполнение",
+        "Enforcement"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Заказать выписки ЕГРН",
+          "Order EGRN extracts"
+        ],
+        "w": [
+          "Помощник юриста",
+          "Paralegal"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          5,
+          1250
+        ],
+        "t": [
+          "Помощники юристов вручную заказывали выписки ЕГРН и выясняли собственников и доли — около 3750 дел в месяц.",
+          "Paralegals ordered EGRN extracts by hand and worked out owners and shares — about 3,750 cases a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать пени в Excel",
+          "Count penalties in Excel"
+        ],
+        "w": [
+          "Помощник юриста",
+          "Paralegal"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          3,
+          1900
+        ],
+        "t": [
+          "Долг и пени считали в Excel по каждому лицевому счёту, срок давности проверяли не всегда.",
+          "Debt and penalties were calculated in Excel for each account, and the limitation period was not always checked."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напечатать заявление",
+          "Print the application"
+        ],
+        "w": [
+          "Помощник юриста",
+          "Paralegal"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          2,
+          940
+        ],
+        "t": [
+          "Заявления печатали и подшивали к расчётам — по четверть часа на каждое.",
+          "Applications were printed and attached to the calculations — a quarter of an hour each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить и подписать",
+          "Check and sign"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          2,
+          940
+        ],
+        "t": [
+          "Юрист вычитывал и подписывал каждое заявление, но ошибку в собственнике или в пенях видел не всегда.",
+          "A lawyer read and signed each application but did not always catch a wrong owner or a penalty error."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переделать возвращённое",
+          "Redo returned ones"
+        ],
+        "w": [
+          "Помощник юриста",
+          "Paralegal"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          20,
+          560
+        ],
+        "loop": [
+          "суд вернул — заново",
+          "returned — redo"
+        ],
+        "t": [
+          "Суды возвращали 15% заявлений: не тот собственник, ошибка в расчёте, долг за сроком давности. Каждое переделывали и подавали снова.",
+          "Courts returned 15% of applications: wrong owner, calculation error, debt past the limitation period. Each was redone and filed again."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить лист в ФССП",
+          "Send writs to bailiffs"
+        ],
+        "w": [
+          "Помощник юриста",
+          "Paralegal"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          14,
+          600
+        ],
+        "t": [
+          "Исполнительные листы неделями лежали в отделе, прежде чем их отправляли в ФССП или банк.",
+          "Writs of execution lay in the department for weeks before being sent to the bailiffs or a bank."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить собственника",
+          "Check the owner"
+        ],
+        "w": [
+          "Агент реестра к взысканию",
+          "Collection register agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          1,
+          60
+        ],
+        "t": [
+          "Агент реестра к взысканию формирует реестр должников из биллинга и сверяет собственников и доли по выпискам ЕГРН.",
+          "The collection register agent builds the debtor register from billing and checks owners and shares against EGRN extracts."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать долг и пени",
+          "Calculate debt and penalty"
+        ],
+        "w": [
+          "Агент расчёта долга и пени",
+          "Debt and penalty calculation agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Агент расчёта долга и пени считает пени по формуле закона и исключает суммы за пределами срока давности.",
+          "The debt and penalty calculation agent applies the statutory penalty formula and excludes amounts past the limitation period."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить к подаче",
+          "Prepare for e-filing"
+        ],
+        "w": [
+          "Агент подачи и исполнения",
+          "Filing and enforcement agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент подачи и исполнения собирает заявление для электронной подачи через ГАС «Правосудие».",
+          "The filing and enforcement agent assembles the application for electronic filing via GAS Pravosudie."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Проверить и подписать",
+          "Check and sign"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          1,
+          470
+        ],
+        "t": [
+          "Юрист по-прежнему проверяет и подписывает каждое заявление, но с готовым расчётом и выпиской — вдвое быстрее.",
+          "A lawyer still checks and signs every application, but with the calculation and extract ready — twice as fast."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать возвраты",
+          "Handle returns"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          10,
+          110
+        ],
+        "t": [
+          "Возвращённых заявлений теперь 3% вместо 15%, их юрист разбирает сам.",
+          "Only 3% of applications come back instead of 15%, and the lawyer handles them personally."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Должник возразил?",
+          "Debtor objected?"
+        ],
+        "n": [
+          "Ответить на возражение",
+          "Answer the objection"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1200,
+        "t": [
+          "Если должник прислал возражение, юрист отвечает на него сам и решает, идти ли в исковое производство.",
+          "If a debtor files an objection, the lawyer answers it personally and decides whether to sue."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Направить лист в ФССП",
+          "Send writs to bailiffs"
+        ],
+        "w": [
+          "Агент подачи и исполнения",
+          "Filing and enforcement agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Тот же агент отслеживает приказы и сразу направляет исполнительные листы в ФССП и банки через ЭДО.",
+          "The same agent tracks court orders and sends writs of execution to the bailiffs and banks via EDI straight away."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёт и подача — агентам. Подпись и споры — юристу.",
+      "Calculation and filing — to the agents. Signing and disputes — to the lawyer."
+    ]
+  },
+  "lg13-07": {
+    "ru": "cc6b13fe63",
+    "unit": "day",
+    "title": [
+      "Как отвечать на жалобы о начислениях за газ / за 2 дня вместо 12",
+      "How to answer gas billing complaints / in 2 days instead of 12"
+    ],
+    "kc": [
+      "срок ответа",
+      "answer time"
+    ],
+    "stages": [
+      [
+        "Жалоба",
+        "Complaint"
+      ],
+      [
+        "Причина",
+        "Cause"
+      ],
+      [
+        "Ответ",
+        "Answer"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Зарегистрировать жалобу",
+          "Register the complaint"
+        ],
+        "w": [
+          "Специалист абонентского отдела",
+          "Customer service specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          1,
+          500
+        ],
+        "t": [
+          "Жалобы на начисления — около 6 тыс. в месяц — приходили по почте, через «Госуслуги» и личный кабинет, их заводили в СЭД вручную.",
+          "Billing complaints — about 6,000 a month — arrived by mail, via Gosuslugi and the personal account, and were logged in the EDMS by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поднять историю счёта",
+          "Pull the account history"
+        ],
+        "w": [
+          "Специалист абонентского отдела",
+          "Customer service specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          4,
+          3000
+        ],
+        "t": [
+          "Специалист вручную поднимал историю лицевого счёта, показания, акты проверок и нормативы — до получаса на одну жалобу.",
+          "A specialist pulled the account history, readings, inspection reports and standards by hand — up to half an hour per complaint."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти причину суммы",
+          "Find the charge cause"
+        ],
+        "w": [
+          "Специалист абонентского отдела",
+          "Customer service specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          3,
+          2000
+        ],
+        "t": [
+          "Причину искал сам: истекла поверка и начислили по нормативу, ошиблись при вводе, сменилось число жильцов.",
+          "The specialist looked for the cause personally: an expired meter check and a charge by the standard, an entry error, a change in the number of residents."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать ответ и перерасчёт",
+          "Write answer and recalc"
+        ],
+        "w": [
+          "Специалист абонентского отдела",
+          "Customer service specialist"
+        ],
+        "x": "ai",
+        "r": 550,
+        "a": [
+          3,
+          1500
+        ],
+        "t": [
+          "Ответ и расчёт перерасчёта писали вручную. Очередь росла, ответ приходил через 12 дней, часть абонентов шла в надзор.",
+          "The answer and recalculation were written by hand. The queue grew, answers took 12 days, and some customers went to the regulator."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить спорный случай",
+          "Settle disputed cases"
+        ],
+        "w": [
+          "Руководитель отдела",
+          "Head of customer service"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          5,
+          200
+        ],
+        "t": [
+          "Спорные случаи доходили до руководителя абонентского отдела, когда абонент уже писал в надзор.",
+          "Disputed cases reached the head of customer service when the customer had already written to the regulator."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Зарегистрировать жалобу",
+          "Register the complaint"
+        ],
+        "w": [
+          "СЭД",
+          "EDMS"
+        ],
+        "x": "system",
+        "r": 550,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Жалоба из почты, личного кабинета или «Госуслуг» сама попадает в СЭД и сразу уходит агентам.",
+          "A complaint from mail, the personal account or Gosuslugi lands in the EDMS by itself and goes straight to the agents."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать историю счёта",
+          "Gather the account history"
+        ],
+        "w": [
+          "Агент истории лицевого счёта",
+          "Account history agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.05,
+          30
+        ],
+        "t": [
+          "Агент истории лицевого счёта собирает из биллинга начисления, показания, акты проверок и даты поверки счётчика.",
+          "The account history agent gathers charges, readings, inspection reports and meter check dates from billing."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Найти причину суммы",
+          "Find the charge cause"
+        ],
+        "w": [
+          "Агент причин начисления",
+          "Charge cause agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.05,
+          30
+        ],
+        "t": [
+          "Агент причин начисления находит причину: начисление по нормативу после истечения поверки, ошибка ввода, смена числа жильцов.",
+          "The charge cause agent finds the cause: a charge by the standard after the meter check expired, an entry error, a change in the number of residents."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить ответ и расчёт",
+          "Draft answer and recalc"
+        ],
+        "w": [
+          "Агент ответов и перерасчётов",
+          "Answer and recalculation agent"
+        ],
+        "x": "ai",
+        "r": 550,
+        "b": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Агент ответов и перерасчётов готовит понятный ответ и расчёт перерасчёта, если он положен.",
+          "The answer and recalculation agent drafts a clear answer and a recalculation where one is due."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить и утвердить",
+          "Check and approve"
+        ],
+        "w": [
+          "Специалист абонентского отдела",
+          "Customer service specialist"
+        ],
+        "x": "human",
+        "r": 550,
+        "b": [
+          1.5,
+          1000
+        ],
+        "t": [
+          "Специалист проверяет расчёт и утверждает перерасчёт — 10 минут вместо часа на жалобу. Ответ уходит за 2 дня.",
+          "A specialist checks the calculation and approves the recalculation — 10 minutes instead of an hour per complaint. The answer goes out in 2 days."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить спорный случай",
+          "Settle disputed cases"
+        ],
+        "w": [
+          "Руководитель отдела",
+          "Head of customer service"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          3,
+          150
+        ],
+        "t": [
+          "Спорные случаи решает руководитель абонентского отдела — до того, как абонент пойдёт в надзор.",
+          "The head of customer service decides disputed cases — before the customer goes to the regulator."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор жалоб — агентам. Перерасчёты — специалисту.",
+      "Complaint analysis — to the agents. Recalcs — to the specialist."
+    ]
+  },
+  "lg13-08": {
+    "ru": "7a14c4bd1a",
+    "unit": "day",
+    "title": [
+      "Как направлять договор на подключение газа / за 3 дня вместо 18",
+      "How to send a gas connection contract / in 3 days instead of 18"
+    ],
+    "kc": [
+      "срок до договора",
+      "time to contract"
+    ],
+    "stages": [
+      [
+        "Проверка заявки",
+        "Application check"
+      ],
+      [
+        "Техвозможность",
+        "Feasibility"
+      ],
+      [
+        "ТУ и договор",
+        "Specs and contract"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Проверить документы",
+          "Check documents"
+        ],
+        "w": [
+          "Специалист по подключению",
+          "Connection specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          2500
+        ],
+        "t": [
+          "Специалисты вручную проверяли каждую заявку: документы на дом и участок, план, границы газифицированного пункта — около 5 тыс. в месяц.",
+          "Specialists checked each application by hand: house and land documents, the plan, the boundaries of the gasified settlement — about 5,000 a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Вернуть на доработку",
+          "Send back for fixes"
+        ],
+        "w": [
+          "Специалист по подключению",
+          "Connection specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          830
+        ],
+        "loop": [
+          "донёс документы — снова",
+          "new papers — check again"
+        ],
+        "t": [
+          "Треть заявок возвращали на доработку казённым письмом. Заявитель не понимал, чего не хватает, и присылал снова.",
+          "A third of applications were sent back with a formal letter. Applicants did not understand what was missing and sent them again."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить техвозможность",
+          "Request feasibility"
+        ],
+        "w": [
+          "Специалист по подключению",
+          "Connection specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          400
+        ],
+        "t": [
+          "Запрос о технической возможности уходил в районный филиал письмом.",
+          "The feasibility request went to the district branch by letter."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти сеть и мощность",
+          "Find the pipe and capacity"
+        ],
+        "w": [
+          "Инженер ПТО",
+          "PTO engineer"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          7,
+          3300
+        ],
+        "t": [
+          "Инженеры в районах искали ближайший газопровод и запас мощности по схемам — ответа ждали неделями.",
+          "District engineers looked for the nearest gas pipe and spare capacity on the network maps — the answer took weeks."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подготовить ТУ и договор",
+          "Draft specs and contract"
+        ],
+        "w": [
+          "Инженер ПТО",
+          "PTO engineer"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "a": [
+          3,
+          2500
+        ],
+        "t": [
+          "ТУ и проект договора набирали вручную по типовой форме, сроки договоров срывались — 18 рабочих дней.",
+          "Specifications and the draft contract were typed up by hand on a standard form, and contract deadlines slipped — 18 business days."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проверить заявку",
+          "Check the application"
+        ],
+        "w": [
+          "Агент проверки заявок",
+          "Application check agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          80
+        ],
+        "t": [
+          "Агент проверки заявок проверяет документы и сверяет участок с выпиской ЕГРН и границами газифицированного пункта.",
+          "The application check agent checks the documents and matches the plot against the EGRN extract and the boundaries of the gasified settlement."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Запросить недостающее",
+          "Ask for missing papers"
+        ],
+        "w": [
+          "Агент проверки заявок",
+          "Application check agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          2,
+          20
+        ],
+        "t": [
+          "Недостающие документы агент сразу запрашивает у заявителя понятными словами — без казённого письма через неделю.",
+          "The agent asks the applicant for missing documents straight away in plain words — not a formal letter a week later."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Найти сеть и мощность",
+          "Find the pipe and capacity"
+        ],
+        "w": [
+          "Агент технической возможности",
+          "Technical feasibility agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          0.2,
+          60
+        ],
+        "t": [
+          "Агент технической возможности по ГИС газопроводов находит ближайшую сеть и запас мощности — без писем в районы.",
+          "The technical feasibility agent finds the nearest network and spare capacity in the gas pipeline GIS — with no letters to the districts."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подтвердить техвозможность",
+          "Confirm feasibility"
+        ],
+        "w": [
+          "Инженер ПТО",
+          "PTO engineer"
+        ],
+        "x": "human",
+        "r": 1100,
+        "b": [
+          1,
+          830
+        ],
+        "t": [
+          "Инженер ПТО подтверждает техническую возможность по готовому расчёту — 10 минут вместо часа.",
+          "A PTO engineer confirms technical feasibility from the ready calculation — 10 minutes instead of an hour."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Нужна реконструкция сети?",
+          "Network rebuild needed?"
+        ],
+        "n": [
+          "Решить сложный случай",
+          "Decide the complex case"
+        ],
+        "w": [
+          "Руководитель",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Если без реконструкции сети не обойтись, решение принимает руководитель.",
+          "If network reconstruction cannot be avoided, a manager makes the decision."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить ТУ и договор",
+          "Draft specs and contract"
+        ],
+        "w": [
+          "Агент ТУ и договоров",
+          "Specifications and contract agent"
+        ],
+        "x": "ai",
+        "r": 1100,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Агент ТУ и договоров готовит технические условия и проект договора по типовой форме и заводит план работ в 1С:ERP.",
+          "The specifications and contract agent drafts the specifications and contract on the standard form and enters the work plan in 1C:ERP."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать ТУ",
+          "Sign the specifications"
+        ],
+        "w": [
+          "Инженер ПТО",
+          "PTO engineer"
+        ],
+        "x": "human",
+        "r": 1100,
+        "b": [
+          1.5,
+          420
+        ],
+        "t": [
+          "Инженер ПТО подписывает ТУ, и договор уходит заявителю за 3 рабочих дня вместо 18.",
+          "The PTO engineer signs the specifications, and the contract goes to the applicant in 3 business days instead of 18."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка и ТУ — агентам. Подпись ТУ — инженеру.",
+      "Checks and specs — to the agents. Signing — to the engineer."
+    ]
+  },
+  "lg13-09": {
+    "ru": "eaa5618877",
+    "unit": "hour",
+    "title": [
+      "Как сократить плату за отклонения на оптовом рынке / на 150 млн ₽ в год",
+      "How to cut wholesale market imbalance charges / by ₽150M a year"
+    ],
+    "kc": [
+      "плата за отклонения",
+      "imbalance charges"
+    ],
+    "stages": [
+      [
+        "Данные",
+        "Data"
+      ],
+      [
+        "Прогноз и заявка",
+        "Forecast and bid"
+      ],
+      [
+        "Разбор",
+        "Review"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать данные и погоду",
+          "Gather data and weather"
+        ],
+        "w": [
+          "Аналитик планирования",
+          "Planning analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          3,
+          300
+        ],
+        "t": [
+          "Каждое утро группа планирования сводила в Excel данные АСКУЭ за прошлые сутки и прогноз погоды.",
+          "Every morning the planning group put the previous day’s metering data and the weather forecast together in Excel."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Обзвонить крупных клиентов",
+          "Phone large consumers"
+        ],
+        "w": [
+          "Менеджер крупных клиентов",
+          "Key account manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          2,
+          400
+        ],
+        "t": [
+          "Менеджеры обзванивали крупных потребителей и уточняли графики работы — каждую неделю, по телефону.",
+          "Managers phoned large consumers to check their operating schedules — every week, by phone."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Построить прогноз вручную",
+          "Forecast by hand"
+        ],
+        "w": [
+          "Аналитик планирования",
+          "Planning analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          5,
+          600
+        ],
+        "t": [
+          "Прогноз на сутки строили вручную по прошлому году. Ошибка — 4–5%, на праздниках и резких похолоданиях — больше.",
+          "The day-ahead forecast was built by hand from last year’s data. The error was 4–5%, and more on holidays and sudden cold snaps."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Составить почасовую заявку",
+          "Compile the hourly bid"
+        ],
+        "w": [
+          "Аналитик планирования",
+          "Planning analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          90
+        ],
+        "t": [
+          "Заявку на 24 часа вперёд сводили из прогноза и загружали в торговую систему оптового рынка.",
+          "The 24-hour day-ahead bid was compiled from the forecast and loaded into the wholesale market trading system."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить заявку",
+          "Approve the bid"
+        ],
+        "w": [
+          "Начальник планирования",
+          "Head of planning"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Начальник отдела планирования проверял и утверждал заявку каждый день, часто в последний момент.",
+          "The head of planning checked and approved the bid every day, often at the last minute."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать отклонения",
+          "Review deviations"
+        ],
+        "w": [
+          "Аналитик планирования",
+          "Planning analyst"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          24,
+          160
+        ],
+        "t": [
+          "Отклонения разбирали раз в месяц по итогу счёта — на балансирующем рынке они стоили 210 млн ₽ в год.",
+          "Deviations were reviewed once a month when the bill came in — on the balancing market they cost ₽210M a year."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать данные и погоду",
+          "Gather data and weather"
+        ],
+        "w": [
+          "Агент прогноза потребления",
+          "Consumption forecast agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          10
+        ],
+        "t": [
+          "Агент прогноза потребления каждую ночь собирает почасовые данные АСКУЭ, прогноз погоды, календарь и графики крупных потребителей.",
+          "Every night the consumption forecast agent gathers hourly metering data, the weather forecast, the calendar and large consumers’ schedules."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Уточнить графики клиентов",
+          "Clarify client schedules"
+        ],
+        "w": [
+          "Менеджер крупных клиентов",
+          "Key account manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          150
+        ],
+        "t": [
+          "Менеджеры крупных клиентов уточняют графики только там, где агент видит изменения, — 150 часов вместо 400.",
+          "Key account managers check schedules only where the agent sees changes — 150 hours instead of 400."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Построить прогноз на сутки",
+          "Forecast the next day"
+        ],
+        "w": [
+          "Агент прогноза потребления",
+          "Consumption forecast agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Агент строит почасовой прогноз на сутки вперёд с учётом погоды, праздников и графиков потребителей — ошибка около 1,5% вместо 4–5%.",
+          "The agent builds the hourly day-ahead forecast, taking weather, holidays and consumer schedules into account — with an error of about 1.5% instead of 4–5%."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Необычное событие?",
+          "An unusual event?"
+        ],
+        "n": [
+          "Скорректировать вручную",
+          "Adjust by hand"
+        ],
+        "w": [
+          "Начальник планирования",
+          "Head of planning"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "При необычных событиях — аномальном морозе, остановке крупного завода — начальник отдела правит прогноз сам.",
+          "In unusual events — an abnormal frost, a large plant shutting down — the head of planning adjusts the forecast personally."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Предложить заявку",
+          "Propose the bid"
+        ],
+        "w": [
+          "Агент заявки на рынок",
+          "Market bid agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          10
+        ],
+        "t": [
+          "Агент заявки на рынок готовит заявку на 24 часа для торговой системы оптового рынка.",
+          "The market bid agent prepares the 24-hour bid for the wholesale market trading system."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Утвердить заявку",
+          "Approve the bid"
+        ],
+        "w": [
+          "Начальник планирования",
+          "Head of planning"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Начальник отдела планирования утверждает заявку, как и раньше, — но уже по готовому прогнозу.",
+          "The head of planning approves the bid as before — but now from a ready forecast."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать отклонения",
+          "Review deviations"
+        ],
+        "w": [
+          "Агент разбора отклонений",
+          "Deviation analysis agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          2,
+          20
+        ],
+        "t": [
+          "После суток агент разбора отклонений сравнивает факт с прогнозом по группам потребителей и уточняет модель. Плата — 60 млн ₽ в год вместо 210.",
+          "After each day the deviation analysis agent compares actuals with the forecast by consumer group and refines the model. Charges are ₽60M a year instead of ₽210M."
+        ]
+      }
+    ],
+    "end": [
+      "Прогноз и заявка — агентам. Утверждение — начальнику.",
+      "Forecast and bid — to the agents. Approval — to the head of planning."
+    ]
+  },
+  "lg13-10": {
+    "ru": "7dfdf33088",
+    "unit": "day",
+    "title": [
+      "Как сократить ошибки выгрузки в ГИС ЖКХ / в 5 раз",
+      "How to get 5 times fewer / GIS ZhKH upload errors"
+    ],
+    "kc": [
+      "ошибки выгрузки",
+      "upload errors"
+    ],
+    "stages": [
+      [
+        "Сверка",
+        "Reconciliation"
+      ],
+      [
+        "Выгрузка",
+        "Upload"
+      ],
+      [
+        "Отказы",
+        "Rejections"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Свести данные в Excel",
+          "Compile data in Excel"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          3,
+          800
+        ],
+        "t": [
+          "Каждый месяц операторы сводили начисления по 800 тыс. платёжных документов из биллинга и 1С в Excel — без сверки с ГИС ЖКХ.",
+          "Every month operators compiled charges for 800,000 payment documents from billing and 1C in Excel — with no check against GIS ZhKH."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выгрузить пакетами",
+          "Upload in batches"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          3,
+          600
+        ],
+        "t": [
+          "Данные выгружали в ГИС ЖКХ пакетами вручную — по нескольку сотен пакетов в месяц.",
+          "The data was uploaded to GIS ZhKH in batches by hand — several hundred batches a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать отказы",
+          "Sort out rejections"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          10,
+          3200
+        ],
+        "t": [
+          "Около 48 тыс. документов в месяц получали отказ: адрес не совпал с ФИАС, счёт не связан с помещением, ЕЛС не найден. Каждый разбирали вручную.",
+          "About 48,000 documents a month were rejected: address not matching FIAS, account not linked to a unit, unified account ID not found. Each was sorted out by hand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Исправить и выгрузить снова",
+          "Fix and re-upload"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          5,
+          1600
+        ],
+        "loop": [
+          "снова отказ — заново",
+          "rejected again — redo"
+        ],
+        "t": [
+          "Исправленные документы выгружали заново, часть снова получала отказ. Неразмещённые копились, жители не видели начислений.",
+          "Fixed documents were uploaded again, and some were rejected again. Unposted documents piled up, and residents could not see their charges."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать с УК",
+          "Settle with managers"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          10,
+          600
+        ],
+        "t": [
+          "Сложные расхождения — чьё помещение, какой ЕЛС — выясняли с управляющими компаниями по почте и телефону.",
+          "Complex mismatches — whose unit, which unified account ID — were sorted out with management companies by email and phone."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить перед ГЖИ",
+          "Answer to the GZhI"
+        ],
+        "w": [
+          "Руководитель расчётного центра",
+          "Head of the billing center"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          10,
+          40
+        ],
+        "t": [
+          "За неразмещённые документы ГЖИ выписывала штрафы, объясняться приходилось руководителю расчётного центра.",
+          "The housing inspectorate fined the center for unposted documents, and the head of the billing center had to explain."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить счета до выгрузки",
+          "Reconcile before upload"
+        ],
+        "w": [
+          "Агент сверки лицевых счетов",
+          "Account reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "Агент сверки лицевых счетов до выгрузки сверяет счета, адреса по ФИАС и идентификаторы помещений с ГИС ЖКХ и правит типовые расхождения.",
+          "Before upload the account reconciliation agent checks accounts, FIAS addresses and unit IDs against GIS ZhKH and fixes typical mismatches."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сформировать и выгрузить",
+          "Build and upload batches"
+        ],
+        "w": [
+          "Агент выгрузки",
+          "Upload agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Агент выгрузки готовит пакеты и сам выгружает их в ГИС ЖКХ.",
+          "The upload agent prepares the batches and uploads them to GIS ZhKH itself."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Исправить отказы",
+          "Fix rejections"
+        ],
+        "w": [
+          "Агент разбора отказов",
+          "Rejection analysis agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          1,
+          100
+        ],
+        "t": [
+          "Отказов теперь 1,2% вместо 6%. Агент разбора отказов делит их по причинам, исправимые правит и выгружает сам.",
+          "Rejections are now 1.2% instead of 6%. The rejection analysis agent sorts them by cause, fixes and re-uploads the fixable ones itself."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать сложные отказы",
+          "Handle complex rejections"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          3,
+          350
+        ],
+        "t": [
+          "Остальные отказы оператор получает с подсказкой от агента — что не сходится и где искать.",
+          "The operator gets the remaining rejections with a hint from the agent — what does not match and where to look."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать с УК",
+          "Settle with managers"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          7,
+          300
+        ],
+        "t": [
+          "Сложные расхождения с управляющими компаниями оператор по-прежнему разбирает сам, но их стало меньше.",
+          "The operator still resolves complex mismatches with management companies, but there are fewer of them."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Ответить перед ГЖИ",
+          "Answer to the GZhI"
+        ],
+        "w": [
+          "Руководитель расчётного центра",
+          "Head of the billing center"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          5,
+          20
+        ],
+        "t": [
+          "Перед ГЖИ отвечает руководитель расчётного центра — теперь со сводкой по каждому отказу.",
+          "The head of the billing center answers to the housing inspectorate — now with a summary of every rejection."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка и отказы — агентам. Сложные случаи — оператору.",
+      "Checks and rejections — to the agents. Hard cases — to the operator."
+    ]
+  }
+}

@@ -1,0 +1,2747 @@
+{
+  "s18-01": {
+    "ru": "df91e60c4d",
+    "unit": "hour",
+    "title": [
+      "Как превращать в заказ / 75% вызовов эвакуатора вместо 50%",
+      "How to turn 75% of tow truck calls / into orders instead of 50%"
+    ],
+    "kc": [
+      "вызовы в заказ",
+      "calls to orders"
+    ],
+    "stages": [
+      [
+        "Вызов",
+        "Call"
+      ],
+      [
+        "Цена и подача",
+        "Price and ETA"
+      ],
+      [
+        "Заказ",
+        "Order"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Взять трубку за рулём",
+          "Answer while driving"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Водитель сам брал трубку — за рулём, на погрузке, после ночного рейса. Около 150 обращений в месяц, по четыре минуты на каждое.",
+          "The driver answered the phone himself — while driving, during loading, after a night run. About 150 inquiries a month, four minutes each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Перезвонить по пропущенным",
+          "Call back missed calls"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Пропущенным водитель перезванивал через полчаса, а клиент к тому времени уже вызвал другой эвакуатор.",
+          "The driver called back missed calls half an hour later, by which time the client had already called another tow truck."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Назвать цену на глаз",
+          "Quote a price by eye"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.05,
+          3
+        ],
+        "t": [
+          "Цену водитель называл на глаз, не спросив про заблокированные колёса и расстояние, — и потом приходилось пересчитывать.",
+          "The driver quoted a price by eye without asking about locked wheels or the distance — and then had to recalculate."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать адрес",
+          "Note the address"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.1,
+          3
+        ],
+        "t": [
+          "Адрес он записывал со слов клиента и сам вбивал в навигатор. Заказом в итоге становился каждый второй вызов.",
+          "He took the address down from the client’s words and typed it into the navigator himself. In the end only every second call became an order."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ответить в мессенджере",
+          "Reply in a messenger"
+        ],
+        "w": [
+          "Агент приёма вызовов",
+          "Call intake agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент приёма вызовов сразу отвечает в WhatsApp, Telegram и на Авито и просит геоточку, марку и состояние машины: заблокированы ли колёса, есть ли ключи.",
+          "The call intake agent replies at once in WhatsApp, Telegram and on Avito and asks for the location pin, the make and the car’s state: are the wheels locked, are there keys."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Написать по пропущенному",
+          "Text after a missed call"
+        ],
+        "w": [
+          "Агент пропущенных звонков",
+          "Missed call agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Если водитель не взял трубку, агент пропущенных звонков через минуту сам пишет клиенту — тот не успевает звонить другому.",
+          "If the driver misses a call, the missed call agent texts the client within a minute — before they have time to call someone else."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать цену и подачу",
+          "Calculate price and ETA"
+        ],
+        "w": [
+          "Агент расчёта подачи",
+          "Arrival calculation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент расчёта подачи считает цену по километрам в Яндекс Картах и время подачи и называет их клиенту.",
+          "The arrival calculation agent works out the price by kilometres in Yandex Maps and the arrival time and gives both to the client."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Кювет, грузовик или ДТП?",
+          "Ditch, truck or accident?"
+        ],
+        "n": [
+          "Решить по сложному случаю",
+          "Decide on a hard case"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Машина в кювете, грузовик или ДТП — такие случаи агент не считает сам: решает водитель и договаривается о цене.",
+          "A car in a ditch, a truck or an accident — the agent doesn’t price these: the driver decides and negotiates the price."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Отправить заказ с точкой",
+          "Send the order with a pin"
+        ],
+        "w": [
+          "Агент приёма вызовов",
+          "Call intake agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Готовый заказ — адрес, машина, цена — агент приёма вызовов отправляет водителю с точкой для навигатора.",
+          "The call intake agent sends the driver the ready order — address, car, price — with a pin for the navigator."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подтвердить, что успевает",
+          "Confirm he can make it"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.02,
+          2
+        ],
+        "t": [
+          "Водитель одним сообщением подтверждает, что успевает, — и заказом теперь становится 75% вызовов.",
+          "The driver confirms in one message that he can make it — and 75% of calls now become orders."
+        ]
+      }
+    ],
+    "end": [
+      "Ответы и расчёт — агентам. Сложные вызовы — водителю.",
+      "Replies and pricing — to the agents. Tough cases — to the driver."
+    ]
+  },
+  "s18-02": {
+    "ru": "d3d11d5669",
+    "unit": "hour",
+    "title": [
+      "Как сократить споры о цене переезда / в 5 раз",
+      "How to cut moving price disputes / 5x"
+    ],
+    "kc": [
+      "споры о цене",
+      "price disputes"
+    ],
+    "stages": [
+      [
+        "Вводные",
+        "Inputs"
+      ],
+      [
+        "Расчёт",
+        "Calculation"
+      ],
+      [
+        "Смета",
+        "Estimate"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Расспросить по телефону",
+          "Ask by phone"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.2,
+          8
+        ],
+        "t": [
+          "Цену называли по телефону со слов клиента: «вещей немного». Около 40 переездов в месяц, по 10–15 минут разговора на каждый.",
+          "The price was given by phone based on the client’s words: “not much stuff”. About 40 moves a month, 10–15 minutes of talk each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прикинуть объём на глаз",
+          "Guess the volume"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Объём, этажи и число рейсов водитель прикидывал в уме — без фото и без вопросов про лифт и разборку мебели.",
+          "The driver estimated volume, floors and number of trips in his head — no photos and no questions about the lift or furniture disassembly."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Назвать цену",
+          "Quote a price"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Цену называли одной цифрой, без перечня работ, — и клиент запоминал её как окончательную.",
+          "The price was given as a single figure with no list of work — and the client remembered it as final."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выбить доплату на месте",
+          "Fight for the surcharge"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          10
+        ],
+        "t": [
+          "На месте оказывался шкаф-купе без разборки, пятый этаж без лифта и два рейса вместо одного. Доплату приходилось выбивать: спорил каждый четвёртый клиент.",
+          "On site there was a wardrobe that wouldn’t come apart, a fifth floor with no lift and two trips instead of one. The surcharge had to be fought for: one client in four argued."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на плохой отзыв",
+          "Reply to a bad review"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "После спора клиенты писали плохие отзывы на Авито, и водитель отвечал на них вечерами.",
+          "After an argument clients left bad reviews on Avito, and the driver answered them in the evenings."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Попросить фото и список",
+          "Ask for photos and a list"
+        ],
+        "w": [
+          "Агент сбора вводных",
+          "Input collection agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          0
+        ],
+        "t": [
+          "Агент сбора вводных в WhatsApp или на Авито просит фото комнат и список крупных вещей и уточняет этажи, лифт, парковку и разборку мебели.",
+          "On WhatsApp or Avito the input collection agent asks for room photos and a list of large items and checks floors, the lift, parking and furniture disassembly."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать объём и рейсы",
+          "Calculate volume and trips"
+        ],
+        "w": [
+          "Агент расчёта объёма",
+          "Volume calculation agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент расчёта объёма считает по фото объём, время погрузки, число грузчиков и рейсов.",
+          "The volume calculation agent uses the photos to work out the volume, loading time, number of loaders and trips."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Пианино или сейф?",
+          "A piano or a safe?"
+        ],
+        "n": [
+          "Проверить нестандартное",
+          "Check unusual items"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Пианино, сейф, тяжёлые шкафы — такие сметы водитель проверяет сам и решает, нужен ли выезд на осмотр.",
+          "A piano, a safe, heavy wardrobes — the driver checks such estimates himself and decides whether a site visit is needed."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Прислать смету",
+          "Send the estimate"
+        ],
+        "w": [
+          "Агент сметы переезда",
+          "Moving estimate agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент сметы переезда присылает фиксированную смету с перечнем работ, а цены дополнительных работ прописаны в ней заранее.",
+          "The moving estimate agent sends a fixed estimate with a list of work, with prices for extra work set out in advance."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить спор по смете",
+          "Settle by the estimate"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Спор о цене теперь бывает у одного переезда из двадцати, и решается он за минуты — по смете, которую клиент уже видел.",
+          "A price dispute now comes up in one move in twenty, and it is settled in minutes — by the estimate the client has already seen."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на отзыв",
+          "Reply to a review"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Плохих отзывов стало меньше, и на редкие из них водитель отвечает — около часа в месяц.",
+          "There are fewer bad reviews, and the driver answers the rare ones — about an hour a month."
+        ]
+      }
+    ],
+    "end": [
+      "Вводные и смета — агентам. Пианино и сейфы — водителю.",
+      "Inputs and estimates — to the agents. Pianos and safes — to the driver."
+    ]
+  },
+  "s18-03": {
+    "ru": "6749b80c96",
+    "unit": "day",
+    "title": [
+      "Как сократить простой «Газели» в будни / с 8 до 2 дней в месяц",
+      "How to cut Gazelle weekday idle time / from 8 to 2 days a month"
+    ],
+    "kc": [
+      "дни простоя в будни",
+      "idle weekdays"
+    ],
+    "stages": [
+      [
+        "Список магазинов",
+        "Store list"
+      ],
+      [
+        "Предложение",
+        "Offer"
+      ],
+      [
+        "Пробная доставка",
+        "Trial delivery"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Заметить магазин по пути",
+          "Spot a store on the way"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          7,
+          2
+        ],
+        "t": [
+          "Постоянных заказчиков водитель искал от случая к случаю — замечал магазин по пути, а из 60 подходящих в городе знал от силы десяток.",
+          "The driver looked for regular clients now and then — noticing a store on the way, while of the 60 suitable ones in town he knew a dozen at most."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оставить визитку",
+          "Leave a business card"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          4
+        ],
+        "t": [
+          "В паре магазинов он оставлял визитки — без тарифов и фото машины, и до владельца они доходили не всегда.",
+          "He left business cards in a couple of stores — without rates or photos of the van, and they didn’t always reach the owner."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Перезвонить, если вспомнит",
+          "Call back, if he remembers"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          14,
+          1
+        ],
+        "t": [
+          "Перезвонить магазину водитель обычно забывал, а магазины работали с теми, кто предложил первым.",
+          "The driver usually forgot to call the store back, and the stores worked with whoever offered first."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Встретиться с владельцем",
+          "Meet the owner"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "До встречи с владельцем магазина доходило редко, и в будни «Газель» простаивала по 8 дней в месяц.",
+          "Meetings with store owners rarely happened, and on weekdays the Gazelle stood idle 8 days a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Составить список магазинов",
+          "Build a store list"
+        ],
+        "w": [
+          "Агент списка магазинов",
+          "Store list agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент списка магазинов составляет по Яндекс Картам и 2ГИС список магазинов мебели, стройматериалов и техники без своей доставки — все 60.",
+          "The store list agent uses Yandex Maps and 2GIS to list furniture, building materials and appliance stores without their own delivery — all 60."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Написать предложение",
+          "Write an offer"
+        ],
+        "w": [
+          "Агент предложений",
+          "Offer agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент предложений пишет каждому магазину в WhatsApp, Telegram или на почту: тарифы, фото машины, свободные будни.",
+          "The offer agent writes to each store on WhatsApp, Telegram or by email: rates, photos of the van, free weekdays."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить через 3 дня",
+          "Follow up in 3 days"
+        ],
+        "w": [
+          "Агент повторных касаний",
+          "Follow-up agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          3,
+          0
+        ],
+        "loop": [
+          "нет ответа — ещё раз",
+          "no reply — again"
+        ],
+        "t": [
+          "Через 3 дня агент повторных касаний напоминает о себе, отвечает на вопросы и записывает на пробную доставку в Яндекс Таблицы.",
+          "Three days later the follow-up agent checks in again, answers questions and books a trial delivery in Yandex Sheets."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сделать пробную доставку",
+          "Make a trial delivery"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Пробную доставку водитель делает сам — это первый заказ и лучший повод познакомиться.",
+          "The driver makes the trial delivery himself — it’s the first order and the best way to get acquainted."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Договориться о тарифах",
+          "Agree on rates"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "С владельцами магазинов водитель встречается сам, договаривается о тарифах и отсрочке оплаты и решает, с кем работать. Простой в будни — 2 дня в месяц.",
+          "The driver meets store owners himself, agrees on rates and payment deferral and decides whom to work with. Weekday idle time is down to 2 days a month."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск и касания — агентам. Встречи и тарифы — водителю.",
+      "Search and follow-ups — to the agents. Meetings and rates — to the driver."
+    ]
+  },
+  "s18-04": {
+    "ru": "13f05fedd9",
+    "unit": "hour",
+    "title": [
+      "Как сократить опоздания к клиентам / в 5 раз",
+      "How to cut late arrivals to clients / 5x"
+    ],
+    "kc": [
+      "опоздания",
+      "late arrivals"
+    ],
+    "stages": [
+      [
+        "Заказы дня",
+        "Day’s orders"
+      ],
+      [
+        "Маршрут",
+        "Route"
+      ],
+      [
+        "Прибытие",
+        "Arrival"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять на время клиента",
+          "Book at the client’s time"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Заказы водитель брал на то время, которое просил клиент, — около 90 в месяц, без оглядки на остальные адреса дня.",
+          "The driver took orders for whatever time the client asked — about 90 a month, without regard to the day’s other addresses."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прикинуть порядок в уме",
+          "Plan the stops in his head"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.1,
+          3
+        ],
+        "t": [
+          "Порядок объезда водитель прикидывал в уме по утрам, не глядя на пробки и окна клиентов.",
+          "The driver worked out the order of stops in his head in the morning, ignoring traffic and clients’ time windows."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ехать с юга на север",
+          "Drive south to north"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Он ездил как получится — с юга на север и обратно. Пустой пробег доходил до 70 км в день, около трёх часов за рулём впустую.",
+          "He drove as things came — south to north and back again. Empty mileage reached 70 km a day, about three hours behind the wheel for nothing."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на «вы где»",
+          "Answer “where are you”"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.1,
+          6
+        ],
+        "t": [
+          "Клиенты звонили «вы где», и водитель отвечал за рулём — по нескольку звонков в день.",
+          "Clients called asking “where are you”, and the driver answered while driving — several calls a day."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сдвинуть последний заказ",
+          "Push back the last order"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          4
+        ],
+        "t": [
+          "Последний заказ дня сдвигался на вечер, и клиент узнавал об этом в последний момент: водитель опаздывал к 35% заказов.",
+          "The last order of the day slid into the evening, and the client heard about it at the last minute: the driver was late for 35% of orders."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять на время клиента",
+          "Book at the client’s time"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Заказы водитель принимает, как раньше, — но теперь время клиента становится окном для маршрута, а не точкой.",
+          "The driver takes orders as before — but now the client’s time becomes a window for the route, not a fixed point."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Построить порядок объезда",
+          "Build the stop order"
+        ],
+        "w": [
+          "Агент маршрута дня",
+          "Daily route agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Каждое утро агент маршрута дня берёт заказы и строит порядок объезда по пробкам в Яндекс Картах — с временем погрузки и окнами клиентов.",
+          "Every morning the daily route agent takes the day’s orders and builds the stop order by traffic in Yandex Maps — with loading times and clients’ windows."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить маршрут",
+          "Approve the route"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Маршрутный лист приходит в Telegram, и водитель утверждает его за пару минут.",
+          "The route sheet arrives in Telegram, and the driver approves it in a couple of minutes."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Ехать по маршруту",
+          "Follow the route"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Водитель едет по маршрутному листу: пустой пробег — 45 км в день вместо 70, почти на час меньше за рулём.",
+          "The driver follows the route sheet: empty mileage is 45 km a day instead of 70, almost an hour less behind the wheel."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сообщить время прибытия",
+          "Send arrival times"
+        ],
+        "w": [
+          "Агент времени прибытия",
+          "Arrival time agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент времени прибытия сообщает клиентам в WhatsApp, когда приедет машина, — звонков «вы где» почти нет, а опозданий 7% вместо 35%.",
+          "The arrival time agent tells clients on WhatsApp when the van will arrive — there are almost no “where are you” calls, and late arrivals are down to 7% from 35%."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Предложить перенос",
+          "Suggest a reschedule"
+        ],
+        "w": [
+          "Агент маршрута дня",
+          "Daily route agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Если день не укладывается, агент маршрута дня заранее предлагает, какой заказ перенести.",
+          "If the day won’t fit, the daily route agent suggests in advance which order to move."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Срочный заказ днём?",
+          "Urgent order midday?"
+        ],
+        "n": [
+          "Решить, брать ли",
+          "Decide whether to take it"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Срочный заказ посреди дня агент сам не берёт: водитель решает, брать ли его, и договаривается о переносах с клиентами.",
+          "The agent doesn’t accept an urgent midday order on its own: the driver decides whether to take it and agrees reschedules with clients."
+        ]
+      }
+    ],
+    "end": [
+      "Маршрут и время — агентам. Срочные заказы — водителю.",
+      "Routes and ETAs — to the agents. Urgent orders — to the driver."
+    ]
+  },
+  "s18-05": {
+    "ru": "96aef64cca",
+    "unit": "hour",
+    "title": [
+      "Как поднять заполняемость сборного трансфера / с 50 до 80%",
+      "How to raise shared transfer occupancy / from 50% to 80%"
+    ],
+    "kc": [
+      "заполняемость",
+      "occupancy"
+    ],
+    "stages": [
+      [
+        "Заявки",
+        "Requests"
+      ],
+      [
+        "Группы",
+        "Groups"
+      ],
+      [
+        "Встреча",
+        "Pickup"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать заявку в блокнот",
+          "Log it in a notebook"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.2,
+          9
+        ],
+        "t": [
+          "Заявки приходили в WhatsApp, и водитель записывал их в блокнот — около 70 поездок в месяц в сезон, около 280 туристов.",
+          "Requests came in on WhatsApp, and the driver wrote them in a notebook — about 70 trips a month in season, some 280 tourists."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать группу вручную",
+          "Group people by hand"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          12
+        ],
+        "t": [
+          "Кого с каким рейсом посадить, водитель прикидывал сам. Рейсы часто не совпадали по времени, и минивэн ехал с тремя-четырьмя пассажирами.",
+          "The driver worked out who to seat with which flight himself. Flights often didn’t line up, and the minivan went with three or four passengers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пересобрать при задержке",
+          "Regroup after a delay"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          8
+        ],
+        "loop": [
+          "рейс задержан — снова",
+          "flight delayed — again"
+        ],
+        "t": [
+          "При задержке рейса группу пересобирали по телефону — обзванивая каждого туриста, иногда по нескольку раз за вечер.",
+          "When a flight was delayed, the group was rebuilt by phone — calling each tourist, sometimes several times in one evening."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сообщить место встречи",
+          "Share the meeting point"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.2,
+          5
+        ],
+        "t": [
+          "Место и время встречи водитель писал каждому туристу отдельно.",
+          "The driver wrote the meeting place and time to each tourist separately."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Встретить в аэропорту",
+          "Meet at the airport"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "В аэропорту водитель встречал туристов сам — и часто вёз на курорт полупустую машину: заполняемость была 50%.",
+          "The driver met the tourists at the airport himself — and often drove a half-empty van to the resort: occupancy was 50%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять заявку",
+          "Take the request"
+        ],
+        "w": [
+          "Агент заявок на трансфер",
+          "Transfer request agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент заявок на трансфер принимает заявки в WhatsApp и Telegram и записывает рейс, время прилёта, багаж и детские кресла в Яндекс Таблицы.",
+          "The transfer request agent takes requests on WhatsApp and Telegram and records the flight, arrival time, luggage and child seats in Yandex Sheets."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Собрать группы по прилёту",
+          "Group by arrival window"
+        ],
+        "w": [
+          "Агент сборки групп",
+          "Group assembly agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент сборки групп собирает туристов по окнам прилёта — с учётом багажа и детских кресел; водитель лишь просматривает готовые группы.",
+          "The group assembly agent groups tourists by arrival window, taking luggage and child seats into account; the driver just looks over the groups."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Предложить место в группе",
+          "Offer a seat in a group"
+        ],
+        "w": [
+          "Агент сборки групп",
+          "Group assembly agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Новым туристам тот же агент предлагает место в уже собранной группе — дешевле индивидуальной поездки, цену которой назначает водитель.",
+          "The same agent offers new tourists a seat in an existing group — cheaper than an individual trip, whose price the driver sets."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Пересобрать при задержке",
+          "Regroup after a delay"
+        ],
+        "w": [
+          "Агент слежения за рейсами",
+          "Flight tracking agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент слежения за рейсами смотрит табло аэропорта и при задержке сам пересобирает группы — без вечерних обзвонов.",
+          "The flight tracking agent watches the airport board and regroups people on its own when a flight is delayed — no evening phone rounds."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Ждать опоздавший рейс?",
+          "Wait for a late flight?"
+        ],
+        "n": [
+          "Решить, ждать ли",
+          "Decide whether to wait"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Ждать ли опоздавший рейс, решает водитель: агент показывает, сколько мест и времени это стоит.",
+          "Whether to wait for a late flight is the driver’s call: the agent shows how many seats and how much time it costs."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сообщить место и время",
+          "Send place and time"
+        ],
+        "w": [
+          "Агент слежения за рейсами",
+          "Flight tracking agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Каждому туристу тот же агент сообщает место и время встречи, а если что-то изменилось — новое.",
+          "The same agent tells each tourist the meeting place and time, and the new ones if anything changes."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Встретить в аэропорту",
+          "Meet at the airport"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "ns": 1,
+        "t": [
+          "Туристов водитель встречает сам — и теперь везёт на курорт почти полную машину: заняты 80% мест.",
+          "The driver meets the tourists himself — and now drives a nearly full van to the resort: 80% of seats are taken."
+        ]
+      }
+    ],
+    "end": [
+      "Группы и рейсы — агентам. Ожидание и встреча — водителю.",
+      "Groups and flights — to the agents. Waiting and pickup — to the driver."
+    ]
+  },
+  "s18-06": {
+    "ru": "9174f66056",
+    "unit": "hour",
+    "title": [
+      "Как сократить штрафы и удержания по договорам-заявкам / в 4 раза",
+      "How to cut fines and deductions under transport orders / 4x"
+    ],
+    "kc": [
+      "штрафы за год",
+      "fines per year"
+    ],
+    "stages": [
+      [
+        "Договор-заявка",
+        "Transport order"
+      ],
+      [
+        "Сверка условий",
+        "Terms check"
+      ],
+      [
+        "Подпись",
+        "Signing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Получить заявку за час",
+          "Receive it an hour ahead"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Договор-заявку экспедитор присылал за час до погрузки — около 12 рейсов в месяц, на каждый свой договор.",
+          "The forwarder sent the transport order an hour before loading — about 12 runs a month, each with its own contract."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пролистать с телефона",
+          "Skim it on the phone"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Читать три страницы мелкого шрифта было некогда: водитель пролистывал договор с телефона до ставки.",
+          "There was no time to read three pages of small print: the driver skimmed the contract on his phone down to the rate."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать не читая",
+          "Sign without reading"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Договор подписывался не глядя — спорить с экспедитором за час до погрузки было уже поздно.",
+          "The contract was signed without a proper read — it was too late to argue with the forwarder an hour before loading."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Искать условия в почте",
+          "Dig up terms in email"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "Условия рейсов нигде не сводились: когда ждать оплату и какие нужны оригиналы, водитель искал в почте.",
+          "Run terms weren’t kept in one place: when payment was due and which originals were needed, the driver dug up in his email."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разбираться со штрафами",
+          "Deal with the fines"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          8,
+          8
+        ],
+        "t": [
+          "Потом выяснялось: штраф 5000 ₽ за час опоздания, оплата через 45 банковских дней по оригиналам, простой не оплачивается. За год удерживали до 90 тысяч.",
+          "Later it turned out: a ₽5,000 fine per hour late, payment 45 banking days after originals, unpaid downtime. Up to ₽90k a year was deducted from rates."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Переслать в Telegram",
+          "Forward it to Telegram"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.02,
+          0.5
+        ],
+        "t": [
+          "Получив договор-заявку от экспедитора с ATI.SU или по почте, водитель просто пересылает его в Telegram.",
+          "Once a transport order arrives from a forwarder via ATI.SU or email, the driver simply forwards it to Telegram."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Выписать ставку и штрафы",
+          "Extract rate and fines"
+        ],
+        "w": [
+          "Агент разбора договора-заявки",
+          "Transport order analysis agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент разбора договора-заявки за минуту выписывает ставку, штрафы, условия простоя, срок и порядок оплаты.",
+          "Within a minute the transport order analysis agent extracts the rate, fines, downtime terms, payment deadline and procedure."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с условиями",
+          "Check against the terms"
+        ],
+        "w": [
+          "Агент сверки условий",
+          "Terms comparison agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент сверки условий сравнивает их с условиями, на которые водитель согласен, и отмечает рискованные пункты.",
+          "The terms comparison agent compares them with the terms the driver accepts and flags the risky clauses."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подготовить правки",
+          "Draft the edits"
+        ],
+        "w": [
+          "Агент правок для экспедитора",
+          "Forwarder edits agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент правок для экспедитора предлагает правки рискованных пунктов готовым текстом — водителю остаётся только отправить.",
+          "The forwarder edits agent proposes changes to the risky clauses as ready-to-send text — the driver just has to send it."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Решить и подписать",
+          "Decide and sign"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Водитель решает, брать ли рейс на таких условиях, торгуется с экспедитором о ставке и правках и только потом подписывает.",
+          "The driver decides whether to take the run on these terms, haggles with the forwarder over the rate and edits, and only then signs."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Сохранить условия рейса",
+          "Save the run’s terms"
+        ],
+        "w": [
+          "Агент сверки условий",
+          "Terms comparison agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.01,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент сверки условий сохраняет условия рейса в Яндекс Таблицы — срок оплаты и нужные оригиналы больше не ищут в почте.",
+          "At the same time the terms comparison agent saves the run’s terms in Yandex Sheets — no more digging through email for the payment deadline and originals."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобраться со штрафом",
+          "Handle a fine"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          4,
+          1.5
+        ],
+        "t": [
+          "Штрафы ещё бывают, но редко: удержаний из ставок — около 20 тысяч рублей в год вместо 90.",
+          "Fines still happen, but rarely: about ₽20k a year is deducted from rates instead of ₽90k."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор и правки — агентам. Подпись — водителю.",
+      "Analysis and edits — to the agents. Signing — to the driver."
+    ]
+  },
+  "s18-07": {
+    "ru": "ce5505fb08",
+    "unit": "day",
+    "title": [
+      "Как получать оплату за рейс / через 12 дней вместо 30",
+      "How to get paid for a run / in 12 days instead of 30"
+    ],
+    "kc": [
+      "срок до оплаты",
+      "days to payment"
+    ],
+    "stages": [
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Счёт и акт",
+        "Invoice and act"
+      ],
+      [
+        "Оплата",
+        "Payment"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сложить ТН в бардачок",
+          "Keep papers in the cab"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          1
+        ],
+        "t": [
+          "Документы после рейса копились в бардачке — около 15 рейсов в месяц для шести заказчиков.",
+          "Documents piled up in the glovebox after each run — about 15 runs a month for six clients."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сделать счёт и акт",
+          "Make the invoice and act"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          5
+        ],
+        "t": [
+          "Счёт и акт водитель делал по выходным в Контур.Эльбе — по 20 минут на рейс.",
+          "The driver made the invoice and act in Kontur.Elba at weekends — 20 minutes per run."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить оригиналы",
+          "Send the originals"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          10,
+          3
+        ],
+        "t": [
+          "Оригиналы он отправлял Почтой России раз в две недели, одной пачкой.",
+          "He sent the originals by Russian Post once every two weeks, in one batch."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переделать ТН без печати",
+          "Redo an unstamped waybill"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          7,
+          3
+        ],
+        "loop": [
+          "нет печати — заново",
+          "no stamp — redo"
+        ],
+        "t": [
+          "ТН без печати грузополучателя заказчик возвращал, и всё начиналось заново: печать, отправка, ожидание.",
+          "The client returned waybills missing the consignee’s stamp, and it all started again: stamp, posting, waiting."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ждать оплату",
+          "Wait for payment"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          4
+        ],
+        "t": [
+          "Оплата «по оригиналам» приходила через месяц после выгрузки; кто сколько должен, водитель держал в голове и сам обзванивал заказчиков.",
+          "Payment “against originals” arrived a month after unloading; the driver kept track of who owed what in his head and phoned the clients himself."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сфотографировать ТН",
+          "Photograph the waybill"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "Сразу после выгрузки водитель фотографирует ТН и заявку и отправляет фото в Telegram.",
+          "Right after unloading the driver photographs the waybill and the order and sends the photos to Telegram."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 0,
+        "n": [
+          "Проверить подписи и печати",
+          "Check signatures, stamps"
+        ],
+        "w": [
+          "Агент проверки ТН",
+          "Waybill check agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент проверки ТН проверяет подписи, печати и даты и сверяет с заявкой — нехватку печати замечают ещё у грузополучателя.",
+          "The waybill check agent checks signatures, stamps and dates against the order — a missing stamp is caught while still at the consignee."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сформировать счёт и акт",
+          "Generate invoice and act"
+        ],
+        "w": [
+          "Агент счетов и актов",
+          "Invoice and act agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент счетов и актов формирует счёт и акт в Контур.Эльбе в день выгрузки и отправляет сканы заказчику на почту.",
+          "The invoice and act agent generates the invoice and act in Kontur.Elba on the day of unloading and emails the scans to the client."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Отправить оригиналы",
+          "Send the originals"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          5,
+          2.5
+        ],
+        "t": [
+          "Оригиналы водитель подписывает и отправляет Почтой России — агент напоминает об этом и сохраняет трек.",
+          "The driver signs and sends the originals by Russian Post — the agent reminds him and keeps the tracking number."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Следить за сроком оплаты",
+          "Track the payment deadline"
+        ],
+        "w": [
+          "Агент контроля оплат",
+          "Payment control agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          7,
+          0.5
+        ],
+        "t": [
+          "Агент контроля оплат следит за сроком и вежливо напоминает заказчику. Деньги приходят через 12 дней после выгрузки вместо 30.",
+          "The payment control agent tracks the deadline and politely reminds the client. Money arrives 12 days after unloading instead of 30."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Спор о простое?",
+          "Downtime dispute?"
+        ],
+        "n": [
+          "Решить спор",
+          "Settle the dispute"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Спорные вопросы по простоям и штрафам решает водитель, и должникам звонит тоже он сам.",
+          "The driver settles disputes over downtime and fines and calls the debtors himself."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка и счета — агентам. Оригиналы и споры — водителю.",
+      "Checks and invoices — to the agents. Originals and disputes — to the driver."
+    ]
+  },
+  "s18-08": {
+    "ru": "1dcbf402a8",
+    "unit": "day",
+    "title": [
+      "Как сократить заказы в убыток / в 4 раза",
+      "How to cut loss-making orders / 4x"
+    ],
+    "kc": [
+      "заказы в убыток",
+      "loss-making orders"
+    ],
+    "stages": [
+      [
+        "Расходы",
+        "Costs"
+      ],
+      [
+        "Себестоимость",
+        "Cost price"
+      ],
+      [
+        "Маржа и цены",
+        "Margin and prices"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать чеки АЗС",
+          "Collect fuel receipts"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Чеки АЗС, ремонтов и шин — около 60 в месяц — копились где придётся, а ОСАГО и лизинг водитель держал в голове.",
+          "Fuel, repair and tyre receipts — about 60 a month — piled up wherever, and insurance and leasing payments lived in the driver’s head."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прикинуть расходы в уме",
+          "Estimate costs in his head"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Расходы на топливо, ремонт, шины, ОСАГО и лизинг водитель не сводил: цену километра и часа никто не считал.",
+          "The driver never added up fuel, repairs, tyres, insurance and leasing: nobody worked out the cost of a kilometre or an hour."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ставить цену как у всех",
+          "Price like everyone else"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          0.05,
+          4
+        ],
+        "t": [
+          "Цену водитель ставил «как у всех на Авито» — около 100 заказов в месяц, и каждый пятый на деле шёл в минус.",
+          "The driver set prices “like everyone on Avito” — about 100 orders a month, and one in five actually lost money."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Увидеть минус по карте",
+          "See the loss on the card"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          30,
+          2
+        ],
+        "t": [
+          "Что поездки за город с пустым возвратом и долгие погрузки съедают заработок, водитель видел только в конце месяца — по пустой карте.",
+          "That out-of-town trips with an empty return and long loadings ate up earnings, the driver saw only at month-end — on an empty bank card."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сфотографировать чек",
+          "Photograph the receipt"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Водитель фотографирует чеки и отправляет их в Telegram — минута на чек.",
+          "The driver photographs receipts and sends them to Telegram — a minute per receipt."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Распознать чеки",
+          "Read the receipts"
+        ],
+        "w": [
+          "Агент распознавания чеков",
+          "Receipt recognition agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент распознавания чеков разбирает фото и данные приложения топливной карты и раскладывает расходы по статьям в Яндекс Таблицах.",
+          "The receipt recognition agent reads the photos and the fuel card app data and sorts expenses by category in Yandex Sheets."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать себестоимость",
+          "Calculate cost price"
+        ],
+        "w": [
+          "Агент себестоимости",
+          "Cost price agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент себестоимости считает цену километра и часа «Газели» с учётом ремонтов, шин, страховки и лизинга.",
+          "The cost price agent calculates the Gazelle’s cost per kilometre and per hour, including repairs, tyres, insurance and leasing."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Показать маржу и минимум",
+          "Show margin and floor"
+        ],
+        "w": [
+          "Агент маржи заказов",
+          "Order margin agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "После каждого заказа агент маржи заказов показывает его маржу, а раз в неделю — убыточные типы заказов и минимальную цену для них.",
+          "After each order the order margin agent shows its margin, and once a week — the loss-making order types and the minimum price for each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о ценах",
+          "Decide on prices"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Водитель решает, поднимать ли цены, от каких заказов отказываться и когда менять машину. Убыточных заказов теперь 5%.",
+          "The driver decides whether to raise prices, which orders to turn down and when to replace the van. Loss-making orders are down to 5%."
+        ]
+      }
+    ],
+    "end": [
+      "Чеки и маржа — агентам. Цены — водителю.",
+      "Receipts and margins — to the agents. Prices — to the driver."
+    ]
+  },
+  "s18-09": {
+    "ru": "a0257eaa1f",
+    "unit": "day",
+    "title": [
+      "Как сократить простои машины из-за поломок / с 18 до 4 дней в год",
+      "How to cut vehicle downtime from breakdowns / from 18 to 4 days a year"
+    ],
+    "kc": [
+      "дни простоя в год",
+      "downtime days/year"
+    ],
+    "stages": [
+      [
+        "Пробег и симптомы",
+        "Mileage and signs"
+      ],
+      [
+        "Оценка и запись",
+        "Triage and booking"
+      ],
+      [
+        "Ремонт и сроки",
+        "Repair and deadlines"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать на бумажке",
+          "Jot it on paper"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          1
+        ],
+        "t": [
+          "Замену масла, колодок и ремня водитель помнил примерно и записывал на бумажке — при пробеге около 4000 км в месяц.",
+          "The driver roughly remembered oil, brake pad and belt changes and jotted them on paper — with about 4,000 km a month on the clock."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отложить стук до выходных",
+          "Leave the knock for later"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          1
+        ],
+        "t": [
+          "Стук в подвеске водитель откладывал до выходных: будни были заняты заказами.",
+          "The driver put off a knock in the suspension until the weekend: weekdays were full of orders."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Искать сервис в спешке",
+          "Find a garage in a rush"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          3
+        ],
+        "t": [
+          "Когда машина вставала, сервис искали в спешке, по звонкам, и ждали свободного подъёмника.",
+          "When the van broke down, a garage was found in a rush, by phone, and then there was a wait for a free lift."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Стоять в ремонте",
+          "Sit in the repair shop"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          7,
+          12
+        ],
+        "t": [
+          "Машина вставала на неделю посреди сезона — 18 дней простоя в год, и заказы уходили другим.",
+          "The van was off the road for a week in the middle of the season — 18 days of downtime a year, and orders went to others."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Продлить ОСАГО впритык",
+          "Renew insurance late"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "ОСАГО и диагностическую карту водитель продлевал в последний день — бросая заказы и рискуя штрафом.",
+          "The driver renewed insurance and the inspection certificate on the last day — dropping orders and risking a fine."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Вести пробег по заказам",
+          "Track mileage by order"
+        ],
+        "w": [
+          "Агент регламента ТО",
+          "Maintenance schedule agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент регламента ТО ведёт пробег по заказам и напоминает о замене масла, колодок, ремня и шин по регламенту — все 25 позиций.",
+          "The maintenance schedule agent tracks mileage by order and reminds about oil, pad, belt and tyre changes per the schedule — all 25 items."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Описать симптом голосом",
+          "Voice-note a symptom"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "Если что-то стучит или тянет, водитель описывает симптом голосом в Telegram — прямо из кабины.",
+          "If something knocks or pulls, the driver describes the symptom by voice in Telegram — right from the cab."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Оценить срочность",
+          "Assess urgency"
+        ],
+        "w": [
+          "Агент оценки неисправностей",
+          "Fault assessment agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент оценки неисправностей оценивает срочность: можно ли ездить до конца недели или пора в сервис сейчас.",
+          "The fault assessment agent judges how urgent it is: can the van run until the end of the week or does it need a garage now."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Чинить сейчас?",
+          "Repair right now?"
+        ],
+        "n": [
+          "Выбрать сервис и запчасти",
+          "Choose garage and parts"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Что ремонтировать сейчас, а что подождёт, решает водитель — он же выбирает сервис и запчасти.",
+          "The driver decides what to fix now and what can wait — and chooses the garage and the parts."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Записать в окно без заказов",
+          "Book a slot with no orders"
+        ],
+        "w": [
+          "Агент записи в сервис",
+          "Service booking agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент записи в сервис подбирает в Яндекс Календаре окно без заказов и записывает машину через онлайн-запись автосервиса.",
+          "The service booking agent finds a slot with no orders in Yandex Calendar and books the van through the garage’s online booking."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Принять машину из ремонта",
+          "Collect the repaired van"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          2,
+          3
+        ],
+        "t": [
+          "Машину из ремонта водитель принимает сам. Простоев из-за поломок — 4 дня в год вместо 18: ремонт идёт по плану, в дни без заказов.",
+          "The driver collects the van from repair himself. Breakdown downtime is 4 days a year instead of 18: repairs are planned for days with no orders."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Предупредить об ОСАГО",
+          "Warn about insurance"
+        ],
+        "w": [
+          "Агент регламента ТО",
+          "Maintenance schedule agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.01,
+          0.5
+        ],
+        "t": [
+          "За месяц агент регламента ТО предупреждает о сроках ОСАГО и техосмотра — водитель продлевает их спокойно, а не в последний день.",
+          "A month ahead the maintenance schedule agent warns about insurance and inspection deadlines — the driver renews them calmly, not on the last day."
+        ]
+      }
+    ],
+    "end": [
+      "Регламент и запись — агентам. Ремонт — водителю.",
+      "Schedules and booking — to the agents. Repairs — to the driver."
+    ]
+  },
+  "s18-10": {
+    "ru": "6b3554c88f",
+    "unit": "hour",
+    "title": [
+      "Как сократить срывы заказов из-за неявки грузчиков / в 4 раза",
+      "How to cut failed orders from loader no-shows / 4x"
+    ],
+    "kc": [
+      "неявки грузчиков",
+      "loader no-shows"
+    ],
+    "stages": [
+      [
+        "Набор",
+        "Recruiting"
+      ],
+      [
+        "Подтверждение",
+        "Confirmation"
+      ],
+      [
+        "Замена",
+        "Replacement"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Обзвонить грузчиков",
+          "Phone the loaders"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Вечером накануне владелец обзванивал грузчиков из пула в восемь человек — около 60 заказов с грузчиками в месяц, по 15 минут на каждый.",
+          "The evening before, the owner phoned loaders from his pool of eight — about 60 orders with loaders a month, 15 minutes each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Перезвонить не взявшим",
+          "Call back the no-answers"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          5
+        ],
+        "loop": [
+          "не взял трубку — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Кто-то не брал трубку, и владелец набирал снова — или звонил следующему по списку.",
+          "Some didn’t pick up, and the owner dialled again — or called the next one on the list."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить, если вспомнит",
+          "Remind, if he remembers"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          12,
+          2
+        ],
+        "t": [
+          "Утром выход никто не подтверждал: напомнить грузчику владелец успевал разве что сам и если вспоминал.",
+          "Nobody confirmed attendance in the morning: the owner reminded a loader only himself, and only if he remembered."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Искать замену на месте",
+          "Find a stand-in on site"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1.5,
+          6
+        ],
+        "t": [
+          "На каждый восьмой заказ один из двух грузчиков не приходил. Замену владелец искал по телефону, пока клиент ждал.",
+          "On one order in eight, one of the two loaders didn’t show. The owner hunted for a stand-in by phone while the client waited."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перенести заказ",
+          "Reschedule the order"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "Если замены не находилось, заказ переносили или делали вдвоём с клиентом — и клиент оставался недоволен.",
+          "If no stand-in turned up, the order was moved or done together with the client — and the client was left unhappy."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Разослать заказ пулу",
+          "Send the order to the pool"
+        ],
+        "w": [
+          "Агент набора грузчиков",
+          "Loader recruitment agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          0.5
+        ],
+        "t": [
+          "Агент набора грузчиков рассылает заказ пулу в Telegram — адрес, время, этаж, оплата — и берёт первых подтвердивших, без вечерних обзвонов.",
+          "The loader recruitment agent sends the order to the pool in Telegram — address, time, floor, pay — and takes the first to confirm, with no evening phone rounds."
+        ]
+      },
+      {
+        "s": 0,
+        "alt": [
+          "Сложный заказ?",
+          "A tricky job?"
+        ],
+        "n": [
+          "Выбрать грузчиков самому",
+          "Pick the loaders himself"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Пианино, сейф или хрупкая мебель — такой заказ владелец доверяет только проверенным грузчикам и выбирает их сам.",
+          "A piano, a safe or fragile furniture — the owner trusts such jobs only to proven loaders and picks them himself."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подтвердить выход дважды",
+          "Confirm attendance twice"
+        ],
+        "w": [
+          "Агент подтверждения выхода",
+          "Attendance confirmation agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          12,
+          0
+        ],
+        "t": [
+          "Накануне вечером и утром агент подтверждения выхода просит каждого грузчика подтвердить в Telegram или WhatsApp, что он придёт.",
+          "The evening before and in the morning the attendance confirmation agent asks each loader to confirm in Telegram or WhatsApp that they’re coming."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Найти замену сразу",
+          "Find a stand-in at once"
+        ],
+        "w": [
+          "Агент замен",
+          "Replacement agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          0.5
+        ],
+        "t": [
+          "Если кто-то отказался или молчит, агент замен сразу ищет замену в пуле и предупреждает владельца — до выезда, а не на погрузке.",
+          "If someone declines or goes silent, the replacement agent immediately looks for a stand-in in the pool and warns the owner — before departure, not on site."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Рассчитаться с грузчиками",
+          "Pay the loaders"
+        ],
+        "w": [
+          "Владелец",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Владелец рассчитывается с грузчиками и убирает из пула тех, кто подводит. Срывов из-за неявки — 3% вместо 12%.",
+          "The owner pays the loaders and removes from the pool those who let him down. Failed orders from no-shows are down to 3% from 12%."
+        ]
+      }
+    ],
+    "end": [
+      "Набор и замены — агентам. Пул и расчёт — владельцу.",
+      "Crews and stand-ins — to the agents. The pool and pay — to the owner."
+    ]
+  }
+}

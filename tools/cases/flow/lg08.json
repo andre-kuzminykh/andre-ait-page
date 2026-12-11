@@ -1,0 +1,3142 @@
+{
+  "lg08-01": {
+    "ru": "022233e54f",
+    "unit": "hour",
+    "title": [
+      "Как выдавать заключение МРТ и КТ / за 4 часа вместо суток",
+      "How to issue MRI and CT reports / in 4 hours instead of a day"
+    ],
+    "kc": [
+      "срок заключения",
+      "report time"
+    ],
+    "stages": [
+      [
+        "Снимки в PACS",
+        "Images in PACS"
+      ],
+      [
+        "Распределение",
+        "Assignment"
+      ],
+      [
+        "Заключение",
+        "Report"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Проверить комплектность",
+          "Check completeness"
+        ],
+        "w": [
+          "Рентгенолог",
+          "Radiologist"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          1500
+        ],
+        "t": [
+          "Что пришли не все серии или нет направления, рентгенолог узнавал, только открыв исследование, — а их 45 тысяч в месяц.",
+          "The radiologist only found out that series or the referral were missing on opening the study — and there are 45,000 a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Найти прошлые снимки",
+          "Find prior studies"
+        ],
+        "w": [
+          "Рентгенолог",
+          "Radiologist"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          4,
+          3400
+        ],
+        "loop": [
+          "не нашли — звонить снова",
+          "not found — call again"
+        ],
+        "t": [
+          "Прошлые снимки пациента искали звонками в клинику — по 15 минут, и не всегда с первого раза.",
+          "Prior studies were tracked down by calling the clinic — 15 minutes each, and not always on the first try."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать из общего списка",
+          "Pick from the common list"
+        ],
+        "w": [
+          "Рентгенолог",
+          "Radiologist"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          8,
+          2250
+        ],
+        "t": [
+          "Исследования из 35 городов падали в общий список, и рентгенологи брали их сами — сначала простые.",
+          "Studies from 35 cities landed in a common list, and radiologists picked them themselves — simple ones first."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Следить за сроками",
+          "Watch deadlines"
+        ],
+        "w": [
+          "Заведующий центром",
+          "Center head"
+        ],
+        "x": "ai",
+        "r": 3000,
+        "a": [
+          6,
+          400
+        ],
+        "t": [
+          "Сложные онкологические и неврологические исследования ждали свободного профильного врача, заведующий искал зависшие вручную.",
+          "Complex oncology and neurology studies waited for a free subspecialist, and the center head hunted for stalled ones by hand."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Описать и подписать",
+          "Read and sign"
+        ],
+        "w": [
+          "Рентгенолог",
+          "Radiologist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "ns": 1,
+        "t": [
+          "Исследование описывал и подписывал рентгенолог. Заключение выходило в среднем через сутки.",
+          "The radiologist read the study and signed the report. The report came out after a day on average."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Назначить второе чтение",
+          "Assign a second read"
+        ],
+        "w": [
+          "Заведующий центром",
+          "Center head"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          2,
+          300
+        ],
+        "t": [
+          "Второе чтение для сложных случаев заведующий назначал вручную — когда о них узнавал.",
+          "The center head assigned second reads for complex cases by hand — whenever he learned of them."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проверить комплектность",
+          "Check completeness"
+        ],
+        "w": [
+          "Агент проверки комплектности",
+          "Completeness check agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Агент проверки комплектности сразу видит в PACS, пришли ли все серии и направление, и запрашивает недостающее у клиники.",
+          "The completeness check agent sees in PACS at once whether all series and the referral have arrived and requests anything missing from the clinic."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Подтянуть прошлые снимки",
+          "Pull prior studies"
+        ],
+        "w": [
+          "Агент проверки комплектности",
+          "Completeness check agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.2,
+          150
+        ],
+        "t": [
+          "Прошлые исследования пациента он находит в PACS, РИС и ЕГИСЗ — звонить в клинику приходится лишь изредка.",
+          "It finds the patient’s prior studies in PACS, the RIS and EGISZ — calls to the clinic are needed only rarely."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Отдать профильному врачу",
+          "Assign by subspecialty"
+        ],
+        "w": [
+          "Агент распределения исследований",
+          "Study distribution agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Агент распределения исследований ставит исследование врачу по профилю — нейро, онко, опорно-двигательный аппарат — с учётом срочности, загрузки и часового пояса.",
+          "The study distribution agent assigns each study by subspecialty — neuro, onco, musculoskeletal — weighing urgency, workload and time zone."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Следить за сроком",
+          "Watch the deadline"
+        ],
+        "w": [
+          "Агент контроля сроков описания",
+          "Reporting deadline control agent"
+        ],
+        "x": "ai",
+        "r": 3000,
+        "b": [
+          2.5,
+          20
+        ],
+        "t": [
+          "Агент контроля сроков описания видит зависшие исследования и передаёт их другому врачу, сложные — на второе чтение.",
+          "The reporting deadline control agent spots stalled studies and passes them to another radiologist, and complex ones to a second read."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Описать и подписать",
+          "Read and sign"
+        ],
+        "w": [
+          "Рентгенолог",
+          "Radiologist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "ns": 1,
+        "t": [
+          "Описывает и подписывает заключение рентгенолог — теперь в среднем через 4 часа после исследования.",
+          "The radiologist reads the study and signs the report — now 4 hours after the scan on average."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Опасная находка?",
+          "A critical finding?"
+        ],
+        "n": [
+          "Позвонить лечащему врачу",
+          "Call the treating doctor"
+        ],
+        "w": [
+          "Рентгенолог",
+          "Radiologist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "При опасной находке рентгенолог сам звонит лечащему врачу.",
+          "For a critical finding the radiologist calls the treating physician personally."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить о втором чтении",
+          "Decide on second reads"
+        ],
+        "w": [
+          "Заведующий центром",
+          "Center head"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          1,
+          250
+        ],
+        "t": [
+          "Спорные случаи и второе чтение решает заведующий центром — по готовому списку от агента.",
+          "The center head decides disputed cases and second reads from a ready list from the agent."
+        ]
+      }
+    ],
+    "end": [
+      "Распределение — агентам. Заключение — рентгенологу.",
+      "Distribution — to the agents. Reports — to the radiologist."
+    ]
+  },
+  "lg08-02": {
+    "ru": "4420242e19",
+    "unit": "day",
+    "title": [
+      "Как довести до конца маршрут обследования / 85% пациентов вместо 55%",
+      "How to get 85% of patients / through their full exam route instead of 55%"
+    ],
+    "kc": [
+      "прошли маршрут",
+      "completed route"
+    ],
+    "stages": [
+      [
+        "Назначения",
+        "Prescriptions"
+      ],
+      [
+        "Запись и подготовка",
+        "Booking and prep"
+      ],
+      [
+        "Возврат к врачу",
+        "Return visit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выдать список назначений",
+          "Hand out the test list"
+        ],
+        "w": [
+          "Врач",
+          "Doctor"
+        ],
+        "x": "human",
+        "r": 1800,
+        "ns": 1,
+        "t": [
+          "После первого приёма врач выдавал список назначений — около 60 тысяч маршрутов в месяц, — дальше пациент записывался сам.",
+          "After the first visit the doctor handed out a list of tests — about 60,000 routes a month — and the patient booked them alone."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Записать по телефону",
+          "Book by phone"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          3,
+          10000
+        ],
+        "t": [
+          "Пациенты звонили в колл-центр и записывались на каждое исследование отдельно, а половина назначений — в другом филиале или стационаре.",
+          "Patients called the call center and booked each test separately, and half the tests were at another branch or hospital."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объяснить подготовку",
+          "Explain the prep"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          4000
+        ],
+        "t": [
+          "Как готовиться к исследованию, операторы объясняли по телефону — по нескольку минут на каждое.",
+          "Operators explained how to prepare for each test over the phone — several minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить о визите",
+          "Remind of the visit"
+        ],
+        "w": [
+          "Оператор колл-центра",
+          "Call center operator"
+        ],
+        "x": "ai",
+        "r": 400,
+        "a": [
+          1,
+          6000
+        ],
+        "t": [
+          "Накануне каждого визита операторы обзванивали пациентов с напоминанием.",
+          "Operators phoned patients with a reminder the day before each visit."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вернуть выпавших",
+          "Bring back dropouts"
+        ],
+        "w": [
+          "Координатор",
+          "Coordinator"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          14,
+          1300
+        ],
+        "loop": [
+          "не дошёл — записать снова",
+          "missed — rebook"
+        ],
+        "t": [
+          "Координаторов не хватало: до выпавших дозванивались выборочно, и 45% пациентов не проходили маршрут до конца.",
+          "There were not enough coordinators: only some dropouts were called, and 45% of patients did not finish the route."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Назначить в МИС",
+          "Prescribe in the MIS"
+        ],
+        "w": [
+          "Врач",
+          "Doctor"
+        ],
+        "x": "human",
+        "r": 1800,
+        "ns": 1,
+        "t": [
+          "Назначения по-прежнему определяет врач и при необходимости меняет план.",
+          "The doctor still decides the prescriptions and changes the plan when needed."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Построить маршрут",
+          "Build the route"
+        ],
+        "w": [
+          "Агент построения маршрута",
+          "Route building agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Агент построения маршрута превращает назначения в маршрут: подбирает филиалы и время с учётом подготовки к исследованиям.",
+          "The route building agent turns prescriptions into a route, choosing branches and times with test preparation in mind."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Записать на этапы",
+          "Book each stage"
+        ],
+        "w": [
+          "Агент записи на этапы",
+          "Stage booking agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          0.1,
+          300
+        ],
+        "t": [
+          "Агент записи на этапы сам записывает пациента и присылает маршрут в мобильное приложение, WhatsApp или Telegram.",
+          "The stage booking agent books the patient itself and sends the route to the mobile app, WhatsApp or Telegram."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить о подготовке",
+          "Remind about prep"
+        ],
+        "w": [
+          "Агент записи на этапы",
+          "Stage booking agent"
+        ],
+        "x": "ai",
+        "r": 400,
+        "b": [
+          1.4,
+          100
+        ],
+        "t": [
+          "Тот же агент напоминает о визитах и объясняет подготовку в мессенджере — операторам звонить почти не приходится.",
+          "The same agent sends visit reminders and explains preparation in the messenger — operators rarely need to call."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Критическое значение?",
+          "A critical value?"
+        ],
+        "n": [
+          "Передать врачу сразу",
+          "Alert the doctor at once"
+        ],
+        "w": [
+          "Координатор",
+          "Coordinator"
+        ],
+        "x": "human",
+        "r": 600,
+        "t": [
+          "Результат с отметкой лаборатории о критическом значении агент сразу передаёт координатору и врачу.",
+          "A result the lab marked as critical goes straight from the agent to the coordinator and the doctor."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Вернуть выпавших",
+          "Bring back dropouts"
+        ],
+        "w": [
+          "Агент возврата выпавших пациентов",
+          "Dropped-out patients return agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          2,
+          200
+        ],
+        "t": [
+          "Агент возврата выпавших пациентов следит за этапами и сам пишет тем, кто пропустил визит, — до конца доходят 85% вместо 55%.",
+          "The dropped-out patients return agent tracks each stage and messages anyone who missed a visit — 85% now finish instead of 55%."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вести сложных пациентов",
+          "Handle complex patients"
+        ],
+        "w": [
+          "Координатор",
+          "Coordinator"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          5,
+          2500
+        ],
+        "t": [
+          "Координатор ведёт сложных пациентов и организует госпитализации — на это теперь хватает времени.",
+          "The coordinator handles complex patients and arranges hospitalizations — there is now time for it."
+        ]
+      }
+    ],
+    "end": [
+      "Маршрут и запись — агентам. Назначения — врачу.",
+      "Routing and booking — to the agents. Prescriptions — to the doctor."
+    ]
+  },
+  "lg08-03": {
+    "ru": "2a070db0ec",
+    "unit": "day",
+    "title": [
+      "Как возвращать по снятиям ДМС / 150 млн ₽ в год вместо 60",
+      "How to recover ₽150M a year / on VHI disallowances instead of ₽60M"
+    ],
+    "kc": [
+      "возвращено в год",
+      "recovered a year"
+    ],
+    "stages": [
+      [
+        "Акт снятий",
+        "Insurer report"
+      ],
+      [
+        "Разбор услуг",
+        "Item review"
+      ],
+      [
+        "Возражение",
+        "Objection"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать акт страховой",
+          "Parse insurer reports"
+        ],
+        "w": [
+          "Экономист по ДМС",
+          "VHI economist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          5,
+          450
+        ],
+        "t": [
+          "Страховые присылали акты экспертизы в своих форматах — около 9 тысяч снятых услуг в месяц по 60 компаниям.",
+          "Insurers sent review reports in their own formats — about 9,000 disallowed services a month across 60 companies."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти причину снятия",
+          "Find the reason"
+        ],
+        "w": [
+          "Экономист по ДМС",
+          "VHI economist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          10,
+          700
+        ],
+        "t": [
+          "Экономисты успевали разобрать только крупные суммы: причину искали в акте, договоре и гарантийном письме.",
+          "Economists only managed the large sums: the reason was traced through the report, the contract and the guarantee letter."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подтвердить по медкарте",
+          "Confirm from the record"
+        ],
+        "w": [
+          "Врач-эксперт",
+          "Physician expert"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          5,
+          200
+        ],
+        "t": [
+          "Медицинское обоснование по записи врача подтверждал врач-эксперт — когда случай до него доходил.",
+          "A physician expert confirmed the medical justification from the doctor’s notes — when a case got that far."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать возражение",
+          "Write the objection"
+        ],
+        "w": [
+          "Экономист по ДМС",
+          "VHI economist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          5,
+          750
+        ],
+        "t": [
+          "Возражение с документами писали вручную — по полтора часа, около 500 в месяц. По остальным снятиям истекал срок.",
+          "Objections with supporting documents were written by hand — an hour and a half each, about 500 a month. For the rest, the deadline ran out."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить с новым счётом",
+          "Send with a new invoice"
+        ],
+        "w": [
+          "Экономист по ДМС",
+          "VHI economist"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          3,
+          350
+        ],
+        "loop": [
+          "отказали — спорить снова",
+          "refused — argue again"
+        ],
+        "t": [
+          "Экономист отправлял возражение и повторный счёт. Из 500 млн ₽ снятий в год возвращали около 60 млн ₽.",
+          "The economist sent the objection and a new invoice. Of ₽500M disallowed a year, about ₽60M was recovered."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Свести причины в таблицу",
+          "Tabulate the reasons"
+        ],
+        "w": [
+          "Экономист по ДМС",
+          "VHI economist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          30,
+          40
+        ],
+        "t": [
+          "Причины снятий сводили редко и вручную — одни и те же ошибки повторялись в клиниках.",
+          "Disallowance reasons were rarely compiled, and by hand — the same errors kept recurring in clinics."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать акт",
+          "Parse the report"
+        ],
+        "w": [
+          "Агент разбора актов снятий",
+          "Disallowance reports review agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Агент разбора актов снятий читает акты всех 60 страховых, в каком бы формате они ни пришли.",
+          "The disallowance reports review agent reads reports from all 60 insurers, whatever format they arrive in."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Проверить каждую услугу",
+          "Check every item"
+        ],
+        "w": [
+          "Агент разбора актов снятий",
+          "Disallowance reports review agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          1,
+          60
+        ],
+        "t": [
+          "По каждой услуге он находит причину и сверяет её с записью врача в МИС, гарантийным письмом, программой и договором.",
+          "For each service it finds the reason and checks it against the doctor’s notes in the MIS, the guarantee letter, the program and the contract."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подтвердить обоснование",
+          "Confirm the justification"
+        ],
+        "w": [
+          "Врач-эксперт",
+          "Physician expert"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          2,
+          200
+        ],
+        "t": [
+          "Медицинские обоснования подтверждает врач-эксперт — теперь по всем спорным снятиям, а не только по крупным.",
+          "The physician expert confirms medical justifications — now for every disputed item, not just the large ones."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить возражение",
+          "Draft the objection"
+        ],
+        "w": [
+          "Агент возражений страховым",
+          "Insurer objections agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          50
+        ],
+        "t": [
+          "Где снятие необоснованно, агент возражений страховым готовит возражение с документами и повторный счёт в ЭДО и следит за сроком ответа.",
+          "Where a disallowance is unjustified, the insurer objections agent drafts the objection with documents and a new invoice in EDI and tracks the reply deadline."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Отправить и договориться",
+          "Send and negotiate"
+        ],
+        "w": [
+          "Экономист по ДМС",
+          "VHI economist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          2,
+          400
+        ],
+        "t": [
+          "Экономист по ДМС отправляет возражения и ведёт переговоры со страховой. Возвращают 150 млн ₽ в год вместо 60.",
+          "The VHI economist sends the objections and negotiates with the insurer. ₽150M a year is recovered instead of ₽60M."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Свести частые причины",
+          "Summarize top reasons"
+        ],
+        "w": [
+          "Агент анализа причин снятий",
+          "Disallowance reasons analysis agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          1,
+          10
+        ],
+        "t": [
+          "Агент анализа причин снятий сводит частые причины для клиник, чтобы ошибки не повторялись.",
+          "The disallowance reasons analysis agent summarizes frequent reasons for the clinics so errors stop recurring."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор снятий — агентам. Переговоры — экономисту.",
+      "Disallowance review — to the agents. Negotiations — to the economist."
+    ]
+  },
+  "lg08-04": {
+    "ru": "9a0c3affbd",
+    "unit": "hour",
+    "title": [
+      "Как готовить выписной эпикриз / за 8 минут вместо 40",
+      "How to prepare a discharge summary / in 8 minutes instead of 40"
+    ],
+    "kc": [
+      "время на эпикриз",
+      "time per summary"
+    ],
+    "stages": [
+      [
+        "Сбор данных",
+        "Data collection"
+      ],
+      [
+        "Эпикриз",
+        "Summary"
+      ],
+      [
+        "Подпись",
+        "Sign-off"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Перенести анализы",
+          "Copy lab results"
+        ],
+        "w": [
+          "Лечащий врач",
+          "Treating doctor"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "a": [
+          1,
+          1000
+        ],
+        "t": [
+          "Перед выпиской лечащий врач переносил в эпикриз анализы и исследования из десятков записей МИС — около 4 тысяч выписок в месяц.",
+          "Before discharge the treating doctor copied lab and imaging results from dozens of MIS records into the summary — about 4,000 discharges a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Перенести назначения",
+          "Copy prescriptions"
+        ],
+        "w": [
+          "Лечащий врач",
+          "Treating doctor"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "a": [
+          1,
+          670
+        ],
+        "t": [
+          "Отдельно переписывали протокол операции и лист назначений — с риском ошибиться в дозировке или дате.",
+          "The surgery report and prescription list were copied separately — with a risk of mistakes in doses or dates."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать эпикриз",
+          "Write the summary"
+        ],
+        "w": [
+          "Лечащий врач",
+          "Treating doctor"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "a": [
+          1,
+          670
+        ],
+        "t": [
+          "Эпикриз собирали по шаблону вручную: всего 40 минут на выписку, и выписка затягивалась до вечера.",
+          "The summary was assembled from a template by hand: 40 minutes per discharge in all, and discharge dragged on until evening."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать и отправить",
+          "Sign and send"
+        ],
+        "w": [
+          "Лечащий врач",
+          "Treating doctor"
+        ],
+        "x": "human",
+        "r": 1800,
+        "a": [
+          0.5,
+          330
+        ],
+        "t": [
+          "Врач подписывал эпикриз электронной подписью, и он уходил в ЕГИСЗ.",
+          "The doctor signed the summary electronically, and it went to EGISZ."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Исправить ошибки",
+          "Fix errors"
+        ],
+        "w": [
+          "Лечащий врач",
+          "Treating doctor"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "a": [
+          24,
+          150
+        ],
+        "loop": [
+          "ошибка — переподписать",
+          "error — re-sign"
+        ],
+        "t": [
+          "Ошибки в дозировках и датах находили уже после выписки — эпикриз правили и подписывали заново.",
+          "Errors in doses and dates were found after discharge — the summary was corrected and signed again."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать данные из МИС",
+          "Collect MIS data"
+        ],
+        "w": [
+          "Агент сбора данных госпитализации",
+          "Hospitalization data collection agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент сбора данных госпитализации берёт из МИС дневники, результаты из лабораторной системы и исследования из PACS.",
+          "The hospitalization data collection agent takes diaries from the MIS, results from the lab system and imaging from PACS."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Взять лист назначений",
+          "Take the drug list"
+        ],
+        "w": [
+          "Агент сбора данных госпитализации",
+          "Hospitalization data collection agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          0.1,
+          5
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно он берёт протокол операции и лист назначений.",
+          "At the same time it takes the surgery report and the prescription list."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Собрать черновик",
+          "Draft the summary"
+        ],
+        "w": [
+          "Агент черновика эпикриза",
+          "Summary draft agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент черновика эпикриза собирает черновик по шаблону отделения.",
+          "The summary draft agent assembles a draft using the department’s template."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Отметить расхождения",
+          "Flag discrepancies"
+        ],
+        "w": [
+          "Агент проверки расхождений",
+          "Discrepancy check agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент проверки расхождений отмечает препарат без отмены, анализ без описания и разные даты в записях.",
+          "The discrepancy check agent flags a drug never stopped, a test with no report and conflicting dates in the records."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить и подписать",
+          "Check and sign"
+        ],
+        "w": [
+          "Лечащий врач",
+          "Treating doctor"
+        ],
+        "x": "human",
+        "r": 1800,
+        "b": [
+          0.15,
+          530
+        ],
+        "t": [
+          "Врач проверяет и правит черновик, сам пишет диагноз и рекомендации и подписывает — 8 минут вместо 40.",
+          "The doctor checks and edits the draft, writes the diagnosis and recommendations personally and signs — 8 minutes instead of 40."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить в ЕГИСЗ",
+          "Send to EGISZ"
+        ],
+        "w": [
+          "МИС",
+          "MIS"
+        ],
+        "x": "system",
+        "r": 1800,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Подписанный эпикриз МИС сама передаёт в ЕГИСЗ.",
+          "The MIS sends the signed summary to EGISZ by itself."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить выборочно",
+          "Spot-check"
+        ],
+        "w": [
+          "Заведующий отделением",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          24,
+          70
+        ],
+        "t": [
+          "Заведующий отделением выборочно проверяет качество эпикризов — каждый десятый.",
+          "The department head spot-checks summary quality — one in ten."
+        ]
+      }
+    ],
+    "end": [
+      "Черновик эпикриза — агентам. Диагноз и подпись — врачу.",
+      "Summary drafts — to the agents. Diagnosis and signature — to the doctor."
+    ]
+  },
+  "lg08-05": {
+    "ru": "ed6a8b2aaf",
+    "unit": "day",
+    "title": [
+      "Как разбирать нежелательные события в стационарах / за 5 дней вместо 30",
+      "How to review adverse events in hospitals / in 5 days instead of 30"
+    ],
+    "kc": [
+      "срок разбора",
+      "review time"
+    ],
+    "stages": [
+      [
+        "Сообщение",
+        "Report"
+      ],
+      [
+        "Разбор причин",
+        "Root causes"
+      ],
+      [
+        "Меры",
+        "Measures"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Записать в журнал",
+          "Write in the log"
+        ],
+        "w": [
+          "Постовая медсестра",
+          "Ward nurse"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          175
+        ],
+        "t": [
+          "О падениях, ошибках назначения и пролежнях писали в бумажный журнал поста — или не писали вовсе.",
+          "Falls, prescribing errors and pressure ulcers were written in the ward’s paper log — or not at all."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Перенести в таблицу",
+          "Copy into a spreadsheet"
+        ],
+        "w": [
+          "Специалист службы качества",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          5,
+          230
+        ],
+        "t": [
+          "Служба качества переносила записи из журналов 12 больниц в таблицу и сама определяла вид и тяжесть события.",
+          "The quality service copied entries from the logs of 12 hospitals into a spreadsheet and classified type and severity itself."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать данные из МИС",
+          "Gather MIS data"
+        ],
+        "w": [
+          "Специалист службы качества",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          7,
+          450
+        ],
+        "t": [
+          "Для выбранных событий назначения и записи смены искали в МИС вручную — по полтора часа на событие.",
+          "For selected events, prescriptions and shift notes were looked up in the MIS by hand — an hour and a half per event."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подготовить разбор",
+          "Prepare the review"
+        ],
+        "w": [
+          "Специалист службы качества",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          7,
+          450
+        ],
+        "t": [
+          "Документ разбора готовили с нуля, похожие случаи в других больницах не искали.",
+          "The review document was prepared from scratch, and similar cases in other hospitals were not looked for."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Определить причины и меры",
+          "Set causes and measures"
+        ],
+        "w": [
+          "Комиссия по качеству",
+          "Quality committee"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          10,
+          750
+        ],
+        "t": [
+          "Комиссия разбирала события выборочно, разбор занимал около 30 дней.",
+          "The committee reviewed events selectively, and a review took about 30 days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверять выполнение мер",
+          "Check measures"
+        ],
+        "w": [
+          "Специалист службы качества",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          20,
+          300
+        ],
+        "t": [
+          "Выполнение мер проверяли редко, меры оставались на бумаге — и те же события повторялись в других больницах.",
+          "Measures were rarely followed up and stayed on paper — and the same events recurred in other hospitals."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сообщить с поста",
+          "Report from the ward"
+        ],
+        "w": [
+          "Агент приёма сообщений о событиях",
+          "Event report intake agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Медсестра сообщает о событии с поста в пару касаний, агент приёма сообщений о событиях заносит его в систему учёта.",
+          "The nurse reports an event from the ward in a couple of taps, and the event report intake agent logs it in the event register."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Классифицировать событие",
+          "Classify the event"
+        ],
+        "w": [
+          "Агент приёма сообщений о событиях",
+          "Event report intake agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Тот же агент определяет вид и тяжесть события, о тяжёлых сразу сообщает главному врачу.",
+          "The same agent sets the type and severity, and tells the chief physician about serious events at once."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подтянуть данные из МИС",
+          "Pull MIS data"
+        ],
+        "w": [
+          "Агент подготовки разбора",
+          "Review preparation agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.2,
+          10
+        ],
+        "t": [
+          "Агент подготовки разбора подтягивает из МИС назначения и записи смены.",
+          "The review preparation agent pulls prescriptions and shift notes from the MIS."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить разбор",
+          "Draft the review"
+        ],
+        "w": [
+          "Агент подготовки разбора",
+          "Review preparation agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Он находит похожие случаи во всех 12 больницах и готовит черновик разбора с вероятными причинами.",
+          "It finds similar cases across all 12 hospitals and drafts the review with likely causes."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Определить причины и меры",
+          "Set causes and measures"
+        ],
+        "w": [
+          "Комиссия по качеству",
+          "Quality committee"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          4,
+          350
+        ],
+        "t": [
+          "Причины и меры определяет комиссия по качеству — теперь по каждому событию и за 5 дней вместо 30.",
+          "The quality committee sets causes and measures — now for every event, in 5 days instead of 30."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выполнить меры",
+          "Carry out measures"
+        ],
+        "w": [
+          "Заведующий отделением",
+          "Department head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          10,
+          200
+        ],
+        "t": [
+          "За выполнение мер отвечает заведующий отделением — по списку со сроками в СЭД.",
+          "The department head is responsible for carrying out the measures — from a list with deadlines in the EDMS."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Следить за сроками мер",
+          "Track measure deadlines"
+        ],
+        "w": [
+          "Агент контроля мер",
+          "Measures control agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Агент контроля мер следит за сроками и сводит уроки для отделений всех больниц.",
+          "The measures control agent tracks deadlines and compiles lessons for departments in every hospital."
+        ]
+      }
+    ],
+    "end": [
+      "Черновик разбора — агентам. Причины и меры — комиссии.",
+      "Review drafts — to the agents. Causes and measures — to the committee."
+    ]
+  },
+  "lg08-06": {
+    "ru": "411062c476",
+    "unit": "day",
+    "title": [
+      "Как сократить отказы ЕГИСЗ по медицинским документам / в 6 раз",
+      "How to cut EGISZ rejections of medical documents / 6x"
+    ],
+    "kc": [
+      "отказы РЭМД",
+      "REMD rejections"
+    ],
+    "stages": [
+      [
+        "Документ",
+        "Document"
+      ],
+      [
+        "Отправка в РЭМД",
+        "Sending to REMD"
+      ],
+      [
+        "Отказы",
+        "Rejections"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Обновить справочники НСИ",
+          "Update NSI directories"
+        ],
+        "w": [
+          "ИТ-специалист",
+          "IT specialist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          14,
+          300
+        ],
+        "t": [
+          "Справочники НСИ Минздрава в МИС обновляли вручную и с опозданием — документы уходили со старыми кодами.",
+          "The Ministry of Health NSI directories in the MIS were updated by hand and late — documents went out with outdated codes."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать отказы пачкой",
+          "Export rejections"
+        ],
+        "w": [
+          "ИТ-специалист",
+          "IT specialist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          7,
+          700
+        ],
+        "t": [
+          "Из 700 тысяч документов в месяц 12% возвращались из РЭМД с ошибками — их выгружали пачками раз в неделю.",
+          "Of 700,000 documents a month, 12% came back from REMD with errors — they were exported in batches once a week."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать ошибку",
+          "Diagnose the error"
+        ],
+        "w": [
+          "ИТ-специалист",
+          "IT specialist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          7,
+          2800
+        ],
+        "t": [
+          "ИТ-специалисты разбирали каждую ошибку: устаревший справочник, нет СНИЛС, неверный код должности.",
+          "IT specialists diagnosed each error: an outdated directory, a missing SNILS number, a wrong job code."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Дописать СНИЛС и должность",
+          "Add SNILS and job code"
+        ],
+        "w": [
+          "Администратор филиала",
+          "Branch administrator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          7,
+          4200
+        ],
+        "t": [
+          "Недостающие данные дописывали администраторы филиалов — около трёх минут на документ, 84 тысячи документов в месяц.",
+          "Branch administrators filled in the missing data — about three minutes per document, 84,000 documents a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить повторно",
+          "Resend"
+        ],
+        "w": [
+          "ИТ-специалист",
+          "IT specialist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          3,
+          350
+        ],
+        "loop": [
+          "снова отказ — разбирать",
+          "rejected again — recheck"
+        ],
+        "t": [
+          "Исправленные документы отправляли заново, часть снова получала отказ. Документы висели неделями.",
+          "Corrected documents were resent, and some were rejected again. Documents hung for weeks."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отчитаться по юрлицам",
+          "Report by legal entity"
+        ],
+        "w": [
+          "Ответственный за ЕГИСЗ",
+          "EGISZ lead"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          5,
+          360
+        ],
+        "t": [
+          "Ответственный за ЕГИСЗ вручную сводил полноту передачи по 45 юрлицам, а риск претензий при проверках рос.",
+          "The EGISZ lead manually compiled submission completeness for 45 legal entities, while the risk of findings at inspections grew."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проверить до отправки",
+          "Check before sending"
+        ],
+        "w": [
+          "Агент проверки документов перед отправкой",
+          "Pre-submission document check agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.01,
+          40
+        ],
+        "t": [
+          "Агент проверки документов перед отправкой сверяет каждый документ со схемами и справочниками НСИ Минздрава.",
+          "The pre-submission document check agent checks every document against the schemas and the Ministry of Health NSI directories."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 0,
+        "n": [
+          "Дописать данные из кадров",
+          "Fill in from HR data"
+        ],
+        "w": [
+          "Агент проверки документов перед отправкой",
+          "Pre-submission document check agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          20
+        ],
+        "t": [
+          "Недостающие СНИЛС и коды должностей он сам подтягивает из МИС, ФРМР и кадровой системы.",
+          "It pulls missing SNILS numbers and job codes from the MIS, the FRMR and the HR system itself."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Следить за передачей",
+          "Track submission"
+        ],
+        "w": [
+          "Агент контроля передачи",
+          "Submission control agent"
+        ],
+        "x": "ai",
+        "r": 1500,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Агент контроля передачи следит, что каждый документ дошёл до РЭМД, и считает полноту по каждому юрлицу.",
+          "The submission control agent makes sure every document reaches REMD and tracks completeness for each legal entity."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 1,
+        "n": [
+          "Следить за полнотой",
+          "Watch completeness"
+        ],
+        "w": [
+          "Ответственный за ЕГИСЗ",
+          "EGISZ lead"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          150
+        ],
+        "t": [
+          "Ответственный за ЕГИСЗ смотрит готовую сводку по 45 юрлицам и разбирается с отстающими.",
+          "The EGISZ lead reviews a ready summary across 45 legal entities and deals with those lagging behind."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать отказ",
+          "Diagnose the rejection"
+        ],
+        "w": [
+          "Агент исправления отказов",
+          "Rejection fix agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Если документ всё же отклонён, агент исправления отказов разбирает ошибку в тот же день. Отказов теперь 2% вместо 12%.",
+          "If a document is still rejected, the rejection fix agent diagnoses the error the same day. Rejections are now 2% instead of 12%."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Исправить и отправить",
+          "Fix and resend"
+        ],
+        "w": [
+          "Агент исправления отказов",
+          "Rejection fix agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Типовые ошибки тот же агент исправляет сам и отправляет документ повторно.",
+          "The same agent fixes typical errors itself and resends the document."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать нетиповые",
+          "Handle unusual errors"
+        ],
+        "w": [
+          "ИТ-специалист",
+          "IT specialist"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          3,
+          500
+        ],
+        "t": [
+          "Нетиповые случаи агент передаёт ИТ-специалисту с готовым разбором — тот исправляет ошибку и настраивает МИС.",
+          "The agent passes unusual cases to the IT specialist with a ready diagnosis — the specialist fixes the error and configures the MIS."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка и исправления — агентам. Нетиповые ошибки — ИТ-специалисту.",
+      "Checks and fixes — to the agents. Unusual errors — to the IT specialist."
+    ]
+  },
+  "lg08-07": {
+    "ru": "47097c5c32",
+    "unit": "day",
+    "title": [
+      "Как сократить жалобы пациентов в надзор и суд / в 4 раза",
+      "How to cut patient complaints to regulators and courts / 4x"
+    ],
+    "kc": [
+      "жалобы в надзор",
+      "escalated complaints"
+    ],
+    "stages": [
+      [
+        "Жалоба",
+        "Complaint"
+      ],
+      [
+        "Материалы",
+        "Materials"
+      ],
+      [
+        "Ответ",
+        "Reply"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Свести жалобы в таблицу",
+          "Log in a spreadsheet"
+        ],
+        "w": [
+          "Специалист отдела качества",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          2,
+          500
+        ],
+        "t": [
+          "Жалобы приходили с сайта, площадок отзывов, по почте и в клиниках — около 3 тысяч в месяц, отдел качества сводил их в таблицу.",
+          "Complaints came from the website, review sites, email and the clinics — about 3,000 a month, and the quality department logged them in a spreadsheet."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить объяснения",
+          "Request explanations"
+        ],
+        "w": [
+          "Специалист отдела качества",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          5,
+          1250
+        ],
+        "loop": [
+          "не прислали — напомнить",
+          "no reply — remind"
+        ],
+        "t": [
+          "Объяснения запрашивали у филиала письмом и напоминали, пока их не присылали.",
+          "Explanations were requested from the branch by email, with reminders until they arrived."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Запросить выписку",
+          "Request a chart extract"
+        ],
+        "w": [
+          "Специалист отдела качества",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          3,
+          1000
+        ],
+        "t": [
+          "Выписку из медкарты запрашивали отдельно — ещё несколько дней ожидания.",
+          "The medical record extract was requested separately — several more days of waiting."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оценить медицинскую часть",
+          "Assess the medical part"
+        ],
+        "w": [
+          "Врач-эксперт",
+          "Physician expert"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          3,
+          900
+        ],
+        "t": [
+          "Медицинские жалобы оценивал врач-эксперт — около часа на каждую.",
+          "A physician expert assessed medical complaints — about an hour each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать ответ",
+          "Write the reply"
+        ],
+        "w": [
+          "Специалист отдела качества",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          3,
+          2000
+        ],
+        "t": [
+          "Ответ писали вручную, около 40 минут на жалобу, а готовили его две недели.",
+          "Replies were written by hand, about 40 minutes per complaint, and took two weeks to prepare."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать с юристом",
+          "Clear with the lawyer"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "a": [
+          2,
+          400
+        ],
+        "t": [
+          "Юрист согласовывал ответ, но 8% пациентов к этому времени уже писали в Росздравнадзор или шли в суд.",
+          "A lawyer cleared the reply, but by then 8% of patients had already written to Roszdravnadzor or gone to court."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать жалобы",
+          "Collect complaints"
+        ],
+        "w": [
+          "Агент приёма жалоб",
+          "Complaint intake agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент приёма жалоб собирает их с сайта, площадок отзывов, почты и CRM и определяет суть: медицинская, сервисная или денежная.",
+          "The complaint intake agent gathers them from the website, review sites, email and CRM and sorts them: medical, service or money."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Запросить объяснения",
+          "Request explanations"
+        ],
+        "w": [
+          "Агент сбора материалов по жалобе",
+          "Complaint materials collection agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          2,
+          300
+        ],
+        "t": [
+          "Агент сбора материалов по жалобе сам запрашивает объяснения филиала через СЭД и напоминает о сроке.",
+          "The complaint materials collection agent requests the branch’s explanation through the EDMS and reminds about the deadline."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Взять выписку из МИС",
+          "Pull the chart extract"
+        ],
+        "w": [
+          "Агент сбора материалов по жалобе",
+          "Complaint materials collection agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          20
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно он берёт выписку из карты в МИС.",
+          "At the same time it pulls the chart extract from the MIS."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Оценить медицинскую часть",
+          "Assess the medical part"
+        ],
+        "w": [
+          "Врач-эксперт",
+          "Physician expert"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          2,
+          600
+        ],
+        "t": [
+          "Медицинскую часть оценивает врач-эксперт — уже с объяснениями и выпиской на руках, около 40 минут вместо часа.",
+          "The physician expert assesses the medical part — with the explanation and extract already in hand, about 40 minutes instead of an hour."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить проект ответа",
+          "Draft the reply"
+        ],
+        "w": [
+          "Агент проекта ответа",
+          "Draft reply agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.2,
+          50
+        ],
+        "t": [
+          "Агент проекта ответа готовит ответ с учётом закона о защите прав потребителей и следит за сроками.",
+          "The draft reply agent prepares the reply in line with consumer protection law and tracks deadlines."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Согласовать ответ",
+          "Clear the reply"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "b": [
+          1,
+          300
+        ],
+        "t": [
+          "Юрист согласует ответ и компенсацию. До надзора и суда доходят 2% жалоб вместо 8%.",
+          "The lawyer clears the reply and compensation. Only 2% of complaints reach regulators or court instead of 8%."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Сложный случай?",
+          "A complex case?"
+        ],
+        "n": [
+          "Поговорить с пациентом",
+          "Talk to the patient"
+        ],
+        "w": [
+          "Руководитель филиала",
+          "Branch head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "В сложных случаях с пациентом говорит руководитель филиала.",
+          "In complex cases the branch head speaks to the patient."
+        ]
+      }
+    ],
+    "end": [
+      "Материалы и проект — агентам. Решения — врачу-эксперту и юристу.",
+      "Materials and drafts — to the agents. Decisions — to the expert and lawyer."
+    ]
+  },
+  "lg08-08": {
+    "ru": "97716a9ce1",
+    "unit": "day",
+    "title": [
+      "Как сократить долю медработников с просроченной аккредитацией / в 5 раз",
+      "How to cut the share of medical staff with expired accreditation / 5x"
+    ],
+    "kc": [
+      "без аккредитации",
+      "lapsed accreditation"
+    ],
+    "stages": [
+      [
+        "Сроки",
+        "Deadlines"
+      ],
+      [
+        "НМО и портфолио",
+        "CME, portfolio"
+      ],
+      [
+        "Допуск",
+        "Clearance"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Вести сроки в Excel",
+          "Track dates in Excel"
+        ],
+        "w": [
+          "Специалист отдела кадров",
+          "HR specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          30,
+          450
+        ],
+        "t": [
+          "Кадровики вели сроки аккредитации, баллов НМО и медосмотров 9 тысяч медработников в Excel по филиалам.",
+          "HR staff tracked accreditation, CME points and medical check-up dates for 9,000 medical workers in Excel, branch by branch."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Напомнить о сроке",
+          "Send a reminder"
+        ],
+        "w": [
+          "Специалист отдела кадров",
+          "HR specialist"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          150
+        ],
+        "t": [
+          "Напоминали, только если кадровик замечал срок в таблице, — чаще врач вспоминал об аккредитации в последний месяц.",
+          "Reminders went out only if HR spotted the date in the sheet — more often the doctor remembered accreditation in the final month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать курсы НМО",
+          "Find CME courses"
+        ],
+        "w": [
+          "Медработник",
+          "Medical worker"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          10,
+          2250
+        ],
+        "t": [
+          "Баллы НМО медработники копили сами: курсы искали на портале между приёмами — около трёх часов в год на человека.",
+          "Medical workers collected CME points on their own, searching the portal for courses between appointments — about three hours a year each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать портфолио",
+          "Compile the portfolio"
+        ],
+        "w": [
+          "Медработник",
+          "Medical worker"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          20,
+          1800
+        ],
+        "t": [
+          "Портфолио и отчёт о работе для аккредитации собирали вручную — около 12 часов, а аккредитаций 1 800 в год.",
+          "The portfolio and work report for accreditation were compiled by hand — about 12 hours each, with 1,800 accreditations a year."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подать в комиссию",
+          "Apply to the commission"
+        ],
+        "w": [
+          "Медработник",
+          "Medical worker"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          30,
+          150
+        ],
+        "t": [
+          "Документы в аккредитационную комиссию медработник подавал сам.",
+          "The medical worker submitted the documents to the accreditation commission personally."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить допуск",
+          "Check clearance"
+        ],
+        "w": [
+          "Специалист отдела кадров",
+          "HR specialist"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          2,
+          375
+        ],
+        "t": [
+          "Отдел кадров проверял допуск по таблицам, и 3,5% медработников работали с истёкшей аккредитацией.",
+          "HR checked clearance from spreadsheets, and 3.5% of medical staff worked with expired accreditation."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить ФРМР и НМО",
+          "Match FRMR and CME data"
+        ],
+        "w": [
+          "Агент сроков аккредитации",
+          "Accreditation deadlines agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Агент сроков аккредитации сверяет данные ФРМР, портала НМО и 1С:ЗУП — сроки больше не живут в Excel.",
+          "The accreditation deadlines agent matches data from the FRMR, the CME portal and 1C:ZUP — dates no longer live in Excel."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Напомнить за полгода",
+          "Remind 6 months ahead"
+        ],
+        "w": [
+          "Агент сроков аккредитации",
+          "Accreditation deadlines agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "За полгода до срока он напоминает медработнику на почту или в Telegram.",
+          "Six months before the deadline it reminds the medical worker by email or Telegram."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать курсы НМО",
+          "Find CME courses"
+        ],
+        "w": [
+          "Агент баллов НМО",
+          "CME points agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          1,
+          450
+        ],
+        "t": [
+          "Агент баллов НМО подбирает курсы под нехватку баллов — медработнику остаётся выбрать и пройти обучение.",
+          "The CME points agent finds courses to cover the missing points — the medical worker just picks one and takes the training."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Собрать портфолио",
+          "Compile the portfolio"
+        ],
+        "w": [
+          "Агент портфолио медработника",
+          "Medical worker portfolio agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          2,
+          300
+        ],
+        "t": [
+          "Агент портфолио медработника собирает портфолио и отчёт для аккредитации, медработник проверяет — около двух часов.",
+          "The medical worker portfolio agent compiles the portfolio and accreditation report, and the worker checks it — about two hours."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Пройти аккредитацию",
+          "Pass accreditation"
+        ],
+        "w": [
+          "Медработник",
+          "Medical worker"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          30,
+          150
+        ],
+        "t": [
+          "Обучение и аккредитацию медработник проходит сам.",
+          "The medical worker completes training and accreditation personally."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Подтвердить допуск",
+          "Confirm clearance"
+        ],
+        "w": [
+          "Специалист отдела кадров",
+          "HR specialist"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          1,
+          150
+        ],
+        "t": [
+          "Отдел кадров подтверждает допуск по готовому списку. С истёкшей аккредитацией — 0,7% вместо 3,5%.",
+          "HR confirms clearance from a ready list. Only 0.7% have expired accreditation instead of 3.5%."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Срок истёк?",
+          "Accreditation expired?"
+        ],
+        "n": [
+          "Найти замену",
+          "Find a replacement"
+        ],
+        "w": [
+          "Руководитель филиала",
+          "Branch head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Кого нельзя ставить в расписание МИС, агент показывает руководителю филиала, и тот решает о замене.",
+          "The agent shows the branch head who cannot be scheduled in the MIS, and the head decides on a replacement."
+        ]
+      }
+    ],
+    "end": [
+      "Сроки и портфолио — агентам. Аккредитация — медработнику.",
+      "Deadlines and portfolio — to the agents. Accreditation — to the medical worker."
+    ]
+  },
+  "lg08-09": {
+    "ru": "6c75914cc0",
+    "unit": "hour",
+    "title": [
+      "Как переносить документы пациента в электронную карту / в 5 раз быстрее",
+      "How to move patient documents into the electronic record / 5 times faster"
+    ],
+    "kc": [
+      "время разбора",
+      "review time"
+    ],
+    "stages": [
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Разбор",
+        "Review"
+      ],
+      [
+        "Приём врача",
+        "Doctor’s visit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Отсканировать документы",
+          "Scan the documents"
+        ],
+        "w": [
+          "Медрегистратор",
+          "Medical registrar"
+        ],
+        "x": "human",
+        "r": 450,
+        "a": [
+          0.5,
+          500
+        ],
+        "t": [
+          "Медрегистраторы сканировали выписки, гистологию, заключения КТ и анализы из других клиник — до 60 страниц на пациента, 3 тысячи пациентов в месяц.",
+          "Medical registrars scanned discharge notes, histology, CT reports and lab results from other clinics — up to 60 pages per patient, 3,000 patients a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прикрепить к карте",
+          "Attach to the record"
+        ],
+        "w": [
+          "Медрегистратор",
+          "Medical registrar"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          1,
+          300
+        ],
+        "t": [
+          "Сканы прикрепляли к карте файлами — около шести минут на пациента и без разметки, что где лежит.",
+          "Scans were attached to the record as files — about six minutes per patient, with no index of what was where."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Пролистать страницы",
+          "Leaf through the pages"
+        ],
+        "w": [
+          "Врач-онколог",
+          "Oncologist"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          0.4,
+          1100
+        ],
+        "t": [
+          "На первичном приёме врач сам листал десятки страниц в поисках диагноза, гистологии и прошлого лечения.",
+          "At the first visit the doctor leafed through dozens of pages to find the diagnosis, histology and past treatment."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переписать анамнез",
+          "Retype the history"
+        ],
+        "w": [
+          "Врач-онколог",
+          "Oncologist"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          0.3,
+          850
+        ],
+        "t": [
+          "Ключевые данные врач переписывал в карту вручную. Разбор документов одного пациента занимал 45 минут.",
+          "The doctor copied the key data into the record by hand. Reviewing one patient’s documents took 45 minutes."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести приём",
+          "See the patient"
+        ],
+        "w": [
+          "Врач-онколог",
+          "Oncologist"
+        ],
+        "x": "human",
+        "r": 2500,
+        "ns": 1,
+        "t": [
+          "Клинические решения принимал врач — и на них оставалось меньше времени приёма.",
+          "The doctor made the clinical decisions — with less of the visit left for them."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Получить документы",
+          "Get the documents"
+        ],
+        "w": [
+          "Медрегистратор",
+          "Medical registrar"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.3,
+          350
+        ],
+        "t": [
+          "Часть пациентов загружает документы сами через сайт и мессенджеры, остальное медрегистратор сканирует.",
+          "Some patients upload documents themselves via the website and messengers, and the registrar scans the rest."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Распознать и разложить",
+          "Recognize and sort"
+        ],
+        "w": [
+          "Агент распознавания документов",
+          "Document recognition agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент распознавания документов читает сканы и фото и определяет тип каждого документа.",
+          "The document recognition agent reads scans and photos and identifies the type of each document."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Вынести данные в ЭМК",
+          "Move data into the EMR"
+        ],
+        "w": [
+          "Агент структурирования анамнеза",
+          "History structuring agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          0.2,
+          10
+        ],
+        "t": [
+          "Агент структурирования анамнеза выносит в ЭМК диагнозы по МКБ-10, гистологию, схемы лечения, препараты и анализы — с датами и ссылкой на страницу.",
+          "The history structuring agent moves ICD-10 diagnoses, histology, past regimens, drugs and lab results into the EMR — with dates and page links."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отметить противоречия",
+          "Flag contradictions"
+        ],
+        "w": [
+          "Агент проверки противоречий",
+          "Contradiction check agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Агент проверки противоречий отмечает неразборчивое и противоречивое — например, разные даты одной операции.",
+          "The contradiction check agent flags illegible and conflicting entries — such as two dates for one surgery."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить отмеченное",
+          "Check flagged items"
+        ],
+        "w": [
+          "Медрегистратор",
+          "Medical registrar"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.5,
+          150
+        ],
+        "t": [
+          "Медрегистратор проверяет только отмеченные места — около трёх минут на пациента.",
+          "The registrar checks only the flagged places — about three minutes per patient."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Сверить ключевые данные",
+          "Verify key data"
+        ],
+        "w": [
+          "Врач-онколог",
+          "Oncologist"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          0.1,
+          300
+        ],
+        "t": [
+          "Врач сверяет ключевые данные с первоисточником по ссылке — разбор занимает 9 минут вместо 45.",
+          "The doctor checks key data against the source via the link — the review takes 9 minutes instead of 45."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Провести приём",
+          "See the patient"
+        ],
+        "w": [
+          "Врач-онколог",
+          "Oncologist"
+        ],
+        "x": "human",
+        "r": 2500,
+        "ns": 1,
+        "t": [
+          "Клинические решения принимает врач — теперь на них остаётся больше времени приёма.",
+          "The doctor makes the clinical decisions — with more of the visit left for them."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор документов — агентам. Клинические решения — врачу.",
+      "Document parsing — to the agents. Clinical decisions — to the doctor."
+    ]
+  },
+  "lg08-10": {
+    "ru": "96b974556f",
+    "unit": "day",
+    "title": [
+      "Как сократить отмены плановых операций в день госпитализации / в 5 раз",
+      "How to cut elective surgery cancellations on admission day / 5x"
+    ],
+    "kc": [
+      "отмены операций",
+      "cancellations"
+    ],
+    "stages": [
+      [
+        "Назначение",
+        "Scheduling"
+      ],
+      [
+        "Обследования",
+        "Pre-op tests"
+      ],
+      [
+        "Госпитализация",
+        "Admission"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выдать листок анализов",
+          "Hand out the test list"
+        ],
+        "w": [
+          "Медсестра",
+          "Nurse"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          0.1,
+          330
+        ],
+        "t": [
+          "После назначения операции пациенту выдавали листок с перечнем анализов — около 2 тысяч плановых операций в месяц.",
+          "Once surgery was scheduled, the patient got a sheet listing the tests — about 2,000 elective surgeries a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать результаты",
+          "Collect results"
+        ],
+        "w": [
+          "Медсестра",
+          "Nurse"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          14,
+          670
+        ],
+        "t": [
+          "Анализы пациент сдавал где удобно, результаты медсестра собирала и проверяла вручную — часть оказывалась просрочена или не та.",
+          "Patients took the tests wherever convenient, and the nurse collected and checked results by hand — some were expired or the wrong ones."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обзвонить накануне",
+          "Call the day before"
+        ],
+        "w": [
+          "Медсестра",
+          "Nurse"
+        ],
+        "x": "ai",
+        "r": 500,
+        "a": [
+          1,
+          500
+        ],
+        "loop": [
+          "не дозвонились — снова",
+          "no answer — call again"
+        ],
+        "t": [
+          "Накануне медсестра обзванивала пациентов, а недозвонившимся звонила снова.",
+          "The day before, the nurse phoned patients and called again those she could not reach."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посмотреть отклонения",
+          "Review abnormal results"
+        ],
+        "w": [
+          "Анестезиолог",
+          "Anesthesiologist"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          0.1,
+          670
+        ],
+        "t": [
+          "Отклонения от нормы анестезиолог видел только в день операции — по 20 минут на пациента.",
+          "The anesthesiologist saw abnormal results only on the day of surgery — 20 minutes per patient."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отменить и переназначить",
+          "Cancel and reschedule"
+        ],
+        "w": [
+          "Старшая медсестра",
+          "Head nurse"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          200
+        ],
+        "t": [
+          "10% операций отменялись в день госпитализации, операционная простаивала, а новое время подбирали по телефону.",
+          "10% of surgeries were canceled on admission day, the operating room sat idle, and a new date was found by phone."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Прислать перечень",
+          "Send the test list"
+        ],
+        "w": [
+          "Агент перечня обследований",
+          "Exam list agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент перечня обследований после назначения операции присылает пациенту перечень обследований с датами в WhatsApp, Telegram или приложение.",
+          "After surgery is scheduled, the exam list agent sends the patient the list of tests with dates via WhatsApp, Telegram or the app."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Проверить полноту и сроки",
+          "Check completeness, dates"
+        ],
+        "w": [
+          "Агент проверки результатов",
+          "Results check agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Агент проверки результатов принимает их фото или файлом и проверяет полноту и сроки годности.",
+          "The results check agent accepts results as photos or files and checks completeness and validity dates."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Решить о допуске заранее",
+          "Clear in advance"
+        ],
+        "w": [
+          "Анестезиолог",
+          "Anesthesiologist"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          500
+        ],
+        "t": [
+          "Отклонения агент заранее показывает анестезиологу, и тот решает о допуске до госпитализации, а не в день операции.",
+          "The agent shows abnormal results to the anesthesiologist in advance, who decides on clearance before admission, not on the day."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Сложная подготовка?",
+          "Complex preparation?"
+        ],
+        "n": [
+          "Вести пациента лично",
+          "Manage personally"
+        ],
+        "w": [
+          "Старшая медсестра",
+          "Head nurse"
+        ],
+        "x": "human",
+        "r": 600,
+        "t": [
+          "Пациентов со сложной подготовкой старшая медсестра ведёт сама.",
+          "The head nurse personally manages patients with complex preparation."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Подтвердить за 3 дня",
+          "Confirm 3 days ahead"
+        ],
+        "w": [
+          "Агент подтверждения госпитализации",
+          "Admission confirmation agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          0.5,
+          20
+        ],
+        "t": [
+          "За три дня агент подтверждения госпитализации подтверждает готовность — без обзвона накануне.",
+          "Three days ahead the admission confirmation agent confirms the patient is ready — no calls the day before."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о переносе",
+          "Decide on rescheduling"
+        ],
+        "w": [
+          "Хирург",
+          "Surgeon"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          40
+        ],
+        "t": [
+          "О переносе операции решают хирург и анестезиолог. Отмен в день госпитализации — 2% вместо 10%.",
+          "The surgeon and anesthesiologist decide on rescheduling. Admission-day cancellations are 2% instead of 10%."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Предложить время очереди",
+          "Fill the freed slot"
+        ],
+        "w": [
+          "Агент подтверждения госпитализации",
+          "Admission confirmation agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.2,
+          20
+        ],
+        "t": [
+          "Освободившееся время тот же агент сразу предлагает пациентам из очереди, и операционная не простаивает.",
+          "The same agent immediately offers the freed slot to patients in the queue, so the operating room is not idle."
+        ]
+      }
+    ],
+    "end": [
+      "Подготовка к операции — агентам. Допуск — анестезиологу и хирургу.",
+      "Pre-op preparation — to the agents. Clearance — to anesthetist and surgeon."
+    ]
+  }
+}

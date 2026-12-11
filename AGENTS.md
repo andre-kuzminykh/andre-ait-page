@@ -19,8 +19,26 @@
   (репозиторий andre-ai-cases рядом, ветка `claude/gracious-ptolemy-n6q6gj`, `facts/scenarios`, схема — его `facts/SCENARIO-GUIDE.md`);
   английский — переводы `tools/cases/en/<подсегмент>.json` с отпечатком русского текста (устарел — перевести заново и `--stamp`), FR-SITE286.
   Страницы кейсов для поисковиков `cases/<id>/`, `cases/ru/<id>/`, оглавления, `sitemap.xml` и `robots.txt` — `python3 tools/build_case_pages.py`
-  (его же вызывает `build_cases.py`), руками не правятся, FR-SITE287. Перевести новые или изменённые сценарии — правила и порядок
-  в `tools/cases/TRANSLATE.md`, проверка перевода — `python3 tools/cases/check_en.py <подсегмент|all>`.
+  (его же вызывает `build_cases.py`), руками не правятся, FR-SITE287.
+  Перевести новые или изменённые сценарии — правила и порядок в `tools/cases/TRANSLATE.md`, проверка перевода —
+  `python3 tools/cases/check_en.py <подсегмент|all>`.
+  Кейс с пошаговыми данными схемы (`tools/cases/flow/<подсегмент>.json`; с FR-SITE292 — все 1000, по файлу на подсегмент) — страница-скроллителлинг
+  по шаблону andre-ai-cases `reels/scrolly` (его ветка `claude/relaxed-meitner-m15wmv`): статья слева, кадр движка рилса справа, финал
+  с оффером, FR-SITE288. Движок `cases/scrolly/reel.html` (один на все кейсы, место `/*CASE-DATA*/`), веб-схема `cases/scrolly/diagram.*`
+  и тайминг кейсов `tools/cases/flow/out/` собирает `python3 tools/build_case_flows.py` (Chromium + Node Playwright; пересобирает и
+  страницы); стили и скрипт страницы правятся в `tools/cases/scrolly/page.{css,js}`. Кейсы без данных схемы — прежняя страница.
+  Картинка каждого сценария `assets/cases/img/<id>.jpg` (1600 × 900) — на титуле страницы кейса, в превью ссылки (`og:image`) и в окне
+  кейса на главной, FR-SITE289; миниатюра для карточек `assets/cases/thumb/<id>.jpg` (640 × 360) — карточки кейсов везде картинка + заголовок
+  со стрелкой, FR-SITE290; сжимает обе из andre-ai-cases (`reels/covers/scenarios/out/<id>.jpg`, та же ветка) `python3 tools/build_case_images.py`
+  (нужен Pillow), руками не правятся. Поиск кейсов — лупа справа вверху (FR-SITE291), нажал — окно на весь экран: по две карточки в ряд, крестик — назад на то же место
+  страницы; стили окна страниц кейсов — `SO_CSS` в `build_case_pages.py`, его же содержит `tools/cases/scrolly/page.css`, FR-SITE296; язык — списком.
+  Цифры кейсов (метрика, заголовок, хук, тексты с цифрами) правятся поверх сценариев — `tools/cases/num/<подсегмент>.json`
+  (`{id: {поле: русский текст}}`, английский — в `tools/cases/en/`, часы и ставки — в `tools/cases/flow/`), FR-SITE294; правила и
+  помощник — `tools/cases/kit/` (`BRIEF-num.md`, `numkit.py`). Поиск по смыслу, FR-SITE295: фразы, которыми люди ищут каждый кейс, —
+  `tools/cases/q/<подсегмент>.json` (`BRIEF-q.md`, `qkit.py`); `assets/cases/{q,sem}-<язык>.json`, `vec-<язык>.i8` и `sem.js` (источник —
+  `tools/case-search/sem.js`) собирает `python3 tools/build_case_search.py --embed` (нужны sentence-transformers и модель BAAI/bge-m3),
+  руками не правятся; вектор запроса считает воркер `tools/case-search/` (Cloudflare Workers AI, бесплатный лимит; развёртывание —
+  его README). Воркер не ответил — страница ищет по словам и фразам. Незаконченное и открытые вопросы — `HANDOFF.md`.
 - `tools/contact-relay/` — ретранслятор всех форм сайта в Telegram (и почту через Resend): Cloudflare Worker, развёртывание —
   его README; адрес — `RELAY`, один и тот же в `index.html`, `partners/mail.js` и `partners/partners.js` (FR-SITE283; FormSubmit
   с 07.12 не используется). Токен бота и ключ почты — только секретами воркера в Cloudflare, в репозиторий (он открыт) — никогда.
@@ -63,6 +81,7 @@
 1. Код — ветка `main` этого репозитория (всё слитое уже на сайте). Рядом — база кейсов:
    `git clone -b claude/gracious-ptolemy-n6q6gj https://github.com/andre-kuzminykh/andre-ai-cases ../andre-ai-cases`
    (без неё `build_cases.py` не собирает, а тест сверки с базой пропускается; страницы кейсов собираются и без неё).
+   Незаконченное по кейсам и открытые вопросы к владельцу — `HANDOFF.md`.
 2. Проверки в браузере в тестах (`test_site`, `test_partners`) — через Python-Playwright той же версии, что у предустановленного
    Chromium (в облачной сессии 08.12 — 1.63.0): `pip install --target <папка> playwright==1.63.0` и `PYTHONPATH=<папка>`;
    `playwright install` не запускать. Без пакета браузерные проверки пропускаются. Свои проверки вёрстки — Node Playwright
@@ -72,10 +91,9 @@
 4. Секреты ретранслятора форм (токен бота, ключ Resend, chat id владельца) — только в Cloudflare, в репозиторий и в чат — никогда
    (`tools/contact-relay/README.md`).
 5. Вкус владельца: минимализм. Лишнее он называет «нейрослоп» — фильтры, теги, хлебные крошки, служебные строки и подписи капсом,
-   повтор одного и того же. Карточка кейса — значок и заголовок; у списков — только поиск. Его слова цитируются в комментариях кода и
+   повтор одного и того же. Карточка кейса — картинка и заголовок (FR-SITE290); у списков — только поиск. Его слова цитируются в комментариях кода и
    в спеке (Story), правка — с пометкой «ред. <дата>».
-6. Известное: в `test_partners` два провала с 07.12 (кнопка `amw-l` 42 px вместо 44 на телефоне) — не трогали, к кейсам не относятся.
-   За владельцем: подать `https://andre.technology/sitemap.xml` в Google Search Console и Яндекс Вебмастер (FR-SITE287).
+6. За владельцем: подать `https://andre.technology/sitemap.xml` в Google Search Console и Яндекс Вебмастер (FR-SITE287).
 
 ## Правила работы
 
@@ -92,7 +110,11 @@
    python3 tests/test_lectures.py
    python3 tests/test_partners.py   # сайт партнёров; проверки в Chromium — если есть Playwright
    python3 tests/test_pages.py      # лендинг ИИ-стратегии и «Обо мне» (собраны из главной)
+   python3 tests/test_cases.py      # страницы кейсов со схемой и картинки кейсов (FR-SITE288, 289); Node и Chromium — если есть
    python3 tools/build_pages.py --check && python3 tools/build_cases.py --check && python3 tools/build_case_pages.py --check
+   python3 tools/build_case_flows.py --check   # схемы кейсов пересчитаны (без andre-ai-cases — без сравнения движка)
+   python3 tools/build_case_images.py --check  # картинка у каждого сценария (при andre-ai-cases рядом — и свежая)
+   python3 tools/build_case_search.py --check  # фразы, векторы и sem.js поиска кейсов свежие (FR-SITE295)
    python3 tools/cut_heads.py --check   # ролики экранов на месте, субтитры совпадают с расшифровкой
    ```
 5. **Вёрстку проверяй в реальном браузере** (Playwright/Chromium): десктоп
@@ -156,6 +178,7 @@ SHA ниже — состояния ветки `main` (точки отката).
 | `pr100` | `ed1d8c1` | кружок с лицом крупнее, надпись «Рост бизнеса без роста штата» над заголовком (FR-SITE284…285) |
 | `pr101` | `3debef6` | кейсы — 1000 сценариев andre-ai-cases на RU и EN, в списке только значок и заголовок и поиск (FR-SITE286); **до кейсов — `ed1d8c1`** |
 | `pr102` | `2acd7de` | страница у каждого кейса для поисковиков (`/cases/…`), оглавление, `sitemap.xml`, `robots.txt`, минимальный кейс с лентой похожих (FR-SITE287) |
+| `pr104…108` | `dac1145` | кейс — скроллителлинг со схемой «было → стало» у всех 1000, картинки сценариев, цифры кейсов, конверт 44 px на телефоне, поиск лупой и окном, по смыслу и по фразам (FR-SITE288…296; незаконченное — `HANDOFF.md`) |
 
 Нумерация FR сквозная по всему репозиторию: перед добавлением нового требования
 проверь максимальный номер в `SPEC-SITE.md` — параллельные ветки уже занимали

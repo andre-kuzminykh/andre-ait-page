@@ -1,0 +1,2624 @@
+{
+  "s17-01": {
+    "ru": "569e289fc6",
+    "unit": "hour",
+    "title": [
+      "Как сократить ожидание ответа автора курса / с 18 часов до 15 минут",
+      "How to cut the wait for a course author’s reply / from 18 hours to 15 minutes"
+    ],
+    "kc": [
+      "время ответа",
+      "reply time"
+    ],
+    "stages": [
+      [
+        "Вопрос",
+        "Question"
+      ],
+      [
+        "Ответ",
+        "Answer"
+      ],
+      [
+        "Автору со сводкой",
+        "To the author"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать вопросы за день",
+          "Gather the day’s questions"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          12,
+          10
+        ],
+        "t": [
+          "Раз в день автор открывал GetCourse и Telegram-чат и выбирал из переписки вопросы учеников — около 600 в месяц.",
+          "Once a day the author opened GetCourse and the Telegram chat and picked out students’ questions — about 600 a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить на типовые",
+          "Answer the routine ones"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          6,
+          24
+        ],
+        "t": [
+          "Четыре вопроса из пяти повторялись: «где ссылка на урок», «почему не работает формула». Автор отвечал на каждый сам, и ученик ждал ответа около 18 часов.",
+          "Four questions out of five were repeats: “where is the lesson link”, “why doesn’t the formula work”. The author answered each one personally, and a student waited about 18 hours."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти важное в потоке",
+          "Spot what matters"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          4
+        ],
+        "t": [
+          "Сообщения о следующем курсе и возвратах приходилось выискивать среди типовых, и часть из них терялась.",
+          "Messages about the next course or a refund had to be dug out from among the routine ones, and some of them got lost."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на денежное",
+          "Answer money questions"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          6
+        ],
+        "t": [
+          "На вопросы о покупке, возвраты и жалобы автор отвечал сам — около 120 сообщений в месяц, по три минуты на каждое.",
+          "The author personally answered questions about buying, refunds and complaints — about 120 messages a month, three minutes each."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Прочитать новые вопросы",
+          "Read new questions"
+        ],
+        "w": [
+          "Агент сортировки обращений",
+          "Request sorting agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент сортировки обращений читает новые вопросы на GetCourse и в Telegram-чате сразу, а не раз в день, и отделяет типовые от важных.",
+          "The request sorting agent reads new questions on GetCourse and in the Telegram chat as they arrive, not once a day, and separates routine from important."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Ответить по урокам",
+          "Answer from the lessons"
+        ],
+        "w": [
+          "Агент ответов ученикам",
+          "Student reply agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.2,
+          0
+        ],
+        "t": [
+          "Агент ответов ученикам отвечает по материалам уроков и базе ответов автора — с примером формулы и ссылкой на урок, за 15 минут.",
+          "The student reply agent answers from the lesson materials and the author’s answer base — with a sample formula and a lesson link, within 15 minutes."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить ответы выборочно",
+          "Spot-check the answers"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.2,
+          4
+        ],
+        "par": 1,
+        "t": [
+          "Параллельно автор выборочно проверяет ответы агента и добавляет новые типовые вопросы в базу ответов в Яндекс Таблицах.",
+          "Meanwhile the author spot-checks the agent’s answers and adds new routine questions to the answer base in Yandex Sheets."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Передать важное автору",
+          "Escalate to the author"
+        ],
+        "w": [
+          "Агент сортировки обращений",
+          "Request sorting agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Вопросы о покупке, возвраты, жалобы и всё неясное агент сортировки сразу передаёт автору — с кратким пересказом и черновиком ответа.",
+          "Purchase questions, refunds, complaints and anything unclear go straight to the author from the sorting agent — with a short summary and a draft reply."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на денежное",
+          "Answer money questions"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          4
+        ],
+        "t": [
+          "На денежные и сложные вопросы автор отвечает сам, но по готовому черновику — быстрее, и ничего важного не теряется.",
+          "The author answers money and complex questions personally, but from a ready draft — faster, and nothing important gets lost."
+        ]
+      }
+    ],
+    "end": [
+      "Типовые ответы — агентам. Деньги и сложное — автору.",
+      "Routine answers — to the agents. Money and hard cases — to the author."
+    ]
+  },
+  "s17-02": {
+    "ru": "3e0a202788",
+    "unit": "day",
+    "title": [
+      "Как проверять задания потока / за 20 часов вместо 100",
+      "How to review a cohort’s assignments / in 20 hours instead of 100"
+    ],
+    "kc": [
+      "часы на проверку",
+      "review hours"
+    ],
+    "stages": [
+      [
+        "Сдача",
+        "Submission"
+      ],
+      [
+        "Проверка",
+        "Review"
+      ],
+      [
+        "Разбор",
+        "Feedback"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать работы за неделю",
+          "Gather the week’s work"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2.5,
+          4
+        ],
+        "t": [
+          "Задания копились на GetCourse, и автор забирал их пачкой по выходным — около 600 работ за поток.",
+          "Assignments piled up on GetCourse, and the author took them in one batch at the weekend — about 600 pieces of work per cohort."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить по критериям",
+          "Check against criteria"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Каждый текст автор сверял с критериями урока — структура, заголовок, призыв, канцелярит — по четыре минуты на работу.",
+          "The author checked each text against the lesson criteria — structure, headline, call to action, jargon — four minutes per piece."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Расписать ошибки заново",
+          "Write up mistakes again"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.5,
+          50
+        ],
+        "loop": [
+          "следующая работа — заново",
+          "next piece — from scratch"
+        ],
+        "t": [
+          "Одни и те же ошибки автор описывал заново в каждой работе — ещё пять минут на текст, и так по кругу до конца пачки.",
+          "The author described the same mistakes from scratch in every piece — five more minutes per text, round and round until the batch was done."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить разбор",
+          "Send the review"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          6
+        ],
+        "t": [
+          "Разбор уходил ученику через 3–5 дней после сдачи — за это время он терял темп и откладывал следующее задание.",
+          "The review reached the student 3–5 days after submission — by then they had lost momentum and put off the next assignment."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать работу сразу",
+          "Pick up work at once"
+        ],
+        "w": [
+          "Агент проверки по критериям",
+          "Criteria check agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент проверки по критериям забирает работу с GetCourse сразу после сдачи — без ожидания выходных.",
+          "The criteria check agent picks up the work from GetCourse right after submission — no waiting for the weekend."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Проверить по критериям",
+          "Check against criteria"
+        ],
+        "w": [
+          "Агент проверки по критериям",
+          "Criteria check agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Тот же агент проверяет текст по критериям урока: структуру, заголовок, призыв и канцелярит.",
+          "The same agent checks the text against the lesson criteria: structure, headline, call to action and jargon."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать черновик разбора",
+          "Draft the review"
+        ],
+        "w": [
+          "Агент черновиков разбора",
+          "Review draft agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент черновиков разбора готовит правки на полях в Яндекс Документах и подбирает примеры из лучших работ потока.",
+          "The review draft agent adds margin edits in Yandex Documents and picks examples from the cohort’s best work."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прочитать и отправить",
+          "Read and send"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Автор за две минуты читает черновик, правит, ставит зачёт и отправляет разбор — 20 часов за поток вместо 100.",
+          "The author reads the draft in two minutes, edits it, gives the pass mark and sends the review — 20 hours per cohort instead of 100."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Серьёзные трудности?",
+          "Serious difficulties?"
+        ],
+        "n": [
+          "Написать ученику лично",
+          "Write to the student"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Если у ученика серьёзные трудности, автор не ограничивается разбором и сам пишет ему в Telegram.",
+          "If a student has serious difficulties, the author goes beyond the review and writes to them personally in Telegram."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Собрать частые ошибки",
+          "Collect common mistakes"
+        ],
+        "w": [
+          "Агент разбора ошибок для эфира",
+          "Live session mistake analysis agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент разбора ошибок для эфира собирает частые ошибки потока в один разбор — автор объясняет их на эфире всем сразу, а не в каждой работе.",
+          "The live session mistake analysis agent gathers the cohort’s common mistakes into one review — the author explains them live to everyone at once, not in every piece."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка и черновики — агентам. Зачёт — автору.",
+      "Checks and drafts — to the agents. Pass marks — to the author."
+    ]
+  },
+  "s17-03": {
+    "ru": "3f9235909b",
+    "unit": "hour",
+    "title": [
+      "Как продавать курс в переписке / на 80% чаще",
+      "How to sell a course in chat / 80% more often"
+    ],
+    "kc": [
+      "конверсия в оплату",
+      "paid conversion"
+    ],
+    "stages": [
+      [
+        "Обращение",
+        "Inquiry"
+      ],
+      [
+        "Тариф",
+        "Plan choice"
+      ],
+      [
+        "Оплата и доступ",
+        "Payment and access"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Ответить на «хочу»",
+          "Reply to “I want it”"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          6,
+          30
+        ],
+        "t": [
+          "После эфира в личку приходили сотни «хочу», «сколько стоит», «есть рассрочка?» — около 900 за запуск. Автор отвечал сам, по ночам, и часть людей не дожидалась.",
+          "After a live session hundreds of “I want it”, “how much” and “is there an installment plan?” arrived in DMs — about 900 per launch. The author replied at night, and some people never waited."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Расписать тарифы",
+          "Explain the plans"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          15
+        ],
+        "t": [
+          "Программу и разницу тарифов автор каждый раз объяснял заново, а про рассрочку писал отдельным сообщением.",
+          "The author explained the program and the difference between plans from scratch each time, and covered installments in a separate message."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Убедить сомневающихся",
+          "Reassure the doubters"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          3,
+          10
+        ],
+        "t": [
+          "Тем, кто сомневался, подойдёт ли курс, и тем, кто спрашивал про VIP, автор отвечал отдельно и подробно.",
+          "The author replied separately and at length to those who doubted the course was right for them and to those asking about VIP."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить ссылку на оплату",
+          "Send a payment link"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          4,
+          8
+        ],
+        "t": [
+          "Ссылки на оплату в Продамусе автор создавал и отправлял вручную — иногда только наутро.",
+          "The author created and sent Prodamus payment links by hand — sometimes only the next morning."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сверить оплаты по выписке",
+          "Match payments to bank"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          24,
+          6
+        ],
+        "t": [
+          "Кто оплатил, а кто нет, автор сверял по выписке и только потом открывал доступ на GetCourse. Оплачивал каждый десятый.",
+          "The author checked who had paid against the bank statement and only then opened access on GetCourse. One in ten paid."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Ответить на кодовое слово",
+          "Reply to the code word"
+        ],
+        "w": [
+          "Агент ответов на «хочу»",
+          "“I want it” reply agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Агент ответов на «хочу» сразу отвечает в Telegram и WhatsApp на кодовое слово и вопросы о курсе и присылает программу.",
+          "The “I want it” reply agent instantly answers the code word and course questions in Telegram and WhatsApp and sends the program."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать тариф",
+          "Pick a plan"
+        ],
+        "w": [
+          "Агент выбора тарифа",
+          "Plan selection agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент выбора тарифа помогает выбрать тариф и объясняет рассрочку — теми словами, которые одобрил автор.",
+          "The plan selection agent helps choose a plan and explains the installment option in words the author has approved."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Ответить сомневающимся",
+          "Answer the doubters"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          6
+        ],
+        "t": [
+          "Тем, кто сомневается, подойдёт ли курс, автор отвечает сам и сам ведёт переговоры о VIP-тарифе и консультациях.",
+          "The author personally answers those who doubt the course is right for them and negotiates the VIP plan and consultations."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Выдать ссылку на оплату",
+          "Issue a payment link"
+        ],
+        "w": [
+          "Агент выбора тарифа",
+          "Plan selection agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Ссылку на оплату в Продамусе агент выбора тарифа выдаёт в той же переписке — человек не успевает остыть.",
+          "The plan selection agent issues the Prodamus payment link in the same chat — the buyer has no time to cool off."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Открыть доступ",
+          "Open access"
+        ],
+        "w": [
+          "Агент оплат и доступов",
+          "Payment and access agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "После оплаты агент оплат и доступов открывает доступ на GetCourse и записывает покупателя в Яндекс Таблицы. Оплачивают теперь 18%.",
+          "After payment the payment and access agent opens access on GetCourse and adds the buyer to Yandex Sheets. 18% now pay."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отметить неоплативших",
+          "Flag the non-payers"
+        ],
+        "w": [
+          "Агент оплат и доступов",
+          "Payment and access agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно тот же агент отмечает тех, кто взял ссылку и не оплатил, — им пишут ещё раз, а не забывают о них.",
+          "At the same time the same agent flags those who took a link but did not pay — they get another message instead of being forgotten."
+        ]
+      }
+    ],
+    "end": [
+      "Ответы и оплаты — агентам. VIP и сомнения — автору.",
+      "Replies and payments — to the agents. VIP and doubts — to the author."
+    ]
+  },
+  "s17-04": {
+    "ru": "caa0afc7a7",
+    "unit": "day",
+    "title": [
+      "Как доводить до оплаты / 18% брошенных заказов вместо 9%",
+      "How to get 18% of abandoned orders / to pay instead of 9%"
+    ],
+    "kc": [
+      "дошли до оплаты",
+      "reached payment"
+    ],
+    "stages": [
+      [
+        "Брошенный заказ",
+        "Abandoned order"
+      ],
+      [
+        "Причина",
+        "Reason"
+      ],
+      [
+        "Личное сообщение",
+        "Personal message"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить неоплаченные",
+          "Export unpaid orders"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          3
+        ],
+        "t": [
+          "После вебинара на GetCourse копились неоплаченные заказы — около 400 за запуск. Список автор выгружал через пару дней.",
+          "After the webinar unpaid orders piled up on GetCourse — about 400 per launch. The author exported the list a couple of days later."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заглянуть в пару анкет",
+          "Skim a few surveys"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Почему человек не купил — дорого, нет времени, сомнения, — не выясняли: анкету и переписку автор открывал разве что у пары человек.",
+          "Nobody found out why people did not buy — too expensive, no time, doubts: the author opened the survey and chat for a couple of people at most."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить письмо всем",
+          "Email everyone"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Всем брошенным заказам уходило одно письмо через Unisender: «вы забыли оплатить». До оплаты доходили 9%.",
+          "Every abandoned order got the same Unisender email: “you forgot to pay”. 9% went on to pay."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать паре человек",
+          "Message a few people"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          4
+        ],
+        "t": [
+          "Паре человек автор писал в Telegram вручную — если успевал между вебинаром и остальными делами.",
+          "The author messaged a few people in Telegram by hand — when there was time between the webinar and everything else."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обсудить дорогой тариф",
+          "Discuss the top plan"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          2,
+          3
+        ],
+        "t": [
+          "С теми, кто сам спрашивал о дорогом тарифе, автор созванивался — но таких были единицы.",
+          "The author called those who asked about the top plan themselves — but there were only a handful."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Найти брошенные заказы",
+          "Find abandoned orders"
+        ],
+        "w": [
+          "Агент брошенных заказов",
+          "Abandoned order agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент брошенных заказов в тот же день разбирает неоплаченные заказы на GetCourse — все 400, а не выборочно.",
+          "The abandoned order agent sorts the unpaid GetCourse orders the same day — all 400, not a sample."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Понять причину",
+          "Find the reason"
+        ],
+        "w": [
+          "Агент причин отказа",
+          "Refusal reason agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент причин отказа по анкете и переписке понимает, что остановило человека: цена, время или сомнение в результате.",
+          "The refusal reason agent works out from the survey and chat what stopped the person: price, time or doubts about the result."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить о скидках",
+          "Set discounts and bonuses"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          1
+        ],
+        "par": 1,
+        "t": [
+          "Какие скидки и бонусы предлагать в этот запуск, решает автор — агенты пишут только в этих рамках.",
+          "The author decides which discounts and bonuses to offer this launch — the agents write only within those limits."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Написать каждому лично",
+          "Write to each personally"
+        ],
+        "w": [
+          "Агент личных писем",
+          "Personal email agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.5,
+          0
+        ],
+        "t": [
+          "Агент личных писем пишет каждому в Telegram или через Unisender — про рассрочку в Продамусе, тариф подешевле, работы учеников или ответ на его сомнение.",
+          "The personal email agent writes to each person in Telegram or via Unisender — about Prodamus installments, a cheaper plan, students’ work or an answer to their doubt."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Созвониться о тарифе",
+          "Call about the plan"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "Тех, кто задаёт вопросы и готов купить, агент передаёт автору, и он сам созванивается с сомневающимися в дорогом тарифе. До оплаты доходят 18%.",
+          "Those who ask questions and are ready to buy go to the author, who calls the ones unsure about the top plan. 18% now pay."
+        ]
+      }
+    ],
+    "end": [
+      "Брошенные заказы — агентам. Скидки и звонки — автору.",
+      "Abandoned orders — to the agents. Discounts and calls — to the author."
+    ]
+  },
+  "s17-05": {
+    "ru": "342bdebf99",
+    "unit": "day",
+    "title": [
+      "Как тратить на контент / 3 часа в неделю вместо 16",
+      "How to create content / in 3 hours a week instead of 16"
+    ],
+    "kc": [
+      "часы на контент",
+      "content hours"
+    ],
+    "stages": [
+      [
+        "Эфир",
+        "Live session"
+      ],
+      [
+        "Главные мысли",
+        "Key ideas"
+      ],
+      [
+        "Публикации",
+        "Publications"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Провести эфир",
+          "Hold a live session"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "ns": 1,
+        "t": [
+          "Автор проводил два эфира в неделю — главный источник мыслей для Telegram-канала на 25 тысяч подписчиков.",
+          "The author held two live sessions a week — the main source of ideas for a Telegram channel with 25,000 subscribers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пересмотреть запись",
+          "Rewatch the recording"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          9
+        ],
+        "t": [
+          "Чтобы вытащить мысли для постов, автор пересматривал запись эфира — час на каждый, если вообще доходили руки.",
+          "To pull ideas for posts, the author rewatched the recording — an hour each, when there was time at all."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать пост",
+          "Write a post"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          39
+        ],
+        "t": [
+          "На один пост уходил час. Из 15 публикаций в неделю выходила часть, канал жил рывками, а перед запуском тексты писались в ночь.",
+          "One post took an hour. Only some of the 15 weekly publications came out, the channel lived in fits and starts, and before a launch texts were written overnight."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать сценарий ролика",
+          "Write a video script"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          13
+        ],
+        "t": [
+          "Сценарии коротких видео для VK Видео автор придумывал на ходу, прямо перед съёмкой.",
+          "The author came up with short video scripts for VK Video on the fly, right before filming."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Снять видео",
+          "Film the videos"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          0.5,
+          8
+        ],
+        "t": [
+          "Снимал автор сам — около двух часов в неделю. Всего на контент уходило 16 часов в неделю.",
+          "The author filmed everything personally — about two hours a week. Content took 16 hours a week in total."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Провести эфир",
+          "Hold a live session"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "ns": 1,
+        "t": [
+          "Эфиры автор проводит, как раньше, и сам решает, о чём говорить и что продавать в этом месяце.",
+          "The author holds the live sessions as before and decides what to talk about and what to sell this month."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Выбрать 5–7 мыслей",
+          "Pick 5–7 ideas"
+        ],
+        "w": [
+          "Агент расшифровки эфиров",
+          "Session transcription agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент расшифровки эфиров забирает запись, делает расшифровку в Яндекс Документах и выбирает 5–7 главных мыслей и цитат.",
+          "The session transcription agent takes the recording, transcribes it in Yandex Documents and picks the 5–7 main ideas and quotes."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Написать посты и сценарии",
+          "Write posts and scripts"
+        ],
+        "w": [
+          "Агент постов и сценариев",
+          "Post and script agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент постов и сценариев пишет из этих мыслей посты для Telegram-канала и VK, сценарии коротких видео и письмо для рассылки — в голосе автора.",
+          "The post and script agent turns those ideas into posts for the Telegram channel and VK, short video scripts and a newsletter — in the author’s voice."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Составить план публикаций",
+          "Build a publishing plan"
+        ],
+        "w": [
+          "Агент плана публикаций",
+          "Publishing plan agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент плана публикаций раскладывает тексты по неделе и напоминает, что нужно снять, — канал выходит ровно, без ночей перед запуском.",
+          "The publishing plan agent spreads the texts over the week and reminds what needs filming — the channel runs steadily, with no all-nighters before a launch."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Править тексты",
+          "Edit the texts"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          7
+        ],
+        "t": [
+          "Автор правит готовые тексты и сценарии — около полутора часов в неделю вместо 14 на пересмотр записей, посты и сценарии.",
+          "The author edits the ready texts and scripts — about an hour and a half a week instead of 14 spent rewatching recordings and writing posts and scripts."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Снять видео",
+          "Film the videos"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          6
+        ],
+        "par": 1,
+        "t": [
+          "Параллельно автор снимает ролики по готовым сценариям — без импровизации и лишних дублей. Всего на контент теперь уходит 3 часа в неделю.",
+          "Meanwhile the author films the videos from the ready scripts — no improvising, fewer retakes. Content now takes 3 hours a week in total."
+        ]
+      }
+    ],
+    "end": [
+      "Посты и план — агентам. Правки и съёмка — автору.",
+      "Posts and the plan — to the agents. Edits and filming — to the author."
+    ]
+  },
+  "s17-06": {
+    "ru": "de2629555c",
+    "unit": "day",
+    "title": [
+      "Как поднять доходимость на вебинар / с 25 до 40%",
+      "How to raise webinar attendance / from 25% to 40%"
+    ],
+    "kc": [
+      "доходимость",
+      "attendance"
+    ],
+    "stages": [
+      [
+        "Регистрация",
+        "Sign-up"
+      ],
+      [
+        "Напоминания",
+        "Reminders"
+      ],
+      [
+        "После эфира",
+        "After the webinar"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Собрать регистрации",
+          "Collect sign-ups"
+        ],
+        "w": [
+          "Ведущая",
+          "Host"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          7,
+          3
+        ],
+        "t": [
+          "Регистрации — около 2000 в месяц — собирались на почту, и до эфира с человеком никто не говорил.",
+          "Sign-ups — about 2,000 a month — were collected by email, and nobody talked to the person before the webinar."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отправить письмо за час",
+          "Email an hour before"
+        ],
+        "w": [
+          "Ведущая",
+          "Host"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.04,
+          2
+        ],
+        "t": [
+          "Напоминание было одно — письмо за час до эфира, и оно чаще всего попадало в «Промоакции».",
+          "There was one reminder — an email an hour before the webinar, and it usually landed in the “Promotions” tab."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Провести вебинар",
+          "Run the webinar"
+        ],
+        "w": [
+          "Ведущая",
+          "Host"
+        ],
+        "x": "human",
+        "r": 2000,
+        "ns": 1,
+        "t": [
+          "Ведущая проводила вебинар в Bizon365 — приходил каждый четвёртый зарегистрированный, а продажи происходят именно на эфире.",
+          "The host ran the webinar in Bizon365 — one in four registrants came, and the sales happen during the live webinar."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разослать запись",
+          "Send out the recording"
+        ],
+        "w": [
+          "Ведущая",
+          "Host"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          3
+        ],
+        "t": [
+          "Запись эфира уходила тем же письмом всем подряд, через пару дней, когда спецпредложение уже заканчивалось.",
+          "The recording went out to everyone in the same email a couple of days later, when the special offer was already ending."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посчитать доходимость",
+          "Count attendance"
+        ],
+        "w": [
+          "Ведущая",
+          "Host"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Доходимость ведущая считала по выгрузке Bizon365 раз в месяц: 25% — и непонятно, почему не пришли остальные.",
+          "The host counted attendance from the Bizon365 export once a month: 25% — with no idea why the rest stayed away."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Перевести в Telegram",
+          "Move to Telegram"
+        ],
+        "w": [
+          "Агент регистраций",
+          "Registration agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Сразу после регистрации агент регистраций переводит человека в Telegram, присылает полезный материал к теме эфира и спрашивает о цели.",
+          "Right after sign-up the registration agent moves the person to Telegram, sends useful material on the webinar topic and asks about their goal."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Напомнить три раза",
+          "Remind three times"
+        ],
+        "w": [
+          "Агент напоминаний о вебинаре",
+          "Webinar reminder agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент напоминаний о вебинаре пишет в Telegram за сутки, за час и за 5 минут — со ссылкой на эфир, а не в «Промоакции».",
+          "The webinar reminder agent writes in Telegram a day, an hour and five minutes before — with a link to the webinar, not into “Promotions”."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Провести вебинар",
+          "Run the webinar"
+        ],
+        "w": [
+          "Ведущая",
+          "Host"
+        ],
+        "x": "human",
+        "r": 2000,
+        "ns": 1,
+        "t": [
+          "Вебинар ведущая проводит сама и сама решает про формат и спецпредложение — теперь на эфир приходит 40%.",
+          "The host runs the webinar herself and decides on the format and the special offer — now 40% of registrants attend."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Прислать запись с главным",
+          "Send a recap recording"
+        ],
+        "w": [
+          "Агент записей для пропустивших",
+          "Recording agent for no-shows"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Тем, кто не пришёл, агент записей для пропустивших в тот же вечер присылает короткую запись с главным и срок спецпредложения.",
+          "That same evening the recording agent for no-shows sends those who missed it a short recording of the key points and the offer deadline."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Посмотреть темы прогрева",
+          "Review warm-up topics"
+        ],
+        "w": [
+          "Ведущая",
+          "Host"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Ведущая смотрит, какие темы прогрева собирают больше людей, и по ним выбирает тему следующего вебинара.",
+          "The host looks at which warm-up topics draw more people and uses them to choose the next webinar’s topic."
+        ]
+      }
+    ],
+    "end": [
+      "Напоминания и записи — агентам. Эфир — ведущей.",
+      "Reminders and recaps — to the agents. The webinar — to the host."
+    ]
+  },
+  "s17-07": {
+    "ru": "6efc520f00",
+    "unit": "day",
+    "title": [
+      "Как снизить отток из клуба по подписке / с 15 до 6% в месяц",
+      "How to cut subscription club churn / from 15% to 6% a month"
+    ],
+    "kc": [
+      "отток в месяц",
+      "monthly churn"
+    ],
+    "stages": [
+      [
+        "Активность",
+        "Activity"
+      ],
+      [
+        "Удержание",
+        "Retention"
+      ],
+      [
+        "Ушедшие",
+        "Leavers"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Увидеть несписанный платёж",
+          "See a failed payment"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          30,
+          3
+        ],
+        "t": [
+          "Об уходе автор узнавал, когда не проходил автоплатёж в Продамусе, — после месяца молчания участника, когда вернуть уже поздно.",
+          "The author learned someone had left when the Prodamus auto-payment failed — after a month of silence, when it was too late to win them back."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать вдогонку",
+          "Write after the fact"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          6
+        ],
+        "t": [
+          "Части ушедших автор писал в Telegram вдогонку — уходов было около 180 в месяц, и ответов почти не приходило.",
+          "The author wrote to some of the leavers in Telegram after the fact — there were about 180 departures a month, and almost nobody replied."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подсказать новичку",
+          "Guide a newcomer"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Новички терялись в архиве из 300 тренировок; подсказывал автор, только если человек сам спрашивал в чате, — и через месяц они отписывались.",
+          "Newcomers got lost in the archive of 300 workouts; the author only helped if someone asked in the chat — and a month later they unsubscribed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Гадать о причинах",
+          "Guess the reasons"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          7,
+          2
+        ],
+        "t": [
+          "Почему люди уходят, никто не спрашивал: программы автор добавлял наугад, а отток держался на 15% в месяц.",
+          "Nobody asked why people left: the author added programs at random, and churn stayed at 15% a month."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Следить за активностью",
+          "Track activity"
+        ],
+        "w": [
+          "Агент активности участников",
+          "Member activity agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент активности участников следит за клубом на GetCourse: кто не заходил две недели, кто бросил программу, у кого не прошёл платёж.",
+          "The member activity agent watches the club on GetCourse: who hasn’t logged in for two weeks, who dropped a program, whose payment failed."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Написать с подборкой",
+          "Write with a selection"
+        ],
+        "w": [
+          "Агент удержания",
+          "Retention agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент удержания пишет в Telegram с подборкой тренировок под цель участника — и новичкам, и тем, кто затих.",
+          "The retention agent writes in Telegram with a selection of workouts for the member’s goal — to newcomers and to those who went quiet."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Предложить паузу",
+          "Offer a pause"
+        ],
+        "w": [
+          "Агент удержания",
+          "Retention agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Тем, кто собирается отменить подписку, тот же агент предлагает паузу вместо отмены — на условиях, которые задал автор.",
+          "To those about to cancel, the same agent offers a pause instead — on the terms the author has set."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Жалоба?",
+          "A complaint?"
+        ],
+        "n": [
+          "Ответить на жалобу",
+          "Answer the complaint"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Если участник жалуется, агент не спорит: жалобу получает автор и отвечает сам.",
+          "If a member complains, the agent doesn’t argue: the complaint goes to the author, who replies personally."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Спросить ушедших",
+          "Ask the leavers"
+        ],
+        "w": [
+          "Агент опроса ушедших",
+          "Departed member survey agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          1,
+          0
+        ],
+        "t": [
+          "Тех, кто всё же ушёл, агент опроса ушедших спрашивает о причине и раз в месяц собирает автору сводку в Яндекс Таблицах.",
+          "Those who still leave are asked why by the departed member survey agent, which compiles a monthly summary for the author in Yandex Sheets."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить по сводке",
+          "Act on the summary"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          2,
+          3
+        ],
+        "t": [
+          "По сводке автор решает, какие программы добавить и на каких условиях давать паузу и скидки, — отток теперь 6% в месяц.",
+          "Based on the summary the author decides which programs to add and on what terms to offer pauses and discounts — churn is now 6% a month."
+        ]
+      }
+    ],
+    "end": [
+      "Слежение и удержание — агентам. Жалобы — автору.",
+      "Tracking and retention — to the agents. Complaints — to the author."
+    ]
+  },
+  "s17-08": {
+    "ru": "d226cc0687",
+    "unit": "day",
+    "title": [
+      "Как сократить возвраты за курс / с 10 до 4%",
+      "How to cut course refunds / from 10% to 4%"
+    ],
+    "kc": [
+      "доля возвратов",
+      "refund share"
+    ],
+    "stages": [
+      [
+        "Заявление",
+        "Request"
+      ],
+      [
+        "Удержание",
+        "Retention"
+      ],
+      [
+        "Возврат",
+        "Refund"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять заявление",
+          "Take the request"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          5,
+          3
+        ],
+        "t": [
+          "Заявления на возврат приходили в личку и на почту — около 30 с потока, и автор отвечал когда через день, когда через неделю.",
+          "Refund requests came via DMs and email — about 30 per cohort, and the author replied anywhere from a day to a week later."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить на эмоциях",
+          "Reply emotionally"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          5
+        ],
+        "t": [
+          "Причину автор не выяснял и прогресс ученика на GetCourse не смотрел — отвечал на эмоциях, и разговор быстро становился спором.",
+          "The author didn’t ask the reason or look at the student’s progress on GetCourse — replied emotionally, and the talk quickly turned into an argument."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Посчитать сумму вручную",
+          "Calculate the sum by hand"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          5
+        ],
+        "t": [
+          "Сумму к возврату по оферте автор считал вручную, по пройденным урокам, — отсюда споры и жалобы.",
+          "The author calculated the refund under the offer by hand, by lessons completed — hence the arguments and complaints."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Спорить о сумме",
+          "Argue over the amount"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          3,
+          6
+        ],
+        "loop": [
+          "не согласен — пересчёт",
+          "disagrees — recount"
+        ],
+        "t": [
+          "Ученик не соглашался с суммой, автор пересчитывал и отвечал снова — по нескольку кругов переписки на заявление.",
+          "The student disagreed with the amount, the author recalculated and replied again — several rounds of messages per request."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Вернуть деньги",
+          "Return the money"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          2,
+          2
+        ],
+        "t": [
+          "Деньги возвращали через Продамус — каждому десятому ученику потока.",
+          "The money was returned through Prodamus — to one student in ten in the cohort."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять заявление",
+          "Take the request"
+        ],
+        "w": [
+          "Агент приёма заявлений",
+          "Request intake agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент приёма заявлений принимает заявление в Telegram или на почте в тот же час, выясняет причину и смотрит прогресс ученика на GetCourse.",
+          "The request intake agent takes the request in Telegram or by email within the hour, asks the reason and checks the student’s progress on GetCourse."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Предложить решение",
+          "Offer a fix"
+        ],
+        "w": [
+          "Агент удержания ученика",
+          "Student retention agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент удержания ученика предлагает решение под проблему: перенос на следующий поток, разбор с автором или другой тариф.",
+          "The student retention agent offers a fix for the problem: a move to the next cohort, a session with the author or a different plan."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Недоволен качеством?",
+          "Unhappy with quality?"
+        ],
+        "n": [
+          "Поговорить с учеником",
+          "Talk to the student"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Если ученик недоволен качеством курса, агент его не уговаривает: автор говорит с ним сам.",
+          "If the student is unhappy with the course quality, the agent doesn’t try to persuade them: the author talks to them personally."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Посчитать по оферте",
+          "Calculate per the offer"
+        ],
+        "w": [
+          "Агент расчёта возврата",
+          "Refund calculation agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Если ученик настаивает, агент расчёта возврата считает сумму по оферте за пройденные уроки и готовит проект ответа в Яндекс Документах — спорить не о чем.",
+          "If the student insists, the refund calculation agent works out the amount per the offer for lessons completed and drafts a reply in Yandex Documents — nothing left to argue about."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить и подписать",
+          "Decide and sign"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "Решение по каждому возврату принимает автор: читает проект, подписывает ответ и возвращает деньги через Продамус. Возвратов теперь 4%.",
+          "The author decides on each refund: reads the draft, signs the reply and returns the money through Prodamus. Refunds are now 4%."
+        ]
+      }
+    ],
+    "end": [
+      "Разбор заявлений — агентам. Решение — автору.",
+      "Request handling — to the agents. The decision — to the author."
+    ]
+  },
+  "s17-09": {
+    "ru": "894272bf7d",
+    "unit": "day",
+    "title": [
+      "Как снизить цену подписчика из посевов / со 150 до 60 ₽",
+      "How to cut the cost per subscriber from placements / from ₽150 to ₽60"
+    ],
+    "kc": [
+      "цена подписчика",
+      "cost per subscriber"
+    ],
+    "stages": [
+      [
+        "Подбор каналов",
+        "Channel choice"
+      ],
+      [
+        "Посев",
+        "Placement"
+      ],
+      [
+        "Учёт",
+        "Tracking"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Спросить знакомых",
+          "Ask acquaintances"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          2,
+          4
+        ],
+        "t": [
+          "Каналы для посевов автор выбирал по советам знакомых и числу подписчиков — около 20 посевов в месяц на 120 тысяч рублей.",
+          "The author chose channels for placements on friends’ advice and by subscriber count — about 20 placements a month for ₽120k."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Посмотреть статистику",
+          "Check the stats"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          1,
+          12
+        ],
+        "t": [
+          "Статистику каждого канала автор смотрел вручную в TGStat, но накрученные просмотры на глаз не отличал.",
+          "The author checked each channel’s stats by hand in TGStat but couldn’t tell inflated views by eye."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Договориться с админом",
+          "Agree with the admin"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          2,
+          7
+        ],
+        "t": [
+          "С админами автор договаривался сам — о дате, цене и тексте посева.",
+          "The author negotiated with the admins personally — on the date, price and placement text."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать в заметки",
+          "Note it down"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Учёт посевов вёлся в заметках: какой посев окупился, было непонятно, а подписчик в среднем стоил 150 ₽.",
+          "Placements were tracked in notes: which one paid off was unclear, and a subscriber cost ₽150 on average."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Повторить посев",
+          "Repeat a placement"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          1,
+          1
+        ],
+        "loop": [
+          "повтор — наугад",
+          "repeat — at random"
+        ],
+        "t": [
+          "В какие каналы заходить повторно, решали наугад, и часть бюджета снова уходила в каналы с накрученными просмотрами.",
+          "Which channels to return to was decided at random, and part of the budget again went to channels with inflated views."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Подобрать каналы",
+          "Pick channels"
+        ],
+        "w": [
+          "Агент подбора каналов",
+          "Channel selection agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент подбора каналов ищет каналы по теме и аудитории в TGStat и Telega.in и сравнивает цену за тысячу просмотров.",
+          "The channel selection agent finds channels by topic and audience in TGStat and Telega.in and compares the cost per thousand views."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Проверить на накрутку",
+          "Check for inflation"
+        ],
+        "w": [
+          "Агент проверки накруток",
+          "Inflation check agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент проверки накруток смотрит в TGStat динамику подписчиков, вовлечённость и признаки накрутки — сомнительные каналы отсекает до оплаты.",
+          "The inflation check agent looks at subscriber dynamics, engagement and signs of inflation in TGStat — dubious channels are cut before any payment."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Договориться с админом",
+          "Agree with the admin"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          2,
+          4
+        ],
+        "t": [
+          "С админами автор договаривается сам и утверждает текст и бюджет — но уже только по проверенным каналам.",
+          "The author still negotiates with admins and approves the text and budget — but now only for vetted channels."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сделать отдельную ссылку",
+          "Make a tracking link"
+        ],
+        "w": [
+          "Агент учёта посевов",
+          "Placement tracking agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.01,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Пока идут переговоры, агент учёта посевов делает для каждого посева отдельную ссылку-приглашение в Telegram.",
+          "While talks are under way, the placement tracking agent creates a separate Telegram invite link for each placement."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Посчитать цену подписчика",
+          "Count cost per subscriber"
+        ],
+        "w": [
+          "Агент учёта посевов",
+          "Placement tracking agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "По ссылке агент считает подписки и цену подписчика каждого посева и ведёт учёт в Яндекс Таблицах.",
+          "Using the link, the agent counts subscriptions and the cost per subscriber of each placement and keeps the records in Yandex Sheets."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о повторе",
+          "Decide on repeats"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "Раз в неделю агент показывает, где повторять, а где нет, — автор решает, в какие каналы заходить снова. Подписчик стоит 60 ₽.",
+          "Once a week the agent shows where to repeat and where not — the author decides which channels to return to. A subscriber now costs ₽60."
+        ]
+      }
+    ],
+    "end": [
+      "Подбор и учёт — агентам. Переговоры и бюджет — автору.",
+      "Selection and tracking — to the agents. Talks and budget — to the author."
+    ]
+  },
+  "s17-10": {
+    "ru": "028b09ea65",
+    "unit": "day",
+    "title": [
+      "Как считать итоги запуска / в 8 раз быстрее",
+      "How to calculate launch results / 8 times faster"
+    ],
+    "kc": [
+      "время на отчёт",
+      "report time"
+    ],
+    "stages": [
+      [
+        "Выгрузки",
+        "Exports"
+      ],
+      [
+        "Расходы и вычеты",
+        "Costs and deductions"
+      ],
+      [
+        "Прибыль по каналам",
+        "Profit by channel"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Скачать выгрузки",
+          "Download exports"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.25,
+          2
+        ],
+        "t": [
+          "После запуска автор скачивал выгрузки GetCourse, Продамуса, VK Рекламы и посевов — около 1500 оплат за запуск.",
+          "After a launch the author downloaded exports from GetCourse, Prodamus, VK Ads and placements — about 1,500 payments per launch."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Свести в таблицу",
+          "Merge into a sheet"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.5,
+          6
+        ],
+        "t": [
+          "Выгрузки сводились в одну таблицу вручную, и цифры расходились: рассрочки в каждой системе считались по-своему.",
+          "The exports were merged into one sheet by hand, and the numbers didn’t match: each system counted installments its own way."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вычесть комиссии и возвраты",
+          "Deduct fees and refunds"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Комиссии, возвраты и оплату таргетологу и техспецу автор вычитал вручную, сверяя с интернет-банком.",
+          "The author deducted fees, refunds and payments to the ad specialist and tech specialist by hand, checking against online banking."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Прикинуть окупаемость",
+          "Estimate payback"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          0.5,
+          3
+        ],
+        "loop": [
+          "не сошлось — пересчёт",
+          "doesn’t add up — redo"
+        ],
+        "t": [
+          "Окупаемость каналов прикидывали на глаз; если итог не сходился с банком, сверку начинали заново — два рабочих дня на запуск.",
+          "Channel payback was estimated by eye; if the total didn’t match the bank, the reconciliation started over — two working days per launch."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о следующем запуске",
+          "Plan the next launch"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "a": [
+          0.25,
+          1
+        ],
+        "t": [
+          "Решение о следующем запуске автор принимал на ощущениях — точных цифр по каналам так и не было.",
+          "The author decided on the next launch by gut feeling — there were never exact numbers by channel."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать оплаты и расходы",
+          "Collect payments and costs"
+        ],
+        "w": [
+          "Агент сбора выгрузок",
+          "Export collection agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент сбора выгрузок сам забирает оплаты, возвраты и рассрочки из GetCourse и Продамуса, расходы из VK Рекламы и интернет-банка и сводит их в Яндекс Таблицы.",
+          "The export collection agent pulls payments, refunds and installments from GetCourse and Prodamus, costs from VK Ads and online banking, and merges them in Yandex Sheets."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать налог и прибыль",
+          "Calculate tax and profit"
+        ],
+        "w": [
+          "Агент отчёта о запуске",
+          "Launch report agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент отчёта о запуске вычитает комиссии, возвраты и оплату подрядчикам, считает налог и чистую прибыль.",
+          "The launch report agent deducts fees, refunds and contractor payments and calculates tax and net profit."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Посчитать окупаемость",
+          "Calculate payback"
+        ],
+        "w": [
+          "Агент отчёта о запуске",
+          "Launch report agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Тот же агент считает окупаемость каждого канала и цену ученика и присылает отчёт с тремя выводами и расхождениями, которые надо проверить.",
+          "The same agent calculates each channel’s payback and cost per student and sends a report with three conclusions and the discrepancies to check."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить расхождения",
+          "Check discrepancies"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.25,
+          1
+        ],
+        "t": [
+          "Автор проверяет только расхождения, которые отметил агент, — час вместо двух дней сверки.",
+          "The author checks only the discrepancies the agent flagged — an hour instead of two days of reconciliation."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить о следующем запуске",
+          "Plan the next launch"
+        ],
+        "w": [
+          "Автор",
+          "Author"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.25,
+          1
+        ],
+        "t": [
+          "По отчёту автор решает, какие каналы масштабировать, и планирует бюджет следующего запуска. На отчёт уходит 2 часа вместо 16.",
+          "From the report the author decides which channels to scale and plans the next launch’s budget. The report takes 2 hours instead of 16."
+        ]
+      }
+    ],
+    "end": [
+      "Выгрузки и расчёты — агентам. Решения — автору.",
+      "Exports and numbers — to the agents. Decisions — to the author."
+    ]
+  }
+}

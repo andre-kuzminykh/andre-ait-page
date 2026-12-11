@@ -1,0 +1,3159 @@
+{
+  "lg07-01": {
+    "ru": "d8c4feeebb",
+    "unit": "day",
+    "title": [
+      "Как сократить просроченные сообщения о серьёзных реакциях / в 6 раз",
+      "How to cut late reports of serious adverse reactions / 6x"
+    ],
+    "kc": [
+      "просрочка подачи",
+      "late submissions"
+    ],
+    "stages": [
+      [
+        "Приём сообщений",
+        "Report intake"
+      ],
+      [
+        "Обработка случая",
+        "Case processing"
+      ],
+      [
+        "Карточка, подача",
+        "Form and filing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Внести сообщение в базу",
+          "Log the report"
+        ],
+        "w": [
+          "Специалист фармаконадзора",
+          "Pharmacovigilance specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          900
+        ],
+        "t": [
+          "Сообщения о реакциях приходили на почту, в колл-центр и от медпредставителей в свободной форме — около 1 200 в месяц, каждое вносили в базу вручную.",
+          "Reaction reports came by email, through the call center and from medical reps in free form — about 1,200 a month, each logged by hand."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить критерии",
+          "Check minimum criteria"
+        ],
+        "w": [
+          "Специалист фармаконадзора",
+          "Pharmacovigilance specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          1200
+        ],
+        "t": [
+          "Специалист перечитывал письмо или запись звонка и искал минимальные критерии: пациент, препарат, реакция, источник.",
+          "The specialist reread the email or call notes looking for the minimum criteria: patient, drug, reaction, reporter."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переспросить источник",
+          "Query the reporter"
+        ],
+        "w": [
+          "Специалист фармаконадзора",
+          "Pharmacovigilance specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          5,
+          1400
+        ],
+        "loop": [
+          "не ответили — снова",
+          "no reply — ask again"
+        ],
+        "t": [
+          "Чего не хватало, переспрашивали у врача, аптеки или пациента — письмами и звонками, часто по нескольку раз.",
+          "Whatever was missing was queried with the doctor, pharmacy or patient by email and phone, often several times."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Закодировать по MedDRA",
+          "Code in MedDRA"
+        ],
+        "w": [
+          "Специалист фармаконадзора",
+          "Pharmacovigilance specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          1500
+        ],
+        "t": [
+          "Реакции кодировали по MedDRA вручную и искали дубли — одно и то же сообщение часто приходило и от врача, и от медпредставителя.",
+          "Reactions were coded in MedDRA by hand and duplicates searched for — the same case often came from both a doctor and a medical rep."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать карточку случая",
+          "Write the case form"
+        ],
+        "w": [
+          "Специалист фармаконадзора",
+          "Pharmacovigilance specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          2400
+        ],
+        "t": [
+          "Карточку и описание случая писали с нуля, около двух часов на каждый. Серьёзные случаи стояли в общей очереди.",
+          "The case form and narrative were written from scratch, about two hours each. Serious cases sat in the general queue."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подать в Росздравнадзор",
+          "Submit to Roszdravnadzor"
+        ],
+        "w": [
+          "Уполномоченное лицо",
+          "Authorized person"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          1,
+          300
+        ],
+        "t": [
+          "Уполномоченное лицо подавало случаи в АИС Росздравнадзора, и 6% серьёзных уходили позже 15 дней.",
+          "The authorized person submitted cases to the Roszdravnadzor system, and 6% of serious ones went in after the 15-day limit."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать сообщения",
+          "Collect reports"
+        ],
+        "w": [
+          "Агент приёма сообщений о реакциях",
+          "Reaction report intake agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Агент приёма сообщений о реакциях собирает их из почты, колл-центра и CRM медпредставителей и сам заносит в базу фармаконадзора.",
+          "The reaction report intake agent gathers reports from email, the call center and the medical reps’ CRM and logs them in the pharmacovigilance database itself."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить и дозапросить",
+          "Check and request data"
+        ],
+        "w": [
+          "Агент приёма сообщений о реакциях",
+          "Reaction report intake agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          5,
+          100
+        ],
+        "t": [
+          "Тот же агент проверяет минимальные критерии и в тот же день запрашивает у источника недостающее — без писем вручную.",
+          "The same agent checks the minimum criteria and asks the reporter for anything missing the same day — no manual emails."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Предложить коды MedDRA",
+          "Suggest MedDRA codes"
+        ],
+        "w": [
+          "Агент кодирования MedDRA",
+          "MedDRA coding agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          100
+        ],
+        "t": [
+          "Агент кодирования MedDRA предлагает коды реакций и находит дубли в базе фармаконадзора.",
+          "The MedDRA coding agent suggests reaction codes and finds duplicates in the pharmacovigilance database."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить карточку",
+          "Draft the case form"
+        ],
+        "w": [
+          "Агент кодирования MedDRA",
+          "MedDRA coding agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.2,
+          80
+        ],
+        "t": [
+          "Он же готовит проект карточки и описание случая — специалисту остаётся проверить и поправить.",
+          "The same agent drafts the case form and narrative, leaving the specialist to check and correct them."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выделить серьёзные",
+          "Flag serious cases"
+        ],
+        "w": [
+          "Агент контроля сроков подачи",
+          "Submission deadline control agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент контроля сроков подачи ставит серьёзные случаи в начало очереди и показывает, сколько дней осталось до подачи.",
+          "The submission deadline control agent puts serious cases at the top of the queue and shows how many days are left to submit."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Оценить серьёзность",
+          "Assess seriousness"
+        ],
+        "w": [
+          "Специалист фармаконадзора",
+          "Pharmacovigilance specialist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          800
+        ],
+        "t": [
+          "Серьёзность и связь с препаратом оценивает специалист фармаконадзора, он же подтверждает кодирование — около 40 минут на случай.",
+          "The pharmacovigilance specialist assesses seriousness and causality and confirms the coding — about 40 minutes per case."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Подать в Росздравнадзор",
+          "Submit to Roszdravnadzor"
+        ],
+        "w": [
+          "Уполномоченное лицо",
+          "Authorized person"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          0.5,
+          150
+        ],
+        "t": [
+          "Подачу в АИС Росздравнадзора подписывает уполномоченное лицо — серьёзных случаев с опозданием теперь 1% вместо 6%.",
+          "The authorized person signs off submissions to the Roszdravnadzor system — now 1% of serious cases are late instead of 6%."
+        ]
+      }
+    ],
+    "end": [
+      "Приём и кодирование — агентам. Оценка случая — специалисту.",
+      "Intake and coding — to the agents. Case assessment — to the specialist."
+    ]
+  },
+  "lg07-02": {
+    "ru": "52e79401d0",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза реже получать замечания экспертизы / к изменениям в досье",
+      "How to get expert review remarks / on dossier changes 4x less often"
+    ],
+    "kc": [
+      "замечания экспертизы",
+      "review remarks"
+    ],
+    "stages": [
+      [
+        "Тип изменения",
+        "Change type"
+      ],
+      [
+        "Разделы досье",
+        "Dossier sections"
+      ],
+      [
+        "Подача",
+        "Submission"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Определить тип изменения",
+          "Classify the change"
+        ],
+        "w": [
+          "Специалист по регистрации",
+          "Regulatory affairs specialist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          3,
+          150
+        ],
+        "t": [
+          "Тип изменения по правилам ЕАЭС и нужные документы специалист определял сам — около 350 изменений в год на 420 удостоверений.",
+          "The specialist worked out the change type under EAEU rules and the documents needed — about 350 changes a year across 420 registrations."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать данные с площадок",
+          "Gather data from sites"
+        ],
+        "w": [
+          "Специалист по регистрации",
+          "Regulatory affairs specialist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          15,
+          600
+        ],
+        "t": [
+          "Данные собирали письмами от производства трёх заводов, отдела контроля качества и поставщиков субстанций.",
+          "Data was gathered by email from production at three plants, quality control and substance suppliers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Править разделы и макеты",
+          "Edit sections, mock-ups"
+        ],
+        "w": [
+          "Специалист по регистрации",
+          "Regulatory affairs specialist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          20,
+          1400
+        ],
+        "t": [
+          "Разделы модуля 3, макеты упаковки и инструкцию правили вручную — около 48 часов работы на пакет.",
+          "Module 3 sections, packaging mock-ups and the label were edited by hand — about 48 hours of work per package."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить разделы досье",
+          "Cross-check the dossier"
+        ],
+        "w": [
+          "Специалист по регистрации",
+          "Regulatory affairs specialist"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "a": [
+          10,
+          700
+        ],
+        "t": [
+          "Номера, спецификации и сроки годности сверяли между разделами глазами. Пакет готовили 8 недель, нестыковки всё равно проскакивали.",
+          "Numbers, specifications and shelf lives were cross-checked between sections by eye. A package took 8 weeks, and mismatches still slipped through."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать и подать",
+          "Sign and submit"
+        ],
+        "w": [
+          "Руководитель регистрации",
+          "Head of regulatory affairs"
+        ],
+        "x": "human",
+        "r": 2800,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "Руководитель регистрации подписывал пакет, и его подавали в Минздрав через портал ЕАЭС.",
+          "The head of regulatory affairs signed the package, and it was submitted to the Ministry of Health via the EAEU portal."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить на замечания",
+          "Answer the remarks"
+        ],
+        "w": [
+          "Специалист по регистрации",
+          "Regulatory affairs specialist"
+        ],
+        "x": "human",
+        "r": 1200,
+        "a": [
+          20,
+          400
+        ],
+        "loop": [
+          "замечания — снова править",
+          "remarks — edit again"
+        ],
+        "t": [
+          "Каждый третий пакет возвращался с замечаниями экспертизы — разделы правили заново и отвечали по каждому пункту.",
+          "One package in three came back with expert review remarks — the sections were edited again and every point answered."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Определить тип по ЕАЭС",
+          "Classify under EAEU rules"
+        ],
+        "w": [
+          "Агент классификации изменений",
+          "Change classification agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.5,
+          15
+        ],
+        "t": [
+          "Агент классификации изменений по записи в системе управления изменениями определяет тип и список документов по правилам ЕАЭС.",
+          "The change classification agent reads the record in the change management system and sets the type and the documents required under EAEU rules."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Выбрать стратегию",
+          "Choose the strategy"
+        ],
+        "w": [
+          "Специалист по регистрации",
+          "Regulatory affairs specialist"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          2,
+          120
+        ],
+        "t": [
+          "Стратегию изменения выбирает специалист по регистрации — около четырёх часов на пакет.",
+          "The regulatory affairs specialist chooses the change strategy — about four hours per package."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить разделы",
+          "Draft dossier sections"
+        ],
+        "w": [
+          "Агент подготовки разделов досье",
+          "Dossier sections preparation agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          3,
+          60
+        ],
+        "t": [
+          "Агент подготовки разделов досье сам берёт данные из системы управления изменениями и готовит проекты разделов модуля 3 и инструкции.",
+          "The dossier sections preparation agent pulls the data from the change management system and drafts the Module 3 sections and the label."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Сверить всё досье",
+          "Check the whole dossier"
+        ],
+        "w": [
+          "Агент сверки досье",
+          "Dossier consistency check agent"
+        ],
+        "x": "ai",
+        "r": 1200,
+        "b": [
+          0.5,
+          20
+        ],
+        "t": [
+          "Агент сверки досье сверяет номера, спецификации и сроки годности во всём досье из архива и с ГРЛС.",
+          "The dossier consistency check agent checks numbers, specifications and shelf lives across the whole archived dossier and against the State Register."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить пакет",
+          "Review the package"
+        ],
+        "w": [
+          "Специалист по регистрации",
+          "Regulatory affairs specialist"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          5,
+          350
+        ],
+        "t": [
+          "Специалист проверяет готовый пакет и правит спорные места — около 12 часов на пакет вместо прежних 100.",
+          "The specialist reviews the finished package and fixes disputed points — about 12 hours per package instead of the former 100."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подписать и подать",
+          "Sign and submit"
+        ],
+        "w": [
+          "Руководитель регистрации",
+          "Head of regulatory affairs"
+        ],
+        "x": "human",
+        "r": 2800,
+        "b": [
+          1,
+          30
+        ],
+        "t": [
+          "Подачу через портал ЕАЭС по-прежнему подписывает руководитель регистрации.",
+          "The head of regulatory affairs still signs the submission via the EAEU portal."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Ответить на запросы",
+          "Answer queries"
+        ],
+        "w": [
+          "Специалист по регистрации",
+          "Regulatory affairs specialist"
+        ],
+        "x": "human",
+        "r": 1200,
+        "b": [
+          10,
+          80
+        ],
+        "t": [
+          "На запросы экспертизы отвечает специалист. Замечания приходят лишь к 8% пакетов вместо 35%.",
+          "The specialist answers expert review queries. Remarks now come on only 8% of packages instead of 35%."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка досье — агентам. Стратегия изменения — специалисту.",
+      "Dossier checks — to the agents. Change strategy — to the specialist."
+    ]
+  },
+  "lg07-03": {
+    "ru": "a290440c38",
+    "unit": "day",
+    "title": [
+      "Как доводить новые требования регуляторов до плана / за 2 дня вместо 10",
+      "How to turn new regulator requirements into a plan / in 2 days instead of 10"
+    ],
+    "kc": [
+      "срок до плана",
+      "time to plan"
+    ],
+    "stages": [
+      [
+        "Публикации",
+        "Publications"
+      ],
+      [
+        "Оценка влияния",
+        "Assessment"
+      ],
+      [
+        "Задачи",
+        "Tasks"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Просмотреть сайты",
+          "Scan the websites"
+        ],
+        "w": [
+          "Регуляторный специалист",
+          "Regulatory specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          330
+        ],
+        "t": [
+          "Два специалиста каждый день просматривали сайты Минздрава, Росздравнадзора, ЕЭК и КонсультантПлюс — около 400 публикаций в месяц.",
+          "Two specialists went through the websites of the Ministry of Health, Roszdravnadzor, the EEC and ConsultantPlus every day — about 400 publications a month."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Разослать по отделам",
+          "Forward to departments"
+        ],
+        "w": [
+          "Регуляторный специалист",
+          "Regulatory specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          120
+        ],
+        "t": [
+          "Найденное пересылали письмами по отделам — без оценки, касается ли это наших препаратов.",
+          "Whatever they found was forwarded by email to departments, with no assessment of whether it concerned our drugs."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Понять, касается ли нас",
+          "Check if it applies"
+        ],
+        "w": [
+          "Руководители отделов",
+          "Department heads"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          3,
+          500
+        ],
+        "t": [
+          "В каждом отделе письма читали руководители и выясняли, касается ли требование их препаратов, площадок и 12 терапевтических областей.",
+          "In each department the heads read the emails and worked out whether the requirement applied to their drugs, sites and 12 therapeutic areas."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Оценить влияние",
+          "Assess the impact"
+        ],
+        "w": [
+          "Регуляторный специалист",
+          "Regulatory specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          360
+        ],
+        "t": [
+          "По касающимся требованиям специалист разбирался, что менять и насколько срочно, — около 60 в месяц, по полдня на каждое.",
+          "For relevant requirements the specialist worked out what had to change and how urgently — about 60 a month, half a day each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Назначить ответственного",
+          "Assign an owner"
+        ],
+        "w": [
+          "Глава регуляторного отдела",
+          "Regulatory head"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          1,
+          60
+        ],
+        "t": [
+          "Ответственного назначали письмом. Требование доходило до него за 10 рабочих дней, а иногда — только после проверки.",
+          "An owner was assigned by email. The requirement reached them in 10 business days — sometimes only after an inspection."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверять исполнение",
+          "Track completion"
+        ],
+        "w": [
+          "Регуляторный специалист",
+          "Regulatory specialist"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          10,
+          180
+        ],
+        "t": [
+          "Исполнение проверяли по таблице и напоминаниям в почте — часть задач терялась.",
+          "Completion was tracked in a spreadsheet and email reminders, and some tasks got lost."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать публикации",
+          "Collect publications"
+        ],
+        "w": [
+          "Агент сбора публикаций",
+          "Publication collection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент сбора публикаций каждый день собирает новое с сайтов Минздрава и Росздравнадзора, портала ЕЭК и из КонсультантПлюс.",
+          "The publication collection agent gathers new items daily from the Ministry of Health and Roszdravnadzor websites, the EEC portal and ConsultantPlus."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Отобрать касающиеся нас",
+          "Pick what applies"
+        ],
+        "w": [
+          "Агент сбора публикаций",
+          "Publication collection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Он же отбирает то, что касается наших 180 препаратов, площадок и терапевтических областей, — отделы больше не читают всё подряд.",
+          "It also picks what concerns our 180 drugs, sites and therapeutic areas, so departments no longer read everything."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Описать суть и срочность",
+          "Summarize, rate urgency"
+        ],
+        "w": [
+          "Агент оценки влияния",
+          "Impact assessment agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.3,
+          20
+        ],
+        "t": [
+          "Агент оценки влияния коротко описывает суть, что нужно сделать и насколько это срочно.",
+          "The impact assessment agent briefly describes the substance, what needs to be done and how urgent it is."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подтвердить оценку",
+          "Confirm the assessment"
+        ],
+        "w": [
+          "Регуляторный специалист",
+          "Regulatory specialist"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1.5,
+          180
+        ],
+        "t": [
+          "Регуляторный специалист подтверждает оценку и решает, как выполнять требование, — около трёх часов на каждое.",
+          "The regulatory specialist confirms the assessment and decides how to meet the requirement — about three hours each."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Норма спорная?",
+          "A disputed provision?"
+        ],
+        "n": [
+          "Разобрать норму",
+          "Review the provision"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1800,
+        "t": [
+          "Спорные нормы агент не толкует: их разбирает юрист.",
+          "The agent does not interpret disputed provisions: a lawyer reviews them."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Поставить задачу в Jira",
+          "Create a Jira task"
+        ],
+        "w": [
+          "Агент задач и сроков",
+          "Tasks and deadlines agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Агент задач и сроков ставит задачу ответственному в Jira, срочное сразу уходит главе регуляторного отдела в Telegram. План — за 2 дня.",
+          "The tasks and deadlines agent creates a Jira task for the owner; urgent items go straight to the regulatory head in Telegram. The plan is ready in 2 days."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Следить за исполнением",
+          "Track completion"
+        ],
+        "w": [
+          "Агент задач и сроков",
+          "Tasks and deadlines agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          10,
+          20
+        ],
+        "t": [
+          "Тот же агент следит за сроками задач и напоминает ответственным, пока требование не выполнено.",
+          "The same agent tracks task deadlines and reminds owners until the requirement is met."
+        ]
+      }
+    ],
+    "end": [
+      "Мониторинг публикаций — агентам. Решения — специалисту.",
+      "Publication monitoring — to the agents. Decisions — to the specialist."
+    ]
+  },
+  "lg07-04": {
+    "ru": "b3f6909978",
+    "unit": "hour",
+    "title": [
+      "Как отвечать на запросы врачей о препаратах / за 4 часа вместо 3 дней",
+      "How to answer physician drug inquiries / in 4 hours instead of 3 days"
+    ],
+    "kc": [
+      "время ответа",
+      "response time"
+    ],
+    "stages": [
+      [
+        "Запрос",
+        "Inquiry"
+      ],
+      [
+        "Поиск и проект",
+        "Search and draft"
+      ],
+      [
+        "Ответ",
+        "Answer"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать запрос",
+          "Sort the inquiry"
+        ],
+        "w": [
+          "Специалист мединформации",
+          "Medical information specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          4,
+          500
+        ],
+        "t": [
+          "Запросы врачей, фармацевтов и пациентов приходили на линию, почту и через CRM — около 2 500 в месяц, их разбирали по очереди.",
+          "Inquiries from doctors, pharmacists and patients came to the line, by email and via CRM — about 2,500 a month, handled in turn."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти ответ в источниках",
+          "Search the sources"
+        ],
+        "w": [
+          "Специалист мединформации",
+          "Medical information specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          16,
+          1500
+        ],
+        "t": [
+          "Ответ искали в инструкциях, стандартных письмах и статьях eLibrary — около 40 минут на запрос.",
+          "Answers were looked up in labels, standard letters and eLibrary articles — about 40 minutes per inquiry."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Написать ответ с нуля",
+          "Write it from scratch"
+        ],
+        "w": [
+          "Специалист мединформации",
+          "Medical information specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          16,
+          1250
+        ],
+        "t": [
+          "Ответ писали с нуля, даже если похожий уже давали другому врачу.",
+          "Each answer was written from scratch, even if a similar one had already gone to another doctor."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать ответ",
+          "Approve the answer"
+        ],
+        "w": [
+          "Медицинский специалист",
+          "Medical specialist"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          24,
+          600
+        ],
+        "loop": [
+          "правки — переписать",
+          "edits — rewrite"
+        ],
+        "t": [
+          "Ответ согласовывал медицинский специалист, с правками он уходил на переписку. Врач ждал до 3 дней.",
+          "A medical specialist approved the answer, and with edits it went back for rewriting. The doctor waited up to 3 days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Передать в фармаконадзор",
+          "Pass to pharmacovigilance"
+        ],
+        "w": [
+          "Специалист мединформации",
+          "Medical information specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          24,
+          60
+        ],
+        "t": [
+          "Упоминания нежелательных реакций пересылали в фармаконадзор вручную — и иногда не пересылали вовсе.",
+          "Mentions of adverse reactions were forwarded to pharmacovigilance by hand — and sometimes not at all."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать запрос",
+          "Sort the inquiry"
+        ],
+        "w": [
+          "Агент разбора запросов",
+          "Request review agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          25
+        ],
+        "t": [
+          "Агент разбора запросов принимает запрос с линии, почты и CRM и определяет, о каком препарате и что именно спрашивают.",
+          "The request review agent takes the inquiry from the line, email or CRM and works out which drug it concerns and what exactly is asked."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти ответ со ссылками",
+          "Find a referenced answer"
+        ],
+        "w": [
+          "Агент поиска по инструкциям и литературе",
+          "Label and literature search agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          40
+        ],
+        "t": [
+          "Агент поиска по инструкциям и литературе ищет ответ в общей характеристике препарата, утверждённых стандартных ответах и eLibrary.",
+          "The label and literature search agent looks for the answer in the summary of product characteristics, approved standard answers and eLibrary."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Передать в фармаконадзор",
+          "Pass to pharmacovigilance"
+        ],
+        "w": [
+          "Агент передачи сигналов в фармаконадзор",
+          "Pharmacovigilance signal handoff agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          10
+        ],
+        "par": 1,
+        "t": [
+          "Если в запросе упомянута нежелательная реакция, агент передачи сигналов в тот же день отправляет её в базу фармаконадзора.",
+          "If an inquiry mentions an adverse reaction, the signal handoff agent sends it to the pharmacovigilance database the same day."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить проект ответа",
+          "Draft the answer"
+        ],
+        "w": [
+          "Агент поиска по инструкциям и литературе",
+          "Label and literature search agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Тот же агент поиска готовит проект ответа со ссылками и помечает вопросы вне инструкции.",
+          "The same search agent drafts the answer with references and flags questions outside the label."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Вопрос вне инструкции?",
+          "An off-label question?"
+        ],
+        "n": [
+          "Ответить самому",
+          "Answer personally"
+        ],
+        "w": [
+          "Медицинский специалист",
+          "Medical specialist"
+        ],
+        "x": "human",
+        "r": 1500,
+        "t": [
+          "На вопросы вне инструкции агент не отвечает: их берёт медицинский специалист.",
+          "The agent does not answer off-label questions: the medical specialist takes them."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить и подписать",
+          "Check and sign"
+        ],
+        "w": [
+          "Медицинский специалист",
+          "Medical specialist"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          625
+        ],
+        "t": [
+          "Медицинский специалист проверяет проект и подписывает ответ — врач получает его за 4 часа вместо 3 дней. Стандартные ответы утверждает медицинский советник.",
+          "The medical specialist checks the draft and signs the answer — the doctor gets it in 4 hours instead of 3 days. The medical advisor approves the standard answers."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск и проект ответа — агентам. Подпись — медицинскому специалисту.",
+      "Search and drafts — to the agents. Sign-off — to the medical specialist."
+    ]
+  },
+  "lg07-05": {
+    "ru": "fbe436c308",
+    "unit": "day",
+    "title": [
+      "Как подавать в 2,4 раза больше заявок / на госзакупки лекарств",
+      "How to submit 2.4 times more bids / for public drug tenders"
+    ],
+    "kc": [
+      "заявок в месяц",
+      "bids a month"
+    ],
+    "stages": [
+      [
+        "Извещения",
+        "Notices"
+      ],
+      [
+        "Проверка",
+        "Checks"
+      ],
+      [
+        "Заявка",
+        "Bid"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Просмотреть ЕИС",
+          "Scan the EIS"
+        ],
+        "w": [
+          "Тендерный специалист",
+          "Tender specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          1000
+        ],
+        "t": [
+          "Тендерный отдел вручную просматривал ЕИС: подходящих аукционов больниц набиралось около 4 тысяч в месяц.",
+          "The tender team scanned the EIS by hand: about 4,000 suitable hospital auctions came up a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить МНН и фасовки",
+          "Match INN and packs"
+        ],
+        "w": [
+          "Тендерный специалист",
+          "Tender specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          1200
+        ],
+        "t": [
+          "МНН, дозировки и фасовки из извещения сверяли с ассортиментом вручную — около часа на аукцион.",
+          "INNs, dosages and pack sizes in the notice were matched to the range by hand — about an hour per auction."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить цену и остатки",
+          "Check price and stock"
+        ],
+        "w": [
+          "Тендерный специалист",
+          "Tender specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          700
+        ],
+        "t": [
+          "Предельную цену ЖНВЛП смотрели в реестре, остатки — в WMS, по каждому аукциону отдельно.",
+          "The VED price cap was looked up in the register and stock in the WMS, separately for each auction."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Рассчитать цену",
+          "Calculate the price"
+        ],
+        "w": [
+          "Тендерный менеджер",
+          "Tender manager"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          750
+        ],
+        "t": [
+          "Минимальную выгодную цену с учётом логистики менеджер считал вручную — по полтора часа на заявку.",
+          "The manager worked out the lowest profitable price including logistics by hand — an hour and a half per bid."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Заполнить заявку",
+          "Fill in the bid"
+        ],
+        "w": [
+          "Тендерный специалист",
+          "Tender specialist"
+        ],
+        "x": "ai",
+        "r": 800,
+        "a": [
+          1,
+          1500
+        ],
+        "t": [
+          "Заявку и характеристики заполняли на площадке вручную — по три часа. Успевали подать 500 из 4 тысяч, 7% отклоняли из-за ошибок.",
+          "The bid and specifications were filled in on the platform by hand — three hours each. The team managed 500 of 4,000, and 7% were rejected for errors."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подать на площадке",
+          "Submit on the platform"
+        ],
+        "w": [
+          "Тендерный менеджер",
+          "Tender manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          0.5,
+          250
+        ],
+        "t": [
+          "Менеджер проверял заявку и подавал её на электронной площадке.",
+          "The manager checked the bid and submitted it on the e-platform."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Отобрать извещения",
+          "Select notices"
+        ],
+        "w": [
+          "Агент отбора извещений",
+          "Notice selection agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Агент отбора извещений сам отбирает аукционы в ЕИС по МНН, лекарственной форме и региону.",
+          "The notice selection agent picks auctions in the EIS by INN, dosage form and region."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с ГРЛС",
+          "Check against the register"
+        ],
+        "w": [
+          "Агент проверки требований к лекарству",
+          "Drug requirements check agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Агент проверки требований к лекарству сверяет требования извещения с регистрационными данными в ГРЛС.",
+          "The drug requirements check agent matches the notice requirements against registration data in the State Register."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить цену и остатки",
+          "Check price and stock"
+        ],
+        "w": [
+          "Агент проверки требований к лекарству",
+          "Drug requirements check agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          20
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно он проверяет предельную цену ЖНВЛП и остатки в WMS.",
+          "At the same time it checks the VED price cap and stock in the WMS."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, участвовать ли",
+          "Decide whether to bid"
+        ],
+        "w": [
+          "Тендерный менеджер",
+          "Tender manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          400
+        ],
+        "t": [
+          "В каких аукционах участвовать, решает тендерный менеджер — по готовой сводке, а не по сырому извещению.",
+          "The tender manager decides which auctions to enter — from a ready summary rather than a raw notice."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Рассчитать цену",
+          "Calculate the price"
+        ],
+        "w": [
+          "Агент расчёта цены заявки",
+          "Bid price calculation agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Агент расчёта цены заявки считает минимальную выгодную цену с учётом логистики, предельной цены и данных 1С:ERP.",
+          "The bid price calculation agent works out the lowest profitable price from logistics, the price cap and 1C:ERP data."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить заявку",
+          "Prepare the bid"
+        ],
+        "w": [
+          "Агент проверки требований к лекарству",
+          "Drug requirements check agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.2,
+          100
+        ],
+        "t": [
+          "Заявку и характеристики готовит агент проверки требований — без ручного ввода на площадке.",
+          "The drug requirements check agent prepares the bid and specifications — no manual entry on the platform."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить цену и подать",
+          "Approve price and submit"
+        ],
+        "w": [
+          "Тендерный менеджер",
+          "Tender manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          500
+        ],
+        "t": [
+          "Менеджер утверждает цену, решает, до какой снижаться, и подаёт заявку. Заявок теперь 1 200 в месяц вместо 500.",
+          "The manager approves the price, decides how low to go and submits the bid. There are now 1,200 bids a month instead of 500."
+        ]
+      }
+    ],
+    "end": [
+      "Отбор и расчёт — агентам. Цена и участие — менеджеру.",
+      "Screening and pricing — to the agents. Bid decisions — to the manager."
+    ]
+  },
+  "lg07-06": {
+    "ru": "948295cdf5",
+    "unit": "day",
+    "title": [
+      "Как находить повторяющиеся дефекты по рекламациям / в 7 раз быстрее",
+      "How to find recurring defects from complaints / 7 times faster"
+    ],
+    "kc": [
+      "срок до CAPA",
+      "time to CAPA"
+    ],
+    "stages": [
+      [
+        "Рекламации",
+        "Complaints"
+      ],
+      [
+        "Тренды",
+        "Trends"
+      ],
+      [
+        "CAPA",
+        "CAPA"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Внести в журнал",
+          "Log the complaint"
+        ],
+        "w": [
+          "Специалист по рекламациям",
+          "Complaints specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          450
+        ],
+        "t": [
+          "Рекламации больниц, аптек и дистрибьюторов приходили письмами и звонками — около 900 в месяц, специалист вносил каждую в журнал.",
+          "Complaints from hospitals, pharmacies and distributors came by letter and phone — about 900 a month, each entered in the log by a specialist."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Уточнить серию и дефект",
+          "Clarify lot and defect"
+        ],
+        "w": [
+          "Специалист по рекламациям",
+          "Complaints specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          600
+        ],
+        "loop": [
+          "нет серии — переспросить",
+          "no lot — ask again"
+        ],
+        "t": [
+          "Номер серии и вид дефекта часто приходилось переспрашивать у больницы — письмом или звонком.",
+          "The lot number and type of defect often had to be requested again from the hospital by letter or phone."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Свести таблицу за месяц",
+          "Build the monthly table"
+        ],
+        "w": [
+          "Инженер по качеству",
+          "Quality engineer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          25,
+          60
+        ],
+        "t": [
+          "Раз в месяц отдел качества сводил журнал в таблицу по изделиям и сериям — а серий 1 400.",
+          "Once a month the quality department compiled the log into a table by product and lot — across 1,400 lots."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Заметить повтор дефекта",
+          "Spot a repeat defect"
+        ],
+        "w": [
+          "Инженер по качеству",
+          "Quality engineer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          10,
+          80
+        ],
+        "t": [
+          "Повторяющийся дефект одной серии замечали через полтора месяца, когда жалоб было уже десятки.",
+          "A recurring defect in one lot was noticed after six weeks, when there were already dozens of complaints."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Открыть CAPA",
+          "Open a CAPA"
+        ],
+        "w": [
+          "Инженер по качеству",
+          "Quality engineer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          3,
+          300
+        ],
+        "t": [
+          "Для CAPA данные серий собирали вручную из 1С:ERP и QMS — около 15 часов на каждое.",
+          "Lot data for a CAPA was gathered by hand from 1C:ERP and the QMS — about 15 hours each."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить о блокировке",
+          "Decide on a lot hold"
+        ],
+        "w": [
+          "Руководитель качества",
+          "Quality head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "Руководитель качества решал о блокировке серии и отзыве — когда вопрос об отзыве с рынка уже стоял.",
+          "The quality head decided on a lot hold and recall — when a market recall was already on the table."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать рекламацию",
+          "Parse the complaint"
+        ],
+        "w": [
+          "Агент разбора рекламаций",
+          "Complaint review agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Агент разбора рекламаций читает каждое письмо и запись звонка и вносит в журнал изделие, серию, вид и тяжесть дефекта.",
+          "The complaint review agent reads every letter and call note and logs the product, lot, type and severity of the defect."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Уточнить серию и дефект",
+          "Clarify lot and defect"
+        ],
+        "w": [
+          "Агент разбора рекламаций",
+          "Complaint review agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          45
+        ],
+        "t": [
+          "Если серии или описания не хватает, тот же агент сам запрашивает их у больницы или аптеки.",
+          "If the lot or description is missing, the same agent requests it from the hospital or pharmacy itself."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сравнить с нормой",
+          "Compare with baseline"
+        ],
+        "w": [
+          "Агент поиска всплесков",
+          "Spike detection agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          3,
+          10
+        ],
+        "t": [
+          "Агент поиска всплесков каждый день группирует рекламации по изделиям и дефектам и сравнивает с обычным уровнем.",
+          "The spike detection agent groups complaints by product and defect daily and compares them with the usual level."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Сообщить о всплеске",
+          "Flag the spike"
+        ],
+        "w": [
+          "Агент поиска всплесков",
+          "Spike detection agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "При всплеске он сразу пишет руководителю качества в Telegram и ведёт журнал трендов.",
+          "When a spike appears it messages the quality head in Telegram at once and keeps the trend log."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Открыть CAPA с данными",
+          "Open a CAPA with data"
+        ],
+        "w": [
+          "Агент запуска CAPA",
+          "CAPA launch agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          60
+        ],
+        "t": [
+          "Агент запуска CAPA открывает корректирующие и предупреждающие действия в QMS с данными серий из 1С:ERP.",
+          "The CAPA launch agent opens corrective and preventive actions in the QMS with lot data from 1C:ERP."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить о расследовании",
+          "Decide on investigation"
+        ],
+        "w": [
+          "Руководитель качества",
+          "Quality head"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          80
+        ],
+        "t": [
+          "Руководитель качества решает о расследовании, блокировке серии и отзыве — через 6 дней после первых жалоб, а не через 45.",
+          "The quality head decides on an investigation, lot hold and recall — 6 days after the first complaints, not 45."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Угроза пациентам?",
+          "A risk to patients?"
+        ],
+        "n": [
+          "Сообщить в Росздравнадзор",
+          "Report to Roszdravnadzor"
+        ],
+        "w": [
+          "Уполномоченное лицо",
+          "Authorized person"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Если дефект угрожает пациентам, уполномоченное лицо сообщает в Росздравнадзор.",
+          "If the defect threatens patients, the authorized person reports to Roszdravnadzor."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск всплесков — агентам. Отзыв серии — руководителю качества.",
+      "Spike detection — to the agents. Recalls — to the quality head."
+    ]
+  },
+  "lg07-07": {
+    "ru": "843009ee5a",
+    "unit": "day",
+    "title": [
+      "Как сократить списания термолабильных препаратов / в 4 раза",
+      "How to cut write-offs of temperature-sensitive drugs / 4x"
+    ],
+    "kc": [
+      "списания в год",
+      "write-offs a year"
+    ],
+    "stages": [
+      [
+        "В рейсе",
+        "In transit"
+      ],
+      [
+        "Приёмка",
+        "Acceptance"
+      ],
+      [
+        "Отклонение",
+        "Deviation"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Везти по маршруту",
+          "Drive the route"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 450,
+        "ns": 1,
+        "t": [
+          "Водители везли вакцины и инсулины в 8 тысяч точек — около 2 тысяч рейсов в неделю, а за температурой в дороге никто не следил.",
+          "Drivers carried vaccines and insulins to 8,000 delivery points — about 2,000 trips a week, and no one watched the temperature on the road."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Снять данные логгера",
+          "Read the logger"
+        ],
+        "w": [
+          "Специалист по качеству",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          2150
+        ],
+        "t": [
+          "Данные логгеров смотрели только после рейса, при приёмке, — около 15 минут на каждый рейс.",
+          "Logger data was only checked after the trip, at acceptance — about 15 minutes per trip."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поместить в карантин",
+          "Quarantine the lot"
+        ],
+        "w": [
+          "Специалист по качеству",
+          "Quality specialist"
+        ],
+        "x": "human",
+        "r": 700,
+        "a": [
+          1,
+          430
+        ],
+        "t": [
+          "Об отклонении узнавали, когда препарат уже мог быть испорчен, — партию отправляли в карантин.",
+          "A deviation was discovered when the drug might already be spoiled, and the lot went into quarantine."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти данные стабильности",
+          "Find stability data"
+        ],
+        "w": [
+          "Специалист по качеству",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          1300
+        ],
+        "t": [
+          "Чтобы доказать пригодность, данные о стабильности искали вручную — около трёх часов на случай.",
+          "To prove the drug was still usable, stability data was searched for by hand — about three hours per case."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать отчёт",
+          "Write the report"
+        ],
+        "w": [
+          "Специалист по качеству",
+          "Quality specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          10,
+          2150
+        ],
+        "t": [
+          "Отчёты об отклонениях писали вручную неделями — около 430 в месяц.",
+          "Deviation reports were written by hand over weeks — about 430 a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить судьбу партии",
+          "Release or destroy"
+        ],
+        "w": [
+          "Уполномоченное лицо",
+          "Authorized person"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          2,
+          430
+        ],
+        "t": [
+          "Уполномоченное лицо решало о выпуске или уничтожении партии, и списания доходили до 80 млн ₽ в год.",
+          "The authorized person decided whether to release or destroy the lot, and write-offs reached ₽80M a year."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Везти по маршруту",
+          "Drive the route"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 450,
+        "ns": 1,
+        "t": [
+          "Водитель везёт препараты как раньше, но теперь каждый рейс под присмотром.",
+          "The driver carries the drugs as before, but every trip is now watched."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Следить за датчиками",
+          "Watch the sensors"
+        ],
+        "w": [
+          "Агент мониторинга температуры",
+          "Temperature monitoring agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          20
+        ],
+        "par": 1,
+        "t": [
+          "Агент мониторинга температуры в рейсе следит за логгерами и телематикой и при приближении к границе диапазона предупреждает водителя и логиста.",
+          "The temperature monitoring agent watches loggers and telematics during the trip and warns the driver and logistician as the range limit nears."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Предложить действие",
+          "Suggest an action"
+        ],
+        "w": [
+          "Агент действий на маршруте",
+          "Route actions agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          30
+        ],
+        "t": [
+          "Агент действий на маршруте предлагает, что сделать: проверить рефрижератор, перегрузить в другую машину, ускорить доставку.",
+          "The route actions agent suggests what to do: check the reefer unit, move the load to another vehicle, speed up delivery."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Решить на маршруте",
+          "Decide on the route"
+        ],
+        "w": [
+          "Логист",
+          "Logistician"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.1,
+          300
+        ],
+        "t": [
+          "Решение на маршруте принимает логист — по готовому варианту в TMS, за несколько минут.",
+          "The logistician makes the call on the route — from a ready option in the TMS, in a few minutes."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить запись логгера",
+          "Check the logger record"
+        ],
+        "w": [
+          "Агент отчётов об отклонениях",
+          "Deviation reports agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "После рейса агент отчётов об отклонениях сверяет запись логгера с условиями хранения — без ручного просмотра.",
+          "After the trip the deviation reports agent checks the logger record against storage conditions — no manual review."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить отчёт",
+          "Draft the report"
+        ],
+        "w": [
+          "Агент отчётов об отклонениях",
+          "Deviation reports agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          120
+        ],
+        "t": [
+          "При отклонении тот же агент готовит отчёт с данными о стабильности в QMS — за день, а не за недели.",
+          "If there is a deviation, the same agent drafts the report with stability data in the QMS — in a day, not weeks."
+        ]
+      },
+      {
+        "from": [
+          2,
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Решить по партии",
+          "Decide on the lot"
+        ],
+        "w": [
+          "Уполномоченное лицо",
+          "Authorized person"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          300
+        ],
+        "t": [
+          "О карантине, выпуске или уничтожении партии решает уполномоченное лицо. Списания — 20 млн ₽ в год вместо 80.",
+          "The authorized person decides on quarantine, release or destruction of the lot. Write-offs are ₽20M a year instead of ₽80M."
+        ]
+      }
+    ],
+    "end": [
+      "Контроль в рейсе — агентам. Судьба партии — уполномоченному лицу.",
+      "In-transit monitoring — to the agents. Lot release — to the authorized person."
+    ]
+  },
+  "lg07-08": {
+    "ru": "0575220d02",
+    "unit": "day",
+    "title": [
+      "Как сократить нарушения предельных надбавок на ЖНВЛП / в 5 раз",
+      "How to cut violations of VED price markup caps / 5x"
+    ],
+    "kc": [
+      "превышения надбавки",
+      "markup breaches"
+    ],
+    "stages": [
+      [
+        "Новая цена",
+        "New price"
+      ],
+      [
+        "Надбавка региона",
+        "Regional markup"
+      ],
+      [
+        "Отгрузка",
+        "Shipment"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить с реестром цен",
+          "Check the price register"
+        ],
+        "w": [
+          "Специалист по ценам",
+          "Pricing specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          3,
+          600
+        ],
+        "t": [
+          "Цены 12 тысяч позиций ЖНВЛП сверяли с реестром предельных отпускных цен в Excel, новые цены производителей вносили с опозданием.",
+          "Prices for 12,000 VED items were checked against the register of maximum selling prices in Excel, and new manufacturer prices went in late."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Согласовать прайс",
+          "Approve the price list"
+        ],
+        "w": [
+          "Специалист по ценам",
+          "Pricing specialist"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          2,
+          200
+        ],
+        "t": [
+          "Изменения прайса специалисты согласовывали по каждой позиции отдельно.",
+          "The specialists approved price list changes item by item."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Отследить шкалы регионов",
+          "Track regional scales"
+        ],
+        "w": [
+          "Специалист по ценам",
+          "Pricing specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          10,
+          250
+        ],
+        "t": [
+          "Шкалы предельных надбавок 85 регионов вели в отдельных таблицах и узнавали об изменениях на сайтах органов с опозданием.",
+          "Markup scales for 85 regions were kept in separate spreadsheets, and changes on authorities’ websites were picked up late."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Пересчитать по регионам",
+          "Recalculate by region"
+        ],
+        "w": [
+          "Специалист по ценам",
+          "Pricing specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          5,
+          700
+        ],
+        "t": [
+          "Допустимую цену для каждого региона пересчитывали в Excel вручную — тысячи строк после каждого изменения.",
+          "The allowed price for each region was recalculated by hand in Excel — thousands of rows after every change."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить накладные",
+          "Check invoices"
+        ],
+        "w": [
+          "Специалист по ценам",
+          "Pricing specialist"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1,
+          600
+        ],
+        "t": [
+          "Накладные проверяли выборочно, и 1,5% отгрузок ЖНВЛП уходили с превышением надбавки.",
+          "Invoices were spot-checked, and 1.5% of VED shipments went out above the markup cap."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить проверяющим",
+          "Answer inspectors"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          20,
+          60
+        ],
+        "t": [
+          "Перед проверяющими отвечал коммерческий директор — и проверки заканчивались штрафами.",
+          "The commercial director answered to the inspectors — and inspections ended in fines."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить с реестром цен",
+          "Check the price register"
+        ],
+        "w": [
+          "Агент реестра цен ЖНВЛП",
+          "VED price register agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент реестра цен ЖНВЛП каждый день сверяет цены с реестром предельных отпускных цен и сразу видит новые цены производителей.",
+          "The VED price register agent checks prices against the maximum price register daily and spots new manufacturer prices at once."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Согласовать прайс",
+          "Approve the price list"
+        ],
+        "w": [
+          "Специалист по ценам",
+          "Pricing specialist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          150
+        ],
+        "t": [
+          "Изменения прайса согласует специалист по ценам — по готовому списку, а не по всей таблице.",
+          "The pricing specialist approves price list changes from a ready list rather than the whole spreadsheet."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Следить за шкалами",
+          "Watch the scales"
+        ],
+        "w": [
+          "Агент региональных надбавок",
+          "Regional markups agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.5,
+          10
+        ],
+        "t": [
+          "Агент региональных надбавок следит за сайтами региональных органов и узнаёт об изменении шкалы в день публикации.",
+          "The regional markups agent monitors regional authorities’ websites and learns of a scale change on the day it is published."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Пересчитать по регионам",
+          "Recalculate by region"
+        ],
+        "w": [
+          "Агент региональных надбавок",
+          "Regional markups agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Он же пересчитывает допустимую цену для каждого из 85 регионов в 1С:ERP.",
+          "It also recalculates the allowed price for each of the 85 regions in 1C:ERP."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Заблокировать превышения",
+          "Block breaches"
+        ],
+        "w": [
+          "Агент проверки накладных",
+          "Invoice check agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          20
+        ],
+        "t": [
+          "Агент проверки накладных до отгрузки проверяет каждую строку и блокирует строки с превышением надбавки.",
+          "The invoice check agent checks every line before shipment and blocks lines above the markup cap."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить спорные позиции",
+          "Settle disputed items"
+        ],
+        "w": [
+          "Специалист по ценам",
+          "Pricing specialist"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          1,
+          250
+        ],
+        "t": [
+          "Список спорных позиций получает специалист по ценам и решает по каждой. Превышений теперь 0,3% вместо 1,5%.",
+          "The pricing specialist gets the list of disputed items and decides on each. Breaches are now 0.3% instead of 1.5%."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Ответить проверяющим",
+          "Answer inspectors"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          10,
+          25
+        ],
+        "t": [
+          "Перед проверяющими по-прежнему отвечает коммерческий директор — теперь с историей проверки каждой накладной.",
+          "The commercial director still answers to inspectors — now with a record of the check on every invoice."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка цен — агентам. Спорные позиции — специалисту по ценам.",
+      "Price checks — to the agents. Disputed items — to pricing specialist."
+    ]
+  },
+  "lg07-09": {
+    "ru": "c39b40ca82",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза реже возвращать материалы для врачей / на доработку",
+      "How to return physician materials for rework / 4x less often"
+    ],
+    "kc": [
+      "на доработку",
+      "sent for rework"
+    ],
+    "stages": [
+      [
+        "Черновик",
+        "Draft"
+      ],
+      [
+        "Проверка",
+        "Review"
+      ],
+      [
+        "Согласование",
+        "Approval"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Подготовить черновик",
+          "Prepare a draft"
+        ],
+        "w": [
+          "Бренд-менеджер",
+          "Brand manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Бренд-команды готовили презентации и буклеты для врачей — около 1 500 новых и обновлённых материалов в год.",
+          "Brand teams prepared presentations and leaflets for doctors — about 1,500 new and updated materials a year."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить с инструкцией",
+          "Check against the label"
+        ],
+        "w": [
+          "Медицинский советник",
+          "Medical advisor"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "a": [
+          5,
+          750
+        ],
+        "t": [
+          "Медицинский отдел сверял каждое утверждение с инструкцией и источниками вручную — около шести часов на материал.",
+          "The medical department checked each claim against the label and sources by hand — about six hours per material."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить закон о рекламе",
+          "Check advertising law"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "a": [
+          3,
+          375
+        ],
+        "t": [
+          "Юристы отдельно проверяли материал по закону о рекламе лекарств.",
+          "Lawyers separately checked the material against the law on drug advertising."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Согласовать по почте",
+          "Approve by email"
+        ],
+        "w": [
+          "Медотдел, юристы, регистрация",
+          "Medical, legal, regulatory"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "a": [
+          10,
+          500
+        ],
+        "t": [
+          "Материал ходил по почте от медиков к юристам и в регуляторный отдел по очереди — согласование тянулось 20 рабочих дней.",
+          "The material went by email from medical to legal to regulatory in turn — approval dragged on for 20 business days."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Доработать по замечаниям",
+          "Rework after remarks"
+        ],
+        "w": [
+          "Бренд-менеджер",
+          "Brand manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "a": [
+          5,
+          1000
+        ],
+        "loop": [
+          "замечания — на доработку",
+          "remarks — back for rework"
+        ],
+        "t": [
+          "40% материалов возвращались на доработку, и после правок круг согласований начинался заново.",
+          "40% of materials came back for rework, and after edits the approval round started over."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Подготовить черновик",
+          "Prepare a draft"
+        ],
+        "w": [
+          "Бренд-менеджер",
+          "Brand manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "ns": 1,
+        "t": [
+          "Черновик по-прежнему готовит бренд-команда.",
+          "The brand team still prepares the draft."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить утверждения",
+          "Check the claims"
+        ],
+        "w": [
+          "Агент сверки утверждений с инструкцией",
+          "Claims to label check agent"
+        ],
+        "x": "ai",
+        "r": 2000,
+        "b": [
+          0.5,
+          30
+        ],
+        "t": [
+          "Агент сверки утверждений сверяет каждое утверждение с утверждённой инструкцией и цитируемыми источниками и отмечает всё вне показаний.",
+          "The claims to label check agent checks each claim against the approved label and cited sources and flags anything off-label."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить закон о рекламе",
+          "Check advertising law"
+        ],
+        "w": [
+          "Агент проверки по закону о рекламе",
+          "Advertising law check agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          0.5,
+          20
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент проверки по закону о рекламе отмечает нарушения закона о рекламе лекарств.",
+          "At the same time the advertising law check agent flags breaches of the drug advertising law."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подтвердить точность",
+          "Confirm accuracy"
+        ],
+        "w": [
+          "Медицинский советник",
+          "Medical advisor"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          2,
+          250
+        ],
+        "t": [
+          "Научную точность подтверждает медицинский советник — по отмеченным агентом местам, около двух часов на материал.",
+          "The medical advisor confirms scientific accuracy from the points the agent flagged — about two hours per material."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Провести по маршруту",
+          "Route for approval"
+        ],
+        "w": [
+          "Агент маршрута и сроков материалов",
+          "Material route and deadlines agent"
+        ],
+        "x": "ai",
+        "r": 1800,
+        "b": [
+          3,
+          10
+        ],
+        "t": [
+          "Агент маршрута и сроков материалов ведёт материал по согласованиям в СЭД и напоминает о сроках.",
+          "The material route and deadlines agent moves the material through approvals in the EDMS and sends deadline reminders."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Доработать текст",
+          "Edit the text"
+        ],
+        "w": [
+          "Бренд-менеджер",
+          "Brand manager"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          3,
+          100
+        ],
+        "t": [
+          "Текст правит бренд-менеджер — на доработку теперь уходит 10% материалов вместо 40%.",
+          "The brand manager edits the text — now only 10% of materials go back for rework instead of 40%."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Подписать материал",
+          "Sign the material"
+        ],
+        "w": [
+          "Юрист и регистрация",
+          "Lawyer and regulatory"
+        ],
+        "x": "human",
+        "r": 1800,
+        "b": [
+          2,
+          190
+        ],
+        "t": [
+          "Юрист и специалист по регистрации подписывают материал. Агент маршрута присваивает код и срок, истёкшие снимает из библиотеки медпредставителей.",
+          "The lawyer and the regulatory affairs specialist sign the material. The route agent assigns a code and expiry and removes expired items from the reps’ library."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка утверждений — агентам. Точность — медицинскому советнику.",
+      "Claim checks — to the agents. Accuracy — to the medical advisor."
+    ]
+  },
+  "lg07-10": {
+    "ru": "db69ef76bc",
+    "unit": "day",
+    "title": [
+      "Как обучать персонал новым СОП к сроку / в 95% случаев вместо 60%",
+      "How to train staff on new SOPs on time / in 95% of cases instead of 60%"
+    ],
+    "kc": [
+      "обучены к сроку",
+      "trained on time"
+    ],
+    "stages": [
+      [
+        "Новая СОП",
+        "New SOP"
+      ],
+      [
+        "Обучение",
+        "Training"
+      ],
+      [
+        "Допуск",
+        "Clearance"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Определить, кого касается",
+          "Find who is affected"
+        ],
+        "w": [
+          "Специалист по обучению",
+          "Training specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          3,
+          240
+        ],
+        "t": [
+          "Отдел обучения вручную определял, кого касается новая версия СОП, — около 120 версий в месяц на 1 800 сотрудников.",
+          "The training department worked out by hand who each new SOP version applied to — about 120 versions a month for 1,800 staff."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разослать на ознакомление",
+          "Send for reading"
+        ],
+        "w": [
+          "Специалист по обучению",
+          "Training specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          120
+        ],
+        "t": [
+          "Документ рассылали на ознакомление целиком, без пояснения, что в нём поменялось.",
+          "The whole document was sent out for reading, with no note of what had changed."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прочитать СОП целиком",
+          "Read the full SOP"
+        ],
+        "w": [
+          "Оператор производства",
+          "Production operator"
+        ],
+        "x": "human",
+        "r": 500,
+        "a": [
+          10,
+          3200
+        ],
+        "t": [
+          "Каждый сотрудник читал СОП целиком — в среднем 40 человек на версию, по 40 минут.",
+          "Each employee read the full SOP — on average 40 people per version, 40 minutes each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать подписи в листах",
+          "Collect sign-off sheets"
+        ],
+        "w": [
+          "Специалист по обучению",
+          "Training specialist"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          10,
+          480
+        ],
+        "loop": [
+          "нет подписи — напомнить",
+          "no signature — remind"
+        ],
+        "t": [
+          "Подписи об ознакомлении собирали в бумажных листах и напоминали тем, кто не расписался.",
+          "Reading sign-offs were collected on paper sheets, with reminders to those who had not signed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить записи",
+          "Check the records"
+        ],
+        "w": [
+          "Отдел качества",
+          "Quality department"
+        ],
+        "x": "human",
+        "r": 900,
+        "a": [
+          5,
+          150
+        ],
+        "t": [
+          "Отдел качества проверял листы перед инспекцией: к вступлению СОП в силу были обучены 60%, и инспекторы GMP это замечали.",
+          "The quality department checked the sheets before an inspection: 60% were trained by the effective date, and GMP inspectors noticed."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Сделать изложение и тест",
+          "Draft summary and test"
+        ],
+        "w": [
+          "Агент тестов по СОП",
+          "SOP tests agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.5,
+          5
+        ],
+        "t": [
+          "Агент тестов по СОП готовит краткое изложение изменений и тест на 5–10 вопросов.",
+          "The SOP tests agent prepares a short summary of the changes and a 5–10 question test."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Утвердить тест",
+          "Approve summary and test"
+        ],
+        "w": [
+          "Владелец СОП",
+          "SOP owner"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          120
+        ],
+        "t": [
+          "Изложение и тест утверждает владелец СОП — около часа на версию.",
+          "The SOP owner approves the summary and the test — about an hour per version."
+        ]
+      },
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Назначить по матрице",
+          "Assign by the matrix"
+        ],
+        "w": [
+          "Агент матрицы обучения",
+          "Training matrix agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Агент матрицы обучения определяет, кого касается версия, назначает обучение в СДО и напоминает.",
+          "The training matrix agent finds who the version applies to, assigns training in the LMS and sends reminders."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Пройти изложение и тест",
+          "Take summary and test"
+        ],
+        "w": [
+          "Оператор производства",
+          "Production operator"
+        ],
+        "x": "human",
+        "r": 500,
+        "b": [
+          3,
+          960
+        ],
+        "t": [
+          "Сотрудник читает короткое изложение и сдаёт тест — около 12 минут вместо 40 над всем документом.",
+          "The employee reads a short summary and takes the test — about 12 minutes instead of 40 on the full document."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Показать несдавших",
+          "Show who has not passed"
+        ],
+        "w": [
+          "Агент контроля допуска",
+          "Work clearance control agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Тех, кто не сдал к сроку, агент контроля допуска показывает мастеру участка.",
+          "The work clearance control agent shows the foreman who has not passed by the deadline."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Не допустить к операции",
+          "Keep them off the job"
+        ],
+        "w": [
+          "Мастер",
+          "Foreman"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.1,
+          40
+        ],
+        "t": [
+          "Мастер не допускает необученных к операции, пока они не сдадут тест.",
+          "The foreman keeps untrained staff off the operation until they pass the test."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Проверить записи",
+          "Check the records"
+        ],
+        "w": [
+          "Отдел качества",
+          "Quality department"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          2,
+          60
+        ],
+        "t": [
+          "Отдел качества проверяет записи об обучении в СДО перед инспекцией — к сроку обучены 95% вместо 60%.",
+          "The quality department checks training records in the LMS before an inspection — 95% are trained on time instead of 60%."
+        ]
+      }
+    ],
+    "end": [
+      "Тесты и допуск — агентам. Утверждение теста — владельцу СОП.",
+      "Tests and tracking — to the agents. Approval — to the SOP owner."
+    ]
+  }
+}

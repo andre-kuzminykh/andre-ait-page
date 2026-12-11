@@ -18,8 +18,16 @@ import build_cases  # noqa: E402
 
 OUT = os.path.join(HERE, 'en')
 KEYS = build_cases.EN_KEYS
-MAX = {'title': 80, 'before': 32, 'after': 32, 'hook': 180, 'question': 140, 'kpi': 80, 'company': 120, 'volume': 80}
+# Лимиты английского — как в tools/cases/kit/BRIEF-num.md (title ≤ 82, hook ≤ 185, question ≤ 145): цифры кейсов FR-SITE294
+# сделали тексты длиннее, и владелец принял эти длины.
+MAX = {'title': 82, 'before': 32, 'after': 32, 'hook': 185, 'question': 145, 'kpi': 80, 'company': 120, 'volume': 80}
 CYR = re.compile('[А-Яа-яЁё]')
+# Кратность и доли словами («в 2 раза» → «twice», «в 4 раза» → «fourfold», «каждый пятый» → «every fifth») — то же число.
+WORDS = {w: n for n, ws in enumerate([
+    (), ('one',), ('two', 'twice', 'double', 'doubled', 'half', 'halve', 'halved', 'second'),
+    ('three', 'threefold', 'triple', 'tripled', 'third'), ('four', 'fourfold', 'fourth', 'quarter'), ('five', 'fivefold', 'fifth'),
+    ('six', 'sixfold', 'sixth'), ('seven', 'sevenfold', 'seventh'), ('eight', 'eightfold', 'eighth'), ('nine', 'ninefold', 'ninth'),
+    ('ten', 'tenfold', 'tenth')]) for w in ws}
 
 
 def nums(s, en):
@@ -35,6 +43,8 @@ def nums(s, en):
         mul = {'k': 1e3, 'тыс': 1e3, 'm': 1e6, 'млн': 1e6, 'b': 1e9, 'млрд': 1e9}.get(u, 1)
         out.add(round(v, 3))
         out.add(round(v * mul, 3))
+    if en:
+        out.update(float(WORDS[w]) for w in re.findall(r'[a-z]+', s.lower()) if w in WORDS)
     return out
 
 
@@ -87,8 +97,10 @@ def check(code, subs, data):
             for m in re.finditer(r'\d+(?:[.,]\d+)?', ru):
                 n = float(m.group(0).replace(',', '.'))
                 tail = ru[m.end():m.end() + 6].strip().lower()
-                mul = 1e3 if tail.startswith('тыс') else 1e6 if tail.startswith('млн') else 1e9 if tail.startswith('млрд') else 1
-                if round(n, 3) not in en and round(n * mul, 3) not in en:
+                # «с 9 до 14 тысяч» — у 9 тот же множитель, что у 14
+                span = re.sub(r'^\s*(?:до|по|или|–|—|-)\s*\d+(?:[.,]\d+)?\s*', '', ru[m.end():m.end() + 24]).strip().lower()
+                muls = {1e3 if t.startswith('тыс') else 1e6 if t.startswith('млн') else 1e9 if t.startswith('млрд') else 1 for t in (tail, span)}
+                if round(n, 3) not in en and all(round(n * mul, 3) not in en for mul in muls):
                     lost.append(m.group(0))
             if lost:
                 (errs if k in ('before', 'after', 'title') else warns).append('%s %s: number(s) %s not found in EN: %s' % (i, k, lost, t[k]))

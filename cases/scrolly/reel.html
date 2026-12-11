@@ -1,0 +1,1529 @@
+<!-- FR-SITE288: собрано tools/build_case_flows.py из andre-ai-cases/reels (движок рилса и scrolly/bridge.js) — правьте там -->
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рилс: было → стало</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=block">
+<style>
+  /* Montserrat 400..800 — та же вариативная гарнитура, что отдаёт Google, но локально (assets/fonts):
+     рендер в браузере и запись mp4 рисуют одинаково и без сети. */
+
+  /* Вертикальный кадр 1080×1920 (Reels / Shorts / TikTok), вписывается в окно.
+     Клик, пробел или R — заново.
+     Параметры адреса: ?speed=0.8 · ?loop=1 · ?head=0 (без портрета в кружке — для вклейки
+     живой головы) · ?subs=0 (без субтитров) · ?safe=1 (зоны интерфейса Reels поверх кадра —
+     только для примерки) · ?cues=tobe,human,totals,outro,end · ?render=1 (без автозапуска,
+     для покадровой записи).
+     Визуальный язык — полотно процесса продукта (тёмная тема). Исполнитель — иконкой, цветом и
+     подписью в карточке: человек фиолетовый, робот оранжевый, ИИ-агент — градиент между ними.
+     Время шага вылетает слева, часы и деньги — справа. На «Стало» процесс может перестроиться:
+     шаги съезжаются, сливаются («2 в 1»), появляются («новый шаг»), идут одновременно.
+     Низ кадра — полоса говорящего: субтитры и ссылка со стрелкой по центру, голова в кружке
+     справа. Финал — лого, фраза и ссылка. */
+  :root {
+    --bg: #000; --grid: #1f1f25; --surface: #15151b; --line: #2a2a33; --line-strong: #3b3b47;
+    --ink: #eae9f0; --ink-2: #b1b0bc; --ink-3: #7e7d8a;
+    --violet: #8854F3; --orange: #F97316;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: var(--bg); overflow: hidden; }
+  body {
+    display: flex; align-items: center; justify-content: center; cursor: none;
+    font-family: "JetBrains Mono", ui-monospace, Menlo, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: relative; flex: none; width: 1080px; height: 1920px; overflow: hidden; transform-origin: center center; background: var(--bg); }
+  .em { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif; font-weight: 400; line-height: 1; }
+
+  /* шапка: строка с бизнесом — на уровне значка AIT (центр y 96), под ней проект и переключатель */
+  .hd { position: absolute; left: 0; right: 0; top: 82px; text-align: center; z-index: 5; }
+  /* строка с бизнесом не заходит на значок AIT (x 65–137): ширина ≤ 760 по центру, длинная ужимается (fitText) */
+  .kicker { max-width: 760px; margin: 0 auto; white-space: nowrap; overflow: hidden;
+            font-size: 24px; line-height: 29px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-3); }
+  .ptitle { margin-top: 8px; font-size: 46px; line-height: 56px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+  .toggle { position: relative; display: inline-flex; margin-top: 18px; height: 68px; padding: 5px; border-radius: 999px; background: #0b0b0f; border: 2px solid var(--line); }
+  .toggle .knob { position: absolute; top: 5px; left: 5px; height: 54px; width: 180px; border-radius: 999px; background: #251c3d; }
+  .toggle .seg { position: relative; width: 180px; height: 54px; display: flex; align-items: center; justify-content: center; font-size: 27px; font-weight: 800; letter-spacing: .04em; color: var(--ink-2); }
+
+  /* живые итоги */
+  .totals { position: absolute; left: 20px; right: 20px; top: 285px; height: 112px; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .metric { position: relative; text-align: center; }
+  .m-box { position: relative; height: 78px; }
+  .m-old, .m-now, .m-to { position: absolute; left: 0; right: 0; white-space: nowrap; font-weight: 800; letter-spacing: -.02em; transform-origin: center; }
+  .m-old { top: -10px; font-size: 23px; color: var(--ink-3); }
+  .m-old .strike { position: absolute; top: 52%; height: 3px; border-radius: 3px; background: var(--ink-3); transform-origin: left; }
+  .m-now, .m-to { top: 18px; font-size: 40px; font-variant-numeric: tabular-nums; }
+  .m-to { background: linear-gradient(90deg, var(--violet), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .m-cap { position: relative; height: 28px; }
+  .m-cap span { position: absolute; left: 0; right: 0; top: 0; font-size: 19px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+
+  /* видоискатель камеры: от итогов до полосы говорящего; края тают */
+  #vp { position: absolute; left: 0; top: 408px; width: 1080px; height: 1212px; overflow: hidden;
+        -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 calc(100% - 56px), transparent 100%);
+        mask-image: linear-gradient(180deg, transparent 0, #000 70px, #000 calc(100% - 56px), transparent 100%); }
+  #world { position: absolute; left: 0; top: 0; width: 1080px; transform-origin: 0 0; }
+  #grid { position: absolute; left: -2000px; right: -2000px; top: -400px; bottom: -400px;
+          background-image: radial-gradient(circle at 1.5px 1.5px, var(--grid) 1.5px, transparent 0); background-size: 30px 30px; }
+  #edges { position: absolute; left: 0; top: 0; width: 1080px; overflow: visible; }
+  .group { position: absolute; border-radius: 28px; }
+  .group .gfill { position: absolute; inset: 0; border-radius: inherit; border: 2px solid; }
+  .gtitle { position: absolute; left: 28px; top: -21px; height: 42px; padding: 0 18px; border-radius: 12px; display: flex; align-items: center;
+            background: var(--surface); border: 2px solid; font-size: 23px; font-weight: 600; letter-spacing: .02em; color: var(--ink-2); white-space: nowrap; }
+
+  /* операция: иконка исполнителя + название; время и деньги — снаружи */
+  .node { position: absolute; width: 530px; height: 118px; border-radius: 18px; }
+  .node .body { position: absolute; inset: 0; border-radius: inherit; background: var(--surface); overflow: hidden;
+                display: flex; align-items: center; gap: 18px; padding: 0 22px 0 20px;
+                box-shadow: 0 1px 2px rgba(0,0,0,.5), 0 8px 24px rgba(0,0,0,.45); }
+  .node .tint { position: absolute; inset: 0; transform-origin: left; }
+  .node .scan { position: absolute; top: 0; bottom: 0; left: 0; width: 38%;
+                background: linear-gradient(90deg, transparent, rgba(136,84,243,.4), rgba(249,115,22,.24), transparent); }
+  .node .ring { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+  .ring.r-asis, .ring.r-human { border: 3px solid var(--violet); }
+  .ring.r-system { border: 3px solid var(--orange); }
+  .ring.r-grey { border: 3px dashed var(--line-strong); }
+  .ring.r-ai, .ring.r-flash { padding: 3px; background: linear-gradient(120deg, var(--violet), var(--orange));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .ico { position: relative; flex: none; width: 64px; height: 64px; }
+  .ico i { position: absolute; inset: 0; border-radius: 16px; }
+  .ico svg { position: absolute; left: 13px; top: 13px; width: 38px; height: 38px; }
+  .txt { position: relative; flex: 1 1 auto; min-width: 0; }
+  /* название «Было» и «Стало» — две строки друг на друге; длинное сжимается шрифтом (fitText) */
+  .nm { position: relative; height: 33px; font-size: 26px; line-height: 33px; font-weight: 700; }
+  .nm span { position: absolute; left: 0; right: 0; top: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .who { position: relative; height: 26px; margin-top: 3px; }
+  .who span { position: absolute; left: 0; top: 0; font-size: 20px; font-weight: 600; white-space: nowrap; }
+  .who .wb.ai { background: linear-gradient(90deg, #a47cff, #ff8a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .who .wb.human { color: #a98af7; }
+  .who .wb.system { color: #ffa45f; }
+  .mark { position: absolute; right: -16px; top: -18px; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+          background: linear-gradient(135deg, var(--violet), var(--orange)); box-shadow: 0 6px 22px rgba(136,84,243,.55); }
+  .mark svg { width: 26px; height: 26px; }
+  /* метка перестройки на карточке «Стало»: «2 в 1», «новый шаг» */
+  .tag { position: absolute; left: 22px; top: -17px; height: 34px; padding: 0 14px; border-radius: 999px; display: flex; align-items: center;
+         font-size: 17px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #fff; white-space: nowrap;
+         background: linear-gradient(135deg, var(--violet), var(--orange)); box-shadow: 0 6px 18px rgba(0,0,0,.5); transform-origin: 0 50%; }
+  /* «одновременно» — между шагами, которые в «Стало» идут параллельно (вместо стрелки) */
+  .par { position: absolute; width: 0; height: 0; z-index: 2; }   /* плашки и подписи — поверх линий (#edges) */
+  .par .pp { position: absolute; left: 0; top: 0; height: 38px; padding: 0 18px 0 14px; border-radius: 999px; display: flex; align-items: center; gap: 10px; white-space: nowrap;
+             font-size: 19px; font-weight: 700; letter-spacing: .02em; background: var(--surface); border: 2px solid var(--line-strong); transform: translate(-50%, -50%); }
+  .par .pp i { display: block; width: 4px; height: 18px; border-radius: 2px; background: currentColor; box-shadow: 8px 0 0 currentColor; margin-right: 8px; }
+  /* условие — вопрос на развилке; ветки подписаны «да» / «нет» */
+  .par.q .pp { padding: 0 18px 0 7px; gap: 9px; }
+  .par.q .pp em { font-style: normal; flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; font-weight: 800;
+                  color: #fff; background: linear-gradient(135deg, var(--violet), var(--orange)); }
+  .yn { position: absolute; width: 0; height: 0; z-index: 2; }
+  .yn b { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); height: 30px; padding: 0 12px; border-radius: 999px; display: flex; align-items: center;
+          font-size: 17px; font-weight: 800; letter-spacing: .04em; white-space: nowrap; background: var(--surface); border: 2px solid var(--line-strong); }
+  /* цикл — возвратная дуга с подписью («замечания — на доработку») */
+  .lpl { position: absolute; width: 0; height: 0; z-index: 2; }
+  .lpl b { position: absolute; left: 0; top: 0; transform: translateY(-50%); height: 36px; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 8px;
+           border-radius: 999px; font-size: 18px; font-weight: 700; white-space: nowrap; background: var(--surface); border: 2px solid var(--line-strong); }
+  .lpl b i { font-style: normal; font-size: 21px; }
+
+  /* время и деньги: всплывающие плашки с эмодзи и разлетающиеся эмодзи-частицы */
+  .chip { position: absolute; width: 0; height: 58px; }
+  .cl { position: absolute; top: 0; height: 58px; display: flex; align-items: center; gap: 8px; padding: 0 18px 0 12px;
+        border-radius: 999px; background: var(--surface); border: 2px solid var(--line-strong); white-space: nowrap;
+        font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; box-shadow: 0 8px 24px rgba(0,0,0,.5); opacity: 0; }
+  .cl .em { font-size: 30px; }
+  .chip.l .cl { right: 0; transform-origin: 100% 50%; }
+  .chip.r .cl { left: 0; transform-origin: 0 50%; }
+  /* справа две плашки стопкой: часы людей и под ними деньги */
+  .chip.r { height: 48px; }
+  .chip.r .cl { height: 48px; font-size: 22px; padding: 0 14px 0 10px; }
+  .chip.r .cl .em { font-size: 24px; }
+  .cl.cB { color: #fff; border-color: transparent;
+           background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(120deg, var(--violet), var(--orange)) border-box; }
+  .pt { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center;
+        font-size: 32px; visibility: hidden; pointer-events: none; }
+
+  /* говорящая голова: кружок справа внизу, без обводки; до вклейки живой головы — портрет */
+  #head { position: absolute; left: 820px; top: 1640px; width: 240px; height: 240px; z-index: 6; border-radius: 50%; overflow: hidden;
+          background: radial-gradient(circle at 50% 35%, #26262f 0, #121217 70%); }
+  #head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #head svg { position: absolute; left: 50%; bottom: -6px; width: 176px; transform: translateX(-50%); }
+
+  /* субтитры: короткая белая плашка по 2–3 слова (как в роликах «Лаборатории Датаиста») */
+  #sub { position: absolute; left: 540px; top: 1712px; width: 0; height: 0; z-index: 8; }
+  #sub .pill { position: absolute; left: 0; top: 0; white-space: nowrap; padding: 12px 22px; border-radius: 12px;
+               background: #fff; color: #000; font-size: 40px; font-weight: 800; line-height: 1.12; letter-spacing: -.005em; }
+
+  /* ссылка со стрелкой: всё видео внизу по центру, на финале взлетает в карточку */
+  #link { position: absolute; left: 540px; top: 1812px; width: 0; height: 0; z-index: 8; }
+  #link .lk { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 26px 0 8px;
+              border-radius: 999px; border: 2px solid transparent; white-space: nowrap; color: #fff;
+              background: linear-gradient(#0d0d12, #0d0d12) padding-box, linear-gradient(120deg, var(--violet), var(--orange)) border-box;
+              font-size: 29px; font-weight: 700; letter-spacing: .01em; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+  #link .ar { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+              background: linear-gradient(135deg, var(--violet), var(--orange)); }
+  #link .ar svg { width: 26px; height: 26px; }
+
+  /* финал: лого крупно по центру, под ним фраза, под ней место ссылки */
+  .outro { position: absolute; left: 0; right: 0; top: 150px; height: 1470px; z-index: 7; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; text-align: center; padding: 0 70px; }
+  .outro .logo { display: block; width: 520px; height: auto; }
+  .outro .wordmark { display: none; font-size: 64px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+  /* фраза финала: обе части белые, одним размером */
+  .outro .l1, .outro .l2 { font-size: 60px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; color: #fff;
+                           text-wrap: balance; }   /* строки ровной длины — без одинокого слова в последней строке */
+  .outro .l1 { margin-top: 72px; }
+  .outro .l2 { margin-top: 6px; }
+  .outro .slot { flex: none; margin-top: 66px; width: 10px; height: 84px; }
+
+  /* значок AIT слева сверху на всех кадрах (как в роликах «Лаборатории Датаиста»); на финале — большое лого */
+  #brand { position: absolute; left: 65px; top: 78px; height: 37px; width: auto; z-index: 8; transform-origin: 0 0; opacity: 0; }
+
+  .safe { position: absolute; z-index: 9; border: 3px dashed rgba(255,80,80,.85); background: rgba(255,60,60,.12); color: rgba(255,140,140,.95);
+          font-size: 22px; font-weight: 700; display: flex; align-items: flex-start; justify-content: center; padding-top: 10px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gAI" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="22" y2="22"><stop offset="0" stop-color="#8854F3"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+</defs></svg>
+<div id="stage">
+  <div id="vp"><div id="world"><div id="grid"></div><div id="canvas"></div>
+    <svg id="edges"><g id="eg"></g></svg></div></div>
+  <header class="hd" id="hd">
+    <div class="kicker" id="kicker"></div>
+    <div class="ptitle" id="ptitle"></div>
+    <div class="toggle"><div class="knob" id="knob"></div><div class="seg" id="segA">AS-IS</div><div class="seg" id="segB">TO-BE</div></div>
+  </header>
+  <section class="totals" id="totals"></section>
+  <div class="outro" id="outro">
+    <img class="logo" id="logo" alt="">
+    <div class="wordmark" id="wordmark"></div>
+    <div class="l1" id="outro1"></div>
+    <div class="l2" id="outro2"></div>
+    <div class="slot" id="slot"></div>
+  </div>
+  <img id="brand" alt="">
+  <div id="head"><svg viewBox="0 0 200 170"><circle cx="100" cy="62" r="40" fill="#34343f"/><path d="M18 170c0-46 37-74 82-74s82 28 82 74z" fill="#2c2c36"/></svg><img id="headImg" alt=""></div>
+  <div id="sub"><div class="pill" id="pill"></div></div>
+  <div id="link"><div class="lk" id="lk"><div class="ar" id="ar"><svg viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg></div><span id="linkTxt"></span></div></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ═════ ДАННЫЕ РОЛИКА — сюда reel_render.py вставляет data/<имя>.js ═════
+  // Общее для всех роликов (reel_render.py вставляет перед данными ролика).
+  // CTA — финальный кружок: после основной речи на последнем слайде голова говорит эту фразу.
+  // Клип один на все ролики: python3 make_media.py --cta → media/_cta/ (голос, слова, голова);
+  // words — начало каждого слова от начала клипа (reel_render.py align-cta), null — оценка по тексту.
+  var CTA = {
+    text: "Постройте AI-First компанию. Начните с AI-диагностики и стратегии вашего бизнеса.",
+    words: [0.00, 0.63, 1.20, 2.04, 2.36, 2.51, 3.66, 3.80, 4.34, 4.72], duration: 5.25
+  };
+/*CASE-DATA*/
+  // ═════ КОНЕЦ ДАННЫХ ═════
+
+  // ───────────── форматы и подписи по умолчанию (общие для всех роликов) ─────────────
+  var FMT = {
+    ru: {
+      head: "ваше видео", seg: ["Было", "Стало"], of: " из ", safe: ["интерфейс Reels", "кнопки", "подпись и ник"],
+      link: "strategy.andre.technology", par: "одновременно", merged: "в 1", added: "новый шаг", yes: "да", no: "нет",
+      logo: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+      brand: "Andre AI Technologies",
+      // срок в единице фактуры: UNIT "day" — дни, "week" — недели (рабочая неделя = 5 дней, меньше 4,5 дня — дни);
+      // целое число, а рядом с половиной (±0,15) — «1,5 недели», «2,5 дня»; меньше ¾ дня — часами (день = 8 ч)
+      num: function (v, forms) {
+        var fl = Math.floor(v), n = Math.round(v), a = n % 10, b = n % 100;
+        if (fl > 0 && Math.abs(v - fl - 0.5) < 0.15) return fl + ",5 " + forms[1];
+        return n + " " + forms[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2];
+      },
+      days: function (d) { return d > 0 && d < 0.75 ? FMT.ru.durHour(d * 8) : FMT.ru.num(d, ["день", "дня", "дней"]); },
+      weeks: function (d) { return d < 4.5 ? FMT.ru.days(d) : FMT.ru.num(d / 5, ["неделя", "недели", "недель"]); },
+      durHour: function (h) { return h < 1 ? Math.round(h * 60) + " мин" : String(Math.round(h * 10) / 10).replace(".", ",") + " ч"; },
+      durMin: function (m) { return m < 1 ? Math.round(m * 60) + " с" : String(Math.round(m * (m < 10 ? 10 : 1)) / (m < 10 ? 10 : 1)).replace(".", ",") + " мин"; },
+      hours: function (h) { var fl = Math.floor(h);   // часы людей: меньше часа — с десятыми, рядом с половиной — «19,5 ч»
+        return (h > 0 && h < 1 ? String(Math.round(h * 10) / 10).replace(".", ",") : Math.abs(h - fl - 0.5) < 0.15 ? fl + ",5" : Math.round(h)) + " ч"; },
+      money: function (v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0₽"; }
+    },
+    en: {
+      head: "your video", seg: ["Before", "After"], of: " of ", safe: ["Reels UI", "buttons", "caption & handle"],
+      link: "strategy.andre.technology", par: "in parallel", merged: "in 1", added: "new step", yes: "yes", no: "no",
+      logo: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+      brand: "Andre AI Technologies",
+      num: function (v, forms) {
+        var fl = Math.floor(v), n = Math.round(v);
+        if (fl > 0 && Math.abs(v - fl - 0.5) < 0.15) return fl + ".5 " + forms[1];
+        return n + " " + forms[n === 1 ? 0 : 1];
+      },
+      days: function (d) { return d > 0 && d < 0.75 ? FMT.en.durHour(d * 8) : FMT.en.num(d, ["day", "days"]); },
+      weeks: function (d) { return d < 4.5 ? FMT.en.days(d) : FMT.en.num(d / 5, ["week", "weeks"]); },
+      durHour: function (h) { return h < 1 ? Math.round(h * 60) + " min" : Math.round(h * 10) / 10 + " h"; },
+      durMin: function (m) { return m < 1 ? Math.round(m * 60) + " s" : Math.round(m * (m < 10 ? 10 : 1)) / (m < 10 ? 10 : 1) + " min"; },
+      hours: function (h) { var fl = Math.floor(h); return (h > 0 && h < 1 ? Math.round(h * 10) / 10 : Math.abs(h - fl - 0.5) < 0.15 ? fl + ".5" : Math.round(h)) + " h"; },
+      money: function (v) { return "₽" + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+    }
+  };
+  // необязательные данные
+  var D_HUMAN = typeof HUMAN !== "undefined" ? HUMAN : null;
+  var D_SYNC = typeof SYNC !== "undefined" && SYNC ? SYNC : {};
+  var D_WORDS = typeof WORDS !== "undefined" ? WORDS : null;
+  var D_AUDIO = typeof AUDIO_SRC !== "undefined" ? AUDIO_SRC : null;
+  var D_TOBE = typeof TOBE !== "undefined" && TOBE ? TOBE : null;
+  var D_CTA = typeof CTA !== "undefined" && CTA && CTA.text ? CTA : null;   // общий финальный кружок (data/_common.js)
+  // единица срока (UNIT в данных) — как «Единица срока» фактуры: "day" — раб. дни, "week" — раб. недели
+  // (срок шага в данных — в днях у обоих), "hour" — часы, "min" — минуты
+  var D_UNIT = typeof UNIT !== "undefined" ? UNIT : "day";
+  ["ru", "en"].forEach(function (l) {
+    var f = FMT[l];
+    f.dur = D_UNIT === "hour" ? f.durHour : D_UNIT === "min" ? f.durMin : D_UNIT === "week" ? f.weeks : f.days;
+    if (D_UNIT === "min") f.hours = f.durMin;   // время людей — тоже в минутах
+    // срок шага на плашке: шаг короче дня — часами и минутами; в роликах с неделями шаг до 9,5 дня — днями
+    f.step = D_UNIT === "day" || D_UNIT === "week" ? function (d) {
+      return d > 0 && d < 1 ? f.durHour(d * 8) : D_UNIT === "week" && d >= 9.5 ? f.weeks(d) : f.days(d);
+    } : f.dur;
+  });
+  var HRS = D_UNIT === "min" ? 1 / 60 : 1;   // время людей в данных → часы (для денег: часы × ставка)
+  function pair(v) { return Array.isArray(v) ? { days: v[0], h: v[1] } : v || { days: 0, h: 0 }; }
+  // шаги «Было»: a — [срок, часы людей], r — ставка, x — точка автоматизации (не "human") и исполнитель «Стало» без TOBE
+  OPS.forEach(function (o) {
+    o.a = pair(o.a); o.b = pair(o.b);
+    if (Array.isArray(o.w)) o.w = { ru: o.w, en: o.w };
+    if (!o.en) o.en = o.ru;
+    if (!o.at) o.at = [FMT.ru.step(o.a.days), FMT.en.step(o.a.days)];
+    if (o.r == null) o.r = RATE;
+    if (o.alt) o.ns = 1;   // ветка-исключение — вне типового цикла
+  });
+  // процесс «Стало»: свой список шагов TOBE (перестройка) или те же шаги, что «Было» (1:1).
+  // Шаг «Стало»: from — какие шаги «Было» он продолжает (два и больше — слияние, пусто — новый шаг),
+  // par — идёт одновременно с предыдущим шагом; alt — ветка-исключение к предыдущему шагу (строка — вопрос
+  // условия на развилке; шаг вне цикла); loop — возврат к предыдущему шагу (строка — подпись дуги);
+  // b — [срок, часы людей], x — исполнитель, w — кто делает. Шаги «Было», которых нет ни в одном from, исчезают.
+  var TB = (D_TOBE || OPS.map(function (o, i) { return { from: [i], stage: o.stage, ru: o.ru, en: o.en, x: o.x, r: o.r, w: o.w.ru[1], b: o.b, bt: o.bt, ns: o.ns,
+                                                         par: o.par, alt: o.alt, loop: o.loop }; }))
+    .map(function (s) {
+      var b = pair(s.b);
+      return { from: s.from || [], par: !!s.par, alt: s.alt || null, loop: s.loop || null, stage: s.stage, ru: s.ru, en: s.en || s.ru, x: s.x || "human",
+               ns: s.ns || !!s.alt,
+               r: s.r != null ? s.r : RATE, w: s.w || "", b: b, bt: s.bt || [FMT.ru.step(b.days), FMT.en.step(b.days)],
+               isNew: !(s.from && s.from.length), merged: !!(s.from && s.from.length > 1) };
+    });
+  var CARRY = [], FUSE = [], GONE = [], warn0 = [];   // по шагам «Было»: какой шаг «Стало» несёт карточку, в какой сливается, исчезает ли
+  TB.forEach(function (s, j) {
+    s.from.forEach(function (i, k) {
+      if (CARRY[i] != null || FUSE[i] != null) warn0.push("TOBE: шаг «Было» " + i + " в двух шагах «Стало»");
+      if (k === 0) CARRY[i] = j; else FUSE[i] = j;
+    });
+    if (j && s.stage < TB[j - 1].stage) warn0.push("TOBE: шаг " + j + " — этап идёт назад");
+  });
+  OPS.forEach(function (o, i) { GONE[i] = CARRY[i] == null && FUSE[i] == null; });
+  var STRUCT = !!D_TOBE && !(TB.length === OPS.length && TB.every(function (s, j) {
+    return s.from.length === 1 && s.from[0] === j && !s.par === !OPS[j].par && !s.alt === !OPS[j].alt; }));
+  [OPS, TB].forEach(function (list, L) {
+    var nm = L ? "TOBE" : "OPS";
+    list.forEach(function (s, j) {
+      if ((s.par || s.alt) && !j) warn0.push(nm + ": шаг 0 не может быть par/alt");
+      if ((s.par || s.alt) && j && s.stage !== list[j - 1].stage) warn0.push(nm + ": шаг " + j + " par/alt в другом этапе, чем шаг выше");
+      if (s.par && s.alt) warn0.push(nm + ": шаг " + j + " — и par, и alt");
+      if (s.loop && (!j || list[j - 1].alt)) warn0.push(nm + ": loop шага " + j + " — некуда вернуться");
+      if (s.loop && (s.par || s.alt || (list[j + 1] && (list[j + 1].par || list[j + 1].alt)) || (list[j - 1] && list[j - 1].par)))
+        warn0.push(nm + ": loop шага " + j + " рядом с развилкой — дуга ляжет на линии развилки");
+    });
+  });
+  // шаги человека под фразу про человека: HUMAN — записи по порядку слов SYNC.human, запись — индекс шага «Стало»
+  // или массив индексов (шаги загораются вместе, на одном слове); без HUMAN — все шаги "human" по одному.
+  // Шаг "human", которого нет в HUMAN, голос не называет — предупреждение, горит вместе с последней записью
+  var HUMI = {}, HN = 0, HGRP = [];
+  (D_HUMAN || TB.map(function (s, j) { return s.x === "human" ? j : -1; }).filter(function (j) { return j >= 0; }))
+    .forEach(function (e) { HGRP.push([].concat(e)); [].concat(e).forEach(function (j) { HUMI[j] = HN; }); HN++; });
+  TB.forEach(function (s, j) {
+    if (s.x !== "human" || HUMI[j] != null) return;
+    warn0.push("шаг человека «" + s.ru + "» не назван в озвучке — добавьте его в HUMAN");
+    if (HN) { HUMI[j] = HN - 1; HGRP[HN - 1].push(j); }
+  });
+  var qs = new URLSearchParams(location.search);
+  var LANG = (typeof LANG0 !== "undefined" ? LANG0 : qs.get("lang")) === "en" && COPY.en ? "en" : "ru";
+  var LI = LANG === "en" ? 1 : 0;
+  var SPEED = Math.max(0.1, parseFloat(qs.get("speed")) || 1);
+  var LOOP = qs.get("loop") === "1";
+  var HEAD = qs.get("head") !== "0", SUBS = qs.get("subs") !== "0";
+  var C = COPY[LANG];
+  for (var fk in FMT[LANG]) if (!(fk in C)) C[fk] = FMT[LANG][fk];
+  document.documentElement.lang = LANG;
+
+  // ───────────── геометрия: одна операция в ряду, время слева, деньги справа ─────────────
+  // столбец по центру кадра (и на общем плане); снизу — полоса говорящего (субтитры, ссылка, голова)
+  var NW = 530, NH = 118, CX = 540, NX = CX - NW / 2, EDGE_GAP = 62, FORK_GAP = 104, IN_GAP = 78, LOOP_GAP = 100, GX = 30, GW = 1020, OV_X = CX;
+  var CHIP_GAP = 44, CH = 58, RL = NX - 22, RR = NX + NW + 22;   // плашки чуть дальше от карточки: между ними — боковые линии
+  var VP_TOP = 408, BAND_TOP = 1620, VP_H = BAND_TOP - VP_TOP, FOCUS = 450;
+  var LINK_Y = 1812, LINK_SCALE = 1.32;
+  // группы: шаг с par / alt встаёт в группу к предыдущему — шаги группы один под другим, связаны боковыми линиями
+  function rowsOf(items) {
+    var rows = [];
+    items.forEach(function (s, i) { if (i && (s.par || s.alt)) rows[rows.length - 1].push(i); else rows.push([i]); });
+    return rows;
+  }
+  // макет процесса: этапы-рамки сверху вниз, в каждом — его группы; пустой этап схлопывается
+  function layout(items) {
+    var rows = rowsOf(items), y = 40, pos = [], groups = [];
+    C.stages.forEach(function (name, si) {
+      var g = { name: name, top: y, n: 0 };
+      rows.forEach(function (row, r) {
+        if (items[row[0]].stage !== si) return;
+        var multi = row.length > 1, near = multi || (r > 0 && rows[r - 1].length > 1), loop = items[row[0]].loop;
+        var hasAlt = multi && row.some(function (i) { return items[i].alt; });
+        var prevMulti = r > 0 && rows[r - 1].length > 1;   // слияние из группы выше: линия идёт над шагом, ниже подписи этапа
+        y += g.n ? (near ? FORK_GAP + (hasAlt ? 22 : 0) : loop ? LOOP_GAP : EDGE_GAP) : (multi ? (hasAlt ? 128 : 96) : prevMulti ? 96 : loop ? 84 : 58);
+        g.n++;
+        row.forEach(function (i, k) {
+          if (k) y += IN_GAP;
+          pos[i] = { x: NX, y: y, cy: y + NH / 2, row: r, lane: k, n: row.length };
+          y += NH;
+        });
+      });
+      if (!g.n) { g.h = 0; groups.push(g); return; }
+      y += 42; g.h = y - g.top; groups.push(g); y += 56;
+    });
+    return { pos: pos, groups: groups, h: y - 56 + 40, rows: rows };
+  }
+  var LA = layout(OPS), LB = layout(TB), WORLD_H = Math.max(LA.h, LB.h);
+  // рёбра между соседними группами — через точку в середине промежутка над группой: верхний шаг группы входит
+  // сверху, остальные — по правой линии (развилка); выходят: нижний шаг — вниз, остальные — по левой линии
+  // (слияние). Ветка-исключение (alt) дальше не идёт. Между шагами группы стрелок нет: плашка «одновременно»
+  // или подпись ветки; вопрос условия — на развилке. Цикл (loop) — дуга от шага вверх к шагу над ним.
+  function edgesOf(items, L) {
+    var E = [], forks = [], loops = [];
+    L.rows.forEach(function (row, r) {
+      var first = L.pos[row[0]], prev = r > 0 ? L.rows[r - 1] : null, last = prev ? prev[prev.length - 1] : -1;
+      // точка развилки/слияния: середина промежутка; если промежуток пересекает рамку этапа — внутри рамки, над шагом
+      var hasAlt = row.some(function (i) { return items[i].alt; });
+      var mid = prev && items[last].stage === items[row[0]].stage ? (L.pos[last].y + NH + first.y) / 2 : first.y - (hasAlt ? 63 : 40);
+      if (prev) prev.forEach(function (i) {
+        if (items[i].alt) return;
+        var ps = L.pos[i], up = i === last ? [[CX, ps.y + NH], [CX, mid]] : [[NX, ps.y + NH - 22], [RL, ps.y + NH - 22], [RL, mid], [CX, mid]];
+        row.forEach(function (j, k) {
+          var pt = L.pos[j], down = !k ? [[CX, pt.y - 14]] : [[RR, mid], [RR, pt.y + 24], [NX + NW + 14, pt.y + 24]];
+          E.push({ k: i, to: j, pts: up.concat(down) });
+        });
+      });
+      var alt = row.filter(function (i) { return items[i].alt; })[0];
+      if (alt != null) {
+        var pa = L.pos[alt], up2 = L.pos[row[row.indexOf(alt) - 1]];
+        forks.push({ j: row[0], alt: alt, x: CX, y: mid, q: items[alt].alt,
+                     yn: [{ x: CX - 52, y: first.y - 26, yes: false }, { x: RR, y: (up2.y + NH + pa.y) / 2, yes: true }] });
+      }
+      row.forEach(function (j, k) {
+        if (k && items[j].par) forks.push({ j: j, x: CX, y: (L.pos[row[k - 1]].y + NH + L.pos[j].y) / 2, q: null, yn: [] });
+        if (!items[j].loop || !j) return;
+        var a = L.pos[j], b = L.pos[j - 1];
+        loops.push({ j: j, k: j - 1, text: items[j].loop, x0: CX + 64, y0: a.y, x1: CX + 64, y1: b.y + NH });
+      });
+    });
+    return { E: E, forks: forks, loops: loops };
+  }
+  var GA_ = edgesOf(OPS, LA), GB_ = edgesOf(TB, LB), EA = GA_.E, EB = GB_.E;
+
+  // ───────────── иконки исполнителей ─────────────
+  var GEAR = (function () {
+    var n = 8, rO = 10.6, rI = 7.9, rH = 3.3, c = 12, d = "", step = 2 * Math.PI / n, tw = step * 0.2;
+    for (var i = 0; i < n; i++) {
+      var a = i * step - Math.PI / 2;
+      [[rI, a - tw * 1.45], [rO, a - tw], [rO, a + tw], [rI, a + tw * 1.45]].forEach(function (p, j) {
+        d += (i === 0 && j === 0 ? "M" : "L") + (c + p[0] * Math.cos(p[1])).toFixed(2) + " " + (c + p[0] * Math.sin(p[1])).toFixed(2);
+      });
+    }
+    return d + "Z M" + (c + rH) + " " + c + " A" + rH + " " + rH + " 0 1 0 " + (c - rH) + " " + c + " A" + rH + " " + rH + " 0 1 0 " + (c + rH) + " " + c + "Z";
+  })();
+  var SHAPE = {
+    human: '<circle cx="12" cy="7.2" r="4.4"/><path d="M3.6 21.4c0-4.9 3.8-8 8.4-8s8.4 3.1 8.4 8c0 .6-.4.9-.9.9H4.5c-.5 0-.9-.3-.9-.9z"/>',
+    ai: '<rect x="11" y="1.6" width="2" height="4" rx="1"/><circle cx="12" cy="2.4" r="1.6"/>' +
+        '<path fill-rule="evenodd" d="M6.6 6.4h10.8c1.9 0 3.4 1.5 3.4 3.4v7.6c0 1.9-1.5 3.4-3.4 3.4H6.6c-1.9 0-3.4-1.5-3.4-3.4V9.8c0-1.9 1.5-3.4 3.4-3.4zm2.6 5.1a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zm5.6 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM9 17.2h6v1.4H9z"/>' +
+        '<rect x="0.6" y="11" width="1.8" height="5" rx=".9"/><rect x="21.6" y="11" width="1.8" height="5" rx=".9"/>',
+    system: '<path fill-rule="evenodd" d="' + GEAR + '"/>'
+  };
+  function icon(kind, fill) { return '<svg viewBox="0 0 24 24"><g fill="' + fill + '">' + SHAPE[kind] + "</g></svg>"; }
+  var BOLT = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M13.4 2 4.6 13.3h6.2L9.9 22l9.5-12.4h-6.4z"/></svg>';
+  var EXEC = {
+    human: { fill: "#8854F3", tile: "rgba(136,84,243,.18)", tint: "rgba(136,84,243,.12)" },
+    system: { fill: "#F97316", tile: "rgba(249,115,22,.14)", tint: "rgba(249,115,22,.10)" },
+    ai: { fill: "url(#gAI)", tile: "linear-gradient(135deg, rgba(136,84,243,.26), rgba(249,115,22,.2))",
+          tint: "linear-gradient(90deg, rgba(136,84,243,.2), rgba(249,115,22,.14))" }
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var $ = function (id) { return document.getElementById(id); };
+  $("kicker").textContent = C.kicker; $("ptitle").textContent = C.title; $("segA").textContent = C.seg[0]; $("segB").textContent = C.seg[1];
+  $("outro1").textContent = C.outro1; $("outro2").textContent = C.outro2;
+  $("linkTxt").textContent = C.link; $("wordmark").textContent = C.brand; $("logo").alt = C.brand;
+  if (!HEAD) $("head").style.display = "none";
+  if (!SUBS) $("sub").style.display = "none";
+  $("vp").style.top = VP_TOP + "px"; $("vp").style.height = VP_H + "px";
+  $("world").style.height = WORLD_H + "px";
+  $("edges").setAttribute("viewBox", "0 0 1080 " + WORLD_H); $("edges").style.height = WORLD_H + "px";
+
+  // картинки: лого по ссылке → локальная копия → текстовый знак; портрет в кружке → силуэт
+  function loadImg(el, srcs, onFail) {
+    return new Promise(function (done) {
+      var k = 0;
+      function next() {
+        if (k >= srcs.length) { onFail(); done(false); return; }
+        el.src = srcs[k++];
+      }
+      el.onload = function () { done(true); };
+      el.onerror = next;
+      next();
+    });
+  }
+  var BRAND_OK = true;
+  var imgsReady = Promise.all([
+    loadImg($("logo"), [C.logo, "assets/logo.png"], function () { $("logo").style.display = "none"; $("wordmark").style.display = "block"; }),
+    loadImg($("brand"), [C.logo, "assets/logo.png"], function () { BRAND_OK = false; $("brand").style.display = "none"; }),
+    HEAD ? loadImg($("headImg"), ["data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"], function () { $("headImg").style.display = "none"; }) : Promise.resolve(true)
+  ]);
+
+  // ───────────── сборка мира ─────────────
+  var canvas = $("canvas");
+  var groups = LA.groups.map(function (g, si) {
+    var el = document.createElement("div");
+    el.className = "group";
+    el.style.left = GX + "px"; el.style.width = GW + "px";
+    el.innerHTML = '<div class="gfill"></div><div class="gtitle">' + esc(g.name) + "</div>";
+    canvas.appendChild(el);
+    var firstA = -1, firstB = -1;
+    OPS.forEach(function (o, i) { if (o.stage === si && firstA < 0) firstA = i; });
+    TB.forEach(function (s, j) { if (s.stage === si && firstB < 0) firstB = j; });
+    return { el: el, fill: el.querySelector(".gfill"), title: el.querySelector(".gtitle"), firstA: firstA, firstB: firstB };
+  });
+  var partLayer = document.createElement("div"), chipLayer = document.createElement("div");
+  canvas.appendChild(partLayer); canvas.appendChild(chipLayer);
+  // карточка: шаг «Было» i (или -1 у нового шага), шаг «Стало» j, который она несёт (или -1, если сливается/исчезает)
+  function mkNode(o) {
+    var ex = EXEC[o.xB];
+    var el = document.createElement("div");
+    el.className = "node";
+    el.style.left = o.pos.x + "px"; el.style.top = o.pos.y + "px";
+    el.innerHTML =
+      '<div class="body"><div class="tint"></div><div class="scan"></div>' +
+        '<div class="ico"><i class="i-h">' + icon("human", EXEC.human.fill) + '</i><i class="i-g">' + icon(o.xB, "#5d5c69") +
+          '</i><i class="i-c">' + icon(o.xB, ex.fill) + "</i></div>" +
+        '<div class="txt"><div class="nm"><span class="na">' + esc(o.na) + '</span><span class="nb">' + esc(o.nb) + "</span></div>" +
+          '<div class="who"><span class="wa">' + esc(o.wa) + '</span><span class="wb ' + o.xB + '">' + esc(o.wb) + "</span></div></div></div>" +
+      '<div class="ring r-asis"></div><div class="ring r-flash"></div><div class="ring r-grey"></div>' +
+      '<div class="ring r-c r-' + o.xB + '"></div>' +
+      (o.mark ? '<div class="mark">' + BOLT + "</div>" : "") +
+      (o.tag ? '<div class="tag">' + esc(o.tag) + "</div>" : "");
+    canvas.appendChild(el);
+    var q = function (s) { return el.querySelector(s); };
+    q(".i-h").style.background = EXEC.human.tile;
+    q(".i-g").style.background = "rgba(255,255,255,.05)";
+    q(".i-c").style.background = ex.tile;
+    q(".tint").style.background = ex.tint;
+    o.el = el; o.tint = q(".tint"); o.scan = q(".scan"); o.iH = q(".i-h"); o.iG = q(".i-g"); o.iC = q(".i-c");
+    o.nA = q(".na"); o.nB = q(".nb"); o.wA = q(".wa"); o.wB = q(".wb");
+    o.rA = q(".r-asis"); o.rF = q(".r-flash"); o.rG = q(".r-grey"); o.rC = q(".r-c"); o.mk = q(".mark"); o.tg = q(".tag");
+    return o;
+  }
+  var nodes = [], nodeB = [];
+  OPS.forEach(function (op, i) {
+    var j = CARRY[i] != null ? CARRY[i] : -1, s = j >= 0 ? TB[j] : null;
+    var n = mkNode({ i: i, j: j, fuse: FUSE[i] != null ? FUSE[i] : -1, gone: GONE[i], pos: LA.pos[i], xB: s ? s.x : op.x,
+                     na: op[LANG], nb: s && s[LANG] !== op[LANG] ? s[LANG] : "", wa: op.w[LANG][0], wb: s ? s.w : "",
+                     mark: op.x !== "human" && !op.ns, tag: s && s.merged ? s.from.length + " " + C.merged : "" });
+    nodes.push(n);
+    if (j >= 0) nodeB[j] = n;
+  });
+  TB.forEach(function (s, j) {
+    if (!s.isNew) return;
+    var n = mkNode({ i: -1, j: j, fuse: -1, gone: false, isNew: true, pos: LB.pos[j], xB: s.x, na: s[LANG], nb: "", wa: "", wb: s.w,
+                     mark: false, tag: s.alt ? "" : C.added });   // ветка условия — без метки «новый шаг»
+    nodes.push(n); nodeB[j] = n;
+  });
+
+  // эмодзи-частицы — под плашками: вылетают из-за них; плашки — под операциями: выезжают из-за них
+  function rng(seed) { return function () { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  var rnd = rng(20261001), PN = 5, PD = 1.35, parts = [];
+  function mkChip(side, pos, em, txt, cls) {
+    var el = document.createElement("div");
+    el.className = "chip " + (side === "l" ? "l" : "r");
+    el.style.left = (side === "l" ? NX - CHIP_GAP : NX + NW + CHIP_GAP) + "px";
+    var ax = side === "l" ? NX - CHIP_GAP : NX + NW + CHIP_GAP, ay = side === "l" ? pos.cy : side === "r" ? pos.cy - 27 : pos.cy + 27;
+    el.style.top = (side === "l" ? pos.cy - CH / 2 : side === "r" ? pos.cy - 51 : pos.cy + 3) + "px";   // справа стопкой: часы, под ними деньги
+    el.innerHTML = '<div class="cl ' + cls + '"><span class="em">' + em + "</span><b>" + esc(txt) + "</b></div>";
+    chipLayer.appendChild(el);
+    return { el: el, side: side, L: el.querySelector(".cl"), em: el.querySelector(".em"), w: 200, x0: ax, ay: ay };
+  }
+  // плашки «Было» — у шагов «Было», плашки «Стало» — у шагов «Стало» (в 1:1 стоят на тех же местах)
+  var chipsA = OPS.map(function (op, i) {
+    if (op.ns) return null;
+    return { t: mkChip("l", LA.pos[i], EM.time[0], op.at[LI], "cA"), m: mkChip("r", LA.pos[i], EM.hour[0], C.hours(op.a.h), "cA"),
+             c: mkChip("r2", LA.pos[i], EM.cash[0], C.money(op.a.h * HRS * op.r), "cA") };
+  });
+  var chipsB = TB.map(function (s, j) {
+    if (s.ns) return null;
+    return { t: mkChip("l", LB.pos[j], EM.time[1], s.bt[LI], "cB"), m: mkChip("r", LB.pos[j], EM.hour[s.x === "human" ? 2 : 1], C.hours(s.b.h), "cB"),
+             c: mkChip("r2", LB.pos[j], EM.cash[1], C.money(s.b.h * HRS * s.r), "cB") };
+  });
+  [[chipsA, LA, 0], [chipsB, LB, 1]].forEach(function (set) {
+    set[0].forEach(function (c, k) {
+      if (!c) return;
+      ["t", "c"].forEach(function (key) {   // эмодзи выпрыгивают из плашек времени (слева) и денег (справа)
+        for (var q = 0; q < PN; q++) {
+          var e = document.createElement("span");
+          e.className = "pt em";
+          e.textContent = key === "t" ? EM.time[set[2]] : EM.cash[set[2]];
+          partLayer.appendChild(e);
+          parts.push({ el: e, k: k, ph: set[2], key: key, q: q, chip: c[key], pos: set[1].pos[k], r: [rnd(), rnd(), rnd(), rnd()], vis: false });
+        }
+      });
+    });
+  });
+  function measure() {
+    [chipsA, chipsB].forEach(function (arr) { arr.forEach(function (c) { if (c) [c.t, c.m, c.c].forEach(function (x) { x.w = x.L.offsetWidth; }); }); });
+  }
+  // длинное название или подпись сжимаются шрифтом, а не многоточием (до 20 и 16 px)
+  function fitKpi() {
+    var fit = function (e) {
+      e.style.removeProperty("font-size");
+      var f = parseFloat(getComputedStyle(e).fontSize), lo = f / 2;
+      while (f > lo && e.scrollWidth > e.clientWidth + 1) { f -= 1; e.style.setProperty("font-size", f + "px", "important"); }
+      return f;
+    };
+    mets.slice(0, 3).forEach(function (m) {
+      var keep = m.now.textContent, a = m.oldV.textContent, b = m.to.textContent;
+      m.now.textContent = a.length > b.length ? a : b;
+      var f = Math.min(fit(m.now), fit(m.to));
+      m.now.textContent = keep;
+      [m.now, m.to].forEach(function (e) { e.style.setProperty("font-size", f + "px", "important"); });
+      fit(m.old);
+    });
+  }
+  function fitText() {
+    fitKpi();
+    // строка с бизнесом: сначала плотнее буквы, потом мельче шрифт
+    var k = $("kicker");
+    k.style.letterSpacing = ""; k.style.fontSize = "";
+    for (var ls = 20; ls > 6 && k.scrollWidth > k.clientWidth; ls -= 2) k.style.letterSpacing = (ls - 2) / 100 + "em";
+    for (var kf = 24; kf > 17 && k.scrollWidth > k.clientWidth; kf--) k.style.fontSize = (kf - 1) + "px";
+    nodes.forEach(function (n) {
+      [n.nA, n.nB].forEach(function (e) {
+        e.style.fontSize = "";
+        for (var fs = 26; fs > 20 && e.scrollWidth > e.clientWidth; fs--) e.style.fontSize = (fs - 1) + "px";
+      });
+      [n.wA, n.wB].forEach(function (e) {
+        e.style.fontSize = "";
+        for (var fs = 20; fs > 16 && e.offsetWidth > e.parentNode.clientWidth; fs--) e.style.fontSize = (fs - 1) + "px";
+      });
+    });
+  }
+
+  // «одновременно» между шагами группы; у условия — вопрос на развилке и «да» / «нет» на ветках
+  var pars = [];
+  [[GA_.forks, 0], [GB_.forks, 1]].forEach(function (set) {
+    set[0].forEach(function (f) {
+      var el = document.createElement("div");
+      el.className = "par" + (f.q ? " q" : "");
+      el.style.left = f.x + "px"; el.style.top = f.y + "px";
+      el.innerHTML = '<div class="pp">' + (f.q ? "<em>?</em>" + esc(f.q) : "<i></i>" + esc(C.par)) + "</div>";
+      canvas.appendChild(el);
+      var yn = f.yn.map(function (z) {
+        var e = document.createElement("div");
+        e.className = "yn"; e.style.left = z.x + "px"; e.style.top = z.y + "px";
+        e.innerHTML = "<b>" + esc(z.yes ? C.yes : C.no) + "</b>";
+        canvas.appendChild(e);
+        return { el: e, b: e.querySelector("b"), yes: z.yes };
+      });
+      pars.push({ el: el, pp: el.querySelector(".pp"), j: f.alt != null ? f.alt : f.j, ph: set[1], yn: yn });   // вопрос условия — вместе с веткой
+    });
+  });
+
+  var NS = "http://www.w3.org/2000/svg", eg = $("eg");
+  function svg(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || eg).appendChild(e); return e; }
+  var GG = svg("g", {}), GA = svg("g", {}), GB = svg("g", {});   // «призраки» рёбер «Было», рёбра «Было», рёбра «Стало»
+  function mkEdges(list, parent, ghost) {
+    return list.map(function (E) {
+      var dd = "M" + E.pts.map(function (p) { return p.join(" "); }).join(" L"), o = { k: E.k };
+      if (ghost) svg("path", { d: dd, fill: "none", "stroke-width": 2.6, stroke: "#45454f", "stroke-dasharray": "3 10", "stroke-linecap": "round" }, GG);
+      o.base = svg("path", { d: dd, fill: "none", "stroke-width": 3.4, "stroke-linecap": "round" }, parent);
+      o.col = svg("path", { d: dd, fill: "none", "stroke-width": 3.4, "stroke-linecap": "round", stroke: "#dcdbe6" }, parent);
+      // стрелка — по направлению последнего отрезка (вниз в шаг или влево в карточку с правой линии)
+      var tip = E.pts[E.pts.length - 1], pr = E.pts[E.pts.length - 2], s = 14, dl = Math.hypot(tip[0] - pr[0], tip[1] - pr[1]) || 1;
+      var dx = (tip[0] - pr[0]) / dl, dy = (tip[1] - pr[1]) / dl;
+      o.arrow = svg("polygon", { points: [[tip[0] + dx * s, tip[1] + dy * s], [tip[0] - dx * 3 + dy * s * 0.62, tip[1] - dy * 3 - dx * s * 0.62],
+                                          [tip[0] - dx * 3 - dy * s * 0.62, tip[1] - dy * 3 + dx * s * 0.62]].map(function (p) { return p.join(","); }).join(" ") }, parent);
+      o.port = svg("circle", { cx: E.pts[0][0], cy: E.pts[0][1], r: 7, "stroke-width": 3, fill: "#15151b" }, parent);
+      o.glow = svg("circle", { r: 10, fill: "#fff", opacity: 0 }, parent);
+      o.len = o.base.getTotalLength();
+      o.base.setAttribute("stroke-dasharray", o.len); o.col.setAttribute("stroke-dasharray", o.len);
+      return o;
+    });
+  }
+  var edgesA = mkEdges(EA, GA, true), edgesB = mkEdges(EB, GB, false);
+  // циклы: дуга от верха шага вверх к низу шага над ним, стрелка вверх; подпись справа
+  function mkLoops(list, parent) {
+    return list.map(function (Lp) {
+      var g = Lp.y0 - Lp.y1, d = "M" + Lp.x0 + " " + Lp.y0 + " C" + (Lp.x0 + 50) + " " + (Lp.y0 - g * 0.2) + " " + Lp.x1 + " " + (Lp.y1 + g * 0.6) +
+          " " + Lp.x1 + " " + (Lp.y1 + 15);
+      var o = { j: Lp.j };
+      o.base = svg("path", { d: d, fill: "none", "stroke-width": 3.4, "stroke-linecap": "round" }, parent);
+      o.arrow = svg("polygon", { points: [[Lp.x1, Lp.y1 + 1], [Lp.x1 - 8.7, Lp.y1 + 17], [Lp.x1 + 8.7, Lp.y1 + 17]].map(function (p) { return p.join(","); }).join(" ") }, parent);
+      o.len = o.base.getTotalLength();
+      o.base.setAttribute("stroke-dasharray", o.len);
+      o.glow = svg("circle", { r: 9, fill: "#fff", opacity: 0 }, parent);
+      var e = document.createElement("div");
+      e.className = "lpl"; e.style.left = (Lp.x0 + 56) + "px"; e.style.top = ((Lp.y0 + Lp.y1) / 2) + "px";
+      e.innerHTML = "<b><i>↻</i>" + esc(Lp.text) + "</b>";
+      canvas.appendChild(e);
+      o.lab = e; o.labB = e.querySelector("b");
+      return o;
+    });
+  }
+  var loopsA = mkLoops(GA_.loops, GA), loopsB = mkLoops(GB_.loops, GB);
+
+  // итоги: срок, часы людей, стоимость труда (часы × ставка шага), автоматизация
+  var totals = $("totals");
+  var mets = C.caps.map(function (cp) {
+    var el = document.createElement("div");
+    el.className = "metric";
+    el.innerHTML = '<div class="m-box"><div class="m-old"><span class="v"></span><i class="strike"></i></div><div class="m-now"></div><div class="m-to"></div></div>' +
+      '<div class="m-cap"><span>' + esc(cp[0]) + "</span><span>" + esc(cp[1]) + "</span></div>";
+    totals.appendChild(el);
+    var q = function (s) { return el.querySelector(s); };
+    return { el: el, old: q(".m-old"), oldV: q(".m-old .v"), strike: q(".m-old .strike"), now: q(".m-now"), to: q(".m-to"),
+             capA: el.querySelectorAll(".m-cap span")[0], capB: el.querySelectorAll(".m-cap span")[1] };
+  });
+  // «Было» — сумма шагов; «Стало» — одновременные шаги дают один блок, его срок — самый долгий шаг блока
+  var SA = { days: 0, h: 0, usd: 0, auto: 0, n: 0 }, SBt = { days: 0, h: 0, usd: 0, auto: 0, n: 0 }, BLOCK = [], DAYS_A = [];
+  OPS.forEach(function (o, i) { DAYS_A[i] = 0; if (o.ns) return; SA.h += o.a.h; SA.usd += o.a.h * HRS * o.r; SA.n++; if (o.x !== "human") SA.auto++; });
+  TB.forEach(function (s, j) { BLOCK[j] = 0; if (s.ns) return; SBt.h += s.b.h; SBt.usd += s.b.h * HRS * s.r; SBt.n++; if (s.x !== "human") SBt.auto++; });
+  // срок группы — самый долгий её шаг (ветка-исключение не считается); в счётчик идёт через первый шаг группы
+  LA.rows.forEach(function (row) { var mx = 0; row.forEach(function (i) { if (!OPS[i].ns) mx = Math.max(mx, OPS[i].a.days); }); DAYS_A[row[0]] = mx; SA.days += mx; });
+  LB.rows.forEach(function (row) { var mx = 0; row.forEach(function (j) { if (!TB[j].ns) mx = Math.max(mx, TB[j].b.days); }); BLOCK[row[0]] = mx; SBt.days += mx; });
+  // счётчики «Стало» идут шаг за шагом: шаг j забирает из «Было» свои from и добавляет своё; исчезнувшие шаги — на перестройке
+  var DLT = TB.map(function (s, j) {
+    var d = { days: -BLOCK[j], h: s.ns ? 0 : -s.b.h, usd: s.ns ? 0 : -s.b.h * HRS * s.r };
+    s.from.forEach(function (i) { d.days += DAYS_A[i]; if (!OPS[i].ns) { d.h += OPS[i].a.h; d.usd += OPS[i].a.h * HRS * OPS[i].r; } });
+    return d;
+  });
+  var GONE_D = { days: 0, h: 0, usd: 0 };
+  OPS.forEach(function (o, i) { if (GONE[i] && !o.ns) { GONE_D.days += DAYS_A[i]; GONE_D.h += o.a.h; GONE_D.usd += o.a.h * HRS * o.r; } });
+  mets[0].oldV.textContent = C.dur(SA.days); mets[0].to.textContent = C.dur(SBt.days);
+  if (typeof KPI !== "undefined") { mets[0].oldV.textContent = KPI[0]; mets[0].to.textContent = KPI[1]; }   // FR-SITE288: метрика кейса
+  mets[1].oldV.textContent = C.hours(SA.h); mets[1].to.textContent = C.hours(SBt.h);
+  mets[2].oldV.textContent = C.money(SA.usd); mets[2].to.textContent = C.money(SBt.usd);
+  mets[3].oldV.textContent = ""; mets[3].to.textContent = "";
+  function placeStrikes() {
+    mets.forEach(function (m) { var w = m.oldV.offsetWidth, box = m.old.offsetWidth; m.strike.style.left = ((box - w) / 2 - 5) + "px"; m.strike.style.width = (w + 10) + "px"; });
+  }
+  // финальная карточка: куда прилетает ссылка и где большое лого (в координатах кадра)
+  var LINK_TO = 1218, BIG = { x: 280, y: 510, h: 266 }, SMALL = { x: 65, y: 78, h: 37 };
+  function placeSlot() {
+    var s = $("slot"), o = $("outro"), l = $("logo");
+    LINK_TO = o.offsetTop + s.offsetTop + s.offsetHeight / 2;
+    if (l.offsetHeight) BIG = { x: o.offsetLeft + l.offsetLeft, y: o.offsetTop + l.offsetTop, h: l.offsetHeight };
+  }
+  placeStrikes(); measure(); placeSlot();
+
+  if (qs.get("safe") === "1") {
+    [[0, 0, 1080, 150, C.safe[0]], [948, 1060, 132, 640, C.safe[1]], [0, 1680, 1080, 240, C.safe[2]]].forEach(function (z) {
+      var e = document.createElement("div"); e.className = "safe";
+      e.style.left = z[0] + "px"; e.style.top = z[1] + "px"; e.style.width = z[2] + "px"; e.style.height = z[3] + "px"; e.textContent = z[4];
+      $("stage").appendChild(e);
+    });
+  }
+
+  // ───────────── озвучка по словам ─────────────
+  // Слова сценария — VOICE по сценам; одиночное «—» липнет к слову слева (так же режет reel_render.py align).
+  // WORDS (из транскрибации) — время начала каждого слова; без него — оценка по тексту.
+  var SCENES = ["intro", "asis", "tobe", "human", "totals", "outro"];
+  var LETTER = /[0-9A-Za-zА-Яа-яЁё]/;
+  function words(text, si, into) {
+    String(text || "").split(/\s+/).filter(Boolean).forEach(function (tok) {
+      if (!LETTER.test(tok) && into.length && into[into.length - 1].sc === si) { into[into.length - 1].w += " " + tok; return; }
+      into.push({ w: tok, sc: si });
+    });
+    return into;
+  }
+  var SW = [];
+  SCENES.forEach(function (k, si) { words(VOICE[k], si, SW); });
+  var NMAIN = SW.length;   // слова основной озвучки; дальше — слова финального кружка (сцена 6)
+  var WPS = 2.15, PAUSE = 0.4, COMMA = 0.12;   // темп речи: слов в секунду; паузы после предложения и запятой
+  function sentEnd(w) { return /[.!?…]["»)]*$/.test(w); }
+  function softEnd(w) { return /[,:;—–]$/.test(w); }
+  function letters(w) { return w.replace(/[^0-9A-Za-zА-Яа-яЁё]/g, "").length; }
+  // оценка: сцена = слова / WPS + паузы; внутри сцены слова делят время по длине
+  function estimate() {
+    var t = 0, at = {}, st = [];
+    SCENES.forEach(function (k, si) {
+      at[k] = t;
+      var ws = SW.filter(function (x) { return x.sc === si; });
+      if (!ws.length) return;
+      var speak = ws.length / WPS, wt = ws.map(function (x) { return letters(x.w) + 2.5; }),
+          tot = wt.reduce(function (a, b) { return a + b; }, 0);
+      ws.forEach(function (x, i) {
+        st.push(t);
+        t += speak * wt[i] / tot + (sentEnd(x.w) ? PAUSE : softEnd(x.w) ? COMMA : 0);
+      });
+      if (!sentEnd(ws[ws.length - 1].w)) t += PAUSE;
+    });
+    return { at: at, st: st, end: t };
+  }
+  var EST = estimate(), WT = EST.st;
+  // голос никогда не ускоряется (владелец, 2026-10-06): запись идёт в своём темпе; длинный ролик — сокращать текст
+  var TEMPO_V = 1, CUES_S = typeof CUES !== "undefined" && CUES ? CUES : null;
+  if (D_WORDS && D_WORDS.length === NMAIN) WT = D_WORDS.slice();
+  else if (D_WORDS) warn0.push("WORDS: " + D_WORDS.length + " слов, а в VOICE " + NMAIN + " — тайминг по оценке");
+  // примерный конец каждого слова: до следующего, но не дольше длины слова при 15 знаках/с
+  var WE = WT.map(function (t0, i) {
+    var own = Math.max(0.25, letters(SW[i].w) / 15 + 0.12), nx = i + 1 < WT.length ? WT[i + 1] : Infinity;
+    return Math.min(nx, t0 + own);
+  });
+  var SPEECH_END = WE.length ? WE[WE.length - 1] : 0;
+  var CU0 = CUES_S;   // конец речи по транскрибации (align пишет speechEnd)
+  // по записи конец речи — как услышал Whisper (оценка по длине слова дала бы лишние 0,3 с паузы перед кружком)
+  if (CU0 && CU0.speechEnd && D_WORDS && D_WORDS.length === NMAIN) SPEECH_END = Math.max(CU0.speechEnd, WT[NMAIN - 1] + 0.2);
+  else if (CU0 && CU0.speechEnd) SPEECH_END = Math.max(SPEECH_END, CU0.speechEnd);
+  // финальный кружок: после основной речи пауза CTA_GAP (0,4 с — как между фразами; было 0,6 + оценка —
+  // владелец: «очень долгая пауза») — слова CTA по его транскрибации или по оценке
+  var CTA_GAP = 0.4, CTAT = null;
+  if (D_CTA) {
+    var cw = words(D_CTA.text, 6, []), c0 = SPEECH_END + CTA_GAP, rel;
+    if (D_CTA.words && D_CTA.words.length === cw.length) rel = D_CTA.words.slice();
+    else {
+      var ct = 0; rel = [];
+      cw.forEach(function (x) { rel.push(ct); ct += (letters(x.w) + 2.5) / 15 * 1.1 + (sentEnd(x.w) ? PAUSE : softEnd(x.w) ? COMMA : 0); });
+      if (D_CTA.words) warn0.push("CTA.words: " + D_CTA.words.length + " слов, а в тексте " + cw.length + " — по оценке");
+    }
+    cw.forEach(function (x, k) {
+      SW.push(x); WT.push(c0 + rel[k]);
+      WE.push(c0 + rel[k] + Math.max(0.25, letters(x.w) / 15 + 0.12));
+    });
+    for (var we = WE.length - cw.length; we < WE.length - 1; we++) WE[we] = Math.min(WE[we], WT[we + 1]);
+    CTAT = { start: c0, end: Math.max(WE[WE.length - 1] + 0.3, c0 + (D_CTA.duration || 0)), duration: (D_CTA.duration || 0) };   // не раньше конца клипа
+  }
+  function sceneStart(k) { for (var i = 0; i < SW.length; i++) if (SW[i].sc === SCENES.indexOf(k)) return WT[i]; return null; }
+  // слово-якорь в сцене: первое слово после from, начинающееся с якоря
+  function anchor(k, word, from) {
+    var si = SCENES.indexOf(k), w = String(word).toLowerCase();
+    for (var i = 0; i < SW.length; i++)
+      if (SW[i].sc === si && WT[i] >= (from || 0) && SW[i].w.toLowerCase().replace(/^[«"(]+/, "").indexOf(w) === 0) return WT[i];
+    return null;
+  }
+  // слово-якорь ряда шагов: SYNC.ops / SYNC.tobe — { индекс шага: "слово" }; у ряда — якорь первого его шага, у которого он есть
+  function rowAnchor(row, sy) { for (var q = 0; q < row.length; q++) if (sy[row[q]] != null) return sy[row[q]]; return null; }
+  // ряды шагов по времени: равномерно — шаг ряда (unit + 0,3 на каждый лишний шаг группы) × k, от t0; ряд с
+  // якорем встаёт на своё слово (слова ищутся по сценам keys по порядку), ряды между якорями делят промежуток
+  // пропорционально, конец последнего ряда не двигается. Якорь, который не влезает (ближе 0,5 с на ряд), — в warn
+  // tEnd — до какого времени ряды могут тянуться за словами (у «Было» — общий план перед переключателем,
+  // у «Стало» — общий план перед фразой про человека); равномерный план с ограниченным темпом может
+  // кончиться раньше — тогда поздние слова всё равно получают свои шаги
+  // free(i) — шаг не требует места в этом плане (шаг людей «Стало», который загорается на своём слове во фразе
+  // про человека): хвост из таких рядов не отнимает время у последних слов
+  // tAnc — до какого времени ещё принимается слово-якорь (позже tEnd: последний шаг на позднем слове сжимает
+  // паузу перед общим планом и сам общий план, темп рядов без слов не меняется)
+  function rowPlan(L, k, t0, unit, sy, keys, nm, tEnd, free, tAnc) {
+    var R = L.rows.length, base = [t0], Rf = R;
+    while (free && Rf > 1 && L.rows[Rf - 1].every(free)) Rf--;
+    L.rows.forEach(function (row, r) { base.push(base[r] + (unit + 0.3 * (row.length - 1)) * k); });
+    var lim = Math.max(base[R], tEnd || 0), limA = Math.max(lim, tAnc || 0), fx = [[0, t0]], from = 0;
+    if (sy) L.rows.forEach(function (row, r) {
+      var w = rowAnchor(row, sy);
+      if (w == null) return;
+      var at = anchorAny(keys, w, from), last = fx[fx.length - 1];
+      if (at == null) { T.warn.push("SYNC " + nm + ": нет слова «" + w + "» (шаг " + row[0] + ")"); return; }
+      from = at + 0.05;
+      if (!r) { fx[0][1] = Math.max(t0, at); return; }   // первый ряд не раньше, чем успевает (перестройка, наезд)
+      if (at < last[1] + 0.5 * unit * (r - last[0]) || at > limA - 0.5 * unit * (Rf - r)) {
+        T.warn.push("SYNC " + nm + ": слово «" + w + "» (" + at.toFixed(1) + " с) не влезает — шаг " + row[0] + " по расписанию"); return;
+      }
+      fx.push([r, at]);
+    });
+    // после последнего слова оставшиеся ряды идут в обычном темпе, но не дольше lim
+    var lf = fx[fx.length - 1];
+    fx.push([R, Math.max(base[R], lf[1] + 0.6 * unit * (R - lf[0]), Math.min(lim, lf[1] + base[R] - base[lf[0]]))]);
+    var st = [];
+    for (var f = 1; f < fx.length; f++)
+      for (var r = fx[f - 1][0]; r <= fx[f][0]; r++)
+        st[r] = fx[f - 1][1] + (fx[f][1] - fx[f - 1][1]) * (base[r] - base[fx[f - 1][0]]) / ((base[fx[f][0]] - base[fx[f - 1][0]]) || 1);
+    // длинный промежуток до якоря: шаг строится в обычном темпе (не медленнее 2,4) и ждёт следующего
+    var kk = L.rows.map(function (row, r) { return Math.min(2.4, k * (st[r + 1] - st[r]) / ((base[r + 1] - base[r]) || 1)); });
+    if (Rf < R) kk[Rf - 1] = Math.min(2.4, k * (st[R] - st[Rf - 1]) / ((base[Rf] - base[Rf - 1]) || 1));   // хвост из free — не в счёт
+    if (sy) kk.forEach(function (x, r) {
+      if (r < Rf && unit * x < 0.45) T.warn.push("шаг " + nm + " " + L.rows[r][0] + " — " + (unit * x).toFixed(2) + " с, слишком быстро");
+    });
+    // шаг группы (одновременно, ветка-условие) со своим якорем встаёт на своё слово — после начала ряда и
+    // до следующего ряда; без якоря — через 0,3 шага после предыдущего шага группы
+    var mem = {};
+    if (sy) L.rows.forEach(function (row, r) {
+      var prev = st[r];
+      row.forEach(function (i, q) {
+        if (!q) return;
+        var at = sy[i] != null ? anchorAny(keys, sy[i], prev + 0.05) : null;
+        if (at != null && at < st[r + 1] - 0.3) { mem[i] = at; prev = at; }
+        else { if (sy[i] != null) T.warn.push("SYNC " + nm + ": слово «" + sy[i] + "» (шаг " + i + ") не влезает в группу"); prev += 0.3 * kk[r]; }
+      });
+    });
+    return { st: st, k: kk, end: Rf < R ? Math.min(st[R], st[Rf] + 0.5 * unit) : st[R], mem: mem };
+  }
+  function anchorAny(keys, w, from) {
+    var at = null;
+    keys.forEach(function (key) { var a = anchor(key, w, from); if (a != null && (at == null || a < at)) at = a; });
+    return at;
+  }
+
+  // ───────────── расписание: фазы привязаны к озвучке ─────────────
+  // CUES (секунды от начала речи): asis — старт первого шага; tobe — начало фразы про агентов
+  // (переключатель → «Стало», перестройка процесса); human — начало фразы про человека; totals — итоги;
+  // outro — финальная фраза (карточка с лого); end — конец ролика. humanAt / totalsAt — точнее.
+  // Без CUES — начала сцен по словам (WORDS или оценка). Адресом: ?cues=tobe,human,totals,outro,end
+  var CU = CUES_S;
+  if (!CU) CU = { asis: 0.9, tobe: sceneStart("tobe"), human: sceneStart("human"), totals: sceneStart("totals"),
+                  outro: sceneStart("outro"), end: SPEECH_END + 1.5, estimated: !D_WORDS };
+  if (CTAT) CU.end = Math.max(CU.end, CTAT.end + 1.2);   // карточка держится, пока голова говорит финальную фразу
+  var cq = (qs.get("cues") || "").split(",").map(parseFloat);
+  if (cq.length === 5 && cq.every(function (x) { return !isNaN(x); }))
+    CU = { asis: CU.asis, tobe: cq[0], human: cq[1], totals: cq[2], outro: cq[3], end: cq[4] };
+  if (CU.asis == null) CU.asis = 0.9;
+  var T = { header: 0.3, cues: CU, warn: warn0, struct: STRUCT, tempo: TEMPO_V };
+  // переключатель → процесс сереет → (перестройка на общем плане) → камера наезжает → шаги «Стало» по очереди
+  T.grey = CU.tobe - 0.2; T.greyDur = 1.0;
+  // шаги «Было» тянутся от asis до общего плана перед переключателем; шаги «Стало» — до фразы про человека
+  var slotsA = LA.rows.length + 0.3 * (OPS.length - LA.rows.length), slotsB = LB.rows.length + 0.3 * (TB.length - LB.rows.length);
+  // перестройка и наезд камеры (штатно 3,75 с от переключателя до первого шага «Стало»); если на шаги
+  // «Стало» остаётся меньше 0,49 с — сжимаются, но не короче 65 % (быстрая речь, много шагов)
+  var OVH = (STRUCT ? 0.6 + 1.8 + 0.15 : 0.9) + 1.1 + 0.1,
+      fz = Math.min(1, Math.max(0.65, (CU.human - 1.5 - T.grey - slotsB * 0.82 * 0.6) / OVH));
+  // первый шаг «Стало» с якорем («Один …») — перестройка и наезд сжимаются (не короче 65 %), чтобы шаг успел к слову
+  var SY_A = D_SYNC.ops || null, SY_B = D_SYNC.tobe || null;
+  var B0 = SY_B ? rowAnchor(LB.rows[0], SY_B) : null, B0t = B0 != null ? anchor("tobe", B0, 0) : null;
+  if (B0t != null) fz = Math.min(fz, Math.max(0.65, (B0t - T.grey) / OVH));
+  T.rs0 = T.grey + (STRUCT ? 0.6 : 0.9) * fz; T.rsDur = STRUCT ? 1.8 * fz : 0.01;
+  T.zoomIn = T.rs0 + T.rsDur + (STRUCT ? 0.15 * fz : 0); T.zoomDur = 1.1 * fz; T.color = T.zoomIn + 1.2 * fz;
+  var kA = (T.grey - 2.6 - CU.asis) / (slotsA * 1.07),
+      kB = (CU.human - 1.5 - T.color) / (slotsB * 0.82);
+  if (!SY_A && (kA < 0.6 || kA > 2.4)) T.warn.push("шаг «Было» " + (1.07 * kA).toFixed(2) + " с — проверьте asis/tobe");
+  if (!SY_B && (kB < 0.5 || kB > 2.4)) T.warn.push("шаг «Стало» " + (0.82 * kB).toFixed(2) + " с — проверьте tobe/human");
+  kA = Math.min(2.4, Math.max(0.6, kA)); kB = Math.min(2.4, Math.max(0.5, kB));
+  // «Было»: операция → время вылетает слева → часы и деньги справа → сканирование → ⚡ точка автоматизации → стрелка
+  var SB = { op: [] }, PA = rowPlan(LA, kA, CU.asis, 1.07, SY_A, ["intro", "asis"], "«Было»", T.grey - 2.0, null, T.grey - 1.45), tt = PA.end;
+  LA.rows.forEach(function (row, r) {
+    var t0 = PA.st[r], k = PA.k[r], a = t0;
+    row.forEach(function (i, q) {
+      a = PA.mem[i] != null ? PA.mem[i] : q ? a + 0.3 * k : t0;
+      var s = { n: a, tl: a + 0.16 * k, mr: a + 0.3 * k, s: a + 0.48 * k, b: a + 0.76 * k, e: a + 0.92 * k };
+      // шаг вне цикла (ns, ветка), который голос не называет, в «Было» не строится — остаётся контуром
+      if (SY_A && SY_A[i] == null && OPS[i].ns) s = { n: Infinity, tl: Infinity, mr: Infinity, s: Infinity, b: Infinity, e: Infinity };
+      if (i === 0 || OPS[i - 1].stage !== OPS[i].stage) SB["g" + OPS[i].stage] = s.n - 0.1;
+      SB.op[i] = s;
+    });
+  });
+  // общий план «Было» (1,2 с) кончается до перестройки; поздний последний шаг («…и обсуждал итоги. Итого две
+  // недели.») — пауза перед ним короче, сам он не короче 0,8 с
+  T.buildEnd = tt + 0.2; T.ov1Dur = Math.max(0.8, Math.min(1.2, T.rs0 - T.buildEnd));
+  T.ov1 = Math.max(T.buildEnd, Math.min(T.buildEnd + 0.3, T.rs0 - T.ov1Dur)); T.ovDur = 1.4;
+  // «Стало»: цвет исполнителя → новые плашки вылетают → стрелка
+  // «Стало» тянется за словами до общего плана: общий план (0,6 + 1,4 с) должен успеть к первому шагу людей —
+  // к началу фразы про человека или к первому слову SYNC.human, если оно позже
+  var H0 = D_SYNC.human && D_SYNC.human[0] ? anchor("human", D_SYNC.human[0], 0) : null;
+  var tEndB = Math.max(CU.human - 1.5, H0 != null ? H0 - 2.1 : -Infinity),
+      tAncB = Math.max(CU.human - 1.1, H0 != null ? H0 - 1.5 : -Infinity);
+  var SC = { op: [] }, PB = rowPlan(LB, kB, T.color, 0.82, SY_B, ["tobe"], "«Стало»", tEndB,
+                                      SY_B ? function (j) { return SY_B[j] == null && HUMI[j] != null; } : null, tAncB);
+  tt = PB.end;
+  LB.rows.forEach(function (row, r) {
+    var t0 = PB.st[r], k = PB.k[r], a = t0;
+    row.forEach(function (j, q) {
+      a = PB.mem[j] != null ? PB.mem[j] : q ? a + 0.3 * k : t0;
+      SC.op[j] = { n: a, p: a + 0.16 * k, e: a + 0.48 * k };
+    });
+  });
+  T.colorEnd = tt + 0.4;
+  T.stepsA = SB.op.map(function (s) { return isFinite(s.n) ? s.n : null; }); T.stepsB = SC.op.map(function (s) { return s.n; });
+  // хук: пока голос во вступлении называет результат, наверху — итоги «было → стало» (как в конце); с первым
+  // шагом «Было» они гаснут, и счётчики растут с нуля. Только если до первого шага есть время (≥ 1,6 с)
+  var A0 = Math.min.apply(null, SB.op.map(function (s) { return s.n; }));
+  T.teaser = A0 - 0.35 > 1.6 ? { end: A0 - 0.35 } : null;
+  // человек: его шаги подсвечиваются по очереди — на словах-якорях SYNC.human, иначе ровно по фразе
+  var hs = Math.min(3, Math.max(0.45, (CU.totals - 2.2 - CU.human - 1.0) / Math.max(1, HN - 1)));
+  T.humanAt = (CU.humanAt || []).slice();
+  for (var hk = T.humanAt.length; hk < HN; hk++) {
+    var ha0 = D_SYNC.human && D_SYNC.human[hk] ? anchor("human", D_SYNC.human[hk], hk ? T.humanAt[hk - 1] + 0.05 : 0) : null;
+    if (D_SYNC.human && D_SYNC.human[hk] && ha0 == null) T.warn.push("SYNC.human: нет слова «" + D_SYNC.human[hk] + "» во фразе про человека");
+    T.humanAt.push(ha0 != null ? ha0 : CU.human + 1.0 + hk * hs);
+  }
+  T.human = T.humanAt[0];
+  // общий план «Стало» (1,4 с) кончается к первой подсветке человека; поздний последний шаг — пауза перед
+  // общим планом короче (не меньше 0,2 с), сам он не короче 1,0 с
+  T.ov2 = Math.max(T.colorEnd - 0.2, Math.min(T.colorEnd + 0.2, T.human + 0.3 - T.ovDur));
+  T.ovDur = Math.max(1.0, Math.min(1.4, T.human + 0.3 - T.ov2));
+  // шаг человека загорается на своём слове (вспышка) и горит до итогов; с начала фразы про человека шаги агентов
+  // и их плашки притухают — к концу фразы горит всё, что осталось людям
+  T.humanGroups = HGRP; T.humanOff = CU.totals;
+  // шаг человека, которого голос не называет в сцене tobe (нет якоря SYNC.tobe), а называет во фразе про
+  // человека, до своего слова остаётся серым и загорается на нём — «Стало» строится только из названного
+  if (SY_B) TB.forEach(function (s, j) {
+    if (SY_B[j] != null || HUMI[j] == null) return;
+    var ht = T.humanAt[HUMI[j]];
+    SC.op[j] = { n: ht, p: ht + 0.16, e: ht + 0.48 };
+  });
+  T.stepsB = SC.op.map(function (o) { return o.n; });
+  // цифры итогов вспыхивают — крупнее и со свечением, — когда голос их называет: число во фразе «Допустим, …»
+  // сцены asis — срок «Было» на счётчике; в сцене totals — число до слова SYNC.totals[1] — срок, до
+  // SYNC.totals[2] — часы людей, дальше — деньги; после «вместо» и «с» — прежнее, зачёркнутое значение.
+  // Итог без числа в озвучке вспыхивает, когда появляется
+  var NUMW = /^(один|два|две|двух|три|тр[её]х|четыре|четыр[её]х|пять|пяти|шесть|шести|семь|семи|восемь|восьми|девять|девяти|десять|десяти|(одиннад|двенад|тринад|четырнад|пятнад|шестнад|семнад|восемнад|девятнад|двад|трид)цат[ьи]|сорок|сорока|пятьдесят|пятидесяти|шестьдесят|шестидесяти|семьдесят|восемьдесят|девяносто|сто|ста|двести|триста|пятьсот|тысяч[аиу]?|полтора|полторы|полутора|полчаса|полдня|полминуты)$/;
+  var UNITW = /^(неделю|неделя|день|час|минуту)$/;   // «за неделю», «неделю вместо двух» — число без цифры
+  var NUMS = [];   // { t, w, sc: "intro" | "asis" | "totals", old }
+  var DURW = /^(час|мин|дн|ден|недел|месяц|сут|секунд)/;   // слово срока после числа: «восемь рабочих часов»
+  function lw(i) { return SW[i] ? SW[i].w.toLowerCase().replace(/[^а-яё]/g, "") : ""; }
+  ["intro", "asis", "totals"].forEach(function (k) {
+    var si = SCENES.indexOf(k), prev = ["", ""], dop = false, first = true;
+    for (var i = 0; i < NMAIN; i++) {
+      if (SW[i].sc !== si) continue;
+      var w = lw(i), p1 = prev[prev.length - 1], p2 = prev[prev.length - 2];
+      if (w === "допустим") dop = true;
+      else if (dop && sentEnd(SW[i - 1] ? SW[i - 1].w : ".")) dop = false;
+      var hit = NUMW.test(w) ? !NUMW.test(p1) : UNITW.test(w) && p1 !== "на" && !NUMW.test(p1) && !NUMW.test(p2);   // «контент на неделю» — не срок
+      // в asis — только срок: «Допустим, …» или число, за которым в 3 словах идёт слово срока
+      var dur = UNITW.test(w) || [1, 2, 3].some(function (d) { return SW[i + d] && SW[i + d].sc === si && DURW.test(lw(i + d)); });
+      if (hit && (k !== "asis" || dop || dur)) {
+        // во вступлении (хук): после «вместо» / «с» — прежний срок, после «до» / «за» — новый, иначе первое — прежний
+        var old = /^(вместо|с|со)$/.test(p1) || (k === "intro" && !/^(до|за)$/.test(p1) && first);
+        NUMS.push({ t: WT[i], w: SW[i].w, sc: k, old: old });
+        if (k === "intro") first = false;
+      }
+      prev.push(w);
+    }
+  });
+  var A1 = D_SYNC.totals && D_SYNC.totals[1] ? anchor("totals", D_SYNC.totals[1], 0) : null;
+  var NEW0 = NUMS.filter(function (x) { return x.sc === "totals" && !x.old && (A1 == null || x.t < A1 - 0.05); })[0];
+  // итоги «было → стало» по очереди: срок, часы, деньги (автоматизация растёт сама). Срок «Стало» встаёт на
+  // число, которое его называет («за пятьдесят пять минут»), иначе — на слово SYNC.totals[0]
+  var ts = Math.min(1.5, Math.max(0.5, (CU.outro - CU.totals - 1.5) / 3));
+  T.totalsAt = (CU.totalsAt || []).slice();
+  for (var tk = T.totalsAt.length; tk < 4; tk++) {
+    var ta0 = !tk && NEW0 ? NEW0.t
+      : D_SYNC.totals && D_SYNC.totals[tk] ? anchor("totals", D_SYNC.totals[tk], tk ? T.totalsAt[tk - 1] + 0.3 : 0) : null;
+    // без слова-якоря — шаг ts, но деньги видны не меньше 1,2 с до финала (быстрая речь), зачёркивание
+    // автоматизации — до него; шаг не короче 0,5 с
+    var tsk = !tk ? 0 : Math.max(0.5, Math.min(ts, tk < 3 ? (CU.outro - 1.2 - T.totalsAt[tk - 1]) / (3 - tk) : CU.outro - 0.6 - T.totalsAt[tk - 1]));
+    T.totalsAt.push(ta0 != null ? ta0 : tk ? T.totalsAt[tk - 1] + tsk : CU.totals);
+  }
+  T.totalsTobe = CU.totals; T.outro = CU.outro; T.outroDur = 1.0; T.end = CU.end; T.speechEnd = SPEECH_END; T.cta = CTAT;
+  T.sums = { asis: SA, tobe: SBt };
+  T.pulses = NUMS.filter(function (x) { return x.sc !== "intro" || T.teaser; }).map(function (x) {
+    var m = x.sc !== "totals" ? 0 : x.t >= T.totalsAt[2] - 0.05 ? 2 : x.t >= T.totalsAt[1] - 0.05 ? 1 : 0;
+    return { m: m, t: x.t, w: x.w, sc: x.sc, part: x.sc === "asis" ? "cur" : x.old ? "old" : "new" };
+  });
+  [0, 1, 2].forEach(function (m) {   // итог, который голос не называет числом, вспыхивает, когда появляется
+    if (!T.pulses.some(function (p) { return p.m === m && p.part === "new"; })) T.pulses.push({ m: m, t: T.totalsAt[m], w: "", part: "new" });
+  });
+  // ролик с финальным кружком — около минуты, не длиннее 63 с (по записи; оценка по тексту длиннее реальной речи на 5–9 с)
+  if (D_WORDS && T.end > 63.05) T.warn.push("ролик " + T.end.toFixed(1) + " с — заметно длиннее минуты, сократите озвучку");
+  if (T.ov2 + T.ovDur > T.human + 0.3) T.warn.push("общий план не успевает к подсветке человека");
+  if (T.outro - T.totalsAt[2] < 1.2) T.warn.push("итоги не успевают до финала");
+
+  // субтитры: реплика ≤ SUB_MAX знаков (2–3 слова), не переходит границу предложения;
+  // показывается с первого своего слова до первого слова следующей (пауза больше 1,2 с — гаснет раньше)
+  var SUB_MAX = 18, SUBQ = [];
+  // предлог, союз или частица в конце реплики переезжают в следующую: «вместе | с клиентом», а не «вместе с | клиентом»
+  var HANG = /^(и|а|в|во|с|со|к|ко|о|об|у|на|до|по|за|из|от|для|без|под|над|при|про|не|ни|что|как|где|но|да|или|то|же|ли|бы)$/i;
+  function cueText(ws) { return ws.join(" ").replace(/\s*[—–]$/, "").replace(/[.,;:]+$/, ""); }
+  (function () {
+    var cur = [], i0 = 0;
+    function flush(iLast) {
+      if (cur.length) SUBQ.push({ text: cueText(cur), i0: i0, i1: iLast });
+      cur = [];
+    }
+    SW.forEach(function (x, i) {
+      if (cur.length && (cueText(cur.concat([x.w])).length > SUB_MAX || SW[i - 1].sc !== x.sc)) {
+        var carry = [];
+        while (cur.length - carry.length > 1 && SW[i - 1 - carry.length].sc === x.sc && HANG.test(cur[cur.length - 1 - carry.length]))
+          carry.unshift(cur[cur.length - 1 - carry.length]);
+        cur = cur.slice(0, cur.length - carry.length);
+        flush(i - 1 - carry.length);
+        cur = carry; i0 = i - carry.length;
+      }
+      if (!cur.length) i0 = i;
+      cur.push(x.w);
+      if (sentEnd(x.w)) flush(i);
+    });
+    flush(SW.length - 1);
+    SUBQ.forEach(function (q) { q.t0 = WT[q.i0]; });
+    SUBQ.forEach(function (q, k) {
+      var nx = k + 1 < SUBQ.length ? SUBQ[k + 1].t0 : Infinity, own = WE[q.i1] + 0.35;
+      q.t1 = nx - own > 1.2 ? own : Math.min(nx, Math.max(own, q.t0 + 0.3));
+      if (q.t1 - q.t0 < 0.3) q.t1 = q.t0 + 0.3;
+    });
+  })();
+  T.subs = SUBQ.map(function (q) { return [Math.round(q.t0 * 100) / 100, Math.round(q.t1 * 100) / 100, q.text]; });
+
+  // ───────────── математика ─────────────
+  function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function prog(t, a, d) { return clamp((t - a) / d); }
+  function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
+  function easeIn(x) { return x * x * x; }
+  function easeInOut(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function easeBack(x) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+  function spring(x) { return x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-6 * x) * Math.cos(9.5 * x); }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  // вспышка цифры: быстро вырастает, держится, плавно возвращается (1,2 с); main — видимое значение итога
+  // (счётчик или «Стало»), old — зачёркнутое «Было» после смены
+  function bump(x) { return x <= 0 || x >= 1.2 ? 0 : x < 0.22 ? easeOut(x / 0.22) : x < 0.55 ? 1 : 1 - easeInOut((x - 0.55) / 0.65); }
+  function pulseAmp(i, t) {
+    var a = { main: 0, old: 0 };
+    T.pulses.forEach(function (p) {
+      var v = p.m === i ? bump(t - p.t) : 0;
+      if (v && p.part === "old" && (p.t >= T.totalsAt[i] || p.sc === "intro")) a.old = Math.max(a.old, v); else if (v) a.main = Math.max(a.main, v);
+    });
+    return a;
+  }
+  function hex(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
+  function mix(a, b, p) { var x = hex(a), z = hex(b); return "rgb(" + Math.round(x[0] + (z[0] - x[0]) * p) + "," + Math.round(x[1] + (z[1] - x[1]) * p) + "," + Math.round(x[2] + (z[2] - x[2]) * p) + ")"; }
+  var INK = "#eae9f0", INK2 = "#b1b0bc", INK3 = "#7e7d8a", GREY = "#3b3b47", GREY_TXT = "#5d5c69",
+      VIOLET = "#8854F3", ORANGE = "#F97316", WHITE = "#ffffff", EDGE = "#8f8e9c", EDGE_HI = "#dcdbe6";
+
+  // ───────────── камера ─────────────
+  function opTarget(L, i) { return Math.max(0, Math.min(L.pos[i].cy - FOCUS, L.h - VP_H)); }   // ниже последнего шага камера не уезжает
+  function follow(L, sch, t) {
+    var yy = opTarget(L, 0);
+    for (var i = 1; i < sch.op.length; i++) yy += (opTarget(L, i) - opTarget(L, i - 1)) * easeInOut(prog(t, sch.op[i].n - 0.35, 0.75));
+    return { s: 1, tx: 0, ty: -yy };
+  }
+  // общий план — на весь видоискатель, по центру (OV_X = CX); у «Было» и «Стало» свой
+  function overview(L) {
+    var top = 36, avail = VP_H - 40 - top, s = Math.min(avail / L.h, 1);
+    return { s: s, tx: OV_X * (1 - s), ty: top + Math.max(0, (avail - L.h * s) / 2) };
+  }
+  var OVA = overview(LA), OVB = overview(LB);
+  function blend(a, b, p) { return { s: lerp(a.s, b.s, p), tx: lerp(a.tx, b.tx, p), ty: lerp(a.ty, b.ty, p) }; }
+  function camera(t) {
+    var sc = window.SCROLLY_CAM && window.SCROLLY_CAM(t, { LA: LA, LB: LB, SB: SB, SC: SC, T: T, OVA: OVA, OVB: OVB, follow: follow, blend: blend, prog: prog, ease: easeInOut });   // камера страницы (scrolly/bridge.js)
+    if (sc) return sc;
+    if (t < T.ov1) return follow(LA, SB, t);
+    if (t < T.rs0) return blend(follow(LA, SB, T.ov1), OVA, easeInOut(prog(t, T.ov1, T.ov1Dur)));
+    if (t < T.zoomIn) return blend(OVA, OVB, easeInOut(prog(t, T.rs0, T.rsDur)));
+    if (t < T.color) return blend(OVB, follow(LB, SC, T.color), easeInOut(prog(t, T.zoomIn, T.zoomDur)));
+    if (t < T.ov2) return follow(LB, SC, t);
+    return blend(follow(LB, SC, T.ov2), OVB, easeInOut(prog(t, T.ov2, T.ovDur)));
+  }
+
+  // ───────────── кадр ─────────────
+  function edgeDraw(o, b, c, g) {
+    var col = mix(EDGE, GREY, g);
+    o.base.setAttribute("stroke-dashoffset", o.len * (1 - b)); o.base.setAttribute("stroke", col); o.col.setAttribute("stroke-dashoffset", o.len * (1 - c));
+    o.arrow.setAttribute("fill", c >= 0.97 ? EDGE_HI : col);
+    o.arrow.setAttribute("opacity", clamp((b - 0.85) / 0.15));
+    o.port.setAttribute("stroke", c > 0 ? mix(GREY, EDGE_HI, clamp(c * 3)) : mix(EDGE, GREY, g)); o.port.setAttribute("opacity", clamp(b * 4));
+    if (c > 0 && c < 1) { var pt = o.base.getPointAtLength(o.len * c); o.glow.setAttribute("cx", pt.x); o.glow.setAttribute("cy", pt.y); o.glow.setAttribute("opacity", 0.9 * Math.sin(Math.PI * c)); }
+    else o.glow.setAttribute("opacity", 0);
+  }
+  // плашка вылетает из края операции: дугой, с пружинкой; dir — к узлу
+  function flyOut(p, dir) {
+    var e = easeOut(p);
+    return { x: dir * 92 * (1 - e), y: -30 * Math.sin(Math.PI * Math.min(1, p * 1.15)), s: 0.25 + 0.75 * spring(p) };
+  }
+  function chipA(c, p, gOut, q, txt, line) {
+    var L = c.L;
+    if (p <= 0 || q >= 1) { L.style.opacity = 0; return; }
+    var dir = c.side === "l" ? 1 : -1, fo = flyOut(p, dir);
+    L.style.opacity = clamp(p * 4) * (1 - q);
+    L.style.transform = "translate(" + (fo.x - dir * 22 * q) + "px," + (fo.y - 56 * q) + "px) scale(" + fo.s * (1 - 0.45 * q) + ")";
+    L.style.color = mix(txt, GREY_TXT, gOut);
+    L.style.borderColor = mix(line, "#2a2a33", gOut);
+    c.em.style.filter = gOut > 0 ? "grayscale(" + gOut + ") brightness(" + (1 - 0.5 * gOut) + ")" : "none";
+  }
+  function chipB(c, p, k) {
+    var L = c.L;
+    if (p <= 0) { L.style.opacity = 0; return; }
+    var fo = flyOut(p, c.side === "l" ? 1 : -1);
+    L.style.opacity = clamp(p * 4) * k;
+    L.style.transform = "translate(" + fo.x + "px," + fo.y + "px) scale(" + fo.s + ")";
+  }
+
+  var pill = $("pill"), pillCue = -1;
+  function renderAt(t) {
+    var g = easeInOut(prog(t, T.grey, T.greyDur)), gOut = clamp(g * 2), gIn = clamp(g * 2 - 1);
+    var gi = easeOut(prog(t, 0.4, 1.2));   // «призрак» процесса проявляется на вступлении
+    var rp = easeInOut(prog(t, T.rs0, T.rsDur));   // перестройка «Было» → «Стало»
+    GG.setAttribute("opacity", gi * (1 - rp)); GA.setAttribute("opacity", 1 - rp); GB.setAttribute("opacity", rp);
+    var cam = camera(t);
+    $("world").style.transform = "translate(" + cam.tx + "px," + cam.ty + "px) scale(" + cam.s + ")";
+    var hp = easeOut(prog(t, T.header, 0.7));
+    $("knob").style.transform = "translateX(" + (180 * g) + "px)";
+    $("segA").style.color = mix(VIOLET, INK2, g); $("segB").style.color = mix(INK2, VIOLET, g);
+
+    groups.forEach(function (gr, si) {
+      var A = LA.groups[si], B = LB.groups[si];
+      gr.el.style.top = lerp(A.top, B.top, rp) + "px"; gr.el.style.height = lerp(A.h, B.h, rp) + "px";
+      var a = gr.firstA >= 0 ? easeOut(prog(t, SB["g" + si], 0.4)) : rp, gc = gr.firstB >= 0 ? easeOut(prog(t, SC.op[gr.firstB].n, 0.5)) : 0;
+      var acc = [170, 168, 190], k = 1 - 0.75 * g * (1 - gc);
+      gr.el.style.opacity = (0.6 * gi * (1 - a) + a) * (gr.firstB >= 0 ? 1 : 1 - rp) * (gr.firstA >= 0 ? 1 : rp);
+      gr.fill.style.background = "rgba(" + acc.join(",") + "," + (0.07 * k) + ")";
+      gr.fill.style.borderColor = "rgba(" + acc.join(",") + "," + (0.26 * k + 0.08 * g * (1 - gc)) + ")";
+      gr.fill.style.borderStyle = g > 0.5 && gc < 0.5 ? "dashed" : "solid";
+      gr.title.style.borderColor = "rgba(" + acc.join(",") + "," + (0.4 * k) + ")";
+      gr.title.style.color = gc > 0 ? mix(GREY_TXT, INK2, gc) : mix(INK2, GREY_TXT, g);
+    });
+
+    // карточки: «Было» строится шаг за шагом; на перестройке едут на места «Стало», сливаются, исчезают, новые появляются
+    var fB = [], hOff = 1 - easeInOut(prog(t, T.humanOff, 0.6)), hDim = easeInOut(prog(t, CU.human, 0.5)) * hOff;
+    nodes.forEach(function (n) {
+      var sb = n.i >= 0 ? SB.op[n.i] : null, sc = n.j >= 0 ? SC.op[n.j] : null;
+      var a = sb ? prog(t, sb.n, 0.35) : 0, sp = sb ? prog(t, sb.s, 0.42) : 0, bp = sb ? prog(t, sb.b, 0.55) : 0;
+      var f = sc ? easeOut(prog(t, sc.n, 0.5)) : 0;
+      if (n.j >= 0) fB[n.j] = f;
+      var lit = n.j >= 0 && HUMI[n.j] != null ? T.humanAt[HUMI[n.j]] : null;   // шаг человека: слово, на котором загорается
+      var bA = n.isNew ? 1 : clamp(a * 1.6), hb = lit != null ? Math.sin(Math.PI * prog(t, lit, 1.2)) : 0;
+      var dy = 0, vis = 1, sx = 1, sy = 1, base = 0.9 + 0.1 * (a > 0 ? easeBack(a) : 0);
+      if (n.isNew) { vis = rp; base = 0.85 + 0.15 * (rp > 0 ? easeBack(rp) : 0); }
+      else if (n.gone) { vis = 1 - rp; sy = 1 - 0.6 * rp; }
+      else {
+        var target = n.j >= 0 ? LB.pos[n.j] : LB.pos[n.fuse];
+        dy = (target.y - LA.pos[n.i].y) * rp;
+        if (n.j < 0) { vis = 1 - clamp((rp - 0.55) / 0.45); sx = 1 - 0.06 * rp; }   // слившаяся карточка уходит в общую
+      }
+      var hold = lit != null ? easeOut(prog(t, lit, 0.35)) * hOff : 0;
+      var dimN = n.j >= 0 && lit == null ? hDim : 0, gl = Math.max(hb, 0.6 * hold);
+      var s = base + (f > 0 ? 0.03 * Math.sin(Math.PI * f) : 0) + 0.06 * hb + 0.025 * hold;
+      n.el.style.opacity = (n.isNew ? 1 : 0.55 * gi * (1 - bA) + bA) * vis * (1 - 0.55 * dimN);
+      n.el.style.transform = "translate(0," + dy + "px) scale(" + (s * sx) + "," + (s * sy) + ")";
+      n.el.style.filter = gl > 0.01 ? "drop-shadow(0 0 " + Math.round(30 * gl) + "px rgba(136,84,243," + (0.85 * gl).toFixed(2) + "))" : "none";
+      var auto = !n.isNew && OPS[n.i].x !== "human";
+      // рамка: «Было» фиолетовая (люди) → вспышка у точки автоматизации → серый пунктир → цвет исполнителя «Стало»
+      n.rA.style.opacity = n.isNew ? 0 : (1 - g) * bA;
+      n.rF.style.opacity = auto ? Math.sin(Math.PI * clamp(bp * 1.3)) * (1 - g) : 0;
+      n.rG.style.opacity = (n.isNew ? 1 : Math.max(g, 1 - bA)) * (1 - f);
+      n.rC.style.opacity = f;
+      n.tint.style.transform = "scaleX(" + f + ")";
+      n.scan.style.opacity = sp > 0 && sp < 1 ? 1 : 0;
+      n.scan.style.transform = "translateX(" + (-110 + 400 * easeInOut(sp)) + "%)";
+      n.iH.style.opacity = n.isNew ? 0 : (1 - gOut) * bA;
+      n.iG.style.opacity = (n.isNew ? 1 : gIn) * (1 - f);
+      n.iC.style.opacity = f;
+      var grey = n.isNew ? 1 : Math.max(g, 1 - bA);
+      n.el.querySelector(".nm").style.color = f > 0 ? mix(GREY_TXT, WHITE, f) : mix(INK, GREY_TXT, grey);
+      if (n.nB.textContent) { n.nA.style.opacity = 1 - rp; n.nB.style.opacity = rp; } else n.nB.style.opacity = 0;
+      n.wA.style.opacity = 1 - f; n.wB.style.opacity = f;
+      n.wA.style.color = mix(INK2, GREY_TXT, grey);
+      if (n.mk) {
+        n.mk.style.opacity = clamp(bp * 3) * (1 - gOut);
+        n.mk.style.transform = "scale(" + (0.2 + 0.8 * spring(bp)) + ") rotate(" + (-40 * (1 - easeOut(bp))) + "deg)";
+      }
+      if (n.tg) {
+        var tp = prog(t, T.rs0 + T.rsDur * 0.6, 0.5);
+        n.tg.style.opacity = tp; n.tg.style.transform = "scale(" + (0.6 + 0.4 * (tp > 0 ? easeBack(tp) : 0)) + ")";
+      }
+    });
+
+    // плашки: «Было» — у своих шагов; при перестройке улетают все разом, в 1:1 — каждая при перекраске своего шага
+    var fbDays = 0, fbH = 0, fbUsd = 0, fbAuto = 0;
+    OPS.forEach(function (op, i) {
+      var sb = SB.op[i], pT = prog(t, sb.tl, 0.6), pM = prog(t, sb.mr, 0.6), bp = prog(t, sb.b, 0.55);
+      var ch = chipsA[i];
+      if (ch) {
+        var q = STRUCT || CARRY[i] == null ? easeIn(prog(t, T.rs0 - 0.3, 0.45)) : easeIn(prog(t, SC.op[CARRY[i]].n, 0.42));
+        chipA(ch.t, pT, gOut, q, INK, GREY);
+        chipA(ch.m, pM, gOut, q, "#b9a0f7", "#4b3283");
+        chipA(ch.c, prog(t, sb.mr + 0.12, 0.6), gOut, q, "#f2c46d", "#5a4718");
+      }
+      if (!op.ns) { fbDays += DAYS_A[i] * easeOut(pT); fbH += op.a.h * easeOut(pM); fbUsd += op.a.h * HRS * op.r * easeOut(pM); }
+      if (op.x !== "human" && !op.ns && bp >= 0.4) fbAuto++;
+    });
+    var cDays = GONE_D.days * rp, cH = GONE_D.h * rp, cUsd = GONE_D.usd * rp, cAuto = 0;
+    TB.forEach(function (s, j) {
+      var sc = SC.op[j], ch = chipsB[j];
+      var dk = HUMI[j] == null ? 1 - 0.55 * hDim : 1;   // плашки шагов агентов притухают вместе с ними
+      if (ch) { chipB(ch.t, prog(t, sc.p, 0.6), dk); chipB(ch.m, prog(t, sc.p + 0.08, 0.6), dk); chipB(ch.c, prog(t, sc.p + 0.16, 0.6), dk); }
+      var pv = easeOut(prog(t, sc.p, 0.5));
+      cDays += DLT[j].days * pv; cH += DLT[j].h * pv; cUsd += DLT[j].usd * pv;
+      if (s.x !== "human" && !s.ns && (fB[j] || 0) >= 0.5) cAuto++;
+    });
+    pars.forEach(function (p) {
+      var pc = p.ph ? easeOut(prog(t, SC.op[p.j].n, 0.5)) : easeOut(prog(t, SB.op[p.j].n - 0.2, 0.5)) * (1 - g);
+      var vis = p.ph ? rp : (1 - rp) * Math.max(0.55 * gi, clamp(pc * 2));
+      p.el.style.opacity = vis;
+      p.pp.style.color = mix(GREY_TXT, WHITE, pc);
+      p.pp.style.borderColor = mix(GREY, p.yn.length ? ORANGE : VIOLET, pc);
+      p.yn.forEach(function (z) {
+        z.el.style.opacity = vis;
+        z.b.style.color = mix(GREY_TXT, z.yes ? WHITE : INK2, pc);
+        z.b.style.borderColor = mix(GREY, z.yes ? ORANGE : "#4a4a55", pc);
+      });
+    });
+    // циклы: дуга рисуется вверх после шага, от которого идёт возврат; подпись проявляется следом
+    [[loopsA, 0], [loopsB, 1]].forEach(function (set) {
+      set[0].forEach(function (o) {
+        var st = set[1] ? SC.op[o.j].e : SB.op[o.j].e, c = easeInOut(prog(t, st + 0.05, 0.55));
+        var lc = set[1] ? mix(GREY, ORANGE, c) : mix(EDGE, GREY, g);
+        o.base.setAttribute("stroke-dashoffset", o.len * (1 - c)); o.base.setAttribute("stroke", lc);
+        o.arrow.setAttribute("fill", lc); o.arrow.setAttribute("opacity", clamp((c - 0.85) / 0.15));
+        if (c > 0 && c < 1) { var pt = o.base.getPointAtLength(o.len * c); o.glow.setAttribute("cx", pt.x); o.glow.setAttribute("cy", pt.y); o.glow.setAttribute("opacity", 0.9 * Math.sin(Math.PI * c)); }
+        else o.glow.setAttribute("opacity", 0);
+        var lb = clamp((c - 0.4) / 0.4);
+        o.lab.style.opacity = (set[1] ? rp : 1 - rp) * lb;
+        o.labB.style.color = set[1] ? mix(GREY_TXT, WHITE, lb) : mix(INK2, GREY_TXT, g);
+        o.labB.style.borderColor = set[1] ? mix(GREY, ORANGE, lb) : GREY;
+      });
+    });
+
+    // эмодзи-частицы: веером вверх-наружу, кружатся и тают
+    parts.forEach(function (P) {
+      var s0 = P.ph === 0 ? (P.key === "t" ? SB.op[P.k].tl : SB.op[P.k].mr + 0.12) : SC.op[P.k].p + (P.key === "t" ? 0 : 0.16);
+      var tau = (t - s0 - 0.1 - P.q * 0.08) / PD;
+      if (tau <= 0 || tau >= 1) { if (P.vis) { P.el.style.visibility = "hidden"; P.vis = false; } return; }
+      if (!P.vis) { P.el.style.visibility = "visible"; P.vis = true; }
+      var w = P.chip.w, dir = P.key === "t" ? -1 : 1, sx = P.chip.x0 + dir * w * 0.5, sy = P.chip.ay;
+      var th = -Math.PI / 2 + dir * (0.12 + 0.95 * P.r[0]), dist = 105 + 140 * P.r[1], e = easeOut(tau);
+      var x = sx + Math.cos(th) * dist * e + 10 * Math.sin(tau * 7 + P.r[2] * 6) * tau;
+      var yy = sy + Math.sin(th) * dist * e - 30 * tau;
+      var s = (0.35 + 0.65 * spring(Math.min(1, tau * 2.6))) * (0.75 + 0.5 * P.r[3]);
+      P.el.style.opacity = tau < 0.1 ? tau / 0.1 : Math.pow(1 - (tau - 0.1) / 0.9, 1.4);
+      P.el.style.transform = "translate(" + x + "px," + yy + "px) rotate(" + ((P.r[2] - 0.5) * 70 * tau) + "deg) scale(" + s + ")";
+    });
+
+    edgesA.forEach(function (o) { edgeDraw(o, easeInOut(prog(t, SB.op[o.k].e, 0.3)), 0, g); });
+    edgesB.forEach(function (o) { edgeDraw(o, 1, easeInOut(prog(t, SC.op[o.k].e, 0.28)), g); });
+
+    // счётчики
+    mets[0].now.textContent = typeof KPI !== "undefined" ? KPI[0] : C.dur(Math.max(0, fbDays - cDays));
+    mets[1].now.textContent = C.hours(Math.max(0, fbH - cH));
+    mets[2].now.textContent = C.money(Math.max(0, fbUsd - cUsd));
+    mets[3].now.textContent = gIn > 0 ? cAuto + C.of + SBt.n : String(fbAuto);
+    var sa = easeOut(prog(t, Math.min.apply(null, SB.op.map(function (s) { return s.tl; })), 0.5)), anyColor = cAuto > 0 || fB.some(function (x) { return x > 0; });
+    var K = T.teaser ? easeOut(prog(t, 0.45, 0.5)) * (1 - easeInOut(prog(t, T.teaser.end, 0.4))) : 0;   // хук: итоги заранее
+    if (K > 0.5) mets[3].now.textContent = SBt.auto + C.of + SBt.n;
+    mets.forEach(function (mt, i) {
+      var tb = i === 3 ? 0 : Math.max(K, easeOut(prog(t, T.totalsAt[i], 0.7)));   // автоматизация и так растёт
+      mt.el.style.opacity = Math.max(sa, K);
+      mt.now.style.color = i === 3 ? (gIn > 0 ? mix(GREY_TXT, ORANGE, clamp(cAuto / Math.max(1, SBt.auto) + 0.3)) : ORANGE)
+        : anyColor ? WHITE : mix(INK, GREY_TXT, g * 0.7);
+      var pa = pulseAmp(i, t), zm = 1 + 0.4 * pa.main;   // голос называет цифру — она крупнее и светится
+      var glow = pa.main > 0.01 ? "drop-shadow(0 0 " + (20 * pa.main).toFixed(1) + "px rgba(249,115,22," + (0.9 * pa.main).toFixed(2) + "))" : "none";
+      mt.now.style.opacity = 1 - tb;
+      mt.now.style.transform = "scale(" + zm + ")"; mt.now.style.filter = glow;
+      mt.to.style.opacity = tb;
+      mt.to.style.transform = "scale(" + (0.85 + 0.15 * (tb > 0 ? easeBack(tb) : 0)) * zm + ")"; mt.to.style.filter = glow;
+      mt.old.style.opacity = tb;
+      mt.old.style.transform = "translateY(" + ((1 - tb) * 14) + "px) scale(" + (1 + 0.55 * pa.old) + ")";
+      mt.old.style.color = mix(INK3, WHITE, pa.old);
+      mt.strike.style.transform = "scaleX(" + Math.max(K, easeOut(prog(t, T.totalsAt[i] + 0.2, 0.45))) + ")";
+      mt.capA.style.opacity = (1 - gOut) * (1 - K); mt.capB.style.opacity = Math.max(gIn, K);
+      mt.capA.style.color = mt.capB.style.color = mix(INK2, WHITE, Math.max(pa.main, pa.old));
+    });
+
+    // голова: проявляется с первой секунды и остаётся до конца (на финале тоже говорит)
+    var ha = easeOut(prog(t, 0.6, 0.8));
+    $("head").style.opacity = ha; $("head").style.transform = "scale(" + (0.9 + 0.1 * ha) + ")";
+
+    // субтитры: плашка выпрыгивает на первом слове реплики
+    var ci = -1;
+    for (var si = 0; si < SUBQ.length; si++) if (t >= SUBQ[si].t0 && t < SUBQ[si].t1) { ci = si; break; }
+    if (ci !== pillCue) { pill.textContent = ci >= 0 ? SUBQ[ci].text : ""; pillCue = ci; }
+    if (ci >= 0) {
+      var sp2 = prog(t, SUBQ[ci].t0, 0.16), so = Math.min(clamp(sp2 * 3), clamp((SUBQ[ci].t1 - t) / 0.08));
+      pill.style.opacity = so;
+      pill.style.transform = "translate(-50%,-50%) scale(" + (0.9 + 0.1 * easeBack(sp2)) + ")";
+    } else pill.style.opacity = 0;
+
+    // финал: процесс, шапка и итоги гаснут; лого → фраза → ссылка взлетает снизу в карточку
+    var o = easeInOut(prog(t, T.outro, T.outroDur)), scene = 1 - o;
+    $("vp").style.opacity = scene; $("totals").style.opacity = scene;
+    $("hd").style.opacity = hp * scene; $("hd").style.transform = "translateY(" + ((1 - hp) * 18) + "px)";
+    var outro = $("outro"); outro.style.opacity = o; outro.style.visibility = o > 0 ? "visible" : "hidden";
+    var o0 = easeOut(prog(t, T.outro + 0.25, 0.8)), o1 = easeOut(prog(t, T.outro + 0.7, 0.7)), o2 = easeOut(prog(t, T.outro + 1.0, 0.8));
+    var lg = $("logo").style.display === "none" ? $("wordmark") : $("logo");
+    var fly = easeInOut(prog(t, T.outro + 0.15, 1.1)), bs = lerp(1, BIG.h / SMALL.h, fly);
+    if (BRAND_OK) {
+      // значок слева сверху летит в центр карточки и вырастает в большое лого
+      lg.style.opacity = 0;
+      $("brand").style.opacity = hp * (0.95 + 0.05 * fly);
+      $("brand").style.transform = "translate(" + lerp(0, BIG.x - SMALL.x, fly) + "px," + lerp(0, BIG.y - SMALL.y, fly) + "px) scale(" + bs + ")";
+    } else {
+      lg.style.opacity = o0; lg.style.transform = "translateY(" + ((1 - o0) * 24) + "px) scale(" + (0.86 + 0.14 * (o0 > 0 ? easeBack(o0) : 0)) + ")";
+    }
+    $("outro1").style.opacity = o1; $("outro1").style.transform = "translateY(" + ((1 - o1) * 20) + "px)";
+    $("outro2").style.opacity = o2; $("outro2").style.transform = "translateY(" + ((1 - o2) * 30) + "px) scale(" + (0.94 + 0.06 * o2) + ")";
+    // ссылка: проявляется на первой секунде; стрелка раз в 1,8 с толкает вправо — на ссылку
+    var la = easeOut(prog(t, 1.0, 0.7)), lf = easeInOut(prog(t, T.outro + 1.5, 0.9));
+    var ly = lerp(LINK_Y, LINK_TO, lf), ls = lerp(1, LINK_SCALE, lf) * (0.92 + 0.08 * la);
+    $("link").style.opacity = la;
+    $("link").style.transform = "translate(0," + (ly - LINK_Y + (1 - la) * 20) + "px)";
+    $("lk").style.transform = "translate(-50%,-50%) scale(" + ls + ")";
+    var ph = (t % 1.8) / 1.8, nudge = ph < 0.45 ? Math.sin(Math.PI * ph / 0.45) : 0;
+    $("ar").style.transform = "translateX(" + (7 * nudge).toFixed(2) + "px)";
+  }
+
+  function fit() { var s = Math.min(innerWidth / 1080, innerHeight / 1920); $("stage").style.transform = "scale(" + s + ")"; }
+  addEventListener("resize", fit); fit();
+  // звук в браузере (AUDIO_SRC в данных): время ролика берётся с плеера — субтитры и фазы идут в слово
+  var audio = D_AUDIO ? new Audio(D_AUDIO) : null, ctaAudio = D_CTA && D_CTA.audio && CTAT ? new Audio(D_CTA.audio) : null;
+  var start = 0, raf = 0, manual = false;
+  function frame(now) {
+    if (manual) return;
+    var t = (now - start) / 1000 * SPEED - 0.6;
+    if (audio) {
+      if (t >= 0 && audio.paused && !audio.ended && audio.currentTime === 0) audio.play().catch(function () {});
+      if (!audio.paused) t = audio.currentTime;
+    }
+    if (ctaAudio && t >= CTAT.start && ctaAudio.paused && !ctaAudio.ended) ctaAudio.play().catch(function () {});
+    renderAt(Math.max(0, t));
+    if (t < T.end || LOOP) { if (LOOP && t > T.end + 2) play(); else raf = requestAnimationFrame(frame); }
+  }
+  function play() {
+    manual = false; cancelAnimationFrame(raf); start = performance.now();
+    if (audio) { audio.pause(); audio.currentTime = 0; audio.playbackRate = SPEED; }
+    if (ctaAudio) { ctaAudio.pause(); ctaAudio.currentTime = 0; }
+    raf = requestAnimationFrame(frame);
+  }
+  addEventListener("click", play);
+  addEventListener("keydown", function (e) { if (e.code === "Space" || e.key === "r" || e.key === "R") { e.preventDefault(); play(); } });
+  var ready = Promise.all([document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(), imgsReady])
+    .then(function () { fitText(); placeStrikes(); measure(); placeSlot(); return true; });
+  window.__MODEL = {   // для scrolly/build.py (веб-схема страницы)
+    unit: D_UNIT, lang: LANG, kpi: typeof KPI !== "undefined" ? KPI : null, stages: C.stages, caps: C.caps, em: [EM.time[1], EM.hour[2], EM.cash[1], "🤖"], of: C.of, par: C.par, merged: C.merged, added: C.added, yes: C.yes, no: C.no,
+    A: OPS.map(function (o, i) {
+      var c = chipsA[i], b = function (x) { return x.L.querySelector("b").textContent; };
+      return { ru: o[LANG], w: o.w[LANG][0], x: o.x, ns: !!o.ns, par: !!o.par, alt: o.alt || null, loop: o.loop || null, stage: o.stage,
+               chips: c ? [[EM.time[0], b(c.t)], [EM.hour[0], b(c.m)], [EM.cash[0], b(c.c)]] : null,
+               days: DAYS_A[i], h: o.ns ? 0 : o.a.h, usd: o.ns ? 0 : o.a.h * HRS * o.r, auto: o.x !== "human" && !o.ns,
+               carry: CARRY[i] != null ? CARRY[i] : -1, fuse: FUSE[i] != null ? FUSE[i] : -1, gone: !!GONE[i] };
+    }),
+    B: TB.map(function (s, j) {
+      var c = chipsB[j], b = function (x) { return x.L.querySelector("b").textContent; };
+      return { ru: s[LANG], w: s.w, x: s.x, ns: !!s.ns, par: s.par, alt: s.alt, loop: s.loop, stage: s.stage, from: s.from,
+               isNew: s.isNew, merged: s.merged, auto: s.x !== "human" && !s.ns, hum: HUMI[j] != null,
+               chips: c ? [[EM.time[1], b(c.t)], [EM.hour[s.x === "human" ? 2 : 1], b(c.m)], [EM.cash[1], b(c.c)]] : null, dlt: DLT[j] };
+    }),
+    rowsA: LA.rows, rowsB: LB.rows, SA: SA, SB: SBt, goneD: GONE_D
+  };
+  window.ANIM = { duration: T.end, T: T, OVA: OVA, OVB: OVB, HEAD_BOX: [820, 1640, 240], ready: ready,
+                  words: SW.slice(0, NMAIN).map(function (x) { return [x.w, x.sc]; }),
+                  times: WT.slice(0, NMAIN), ctaWords: SW.slice(NMAIN).map(function (x) { return x.w; }),
+                  // данные ролика как их понял движок — для reel_render.py voiceover
+                  data: { kicker: C.kicker, title: C.title, outro: [C.outro1, C.outro2], unit: D_UNIT,
+                          steps: TB.map(function (s) { return { ru: s.ru, w: s.w, x: s.x, ns: !!s.ns, par: s.par, alt: s.alt, loop: s.loop, isNew: s.isNew, merged: s.merged, from: s.from }; }),
+                          opsWho: OPS.map(function (o) { return o.w[LANG][0]; }),
+                          opsLoops: OPS.map(function (o) { return o.loop ? o.ru + ": " + o.loop : null; }).filter(Boolean),
+                          opsAlts: OPS.map(function (o) { return o.alt ? o.ru + " (" + o.alt + ")" : null; }).filter(Boolean),
+                          ops: OPS.map(function (o) { return o.ru; }), gone: OPS.map(function (o, i) { return GONE[i] ? o.ru : null; }).filter(Boolean),
+                          human: HGRP, sync: D_SYNC,
+                          totals: mets.map(function (m) { return [m.oldV.textContent, m.to.textContent]; }) },
+                  renderAt: function (t) { manual = true; cancelAnimationFrame(raf); renderAt(t); }, play: play,
+                  measure: function () { fitText(); placeStrikes(); measure(); placeSlot(); } };
+  renderAt(0);
+  ready.then(function () { renderAt(0);  });
+})();
+</script>
+<script>
+// Вклеивается в reel.html страницы-скроллителлинга. От ролика остаётся только схема процесса —
+// без лого, шапки, субтитров, ссылки, головы, финальной карточки и фона в точку. Кадр рисуется по
+// времени, которое шлёт страница: postMessage {k: "t", t, m}.
+//   m = 0 (ноутбук): полоса кадра y 178…1622 — переключатель «Было / Стало», итоги и весь процесс,
+//          камера движка как в ролике;
+//   m = 1 (телефон): верх кадра на всю ширину — переключатель, итоги и столько процесса, сколько влезает
+//          в полосу; общие планы и наезды как в ролике, плашки цифр всплывают как в ролике.
+(function () {
+  var TOP = 178, BOT = 1622, VP_TOP = 408;
+  var mobile = false, last = null, W = 0, H = 0;   // размер окна схемы — его присылает страница
+  function vw() { return W || innerWidth; }
+  function vh() { return H || innerHeight; }
+  var st = document.createElement("style");
+  st.textContent =
+    "#brand,#sub,#link,#head,.outro,.kicker,.ptitle{visibility:hidden!important}#grid{display:none!important}" +
+    // фон схемы — как у страницы (#050505, главная andre.technology): кадр не читается прямоугольником
+    ":root{--bg:#050505!important}" +
+    "html,body{width:100%!important;height:100%!important;margin:0!important;overflow:hidden!important;cursor:default!important}" +
+    "body{display:block!important}" +
+    // fixed: кадр 1080×1920 не входит в размер документа — Safari не растянет под него фрейм
+    "#stage{position:fixed!important;left:var(--sl)!important;top:var(--st)!important;" +
+    "transform-origin:0 0!important;transform:scale(var(--s))!important}" +
+    // старые цифры над новыми: на странице кадр мелкий — крупнее, чтобы читались, а не казались чёрточками
+    ".m-old{font-size:30px!important;top:-19px!important}";
+  document.head.appendChild(st);
+  function fit() {   // вместо fit() движка
+    var r = document.documentElement.style, s;
+    if (mobile) {   // по ширине — весь кадр, сверху — с переключателя
+      s = vw() / 1080;
+      r.setProperty("--sl", "0px");
+      r.setProperty("--st", -TOP * s + "px");
+    } else {
+      s = Math.min(vw() / 1080, vh() / (BOT - TOP));
+      r.setProperty("--sl", (vw() - 1080 * s) / 2 + "px");
+      r.setProperty("--st", (vh() - (BOT - TOP) * s) / 2 - TOP * s + "px");
+    }
+    r.setProperty("--s", s);
+  }
+  // Камера — как в ролике, плюс общий кадр в начале: общий план «Было» → наезд на первый шаг → шаги по
+  // очереди → общий план и перестройка → наезд → шаги «Стало» → общий план на людях и итогах.
+  // Ноутбук: до первого шага — общий план движка (OVA) с наездом, дальше камера движка как есть.
+  // Телефон: то же, но в полосе кадра — свой общий план (схема целиком в полосе) и наезд без упора в края.
+  function first(a) { for (var i = 0; i < a.length; i++) if (a[i] != null && isFinite(a[i])) return a[i]; return 0; }
+  // телефон: видимая часть процесса — от верха видоискателя (с его затуханием 70 px) до низа полосы
+  function band() { var b = TOP + vh() * 1080 / vw() - VP_TOP; return { a: 70, b: Math.max(240, Math.min(b, BOT - VP_TOP) - 20) }; }
+  function fcM() { var v = band(); return (v.a + v.b) / 2; }
+  function ovM(L) {   // схема целиком в видимой части, по центру
+    var v = band(), s = Math.min(1, (v.b - v.a) * 0.94 / L.h);
+    return { s: s, tx: 540 * (1 - s), ty: v.a + ((v.b - v.a) - L.h * s) / 2 };
+  }
+  function camD(t, E) {
+    var A0 = first(E.T.stepsA);
+    return t < A0 ? E.blend(E.OVA, E.follow(E.LA, E.SB, t), E.ease(E.prog(t, A0 - 1.1, 1.0))) : null;
+  }
+  function camM(t, E) {
+    var T = E.T, LA = E.LA, LB = E.LB, A0 = first(T.stepsA), OA = ovM(LA), OB = ovM(LB), ease = E.ease, prog = E.prog;
+    var fc = fcM();
+    function fol(L, sch, t) {   // текущий шаг — посередине видимой части
+      var yy = L.pos[0].cy - fc;
+      for (var i = 1; i < sch.op.length; i++) yy += (L.pos[i].cy - L.pos[i - 1].cy) * ease(prog(t, sch.op[i].n - 0.35, 0.75));
+      return { s: 1, tx: 0, ty: -yy };
+    }
+    if (t < A0) return E.blend(OA, fol(LA, E.SB, t), ease(prog(t, A0 - 1.1, 1.0)));
+    if (t < T.ov1) return fol(LA, E.SB, t);
+    if (t < T.rs0) return E.blend(fol(LA, E.SB, T.ov1), OA, ease(prog(t, T.ov1, T.ov1Dur)));
+    if (t < T.zoomIn) return E.blend(OA, OB, ease(prog(t, T.rs0, T.rsDur)));
+    if (t < T.color) return E.blend(OB, fol(LB, E.SC, T.color), ease(prog(t, T.zoomIn, T.zoomDur)));
+    if (t < T.ov2) return fol(LB, E.SC, t);
+    return E.blend(fol(LB, E.SC, T.ov2), OB, ease(prog(t, T.ov2, T.ovDur)));
+  }
+  window.SCROLLY_CAM = camD;
+  addEventListener("resize", fit);
+  fit();
+  addEventListener("message", function (e) {
+    var m = e.data;
+    if (!m || m.k !== "t" || !window.ANIM) return;
+    if (m.w > 0 && m.h > 0 && (m.w !== W || m.h !== H)) { W = m.w; H = m.h; fit(); }
+    if (!!m.m !== mobile) {
+      mobile = !!m.m;
+      window.SCROLLY_CAM = mobile ? camM : camD;
+      document.documentElement.classList.toggle("m", mobile);
+      fit();
+    }
+    last = m.t;
+    window.ANIM.renderAt(m.t);
+  });
+  // клик и R по схеме не перезапускают ролик: время задаёт только прокрутка страницы
+  addEventListener("click", function (e) { e.stopPropagation(); }, true);
+  addEventListener("keydown", function (e) { if (e.code === "Space" || e.key === "r" || e.key === "R") e.stopPropagation(); }, true);
+  // шрифт приходит с Google Fonts — когда он загрузится, движок перемеряет подписи. На странице схема — JetBrains Mono,
+  // как вся главная andre.technology (scrolly/build.py подменяет гарнитуру движка)
+  var fonts = document.fonts ? Promise.all(['600 24px "JetBrains Mono"', '800 40px "JetBrains Mono"'].map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve();
+  // зачёркивание ровно по тексту: в ролике оно шире на 5 px с каждой стороны, на странице это читается как «-»
+  function trimStrikes() {
+    var olds = document.querySelectorAll(".m-old");
+    for (var k = 0; k < olds.length; k++) {
+      var o = olds[k], v = o.querySelector(".v"), sk = o.querySelector(".strike");
+      if (!v || !sk) continue;
+      var w = v.offsetWidth;
+      sk.style.display = w ? "" : "none";
+      sk.style.left = (o.offsetWidth - w) / 2 + "px"; sk.style.width = w + "px";
+    }
+  }
+  Promise.all([window.ANIM.ready, fonts]).then(function () {
+    window.ANIM.measure(); trimStrikes();
+    if (last != null) window.ANIM.renderAt(last);
+    parent.postMessage({ k: "ready" }, "*");
+  });
+})();
+</script>
+</body>
+</html>

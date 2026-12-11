@@ -1,0 +1,2828 @@
+{
+  "s19-01": {
+    "ru": "27cb774f46",
+    "unit": "hour",
+    "title": [
+      "Как отвечать гостям / за 2 минуты вместо 3 часов",
+      "How to reply to guests / in 2 minutes instead of 3 hours"
+    ],
+    "kc": [
+      "время ответа",
+      "reply time"
+    ],
+    "stages": [
+      [
+        "Вопрос гостя",
+        "Guest question"
+      ],
+      [
+        "Ответ",
+        "Reply"
+      ],
+      [
+        "Исключения",
+        "Exceptions"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Увидеть сообщение",
+          "Spot the message"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "Хозяин работает в офисе и видел сообщения гостей урывками — около 400 в месяц на Авито, Суточно.ру и в мессенджерах.",
+          "The owner works in an office and saw guest messages in snatches — about 400 a month on Avito, Sutochno.ru and in messengers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Понять, какая квартира",
+          "Work out which apartment"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.1,
+          7
+        ],
+        "t": [
+          "По сообщению не всегда было ясно, о какой из трёх квартир речь: хозяин сначала искал бронь гостя.",
+          "A message did not always make clear which of the three apartments it was about: the owner first looked up the guest’s booking."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить по памяти",
+          "Answer from memory"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.2,
+          16
+        ],
+        "t": [
+          "Где парковка, есть ли фен, можно ли с собакой, как включить бойлер — хозяин отвечал по памяти, по три минуты на сообщение.",
+          "Where to park, is there a hairdryer, are dogs allowed, how to turn on the boiler — the owner answered from memory, three minutes a message."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ответить на ночные утром",
+          "Reply to night messages"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          8,
+          4
+        ],
+        "t": [
+          "Ночные вопросы ждали до утра — около 80 сообщений в месяц. Гости тем временем бронировали у соседей, а площадки опускали объявление.",
+          "Night questions waited until morning — about 80 messages a month. Meanwhile guests booked next door, and the platforms pushed the listing down."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить скидку или жалобу",
+          "Handle special requests"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          3,
+          7
+        ],
+        "t": [
+          "Просьбы о скидке, раннем заезде и жалобы хозяин разбирал вечером, после работы.",
+          "Requests for discounts and early check-in, and complaints, were dealt with in the evening, after work."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять вопрос",
+          "Pick up the question"
+        ],
+        "w": [
+          "Агент ответов гостям",
+          "Guest reply agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент ответов гостям сразу видит вопрос на Авито, Суточно.ру, в WhatsApp и Telegram — днём и ночью.",
+          "The guest reply agent sees the question at once on Avito, Sutochno.ru, WhatsApp and Telegram — day and night."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Найти квартиру по брони",
+          "Match it to the booking"
+        ],
+        "w": [
+          "Агент ответов гостям",
+          "Guest reply agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "По брони агент сам понимает, о какой из трёх квартир речь.",
+          "From the booking the agent works out which of the three apartments the guest means."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Ответить по базе квартиры",
+          "Answer from the base"
+        ],
+        "w": [
+          "Агент ответов гостям",
+          "Guest reply agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.03,
+          1
+        ],
+        "t": [
+          "Отвечает агент по базе нужной квартиры — правила, парковка, Wi-Fi, техника, что рядом — за 2 минуты, ночью тоже.",
+          "The agent answers from that apartment’s knowledge base — rules, parking, Wi-Fi, appliances, what’s nearby — in 2 minutes, at night too."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Обновить базу квартиры",
+          "Update the apartment base"
+        ],
+        "w": [
+          "Агент базы квартир",
+          "Apartment knowledge base agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          0.5
+        ],
+        "par": 1,
+        "t": [
+          "Агент базы квартир держит карточки квартир на Яндекс Диске: после ремонта или новой техники хозяин присылает фото и пару строк, агент обновляет инструкции.",
+          "The apartment knowledge base agent keeps each apartment’s card on Yandex Disk: after a renovation or a new appliance the owner sends a photo and a few lines, and the agent updates the instructions."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Набросать черновик",
+          "Draft the reply"
+        ],
+        "w": [
+          "Агент ответов гостям",
+          "Guest reply agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Скидки, ранний заезд, жалобы и всё неясное агент сам не решает: передаёт хозяину в Telegram с черновиком ответа.",
+          "Discounts, early check-in, complaints and anything unclear the agent does not decide itself: it passes them to the owner in Telegram with a draft reply."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить скидку или жалобу",
+          "Decide the exception"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          3
+        ],
+        "t": [
+          "Про скидки, исключения из правил и конфликты решает хозяин: правит черновик и отправляет — за минуты, а не вечером.",
+          "The owner decides on discounts, exceptions to the rules and conflicts: edits the draft and sends it — in minutes, not in the evening."
+        ]
+      }
+    ],
+    "end": [
+      "Ответы гостям — агентам. Скидки и жалобы — хозяину.",
+      "Guest replies — to the agents. Discounts and complaints — to the owner."
+    ]
+  },
+  "s19-02": {
+    "ru": "9f08895e45",
+    "unit": "hour",
+    "title": [
+      "Как сократить двойные бронирования / в 5 раз",
+      "How to cut double bookings / 5x"
+    ],
+    "kc": [
+      "двойные брони",
+      "double bookings"
+    ],
+    "stages": [
+      [
+        "Новая бронь",
+        "New booking"
+      ],
+      [
+        "Закрытие дат",
+        "Closing dates"
+      ],
+      [
+        "Конфликт",
+        "Conflict"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Увидеть бронь",
+          "Spot the booking"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          2,
+          2
+        ],
+        "t": [
+          "Брони приходили на Авито, Суточно.ру, Островок и Яндекс Путешествия — около 45 в месяц, и хозяин узнавал о них, когда смотрел телефон.",
+          "Bookings came in on Avito, Sutochno.ru, Ostrovok and Yandex Travel — about 45 a month, and the owner found out when he checked his phone."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Закрыть даты вручную",
+          "Close dates by hand"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.3,
+          11
+        ],
+        "t": [
+          "Даты он закрывал вручную на каждой из остальных трёх площадок — по 15 минут на бронь. Ночью и в дороге они оставались открытыми.",
+          "He closed the dates by hand on each of the other three platforms — 15 minutes a booking. At night or on the road they stayed open."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить календари",
+          "Check the calendars"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          24,
+          4
+        ],
+        "t": [
+          "Календари площадок сверял раз в несколько дней, если вспоминал, — расхождение находилось уже после второй брони.",
+          "He compared the platform calendars every few days, if he remembered — a mismatch was found only after the second booking."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отменить бронь со штрафом",
+          "Cancel with a penalty"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          3,
+          1.3
+        ],
+        "t": [
+          "Около десяти раз в год одну ночь продавали дважды: хозяин отменял бронь, платил штраф площадке и терял рейтинг.",
+          "About ten times a year one night was sold twice: the owner canceled a booking, paid the platform a penalty and lost rating."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переселить гостя",
+          "Relocate the guest"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          2,
+          1.2
+        ],
+        "t": [
+          "Гостю, которому отказали, хозяин сам искал другую квартиру на те же даты — обычно накануне заезда.",
+          "For the guest who was turned away, the owner looked for another apartment for the same dates himself — usually the day before arrival."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Забрать бронь с площадки",
+          "Pull in the booking"
+        ],
+        "w": [
+          "Агент синхронизации календарей",
+          "Calendar sync agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Агент синхронизации календарей забирает новую бронь с любой из четырёх площадок в ту же минуту — ночью тоже.",
+          "The calendar sync agent pulls in a new booking from any of the four platforms the same minute — at night too."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Закрыть даты везде",
+          "Close dates everywhere"
+        ],
+        "w": [
+          "Агент синхронизации календарей",
+          "Calendar sync agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.02,
+          0.5
+        ],
+        "t": [
+          "Он сразу закрывает те же даты на Авито, Суточно.ру, Островке и Яндекс Путешествиях — за минуту, а не когда хозяин доберётся до телефона.",
+          "It closes the same dates on Avito, Sutochno.ru, Ostrovok and Yandex Travel straight away — in a minute, not whenever the owner gets to his phone."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверять каждый час",
+          "Check calendars hourly"
+        ],
+        "w": [
+          "Агент поиска конфликтов",
+          "Conflict detection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          0
+        ],
+        "t": [
+          "Раз в час агент поиска конфликтов сверяет календари всех площадок и ловит даты, которые площадка не закрыла.",
+          "Every hour the conflict detection agent compares all the platform calendars and catches dates a platform failed to close."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить варианты",
+          "Offer options"
+        ],
+        "w": [
+          "Агент поиска конфликтов",
+          "Conflict detection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Если площадка не приняла закрытие или нашёлся конфликт, агент пишет хозяину в Telegram с вариантами: свободная квартира на те же даты, перенос, компенсация.",
+          "If a platform rejected the closure or a conflict turned up, the agent writes to the owner in Telegram with options: a free apartment for the same dates, a date change, compensation."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить, кому отказать",
+          "Decide whom to turn down"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Какому гостю отказать, решает хозяин — по готовым вариантам и раньше, чем гость приедет.",
+          "The owner decides which guest to turn down — from ready options and before the guest arrives."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Договориться о переселении",
+          "Arrange the relocation"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "О переселении хозяин договаривается сам. Двойных бронирований — два в год вместо десяти.",
+          "The owner arranges the relocation himself. Double bookings are down to two a year instead of ten."
+        ]
+      }
+    ],
+    "end": [
+      "Календари и конфликты — агентам. Отказы и переселение — хозяину.",
+      "Calendars and conflicts — to the agents. Turn-downs and moves — to the owner."
+    ]
+  },
+  "s19-03": {
+    "ru": "7ce084034c",
+    "unit": "hour",
+    "title": [
+      "Как сократить время на одно заселение / с 60 до 6 минут",
+      "How to cut the time per check-in / from 60 to 6 minutes"
+    ],
+    "kc": [
+      "время на заселение",
+      "time per check-in"
+    ],
+    "stages": [
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Инструкция",
+        "Instructions"
+      ],
+      [
+        "Заселение",
+        "Check-in"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Взять паспорт на месте",
+          "Take the passport on site"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.15,
+          9
+        ],
+        "t": [
+          "Паспорт хозяин фотографировал при встрече, договор подписывали на капоте — по 8 минут на каждое из 70 заселений в месяц.",
+          "The owner photographed the passport at the meeting and the contract was signed on the car hood — 8 minutes for each of 70 check-ins a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Объяснить дорогу",
+          "Explain the way"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.2,
+          12
+        ],
+        "t": [
+          "Где подъезд, какой код домофона, как открыть замок — всё это хозяин объяснял по телефону, по 10 минут на гостя.",
+          "Which entrance, what the intercom code is, how to open the lock — the owner explained it all by phone, 10 minutes per guest."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Встретить у подъезда",
+          "Meet at the entrance"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.6,
+          40
+        ],
+        "t": [
+          "Чаще хозяин встречал гостей сам: дорога и ожидание у подъезда — по полчаса и больше, а опоздавшие срывали ему вечер.",
+          "More often the owner met guests himself: the drive over and the wait at the entrance took half an hour or more, and late guests ruined his evening."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Снова объяснить вход",
+          "Explain the entrance again"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.2,
+          9
+        ],
+        "loop": [
+          "не нашёл вход — звонит снова",
+          "can’t find it — calls again"
+        ],
+        "t": [
+          "Гость всё равно звонил: не находил подъезд, не открывался замок. Ранние звонили в 6 утра.",
+          "The guest still called: could not find the entrance, the lock would not open. Early arrivals called at 6 a.m."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Прислать договор и анкету",
+          "Send contract and form"
+        ],
+        "w": [
+          "Агент документов гостя",
+          "Guest documents agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.5,
+          1
+        ],
+        "t": [
+          "После брони агент документов гостя присылает договор на подпись и просит данные паспорта — до приезда, а не на капоте.",
+          "After the booking the guest documents agent sends the contract to sign and asks for passport details — before arrival, not on the car hood."
+        ]
+      },
+      {
+        "s": 0,
+        "alt": [
+          "Проблемный гость?",
+          "A problem guest?"
+        ],
+        "n": [
+          "Решить с гостем",
+          "Sort it out with the guest"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Если гость не прислал документы или вместо пары едет компания, агент зовёт хозяина — решать ему.",
+          "If the guest has not sent documents or a group is coming instead of a couple, the agent calls in the owner — it is his decision."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Прислать маршрут с фото",
+          "Send the photo route"
+        ],
+        "w": [
+          "Агент инструкций заселения",
+          "Check-in instruction agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "За день до заезда агент инструкций заселения отправляет в WhatsApp инструкцию с фото маршрута от метро до двери.",
+          "The day before arrival the check-in instruction agent sends a WhatsApp guide with photos of the route from the metro to the door."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Выдать код после доплаты",
+          "Send the code once paid"
+        ],
+        "w": [
+          "Агент доступа к замку",
+          "Lock access agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "В день заезда после доплаты агент доступа к замку выдаёт код умного замка или сейфа с ключами — встречать гостя не нужно.",
+          "On arrival day, once the balance is paid, the lock access agent sends the code for the smart lock or key safe — no one needs to meet the guest."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить заселение",
+          "Confirm the check-in"
+        ],
+        "w": [
+          "Агент доступа к замку",
+          "Lock access agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          1,
+          0
+        ],
+        "t": [
+          "Если гость за час не подтвердил заселение, агент пишет ему и предупреждает хозяина.",
+          "If the guest has not confirmed check-in within an hour, the agent writes to them and warns the owner."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Приехать, если замок сбоит",
+          "Come if the lock fails"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          5.5
+        ],
+        "t": [
+          "Хозяин подключается, только если замок не сработал или гость потерялся, — 6 минут на заселение вместо часа.",
+          "The owner steps in only if the lock failed or the guest got lost — 6 minutes per check-in instead of an hour."
+        ]
+      }
+    ],
+    "end": [
+      "Документы, маршрут и код — агентам. Проблемные гости — хозяину.",
+      "Papers, route and code — to the agents. Problem guests — to the owner."
+    ]
+  },
+  "s19-04": {
+    "ru": "7e02b9a927",
+    "unit": "hour",
+    "title": [
+      "Как в 4 раза сократить / заезды в неубранную квартиру",
+      "How to cut check-ins / into an uncleaned apartment 4x"
+    ],
+    "kc": [
+      "заезды в неубранную",
+      "uncleaned check-ins"
+    ],
+    "stages": [
+      [
+        "Задание уборщице",
+        "Cleaner’s task"
+      ],
+      [
+        "Уборка",
+        "Cleaning"
+      ],
+      [
+        "Готово",
+        "Ready"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Задание по памяти",
+          "Task from memory"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.2,
+          10
+        ],
+        "t": [
+          "Хозяйка по памяти писала уборщице в WhatsApp, где и когда убирать, — около 60 уборок в месяц, по 10 минут на каждую.",
+          "The owner texted the cleaner on WhatsApp from memory about where and when to clean — about 60 cleanings a month, 10 minutes each."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Сверить выезды и заезды",
+          "Match exits and arrivals"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.3,
+          6
+        ],
+        "t": [
+          "Поздние выезды и ранние заезды с бронями на Авито сверялись не всегда — об этом уборщица узнавала уже на месте.",
+          "Late check-outs and early check-ins were not always checked against the Avito bookings — the cleaner found out on the spot."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Ждать у закрытой двери",
+          "Wait at a locked door"
+        ],
+        "w": [
+          "Уборщица",
+          "Cleaner"
+        ],
+        "x": "ai",
+        "r": 350,
+        "a": [
+          1,
+          8
+        ],
+        "t": [
+          "Если гость выезжал позже, уборщица ждала у двери по часу или уезжала — около 8 часов в месяц впустую.",
+          "If a guest checked out late, the cleaner waited at the door for an hour or left — about 8 hours a month wasted."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Убрать квартиру",
+          "Clean the apartment"
+        ],
+        "w": [
+          "Уборщица",
+          "Cleaner"
+        ],
+        "x": "human",
+        "r": 350,
+        "ns": 1,
+        "t": [
+          "Убирала уборщица без чек-листа: что-то забывалось, а если она не успевала к 14:00, гость заходил к неубранной постели.",
+          "The cleaner worked without a checklist: things were missed, and if she was not done by 2 p.m., the guest walked in to an unmade bed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить по звонку",
+          "Check by phone"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.3,
+          5
+        ],
+        "t": [
+          "Готова ли квартира, хозяйка узнавала звонком уборщице. Каждый двенадцатый гость заходил в неубранную квартиру.",
+          "The owner phoned the cleaner to find out whether the apartment was ready. One guest in twelve walked into an uncleaned apartment."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0,
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать график из броней",
+          "Build the schedule"
+        ],
+        "w": [
+          "Агент графика уборок",
+          "Cleaning schedule agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент графика уборок собирает из броней график: окно между выездом и заездом, адрес, особенности квартиры.",
+          "The cleaning schedule agent builds the schedule from the bookings: the window between check-out and check-in, the address, the apartment’s quirks."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Договориться о времени",
+          "Agree times with guests"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          3
+        ],
+        "t": [
+          "О раннем заезде и позднем выезде с гостями договаривается хозяйка — агент сразу учитывает это в графике.",
+          "The owner agrees early check-ins and late check-outs with guests — and the agent puts them into the schedule at once."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Прислать задание утром",
+          "Send the morning task"
+        ],
+        "w": [
+          "Агент графика уборок",
+          "Cleaning schedule agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.02,
+          0
+        ],
+        "t": [
+          "Утром агент отправляет уборщице задания в Telegram с чек-листом по каждой квартире.",
+          "In the morning the agent sends the cleaner her tasks in Telegram with a checklist for each apartment."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сдвинуть время уборки",
+          "Shift the cleaning time"
+        ],
+        "w": [
+          "Агент сдвига времени",
+          "Time shift agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Если гость выезжает позже, агент сдвига времени двигает окно уборки и предупреждает уборщицу — к закрытой двери она не едет.",
+          "If a guest checks out late, the time shift agent moves the cleaning window and warns the cleaner, so she does not go to a locked door."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Убрать квартиру",
+          "Clean the apartment"
+        ],
+        "w": [
+          "Уборщица",
+          "Cleaner"
+        ],
+        "x": "human",
+        "r": 350,
+        "ns": 1,
+        "t": [
+          "Убирает по-прежнему уборщица — но по чек-листу и в окно, которое подходит к броням.",
+          "The cleaner still does the cleaning — but with a checklist and in a window that fits the bookings."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Уборщица не успевает?",
+          "Cleaner running late?"
+        ],
+        "n": [
+          "Позвать вторую уборщицу",
+          "Call in a second cleaner"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Если уборщица не успевает, агент сразу пишет хозяйке: она решает, звать ли вторую уборщицу.",
+          "If the cleaner is running late, the agent writes to the owner straight away, and she decides whether to call in a second cleaner."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Сверить фотоотчёт",
+          "Check the photo report"
+        ],
+        "w": [
+          "Агент фотоотчётов",
+          "Photo report agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент фотоотчётов сверяет фото с чек-листом и отмечает квартиру готовой. Заездов в неубранную квартиру — 2% вместо 8%.",
+          "The photo report agent checks the photos against the checklist and marks the apartment ready. Check-ins into an uncleaned apartment are down to 2% from 8%."
+        ]
+      }
+    ],
+    "end": [
+      "График и фотоотчёты — агентам. Ранние заезды — хозяйке.",
+      "Schedules and photos — to the agents. Early check-ins — to the owner."
+    ]
+  },
+  "s19-05": {
+    "ru": "d994af296e",
+    "unit": "day",
+    "title": [
+      "Как получать отзывы / от 30% гостей вместо 15%",
+      "How to get reviews / from 30% of guests instead of 15%"
+    ],
+    "kc": [
+      "оставили отзыв",
+      "left a review"
+    ],
+    "stages": [
+      [
+        "Выезд",
+        "Check-out"
+      ],
+      [
+        "Просьба об отзыве",
+        "Review request"
+      ],
+      [
+        "Ответ на отзыв",
+        "Review reply"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Проводить гостя",
+          "See the guest off"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "ns": 1,
+        "t": [
+          "В день выезда хозяйка прощалась с гостями и принимала ключи — около 80 выездов в месяц в сезон.",
+          "On check-out day the owner said goodbye to guests and took back the keys — about 80 check-outs a month in season."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Попросить отзыв изредка",
+          "Ask for a review, rarely"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          1.5
+        ],
+        "t": [
+          "Об отзывах хозяйка вспоминала редко, и довольные гости уезжали молча.",
+          "The owner rarely remembered to ask for reviews, and happy guests left without a word."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Найти новые отзывы",
+          "Find new reviews"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          3
+        ],
+        "t": [
+          "Новые отзывы на Авито, Суточно.ру и Яндекс Картах она находила случайно, заходя на каждую площадку.",
+          "She came across new reviews on Avito, Sutochno.ru and Yandex Maps by chance, checking each platform in turn."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Ответить через неделю",
+          "Reply a week later"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          7,
+          4
+        ],
+        "t": [
+          "Отвечала через неделю или не отвечала вовсе. Писали в основном недовольные: отзыв оставляли 15% гостей.",
+          "She replied a week later or not at all. Mostly unhappy guests wrote: 15% of guests left a review."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Поговорить с недовольным",
+          "Talk to the unhappy guest"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "С недовольным гостем хозяйка разговаривала, когда жалоба уже висела на площадке.",
+          "The owner talked to an unhappy guest when the complaint was already up on the platform."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проводить гостя",
+          "See the guest off"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "ns": 1,
+        "t": [
+          "Провожает гостей и принимает ключи по-прежнему хозяйка.",
+          "The owner still sees the guests off and takes back the keys herself."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Прислать ссылку на отзыв",
+          "Thank and send the link"
+        ],
+        "w": [
+          "Агент просьб об отзыве",
+          "Review request agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "В день выезда агент просьб об отзыве благодарит гостя и присылает ссылку на отзыв там, где была бронь, — на Авито, Суточно.ру или Яндекс Картах.",
+          "On check-out day the review request agent thanks the guest and sends a review link for the platform of the booking — Avito, Sutochno.ru or Yandex Maps."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить через 2 дня",
+          "Remind after 2 days"
+        ],
+        "w": [
+          "Агент напоминаний",
+          "Reminder agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          2,
+          0
+        ],
+        "t": [
+          "Через два дня агент напоминаний пишет тем, кто не ответил, — один раз и без навязчивости.",
+          "Two days later the reminder agent writes to those who did not respond — once, without being pushy."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Заметить новый отзыв",
+          "Catch a new review"
+        ],
+        "w": [
+          "Агент ответов на отзывы",
+          "Review reply agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент ответов на отзывы видит каждый новый отзыв на всех трёх площадках в тот же день.",
+          "The review reply agent sees every new review on all three platforms the same day."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Ответить в тоне хозяйки",
+          "Reply in the owner’s tone"
+        ],
+        "w": [
+          "Агент ответов на отзывы",
+          "Review reply agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Ответ он пишет в тоне хозяйки и публикует сам. Отзыв теперь оставляет каждый третий гость — 30% вместо 15%.",
+          "It writes the reply in the owner’s tone and posts it. Now every third guest leaves a review — 30% instead of 15%."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить ответ на критику",
+          "Approve a critical reply"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          1.5
+        ],
+        "t": [
+          "Ответ на критику уходит только после одобрения хозяйки. С недовольными она говорит сама и решает, чем компенсировать.",
+          "A reply to criticism goes out only after the owner approves it. She talks to unhappy guests herself and decides how to compensate."
+        ]
+      }
+    ],
+    "end": [
+      "Просьбы и ответы — агентам. Ответы на критику — хозяйке.",
+      "Requests and replies — to the agents. Replies to criticism — to the owner."
+    ]
+  },
+  "s19-06": {
+    "ru": "4fecb1e64a",
+    "unit": "day",
+    "title": [
+      "Как зарабатывать на квартире / на 35 тыс. ₽ в месяц больше",
+      "How to earn ₽35k more / per apartment per month"
+    ],
+    "kc": [
+      "выручка с квартиры",
+      "apartment revenue"
+    ],
+    "stages": [
+      [
+        "Спрос",
+        "Demand"
+      ],
+      [
+        "Цена на ночь",
+        "Nightly price"
+      ],
+      [
+        "Площадки",
+        "Platforms"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Узнать о событии поздно",
+          "Learn of an event too late"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          14,
+          1
+        ],
+        "t": [
+          "Про концерты и выставки хозяин узнавал, когда квартиры уже были проданы по обычной цене.",
+          "The owner heard about concerts and exhibitions when the apartments had already been sold at the usual price."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Глянуть цены соседей",
+          "Glance at neighbors’ prices"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Цены похожих квартир на Авито и Суточно.ру он смотрел перед сезоном — пару вечеров, и то на глаз.",
+          "He looked at prices of similar apartments on Avito and Sutochno.ru before the season — a couple of evenings, and only by eye."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поставить цену на сезон",
+          "Set one price per season"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          1
+        ],
+        "t": [
+          "Цену меняли пару раз в год: летом дороже, зимой дешевле. Все 90 ночей в месяц шли по одной цене.",
+          "The price changed a couple of times a year: higher in summer, lower in winter. All 90 nights a month went at one price."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обновить цены на площадках",
+          "Update platform prices"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Новую цену хозяин вручную переписывал на Авито, Суточно.ру и Островке для каждой из трёх квартир.",
+          "The owner retyped each new price by hand on Avito, Sutochno.ru and Ostrovok for each of the three apartments."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Скинуть цену накануне",
+          "Cut the price last minute"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Пустые будни в несезон он иногда пробовал продать скидкой накануне — чаще они так и стояли пустыми.",
+          "He sometimes tried to sell empty off-season weekdays at a discount the day before — more often they just stayed empty."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Следить за афишей",
+          "Watch the event listings"
+        ],
+        "w": [
+          "Агент календаря событий",
+          "Event calendar agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Каждый день агент календаря событий смотрит концерты, выставки и праздники в Яндекс Афише — о спросе хозяин знает заранее.",
+          "Every day the event calendar agent checks concerts, exhibitions and holidays on Yandex Afisha, so the owner knows about demand in advance."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Собрать цены соседей",
+          "Collect neighbors’ prices"
+        ],
+        "w": [
+          "Агент цен конкурентов",
+          "Competitor price agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент цен конкурентов собирает цены похожих квартир на Авито и Суточно.ру и загрузку на свои даты.",
+          "At the same time the competitor price agent collects prices of similar apartments on Avito and Sutochno.ru and the occupancy for its own dates."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Задать минимум и правила",
+          "Set the floor and rules"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Минимальную цену и правила скидок задаёт хозяин — агенты за них не выходят.",
+          "The owner sets the minimum price and the discount rules, and the agents stay within them."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать цену на ночь",
+          "Price each night"
+        ],
+        "w": [
+          "Агент цены на ночь",
+          "Nightly price agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент цены на ночь предлагает цену на каждую ночь — по событиям, загрузке и ценам соседей, а не одну на сезон.",
+          "The nightly price agent proposes a price for every night — based on events, occupancy and neighbors’ prices, not one for the season."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Пиковая дата?",
+          "A peak date?"
+        ],
+        "n": [
+          "Одобрить пиковую цену",
+          "Approve the peak price"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Цены на пиковые даты агент ставит только после одобрения хозяина; длительное проживание тоже решает он.",
+          "The agent sets prices for peak dates only after the owner approves them; long stays are also his call."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Обновить цены на площадках",
+          "Update platform prices"
+        ],
+        "w": [
+          "Агент цены на ночь",
+          "Nightly price agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "После одобрения агент сам обновляет цены на Авито, Суточно.ру и Островке. Квартира приносит 125 тыс. ₽ в месяц вместо 90.",
+          "Once approved, the agent updates the prices on Avito, Sutochno.ru and Ostrovok itself. An apartment brings in ₽125k a month instead of ₽90k."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Дать скидку за 3 дня",
+          "Discount 3 days out"
+        ],
+        "w": [
+          "Агент цены на ночь",
+          "Nightly price agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Пустые будни агент за три дня до даты предлагает продать со скидкой — в пределах правил хозяина.",
+          "Three days before an empty weekday the agent suggests selling it at a discount — within the owner’s rules."
+        ]
+      }
+    ],
+    "end": [
+      "Цены на каждую ночь — агентам. Пиковые даты — хозяину.",
+      "Nightly prices — to the agents. Peak dates — to the owner."
+    ]
+  },
+  "s19-07": {
+    "ru": "3bc99a1a01",
+    "unit": "day",
+    "title": [
+      "Как поднять конверсию объявлений / в брони на 75%",
+      "How to raise listing-to-booking / conversion by 75%"
+    ],
+    "kc": [
+      "конверсия в бронь",
+      "booking conversion"
+    ],
+    "stages": [
+      [
+        "Статистика",
+        "Statistics"
+      ],
+      [
+        "Правки",
+        "Edits"
+      ],
+      [
+        "Публикация",
+        "Publishing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Заглянуть в статистику",
+          "Glance at the stats"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          30,
+          1
+        ],
+        "t": [
+          "Просмотры и брони на Авито, Суточно.ру и Островке хозяйка смотрела редко: почему квартиры смотрят, но не бронируют, она не знала.",
+          "The owner rarely looked at views and bookings on Avito, Sutochno.ru and Ostrovok, and did not know why people viewed but did not book."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Сравнить на глаз",
+          "Compare by eye"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          3,
+          2
+        ],
+        "t": [
+          "Похожие квартиры рядом она открывала время от времени и сравнивала на глаз — без цифр.",
+          "Now and then she opened similar apartments nearby and compared them by eye — without numbers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переписать текст к сезону",
+          "Rewrite for the season"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          14,
+          3
+        ],
+        "t": [
+          "Тексты остались с начала: фото до ремонта, о парковке и виде на море ни слова. Обновлять их к сезону было некогда.",
+          "The texts dated from the start: photos from before the renovation, not a word about parking or the sea view. There was no time to update them for the season."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обновить три площадки",
+          "Update three platforms"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          3
+        ],
+        "t": [
+          "Каждую правку хозяйка вносила вручную на трёх площадках для трёх объектов, и правила на площадках расходились.",
+          "The owner made every edit by hand on three platforms for three properties, and the rules on the platforms drifted apart."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Понять, помогло ли",
+          "See if it helped"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          30,
+          1
+        ],
+        "t": [
+          "Помогла ли правка, никто не замерял: конверсия из просмотров в бронь держалась на 1,2%.",
+          "Nobody measured whether an edit helped: conversion from views to bookings stayed at 1.2%."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать статистику",
+          "Collect the stats"
+        ],
+        "w": [
+          "Агент статистики объявлений",
+          "Listing statistics agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Раз в неделю агент статистики объявлений собирает просмотры, избранное и брони на Авито, Суточно.ру и Островке.",
+          "Once a week the listing statistics agent collects views, favorites and bookings on Avito, Sutochno.ru and Ostrovok."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Сравнить с соседями",
+          "Compare with neighbors"
+        ],
+        "w": [
+          "Агент сравнения с соседями",
+          "Neighbor comparison agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент сравнения с соседями ставит их рядом с похожими квартирами поблизости: цена, фото, удобства.",
+          "The neighbor comparison agent sets them against similar apartments nearby: price, photos, amenities."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить правки",
+          "Suggest edits"
+        ],
+        "w": [
+          "Агент текстов и фото",
+          "Text and photo agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.2,
+          0
+        ],
+        "t": [
+          "Агент текстов и фото предлагает правки: заголовок, первые фото, описание под сезон и тип гостей, неотмеченные удобства.",
+          "The text and photo agent suggests edits: the headline, the first photos, a description for the season and type of guest, amenities not yet ticked."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выбрать правки",
+          "Choose the edits"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Хозяйка выбирает правки в Telegram и решает про условия: залог, животные, минимальный срок проживания.",
+          "The owner picks the edits in Telegram and decides on terms: deposit, pets, minimum stay."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переснять фото",
+          "Reshoot the photos"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          3,
+          1.5
+        ],
+        "par": 1,
+        "t": [
+          "Если агент советует новые первые фото, хозяйка переснимает квартиру сама — например, с парковкой и видом на море.",
+          "If the agent recommends new lead photos, the owner reshoots the apartment herself — for example, with the parking and the sea view."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Обновить объявления",
+          "Update the listings"
+        ],
+        "w": [
+          "Агент текстов и фото",
+          "Text and photo agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "После одобрения агент обновляет объявления на всех трёх площадках сразу и одинаково.",
+          "Once approved, the agent updates the listings on all three platforms at once and in the same way."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Замерить через 2 недели",
+          "Measure after 2 weeks"
+        ],
+        "w": [
+          "Агент статистики объявлений",
+          "Listing statistics agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          14,
+          0.5
+        ],
+        "t": [
+          "Через две недели агент статистики показывает, что изменилось. Конверсия из просмотров в бронь — 2,1% вместо 1,2%.",
+          "Two weeks later the statistics agent shows what changed. Conversion from views to bookings is 2.1% instead of 1.2%."
+        ]
+      }
+    ],
+    "end": [
+      "Статистика и правки — агентам. Фото и условия — хозяйке.",
+      "Stats and edits — to the agents. Photos and terms — to the owner."
+    ]
+  },
+  "s19-08": {
+    "ru": "bb9dd773ed",
+    "unit": "hour",
+    "title": [
+      "Как сократить ущерб от гостей за свой счёт / с 60 до 15 тыс. ₽ в год",
+      "How to cut out-of-pocket guest damage / from ₽60k to ₽15k a year"
+    ],
+    "kc": [
+      "ущерб за свой счёт",
+      "out-of-pocket damage"
+    ],
+    "stages": [
+      [
+        "Выезд",
+        "Check-out"
+      ],
+      [
+        "Осмотр",
+        "Inspection"
+      ],
+      [
+        "Удержание",
+        "Deduction"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Вернуть залог при выезде",
+          "Refund at check-out"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.1,
+          2
+        ],
+        "t": [
+          "Залог 5000 ₽ хозяин возвращал при выезде, не дожидаясь уборки, — около 55 выездов в месяц.",
+          "The owner returned the ₽5,000 deposit at check-out without waiting for the cleaning — about 55 check-outs a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти порчу при уборке",
+          "Find damage while cleaning"
+        ],
+        "w": [
+          "Уборщица",
+          "Cleaner"
+        ],
+        "x": "human",
+        "r": 350,
+        "a": [
+          2,
+          3
+        ],
+        "t": [
+          "Сломанный стул или прожжённое покрывало уборщица находила, когда гость уже уехал.",
+          "The cleaner found a broken chair or a burnt bedspread when the guest had already left."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Вспомнить, как было",
+          "Recall how it was"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Фото «до» не было: хозяин вспоминал, был ли стул целым при заезде, и предъявить гостю было нечего.",
+          "There were no “before” photos: the owner tried to remember whether the chair was intact at check-in, and had nothing to show the guest."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Написать гостю",
+          "Message the guest"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          24,
+          3
+        ],
+        "t": [
+          "Гостю писали, когда залог давно вернули: тот отмалчивался, а площадка спор без фото не принимала.",
+          "The guest was contacted long after the deposit was returned: they went quiet, and the platform would not take a dispute without photos."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Починить за свой счёт",
+          "Repair at own expense"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "a": [
+          48,
+          5
+        ],
+        "t": [
+          "Ремонт и замену хозяин оплачивал сам — около 60 тыс. ₽ в год.",
+          "The owner paid for repairs and replacements himself — about ₽60k a year."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "s": 0,
+        "n": [
+          "Хранить эталонные фото",
+          "Keep reference photos"
+        ],
+        "w": [
+          "Агент эталонных фото",
+          "Reference photo agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0.5
+        ],
+        "t": [
+          "Агент эталонных фото хранит на Яндекс Диске снимки каждой квартиры в порядке — с ними и сравнивают.",
+          "The reference photo agent keeps photos of each apartment in good order on Yandex Disk — they are the benchmark."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Снять фото после выезда",
+          "Shoot after check-out"
+        ],
+        "w": [
+          "Уборщица",
+          "Cleaner"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "После выезда уборщица снимает квартиру с тех же ракурсов и отправляет фото в Telegram.",
+          "After check-out the cleaner photographs the apartment from the same angles and sends the photos in Telegram."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сравнить с эталоном",
+          "Compare with the reference"
+        ],
+        "w": [
+          "Агент проверки после выезда",
+          "Post-check-out inspection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент проверки после выезда сравнивает фото с эталоном и отмечает повреждения и пропажи — пока гость ещё на связи.",
+          "The post-check-out inspection agent compares the photos with the reference and flags damage and missing items while the guest is still reachable."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Посчитать удержание",
+          "Price the damage"
+        ],
+        "w": [
+          "Агент расчёта удержания",
+          "Deduction calculation agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.2,
+          0.3
+        ],
+        "t": [
+          "Агент расчёта удержания считает стоимость по прайсу замены и готовит гостю сообщение с фото «до» и «после».",
+          "The deduction calculation agent prices the damage from the replacement price list and drafts a message to the guest with “before” and “after” photos."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Решить, удерживать ли",
+          "Decide on the deduction"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          24,
+          2
+        ],
+        "t": [
+          "Удерживать ли сумму, решает хозяин и сам говорит с гостем. За свой счёт — 15 тыс. ₽ в год вместо 60.",
+          "The owner decides whether to withhold the amount and talks to the guest himself. Out of pocket is ₽15k a year instead of ₽60k."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Гость спорит?",
+          "Guest disputes it?"
+        ],
+        "n": [
+          "Вести спор с площадкой",
+          "Dispute with the platform"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Если гость не согласен, спор с площадкой ведёт хозяин — уже с фото «до» и «после» на руках.",
+          "If the guest disagrees, the owner takes the dispute to the platform — now with “before” and “after” photos in hand."
+        ]
+      },
+      {
+        "from": [
+          0
+        ],
+        "s": 2,
+        "n": [
+          "Вернуть залог",
+          "Refund the deposit"
+        ],
+        "w": [
+          "Агент проверки после выезда",
+          "Post-check-out inspection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          3,
+          0
+        ],
+        "t": [
+          "Залог возвращается только после проверки: агент проверки после выезда даёт знать, что всё в порядке или что сумма удержана.",
+          "The deposit is returned only after the check: the inspection agent confirms that all is in order or that an amount has been withheld."
+        ]
+      }
+    ],
+    "end": [
+      "Сверка фото и расчёт — агентам. Удержание и споры — хозяину.",
+      "Photo checks and sums — to the agents. Withholding and disputes — to the owner."
+    ]
+  },
+  "s19-09": {
+    "ru": "287009af53",
+    "unit": "day",
+    "title": [
+      "Как сводить доходы и расходы четырёх объектов / за 1 час вместо 8",
+      "How to reconcile four properties’ income and costs / in 1 hour instead of 8"
+    ],
+    "kc": [
+      "время на учёт",
+      "bookkeeping time"
+    ],
+    "stages": [
+      [
+        "Доходы",
+        "Income"
+      ],
+      [
+        "Расходы и налог",
+        "Costs and tax"
+      ],
+      [
+        "Прибыль",
+        "Profit"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Выгрузить выплаты площадок",
+          "Export platform payouts"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          1.5
+        ],
+        "t": [
+          "Выплаты с Авито, Суточно.ру и Островка хозяин выгружал по одной площадке, а прямые переводы искал в интернет-банке, — около 60 броней в месяц.",
+          "The owner exported payouts from Avito, Sutochno.ru and Ostrovok one platform at a time and hunted for direct transfers in online banking — about 60 bookings a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Собрать чеки и переводы",
+          "Gather receipts"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          2
+        ],
+        "t": [
+          "Расходы — около 80 в месяц — приходили чеками и переводами уборщице, и хозяин разбирал их по памяти.",
+          "Costs — about 80 a month — came as receipts and transfers to the cleaner, and the owner sorted them from memory."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Разнести по объектам",
+          "Split by property"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          2.5
+        ],
+        "t": [
+          "Каждый расход он вручную разносил по четырём объектам в Google Таблице: комиссии, уборки, расходники, коммуналка.",
+          "He allocated each cost by hand to the four properties in a Google Sheet: commissions, cleaning, supplies, utilities."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать налог",
+          "Work out the tax"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          0.5
+        ],
+        "t": [
+          "Налог самозанятого сверял с «Моим налогом» отдельно, в конце месяца.",
+          "He checked the self-employed tax against the My Tax app separately, at the end of the month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Свести прибыль",
+          "Total up the profit"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          1.5
+        ],
+        "t": [
+          "Всего — два вечера в месяц, 8 часов. И всё равно было неясно, какая квартира тянет вниз.",
+          "In all, two evenings a month, 8 hours. And it was still unclear which apartment was dragging things down."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать выплаты",
+          "Collect payouts"
+        ],
+        "w": [
+          "Агент сбора выплат и расходов",
+          "Payout and expense collection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент сбора выплат и расходов сам забирает выплаты площадок и прямые оплаты из интернет-банка.",
+          "The payout and expense collection agent pulls platform payouts and direct payments from online banking itself."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Разнести расходы",
+          "Allocate costs"
+        ],
+        "w": [
+          "Агент сбора выплат и расходов",
+          "Payout and expense collection agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0.2
+        ],
+        "t": [
+          "Расходы из банка и чеков он разносит по четырём объектам: комиссии, уборки, расходники, коммуналка.",
+          "It allocates costs from the bank and receipts to the four properties: commissions, cleaning, supplies, utilities."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Непонятный расход?",
+          "An unclear cost?"
+        ],
+        "n": [
+          "Уточнить у хозяина",
+          "Ask the owner"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "t": [
+          "Если чек или перевод не удаётся отнести к квартире, агент спрашивает хозяина, а не угадывает.",
+          "If a receipt or transfer cannot be matched to an apartment, the agent asks the owner instead of guessing."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать налог",
+          "Work out the tax"
+        ],
+        "w": [
+          "Агент прибыли по объектам",
+          "Property profit agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Агент прибыли по объектам считает налог самозанятого по данным «Моего налога».",
+          "The property profit agent works out the self-employed tax from the My Tax data."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Прислать сводку",
+          "Send the summary"
+        ],
+        "w": [
+          "Агент прибыли по объектам",
+          "Property profit agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0.2
+        ],
+        "t": [
+          "Раз в месяц он присылает сводку в Яндекс Таблицах: прибыль, загрузка и средняя цена ночи по каждой квартире — и что изменилось.",
+          "Once a month it sends a summary in Yandex Sheets: profit, occupancy and average nightly rate for each apartment — and what changed."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Проверить цифры",
+          "Check the numbers"
+        ],
+        "w": [
+          "Хозяин",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.5,
+          0.6
+        ],
+        "t": [
+          "Хозяин проверяет цифры — час вместо восьми — и решает, какую квартиру продать, отремонтировать или сдать надолго.",
+          "The owner checks the numbers — 1 hour instead of 8 — and decides which apartment to sell, renovate or let long-term."
+        ]
+      }
+    ],
+    "end": [
+      "Сбор и подсчёт — агентам. Решения по квартирам — хозяину.",
+      "Collecting and counting — to the agents. Property decisions — to the owner."
+    ]
+  },
+  "s19-10": {
+    "ru": "72eb5cbad1",
+    "unit": "day",
+    "title": [
+      "Как сократить срочные походы за расходниками / с 15 до 2 в месяц",
+      "How to cut emergency supply runs / from 15 to 2 a month"
+    ],
+    "kc": [
+      "срочные походы",
+      "emergency runs"
+    ],
+    "stages": [
+      [
+        "Остатки",
+        "Stock"
+      ],
+      [
+        "Прогноз",
+        "Forecast"
+      ],
+      [
+        "Закупка",
+        "Purchase"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Узнать от уборщицы",
+          "Hear it from the cleaner"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          2
+        ],
+        "t": [
+          "О том, что закончилось, хозяйка узнавала от уборщицы в последний момент — перед заездом гостя.",
+          "The owner learned from the cleaner that something had run out at the last moment — just before a guest arrived."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Вспомнить, что где лежит",
+          "Recall what is where"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.5,
+          2
+        ],
+        "t": [
+          "Что лежит в какой из трёх квартир, она помнила примерно: одного не хватало, другое копилось в шкафу.",
+          "She only roughly remembered what was in which of the three apartments: one thing ran short while another piled up in the cupboard."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Прикинуть бельё на глаз",
+          "Guess the linen by eye"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          1,
+          1
+        ],
+        "t": [
+          "Комплектов белья то оказывалось лишние, то в обрез: расход под 45 заездов в месяц никто не считал.",
+          "There were either spare linen sets or barely enough: nobody worked out usage for 45 check-ins a month."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сбегать в магазин у дома",
+          "Run to the corner shop"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "a": [
+          0.2,
+          8
+        ],
+        "t": [
+          "Туалетную бумагу и кофе докупали в магазине у дома втридорога — около 15 походов в месяц. На расходники уходило 24 тыс. ₽.",
+          "Toilet paper and coffee were bought at the corner shop at a steep markup — about 15 trips a month. Supplies cost ₽24k."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Отметить остатки",
+          "Log what is left"
+        ],
+        "w": [
+          "Уборщица",
+          "Cleaner"
+        ],
+        "x": "human",
+        "r": 350,
+        "b": [
+          0.01,
+          1.5
+        ],
+        "t": [
+          "После уборки уборщица отмечает в Telegram, что осталось, — пара минут на квартиру.",
+          "After cleaning, the cleaner notes in Telegram what is left — a couple of minutes per apartment."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Вести остатки по квартирам",
+          "Track stock per apartment"
+        ],
+        "w": [
+          "Агент остатков по квартирам",
+          "Apartment stock agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          0
+        ],
+        "t": [
+          "Агент остатков по квартирам ведёт в Яндекс Таблицах, сколько чего лежит в каждой из трёх квартир.",
+          "The apartment stock agent keeps track in Yandex Sheets of how much of everything is in each of the three apartments."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Посчитать расход по броням",
+          "Forecast use from bookings"
+        ],
+        "w": [
+          "Агент прогноза расхода",
+          "Consumption forecast agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Агент прогноза расхода по броням на две недели вперёд считает, сколько уйдёт бумаги, кофе и комплектов белья.",
+          "From bookings two weeks ahead, the consumption forecast agent works out how much paper, coffee and linen will be used."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напомнить сменить бельё",
+          "Remind to replace linen"
+        ],
+        "w": [
+          "Агент прогноза расхода",
+          "Consumption forecast agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.01,
+          0
+        ],
+        "par": 1,
+        "t": [
+          "Он же напоминает, когда пора менять полотенца и бельё.",
+          "It also reminds the owner when it is time to replace towels and bed linen."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Собрать заказ на неделю",
+          "Build the weekly order"
+        ],
+        "w": [
+          "Агент заказа расходников",
+          "Supply order agent"
+        ],
+        "x": "ai",
+        "r": 1000,
+        "b": [
+          0.1,
+          0
+        ],
+        "t": [
+          "Раз в неделю агент заказа расходников собирает заказ на Ozon или Wildberries с доставкой в ближайший пункт выдачи.",
+          "Once a week the supply order agent puts together an order on Ozon or Wildberries for delivery to the nearest pick-up point."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить заказ",
+          "Approve the order"
+        ],
+        "w": [
+          "Хозяйка",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Хозяйка утверждает заказ, выбирает бренды и решает, что брать оптом. Срочных походов — 2 в месяц вместо 15, расходы — 18 тыс. ₽ вместо 24.",
+          "The owner approves the order, picks the brands and decides what to buy in bulk. Emergency runs are down to 2 a month from 15, and supplies cost ₽18k instead of ₽24k."
+        ]
+      }
+    ],
+    "end": [
+      "Остатки и заказ — агентам. Бренды и опт — хозяйке.",
+      "Stock and orders — to the agents. Brands and bulk buys — to the owner."
+    ]
+  }
+}

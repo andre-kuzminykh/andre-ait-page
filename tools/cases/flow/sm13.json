@@ -1,0 +1,2686 @@
+{
+  "sm13-01": {
+    "ru": "13cda23c54",
+    "unit": "hour",
+    "title": [
+      "Как выставлять счёт на заказ / за 10 минут вместо 3 часов",
+      "How to issue an order invoice / in 10 minutes instead of 3 hours"
+    ],
+    "kc": [
+      "время до счёта",
+      "time to invoice"
+    ],
+    "stages": [
+      [
+        "Приём заказа",
+        "Order intake"
+      ],
+      [
+        "Сверка",
+        "Checking"
+      ],
+      [
+        "Счёт и резерв",
+        "Invoice and hold"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Перебить заказ в 1С",
+          "Re-key the order into 1C"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          660
+        ],
+        "t": [
+          "Менеджеры перебивали в 1С заказы из писем, фото и голосовых — около 120 в день, по четверть часа на каждый.",
+          "Managers re-keyed orders from emails, photos and voice messages into 1C — about 120 a day, a quarter of an hour each."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Угадать позиции клиента",
+          "Guess the client’s items"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.5,
+          440
+        ],
+        "t": [
+          "Позиции искали по тому, как их называет клиент, — среди 1 800 позиций номенклатуры, по памяти и поиском в 1С.",
+          "Items were looked up by the names clients used — among 1,800 catalog items, from memory and with 1C search."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Узнать остаток у склада",
+          "Check stock by phone"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.75,
+          260
+        ],
+        "t": [
+          "Остатки проверяли звонком на склад: дозвониться удавалось не сразу, и заказ ждал ответа.",
+          "Stock was checked by phoning the warehouse: getting through took a while, and the order waited for an answer."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить счёт и резерв",
+          "Invoice and reserve"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.25,
+          220
+        ],
+        "t": [
+          "Счёт и резерв менеджер создавал в 1С вручную — клиент получал счёт через 3 часа после заказа.",
+          "The manager created the invoice and reservation in 1C by hand — the client got the invoice 3 hours after ordering."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переделать счёт",
+          "Redo the invoice"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.5,
+          130
+        ],
+        "loop": [
+          "пересорт — заново",
+          "wrong item — redo"
+        ],
+        "t": [
+          "В каждом десятом заказе находили пересорт или старую цену — счёт переделывали, а клиент звонил выяснять.",
+          "Every tenth order had a wrong item or an old price — the invoice was redone, and the client called to sort it out."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Распознать заказ",
+          "Read the order"
+        ],
+        "w": [
+          "Агент приёма заказов",
+          "Order intake agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.02,
+          4
+        ],
+        "t": [
+          "Агент приёма заказов забирает заказы из Яндекс Почты, WhatsApp и Telegram и распознаёт позиции и количество — в письме, на фото, в Excel.",
+          "The order intake agent pulls orders from Yandex Mail, WhatsApp and Telegram and reads items and quantities — from an email, a photo or Excel."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с номенклатурой",
+          "Match to the catalog"
+        ],
+        "w": [
+          "Агент сопоставления номенклатуры",
+          "Catalog matching agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.02,
+          3
+        ],
+        "t": [
+          "Агент сопоставления номенклатуры находит позиции по прошлым заказам клиента и проверяет цену по его прайсу.",
+          "The catalog matching agent finds items from the client’s past orders and checks the price against the client’s price list."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить спорные заказы",
+          "Check doubtful orders"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.1,
+          110
+        ],
+        "t": [
+          "Заказы, в которых агент не уверен, получает менеджер и проверяет их за несколько минут — вместо того чтобы перебивать каждый.",
+          "Orders the agent is unsure about go to the manager, who checks them in a few minutes instead of re-keying every one."
+        ]
+      },
+      {
+        "from": [
+          2,
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Выставить счёт и резерв",
+          "Invoice and reserve"
+        ],
+        "w": [
+          "Агент счетов и резервов",
+          "Invoice and reservation agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.03,
+          2
+        ],
+        "t": [
+          "Агент счетов и резервов проверяет остаток, создаёт в 1С счёт и резерв и отправляет клиенту подтверждение — через 10 минут после заказа.",
+          "The invoice and reservation agent checks stock, creates the invoice and reservation in 1C and confirms to the client — 10 minutes after the order."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Не хватает товара?",
+          "Out of stock?"
+        ],
+        "n": [
+          "Согласовать замену",
+          "Approve a substitution"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "t": [
+          "При нехватке агент предлагает клиенту замену или срок поставки, а замены и скидки согласует менеджер.",
+          "If an item is short, the agent offers a substitute or a delivery date, and the manager approves substitutions and discounts."
+        ]
+      }
+    ],
+    "end": [
+      "Заказы и счета — агентам. Замены и скидки — менеджеру.",
+      "Orders and invoices — to the agents. Swaps and discounts — to the manager."
+    ]
+  },
+  "sm13-02": {
+    "ru": "a9f10044ba",
+    "unit": "day",
+    "title": [
+      "Как сократить отток оптовых клиентов / с 24% до 8% в год",
+      "How to cut wholesale client churn / from 24% to 8% a year"
+    ],
+    "kc": [
+      "отток клиентов",
+      "client churn"
+    ],
+    "stages": [
+      [
+        "Ритм заказов",
+        "Order rhythm"
+      ],
+      [
+        "Звонок",
+        "Call"
+      ],
+      [
+        "Причина ухода",
+        "Churn reason"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Принять заказы по звонку",
+          "Take orders by phone"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "t": [
+          "Менеджеры работали с теми, кто звонил сам: 2 500 заказов в месяц от 500 постоянных клиентов.",
+          "Managers worked with those who called in: 2,500 orders a month from 500 regular clients."
+        ],
+        "ns": 1
+      },
+      {
+        "s": 0,
+        "n": [
+          "Смотреть отчёт за квартал",
+          "Check quarterly sales"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          90,
+          50
+        ],
+        "t": [
+          "Что магазин перестал брать сухие смеси или пропал на месяц, замечали по отчёту продаж из 1С через квартал — когда он уже закупался у конкурента.",
+          "That a store had stopped buying dry mixes or gone quiet for a month showed up in the 1C sales report a quarter later — when it was already buying elsewhere."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Поднять историю клиента",
+          "Pull the client history"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          40
+        ],
+        "t": [
+          "Перед звонком менеджер сам листал историю заказов в 1С и Битрикс24, чтобы понять, что клиент брал раньше.",
+          "Before calling, the manager went through the order history in 1C and Bitrix24 to see what the client used to buy."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Позвонить пропавшему",
+          "Call the lapsed client"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          3,
+          30
+        ],
+        "t": [
+          "Звонили не всем и поздно: клиент уже работал с другим поставщиком и возвращаться не спешил.",
+          "Not everyone got a call, and calls came late: the client already worked with another supplier and was in no hurry to come back."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Записать итог в CRM",
+          "Log the outcome in CRM"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          5,
+          8
+        ],
+        "t": [
+          "Причину ухода никто не выяснял и в Битрикс24 не записывал — за год уходил каждый четвёртый клиент.",
+          "Nobody found out or logged in Bitrix24 why clients left — every fourth client was lost within a year."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять заказы по звонку",
+          "Take orders by phone"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "t": [
+          "Заказы менеджеры принимают как раньше: 2 500 в месяц от постоянных клиентов.",
+          "Managers take orders as before: 2,500 a month from regular clients."
+        ],
+        "ns": 1
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Сверить с ритмом клиента",
+          "Compare to usual rhythm"
+        ],
+        "w": [
+          "Агент ритма заказов",
+          "Order rhythm agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Агент ритма заказов каждый день сравнивает заказы клиента с его обычным ритмом и набором: пропуск заказа, падение объёма, выпавшие группы товаров.",
+          "Every day the order rhythm agent compares each client’s orders with their usual rhythm and mix: a skipped order, a drop in volume, product groups that fell away."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Поставить задачу",
+          "Create a task"
+        ],
+        "w": [
+          "Агент задач менеджерам",
+          "Manager task agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент задач менеджерам ставит задачу в Битрикс24 с историей клиента и подсказкой, что спросить.",
+          "The manager task agent creates a task in Bitrix24 with the client’s history and a hint on what to ask."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Позвонить клиенту",
+          "Call the client"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          1,
+          24
+        ],
+        "t": [
+          "Менеджер звонит в первые дни после пропуска — пока клиент ещё не ушёл к конкуренту — и договаривается.",
+          "The manager calls within days of a skipped order — while the client has not yet gone to a competitor — and negotiates."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Нужна спеццена?",
+          "Special price needed?"
+        ],
+        "n": [
+          "Решить о спеццене",
+          "Approve a special price"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "t": [
+          "Если удержать клиента можно только спецценой или отсрочкой, решает коммерческий директор.",
+          "If the client can only be kept with a special price or deferred payment, the commercial director decides."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Записать причину",
+          "Record the reason"
+        ],
+        "w": [
+          "Агент причин ухода",
+          "Churn reason agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "После звонка агент причин ухода записывает причину — цена, наличие, доставка, конкурент — и раз в месяц сводит их для руководителя. Уходят 8% клиентов в год.",
+          "After the call the churn reason agent records the reason — price, availability, delivery, a competitor — and sums them up monthly for management. Churn is down to 8% a year."
+        ]
+      }
+    ],
+    "end": [
+      "Сигналы ухода — агентам. Удержание — менеджеру.",
+      "Churn signals — to the agents. Retention — to the manager."
+    ]
+  },
+  "sm13-03": {
+    "ru": "2cae7ae210",
+    "unit": "day",
+    "title": [
+      "Как высвободить из неликвида / 7 млн ₽",
+      "How to free up / ₽7M from dead stock"
+    ],
+    "kc": [
+      "деньги в неликвиде",
+      "cash in dead stock"
+    ],
+    "stages": [
+      [
+        "Поиск неликвида",
+        "Dead stock"
+      ],
+      [
+        "Решение",
+        "Decision"
+      ],
+      [
+        "Продажа",
+        "Selling"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Найти на инвентаризации",
+          "Find it at stocktaking"
+        ],
+        "w": [
+          "Кладовщик",
+          "Storekeeper"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          180,
+          16
+        ],
+        "t": [
+          "Неликвид замечали на инвентаризации раз в полгода — когда товар без движения лежал на полках уже месяцами.",
+          "Dead stock was noticed at stocktaking every six months — when slow items had already sat on the shelves for months."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить, что с ним делать",
+          "Decide what to do"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "a": [
+          30,
+          6
+        ],
+        "t": [
+          "Что делать с найденным, решали на совещании: скидку давали на глаз, а закупщик тем временем дозаказывал похожий товар.",
+          "What to do with it was decided at a meeting: discounts were set by feel, while the buyer kept reordering similar goods."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Предложить всем подряд",
+          "Offer it to everyone"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          30,
+          60
+        ],
+        "t": [
+          "Менеджеры не знали, кому что предлагать, и рассылали неликвид всем подряд — он почти не уходил.",
+          "Managers did not know whom to offer what and sent dead stock offers to everyone — it barely moved."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Договориться с клиентом",
+          "Agree with the client"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          5,
+          40
+        ],
+        "t": [
+          "Договаривались с теми, кто откликнулся, — а в остатках так и лежало 9 млн ₽.",
+          "They negotiated with whoever responded — and ₽9M still sat in stock."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Найти позиции без продаж",
+          "Find items with no sales"
+        ],
+        "w": [
+          "Агент поиска неликвида",
+          "Dead stock search agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          7,
+          1
+        ],
+        "t": [
+          "Агент поиска неликвида каждую неделю находит в 1С позиции без продаж 90 дней — из 3 500.",
+          "Every week the dead stock search agent finds the items in 1C with no sales for 90 days — out of 3,500."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Предложить решение",
+          "Propose an action"
+        ],
+        "w": [
+          "Агент решений по остаткам",
+          "Stock decision agent"
+        ],
+        "x": "ai",
+        "r": 2500,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент решений по остаткам считает, во сколько обходится хранение, и предлагает скидку, комплект с ходовым товаром или запрет дозаказа похожих позиций.",
+          "The stock decision agent works out what storage costs and proposes a discount, a bundle with a fast seller or a ban on reordering similar items."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить скидки",
+          "Approve discounts"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          2,
+          4
+        ],
+        "t": [
+          "Скидки и запрет дозаказа утверждает коммерческий директор — раз в неделю, по готовому списку с цифрами.",
+          "The commercial director approves discounts and reorder bans — once a week, from a ready list with figures."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Подобрать клиентов",
+          "Pick the clients"
+        ],
+        "w": [
+          "Агент предложений клиентам",
+          "Client offer agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          2
+        ],
+        "t": [
+          "Агент предложений клиентам подбирает тех, кто брал похожее, и готовит менеджерам предложения для рассылки в WhatsApp, Telegram и по почте.",
+          "The client offer agent picks those who bought similar goods and drafts offers for managers to send via WhatsApp, Telegram and email."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Договориться с клиентом",
+          "Agree with the client"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          3,
+          20
+        ],
+        "t": [
+          "Менеджеры договариваются с клиентами, а агент следит, как уходит остаток: в неликвиде теперь 2 млн ₽ вместо 9.",
+          "Managers negotiate with clients while the agent tracks how the stock moves: dead stock is now ₽2M instead of ₽9M."
+        ]
+      }
+    ],
+    "end": [
+      "Поиск и разбор неликвида — агентам. Скидки — коммерческому директору.",
+      "Dead stock analysis — to the agents. Discounts — to the commercial director."
+    ]
+  },
+  "sm13-04": {
+    "ru": "f1b18a6da0",
+    "unit": "day",
+    "title": [
+      "Как в 5 раз сократить / долю невыясненных платежей",
+      "How to cut the share / of unidentified payments 5x"
+    ],
+    "kc": [
+      "невыясненные платежи",
+      "unmatched payments"
+    ],
+    "stages": [
+      [
+        "Подбор счетов",
+        "Invoice matching"
+      ],
+      [
+        "Неясные платежи",
+        "Unclear payments"
+      ],
+      [
+        "Отгрузка",
+        "Shipping"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разнести выписку вручную",
+          "Post statement by hand"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          55
+        ],
+        "t": [
+          "Каждое утро бухгалтер 2–3 часа разносил выписку из банк-клиента в 1С — около 1 500 платежей в месяц от 600 клиентов.",
+          "Every morning the accountant spent 2–3 hours posting the bank statement into 1C — about 1,500 payments a month from 600 clients."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Переслать менеджерам",
+          "Forward to managers"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Подрядчики платили одной платёжкой за десять счетов или писали «за материалы» — такие платежи бухгалтер пересылал менеджерам.",
+          "Contractors paid ten invoices with one transfer or wrote “for materials” — the accountant forwarded such payments to the sales managers."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Выяснить у клиента",
+          "Ask the client"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          3,
+          30
+        ],
+        "loop": [
+          "нет ответа — снова",
+          "no reply — ask again"
+        ],
+        "t": [
+          "Менеджеры звонили клиентам и ждали ответа по нескольку дней — каждый седьмой платёж висел невыясненным.",
+          "Managers called clients and waited days for an answer — every seventh payment hung unidentified."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Снять стоп с отгрузки",
+          "Lift the shipment hold"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Пока деньги висели, оплатившим держали отгрузку, а должникам отгружали. Стоп снимали вручную, когда платёж находился.",
+          "While money hung, paying clients were kept on hold and debtors got shipped. The hold was lifted by hand once the payment was found."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Напомнить об оплате",
+          "Send a payment reminder"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          12
+        ],
+        "t": [
+          "Оплатившим ещё и слали напоминания об оплате — клиент злился и звонил разбираться.",
+          "Clients who had already paid even got payment reminders — and called, annoyed, to sort it out."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разнести оплаты в 1С",
+          "Post payments in 1C"
+        ],
+        "w": [
+          "Агент разнесения оплат",
+          "Payment posting agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент разнесения оплат каждое утро забирает выписку из банк-клиента, подбирает счета по ИНН, сумме, номерам в назначении и сочетаниям счетов и разносит в 1С.",
+          "Every morning the payment posting agent pulls the bank statement, matches invoices by tax ID, amount, numbers in the payment reference and invoice combinations, and posts them in 1C."
+        ]
+      },
+      {
+        "s": 0,
+        "alt": [
+          "Разнесение спорное?",
+          "A disputed posting?"
+        ],
+        "n": [
+          "Проверить разнесение",
+          "Check the posting"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Спорные разнесения, переплаты и недоплаты агент показывает бухгалтеру — по переплатам и возвратам решает он.",
+          "The agent shows disputed postings, overpayments and underpayments to the accountant, who decides on overpayments and refunds."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Запросить бухгалтерию",
+          "Query client accounts"
+        ],
+        "w": [
+          "Агент запросов по платежам",
+          "Payment inquiry agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "По неясным платежам агент запросов по платежам спрашивает бухгалтерию клиента по почте или в мессенджере, что оплачено, и разносит по ответу.",
+          "For unclear payments the payment inquiry agent asks the client’s accounts team by email or messenger what was paid and posts by the answer."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Договориться о недоплате",
+          "Settle an underpayment"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          2,
+          6
+        ],
+        "t": [
+          "Если клиент недоплатил, менеджер договаривается с ним о доплате — уже зная, каких счетов не хватает.",
+          "If a client underpaid, the manager agrees on the balance — already knowing which invoices are short."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Снять стоп с отгрузки",
+          "Lift the shipment hold"
+        ],
+        "w": [
+          "Агент снятия стопа с отгрузки",
+          "Shipment hold release agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Как только оплата разнесена, агент снятия стопа с отгрузки открывает отгрузку. Невыясненных платежей теперь 3% вместо 15%.",
+          "Once a payment is posted, the shipment hold release agent releases the shipment. Unidentified payments are now 3% instead of 15%."
+        ]
+      }
+    ],
+    "end": [
+      "Разнесение и запросы — агентам. Переплаты и возвраты — бухгалтеру.",
+      "Posting and inquiries — to the agents. Overpayments — to the accountant."
+    ]
+  },
+  "sm13-05": {
+    "ru": "a604aef88d",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза реже проигрывать / заказы СТО из-за цены",
+      "How to lose repair shop orders / on price 4 times less often"
+    ],
+    "kc": [
+      "проигрыши по цене",
+      "losses on price"
+    ],
+    "stages": [
+      [
+        "Цены рынка",
+        "Market prices"
+      ],
+      [
+        "Сравнение",
+        "Comparison"
+      ],
+      [
+        "Новая цена",
+        "New price"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Проверить цены по жалобе",
+          "Check prices on complaint"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          7,
+          40
+        ],
+        "t": [
+          "Цены конкурентов смотрели выборочно, когда СТО жаловалась: менеджер открывал сайты и прайсы пяти поставщиков и искал ту же деталь.",
+          "Competitor prices were checked only when a repair shop complained: a manager opened the sites and price lists of five suppliers and searched for the same part."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Сверить кросс-номера",
+          "Match cross-references"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          30
+        ],
+        "t": [
+          "Одну и ту же запчасть у конкурентов искали под разными номерами: кросс-номера сверяли вручную в Excel, и часть позиций не находили.",
+          "The same part had different numbers at each competitor: cross-references were matched by hand in Excel, and some items were never found."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посчитать новую цену",
+          "Work out a new price"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          15
+        ],
+        "t": [
+          "Новую цену считали от закупки на глаз, а где компания сама держала цену ниже рынка, не замечали — маржа уходила.",
+          "New prices were worked out from purchase cost by feel, and nobody noticed where the company priced below market itself — margin leaked away."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Утвердить цену",
+          "Approve the price"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "a": [
+          3,
+          8
+        ],
+        "t": [
+          "Цену утверждал коммерческий директор — по одной позиции, когда до него доходил вопрос.",
+          "The commercial director approved prices one item at a time, whenever the question reached him."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Обновить 1С и прайс",
+          "Update 1C and price list"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          2,
+          10
+        ],
+        "t": [
+          "Утверждённую цену вносили в 1С и прайс клиентам через пару дней. Каждый четвёртый запрос СТО проигрывали по цене.",
+          "The approved price went into 1C and the client price list a couple of days later. Every fourth repair shop inquiry was lost on price."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Собрать цены конкурентов",
+          "Collect competitor prices"
+        ],
+        "w": [
+          "Агент цен конкурентов",
+          "Competitor price agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          1,
+          1
+        ],
+        "t": [
+          "Агент цен конкурентов каждый день собирает цены на 2 000 ходовых позиций с сайтов, прайсов и площадок пяти конкурентов.",
+          "Every day the competitor price agent collects prices for 2,000 fast-moving items from the sites, price lists and marketplaces of five competitors."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Сверить кросс-номера",
+          "Match cross-references"
+        ],
+        "w": [
+          "Агент сопоставления по кросс-номерам",
+          "Cross-reference matching agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент сопоставления по кросс-номерам находит ту же деталь у каждого конкурента и показывает, где мы дороже рынка, а где дешевле без причины.",
+          "The cross-reference matching agent finds the same part at each competitor and shows where we are above market and where we are cheaper for no reason."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Предложить цену",
+          "Propose a price"
+        ],
+        "w": [
+          "Агент предложений по цене",
+          "Price proposal agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Агент предложений по цене считает новую цену с учётом закупки и минимальной наценки.",
+          "The price proposal agent works out a new price based on purchase cost and the minimum markup."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Утвердить цены по группам",
+          "Approve prices by group"
+        ],
+        "w": [
+          "Коммерческий директор",
+          "Commercial director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1,
+          6
+        ],
+        "t": [
+          "Коммерческий директор утверждает цены по группам и решает, где держать цену ниже рынка ради объёма.",
+          "The commercial director approves prices by group and decides where to stay below market for volume."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Обновить 1С и прайс",
+          "Update 1C and price list"
+        ],
+        "w": [
+          "Агент предложений по цене",
+          "Price proposal agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "После утверждения агент предложений по цене обновляет цену в 1С и в прайсе клиентам. По цене теперь проигрывают 6% запросов вместо 25%.",
+          "Once approved, the price proposal agent updates the price in 1C and the client price list. Now 6% of inquiries are lost on price instead of 25%."
+        ]
+      }
+    ],
+    "end": [
+      "Сравнение цен — агентам. Цена — коммерческому директору.",
+      "Price checks — to the agents. Pricing — to the commercial director."
+    ]
+  },
+  "sm13-06": {
+    "ru": "5eaae67ad9",
+    "unit": "day",
+    "title": [
+      "Как в 5 раз реже ошибаться / в УПД и ТТН при отгрузках",
+      "How to make errors in UPD and waybills / 5x less often"
+    ],
+    "kc": [
+      "ошибки в УПД и ТТН",
+      "shipping doc errors"
+    ],
+    "stages": [
+      [
+        "Сборка",
+        "Picking"
+      ],
+      [
+        "Документы",
+        "Documents"
+      ],
+      [
+        "Подписание",
+        "Signing"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Сверить сборку на глаз",
+          "Eyeball the picking"
+        ],
+        "w": [
+          "Кладовщик",
+          "Warehouse keeper"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.05,
+          50
+        ],
+        "t": [
+          "Собранный заказ кладовщик сверял с листом сборки на глаз и отмечал недовложение ручкой — около 90 отгрузок в день.",
+          "The warehouse keeper checked each picked order against the pick list by eye and marked shortages in pen — about 90 shipments a day."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Напечатать УПД и ТТН",
+          "Print UPD and waybill"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.05,
+          100
+        ],
+        "t": [
+          "Оператор печатал УПД и ТТН из 1С по заказу, а не по факту сборки.",
+          "The operator printed the UPD and waybill from 1C by the order, not by what was actually picked."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Исправить от руки",
+          "Correct by hand"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          0.05,
+          35
+        ],
+        "t": [
+          "Недовложения правили в напечатанных документах от руки, и количество в УПД расходилось с тем, что приехало к клиенту.",
+          "Shortages were corrected by hand on the printed documents, and the quantity in the UPD differed from what reached the client."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить по ЭДО",
+          "Send as e-document"
+        ],
+        "w": [
+          "Оператор",
+          "Operator"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2,
+          30
+        ],
+        "t": [
+          "УПД отправляли в Диадок или СБИС вручную, часто через день-два после отгрузки.",
+          "The UPD was sent through Diadoc or SBIS by hand, often a day or two after shipping."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Переделать по отказу",
+          "Redo after a rejection"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          20,
+          40
+        ],
+        "loop": [
+          "отказ — переделать",
+          "rejected — redo"
+        ],
+        "t": [
+          "Каждая двадцатая отгрузка возвращалась с ошибкой в количестве или реквизитах. Документ переделывали и слали снова, а закрывающие висели месяцами.",
+          "One shipment in twenty came back with an error in quantity or details. The document was redone and resent, and closing documents hung for months."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Сверить сборку с заказом",
+          "Check picking vs order"
+        ],
+        "w": [
+          "Агент сверки сборки и заказа",
+          "Picking and order check agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          1
+        ],
+        "t": [
+          "Агент сверки сборки и заказа сравнивает данные ТСД с заказом в 1С и сразу видит недовложение.",
+          "The picking and order check agent compares the handheld scanner data with the order in 1C and spots shortages at once."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Подтвердить расхождение",
+          "Confirm a discrepancy"
+        ],
+        "w": [
+          "Кладовщик",
+          "Warehouse keeper"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.02,
+          10
+        ],
+        "t": [
+          "Кладовщик подтверждает только найденные расхождения — пересчитывать каждый заказ больше не нужно.",
+          "The warehouse keeper confirms only the discrepancies found — there is no need to recount every order."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сформировать УПД и ТТН",
+          "Generate UPD and waybill"
+        ],
+        "w": [
+          "Агент отгрузочных документов",
+          "Shipping document agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.01,
+          2
+        ],
+        "t": [
+          "Агент отгрузочных документов формирует УПД и ТТН по факту сборки и проверяет реквизиты грузополучателя и адрес доставки.",
+          "The shipping document agent generates the UPD and waybill from the actual picking and checks the consignee details and delivery address."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Отправить на подпись",
+          "Send for signing"
+        ],
+        "w": [
+          "Агент подписания по ЭДО",
+          "E-document signing agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          3,
+          1
+        ],
+        "t": [
+          "Агент подписания по ЭДО отправляет УПД через Диадок или СБИС и следит за подписью клиента — закрывающие больше не висят месяцами.",
+          "The e-document signing agent sends the UPD through Diadoc or SBIS and tracks the client’s signature — closing documents no longer hang for months."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Разобрать отказ",
+          "Sort out a rejection"
+        ],
+        "w": [
+          "Агент подписания по ЭДО",
+          "E-document signing agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          2,
+          2
+        ],
+        "t": [
+          "По отказу агент подписания выясняет причину и готовит исправленный документ. Ошибки в УПД и ТТН — в 1% отгрузок вместо 5%.",
+          "On a rejection the signing agent finds out why and prepares a corrected document. Errors in UPD and waybills are down to 1% of shipments from 5%."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Корректировка спорная?",
+          "A disputed correction?"
+        ],
+        "n": [
+          "Решить по корректировке",
+          "Decide on the correction"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "t": [
+          "Спорные корректировки агент сам не проводит — по ним решает бухгалтер.",
+          "The agent does not post disputed corrections itself — the accountant decides on them."
+        ]
+      }
+    ],
+    "end": [
+      "Документы и подписание — агентам. Спорные корректировки — бухгалтеру.",
+      "Documents and signing — to the agents. Corrections — to the accountant."
+    ]
+  },
+  "sm13-07": {
+    "ru": "b97f21371d",
+    "unit": "day",
+    "title": [
+      "Как закрывать претензии магазинов / за 1 день вместо 7",
+      "How to close store claims / in 1 day instead of 7"
+    ],
+    "kc": [
+      "срок претензии",
+      "claim time"
+    ],
+    "stages": [
+      [
+        "Приём претензии",
+        "Claim intake"
+      ],
+      [
+        "Проверка",
+        "Verification"
+      ],
+      [
+        "Решение",
+        "Resolution"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Переслать фото на склад",
+          "Forward the photos"
+        ],
+        "w": [
+          "Торговый представитель",
+          "Sales rep"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Магазины присылали фото боя и недостач торговому в WhatsApp, а он пересылал их на склад и в бухгалтерию — около 180 претензий в месяц.",
+          "Stores sent photos of breakage and shortages to the sales rep on WhatsApp, and he forwarded them to the warehouse and accounts — about 180 claims a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Найти отгрузку и сборку",
+          "Find the shipping docs"
+        ],
+        "w": [
+          "Кладовщик",
+          "Warehouse keeper"
+        ],
+        "x": "ai",
+        "r": 450,
+        "a": [
+          2,
+          60
+        ],
+        "t": [
+          "Склад искал документы отгрузки и лист сборки по цепочке писем — на каждую претензию уходило по два дня.",
+          "The warehouse dug out the shipping documents and pick list through an email chain — two days per claim."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Уточнить у магазина",
+          "Clarify with the store"
+        ],
+        "w": [
+          "Торговый представитель",
+          "Sales rep"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          20
+        ],
+        "loop": [
+          "не хватает данных — снова",
+          "data missing — ask again"
+        ],
+        "t": [
+          "Накладной или количества часто не хватало — торговый снова писал магазину, и разбор шёл по кругу.",
+          "The delivery note or quantity was often missing — the rep wrote to the store again, and the review went round in circles."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить и согласовать",
+          "Decide and agree"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          2,
+          40
+        ],
+        "t": [
+          "Решение — замена, скидка или возврат — менеджер согласовывал с бухгалтерией по почте.",
+          "The manager agreed the decision — replacement, discount or return — with accounts by email."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Сделать корректировку",
+          "Issue a correction"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          1,
+          25
+        ],
+        "t": [
+          "Корректировочный УПД готовили в последнюю очередь и нередко забывали, а клиент ждал ответа неделю и злился.",
+          "The corrective UPD came last and was often forgotten, while the client waited a week for an answer and got angry."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Принять претензию",
+          "Take the claim"
+        ],
+        "w": [
+          "Агент приёма претензий",
+          "Claim intake agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.02,
+          1
+        ],
+        "t": [
+          "Агент приёма претензий принимает претензию в WhatsApp или Telegram и сразу просит фото, накладную и количество.",
+          "The claim intake agent takes the claim in WhatsApp or Telegram and straight away asks for photos, the delivery note and the quantity."
+        ]
+      },
+      {
+        "from": [
+          1,
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Сверить с отгрузкой",
+          "Check against shipment"
+        ],
+        "w": [
+          "Агент проверки по отгрузке",
+          "Shipment verification agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.2,
+          2
+        ],
+        "t": [
+          "Агент проверки по отгрузке сверяет претензию с документами отгрузки в 1С, листом сборки и видео со склада.",
+          "The shipment verification agent checks the claim against the shipping documents in 1C, the pick list and warehouse video."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Решить спорные",
+          "Settle disputed claims"
+        ],
+        "w": [
+          "Менеджер",
+          "Manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.5,
+          10
+        ],
+        "t": [
+          "Типовые случаи агент решает по правилам, а спорные претензии и компенсации крупным клиентам — менеджер, по уже собранным фото и документам.",
+          "The agent settles standard cases by the rules; disputed claims and compensation for large clients go to the manager, with photos and documents already collected."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Оформить корректировку",
+          "Issue the correction"
+        ],
+        "w": [
+          "Агент корректировок и ответов",
+          "Correction and reply agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.25,
+          1
+        ],
+        "t": [
+          "Агент корректировок и ответов готовит замену со следующей поставкой или корректировочный УПД в Диадоке и сообщает клиенту срок. Претензия закрыта за 1 день вместо 7.",
+          "The correction and reply agent arranges a replacement with the next delivery or a corrective UPD in Diadoc and tells the client the date. A claim closes in 1 day, not 7."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Разобрать причину",
+          "Find the root cause"
+        ],
+        "w": [
+          "Начальник склада",
+          "Warehouse manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          2,
+          8
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно склад разбирает причины пересорта и боя — по тем же фото и видео.",
+          "Meanwhile the warehouse looks into the causes of wrong items and breakage — using the same photos and video."
+        ]
+      }
+    ],
+    "end": [
+      "Приём, проверка и ответы — агентам. Спорные претензии — менеджеру.",
+      "Intake and checks — to the agents. Disputed claims — to the manager."
+    ]
+  },
+  "sm13-08": {
+    "ru": "82325127e2",
+    "unit": "hour",
+    "title": [
+      "Как превращать в заказы / на 75% больше запросов от монтажников",
+      "How to convert / 75% more installer requests into orders"
+    ],
+    "kc": [
+      "конверсия в заказ",
+      "conversion to order"
+    ],
+    "stages": [
+      [
+        "Разбор запроса",
+        "Request parsing"
+      ],
+      [
+        "Подбор",
+        "Item selection"
+      ],
+      [
+        "КП и решение",
+        "Quote and reply"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Разобрать список и фото",
+          "Decode lists and photos"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          75
+        ],
+        "t": [
+          "Монтажники присылали списки от руки, фото схем и сметы проектировщиков — около 300 запросов на расчёт в месяц.",
+          "Installers sent handwritten lists, photos of diagrams and designers’ estimates — about 300 estimate requests a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Подобрать с аналогами",
+          "Pick items and analogs"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          4,
+          600
+        ],
+        "t": [
+          "Позиции и аналоги менеджер подбирал по каталогу в 1С сам — на один объект уходило полдня.",
+          "The manager picked items and analogs from the 1C catalog by hand — half a day per job."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить комплектность",
+          "Check completeness"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.5,
+          50
+        ],
+        "t": [
+          "Фитинги и крепёж в спешке забывали, и монтажнику приходилось докупать их на стороне.",
+          "Fittings and fixings were forgotten in the rush, and the installer had to buy them elsewhere."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить КП назавтра",
+          "Send the quote next day"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          16,
+          100
+        ],
+        "t": [
+          "КП менеджер собирал и отправлял на следующий день — а монтажник за это время покупал на соседнем складе.",
+          "The manager put together and sent the quote the next day — by which time the installer had bought from the warehouse next door."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Перезвонить по КП",
+          "Follow up on the quote"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          72,
+          10
+        ],
+        "t": [
+          "Перезванивали по КП, когда вспоминали, — через несколько дней. В заказ превращались 24% запросов.",
+          "Follow-up calls on quotes came when someone remembered — days later. 24% of requests turned into orders."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Разобрать список и смету",
+          "Parse list or estimate"
+        ],
+        "w": [
+          "Агент разбора списков и смет",
+          "List and estimate parsing agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          2
+        ],
+        "t": [
+          "Агент разбора списков и смет читает список от руки, фото схемы или смету проектировщика из WhatsApp, Telegram и почты.",
+          "The list and estimate parsing agent reads a handwritten list, a diagram photo or a designer’s estimate from WhatsApp, Telegram or email."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Подобрать с аналогами",
+          "Pick items and analogs"
+        ],
+        "w": [
+          "Агент подбора и комплектности",
+          "Item selection and completeness agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.1,
+          3
+        ],
+        "t": [
+          "Агент подбора и комплектности подбирает позиции по каталогу 1С и аналоги из наличия.",
+          "The item selection and completeness agent picks items from the 1C catalog and analogs from stock."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Проверить комплектность",
+          "Check completeness"
+        ],
+        "w": [
+          "Агент подбора и комплектности",
+          "Item selection and completeness agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Тот же агент проверяет комплектность узлов — фитинги, крепёж, запорную арматуру — и за 15 минут собирает КП с ценой монтажника.",
+          "The same agent checks each assembly is complete — fittings, fixings, shut-off valves — and builds a quote at the installer’s price in 15 minutes."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Проверить и отправить КП",
+          "Check and send the quote"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          0.25,
+          75
+        ],
+        "t": [
+          "Менеджер проверяет расчёт и аналоги и отправляет КП в тот же час — пока монтажник не ушёл к соседям.",
+          "The manager checks the calculation and analogs and sends the quote within the hour — before the installer goes next door."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Крупный объект?",
+          "A large job?"
+        ],
+        "n": [
+          "Решить о скидке",
+          "Decide on a discount"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "t": [
+          "На крупный объект менеджер сам решает о скидке — он же ведёт крупные монтажные компании.",
+          "For a large job the manager decides on a discount himself — he also looks after the big installation companies."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Спросить о решении",
+          "Ask for a decision"
+        ],
+        "w": [
+          "Агент напоминаний по КП",
+          "Quote reminder agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          24,
+          1
+        ],
+        "t": [
+          "Через день агент напоминаний по КП спрашивает клиента о решении. В заказ теперь превращаются 42% запросов вместо 24%.",
+          "A day later the quote reminder agent asks the client for a decision. Now 42% of requests turn into orders instead of 24%."
+        ]
+      }
+    ],
+    "end": [
+      "Расчёт и напоминания — агентам. Проверка и скидки — менеджеру.",
+      "Estimates and reminders — to the agents. Checks and discounts — to the manager."
+    ]
+  },
+  "sm13-09": {
+    "ru": "cfdaa0ce11",
+    "unit": "day",
+    "title": [
+      "Как в 4 раза сократить / безнадёжные долги новых клиентов",
+      "How to cut bad debts / from new clients 4x"
+    ],
+    "kc": [
+      "безнадёжные долги",
+      "bad debts"
+    ],
+    "stages": [
+      [
+        "Проверка",
+        "Check"
+      ],
+      [
+        "Лимит",
+        "Credit limit"
+      ],
+      [
+        "Контроль долга",
+        "Debt monitoring"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Посмотреть в Контур.Фокусе",
+          "Look up in Kontur.Focus"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          2,
+          15
+        ],
+        "t": [
+          "Бухгалтер иногда смотрел новую компанию в Контур.Фокусе — если менеджер успевал спросить до отгрузки.",
+          "The accountant sometimes looked up a new company in Kontur.Focus — if the manager remembered to ask before shipping."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Дать отсрочку по звонку",
+          "Grant credit on a call"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Менеджер торопился отгрузить и давал отсрочку по звонку — около 60 новых клиентов в месяц.",
+          "In a hurry to ship, the manager granted deferred payment over the phone — about 60 new clients a month."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Внести в договор и 1С",
+          "Enter in contract and 1C"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "ai",
+        "r": 600,
+        "a": [
+          1,
+          15
+        ],
+        "t": [
+          "Лимит и отсрочку вписывали в договор и 1С со слов менеджера, без оценки риска.",
+          "The limit and payment terms went into the contract and 1C on the manager’s word, with no risk assessment."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Звонить по просрочке",
+          "Call about overdue debt"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          30,
+          45
+        ],
+        "t": [
+          "О долге вспоминали, когда срок отсрочки прошёл: менеджер звонил и слушал обещания.",
+          "The debt came to mind only once the payment term had passed: the manager called and listened to promises."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Узнать о банкротстве",
+          "Learn of a bankruptcy"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          90,
+          4
+        ],
+        "t": [
+          "Однодневки и фирмы с исками всплывали, когда долг уже не взыскать: за год списывали 2,4 млн ₽.",
+          "Shell companies and firms facing lawsuits surfaced when the debt could no longer be recovered: ₽2.4M was written off a year."
+        ]
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Проверить по ИНН",
+          "Check by tax ID"
+        ],
+        "w": [
+          "Агент проверки контрагента",
+          "Counterparty check agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          1
+        ],
+        "t": [
+          "Агент проверки контрагента по ИНН собирает ЕГРЮЛ, арбитражные дела, исполнительные производства ФССП, банкротства, отчётность и признаки однодневки.",
+          "By tax ID the counterparty check agent gathers the company register, arbitration cases, bailiff proceedings, bankruptcies, financials and shell company signs."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 1,
+        "n": [
+          "Предложить лимит",
+          "Propose a limit"
+        ],
+        "w": [
+          "Агент кредитного лимита",
+          "Credit limit agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          0.5
+        ],
+        "t": [
+          "Агент кредитного лимита оценивает риск, предлагает лимит и срок отсрочки и пишет понятное заключение финансовому директору.",
+          "The credit limit agent assesses the risk, proposes a limit and payment term and writes a plain summary for the finance director."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Утвердить лимит",
+          "Approve the limit"
+        ],
+        "w": [
+          "Финансовый директор",
+          "Finance director"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          0.5,
+          5
+        ],
+        "t": [
+          "Финансовый директор утверждает лимит и решает по пограничным случаям — заключение читается за пару минут.",
+          "The finance director approves the limit and decides on borderline cases — the summary takes a couple of minutes to read."
+        ]
+      },
+      {
+        "s": 1,
+        "alt": [
+          "Риск высокий?",
+          "High risk?"
+        ],
+        "n": [
+          "Взять предоплату",
+          "Ask for prepayment"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "t": [
+          "Если риск высокий, менеджер договаривается с клиентом о предоплате вместо отсрочки.",
+          "If the risk is high, the manager agrees on prepayment with the client instead of credit."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Внести лимит в 1С",
+          "Set the limit in 1C"
+        ],
+        "w": [
+          "Агент кредитного лимита",
+          "Credit limit agent"
+        ],
+        "x": "ai",
+        "r": 600,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Утверждённые лимит и отсрочку агент кредитного лимита вносит в договор и 1С.",
+          "The credit limit agent enters the approved limit and terms in the contract and 1C."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Звонить по просрочке",
+          "Call about overdue debt"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          10,
+          12
+        ],
+        "t": [
+          "По просрочке менеджер звонит как раньше, но таких долгов меньше: однодневки отсеиваются ещё до отгрузки.",
+          "The manager still calls about overdue debts, but there are fewer: shell companies are screened out before shipping."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Перепроверять должников",
+          "Recheck debtors"
+        ],
+        "w": [
+          "Агент мониторинга должников",
+          "Debtor monitoring agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          7,
+          0.5
+        ],
+        "t": [
+          "Раз в неделю агент мониторинга должников перепроверяет клиентов с долгом: новые иски, ФССП, банкротство. Списаний теперь 0,6 млн ₽ в год.",
+          "Once a week the debtor monitoring agent rechecks clients with debt: new lawsuits, bailiffs, bankruptcy. Write-offs are now ₽0.6M a year."
+        ]
+      }
+    ],
+    "end": [
+      "Проверка и мониторинг — агентам. Лимиты — финансовому директору.",
+      "Checks and monitoring — to the agents. Limits — to the finance director."
+    ]
+  },
+  "sm13-10": {
+    "ru": "7c2591d49c",
+    "unit": "day",
+    "title": [
+      "Как сократить потери на мелких заказах / на 900 тыс. ₽ в месяц",
+      "How to cut losses on small orders / by ₽900k a month"
+    ],
+    "kc": [
+      "потери на клиентах",
+      "losses on clients"
+    ],
+    "stages": [
+      [
+        "Маржа клиента",
+        "Client margin"
+      ],
+      [
+        "Клиенты в минус",
+        "Loss-makers"
+      ],
+      [
+        "Условия",
+        "Terms"
+      ]
+    ],
+    "ops": [
+      {
+        "s": 0,
+        "n": [
+          "Считать маржу по накладной",
+          "Count margin per invoice"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          30,
+          16
+        ],
+        "t": [
+          "Маржу бухгалтер считал по накладной — без доли рейса, стоимости отсрочки и возвратов.",
+          "The accountant calculated margin per invoice — without the share of the delivery run, the cost of credit or returns."
+        ]
+      },
+      {
+        "s": 0,
+        "n": [
+          "Свести прибыль за месяц",
+          "Total up monthly profit"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "ai",
+        "r": 700,
+        "a": [
+          5,
+          16
+        ],
+        "t": [
+          "Раз в месяц прибыль сводили в Excel — по 700 клиентам и 4 000 доставкам вместе, а не по каждому клиенту.",
+          "Once a month profit was totaled in Excel — for 700 clients and 4,000 deliveries together, not client by client."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Посмотреть общий итог",
+          "Review the bottom line"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 3000,
+        "a": [
+          5,
+          3
+        ],
+        "t": [
+          "Собственник видел только общую прибыль: что клиент с заказом на три пачки бумаги и отсрочкой 60 дней — в минус, было не видно.",
+          "The owner saw only total profit: that a client ordering three reams of paper on 60-day terms was losing money could not be seen."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Брать любой заказ",
+          "Take any order"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "a": [
+          0.1,
+          60
+        ],
+        "t": [
+          "Менеджеры принимали заказ любого размера с доставкой — правила о минимальном заказе не было.",
+          "Managers accepted orders of any size with delivery — there was no minimum order rule."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Везти мелкий заказ",
+          "Deliver a small order"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 450,
+        "t": [
+          "Водитель вёз заказ на 2 тысячи через весь город, а клиент платил через 60 дней. Потери на таких клиентах — 1,2 млн ₽ в месяц.",
+          "A driver took a ₽2,000 order across the whole city, and the client paid 60 days later. Losses on such clients ran to ₽1.2M a month."
+        ],
+        "ns": 1
+      }
+    ],
+    "tobe": [
+      {
+        "from": [
+          0
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать маржу клиента",
+          "Work out client margin"
+        ],
+        "w": [
+          "Агент маржи по клиентам",
+          "Client margin agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          7,
+          1
+        ],
+        "t": [
+          "Агент маржи по клиентам каждую неделю считает маржу по каждому клиенту: закупка, стоимость отсрочки, возвраты и ручная сборка.",
+          "Every week the client margin agent works out each client’s margin: purchase cost, cost of credit, returns and manual picking."
+        ]
+      },
+      {
+        "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Посчитать рейсы",
+          "Cost the delivery runs"
+        ],
+        "w": [
+          "Агент затрат на доставку",
+          "Delivery cost agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          7,
+          1
+        ],
+        "par": 1,
+        "t": [
+          "Одновременно агент затрат на доставку раскладывает рейсы по путевым листам и считает долю каждого клиента.",
+          "At the same time the delivery cost agent breaks runs down from the trip sheets and works out each client’s share."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Предложить новые условия",
+          "Propose new terms"
+        ],
+        "w": [
+          "Агент предложений по условиям",
+          "Terms proposal agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          1,
+          0.5
+        ],
+        "t": [
+          "Агент предложений по условиям показывает собственнику клиентов и заказы в минус и предлагает меры: минимальный заказ, доставку по графику, короче отсрочку, другую цену.",
+          "The terms proposal agent shows the owner loss-making clients and orders and suggests measures: a minimum order, scheduled delivery, shorter credit, a different price."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 1,
+        "n": [
+          "Решить по условиям",
+          "Decide on terms"
+        ],
+        "w": [
+          "Собственник",
+          "Owner"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          3,
+          3
+        ],
+        "t": [
+          "Собственник решает, кому менять условия, — по списку с цифрами, а не по общей прибыли.",
+          "The owner decides whose terms to change — from a list with figures, not from total profit."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Обсудить новые условия",
+          "Discuss the new terms"
+        ],
+        "w": [
+          "Менеджер",
+          "Sales manager"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          3,
+          20
+        ],
+        "t": [
+          "Менеджеры обсуждают с клиентами минимальный заказ и график доставки.",
+          "Managers discuss the minimum order and delivery schedule with clients."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 2,
+        "n": [
+          "Возить по графику",
+          "Deliver on schedule"
+        ],
+        "w": [
+          "Водитель",
+          "Driver"
+        ],
+        "x": "human",
+        "r": 450,
+        "t": [
+          "Мелкие заказы едут по графику, а агент маржи по клиентам следит, как меняется маржа: потери — 0,3 млн ₽ в месяц вместо 1,2.",
+          "Small orders travel on a schedule, and the client margin agent tracks how the margin changes: losses are ₽0.3M a month instead of ₽1.2M."
+        ],
+        "ns": 1
+      }
+    ],
+    "end": [
+      "Расчёт маржи — агентам. Условия клиентам — собственнику.",
+      "Margin analysis — to the agents. Client terms — to the owner."
+    ]
+  }
+}
