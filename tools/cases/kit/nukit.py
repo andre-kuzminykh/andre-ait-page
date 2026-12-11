@@ -19,8 +19,8 @@ BANNED = re.compile(r'может ошибаться|человек провер�
                     r'can make mistakes|a human checks|human in the loop|it is important|leverage|utiliz|seamless', re.I)
 NUM = re.compile(r'\d+(?:[.,]\d+)?')
 # одна связка на весь подсегмент — шаблон (см. problems()); фраза, начатая с неё
-SO_RU = re.compile(r'(?:^|[.!?…]\s+)(Поэтому)')
-SO_EN = re.compile(r'(?:^|[.!?…]\s+)(So|That’s why|That\'s why)\b')
+SO_RU = re.compile(r'(?:^|[.!?…][»”"’]?\s+)(Поэтому)')   # и после кавычки: «…сами». Поэтому
+SO_EN = re.compile(r'(?:^|[.!?…][»”"’]?\s+)(So|That’s why|That\'s why)\b')
 SO_MAX = 3
 
 
