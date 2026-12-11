@@ -30,9 +30,13 @@
 
 Через панель, как `contact-relay`:
 
-1. dash.cloudflare.com → **Workers & Pages** → **Create** → **Create Worker** → имя **`case-search`** → **Deploy**.
-2. **Edit code** → удалите пример → вставьте целиком `worker.js` из этой папки → **Deploy**.
-3. Воркер → **Settings** → **Bindings** → **Add** → **Workers AI** → имя переменной **`AI`** → **Deploy**.
+1. dash.cloudflare.com → **Workers & Pages** → **Create application** → **Start with Hello World** (не шаблон и не статические
+   файлы) → имя **`case-search`** → **Deploy**.
+2. **Edit code** → удалите пример → вставьте целиком `worker.js` из этой папки (проще всего — открыть
+   `https://raw.githubusercontent.com/andre-kuzminykh/andre-ait-page/main/tools/case-search/worker.js`, выделить всё и
+   скопировать) → **Deploy**.
+3. Воркер → **Settings** → **Bindings** → **Add binding** → **Workers AI** → имя переменной **`AI`** → **Add binding** /
+   **Deploy**.
    Если Workers AI спросит согласие с условиями — согласитесь: это бесплатно, карта не нужна.
 4. Адрес будет `https://case-search.<ваш-аккаунт>.workers.dev`. На сайте уже вписан
    `https://case-search.purple-leaf-2f6b.workers.dev` (тот же аккаунт, что и `contact-relay`). Если адрес другой —
