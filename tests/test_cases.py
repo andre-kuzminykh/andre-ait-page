@@ -105,6 +105,35 @@ def test_title_words_fit_the_phone():
                 assert len(w) <= BP.NW_MAX, (lang, cid, w)
 
 
+def test_case_numbers_are_bright_and_consistent():
+    """FR-SITE294 (владелец 11.12: «пройдись по всем цифрам на всех кейсах… реалистично, но чтобы выглядело прям вау»): метрика каждого
+    кейса яркая — «меньше — лучше» не слабее ×2,5, «больше — лучше» не слабее +30 %; агенты забирают большую часть часов людей (не
+    меньше ×2, человеку остаётся от 4 %); «в N раз» в заголовке (RU и EN) не преувеличивает метрику и не сильно её преуменьшает;
+    поправки цифр сайта (tools/cases/num) — только разрешённые поля существующих сценариев."""
+    import build_case_flows as BF
+    import build_cases as BC
+    idx, flows = _index(), BF.load_flows()
+    weak = []
+    for cid, c in idx["ru"].items():
+        g = BC.metric_gain(c[12], c[13], c[14])
+        assert g, (cid, "метрика без числа", c[12], c[13])
+        if (c[14] == "↓" and g < 2.5) or (c[14] == "↑" and g < 1.3):
+            weak.append((cid, c[12], c[13], round(g, 2)))
+        (h0, _), (h1, _) = BF.totals(flows[cid])
+        assert h0 >= 2 * h1 and h1 >= 0.04 * h0, (cid, "часы людей «было → стало»", h0, h1)
+        for lang, rx in (("ru", r"в\s+(\d+(?:[.,]\d+)?)\s+раз"), ("en", r"(\d+(?:\.\d+)?)\s*(?:times|×)")):
+            m = re.search(rx, idx[lang][cid][2])
+            if m:
+                n = float(m.group(1).replace(",", "."))
+                assert g * 0.6 <= n <= g * 1.08, (cid, lang, idx[lang][cid][2], c[12], c[13], round(g, 2))
+    assert not weak, ("слабые метрики", len(weak), weak[:10])
+    nd = os.path.join(_ROOT, "tools", "cases", "num")
+    for f in sorted(os.listdir(nd)) if os.path.isdir(nd) else []:
+        for cid, fix in json.load(open(os.path.join(nd, f), encoding="utf-8")).items():
+            assert cid.split("-")[0] + ".json" == f and cid in idx["ru"], (f, cid)
+            assert set(fix) <= set(BC.NUM_KEYS) and all(isinstance(v, str) and v.strip() for v in fix.values()), (f, cid)
+
+
 def test_all_cases_have_flows():
     """FR-SITE292: схема — у всех 1000 кейсов (по файлу на подсегмент), данные целы и пересчитаны на обоих языках; форма — как у
     принятого пилота: три этапа, 4–6 шагов «Было» и 4–7 «Стало», агенты и в «Было», и в «Стало», людям «Стало» — меньше часов, развилки —
@@ -385,6 +414,39 @@ console.log(JSON.stringify([F[0](0), F[0](0.5), F[0](1), F[2](55200), E[0](0.3),
 # ── в браузере ──────────────────────────────────────────────────────────────
 
 _B = {}
+
+
+# ── поиск по смыслу и по фразам (FR-SITE295) ────────────────────────────────
+
+SEARCH_API = "https://case-search.purple-leaf-2f6b.workers.dev"
+
+
+def test_case_search_build_is_fresh():
+    """FR-SITE295: фразы людей у каждого кейса (10–14 на язык, без цифр), векторы кейсов посчитаны bge-m3 по текущим текстам,
+    общий код поиска — копия источника; воркер — только вектор запроса, без ключей; главная и страницы кейсов грузят общий код."""
+    r = subprocess.run([sys.executable, os.path.join(_ROOT, "tools", "build_case_search.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    for lang in ("ru", "en"):
+        q = json.loads(_read("assets/cases/q-%s.json" % lang))
+        idx = json.loads(_read("assets/cases/%s.json" % lang))
+        ids = [c[0] for c in idx["cases"]]
+        assert sorted(q) == sorted(ids), (lang, "фразы — у каждого кейса")
+        for cid, t in q.items():
+            ps = t.split(" · ")
+            assert 10 <= len(ps) <= 14 and not re.search(r"\d", t), (lang, cid, len(ps))
+            assert bool(CYR.search(t)) == (lang == "ru"), (lang, cid, "фразы на языке страницы")
+        m = json.loads(_read("assets/cases/sem-%s.json" % lang))
+        assert m["model"] == "@cf/baai/bge-m3" and m["dim"] == 1024 and m["ids"] == ids, lang
+        assert os.path.getsize(os.path.join(_ROOT, "assets/cases/vec-%s.i8" % lang)) == 1024 * len(ids), lang
+    w = _read("tools/case-search/worker.js")
+    assert "@cf/baai/bge-m3" in w and "env.AI.run(" in w and "/embed" in w, "воркер — вектор запроса моделью сборки"
+    assert not re.search(r"(api[_-]?key|token|secret)\s*[:=]\s*['\"][^'\"]+", w, re.I), "в воркере нет ключей"
+    assert '[ai]' in _read("tools/case-search/wrangler.toml") and 'binding = "AI"' in _read("tools/case-search/wrangler.toml")
+    sem = _read("assets/cases/sem.js")
+    assert sem == _read("tools/case-search/sem.js") and "var API = '%s'" % SEARCH_API in sem
+    home, js = _read("index.html"), _read("cases/cases.js")
+    for where, t in (("главная", home), ("страницы кейсов", js)):
+        assert "/assets/cases/sem.js" in t and ".phrases(" in t and ".scores(" in t and ".blend(" in t, where
 
 
 def _env():
@@ -716,6 +778,96 @@ def test_render_search_opens_full_case_and_loads_on_scroll():
             assert not pg.errors, (size, pg.errors[:3])
         finally:
             ctx.close()
+
+
+def _semantic_route(ctx, vec=None, status=200):
+    """Воркер поиска по смыслу на столе: вектор запроса — заданный (вектор кейса из vec-*.i8), или ошибка — запасной путь."""
+    calls = []
+
+    def handle(route):
+        calls.append(route.request.url)
+        if status != 200:
+            route.fulfill(status=status, content_type="application/json", body='{"error":"ai"}',
+                          headers={"Access-Control-Allow-Origin": "*"})
+        else:
+            route.fulfill(status=200, content_type="application/json", body=json.dumps({"model": "@cf/baai/bge-m3", "v": vec}),
+                          headers={"Access-Control-Allow-Origin": "*"})
+    ctx.route(SEARCH_API + "/**", handle)
+    return calls
+
+
+def _case_vec(lang, cid):
+    m = json.loads(_read("assets/cases/sem-%s.json" % lang))
+    i = m["ids"].index(cid)
+    with open(os.path.join(_ROOT, "assets/cases/vec-%s.i8" % lang), "rb") as f:
+        f.seek(i * m["dim"])
+        raw = f.read(m["dim"])
+    v = [(b - 256 if b > 127 else b) * m["s"][i] for b in raw]
+    n = sum(x * x for x in v) ** 0.5
+    return [x / n for x in v]
+
+
+def test_render_semantic_search_and_fallback():
+    """FR-SITE295 (владелец 11.12: «можно поиск на сайте семантический сделать? … и так и так должно работать»): запрос без
+    общих слов с кейсом находится по смыслу — на главной и на странице кейса кейс встаёт первым; воркер не ответил — поиск
+    по словам и фразам людей остаётся и находит кейс по фразе, которой нет в его тексте; ошибок страницы нет."""
+    e = _env()
+    target = "s01-02"
+    vec = _case_vec("ru", target)
+    # запрос, которого нет ни в одном кейсе и ни в одной фразе: найти его можно только по смыслу
+    nonce = "щъюфыв"
+    # фраза людей к другому кейсу, слов которой нет в тексте самого кейса
+    idx = json.loads(_read("assets/cases/ru.json"))
+    q = json.loads(_read("assets/cases/q-ru.json"))
+    byid = {c[0]: c for c in idx["cases"]}
+    pick = None
+    for cid in sorted(q):
+        body = " ".join(str(x) for x in byid[cid][2:16]).lower()
+        for ph in q[cid].split(" · "):
+            ws = [w for w in re.findall(r"[а-яё]{5,}", ph.lower())]
+            if len(ws) >= 2 and not any(w[:-2] in body for w in ws):
+                pick = (cid, ph)
+                break
+        if pick:
+            break
+    assert pick, "нет фразы, которой нет в тексте кейса"
+    for size in ((390, 844), (1440, 900)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang="ru")
+        try:
+            calls = _semantic_route(ctx, vec)
+            pg.goto(e["base"] + "/?lang=ru", wait_until="load")
+            pg.wait_for_timeout(400)
+            pg.click("#hdr-q")
+            pg.wait_for_function("() => document.querySelectorAll('#cx-list .cx-it').length >= 24", timeout=8000)
+            pg.fill("#cx-in", nonce)
+            pg.wait_for_function("(id) => { const a = document.querySelector('#cx-list .cx-it'); return a && a.getAttribute('data-id') === id; }",
+                                 arg=target, timeout=8000)
+            assert calls and "embed?q=" in calls[-1], (size, "главная спросила воркер", calls[-3:])
+            pg.goto(e["base"] + "/cases/ru/m09-01/", wait_until="load")
+            pg.wait_for_timeout(400)
+            pg.click("#cq")
+            pg.keyboard.type(nonce)
+            pg.wait_for_function("(id) => { const a = document.querySelector('#cres li a'); return a && a.getAttribute('href').indexOf('/' + id + '/') >= 0; }",
+                                 arg=target, timeout=8000)
+            assert not pg.errors, (size, pg.errors[:3])
+        finally:
+            ctx.close()
+    # запасной путь: воркер отвечает ошибкой — находит фраза людей
+    ctx, pg = e["C"].new_page(e["browser"], (1440, 900), lang="ru")
+    try:
+        calls = _semantic_route(ctx, status=503)
+        pg.goto(e["base"] + "/?lang=ru", wait_until="load")
+        pg.wait_for_timeout(400)
+        pg.click("#hdr-q")
+        pg.wait_for_function("() => document.querySelectorAll('#cx-list .cx-it').length >= 24", timeout=8000)
+        pg.fill("#cx-in", pick[1])
+        pg.wait_for_timeout(1200)
+        ids = pg.evaluate("() => [...document.querySelectorAll('#cx-list .cx-it')].slice(0, 24).map(a => a.getAttribute('data-id'))")
+        assert pick[0] in ids, ("без воркера фраза людей находит кейс", pick, ids[:5])
+        assert calls, "воркер спрашивали, ответ — ошибка"
+        assert not pg.errors and not pg.bad, (pg.errors[:3], pg.bad[:3])
+    finally:
+        ctx.close()
 
 
 def test_render_long_kpi_fits():

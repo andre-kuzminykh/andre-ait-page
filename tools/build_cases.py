@@ -7,6 +7,8 @@
   facts/segments.py — сегменты (соло, микро, малый, средний, крупный) и подсегменты (SEGMENTS, SUB_ROWS);
   facts/scenarios.py — функции компании (FUNCS).
   git clone -b claude/gracious-ptolemy-n6q6gj https://github.com/andre-kuzminykh/andre-ai-cases ../andre-ai-cases
+Цифры для сайта — tools/cases/num/<код>.json (FR-SITE294): {id: {поле: русский текст}} поверх сценария — заголовок, вопрос, объём,
+тексты, метрика «было → стало», хук; английский к ним — в переводах ниже.
 Английский — tools/cases/en/<код>.json: те же сценарии, переведены только поля, которые показывает сайт. У каждого перевода —
 отпечаток русского текста («ru»): поменяли сценарий в andre-ai-cases — --check покажет, какие переводы устарели; их переводят
 заново и ставят отпечатки: python3 tools/build_cases.py --stamp. Сценарий без перевода в английский индекс не попадает.
@@ -34,6 +36,9 @@ import build_case_pages  # noqa: E402 — страницы кейсов для �
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EN_DIR = os.path.join(ROOT, 'tools', 'cases', 'en')
+NUM_DIR = os.path.join(ROOT, 'tools', 'cases', 'num')
+# поля сценария, в которых сайт правит цифры (FR-SITE294): заголовок, вопрос, объём, тексты, метрика и хук
+NUM_KEYS = ('title', 'question', 'volume', 'as_is', 'to_be', 'human', 'kpi', 'before', 'after', 'hook')
 SEGS = ['s', 'm', 'sm', 'md', 'lg']
 SEG_TXT = {
     'ru': {'s': ('Соло', '1 человек'), 'm': ('Микро', '2–15 человек'), 'sm': ('Малый', '16–100 человек'),
@@ -62,6 +67,35 @@ EN_START, EN_END = '/* cases:mq-en:start */', '/* cases:mq-en:end */'
 CYR = re.compile('[А-Яа-яЁё]')
 
 
+# FR-SITE294: кратность метрики кейса «было → стало» — для проверки, что цифры яркие и сходятся с заголовком. Сроки сводятся к минутам,
+# деньги — к рублям («4 ч → 10 мин» — ×24, «140 тыс. ₽ → 30 тыс. ₽» — ×4,7)
+METRIC_UNITS = [
+    (r'(?:мин|min)', 1), (r'(?:раб\.?\s*дн|рабоч\w*\s+дн|business\s+days?|working\s+days?)', 8 * 60), (r'(?:ч\b|час|h\b|hours?)', 60),
+    (r'(?:дн|день|сут|days?\b|d\b)', 24 * 60), (r'(?:нед|weeks?)', 7 * 24 * 60), (r'(?:мес|months?)', 30 * 24 * 60),
+    (r'(?:млрд|bn\b|billion)', 1e9), (r'(?:млн|mln|\bm\b|million)', 1e6), (r'(?:тыс|k\b|thousand)', 1e3), (r'(?:сек|sec|\bs\b)', 1 / 60)]
+
+
+def metric_qty(x):
+    """Число из русской строки метрики («1,5 ч», «12 500 ₽», «20%») в базовых единицах; нет числа — None."""
+    m = re.search(r'\d[\d\s\u00a0\u202f]*(?:[.,]\d+)?', x)
+    if not m:
+        return None
+    try:
+        v = float(re.sub(r'[\s\u00a0\u202f]', '', m.group(0)).replace(',', '.'))
+    except ValueError:
+        return None
+    rest = x[m.start():]
+    return v * next((k for rx, k in METRIC_UNITS if re.search(rx, rest, re.I)), 1)
+
+
+def metric_gain(before, after, better):
+    """Во сколько раз лучше: «↓» — было / стало, «↑» — стало / было."""
+    b, a = metric_qty(before), metric_qty(after)
+    if not b or not a:
+        return None
+    return b / a if better == '↓' else a / b
+
+
 def literals(path, names):
     """Списки-константы из модуля andre-ai-cases — без импорта (segments.py тянет openpyxl)."""
     out = {}
@@ -87,7 +121,28 @@ def load(src):
     for f in sorted(os.listdir(d)):
         if f.endswith('.json'):
             data[f[:-5]] = json.load(open(os.path.join(d, f), encoding='utf-8'))
+    apply_num(data)
     return subs, funcs, data
+
+
+def apply_num(data):
+    """Цифры кейсов сайта (FR-SITE294; владелец 11.12: «пройдись по всем цифрам на всех кейсах… реалистично, но чтобы выглядело
+    прям вау»): tools/cases/num/<код>.json — {id: {поле: русский текст}} поверх сценариев andre-ai-cases (их базу правят другие
+    сессии — её не трогаем). Английский — в переводах tools/cases/en, отпечатки — по уже поправленному русскому."""
+    if not os.path.isdir(NUM_DIR):
+        return
+    for f in sorted(os.listdir(NUM_DIR)):
+        # правки только загруженных подсегментов (сборка грузит все; проверка одного подсегмента — только его)
+        if not f.endswith('.json') or f[:-5] not in data:
+            continue
+        by = {s['id']: s for s in data[f[:-5]]}
+        for cid, fix in json.load(open(os.path.join(NUM_DIR, f), encoding='utf-8')).items():
+            if cid not in by:
+                sys.exit('✗ tools/cases/num/%s: нет сценария %s' % (f, cid))
+            bad = sorted(set(fix) - set(NUM_KEYS)) + [k for k, v in fix.items() if not isinstance(v, str) or not v.strip()]
+            if bad:
+                sys.exit('✗ tools/cases/num/%s: %s — поля %s (можно только %s, непустой текст)' % (f, cid, bad, ', '.join(NUM_KEYS)))
+            by[cid].update(fix)
 
 
 def load_en():
