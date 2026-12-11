@@ -5,7 +5,9 @@
 (вариант C, как на сайте) и в словарный поиск. Меряет место своего кейса в выдаче:
   A — заголовок, вопрос, хук, бизнес, функция, метрика;  B — A + «как было» и «как стало»;  C — A + фразы людей;  D — C + B.
 Потом для варианта --var: словарный поиск (порт главной, вес фраз 0 и 3), только смысл с порогами FLOOR/DELTA, смесь с LEX —
-отсюда числа в tools/case-search/sem.js.
+отсюда числа в tools/case-search/sem.js. FLOOR — ещё и отсечка мусора: посторонние запросы (OFF: погода, рецепты, набор букв)
+не должны находить кейсы, их место — «Такого кейса пока нет — напишите Андрею»; «мусор» — доля таких запросов, у которых лучший
+кейс выше FLOOR, «пусто» — доля настоящих запросов, у которых по смыслу не нашлось ничего.
 
   python3 tools/case-search/eval.py [ru|en] [--var C] [--vars ABCD] [--cache <папка>]   (нужны numpy и sentence-transformers, BAAI/bge-m3; ~15 мин на CPU)
 """
@@ -42,6 +44,18 @@ for i, c in enumerate(cases):
     for p in random.sample(ps[1::2], min(2, len(ps[1::2]))):
         qs.append((p, i))
 print('запросов', len(qs), '| кейсов с фразами', len(phr), flush=True)
+OFF = {
+    'ru': ['погода в москве', 'рецепт борща', 'купить iphone 15', 'футбол счёт матча', 'ъъъ щщщ', 'asdf qwer', 'котики',
+           'как выучить английский', 'смешные видео', 'гороскоп на завтра', 'билеты в кино', 'курс доллара', 'как похудеть',
+           'песни 90-х', 'привет как дела', 'новости политики', 'лучший фильм года', 'как завязать галстук', 'тест', 'ааааа',
+           'сколько лет луне', 'рыбалка на щуку', 'сериалы онлайн', 'игры для детей', 'пицца рядом', 'ремонт ноутбука самому',
+           'что подарить маме', 'расписание электричек', 'анекдоты', 'стихи пушкина'],
+    'en': ['weather in london', 'borscht recipe', 'buy iphone 15', 'football score', 'asdf qwer', 'cute cats',
+           'how to learn spanish', 'funny videos', 'horoscope tomorrow', 'movie tickets', 'dollar exchange rate', 'how to lose weight',
+           '90s songs', 'hi how are you', 'politics news', 'best movie of the year', 'how to tie a tie', 'test', 'aaaaa',
+           'how old is the moon', 'pike fishing', 'tv series online', 'games for kids', 'pizza near me', 'fix my laptop myself',
+           'gift for mom', 'train schedule', 'jokes', 'shakespeare poems'],
+}[LANG]
 
 
 def doc(c, var):
@@ -86,6 +100,7 @@ def report(name, ranks, lens=None):
 
 
 QV = enc([q for q, _ in qs], 'q')
+OV = enc(OFF, 'off')
 S = {}
 for var in sorted(set(a.vars + a.var)):
     DV = enc([doc(c, var) for c in cases], 'doc' + var)
@@ -95,8 +110,13 @@ for var in sorted(set(a.vars + a.var)):
     s = S[var]
     report('смысл ' + var, [int((s[k] > s[k][i]).sum()) + 1 for k, (_, i) in enumerate(qs)])
     pos = np.array([s[k][i] for k, (_, i) in enumerate(qs)])
-    print('   косинус своего: p10 %.3f p50 %.3f p90 %.3f | лучший p50 %.3f | все p50 %.3f p99 %.3f' % (
-        np.percentile(pos, 10), np.median(pos), np.percentile(pos, 90), np.median(s.max(1)), np.median(s), np.percentile(s, 99)))
+    print('   косинус своего: p10 %.3f p50 %.3f p90 %.3f | лучший p5 %.3f p10 %.3f p50 %.3f | все p50 %.3f p99 %.3f' % (
+        np.percentile(pos, 10), np.median(pos), np.percentile(pos, 90), np.percentile(s.max(1), 5), np.percentile(s.max(1), 10),
+        np.median(s.max(1)), np.median(s), np.percentile(s, 99)))
+    O = OV @ DV.T
+    print('   посторонние запросы, лучший кейс: p50 %.3f p90 %.3f max %.3f' % (
+        np.median(O.max(1)), np.percentile(O.max(1), 90), O.max()))
+    S['off' + var] = O
 
 # ---- словарный поиск главной (index.html, cxIndex/score): основа, стоп-слова, поля и веса
 RU_END = re.compile(r'(иями|ями|ами|ого|его|ому|ему|ыми|ими|ией|ают|яют|уют|ать|ять|ить|еть|уть|ешь|ет|ит|ют|ут|ат|ят|ла|ли|ло|ся|сь|ия|ие|ий|ый|ой|ая|яя|ое|ее|ые|ии|ов|ев|ей|ам|ям|ах|ях|ом|ем|ую|юю|а|я|о|е|ы|и|у|ю|ь)$')
@@ -166,7 +186,7 @@ for wq in (0, 3):
     report('слова, вес фраз %d' % wq, ranks, lens)
     LX = L
 for delta in (0.08, 0.12, 0.16):
-    for floor in (0.35, 0.40, 0.45):
+    for floor in (0.40, 0.45, 0.48, 0.50, 0.52):
         ranks, lens = [], []
         for k, (_, i) in enumerate(qs):
             s = Sv[k]
@@ -175,9 +195,10 @@ for delta in (0.08, 0.12, 0.16):
             ranks.append(rank_of(order, i))
             lens.append(len(order))
         report('смысл DELTA %.2f FLOOR %.2f' % (delta, floor), ranks, lens)
+        print('   пусто %.3f мусор %.2f' % ((Sv.max(1) < floor).mean(), (S['off' + a.var].max(1) >= floor).mean()))
 for A in (0.05, 0.1, 0.2):
     for delta in (0.1, 0.12, 0.14):
-        for floor in (0.4,):
+        for floor in (0.45, 0.48, 0.50):
             ranks, lens = [], []
             for k, (_, i) in enumerate(qs):
                 s, l = Sv[k], LX[k]
