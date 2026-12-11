@@ -345,8 +345,8 @@ def test_case_nuances_data():
 
 
 def test_case_nuance_on_page():
-    """FR-SITE297: врезка «Нюанс · шаг» — в статье сразу за абзацем своего шага «Стало», одна на страницу, на обоих языках;
-    у кейса без нюанса её нет."""
+    """FR-SITE297: врезка нюанса — в статье сразу за абзацем своего шага «Стало», одна на страницу, на обоих языках, без подписи
+    «Нюанс · шаг» (слово «Нюанс» — только aria-label); у кейса без нюанса её нет."""
     import build_case_flows as BF
     import build_case_pages as P
     flows, nu = BF.load_flows(), _nuances()
@@ -355,8 +355,8 @@ def test_case_nuance_on_page():
         for lang in ("ru", "en"):
             li, p = (0 if lang == "ru" else 1), _page(lang, cid)
             art = p[p.index('<article class="txt" id="story">'):p.index("</article>")]
-            want = ('<p>%s</p><aside class="nu"><p class="nu-k">%s<span> · %s</span></p><p>%s</p></aside>'
-                    % (P.e(s["t"][li]), P.UI[lang]["nu"], P.e(s["n"][li]), P.e(x[lang])))
+            want = ('<p>%s</p><aside class="nu" aria-label="%s"><p>%s</p></aside>'
+                    % (P.e(s["t"][li]), P.UI[lang]["nu"], P.e(x[lang])))
             assert p.count('class="nu"') == 1 and want in art, (lang, cid)
     bare = next(cid for cid in sorted(flows) if cid not in nu)
     for lang in ("ru", "en"):
@@ -1129,8 +1129,8 @@ def test_render_nuance():
             r = pg.evaluate("""() => { const n = document.querySelector('.nu'), b = n.getBoundingClientRect(),
                 p = n.closest('.step').querySelector('p').getBoundingClientRect();
                 return {op: +getComputedStyle(n).opacity, l: b.left, r: b.right, pl: p.left, w: innerWidth,
-                        k: getComputedStyle(n.querySelector('.nu-k')).textTransform}; }""")
-            assert r["op"] == 1 and r["k"] == "uppercase", (lang, cid, size, r)
+                        line: getComputedStyle(n).borderLeftWidth, kids: n.children.length}; }""")
+            assert r["op"] == 1 and r["line"] == "2px" and r["kids"] == 1, (lang, cid, size, r)
             assert r["l"] >= r["pl"] - 0.5 and r["r"] <= r["w"], (lang, cid, size, r)
             _clean(pg, (lang, cid, size))
         finally:

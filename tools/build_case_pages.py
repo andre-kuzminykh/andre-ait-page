@@ -690,12 +690,12 @@ def nuances():
     return _NU[0]
 
 
-def nu_html(lang, s, nu):
+def nu_html(lang, nu):
     """«Нюанс» у шага «Стало»: чего агент тут не видит или почему шаг остаётся человеку. Владелец 11.12: «чтобы было что сказать
-    интересного о нюансах, но не много» — одна-две фразы; реальные истории компаний («Так уже было») — «не надо»."""
-    li = 0 if lang == 'ru' else 1
-    return ('<aside class="nu"><p class="nu-k">%s<span> · %s</span></p><p>%s</p></aside>'
-            % (UI[lang]['nu'], e(s['n'][li]), e(nu[lang])))
+    интересного о нюансах, но не много» — одна-две фразы; реальные истории компаний («Так уже было») — «не надо». Без подписи
+    «Нюанс · шаг» (владелец 11.12: «не пишется "Нюанс" и нет "согласовать с врачом" — просто фиолетово-оранжевая линия рядом»):
+    слово «Нюанс» — только для экранного диктора."""
+    return '<aside class="nu" aria-label="%s"><p>%s</p></aside>' % (UI[lang]['nu'], e(nu[lang]))
 
 
 def sc_blocks(lang, c, x):
@@ -712,7 +712,7 @@ def sc_blocks(lang, c, x):
     out.append(('switch', [('h', ui['now']), P(c[7]),
                            ('ag', ''.join('<li>%s</li>' % e(a) for a in c[9])), ('sys', '%s: %s' % (ui['sys'], e(c[10])))]))
     for j, s in enumerate(f['tobe']):
-        out.append(('tobe:%d' % j, [P(s['t'][li])] + ([('nu', nu_html(lang, s, nu))] if nu and nu['tobe'] == j else [])))
+        out.append(('tobe:%d' % j, [P(s['t'][li])] + ([('nu', nu_html(lang, nu))] if nu and nu['tobe'] == j else [])))
     out.append(('human', [('h', ui['people']), P(c[8])]))
     out.append(('totals', [('h', ui['total']),
                            P(ui['totals'].format(k=c[11], a=c[12], b=c[13], h0=m[1]['old'], h1=m[1]['now'], m0=m[2]['old'], m1=m[2]['now'], n=m[3]['now'])),
