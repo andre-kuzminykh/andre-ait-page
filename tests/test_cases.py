@@ -327,6 +327,47 @@ def test_case_nuances_data():
     assert not bad, (len(bad), bad[:10])
 
 
+def test_case_country_neutral():
+    """FR-SITE302: в кейсах нет сервисов и российской привязки (владелец 12.12: «никаких Wildberries и озон не должно быть, каких
+    русских сервисов и прочего»): ни названий сервисов (Telegram — можно), ни российских законов, ведомств, реестров, городов и
+    праздников — во всех полях сценария, агентах, схеме, нюансе и названиях подсегментов, по-русски и по-английски. Суммы в
+    английском — в долларах. Списки названий — tools/cases/kit/neukit.py (HARD_RU, LAT_OK, HARD_EN, EN_BRANDS, MONEY_EN)."""
+    import build_case_flows as BF
+    sys.path.insert(0, os.path.join(_ROOT, "tools", "cases", "kit"))
+    import neukit as NK
+    idx = {lang: json.loads(_read("assets/cases/%s.json" % lang)) for lang in ("ru", "en")}
+    flows, nu = BF.load_flows(), _nuances()
+    bad = []
+    for lang, d in idx.items():
+        for code, pair in d["subs"].items():
+            bad += ["%s %s sub: %s" % (lang, code, h) for t in pair for h in NK.hits(t, lang)]
+        for c in d["cases"]:
+            for t in c[2:]:
+                for s in (t if isinstance(t, list) else [t]):
+                    if isinstance(s, str):
+                        bad += ["%s %s: %s" % (lang, c[0], h) for h in NK.hits(s, lang)]
+                        if lang == "en" and NK.MONEY_EN.search(s):
+                            bad.append("en %s: рубли — %s" % (c[0], s[:60]))
+    for cid, f in flows.items():
+        strings = [f["title"], f["kc"], f["end"]] + f["stages"]
+        strings += [s[k] for s in f["ops"] + f["tobe"] for k in ("n", "w", "t", "alt", "loop", "at", "bt") if s.get(k)]
+        if cid in nu:
+            strings.append([nu[cid]["ru"], nu[cid]["en"]])
+        for ru, en in strings:
+            bad += ["ru %s flow: %s" % (cid, h) for h in NK.hits(ru, "ru")] + ["en %s flow: %s" % (cid, h) for h in NK.hits(en, "en")]
+            if NK.MONEY_EN.search(en):
+                bad.append("en %s flow: рубли — %s" % (cid, en[:60]))
+    # итоги и шаги английской схемы (пересчёт движка, tools/cases/flow/out) — тоже в долларах
+    for cid in flows:
+        out = json.loads(_read("tools/cases/flow/out/%s.json" % cid))
+        if "₽" in json.dumps(out["en"], ensure_ascii=False):
+            bad.append("en %s out: ₽ в пересчёте схемы" % cid)
+    assert not bad, (len(bad), bad[:20])
+    # и движок английской схемы считает в долларах: те же ставки в рублях / курс
+    assert BF.USD_RUB > 0 and '"$" + String(Math.round(v / %d))' % BF.USD_RUB in BF.MONEY_TO[1]
+    assert "v / %d" % BF.USD_RUB in BF.DIAG_FMT and '"₽"' not in BF.DIAG_FMT.split("money(v)")[1].split("}")[0]
+
+
 def test_case_nuance_on_page():
     """FR-SITE297: врезка нюанса — в статье сразу за абзацем своего шага «Стало», одна на страницу, на обоих языках, без подписи
     «Нюанс · шаг» (слово «Нюанс» — только aria-label); у кейса без нюанса её нет."""
@@ -610,7 +651,8 @@ def test_search_is_icon_and_overlay():
 
 
 def test_web_diagram_formats_kpi():
-    """FR-SITE288: веб-схема на телефоне докручивает метрику кейса (14% → 11% → 8%), деньги — в рублях, язык — страницы."""
+    """FR-SITE288: веб-схема на телефоне докручивает метрику кейса (14% → 11% → 8%), деньги — в рублях (по-английски — в долларах
+    по курсу, FR-SITE302), язык — страницы."""
     node = shutil.which("node")
     if not node:
         _skip("нет node")
@@ -621,7 +663,7 @@ console.log(JSON.stringify([F[0](0), F[0](0.5), F[0](1), F[2](55200), E[0](0.3),
 """
     r = subprocess.run([node, "-e", _read("cases/scrolly/diagram.js") + probe], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-800:]
-    assert json.loads(r.stdout) == ["14%", "11%", "8%", "55\u00a0200\u00a0₽", "3 days", "1 day", "₽55,200"], r.stdout
+    assert json.loads(r.stdout) == ["14%", "11%", "8%", "55\u00a0200\u00a0₽", "3 days", "1 day", "$690"], r.stdout
 
 
 # ── в браузере ──────────────────────────────────────────────────────────────

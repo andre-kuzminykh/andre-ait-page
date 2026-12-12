@@ -48,20 +48,14 @@
   дн. → days, раб. дн. → business days, нед. → weeks, мес. → months, шт. → pcs, чел. → people, раз → times; «12%» → "12%".
 - Числа: десятичная точка («1,5» → "1.5"), разряды — запятой («2 500» → "2,500»); «тыс.» → k, «млн» → M, «млрд» → B
   («≈6 тыс. заявок в месяц» → "≈6k applications a month"). «≈», «до», «от» — по смыслу ("up to", "from").
-  Деньги — в рублях, знак впереди: «350 тыс. ₽» → "₽350k", «1,2 млн ₽» → "₽1.2M", «900 ₽» → "₽900".
-- Российские системы и сервисы — латиницей, это настоящие инструменты этих бизнесов: Яндекс Таблицы → Yandex Sheets,
-  Яндекс Диск → Yandex Disk, Яндекс Карты → Yandex Maps, Яндекс Еда → Yandex Eats, Яндекс Метрика → Yandex Metrica,
-  Яндекс Директ → Yandex Direct, Яндекс Трекер → Yandex Tracker, 1С → 1C, 1С:ЗУП → 1C:Payroll, 1С:УТ → 1C:Trade Management,
-  1С:УНФ → 1C:Small Business, Битрикс24 → Bitrix24, Авито → Avito, Авито Работа → Avito Jobs, ВКонтакте → VK, 2ГИС → 2GIS,
-  ЦИАН → CIAN, Контур.Диадок → Kontur.Diadoc, СБИС → SBIS, МойСклад → MoySklad, ЮKassa → YooKassa, «Мой налог» → My Tax,
-  ЕИС → EIS (public procurement portal), Госуслуги → Gosuslugi (public services portal), Честный знак → Chestny ZNAK
-  (product labeling), ЕГАИС → EGAIS, Меркурий → Mercury (vet certification), Т-Банк → T-Bank, Сбер → Sber.
-  Латинские названия (Telegram, WhatsApp, Excel, amoCRM, YCLIENTS, iiko, Wildberries, Ozon, hh.ru) — как есть.
+  Деньги — в долларах по курсу `USD_RUB` из `tools/build_case_flows.py` (80), округлённо, знак впереди: «350 тыс. ₽» → "$4,400",
+  «1,2 млн ₽» → "$15k", «900 ₽» → "$11" (FR-SITE302, владелец 12.12: «EN — в долларах»; `tools/cases/kit/usd.py` переводит сам).
+- Сервисов в кейсах нет ни на одном языке (FR-SITE302): русский текст уже говорит общими словами — переводи их общими словами
+  (маркетплейс → marketplace, бухгалтерская программа → accounting software, таблица → spreadsheet, сайт вакансий → job site,
+  карты → maps, сервис ЭДО → e-document service). Telegram — как есть. Законы, реестры и ведомства — тоже общими словами:
+  налоговая → the tax office, реестр недвижимости → the property register, закон о персональных данных → data protection law.
+  Список замен и проверка — `tools/cases/kit/BRIEF-neutral.md`, `neukit.py lint`.
   Общие слова: почта → email, телефония → telephony, ЭДО → e-document exchange (EDI), МИС → medical information system,
-  интернет-банк → online banking, СБП → Faster Payments (SBP).
-- Законы, реестры и ведомства — что это, ссылка коротко: «по 115-ФЗ» → "under the AML law (115-FZ)" в первый раз, дальше
-  "115-FZ"; 152-ФЗ → "the personal-data law (152-FZ)"; 44-ФЗ / 223-ФЗ → "public procurement law (44-FZ / 223-FZ)";
-  ФНС → the Tax Service; ЕГРЮЛ → the company register (EGRUL); ЦБ → the Bank of Russia; ООО → LLC; ИП → sole proprietor;
-  самозанятый → self-employed; НДС → VAT; УСН → simplified tax regime; ТТН → waybill; КП → commercial proposal / quote.
+  интернет-банк → online banking, НДС → VAT, КП → commercial proposal / quote.
 - Ни одной кириллической буквы в переводе. Кавычки — “…”, апостроф — ’ или '.
 - `sub.name` — название вида бизнеса, `sub.examples` — список видов через запятую, по-английски.
