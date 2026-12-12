@@ -186,7 +186,9 @@ def probe(url):
     pr = json.load(open(PROBE, encoding='utf-8'))
     worst = 1.0
     for q, ref in zip(pr['q'], pr['v']):
-        req = urllib.request.Request(url.rstrip('/') + '/embed?q=' + urllib.parse.quote(q), headers={'Origin': 'https://andre.technology'})
+        # свой User-Agent: с «Python-urllib» Cloudflare отвечает 403 (error 1010, проверка браузера), до воркера запрос не доходит
+        req = urllib.request.Request(url.rstrip('/') + '/embed?q=' + urllib.parse.quote(q),
+                                     headers={'Origin': 'https://andre.technology', 'User-Agent': 'case-search-probe/1.0'})
         v = json.load(urllib.request.urlopen(req, timeout=30))['v']
         cos = sum(a * b for a, b in zip(v, ref)) / (sum(a * a for a in v) ** 0.5 * sum(b * b for b in ref) ** 0.5)
         worst = min(worst, cos)
