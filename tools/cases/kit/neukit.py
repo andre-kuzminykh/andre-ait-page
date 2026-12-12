@@ -196,8 +196,11 @@ def slots(s, e, f, nu):
 
 
 def todo():
-    p = os.path.join(WORK, 'todo.json')
-    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+    """Задания по кейсам: скучные нюансы (проверка интереса — 2 из 3) и длины — neutral-todo.json рядом (сделанное из него убирают)."""
+    for p in (os.path.join(WORK, 'todo.json'), os.path.join(HERE, 'neutral-todo.json')):
+        if os.path.exists(p):
+            return json.load(open(p, encoding='utf-8'))
+    return {}
 
 
 # --- show / full ----------------------------------------------------------------------------------------------------------
