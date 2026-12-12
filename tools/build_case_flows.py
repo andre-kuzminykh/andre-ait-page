@@ -103,12 +103,14 @@ ENGINE_PATCH = [
      '    $("knob").style.transform = "translateX(" + (62 * g) + "px)";\n'
      '    $("segA").style.opacity = 1 - 0.55 * g; $("segB").style.opacity = 0.45 + 0.55 * g;'),
 ]
-# деньги — в рублях: кейсы про российский бизнес (и в английском переводе — ₽350k)
+# деньги: по-русски — в рублях, по-английски — в долларах (FR-SITE302; владелец 12.12: «EN — в долларах»). Ставки шагов (r) в
+# данных — рубли в час; английская страница делит суммы на USD_RUB (тот же курс — у перевода сумм в английских текстах).
+USD_RUB = 80
 MONEY = re.compile(r'money: function \(v\) \{ return "\$" \+ .*? \}\n')
 MONEY_TO = ['money: function (v) { return String(Math.round(v)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, "\\u00a0") + "\\u00a0₽"; }\n',
-            'money: function (v) { return "₽" + String(Math.round(v)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ","); }\n']
-# веб-схема телефона: форматы на языке страницы, ₽ и метрика сценария вместо срока (модель: дни 0 → «было», 1 → «стало»)
-DIAG_FMT = r'''function DiagramFmt(M) {   // FR-SITE288: язык страницы, ₽, первая цифра — метрика кейса (tools/build_case_flows.py)
+            'money: function (v) { return "$" + String(Math.round(v / %d)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ","); }\n' % USD_RUB]
+# веб-схема телефона: форматы на языке страницы, ₽ / $ и метрика сценария вместо срока (модель: дни 0 → «было», 1 → «стало»)
+DIAG_FMT = r'''function DiagramFmt(M) {   // FR-SITE288: язык страницы, ₽ / $ (FR-SITE302), первая цифра — метрика кейса (tools/build_case_flows.py)
   const en = M.lang === "en", dot = en ? "." : ",";
   const F = {
     num(v, f) { const fl = Math.floor(v), n = Math.round(v), a = n % 10, b = n % 100;
@@ -121,8 +123,8 @@ DIAG_FMT = r'''function DiagramFmt(M) {   // FR-SITE288: язык страниц
     durMin(m) { return m < 1 ? Math.round(m * 60) + (en ? " s" : " с") : String(Math.round(m * (m < 10 ? 10 : 1)) / (m < 10 ? 10 : 1)).replace(".", dot) + (en ? " min" : " мин"); },
     hours(h) { const fl = Math.floor(h);
       return (h > 0 && h < 1 ? String(Math.round(h * 10) / 10).replace(".", dot) : Math.abs(h - fl - 0.5) < 0.15 ? fl + dot + "5" : Math.round(h)) + (en ? " h" : " ч"); },
-    money(v) { const s = String(Math.round(v));
-      return en ? "₽" + s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : s.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽"; }
+    money(v) { const s = String(Math.round(en ? v / USD_RUB : v));
+      return en ? "$" + s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : s.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽"; }
   };
   // метрика кейса: модель страницы ведёт её от 0 («было») к 1 («стало») — число докручивается, если у обоих одна запись (14% → 8%)
   const KP = M.kpi && M.kpi.map((s) => /^(\D*?)(\d+(?:[.,]\d+)?)(\D*)$/.exec(s)),
@@ -137,7 +139,7 @@ DIAG_FMT = r'''function DiagramFmt(M) {   // FR-SITE288: язык страниц
   const HRS = M.unit === "min" ? F.durMin : F.hours;
   return [(v) => DUR(v), (v) => HRS(v), (v) => F.money(v), (v) => Math.round(v) + M.of + M.SB.n];
 }
-'''
+'''.replace('USD_RUB', str(USD_RUB))
 DIAG_PATCH = [("board.innerHTML = '<p class=\"bh\">Итог</p>' +",
                "board.innerHTML = '<p class=\"bh\">' + (M.lang === \"en\" ? \"Result\" : \"Итог\") + '</p>' +"),
               # «Итог» на странице — одним абзацем про все четыре цифры (в шаблоне по абзацу на строку): номер строки за последней —
