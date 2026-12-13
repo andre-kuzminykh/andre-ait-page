@@ -1347,6 +1347,50 @@ def test_render_nuance():
             ctx.close()
 
 
+def test_home_cases_open_from_light_index():
+    """FR-SITE303 (владелец 13.12: «"загружаем кейсы" очень долго ща было на сайте — надо сразу открывать»): окно кейсов на
+    главной рисует список из лёгкого индекса страниц кейсов (search.json), берёт его заранее, когда страница простаивает,
+    а полную базу не держит за фразами людей."""
+    home = _read("index.html")
+    assert "function cxLite(" in home and "'search.json'" in home, "лёгкий индекс для списка"
+    assert "requestIdleCallback(go" in home, "лёгкий индекс берётся заранее"
+    load = home[home.index("function cxLoad()"):home.index("function norm(")]
+    assert "Promise.all" not in load, "полная база не ждёт фраз людей"
+    for lang in ("ru", "en"):
+        idx = json.loads(_read("cases/ru/search.json" if lang == "ru" else "cases/search.json"))
+        full = json.loads(_read("assets/cases/%s.json" % lang))
+        assert [c[0] for c in idx["c"]] == [c[0] for c in full["cases"]], (lang, "порядок лёгкого индекса = порядок базы")
+        assert [c[2] for c in idx["c"]] == [c[2] for c in full["cases"]], (lang, "заголовки те же")
+
+
+def test_render_home_cases_open_at_once():
+    """FR-SITE303: полная база кейсов идёт 5 секунд — карточки в окне поиска всё равно есть через полсекунды после лупы, запрос
+    ищет по лёгкому индексу, а когда база пришла — по ней; ошибок страницы нет."""
+    e = _env()
+    for lang, size in (("ru", (390, 844)), ("en", (1440, 900))):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang=lang)
+        try:
+            slow = []
+            def hold(route, *_):
+                slow.append(route)
+            ctx.route(re.compile(r"/assets/cases/(ru|en)\.json$"), hold)
+            pg.goto(e["base"] + "/?lang=" + lang, wait_until="load")
+            pg.wait_for_timeout(1500)
+            pg.click("#hdr-q")
+            pg.wait_for_function("() => document.querySelectorAll('#cx-list .cx-it').length >= 24", timeout=500)
+            pg.fill("#cx-in", "стоматология" if lang == "ru" else "dental")
+            pg.wait_for_timeout(300)
+            assert pg.evaluate("() => document.querySelectorAll('#cx-list .cx-it').length") > 0, (lang, "поиск по лёгкому индексу")
+            assert slow, (lang, "полную базу просили")
+            for r in slow:
+                r.continue_()
+            pg.wait_for_timeout(1500)
+            assert pg.evaluate("() => document.querySelectorAll('#cx-list .cx-it').length") > 0, (lang, "поиск по полной базе")
+            assert not pg.errors, (lang, pg.errors[:3])
+        finally:
+            ctx.close()
+
+
 if __name__ == "__main__":
     failed = skipped = 0
     for name, fn in sorted(globals().items(), key=lambda kv: (kv[0].startswith("test_render"), kv[0])):
