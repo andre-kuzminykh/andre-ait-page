@@ -4720,7 +4720,7 @@
      словам задачи с основами слов («клиенты» найдёт «клиентов»), по виду бизнеса («стоматология», «кофейня») и по системам; фильтров нет,
      в списке — значок и заголовок (владелец 07.12: «никаких фильтров, только поиск»). Кейс открывается здесь же: было → стало, как это делают ИИ-агенты, что остаётся человеку, как было.
      Компании — собирательные, цифры — оценка: так кейс и подписан */
-  var CX = { data: {}, q: '', shown: 0, list: null, io: null, lex: {}, sem: null, st: 0 }, cxEl = $('#cx'), cxIn = $('#cx-in');
+  var CX = { data: {}, full: {}, lite: {}, liteP: {}, drawn: '', q: '', shown: 0, list: null, io: null, lex: {}, sem: null, st: 0 }, cxEl = $('#cx'), cxIn = $('#cx-in');
   /* поиск по смыслу и фразы людей к кейсам (FR-SITE295; владелец 11.12: «можно поиск на сайте семантический сделать? … и так и
      так должно работать») — общий с страницами кейсов код /assets/cases/sem.js, грузится при первом открытии поиска */
   function cxSem() {
@@ -4732,14 +4732,40 @@
       document.head.appendChild(s);
     }).catch(function (e) { CX.sem = null; throw e; }));
   }
+  /* кейсы открываются сразу (FR-SITE303; владелец 13.12: «"загружаем кейсы" очень долго ща было на сайте — надо сразу открывать»):
+     полная база — 0,55 МБ сжатой ru.json и ещё 0,18 МБ фраз людей, на телефоне это секунды «Загружаем кейсы…». Список рисуется из
+     лёгкого индекса страниц кейсов (/cases/<ru/>search.json, 67 КБ: id, заголовок, компания, вид бизнеса) — его страница берёт
+     заранее, когда простаивает; полная база едет следом и нужна только для точного поиска, фразы людей к ней — ещё позже, их не ждём */
+  function cxLite(L) {
+    L = L || state.lang;
+    if (CX.liteP[L]) return CX.liteP[L];
+    if (!window.fetch) return Promise.reject(new Error('no fetch'));
+    var p = CX.liteP[L] = fetch('/cases/' + (L === 'ru' ? 'ru/' : '') + 'search.json').then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (d) {
+        /* карточке нужны только id и заголовок — c[0] и c[2], как у кейса полной базы */
+        d.cases = d.c.map(function (x) { var c = [x[0], x[1], x[2]]; c._t = ws(x[2]); c._k = ws(x[3] + ' ' + (d.subs[x[0].split('-')[0]] || '')); return c; });
+        CX.lite[L] = d; return d;
+      });
+    p.catch(function () { delete CX.liteP[L]; });
+    return p;
+  }
   function cxLoad() {
     var L = state.lang;
     if (CX.data[L]) return Promise.resolve(CX.data[L]);
+    if (CX.full[L]) return CX.full[L];
     if (!window.fetch) return Promise.reject(new Error('no fetch'));
-    /* фразы — тем же заходом, что и кейсы; не пришли — ищем по словам кейсов, как раньше */
-    var ph = cxSem().then(function (S) { return S.phrases(L); }).catch(function () { return null; });
-    return Promise.all([fetch('/assets/cases/' + L + '.json').then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }), ph])
-      .then(function (r) { var d = r[0]; d.ph = r[1] || {}; cxIndex(d); CX.data[L] = d; return d; });
+    var p = CX.full[L] = fetch('/assets/cases/' + L + '.json').then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (d) {
+        d.ph = {}; cxIndex(d); CX.data[L] = d;
+        /* фразы людей — следом; пришли — подмешиваем и, если что-то ищут, ищем заново. Не пришли — ищем по словам кейсов, как раньше */
+        cxSem().then(function (S) { return S.phrases(L); }).then(function (ph) {
+          d.ph = ph || {}; cxPhr(d);
+          if (state.cxOpen && state.lang === L && CX.q) cxRender();
+        }).catch(function () {});
+        return d;
+      });
+    p.catch(function () { delete CX.full[L]; });
+    return p;
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9+#]+/g, ' ').trim(); }
   /* окончания существительных, прилагательных и глаголов: «отвечают», «отвечает» и «ответить» сходятся к одной основе */
@@ -4763,11 +4789,13 @@
       c._u = u; c._s = u.replace(/\d+$/, '');
       c._t = ws(c[2]); c._g = ws(sb[0] + ' ' + sb[1] + ' ' + f[1] + ' ' + f[2] + ' ' + c[9].join(' ') + ' ' + c[11]);
       c._p = ws(c[3] + ' ' + c[4] + ' ' + c[15]); c._w = ws(c[6] + ' ' + c[7]); c._r = ws(c[8] + ' ' + c[10] + ' ' + c[5]);
-      /* как люди своими словами ищут этот кейс («пациенты не приходят», «администратор зашивается») — FR-SITE295 */
-      c._q = ws(d.ph && d.ph[c[0]] || '');
-      c._a = c._t + c._g + c._p + c._w + c._r + c._q;
     });
+    cxPhr(d);
     d.byId = {}; d.cases.forEach(function (c) { d.byId[c[0]] = c; });
+  }
+  /* как люди своими словами ищут этот кейс («пациенты не приходят», «администратор зашивается») — FR-SITE295 */
+  function cxPhr(d) {
+    d.cases.forEach(function (c) { c._q = ws(d.ph && d.ph[c[0]] || ''); c._a = c._t + c._g + c._p + c._w + c._r + c._q; });
   }
   /* вес слова — по редкости в базе: «КП» решает больше, чем «клиенты», которые есть почти в каждом кейсе */
   function weights(d, qs) {
@@ -4801,9 +4829,25 @@
     return b;
   }
   function cxRender() {
-    var d = CX.data[state.lang]; if (!d || !cxEl) return;
-    var qs = words(CX.q), list = d.cases;
+    var L = state.lang, d = CX.data[L], lt = CX.lite[L]; if (!cxEl || !d && !lt) return;
+    var qs = words(CX.q), list;
     CX.lex = {};
+    /* полная база ещё едет — список из лёгкого индекса, а запрос — по заголовку (весит больше), компании и виду бизнеса, все слова;
+       ничего не нашлось — не «Такого кейса нет», а «Загружаем кейсы…»: точный поиск по полной базе может найти */
+    if (!d) {
+      list = lt.cases;
+      if (qs.length) {
+        list = list.map(function (c, i) {
+          var s = 0;
+          for (var j = 0; j < qs.length; j++) { var p = ' ' + qs[j]; if (c._t.indexOf(p) >= 0) s += 2; else if (c._k.indexOf(p) >= 0) s += 1; else return [0, i, c]; }
+          return [s, i, c];
+        }).filter(function (x) { return x[0] > 0; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+        if (!list.length) { if (CX.io) CX.io.disconnect(); $('#cx-list').innerHTML = ''; $('#cx-n').textContent = TXT[L].cs.loading; CX.drawn = ''; return; }
+      }
+      $('#cx-n').textContent = ''; CX.drawn = L; cxPut(list);
+      return;
+    }
+    list = d.cases; CX.drawn = L;
     if (qs.length) {
       var W = weights(d, qs), sc = list.map(function (c, i) { return [score(c, qs, W), i, c]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
       /* слабые совпадения (меньше трети лучшего) не показываем */
@@ -4844,8 +4888,9 @@
      просто пагинация листай»): в конце списка — метка; за 600 px до экрана — следующая порция. Окно кейсов прокручивается само (.cx),
      поэтому метку ловим в нём. Нет IntersectionObserver — весь список сразу */
   function cxMore() {
+    /* список может быть и из лёгкого индекса, пока полная база едет (FR-SITE303) — карточке хватает id и заголовка */
     var d = CX.data[state.lang], box = $('#cx-list'), list = CX.list, tail = box && box.querySelector('.cx-tail');
-    if (!d || !list || !box) return;
+    if (!list || !box) return;
     var n = Math.min(list.length, CX.shown + 24);
     for (var i = CX.shown; i < n; i++) box.insertBefore(cxCard(list[i], d), tail);
     CX.shown = n;
@@ -4867,12 +4912,25 @@
     cxEl.hidden = false; state.cxOpen = true;
     if (q != null) cxIn.value = q;
     try { cxIn.focus({ preventScroll: true }); } catch (e) {}
-    $('#cx-n').textContent = TXT[state.lang].cs.loading;
-    return cxLoad().then(function (d) { cxQuery(cxIn.value); return d; }, function () { $('#cx-n').textContent = TXT[state.lang].cs.fail; });
+    CX.q = cxIn.value.trim(); CX.drawn = '';
+    return cxFill();
+  }
+  /* сначала то, что уже есть (лёгкий индекс обычно взят заранее), полная база — следом. Пустой запрос, список уже из лёгкого индекса —
+     полную базу не перерисовываем: порядок тот же, а листающего отбросило бы в начало */
+  function cxFill() {
+    var L = state.lang;
+    if (!CX.data[L]) {
+      if (!CX.lite[L]) $('#cx-n').textContent = TXT[L].cs.loading;
+      cxLite(L).then(function () { if (state.cxOpen && state.lang === L && !CX.data[L]) cxRender(); }, function () {});
+    }
+    return cxLoad().then(function (d) {
+      if (state.cxOpen && state.lang === L && !(CX.drawn === L && !CX.q)) cxRender();
+      return d;
+    }, function () { if (state.lang === L && CX.drawn !== L) $('#cx-n').textContent = TXT[L].cs.fail; });
   }
   function cxClose() { if (!cxEl || cxEl.hidden) return; cxEl.hidden = true; state.cxOpen = false; lock = Date.now() + 500; }
   /* смена языка: тот же список на новом языке */
-  function cxLang() { if (state.cxOpen) cxLoad().then(function () { cxRender(); }); }
+  function cxLang() { if (state.cxOpen) { CX.drawn = ''; cxFill(); } }
   if (cxEl) {
     var cxT = 0;
     cxIn.addEventListener('input', function () { clearTimeout(cxT); var v = cxIn.value; cxT = setTimeout(function () { cxQuery(v); }, 90); });
@@ -4882,6 +4940,17 @@
   }
   /* лупа в шапке — поиск кейсов с любого экрана (FR-SITE291) */
   if ($('#hdr-q')) $('#hdr-q').addEventListener('click', function () { cxOpen(''); });
+  /* лёгкий индекс — заранее, когда страница простаивает (FR-SITE303): лупу нажали — карточки уже есть. Навели на лупу или строку поиска —
+     заодно и полную базу, для точного поиска; на телефоне её без нужды не тянем */
+  (function () {
+    var go = function () { cxLite().catch(function () {}); };
+    var idle = function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500); };
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+    ['#hdr-q', '#cs-in'].forEach(function (sel) {
+      var el = $(sel); if (!el) return;
+      ['pointerenter', 'touchstart', 'focus'].forEach(function (ev) { el.addEventListener(ev, function () { cxLite().catch(function () {}); cxLoad().catch(function () {}); }, { passive: true }); });
+    });
+  })();
   if ($('#cs-q')) {
     $('#cs-q').addEventListener('submit', function (e) { e.preventDefault(); cxOpen($('#cs-in').value); });
     $('#cs-in').addEventListener('focus', function () { var v = this.value; this.blur(); cxOpen(v); });
