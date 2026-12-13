@@ -53,7 +53,7 @@
 <meta property="og:site_name" content="Andre AI Technologies">
 <meta property="og:title" content="Andre Kuzminykh — обо мне | Andre AI Technologies">
 <meta property="og:description" content="Основатель Andre AI Technologies: больше 10 лет в данных и ИИ — Сбербанк, ИИ-стартап-студия, консалтинг. ₽3 млрд эффекта в Сбере, $20M+ эффекта решений.">
-<meta property="og:image" content="https://andre.technology/assets/og/andre-ai-technologies.png">
+<meta property="og:image" content="https://andre.technology/assets/og/home-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- page:meta:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1381,7 +1381,7 @@
 
 <!-- ===== Шапка ===== -->
 <header class="hdr">
-  <a class="logo" href="#hero" data-go="hero" aria-label="Andre AI Technologies"><img src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="AIT"></a>
+  <a class="logo" href="#hero" data-go="hero" aria-label="Andre AI Technologies"><img src="/assets/ait-logo.png" alt="AIT"></a>
   <!-- меню (владелец 04.12, по сценарию озвучки): восемь пунктов — путь клиента «Оценка → Маппинг → Плейбук → Внедрение → Поддержка»,
        потом «Кейсы · Цены · FAQ»; у каждого пункта свой экран («убери то, что мы делали, — это разные блоки»; «не настройка, а внедрение»,
        по-английски — Deployment). Пункт горит на своём экране -->
@@ -1402,7 +1402,7 @@
     <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="lang-v">RU</span><i class="fa-solid fa-chevron-down"></i></button><div class="lang-m" id="lang-m" hidden><button type="button" data-lang="en" onclick="location.href='/about/'+location.hash">EN</button><button type="button" data-lang="ru" onclick="location.href='/about/ru/'+location.hash">RU</button></div></div>
     <!-- владелец 01.12: «на мобиле сначала меню, а потом кнопка бесплатной оценки» -->
     <button class="burger" type="button" id="burger" aria-label="Меню" data-i18n-aria="menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-    <a class="btn cta" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="cta.diag"><span class="pv">ИИ-трансформация</span></span><i class="fa-solid fa-arrow-right cta-long"></i></a>
+    <a class="btn cta" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-entry="strategy"><span data-i18n="cta.diag"><span class="pv">ИИ-трансформация</span></span><i class="fa-solid fa-arrow-right cta-long"></i></a>
   </div>
 </header>
 
@@ -1698,7 +1698,6 @@
                  map: ['Сначала бесплатная ИИ-диагностика?', 'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью'] },
           cs: { none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', back: 'Все кейсы',
                 how: 'Как это делают ИИ-агенты', hum: 'Что остаётся человеку', was: 'Как было', sys: 'Системы',
-                note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.',
                 cta: 'Начать с бесплатной диагностики', talk: 'Обсудить такой процесс',
                 ask: function (t) { return 'Интересует сценарий «' + t + '». Как сделать это у нас?'; }, rel: 'Похожие кейсы', prev: 'Назад', next: 'Дальше',
                 loading: 'Загружаем кейсы…', fail: 'Кейсы не загрузились. Обновите страницу.', write: 'Написать Андрею' },
@@ -1711,7 +1710,6 @@
                  map: ['Start with the free AI assessment?', 'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview'] },
           cs: { none: 'No such case yet — message Andre and we’ll work through your task.', back: 'All cases',
                 how: 'How AI agents do it', hum: 'What stays with people', was: 'How it was', sys: 'Systems',
-                note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.',
                 cta: 'Start with the free assessment', talk: 'Discuss this process',
                 ask: function (t) { return 'I’m interested in the scenario “' + t + '”. How could we do this at our company?'; }, rel: 'Similar cases', prev: 'Back', next: 'Next',
                 loading: 'Loading cases…', fail: 'Cases didn’t load. Refresh the page.', write: 'Message Andre' },
@@ -3947,8 +3945,10 @@
   var calcLang = null;
   function renderCalc() {
     var rg = $('#emp-n'), n = curN(), L = state.lang;
-    /* кнопки слайдов и последнего блока ведут туда же, с тем же размером и языком */
-    $$('[data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) { a.setAttribute('href', entryUrl('strategy', n)); });
+    /* кнопки слайдов и последнего блока ведут туда же, с тем же размером и языком. «Начать ИИ-трансформацию» у экранов и кнопка шапки
+       ([data-entry], FR-SITE306; владелец 13.12: «в стратегию пока веди») — тоже во вход стратегии, как кнопка цен: с pkg продукт ведёт
+       гостя во вход стратегии, а не в тест зрелости (FR-SITE140), промокод партнёра доезжает (FR-SITE141) */
+    $$('[data-entry="strategy"], [data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) { a.setAttribute('href', entryUrl('strategy', n)); });
     $$('#pth [data-step="transformation"]').forEach(function (a) { a.setAttribute('href', entryUrl('transformation', n)); });
     $$('#pth [data-step="diag"]').forEach(function (a) { a.setAttribute('href', diagUrl()); });
     if (!rg) return;
@@ -4438,7 +4438,7 @@
      заменить ими кейсы Нейрония и перевести на английский), её собирает tools/build_cases.py в /assets/cases/<язык>.json. Поиск — по
      словам задачи с основами слов («клиенты» найдёт «клиентов»), по виду бизнеса («стоматология», «кофейня») и по системам; фильтров нет,
      в списке — значок и заголовок (владелец 07.12: «никаких фильтров, только поиск»). Кейс открывается здесь же: было → стало, как это делают ИИ-агенты, что остаётся человеку, как было.
-     Компании — собирательные, цифры — оценка: так кейс и подписан */
+     Подписи о типовом сценарии и оценке цифр под кейсом нет (владелец 13.12: «эти все подписи убрать надо», FR-SITE305) */
   var CX = { data: {}, full: {}, lite: {}, liteP: {}, drawn: '', q: '', shown: 0, list: null, io: null, lex: {}, sem: null, st: 0 }, cxEl = $('#cx'), cxIn = $('#cx-in');
   /* поиск по смыслу и фразы людей к кейсам (FR-SITE295; владелец 11.12: «можно поиск на сайте семантический сделать? … и так и
      так должно работать») — общий с страницами кейсов код /assets/cases/sem.js, грузится при первом открытии поиска */

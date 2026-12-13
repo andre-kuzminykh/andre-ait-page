@@ -20,8 +20,7 @@ UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
 # политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283); условия — прежние
 UPDATED_BY_KIND = {"privacy": {"en": "December 7, 2026", "ru": "7 декабря 2026"}}
 EMAIL = "admin@andre.technology"
-LOGO = ("https://i.ibb.co/gn7SmgY/"
-        "866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png")
+LOGO = "/assets/ait-logo.png"  # свой файл, не сторонний хостинг (FR-SITE11, ред. 13.12)
 
 PATHS = {
     "privacy": {"en": "/privacy/", "ru": "/privacy/ru/"},

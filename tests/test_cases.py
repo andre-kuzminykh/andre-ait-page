@@ -453,7 +453,11 @@ def test_case_header_cta():
                 continue
             h = open(p, encoding="utf-8").read()
             m = cta.search(h)
-            assert m and m.group(2) == want[lang] and "maturity.andre.technology" in m.group(1), (lang, cid, m and m.group(2))
+            # ред. 13.12 (FR-SITE306): шапка, первый экран и оффер кейса — во вход стратегии, как на главной
+            entry = "https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=" + lang
+            assert m and m.group(2) == want[lang] and m.group(1) == entry, (lang, cid, m and m.groups())
+            assert h.count('href="%s"' % entry) == 3 and "maturity.andre.technology" not in h, (lang, cid)
+            assert "собирательн" not in h and "composite example" not in h, ("подписи «собирательный пример» нет (FR-SITE305)", lang, cid)
             if "\u2011" in h:
                 nb.append((lang, cid))
     assert not nb, nb[:5]

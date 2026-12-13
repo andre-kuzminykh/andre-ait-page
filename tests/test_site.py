@@ -93,14 +93,33 @@ def test_no_dead_links():
 
 
 def test_diagnostic_buttons_lead_to_maturity_in_the_visitor_language():
-    """Первый шаг воронки — бесплатная ИИ-диагностика; русская версия ведёт в
-    продукт на русском (FR-SITE85/86)."""
+    """Кнопка «Бесплатная ИИ-диагностика» (меню) ведёт в диагностику на языке посетителя (FR-SITE85/86). Ред. 13.12 (FR-SITE306): кнопки
+    «Начать ИИ-трансформацию» и шапки ведут во вход стратегии — в диагностику ведёт только кнопка, которая так и называется."""
     html = _html()
     tags = [m.group(0) for m in re.finditer(r"<a\s[^>]*maturity\.andre\.technology[^>]*>", html)]
-    assert len(tags) >= 4, "кнопки диагностики: шапка, первый слайд, зрелость, финал"
+    assert len(tags) == 2 and [_attr(t, "id") for t in tags].count("ask-first") == 1, "в диагностику — кнопка меню и вопрос лендинга (#ask-first)"
     for t in tags:
         assert _attr(t, "data-href-en") == "https://maturity.andre.technology/", t
         assert _attr(t, "data-href-ru") == "https://maturity.andre.technology/?lang=ru", t
+    m = html[html.index('<a class="btn" href="https://maturity.andre.technology/?lang=ru"'):]
+    assert m[:m.index('</a>')].count('data-i18n="hero.cta">Бесплатная <span class="pv">ИИ-диагностика</span>') == 1
+
+
+def test_start_buttons_lead_into_the_strategy():
+    """FR-SITE306 (владелец 13.12, на «одна кнопка ведёт в два разных места»: «в стратегию пока веди а не плейбук»). «Начать
+    ИИ-трансформацию» у каждого экрана и кнопка шапки «ИИ-трансформация» ведут туда же, куда кнопка цен, — во вход стратегии с пакетом,
+    размером, периодом и языком (FR-SITE140) и с промокодом партнёра (FR-SITE141): без pkg продукт отправил бы гостя в тест зрелости.
+    В разметке — адрес по умолчанию (5 сотрудников, месяц, русский), его переписывает renderCalc."""
+    html = _html()
+    entry = 'href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-entry="strategy"'
+    tags = [m.group(0) for m in re.finditer(r'<a\s[^>]*data-entry="strategy"[^>]*>', html)]
+    assert len(tags) == 15 and all(entry in t for t in tags), tags
+    hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
+    assert 'class="btn cta" ' + entry in hdr
+    assert html.count('data-i18n="s10.cta"') == 14 and all(
+        entry in m.group(0) for m in re.finditer(r'<a\s[^>]*>(?=<span data-i18n="s10.cta">)', html))
+    assert "$$('[data-entry=\"strategy\"], [data-ask=\"strategy\"], [data-ask=\"map\"], #pth [data-step=\"strategy\"]').forEach(function (a) { a.setAttribute('href', entryUrl('strategy', n)); });" in html
+    assert not any("data-href-ru" in t for t in tags), "язык подставляет entryUrl, а не data-href-*"
 
 
 
@@ -126,6 +145,7 @@ def test_head_metadata_is_complete():
     for name in ("twitter:card", "twitter:title", "twitter:image"):
         assert 'name="%s"' % name in head, name
     assert os.path.exists(os.path.join(_ROOT, "assets/og/andre-ai-technologies.png"))
+    assert os.path.exists(os.path.join(_ROOT, "assets/og/home-en.jpg"))
     assert '"@type": "Organization"' in head and '"legalName": "Andre AI Technologies LTD"' in head
     for alt in ('hreflang="ru"', 'hreflang="en"', 'hreflang="x-default"'):
         assert alt in head, alt
@@ -640,8 +660,9 @@ def test_every_stage_leads_into_the_product():
     home = {"hero": 1, "maturity": 2, "mapping": 2, "playbook": 2, "deploy": 2, "support": 2, "cases": 0, "pricing": 0, "faq": 2, "start": 1}
     secs = dict((m.group(1), m.group(0)) for m in re.finditer(r'<section class="slide[^"]*" id="([a-z]+)".*?</section>', html, re.S))
     assert list(secs) == SLIDES, list(secs)
-    cta = ('href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" '
-           'data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>')
+    # ред. 13.12 (FR-SITE306): ведёт во вход стратегии
+    cta = ('href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-entry="strategy">'
+           '<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>')
     assert {sid: secs[sid].count(cta) for sid in SLIDES} == home, "кнопка — у каждого экрана, кроме цен"
     assert {sid: secs[sid].count('data-i18n="s10.cta"') for sid in SLIDES} == home, "других кнопок с этой подписью нет"
     assert "'s10.cta': 'Start <span class=\"pv\">AI transformation</span>'" in html
@@ -649,8 +670,8 @@ def test_every_stage_leads_into_the_product():
         s = secs[sid]
         if n == 2:
             assert s.count(' cta-s">') == 1 and s.count(' cta-v">') == 1 and s.index(' cta-s">') < s.index(' cta-v">'), sid
-    assert '<a class="btn st d2 cta-s" href="https://maturity.andre.technology/?lang=ru"' in secs["hero"]
-    assert '<a class="btn st d2 cta-s" href="https://maturity.andre.technology/?lang=ru"' in secs["start"]
+    assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=strategy' in secs["hero"]
+    assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=strategy' in secs["start"]
     deck = html[html.index('<section class="slide'):html.rindex('</section>')]
     assert "data-ask=" not in deck and "data-lead=" not in deck, "на экранах главной — одна кнопка, без вопроса и заявки"
     # лендинг ИИ-стратегии: вопрос «сначала диагностика?» перед интервью и плейбуком — как был; кнопки главной у него нет
@@ -658,7 +679,7 @@ def test_every_stage_leads_into_the_product():
     assert "'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью']" in html
     assert "'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview']" in html
     assert "var df = k === 'strategy' || k === 'map', fh = df ? diagUrl() : entryUrl('strategy', curN());" in html
-    assert """$$('[data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) {""" in html
+    assert """$$('[data-entry="strategy"], [data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) {""" in html
     for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):
         page = _read(rel)
         assert page.count('data-ask="strategy"') == 5 and page.count('data-ask="map"') == 1, rel
@@ -1387,8 +1408,8 @@ def test_cases_are_1000_scenarios_in_ru_and_en():
     assert ".cx-it::before { content: \"\"; position: absolute; right: 0.95rem; bottom: 1rem;" in html, "стрелка — карточку можно нажать"
     assert "neuronium" not in js and not re.search(r"cx-emp\b", html) and "cx-steps" not in html
     assert "b.href = cxPage(c[0]); b.className = 'cx-it';" in js and '<article class="cx-case"' not in html, "карточка — ссылка на страницу кейса"
-    assert "note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.'," in html
-    assert "note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.'," in html
+    # ред. 13.12 (FR-SITE305, владелец: «"компания — собирательный пример, цифры — оценка" — эти все подписи убрать надо»)
+    assert "собирательн" not in html and "composite example" not in html
     assert "else if (ASK) cxLoad().then(function (d) { var c = d.byId[ASK]; openMsg(c ? TXT[state.lang].cs.ask(c[2]) : ''); });" in js, \
         "«Обсудить такой процесс» со страницы кейса — письмо Андрею"
     # поиск в node: по виду бизнеса и по задаче — на обоих языках
@@ -1524,7 +1545,7 @@ def test_hero_has_no_subtitle():
     txt = hero[hero.index('<div class="hero-txt">'):hero.index('<div class="hint"')]
     # ред. 07.12 (FR-SITE285): над заголовком — надпись, как у других экранов; между заголовком и кнопкой — по-прежнему ничего
     assert re.findall(r'<(h1|p|a)\b', txt) == ["p", "h1", "a"], "надпись, заголовок и кнопка — между заголовком и кнопкой ничего"
-    assert '<a class="btn st d2 cta-s" href="https://maturity.andre.technology/?lang=ru"' in txt
+    assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=strategy' in txt
     assert "  .hero-sub { margin: 0;" in html and ".hero-sub.pb-sub" in _read("ai-strategy/index.html") and ".hero-sub.cv-sub" in _read("about/index.html")
 
 
@@ -3807,7 +3828,7 @@ def test_owner_revision_06_12_evening():
     hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
     assert '<span data-i18n="cta.diag"><span class="pv">ИИ-трансформация</span></span>' in hdr and "ИИ-диагностика" not in hdr
     assert "'cta.diag': '<span class=\"pv\">AI Transformation</span>'," in html and "'cta.diag': 'Free" not in html
-    assert 'class="btn cta" href="https://maturity.andre.technology/?lang=ru"' in hdr, "кнопка ведёт в диагностику, как раньше"
+    assert 'class="btn cta" href="https://strategy.andre.technology/?pkg=strategy' in hdr, "кнопка ведёт во вход стратегии (FR-SITE306)"
     # диагностика: на компьютере радар не поднимается над кружком по рамке (deskBub — только у сцен пути); шкалу и подпись из-под
     # кружка на невысоком окне убирает radClear (FR-SITE280), на 1024×768…1920×1080 он ничего не трогает; на телефоне — середина без кружка
     assert "list.forEach(function (a) { if (a[2].querySelector('.sc')) path.push(a); else { deskVt(a[0], a[1], a[2]); radClear(a[2]); } });" in html
@@ -3820,6 +3841,98 @@ def test_owner_revision_06_12_evening():
     assert ".pbx-txt { margin: 0; font-size: 17px; line-height: 1.6; font-weight: 500; color: #fff; text-align: center; transition: color 0.5s ease; }" in css
     # слова летят в карточки от своего места на экране — выравнивание рассказа им не мешает
     assert "mr = m.getBoundingClientRect(), nr = nm.getBoundingClientRect()," in js
+
+
+# ── 13.12: прогон тремя персонами — правки владельца (FR-SITE305…308, FR-SITE11) ─────────────────
+
+def test_case_note_is_gone():
+    """FR-SITE305 (владелец 13.12: «"компания — собирательный пример, цифры — оценка" — эти все подписи убрать надо»). Подписи нет ни под
+    кейсом, ни в оглавлении кейсов, ни в стилях: сборщик страниц её не пишет."""
+    html = _html()
+    bp = _read("tools/build_case_pages.py")
+    for src in (html, bp, _read("tools/cases/scrolly/page.css")):
+        assert "собирательн" not in src and "composite example" not in src
+    assert "'note'" not in bp and 'class="note"' not in bp and ".step .note" not in _read("tools/cases/scrolly/page.css")
+    for rel in ("cases/index.html", "cases/ru/index.html"):
+        h = _read(rel)
+        assert "собирательн" not in h and "composite" not in h, rel
+
+
+def test_logo_is_served_by_the_site():
+    """FR-SITE11, ред. 13.12 (прогон персонами: на телефоне вместо лого — битая картинка, сторонний хостинг i.ibb.co закрыт сетью). Лого —
+    свой файл `assets/ait-logo.png` (256 px, имя без «_», в корне .nojekyll); сторонних адресов картинок нет ни на главной, ни у собранных
+    страниц, ни у сборщиков."""
+    html = _html()
+    assert '<img src="/assets/ait-logo.png" alt="AIT">' in html
+    assert os.path.exists(os.path.join(_ROOT, ".nojekyll"))
+    from PIL import Image  # noqa: E402 — Pillow нужен и сборке картинок кейсов
+    assert Image.open(os.path.join(_ROOT, "assets", "ait-logo.png")).size == (256, 256)
+    for rel in ("index.html", "about/index.html", "ai-strategy/index.html", "privacy/index.html", "terms/ru/index.html", "cases/index.html",
+                "cases/ru/lg01-01/index.html", "partners/index.html", "tools/build_case_pages.py", "tools/build_legal.py",
+                "tools/build_course_entry.py", "automation/index.html"):
+        assert "i.ibb.co" not in _read(rel), rel
+
+
+def test_preview_is_english_and_current():
+    """FR-SITE307 (владелец 13.12: «мета чини и чтобы вебвью были классные на англ»). Превью ссылки на главную — по-английски и про
+    нынешний оффер (без «Neuronium AI Business OS и 3 месяцев обучения»): заголовок героя, путь от диагностики до ИИ-сотрудников, одна
+    подписка; картинка 1200×630 — как первый экран (лицо на фиолетово-оранжевом), новый адрес — соцсети не держат прежнюю из кэша. Описание
+    для поиска — по-русски, тем же оффером."""
+    html = _html()
+    head = html.split("</head>")[0]
+    assert "Нейроний и 3 месяца" not in head and "3 months of team training" not in head and "team training with a mentor" not in head
+    og = dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[a-z:_]+)" content="([^"]*)">', head))
+    assert og["og:title"] == og["twitter:title"] == "AI Transformation of Your Business | Andre AI Technologies"
+    assert og["og:description"] == og["twitter:description"] and "without growing headcount" in og["og:description"]
+    assert og["og:image"] == og["twitter:image"] == "https://andre.technology/assets/og/home-en.jpg"
+    assert og["og:locale"] == "en_US" and og["og:locale:alternate"] == "ru_RU" and og["og:image:type"] == "image/jpeg"
+    assert not re.search("[А-Яа-яЁё]", "".join(v for k, v in og.items()))
+    assert '<meta name="description" content="Рост бизнеса без роста штата: диагностика ИИ-зрелости, карта процессов' in head
+    from PIL import Image  # noqa: E402
+    im = Image.open(os.path.join(_ROOT, "assets", "og", "home-en.jpg"))
+    assert im.size == (1200, 630) and os.path.getsize(os.path.join(_ROOT, "assets", "og", "home-en.jpg")) < 300 * 1024
+    tpl = _read("tools/og/home-en.html")
+    assert "AI Transformation" in tpl and "andre_ai.jpg" in tpl and "$100" not in tpl
+    assert "/assets/og/home-en.jpg" in _read("tools/build_pages.py") and "/assets/og/home-en.jpg" in _read("tools/build_case_pages.py")
+
+
+def test_price_slider_does_not_restore_a_stale_position():
+    """FR-SITE308 (прогон персонами 13.12): выбрал 25 сотрудников, открыл кейс, нажал «Назад» — ползунок стоял на 25, а в поле «5» и
+    цена за 5. Браузер возвращал прежнее положение ползунка поверх состояния страницы; у ползунка `autocomplete="off"`, как у поля числа."""
+    assert '<input class="rng" id="emp-n" type="range" min="0" max="1000" step="1" value="291" autocomplete="off"' in _html()
+    assert 'id="emp-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" value="5" autocomplete="off"' in _html()
+
+
+def test_render_price_slider_after_back():
+    """FR-SITE308 в Chromium: 25 сотрудников → страница кейса → «Назад»: ползунок, поле и цена — одного состояния."""
+    try:
+        import playwright.sync_api  # noqa: F401
+    except ImportError:
+        _skip("нет Playwright")
+    sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import partners_check as C
+    if not os.path.exists(C.CHROMIUM):
+        _skip("нет Chromium: " + C.CHROMIUM)
+    base, _b2, _s, _sub, stop = C.servers()
+    browser = C.launch(C.playwright())
+    try:
+        ctx, pg = C.new_page(browser, (1440, 900), lang="ru")
+        pg.goto(base + "/?lang=ru#pricing", wait_until="load")
+        pg.wait_for_function("document.querySelector('#pb-num') && document.querySelector('#pb-num').textContent.trim() !== ''")
+        st = "() => ({ n: document.querySelector('#emp-in').value, r: +document.querySelector('#emp-n').value, p: document.querySelector('#pb-num').textContent.replace(/\\s/g, '') })"
+        pg.click("#emp-in"); pg.fill("#emp-in", "25"); pg.keyboard.press("Enter"); pg.wait_for_timeout(300)
+        before = pg.evaluate(st)
+        assert before["n"] == "25" and before["p"] == "249", before
+        pg.goto(base + "/cases/ru/m09-03/", wait_until="load")
+        pg.go_back(wait_until="load"); pg.wait_for_timeout(1200)
+        after = pg.evaluate(st)
+        pos5 = int(re.search(r'id="emp-n" type="range"[^>]* value="(\d+)"', _html()).group(1))   # 5 сотрудников — по умолчанию
+        # страница вернулась заново (как у посетителя без bfcache) — всё по умолчанию; из bfcache — всё на 25; разнобоя нет
+        assert after in ({"n": "5", "r": pos5, "p": "99"}, before), (before, after)
+        ctx.close()
+    finally:
+        browser.close()
+        stop()
 
 if __name__ == "__main__":
     n = skipped = 0
