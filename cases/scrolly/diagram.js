@@ -8,7 +8,7 @@
 // перестройка (карточки переезжают, сливаются, новые появляются) → шаги «Стало» → люди → «Итог» крупно → общий план.
 // ── числа — как в движке рилса (FMT.ru): сроки в единице ролика, часы людей, деньги, шаги агентов («4 из 8») ──
 // Отдельно от Diagram — ими же докручивает итоги обложка страницы (page.html)
-function DiagramFmt(M) {   // FR-SITE288: язык страницы, ₽, первая цифра — метрика кейса (tools/build_case_flows.py)
+function DiagramFmt(M) {   // FR-SITE288: язык страницы, ₽ / $ (FR-SITE302), первая цифра — метрика кейса (tools/build_case_flows.py)
   const en = M.lang === "en", dot = en ? "." : ",";
   const F = {
     num(v, f) { const fl = Math.floor(v), n = Math.round(v), a = n % 10, b = n % 100;
@@ -21,8 +21,8 @@ function DiagramFmt(M) {   // FR-SITE288: язык страницы, ₽, пер
     durMin(m) { return m < 1 ? Math.round(m * 60) + (en ? " s" : " с") : String(Math.round(m * (m < 10 ? 10 : 1)) / (m < 10 ? 10 : 1)).replace(".", dot) + (en ? " min" : " мин"); },
     hours(h) { const fl = Math.floor(h);
       return (h > 0 && h < 1 ? String(Math.round(h * 10) / 10).replace(".", dot) : Math.abs(h - fl - 0.5) < 0.15 ? fl + dot + "5" : Math.round(h)) + (en ? " h" : " ч"); },
-    money(v) { const s = String(Math.round(v));
-      return en ? "₽" + s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : s.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽"; }
+    money(v) { const s = String(Math.round(en ? v / 80 : v));
+      return en ? "$" + s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : s.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽"; }
   };
   // метрика кейса: модель страницы ведёт её от 0 («было») к 1 («стало») — число докручивается, если у обоих одна запись (14% → 8%)
   const KP = M.kpi && M.kpi.map((s) => /^(\D*?)(\d+(?:[.,]\d+)?)(\D*)$/.exec(s)),

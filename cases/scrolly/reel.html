@@ -262,7 +262,7 @@
       durHour: function (h) { return h < 1 ? Math.round(h * 60) + " min" : Math.round(h * 10) / 10 + " h"; },
       durMin: function (m) { return m < 1 ? Math.round(m * 60) + " s" : Math.round(m * (m < 10 ? 10 : 1)) / (m < 10 ? 10 : 1) + " min"; },
       hours: function (h) { var fl = Math.floor(h); return (h > 0 && h < 1 ? Math.round(h * 10) / 10 : Math.abs(h - fl - 0.5) < 0.15 ? fl + ".5" : Math.round(h)) + " h"; },
-      money: function (v) { return "₽" + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+      money: function (v) { return "$" + String(Math.round(v / 80)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
     }
   };
   // необязательные данные

@@ -37,6 +37,8 @@ import build_case_pages  # noqa: E402 — страницы кейсов для �
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EN_DIR = os.path.join(ROOT, 'tools', 'cases', 'en')
 NUM_DIR = os.path.join(ROOT, 'tools', 'cases', 'num')
+# названия и примеры подсегментов без сервисов и российских аббревиатур (FR-SITE302): {код: [название, примеры]} поверх segments.py
+SUBS_FIX = os.path.join(ROOT, 'tools', 'cases', 'subs.json')
 # поля сценария, в которых сайт правит цифры (FR-SITE294): заголовок, вопрос, объём, тексты, метрика и хук;
 # FR-SITE301 (ошибки в сценариях): ещё «бизнес», системы и агенты — агенты списком, как в сценарии
 NUM_KEYS = ('title', 'question', 'volume', 'as_is', 'to_be', 'human', 'kpi', 'before', 'after', 'hook',
@@ -180,6 +182,11 @@ def ru_print(s):
 
 def load(src):
     subs = {r[0]: (r[1], r[2]) for r in literals(os.path.join(src, 'segments.py'), {'SUB_ROWS'})['SUB_ROWS']}
+    if os.path.exists(SUBS_FIX):
+        for code, pair in json.load(open(SUBS_FIX, encoding='utf-8')).items():
+            if code not in subs or len(pair) != 2:
+                sys.exit('✗ tools/cases/subs.json: %s — нет такого подсегмента или не [название, примеры]' % code)
+            subs[code] = tuple(pair)
     funcs = literals(os.path.join(src, 'scenarios.py'), {'FUNCS'})['FUNCS']
     data = {}
     d = os.path.join(src, 'scenarios')
