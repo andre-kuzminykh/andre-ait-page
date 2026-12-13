@@ -245,7 +245,7 @@
       durMin: function (m) { return m < 1 ? Math.round(m * 60) + " с" : String(Math.round(m * (m < 10 ? 10 : 1)) / (m < 10 ? 10 : 1)).replace(".", ",") + " мин"; },
       hours: function (h) { var fl = Math.floor(h);   // часы людей: меньше часа — с десятыми, рядом с половиной — «19,5 ч»
         return (h > 0 && h < 1 ? String(Math.round(h * 10) / 10).replace(".", ",") : Math.abs(h - fl - 0.5) < 0.15 ? fl + ",5" : Math.round(h)) + " ч"; },
-      money: function (v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0₽"; }
+      money: function (v) { return "$" + String(Math.round(v / 80)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); }
     },
     en: {
       head: "your video", seg: ["Before", "After"], of: " of ", safe: ["Reels UI", "buttons", "caption & handle"],
