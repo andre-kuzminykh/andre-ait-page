@@ -175,7 +175,7 @@ def test_reel_engine_is_shared_and_patched():
     assert t.count("/*CASE-DATA*/") == 1
     assert 'if (typeof KPI !== "undefined") { mets[0].oldV.textContent = KPI[0]' in t
     assert 'kpi: typeof KPI !== "undefined" ? KPI : null' in t
-    # FR-SITE303: и по-русски — доллары, тысячи через неразрывный пробел
+    # FR-SITE304: и по-русски — доллары, тысячи через неразрывный пробел
     assert '"$" + String(Math.round(v / 80)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, "\\u00a0")' in t and '₽' not in t and 'typeof LANG0 !== "undefined"' in t
     assert "SCROLLY_CAM" in t and "window.__MODEL" in t and 'm.k !== "t"' in t
     assert "autoplay" not in t
@@ -348,7 +348,7 @@ def test_case_country_neutral():
                 for s in (t if isinstance(t, list) else [t]):
                     if isinstance(s, str):
                         bad += ["%s %s: %s" % (lang, c[0], h) for h in NK.hits(s, lang)]
-                        if NK.MONEY_EN.search(s) or RUB_RU.search(s):  # FR-SITE303: и по-русски — доллары
+                        if NK.MONEY_EN.search(s) or RUB_RU.search(s):  # FR-SITE304: и по-русски — доллары
                             bad.append("%s %s: рубли — %s" % (lang, c[0], s[:60]))
     for cid, f in flows.items():
         strings = [f["title"], f["kc"], f["end"]] + f["stages"]
