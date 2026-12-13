@@ -175,7 +175,8 @@ def test_reel_engine_is_shared_and_patched():
     assert t.count("/*CASE-DATA*/") == 1
     assert 'if (typeof KPI !== "undefined") { mets[0].oldV.textContent = KPI[0]' in t
     assert 'kpi: typeof KPI !== "undefined" ? KPI : null' in t
-    assert '+ "\\u00a0₽"' in t and 'typeof LANG0 !== "undefined"' in t
+    # FR-SITE304: и по-русски — доллары, тысячи через неразрывный пробел
+    assert '"$" + String(Math.round(v / 80)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, "\\u00a0")' in t and '₽' not in t and 'typeof LANG0 !== "undefined"' in t
     assert "SCROLLY_CAM" in t and "window.__MODEL" in t and 'm.k !== "t"' in t
     assert "autoplay" not in t
     # FR-SITE292: длинная метрика кейса ужимается по ширине своей колонки итогов (и в веб-схеме телефона — колонки по значениям)
@@ -249,7 +250,7 @@ def test_scrolly_case_pages():
             # четыре цифры: метрика сценария, часы людей, стоимость труда, шаги агентов
             kp = re.findall(r'<div class="kpi" style="--i:\d"><s class="ko"[^>]*>(.*?)</s><b class="kn">(.*?)</b><span class="kc">(.*?)</span></div>', p)
             assert len(kp) == 4, (where, kp)
-            assert (_text(kp[0][0]), _text(kp[0][1]), _text(kp[0][2])) == (c[12], c[13], f["kc"][li]), (where, kp[0])
+            assert (_text(kp[0][0]), _text(kp[0][1]), _text(kp[0][2])) == (c[12].replace("\u00a0", " "), c[13].replace("\u00a0", " "), f["kc"][li]), (where, kp[0])
             assert re.search(r"\d", kp[1][1]) and re.search(r"\d", kp[2][1]) and re.search(r"\d", kp[3][1]), where
             # статья: блоки по порядку схемы, тексты всех шагов на месте
             main = p[p.index('<main class="sc">'):p.index("</main>")]
@@ -335,6 +336,7 @@ def test_case_country_neutral():
     import build_case_flows as BF
     sys.path.insert(0, os.path.join(_ROOT, "tools", "cases", "kit"))
     import neukit as NK
+    RUB_RU = re.compile(r"₽|\bруб(?:\.|л)", re.I)
     idx = {lang: json.loads(_read("assets/cases/%s.json" % lang)) for lang in ("ru", "en")}
     flows, nu = BF.load_flows(), _nuances()
     bad = []
@@ -346,8 +348,8 @@ def test_case_country_neutral():
                 for s in (t if isinstance(t, list) else [t]):
                     if isinstance(s, str):
                         bad += ["%s %s: %s" % (lang, c[0], h) for h in NK.hits(s, lang)]
-                        if lang == "en" and NK.MONEY_EN.search(s):
-                            bad.append("en %s: рубли — %s" % (c[0], s[:60]))
+                        if NK.MONEY_EN.search(s) or RUB_RU.search(s):  # FR-SITE304: и по-русски — доллары
+                            bad.append("%s %s: рубли — %s" % (lang, c[0], s[:60]))
     for cid, f in flows.items():
         strings = [f["title"], f["kc"], f["end"]] + f["stages"]
         strings += [s[k] for s in f["ops"] + f["tobe"] for k in ("n", "w", "t", "alt", "loop", "at", "bt") if s.get(k)]
@@ -355,8 +357,8 @@ def test_case_country_neutral():
             strings.append([nu[cid]["ru"], nu[cid]["en"]])
         for ru, en in strings:
             bad += ["ru %s flow: %s" % (cid, h) for h in NK.hits(ru, "ru")] + ["en %s flow: %s" % (cid, h) for h in NK.hits(en, "en")]
-            if NK.MONEY_EN.search(en):
-                bad.append("en %s flow: рубли — %s" % (cid, en[:60]))
+            if NK.MONEY_EN.search(en) or RUB_RU.search(ru):
+                bad.append("%s flow: рубли — %s" % (cid, (en if NK.MONEY_EN.search(en) else ru)[:60]))
     # итоги и шаги английской схемы (пересчёт движка, tools/cases/flow/out) — тоже в долларах
     for cid in flows:
         out = json.loads(_read("tools/cases/flow/out/%s.json" % cid))
@@ -500,7 +502,7 @@ def test_case_scenario_fixes():
     # роли и шаги
     assert step("lg08-02", "T4")["t"][0].endswith("а координатор дозванивается до врача.")
     assert step("lg16-03", "T3")["w"][0] == "Начальник смены"
-    assert "а тот сразу зовёт дежурного врача" in step("sm05-05", "T2")["t"][0]
+    assert "а тот сразу вызывает дежурного врача" in step("sm05-05", "T2")["t"][0]
     assert (step("m16-02", "T6")["x"], step("sm18-01", "T0")["x"]) == ("ai", "ai")
     assert "Простоять без клиента" not in [s["n"][0] for s in flow("m12-05")["tobe"]]
     # цифры и текст
@@ -663,7 +665,7 @@ console.log(JSON.stringify([F[0](0), F[0](0.5), F[0](1), F[2](55200), E[0](0.3),
 """
     r = subprocess.run([node, "-e", _read("cases/scrolly/diagram.js") + probe], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr[-800:]
-    assert json.loads(r.stdout) == ["14%", "11%", "8%", "55\u00a0200\u00a0₽", "3 days", "1 day", "$690"], r.stdout
+    assert json.loads(r.stdout) == ["14%", "11%", "8%", "$690", "3 days", "1 day", "$690"], r.stdout
 
 
 # ── в браузере ──────────────────────────────────────────────────────────────
