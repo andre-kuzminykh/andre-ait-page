@@ -76,15 +76,15 @@
 </section>
   <article class="txt" id="story">
 <section class="step" data-a="start"><p class="co">Провайдер облачной инфраструктуры с сопровождением, 300 проектов клиентов · ≈150 предупреждений в сутки</p><p class="q">Как быстрее находить причину сбоя в облаке клиента и не раздувать его счёт за ресурсы?</p><p>Дежурный инженер вручную смотрит логи, метрики и недавние изменения, чтобы понять причину сбоя, а потом отдельно прикидывает, сколько клиенту будет стоить добавить ресурсов. На первичный разбор уходит час, клиент ждёт.</p></section>
-<section class="step" data-a="ops:0"><h2>Как было</h2><p>Дежурный инженер вручную смотрел логи и метрики в Zabbix и Grafana — около 150 предупреждений в сутки по 300 проектам.</p></section>
-<section class="step" data-a="ops:1"><p>Отдельно искал, что недавно выкатывали и какие настройки меняли в Kubernetes.</p></section>
+<section class="step" data-a="ops:0"><h2>Как было</h2><p>Дежурный инженер вручную смотрел логи и метрики в системе мониторинга и на дашбордах — около 150 предупреждений в сутки по 300 проектам.</p></section>
+<section class="step" data-a="ops:1"><p>Отдельно искал, что недавно выкатывали и какие настройки меняли в кластере.</p></section>
 <section class="step" data-a="ops:2"><p>Причину угадывали по совпадению во времени; если версия не подтверждалась, начинали сначала.</p></section>
 <section class="step" data-a="ops:3"><p>Потом отдельно прикидывали, сколько клиенту будет стоить добавить ресурсов. На первичный разбор уходил час, клиент ждал.</p></section>
 <section class="step" data-a="ops:4"><p>Перезапуск, откат или масштабирование инженер делал руками, даже когда это была типовая операция.</p></section>
 <section class="step" data-a="overview"><p>Итого в месяц — 3150 ч работы людей и 4 095 000 ₽ стоимости труда. Время первичного разбора облачного предупреждения — 60 мин.</p></section>
-<section class="step" data-a="switch"><h2>Как стало</h2><p>Агенты собирают контекст сбоя: логи, метрики, последние выкладки и изменения настроек, предлагают исправления и выполняют разрешённые операции — перезапуск, откат, масштабирование в лимите. Инженер утверждает рискованные изменения, затраты агент считает по данным облака.</p><ul class="ag"><li>Агент наблюдения</li><li>Агент расследования сбоев</li><li>Агент операций</li><li>Агент анализа облачных затрат</li></ul><p class="sys">Системы: Zabbix, Grafana, Kubernetes, Telegram, Яндекс Трекер</p></section>
-<section class="step" data-a="tobe:0"><p>По предупреждению агент наблюдения сразу собирает логи и метрики затронутого сервиса из Zabbix и Grafana.</p></section>
-<section class="step" data-a="tobe:1"><p>Агент расследования сбоев поднимает последние выкладки и изменения настроек в Kubernetes.</p></section>
+<section class="step" data-a="switch"><h2>Как стало</h2><p>Агенты собирают контекст сбоя: логи, метрики, последние выкладки и изменения настроек, предлагают исправления и выполняют разрешённые операции — перезапуск, откат, масштабирование в лимите. Инженер утверждает рискованные изменения, затраты агент считает по данным облака.</p><ul class="ag"><li>Агент наблюдения</li><li>Агент расследования сбоев</li><li>Агент операций</li><li>Агент анализа облачных затрат</li></ul><p class="sys">Системы: Система мониторинга, дашборды метрик, кластер контейнеров, Telegram, таск-трекер</p></section>
+<section class="step" data-a="tobe:0"><p>По предупреждению агент наблюдения сразу собирает логи и метрики затронутого сервиса из системы мониторинга.</p></section>
+<section class="step" data-a="tobe:1"><p>Агент расследования сбоев поднимает последние выкладки и изменения настроек в кластере.</p></section>
 <section class="step" data-a="tobe:2"><p>Он сопоставляет их со сбоем и предлагает вероятную причину и исправление.</p></section>
 <section class="step" data-a="tobe:3"><p>Инженер проверяет версию агента — первичный разбор занимает 10 минут; сложные сбои он разбирает сам и утверждает рискованные изменения.</p><aside class="nu" aria-label="Нюанс"><p>Откатить выкладку просто, если она меняла только код. Если вместе с ней прошла миграция базы данных, старая версия с новой схемой может не заработать — это инженер проверяет до отката.</p></aside></section>
 <section class="step" data-a="tobe:4"><p>Агент анализа облачных затрат по данным облака считает, во что клиенту обойдётся каждый вариант.</p></section>
@@ -104,7 +104,7 @@
   <section class="strip">
   <div class="strip-h"><h2>Похожие кейсы</h2><span class="arr"><button type="button" data-d="-1" aria-label="Назад"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button><button type="button" data-d="1" aria-label="Дальше"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></span></div>
   <ul class="row" tabindex="0" aria-label="Похожие кейсы">
-    <li><a href="/cases/ru/md15-01/"><img src="/assets/cases/thumb/md15-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как сдавать интеграцию CRM с 1С за 2 дня вместо 10</span></a></li>
+    <li><a href="/cases/ru/md15-01/"><img src="/assets/cases/thumb/md15-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как сдавать интеграцию CRM с учётной системой за 2 дня вместо 10</span></a></li>
     <li><a href="/cases/ru/md15-02/"><img src="/assets/cases/thumb/md15-02.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как разбирать предупреждение безопасности за 5 минут вместо часа</span></a></li>
     <li><a href="/cases/ru/md15-04/"><img src="/assets/cases/thumb/md15-04.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как закрывать критичные уязвимости у клиентов за 4 дня вместо 21</span></a></li>
     <li><a href="/cases/ru/md15-05/"><img src="/assets/cases/thumb/md15-05.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как сократить нарушения SLA по заявкам клиентов с 12% до 3%</span></a></li>
@@ -112,7 +112,7 @@
     <li><a href="/cases/ru/md15-07/"><img src="/assets/cases/thumb/md15-07.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как удерживать в 2 раза больше абонентов, решивших отключиться</span></a></li>
     <li><a href="/cases/ru/md15-08/"><img src="/assets/cases/thumb/md15-08.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как в 4 раза реже отключать услуги клиентов за неоплату продления</span></a></li>
     <li><a href="/cases/ru/md15-09/"><img src="/assets/cases/thumb/md15-09.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как на 60% чаще доводить запрос на проект до договора</span></a></li>
-    <li><a href="/cases/ru/md15-10/"><img src="/assets/cases/thumb/md15-10.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как готовить документы клиента по 152-ФЗ за 2 дня вместо 10</span></a></li>
+    <li><a href="/cases/ru/md15-10/"><img src="/assets/cases/thumb/md15-10.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как готовить документы клиента по персональным данным за 2 дня вместо 10</span></a></li>
     <li><a href="/cases/ru/md01-01/"><img src="/assets/cases/thumb/md01-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как готовить плановый визит к врачу в 5 раз быстрее</span></a></li>
     <li><a href="/cases/ru/md08-01/"><img src="/assets/cases/thumb/md08-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как сводить заказы сетей в план партии за 1 час вместо 8</span></a></li>
     <li><a href="/cases/ru/md09-01/"><img src="/assets/cases/thumb/md09-01.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"><span>Как готовить капсулу коллекции за 2 дня вместо 10</span></a></li>

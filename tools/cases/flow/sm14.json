@@ -1,6 +1,6 @@
 {
   "sm14-01": {
-    "ru": "8450588df6",
+    "ru": "6a5582c13f",
     "unit": "hour",
     "title": [
       "Как планировать ночную выпечку на 140 точек / за 15 минут вместо 2 часов",
@@ -281,7 +281,7 @@
     ]
   },
   "sm14-02": {
-    "ru": "7bedc4ae75",
+    "ru": "870a19a535",
     "unit": "day",
     "title": [
       "Как сократить списания готовой еды / в 3 раза",
@@ -561,7 +561,7 @@
     ]
   },
   "sm14-03": {
-    "ru": "488f6c72b8",
+    "ru": "1e5fa75c7d",
     "unit": "day",
     "title": [
       "Как держать в целевой марже / 90% десертов вместо 60%",
@@ -596,13 +596,16 @@
           "Бухгалтер",
           "Accountant"
         ],
-        "x": "human",
+        "x": "ai",
         "r": 700,
         "t": [
           "Бухгалтер проводил около 80 накладных поставщиков в месяц и видел, что масло, сливки и шоколад дорожают.",
           "The accountant posted about 80 supplier invoices a month and could see butter, cream and chocolate getting pricier."
         ],
-        "ns": 1
+        "a": [
+          1,
+          7
+        ]
       },
       {
         "s": 0,
@@ -700,16 +703,19 @@
           "Post the invoice"
         ],
         "w": [
-          "Бухгалтер",
-          "Accountant"
+          "Агент цен сырья",
+          "Ingredient price agent"
         ],
-        "x": "human",
+        "x": "ai",
         "r": 700,
         "t": [
-          "Накладные бухгалтер проводит как раньше — около 80 в месяц, через сервис ЭДО.",
-          "The accountant posts invoices as before — about 80 a month, via the e-document service."
+          "Накладные из сервиса ЭДО агент цен сырья проводит в учётной системе сам — около 80 в месяц, бухгалтеру остаются только расхождения.",
+          "The ingredient price agent posts invoices from the e-document service into the accounting system itself — about 80 a month; the accountant handles only mismatches."
         ],
-        "ns": 1
+        "b": [
+          0.1,
+          1
+        ]
       },
       {
         "from": [
@@ -730,10 +736,9 @@
           0.1,
           0.5
         ],
-        "par": 1,
         "t": [
-          "Одновременно агент цен сырья забирает цены из каждой накладной и прайса поставщика.",
-          "At the same time the ingredient price agent captures prices from every invoice and supplier price list."
+          "Тот же агент сразу забирает цены из каждой накладной и прайса поставщика.",
+          "The same agent captures prices from every invoice and supplier price list right away."
         ]
       },
       {
@@ -826,7 +831,7 @@
         ],
         "t": [
           "Собственник решает о ценах для магазинов и сетей — по каждой позиции и с эффектом в рублях. В целевой марже — 90% десертов вместо 60%.",
-          "The owner decides on prices for stores and chains — item by item, with the effect in rubles. 90% of desserts are at target margin, up from 60%."
+          "The owner decides on prices for stores and chains — item by item, with the effect in dollars. 90% of desserts are at target margin, up from 60%."
         ]
       }
     ],
@@ -836,7 +841,7 @@
     ]
   },
   "sm14-04": {
-    "ru": "9c684eea0e",
+    "ru": "b72812b30f",
     "unit": "hour",
     "title": [
       "Как в 5 раз реже пропускать / записи в журналах ХАССП",
@@ -1091,7 +1096,7 @@
     ]
   },
   "sm14-05": {
-    "ru": "f9ab64155c",
+    "ru": "90c3a1cb1a",
     "unit": "day",
     "title": [
       "Как подключать / 8 новых магазинов в месяц вместо 5",
@@ -1348,7 +1353,7 @@
     ]
   },
   "sm14-06": {
-    "ru": "002088488a",
+    "ru": "6e040618e2",
     "unit": "day",
     "title": [
       "Как в 5 раз реже получать отказ сети / из-за остаточного срока",
@@ -1624,7 +1629,7 @@
     ]
   },
   "sm14-07": {
-    "ru": "5a800876fb",
+    "ru": "fac38df39a",
     "unit": "day",
     "title": [
       "Как в 5 раз сократить / долю просроченных медкнижек в цехе",
@@ -1881,7 +1886,7 @@
     ]
   },
   "sm14-08": {
-    "ru": "13f32f9ceb",
+    "ru": "14627104fe",
     "unit": "hour",
     "title": [
       "Как в 4 раза реже опаздывать / с хлебом к открытию магазинов",
@@ -2182,7 +2187,7 @@
     ]
   },
   "sm14-09": {
-    "ru": "a709770bb6",
+    "ru": "207414d62e",
     "unit": "hour",
     "title": [
       "Как в 5 раз сократить / расхождения ветсертификатов с накладными",
@@ -2443,11 +2448,11 @@
     ]
   },
   "sm14-10": {
-    "ru": "d37f5db39a",
+    "ru": "fd32ad0f16",
     "unit": "day",
     "title": [
-      "Как продать на 50% больше тортов / в праздничную неделю",
-      "How to sell 50% more cakes / in holiday week"
+      "Как продать на 30% больше тортов / в праздничную неделю",
+      "How to sell 30% more cakes / in holiday week"
     ],
     "kc": [
       "выручка недели",
@@ -2566,13 +2571,16 @@
           "Администратор",
           "Administrator"
         ],
-        "x": "human",
+        "x": "ai",
         "r": 450,
         "t": [
-          "А в пик заказы принимали без учёта мощности — до 150 тортов в день, и сроки срывались. Выручка праздничной недели — 1,6 млн ₽.",
-          "At the peak orders were taken regardless of capacity — up to 150 cakes a day — and deadlines slipped. Holiday week revenue was $20k."
+          "Заказы администратор принимал по телефону и в мессенджерах — около 600 в месяц, а в пик без учёта мощности: до 150 тортов в день, и сроки срывались. Выручка праздничной недели — 1,6 млн ₽.",
+          "The administrator took orders by phone and messenger — about 600 a month, and at the peak regardless of capacity: up to 150 cakes a day, so deadlines slipped. Holiday week revenue was $20k."
         ],
-        "ns": 1
+        "a": [
+          1,
+          75
+        ]
       }
     ],
     "tobe": [
@@ -2703,16 +2711,19 @@
           "Take orders within the cap"
         ],
         "w": [
-          "Администратор",
-          "Administrator"
+          "Агент лимита заказов",
+          "Order limit agent"
         ],
-        "x": "human",
+        "x": "ai",
         "r": 450,
         "t": [
-          "Администратор принимает заказы в пределах лимита — и праздничная неделя приносит 2,4 млн ₽ вместо 1,6.",
-          "The administrator takes orders within the limit — and holiday week brings in $30k instead of $20k."
+          "Тот же агент принимает заказы в пределах лимита: начинка, надпись, дата, предоплата — и праздничная неделя приносит 2,1 млн ₽ вместо 1,6.",
+          "The same agent takes orders within the limit — filling, inscription, date, prepayment — and holiday week brings in $26k instead of $20k."
         ],
-        "ns": 1
+        "b": [
+          0.1,
+          6
+        ]
       },
       {
         "s": 2,
