@@ -79,7 +79,7 @@ def _attr(tag, name):
 
 # ── FR-SITE95: устройство главной ──────────────────────────────────────────
 
-SLIDES = ["hero", "maturity", "mapping", "playbook", "deploy", "support",
+SLIDES = ["hero", "maturity", "mapping", "playbook", "deploy", "support", "turnkey",
           "cases", "pricing", "faq", "start"]
 
 
@@ -97,7 +97,10 @@ def test_diagnostic_buttons_lead_to_maturity_in_the_visitor_language():
     «Начать ИИ-трансформацию» и шапки ведут во вход стратегии — в диагностику ведёт только кнопка, которая так и называется."""
     html = _html()
     tags = [m.group(0) for m in re.finditer(r"<a\s[^>]*maturity\.andre\.technology[^>]*>", html)]
-    assert len(tags) == 2 and [_attr(t, "id") for t in tags].count("ask-first") == 1, "в диагностику — кнопка меню и вопрос лендинга (#ask-first)"
+    # ред. 14.12 (FR-SITE311): и кнопка «ИИ-диагностика» экрана ИИ-теста — на компьютере и на телефоне
+    assert len(tags) == 4 and [_attr(t, "id") for t in tags].count("ask-first") == 1, "в диагностику — меню, вопрос лендинга и экран ИИ-теста"
+    mat = html[html.index('<section class="slide" id="maturity"'):html.index('<section class="slide sc-s" id="mapping"')]
+    assert len([t for t in tags if t in mat]) == 2
     for t in tags:
         assert _attr(t, "data-href-en") == "https://maturity.andre.technology/", t
         assert _attr(t, "data-href-ru") == "https://maturity.andre.technology/?lang=ru", t
@@ -113,10 +116,10 @@ def test_start_buttons_lead_into_the_strategy():
     html = _html()
     entry = 'href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-entry="strategy"'
     tags = [m.group(0) for m in re.finditer(r'<a\s[^>]*data-entry="strategy"[^>]*>', html)]
-    assert len(tags) == 15 and all(entry in t for t in tags), tags
+    assert len(tags) == 13 and all(entry in t for t in tags), tags   # ред. 14.12: у экрана ИИ-теста — «ИИ-диагностика» (FR-SITE311)
     hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
     assert 'class="btn cta" ' + entry in hdr
-    assert html.count('data-i18n="s10.cta"') == 14 and all(
+    assert html.count('data-i18n="s10.cta"') == 12 and all(
         entry in m.group(0) for m in re.finditer(r'<a\s[^>]*>(?=<span data-i18n="s10.cta">)', html))
     assert "$$('[data-entry=\"strategy\"], [data-ask=\"strategy\"], [data-ask=\"map\"], #pth [data-step=\"strategy\"]').forEach(function (a) { a.setAttribute('href', entryUrl('strategy', n)); });" in html
     assert not any("data-href-ru" in t for t in tags), "язык подставляет entryUrl, а не data-href-*"
@@ -657,7 +660,9 @@ def test_every_stage_leads_into_the_product():
     html = _html()
     assert "Узнать об ИИ-мозге" not in html and "Discover AI Brain" not in html and "andre.technology/ai-strategy/" not in html
     assert "Обучаем" not in html and "nav.training" not in html and "nav.change" not in html
-    home = {"hero": 1, "maturity": 2, "mapping": 2, "playbook": 2, "deploy": 2, "support": 2, "cases": 0, "pricing": 0, "faq": 2, "start": 1}
+    # ред. 14.12: у экрана ИИ-теста — «ИИ-диагностика» (FR-SITE311), у «Под ключ» — «Состав и цена» (FR-SITE310)
+    home = {"hero": 1, "maturity": 0, "mapping": 2, "playbook": 2, "deploy": 2, "support": 2, "turnkey": 0, "cases": 0, "pricing": 0, "faq": 2,
+            "start": 1}
     secs = dict((m.group(1), m.group(0)) for m in re.finditer(r'<section class="slide[^"]*" id="([a-z]+)".*?</section>', html, re.S))
     assert list(secs) == SLIDES, list(secs)
     # ред. 13.12 (FR-SITE306): ведёт во вход стратегии
@@ -668,7 +673,7 @@ def test_every_stage_leads_into_the_product():
     assert "'s10.cta': 'Start <span class=\"pv\">AI transformation</span>'" in html
     for sid, n in home.items():
         s = secs[sid]
-        if n == 2:
+        if n == 2 or sid in ("maturity", "turnkey"):
             assert s.count(' cta-s">') == 1 and s.count(' cta-v">') == 1 and s.index(' cta-s">') < s.index(' cta-v">'), sid
     assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=strategy' in secs["hero"]
     assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=strategy' in secs["start"]
@@ -1563,7 +1568,12 @@ def test_maturity_starts_with_where_to_begin_and_a_continuous_bar():
             '<span class="go">с чего начать</span></span></h2>') in mat
     assert """'s3.h': '<span class="l">Answer <span class="pv">35 questions</span></span><span class="l">and see <span class="go">where to start</span></span>'""" in html
     assert 'ИИ-трансформацию</span></span></h2>' not in mat and 'Where to <span class="go">start</span>' not in html
-    assert mat.count('<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>') == 2, "кнопка — та же (компьютер и телефон)"
+    # ред. 14.12 (FR-SITE311; владелец: «на сайте где про ИИ тест давай там кнопка в блоке будет "ИИ-диагностика"»): кнопка экрана —
+    # «ИИ-диагностика», в тест зрелости на языке посетителя (компьютер и телефон)
+    btn = ('<a class="btn btn-s" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" '
+           'data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="s3.cta"><span class="pv">ИИ-диагностика</span></span>')
+    assert mat.count(btn) == 2 and 'data-i18n="s10.cta"' not in mat, "кнопка — «ИИ-диагностика» (компьютер и телефон)"
+    assert "'s3.cta': '<span class=\"pv\">AI Assessment</span>'," in html
     assert 'data-i18n="s3.p"' not in mat and "'s3.p'" not in html and "Is your business AI-ready?" not in html, "подзаголовка нет"
     assert "35 вопросов о том" not in mat and '<p class="lede' not in mat
     assert '<span data-i18n="s3.k">Диагностика ИИ-зрелости</span>' in mat and "'s3.k': 'AI maturity assessment'," in html and "бесплатно" not in mat
@@ -3318,6 +3328,12 @@ def test_automation_replaces_implementation():
     role_ru, role_en = '<span class="role" data-i18n="speaker.role">ИИ-консультант</span>', "'speaker.role': 'AI Consultant',"
     assert role_ru in html and role_en in html and 'speaker.role">ИИ-ассистент' not in html and "'speaker.role': 'AI assistant'" not in html
     low = low.replace(role_ru, " ").replace(role_en, " ")
+    # ред. 14.12 (FR-SITE310; владелец: «про консалтинг это будет в целом отдельный блок до кейсов»): консалтинг вернулся одним экраном
+    # «Под ключ» и его окном — вне них слов о консультантах и консалтинге по-прежнему нет
+    for a, b in (('<section class="slide" id="turnkey"', '</section>'), ('<div class="tkx" id="tkx"', '<div class="mw" id="mw">')):
+        i = low.index(a); low = low[:i] + low[low.index(b, i):]
+    for k in re.findall(r"'(tkx?\.[a-z0-9]+)'", html):
+        low = re.sub(r"'%s': '(?:[^'\\]|\\.)*'," % re.escape(k), " ", low)
     for gone in ("ИИ-консультант", "AI consultant", "AI Consultant", "Консалтинг", "Consulting", "консультанта", "Ask AI Consultant"):
         assert gone not in low, gone
     assert "automation: ['" not in html, "вопроса перед консультантом нет"
@@ -3730,7 +3746,8 @@ def test_head_clip_per_screen():
     assert "  /* Собрано tools/cut_heads.py из assets/heads/*.srt и таблицы разрезов — правьте их, не этот участок */\n  var HEADS = {" in js
     heads = re.findall(r"^    (\w+): \{ label: \{ ru: \"([^\"]+)\", en: \"([^\"]+)\" \}, src: \{ ru: \"([^\"]+)\", en: \"([^\"]+)\" \},\n"
                        r"      cues: \{ ru: (\[.*?\]),\n              en: (\[.*?\]) \} \}", js, re.M)
-    assert [x[0] for x in heads] == SLIDES, [x[0] for x in heads]
+    # у экрана «Под ключ» (FR-SITE310) своего ролика пока нет — запись за владельцем; до неё кружок играет общий ролик
+    assert [x[0] for x in heads] == [x for x in SLIDES if x != "turnkey"], [x[0] for x in heads]
     big = ("hero", "start")
     for k, (sid, lru, len_, sru, sen, cru, cen) in enumerate(heads):
         for lang, src, cues in (("ru", sru, cru), ("en", sen, cen)):
@@ -3844,6 +3861,93 @@ def test_owner_revision_06_12_evening():
 
 
 # ── 13.12: прогон тремя персонами — правки владельца (FR-SITE305…308, FR-SITE11) ─────────────────
+
+def test_turnkey_block_before_cases_opens_its_own_window():
+    """FR-SITE310 (владелец 14.12: «про консалтинг это будет в целом отдельный блок до кейсов типа если вам надо сделать это так… давай
+    вариант накинем и там отдельно это будет открываться»). Экран «Под ключ» — сразу перед кейсами: надзаголовок «Консалтинг», заголовок
+    «Нужно под ключ? / Сделаем в вашем контуре», кнопка «Состав и цена» (на компьютере — под заголовком, на телефоне — под рисунком),
+    рисунок — рамка «Ваш контур» (плейбук → ИИ-сотрудники → ваша команда) и пять консультантов. Кнопка открывает окно #tkx: цена из
+    продукта ($990 внедрение и первый месяц, дальше $590 в месяц, $490 — если серверы оплачиваете сами), что получаете — общими словами
+    (владелец 14.12: «может просто написать Готовые ИИ-сотрудники, плейбук — что-то абстрактное»): без RAG, RunPod и ролей; срок,
+    кнопка в продукт /contour на языке посетителя. Без скрипта кнопка ведёт прямо в /contour. Пока окно открыто,
+    экраны не листаются. Без «защищённой» (FR-SITE309)."""
+    html = _html()
+    assert SLIDES.index("turnkey") + 1 == SLIDES.index("cases")
+    sec = html[html.index('<section class="slide" id="turnkey" data-head="bubble">'):]
+    sec = sec[:sec.index('</section>')]
+    assert ('<h2 class="h2 st" data-i18n="tk.h"><span class="l">Нужно <span class="pv">под ключ</span>?</span><span class="l">Сделаем '
+            '<span class="go">в вашем контуре</span></span></h2>') in sec
+    assert '<span data-i18n="tk.k">Консалтинг</span>' in sec
+    opens = re.findall(r'<a class="btn btn-s" href="([^"]+)"[^>]*data-tk-open><span data-i18n="tk.cta">Состав и <span class="pv">цена</span></span>', sec)
+    assert opens == ["https://strategy.andre.technology/contour?lang=ru"] * 2 and sec.count(' cta-s">') == 1 and sec.count(' cta-v">') == 1
+    assert [re.sub(r"<[^>]+>", "", x) for x in re.findall(r'<div class="tk-n (?:sys|ai|hu)">(.*?)</div>', sec)] == ["Плейбук", "ИИ-сотрудники", "Ваша команда"]
+    win = html[html.index('<div class="tkx" id="tkx" hidden role="dialog" aria-modal="true" aria-labelledby="tkx-h">'):]
+    win = win[:win.index('<!-- «Написать Андрею»')]
+    assert '<span class="num">990</span>' in win and "Дальше $590 в месяц — работа модели и поддержка" in win and "Или $490 за внедрение, если серверы оплачиваете сами" in win
+    steps = re.findall(r'<b data-i18n="tkx\.s(\d)">([^<]+)</b></p>', win)
+    assert steps == [("1", "Плейбук ИИ-трансформации"), ("2", "Готовые ИИ-сотрудники"), ("3", "Приложение для команды"),
+                     ("4", "Поддержка после запуска")], steps
+    plain = re.sub(r"<!--.*?-->", " ", sec + win, flags=re.S)
+    for w in ("RAG", "RunPod", "дообуч", "Chief AI Officer", "AI Engineer"):
+        assert w not in plain, w
+    assert 'id="tkx-go" href="https://strategy.andre.technology/contour?lang=ru" data-href-ru="https://strategy.andre.technology/contour?lang=ru" ' \
+           'data-href-en="https://strategy.andre.technology/contour?lang=en"' in win
+    assert "Неделя после получения доступов" in win and '<button type="button" class="cx-x tkx-x" id="tkx-x"' in win
+    for k in ("tk.k", "tk.h", "tk.cta", "tk.lb", "tk.n1", "tk.n2", "tk.n3", "tk.team", "tkx.h", "tkx.lead", "tkx.per", "tkx.then", "tkx.alt",
+              "tkx.s1", "tkx.d1", "tkx.s4", "tkx.d4", "tkx.sla", "tkx.team", "tkx.go"):
+        assert "    '%s': " % k in html or ", '%s': " % k in html, k
+    assert "'tkx.then': 'Then $590 a month — running the model and support'" in html and "'tkx.s5'" not in html and "'tkx.sup'" not in html
+    for g in ("state.leadOpen || state.cxOpen || state.tkOpen || state.mwOpen || menu.classList.contains('open')) return;",
+              "state.leadOpen || state.cxOpen || state.tkOpen || state.mwOpen || menu.classList.contains('open') || tx == null) return;",
+              "if (state.cxOpen || state.tkOpen || state.mwOpen) return;",
+              "$$('[data-tk-open]').forEach(function (a) { a.addEventListener('click', tkOpen); });"):
+        assert g in html, g
+    seen = re.sub(r"<!--.*?-->", " ", sec + win, flags=re.S)
+    assert "ащищ" not in seen and "ecure" not in seen
+    assert "@media (prefers-reduced-motion: reduce) { .tk-ln::after { animation: none; display: none; } .tkx { animation: none; } }" in html
+
+
+def test_render_turnkey_window():
+    """FR-SITE310 в Chromium: на телефоне и компьютере экран «Под ключ» без переполнения; кнопка открывает окно, колесо не уводит с экрана,
+    Esc закрывает окно и оставляет на том же экране."""
+    try:
+        import playwright.sync_api  # noqa: F401
+    except ImportError:
+        _skip("нет Playwright")
+    sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import partners_check as C
+    if not os.path.exists(C.CHROMIUM):
+        _skip("нет Chromium: " + C.CHROMIUM)
+    base, _b2, _s, _sub, stop = C.servers()
+    browser = C.launch(C.playwright())
+    try:
+        for size, touch in (((390, 844), True), ((1440, 900), False)):
+            ctx, pg = C.new_page(browser, size, lang="ru", touch=touch)
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.goto(base + "/?lang=ru#turnkey", wait_until="load")
+            pg.wait_for_function("document.querySelector('.slide.on') && document.querySelector('.slide.on').id === 'turnkey'")
+            pg.wait_for_timeout(900)
+            assert not pg.evaluate("document.documentElement.scrollWidth > innerWidth"), size
+            box = pg.evaluate("(() => { const r = document.querySelector('#turnkey .tk-box').getBoundingClientRect(), n = Array.from("
+                              "document.querySelectorAll('#turnkey .tk-n')).map(e => e.getBoundingClientRect()); "
+                              "return n.every(q => q.left >= r.left - 0.5 && q.right <= r.right + 0.5); })()")
+            assert box, "карточки — внутри рамки"
+            pg.locator("#turnkey [data-tk-open]:visible").first.click()
+            pg.wait_for_timeout(400)
+            assert pg.evaluate("!document.querySelector('#tkx').hidden")
+            pg.mouse.wheel(0, 700)
+            pg.wait_for_timeout(500)
+            assert pg.evaluate("document.querySelector('.slide.on').id") == "turnkey", "пока окно открыто, экраны не листаются"
+            pg.keyboard.press("Escape")
+            pg.wait_for_timeout(300)
+            assert pg.evaluate("document.querySelector('#tkx').hidden && document.querySelector('.slide.on').id === 'turnkey'")
+            assert not errs, errs
+            ctx.close()
+    finally:
+        browser.close()
+        stop()
+
 
 def test_price_card_has_no_secured_model_label():
     """FR-SITE309 (владелец 14.12: «Защищенные и модель писать не надо»). У названия в рамке цен — только «ИИ-трансформация» /
