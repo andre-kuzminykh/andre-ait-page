@@ -1125,39 +1125,31 @@ def test_faq_is_one_list_of_questions():
     assert "ИИ-зрелости</span></span><span class=\"l\">до" not in html and "AI maturity</span></span><span class=\"l\">to" not in html
     for gone in ("нескольких дней", "двух недель", "a few days", "two weeks"):
         assert gone not in html, ("срока плейбука в FAQ нет", gone)
-    assert "и каких ИИ-сотрудников подключить.</p>" in faq and "and which AI employees to add.\"," in html
+    assert "каких ИИ-сотрудников подключить и в каком порядке.</p>" in faq and "which AI employees to add and in what order.\"," in html
     assert "готового плана</span>" not in html and "a ready plan</span>" not in html
     qs = re.findall(r'data-i18n="fq\.(q\d)">([^<]+)<', faq)
     assert [q for q, _ in qs] == ["q%d" % i for i in range(1, 9)], qs
-    # понятия — как в ценах (FR-SITE237; владелец 06.12: «такие же должны быть понятия использованы, как и в прайсе»)
-    assert [q for _, q in qs] == ["С чего начать?", "Что даёт ИИ-систематизация?", "Что в плейбуке ИИ-трансформации?", "Как внедрить ИИ-сотрудников?",
-                                  "Что даёт поддержка после запуска?", "Сколько это стоит?", "Можно ли всё сделать самим?", "Это безопасно?"]
+    # вопросы — про ИИ-сотрудников (FR-SITE313; раньше — по экранам пути, FR-SITE237)
+    assert [q for _, q in qs] == FAQ_RU
     assert faq.count("<details") == 8 and "fq.q9" not in html and "'fq.g1'" not in html and "'fq.s1'" not in html
     en = re.findall(r"'fq\.(q\d)': \"([^\"]+)\"", html)
     assert [q for q, _ in en] == ["q%d" % i for i in range(1, 9)] and all(("'fa.%s': \"" % q) in html for q, _ in en)
-    assert [q for _, q in en] == ["Where do I start?", "What is AI process mapping?", "What is in the AI Playbook?", "How do I deploy AI employees?",
-                                  "What’s in support after launch?", "How much does it cost?", "Can we do it all ourselves?", "Is it secure?"]
+    assert [q for _, q in en] == FAQ_EN
     for q in [q for _, q in qs] + [q for _, q in en]:
         assert len(q) <= 34, q
-    # по экранам: зрелость — бесплатно, маппинг — систематизация («как есть»), плейбук — что забирает ИИ и что остаётся команде («как
-    # будет»), внедрение — платформы (только здесь), поддержка — дообучение на ваших данных
-    assert "С бесплатной диагностики ИИ-зрелости" in faq and "Карту процессов «как есть» (AS-IS). Это маппинг:" in faq
-    assert "какие решения остаются за человеком (процесс «как будет», TO-BE)" in faq and "Диагностика ИИ-зрелости — бесплатно." in faq
-    assert "По файлам для внедрения ИИ-сотрудников из плейбука — они совместимы с Claude, Codex, n8n и Нейронием." in faq
-    assert "With the files to deploy AI employees from the playbook — they work with Claude, Codex, n8n and Neuronium." in html
-    assert "ChatGPT" not in faq and "Pick a platform" not in html and "The AI maturity assessment is free." in html
-    assert "как дообучать ИИ-сотрудников на ваших данных" in faq and "how to train AI employees on your data" in html
-    # цена — подписка в месяц, та же сетка, что в ценах (FR-SITE214, ред. FR-SITE265 — владелец 06.12: «до $1 990 за 250… включительно
-    # 250»): от 251 — по запросу; ИИ-навыков — по 10 на сотрудника верхней границы тарифа (FR-SITE221, владелец 05.12: «навыки
-    # привязываем типа к самой высокой точке… зависит от самого большого правого числа, сколько там сотрудников»): за $1 990 — 2 500;
-    # разовой оплаты и «первого процесса бесплатно» нет
-    assert ("Диагностика ИИ-зрелости — бесплатно. ИИ-трансформация — подписка в месяц по числу сотрудников: от $19 за одного до $1\xa0990 за 250; "
-            "от 251 — по запросу. ИИ-навыков — по 10 на сотрудника верхней границы тарифа: за $1\xa0990 — 2\xa0500.") in faq
-    assert ("AI transformation is a monthly subscription priced by headcount: from $19 for one employee to $1,990 for 250; 251 and more — "
-            "on request. AI skills: 10 per employee at the plan's upper limit — 2,500 for $1,990.") in html
+    # диагностика — бесплатно, платформы — только здесь (Claude, Codex, n8n, Нейроний; FR-SITE253), дообучение на ваших данных
+    assert "С бесплатной диагностики ИИ-зрелости" in faq and "карта процессов «как есть»" in faq
+    assert "По файлам из плейбука — в Claude, Codex, n8n или Нейронии," in faq
+    assert "With the files from the playbook — in Claude, Codex, n8n or Neuronium," in html
+    assert "ChatGPT" not in faq and "Pick a platform" not in html and "With the free AI maturity assessment" in html
+    assert "дообучаем их на ваших данных" in faq and "we train them on your data" in html
+    # цена — подписка по числу сотрудников, та же сетка, что в ценах (FR-SITE214, FR-SITE265: верхний тариф — 250); ИИ-навыков — по 10
+    # на сотрудника верхней границы тарифа (FR-SITE221) — в ответе про навык; разовой оплаты и «первого процесса бесплатно» нет
+    assert "от $19 в месяц за одного до $1\xa0990 за 250." in faq and "from $19 a month for one employee to $1,990 for 250." in html
+    assert "ИИ-навыков — по 10 на сотрудника верхней границы тарифа." in faq and "AI skills: 10 per employee at the plan's upper limit." in html
     assert "По 10 ИИ-навыков на сотрудника." not in faq and "10 AI skills per employee." not in html
     assert "разово" not in faq and "one-time" not in html and "Первый процесс — бесплатно" not in faq and "first process is free" not in html
-    assert "защищённой ИИ-модели" in faq and "secured AI model" in html and "закрытой ИИ-модели" not in html and "closed AI model" not in html
+    assert "закрытой ИИ-модели" not in html and "closed AI model" not in html
     # строки под заголовком нет (FR-SITE229; владелец 06.12: «@Веду весь путь — от интервью до поддержки@ - убери»): под заголовком —
     # сразу кнопка (компьютер), на телефоне — список
     assert 'data-i18n="s9.p"' not in html and "'s9.p'" not in html and "Веду весь путь" not in html and "I lead the way" not in html
@@ -3892,6 +3884,57 @@ def test_positioning_ready_ai_employees():
     js = html[html.index("  /* heads:start */\n"):html.index("  /* heads:end */\n")]
     assert '"делегировать AI-сотрудникам."' in js and '"люди становятся их менеджерами."' in js
 
+
+
+FAQ_RU = ["Кто такие ИИ-сотрудники?", "Что такое ИИ-навык?", "Кто ими управляет?", "С чего начать?", "Как они выходят на работу?",
+          "Сколько это стоит?", "Можно ли всё сделать самим?", "Это безопасно?"]
+FAQ_EN = ["Who are AI employees?", "What is an AI skill?", "Who manages them?", "Where do I start?", "How do they start working?",
+          "How much does it cost?", "Can we do it all ourselves?", "Is it secure?"]
+
+
+def test_faq_about_ai_employees_and_headcount_now():
+    """FR-SITE313 (ред. FR-SITE199). Владелец 14.12: «в FAQ есть что такое ИИ навык? Чтобы вам было понятно. И там написано что-то про
+    трансформацию»; «мы спрашиваем у клиента, сколько у него сотрудников и сколько сотрудников у него в итоге станет… как новая ролевая
+    модель. И ею будут управлять вот такие вот роли. Он сам их может расставить»; про цену: «если… хорошая оптимизация, то потом вы
+    будете меньше платить… будет стоить дешевле или будет стоить столько же, но не больше». FAQ — про ИИ-сотрудников: кто они, что такое
+    ИИ-навык, кто ими управляет, с чего начать, как выходят на работу, цена, «сами ли», безопасность; восемь вопросов, как было
+    (NFR-SITE117: каждый ответ влезает без прокрутки — проверено в браузере). «ИИ-трансформации» и «защищённой модели» в ответах нет
+    (владелец 13.12: «Защищенные и модель писать не надо»). Ползунок цен — «Сотрудников сейчас» / «Employees now»: от числа людей в штате
+    сейчас считаются ролевая модель и цена."""
+    html = _html()
+    faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene scene-r" id="start"')]
+    ru = dict(re.findall(r'<span data-i18n="fq\.(q\d)">([^<]+)</span>', faq))
+    ra = dict(re.findall(r'<p data-i18n="fa\.(q\d)">([^<]+)</p>', faq))
+    en = dict(re.findall(r"'fq\.(q\d)': \"([^\"]+)\"", html))
+    ea = dict(re.findall(r"'fa\.(q\d)': \"([^\"]+)\"", html))
+    keys = ["q%d" % i for i in range(1, 9)]
+    assert [ru[k] for k in keys] == FAQ_RU and [en[k] for k in keys] == FAQ_EN and sorted(ra) == keys and sorted(ea) == keys
+    # кто они: роль, задачи, доступы, менеджер из команды; рутина — им, решения — людям (FR-SITE312)
+    assert ra["q1"].startswith("ИИ-агенты с ролью, как у человека в штате:") and "менеджер из вашей команды" in ra["q1"]
+    assert "Рутину берут они, решения — за людьми." in ra["q1"] and "They take the routine; people make the decisions." in ea["q1"]
+    # ИИ-навык — как в продукте: одна работа с результатом, шаги, вопрос менеджеру, журнал
+    assert ra["q2"].startswith("Одна работа ИИ-сотрудника с понятным результатом") and "вопрос менеджеру" in ra["q2"] and "журнал" in ra["q2"]
+    assert ea["q2"].startswith("One piece of work an AI employee does with a clear result") and "a log" in ea["q2"]
+    # кто управляет: люди; ролевая модель в плейбуке — от числа сотрудников сейчас; роли расставляет клиент
+    assert ra["q3"].startswith("Ваши люди. В плейбуке — новая ролевая модель: сколько сотрудников у вас сейчас") and ra["q3"].endswith("Роли расставляете вы.")
+    assert ea["q3"].startswith("Your people. The playbook sets out a new role model") and ea["q3"].endswith("You assign the roles.")
+    # как выходят на работу: сами или под ключ с коллегами (FR-SITE310)
+    assert "Сами или под ключ с моими коллегами" in ra["q5"] and "On your own or turnkey with my colleagues" in ea["q5"]
+    # цена: дешевле, когда ИИ-сотрудники берут больше работы, — подскажем сами; дороже, чем в начале, не станет
+    assert ra["q6"].startswith("Подписка по числу сотрудников:") and "тем меньше вы платите — подскажем сами." in ra["q6"]
+    assert ra["q6"].endswith("Дороже, чем в начале, не станет.") and ea["q6"].endswith("It never costs more than when you started.")
+    assert "the less you pay — we'll tell you." in ea["q6"]
+    # сами: специалисты и весь путь со мной — как в ролике FAQ
+    assert ra["q7"].startswith("Можно, но понадобятся специалисты:") and "Я веду весь путь" in ra["q7"] and "I lead the whole way" in ea["q7"]
+    assert ra["q8"].startswith("Да: данные компании не уходят в публичные модели") and ea["q8"].startswith("Yes. Company data doesn’t go to public models")
+    for a in list(ra.values()) + list(ea.values()):
+        for gone in ("трансформац", "ransformation", "защищённ", "ecured", "AS-IS", "TO-BE"):
+            assert gone not in a, (gone, a)
+        assert len(a) <= 240, (len(a), a)  # «не листается» (NFR-SITE117): самый длинный ответ — не длиннее прежних
+    # ползунок цен — число людей в штате сейчас
+    assert '<label class="sz-l" for="emp-in" data-i18n="s8.step1">Сотрудников сейчас</label>' in html and "'s8.step1': 'Employees now'," in html
+    assert 'aria-label="Сотрудников сейчас" data-i18n-aria="emp"' in html and 'aria-label="Сотрудников сейчас, числом" data-i18n-aria="empn"' in html
+    assert "emp: 'Сотрудников сейчас', empn: 'Сотрудников сейчас, числом'," in html and "emp: 'Employees now', empn: 'Employees now, as a number'," in html
 
 def test_turnkey_block_before_cases_opens_its_own_window():
     """FR-SITE310 (владелец 14.12: «про консалтинг это будет в целом отдельный блок до кейсов типа если вам надо сделать это так… давай
