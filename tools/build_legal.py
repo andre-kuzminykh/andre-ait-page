@@ -19,7 +19,12 @@ SITE = "https://andre.technology"
 UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
 # Кипр — владелец 14.12: «кипр у нас» (FR-SITE319). Политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283); 14.12 — обе страницы:
 # данные компании и безопасность в политике, подписка, оплата и файлы в условиях (FR-SITE318; владелец 14.12: «Все остальное для
-# службы безопасности должно быть в Privacy Policy Terms of Usage»)
+# службы безопасности должно быть в Privacy Policy Terms of Usage»). Тоже 14.12: серверы — Google Cloud в Бельгии (владелец:
+# «это там в Бельгии сервера», FR-SITE321); бесплатны диагностика и первый процесс (FR-SITE322); возврат денег (владелец:
+# «возврат денег надо, как и везде… за потраченные токены только взять, а остальное вернуть», FR-SITE323). Основа возврата —
+# Директива ЕС 2011/83/EU (на Кипре — закон 133(I)/2013): 14 дней на отказ от дистанционного договора; за услугу, начатую
+# по просьбе потребителя, — соразмерная плата (ст. 14(3)); возврат тем же способом оплаты за 14 дней без комиссий. Удержать
+# только израсходованные токены по цене поставщика — не больше соразмерной платы; для компаний условия договорные.
 UPDATED_BY_KIND = {"privacy": {"en": "December 14, 2026", "ru": "14 декабря 2026"},
                    "terms": {"en": "December 14, 2026", "ru": "14 декабря 2026"}}
 EMAIL = "admin@andre.technology"
@@ -83,7 +88,7 @@ LEGAL = {
                     "This section is for your security team: how we handle company data when you work with AI employees in Andre AI "
                     "(strategy.andre.technology).",
                     "- <b>Storage.</b> Company data — processes, interview answers, the playbook, AI employee settings — is kept in our database on "
-                    "servers in Google Cloud. Connections are HTTPS only.",
+                    "Google Cloud servers in Belgium (EU). Connections are HTTPS only.",
                     "- <b>Access keys.</b> Passwords, tokens and keys to your systems are stored in protected form and are not shown in the interface.",
                     "- <b>AI models.</b> For interviews and AI employees to work, the parts of the data they need are sent to AI model providers — "
                     "OpenAI and Anthropic — through their APIs. We do not train models on your data, and under these providers’ terms data "
@@ -165,7 +170,7 @@ LEGAL = {
                     "Этот раздел — для вашей службы безопасности: как мы обращаемся с данными компании, когда вы работаете "
                     "с ИИ-сотрудниками в Andre AI (strategy.andre.technology).",
                     "- <b>Хранение.</b> Данные компании — процессы, ответы интервью, плейбук, настройки ИИ-сотрудников — хранятся в нашей базе "
-                    "на серверах в Google Cloud. Соединение — только по HTTPS.",
+                    "на серверах Google Cloud в Бельгии (ЕС). Соединение — только по HTTPS.",
                     "- <b>Ключи доступа.</b> Пароли, токены и ключи от ваших систем хранятся в защищённом виде и не показываются в интерфейсе.",
                     "- <b>ИИ-модели.</b> Чтобы работали интервью и ИИ-сотрудники, нужные части данных передаются поставщикам ИИ-моделей — "
                     "OpenAI и Anthropic — через их API. Мы не обучаем модели на ваших данных, а по условиям этих поставщиков данные, "
@@ -220,8 +225,8 @@ LEGAL = {
                 ]),
                 ("Prices and services", [
                     "Prices on the site are indicative and may change. A service is provided only under a separate agreement, offer "
-                    "or invoice, which sets its exact scope, price and terms; it prevails over the site. The free AI diagnostic is offered "
-                    "as long as it is available and may be changed or discontinued.",
+                    "or invoice, which sets its exact scope, price and terms; it prevails over the site. The free AI diagnostic and first process are "
+                    "offered as long as we offer them and may be changed or discontinued.",
                 ]),
                 ("Subscription and payment", [
                     "- The AI employees subscription is monthly; its price depends on your company’s headcount.",
@@ -229,6 +234,20 @@ LEGAL = {
                     "- You can turn off auto-renewal at any time: the subscription runs to the end of the paid month, and no further "
                     "charges are made.",
                 ]),
+                ("Refunds", [
+                    "- <b>14 days.</b> If the subscription isn’t right for you, write to us within 14 days of your first payment and we’ll "
+                    "refund it. We keep only the cost of the AI models your company has already used (tokens), at their providers’ prices, "
+                    "and send you the breakdown. This is available once per company.",
+                    "- <b>How.</b> Write to " + MAIL + " from the address the subscription is registered to. We refund to the same card "
+                    "within 14 days, with no fees.",
+                    "- <b>After 14 days.</b> Months already paid are not refunded; you can cancel, and the subscription won’t renew.",
+                    "- <b>If we fall short.</b> If the service was down through our fault or we didn’t deliver what was agreed, we refund "
+                    "a proportionate part of the fee — after 14 days too.",
+                    "- <b>Private deployment.</b> Governed by its agreement; unless it says otherwise, we refund the deployment fee in full "
+                    "before work starts, and after that minus the work done and the servers already paid for on your behalf.",
+                    "- <b>Consumers.</b> If you buy as an individual, these rules don’t limit your statutory rights, including the right "
+                    "to withdraw from a distance contract within 14 days. A message in any form is enough.",
+                ], "refund"),
                 ("Your data and files", [
                     "Your company data and results — the playbook and the AI employee files (build guide, PDF and the repository in your "
                     "own GitHub) — belong to you and stay with you after the subscription ends. How we protect company data is described in "
@@ -276,14 +295,28 @@ LEGAL = {
                 ]),
                 ("Цены и услуги", [
                     "Цены на сайте ориентировочные и могут меняться. Услуга оказывается только по отдельному договору, оферте или счёту — "
-                    "в них указаны точный объём, цена и условия, и они имеют приоритет над сайтом. Бесплатная ИИ-диагностика доступна, "
-                    "пока мы её предлагаем, и может быть изменена или прекращена.",
+                    "в них указаны точный объём, цена и условия, и они имеют приоритет над сайтом. Бесплатные ИИ-диагностика и первый "
+                    "процесс доступны, пока мы их предлагаем, и могут быть изменены или прекращены.",
                 ]),
                 ("Подписка и оплата", [
                     "- Подписка на ИИ-сотрудников — помесячная, цена зависит от числа сотрудников компании.",
                     "- Оплата — картой через Stripe, в долларах или евро; по запросу — по счёту.",
                     "- Автопродление можно отключить в любой момент: подписка работает до конца оплаченного месяца, дальше списаний нет.",
                 ]),
+                ("Возврат денег", [
+                    "- <b>14 дней.</b> Если подписка не подошла, напишите нам в течение 14 дней после первой оплаты — вернём деньги. "
+                    "Удержим только стоимость ИИ-моделей, которые ваша компания уже израсходовала (токены), по ценам их поставщиков, "
+                    "и пришлём расшифровку. Так можно один раз для компании.",
+                    "- <b>Как вернуть.</b> Напишите на " + MAIL + " с адреса, на который оформлена подписка. Деньги вернём на ту же "
+                    "карту в течение 14 дней, без комиссий.",
+                    "- <b>После 14 дней.</b> За уже оплаченные месяцы деньги не возвращаются; подписку можно отменить, и она не продлится.",
+                    "- <b>Если подвели мы.</b> Если сервис не работал по нашей вине или мы не сделали оговорённое, вернём соразмерную "
+                    "часть платы — и после 14 дней.",
+                    "- <b>Закрытый контур.</b> По его договору; если в нём не сказано иное, плату за внедрение вернём полностью, пока мы "
+                    "не начали работу, а после — за вычетом сделанной работы и серверов, уже оплаченных за вас.",
+                    "- <b>Потребителям.</b> Если вы покупаете как частное лицо, эти правила не ограничивают ваших прав по закону, в том "
+                    "числе права отказаться от договора, заключённого дистанционно, в течение 14 дней. Достаточно написать в свободной форме.",
+                ], "refund"),
                 ("Ваши данные и файлы", [
                     "Данные компании и результаты — плейбук и файлы ИИ-сотрудников (книга сборки, PDF и репозиторий в вашем GitHub) — "
                     "принадлежат вам и остаются у вас и после окончания подписки. Как мы защищаем данные компании — "

@@ -274,10 +274,10 @@ def test_legal_security_section():
     """FR-SITE318: для службы безопасности — раздел «Данные компании и безопасность» в политике (#security, на него ведут FAQ и
     условия) и подписка, оплата и файлы в условиях; только факты продукта, без заявлений о 152-ФЗ, GDPR и SOC 2."""
     want = {
-        "ru": ("Данные компании и безопасность", ("Google Cloud", "OpenAI и Anthropic", "Мы не обучаем модели на ваших данных",
+        "ru": ("Данные компании и безопасность", ("на серверах Google Cloud в Бельгии (ЕС)", "OpenAI и Anthropic", "Мы не обучаем модели на ваших данных",
                "Закрытый контур.", "180 дней", "NDA и договор об обработке данных (DPA) подписываем по запросу", "данные карты видит только Stripe"),
                ("Подписка и оплата", "Автопродление можно отключить в любой момент", "репозиторий в вашем GitHub", 'href="/privacy/ru/#security"')),
-        "en": ("Company data and security", ("Google Cloud", "OpenAI and Anthropic", "We do not train models on your data",
+        "en": ("Company data and security", ("Google Cloud servers in Belgium (EU)", "OpenAI and Anthropic", "We do not train models on your data",
                "Private deployment.", "180 days", "We sign an NDA and a data processing agreement (DPA) on request", "card details are seen by Stripe only"),
                ("Subscription and payment", "You can turn off auto-renewal at any time", "repository in your own GitHub", 'href="/privacy/#security"')),
     }
@@ -310,6 +310,38 @@ def test_legal_company_in_cyprus():
     assert "стандартными договорными условиями ЕС" in pr and "EU standard contractual clauses" in pe
     assert "применяется право Республики Кипр" in tr and "governed by the law of the Republic of Cyprus" in te
     assert '"address": { "@type": "PostalAddress", "addressCountry": "CY" }' in _html()
+
+
+def test_legal_refund_section():
+    """FR-SITE323 (владелец 14.12: «Возврат денег надо, как и везде, сделать… за потраченные токены только взять, а остальное
+    вернуть»): в условиях — раздел «Возврат денег» (#refund) сразу после «Подписки и оплаты»: 14 дней, удерживаются только
+    израсходованные токены по ценам поставщиков, на ту же карту без комиссий, права потребителя не ограничиваются; на раздел ведёт
+    ответ FAQ про цену. FR-SITE322: бесплатные диагностика и первый процесс — «пока мы их предлагаем»."""
+    want = {
+        "ru": ("terms/ru/index.html", "Подписка и оплата", "Возврат денег", "/terms/ru/#refund",
+               ("в течение 14 дней после первой оплаты", "Удержим только стоимость ИИ-моделей, которые ваша компания уже израсходовала (токены), по ценам их поставщиков",
+                "Так можно один раз для компании.", "на ту же карту в течение 14 дней, без комиссий", "За уже оплаченные месяцы деньги не возвращаются",
+                "вернём соразмерную часть платы — и после 14 дней", "<b>Закрытый контур.</b> По его договору",
+                "права отказаться от договора, заключённого дистанционно, в течение 14 дней", 'href="mailto:admin@andre.technology"'),
+               "Бесплатные ИИ-диагностика и первый процесс доступны, пока мы их предлагаем"),
+        "en": ("terms/index.html", "Subscription and payment", "Refunds", "/terms/#refund",
+               ("within 14 days of your first payment", "We keep only the cost of the AI models your company has already used (tokens), at their providers’ prices",
+                "This is available once per company.", "to the same card within 14 days, with no fees", "Months already paid are not refunded",
+                "we refund a proportionate part of the fee — after 14 days too", "<b>Private deployment.</b> Governed by its agreement",
+                "the right to withdraw from a distance contract within 14 days", 'href="mailto:admin@andre.technology"'),
+               "The free AI diagnostic and first process are offered as long as we offer them"),
+    }
+    html = _html()
+    for lang, (path, prev, h, href, items, free) in want.items():
+        t = _read(path)
+        assert '<h2 id="refund">%s</h2>' % h in t, lang
+        assert t.index("<h2>%s</h2>" % prev) < t.index('<h2 id="refund">') < t.index("<h2>", t.index('<h2 id="refund">')), lang
+        sec = t[t.index('<h2 id="refund">'):]
+        sec = sec[:sec.index("<h2>")]
+        for w in items:
+            assert w in sec, (lang, w)
+        assert free in t, lang
+        assert ('href="%s"' % href if lang == "ru" else 'href=\\"%s\\"' % href) in html, (lang, href)
 
 
 # ── FR-SITE97: соцсети по языку ─────────────────────────────────────────────
@@ -796,7 +828,7 @@ def test_ai_os_tiers():
     assert "month: 'в месяц'," in js and "month: 'per month'," in js
     assert "rg.setAttribute('aria-valuetext', P.emp(n, more));" in js
     for gone in ("RNG_FREE", "state.free", "P.first", "first: '", "P.free", "free: '", "start: 'Начать бесплатно'", "start: 'Start free'",
-                 "s8.first", "Первый процесс — бесплатно", "First process free", "PB_SKILLS", "pb-tier", "pb-skills", "skFirst", "tierTop",
+                 "s8.first", "First process free", "PB_SKILLS", "pb-tier", "pb-skills", "skFirst", "tierTop",
                  "P.tier(", "tier: function"):
         assert gone not in html, gone
     # ИИ-навыков — по десять на сотрудника по верхней границе тарифа, под ценой (FR-SITE221; владелец 05.12: «если у нас стоит 1990 в
@@ -860,6 +892,8 @@ def test_pricing_controls_and_cards():
     сотрудников, помесячно»; «Файлы для внедрения еще N8N». Слева — надзаголовок и заголовок «ИИ-трансформация в одной подписке», строки
     под ним нет; справа — одна рамка: название и защищённая ИИ-модель, цена в месяц, под ней — ИИ-навыков, ползунок с числом, пять
     пунктов «что входит» — каждый одной строкой слева, кнопка «Начать ИИ-трансформацию». Строки «Первый процесс — бесплатно» нет.
+    Ред. 14.12 (FR-SITE322; владелец: «бесплатный первый процесс… должен быть написан, да, везде, где можно»): первый пункт —
+    «Диагностика и первый процесс — бесплатно».
     06.12 (FR-SITE253): «клоды и прочие n8n сделай в цвете и тоже с гиперссылками»; «"совместимы" — или как лучше, может в одну
     строчку» — значки Claude, Codex, n8n, Нейроний сразу за текстом «Файлов для внедрения», в цветах платформ и ссылками на их сайты;
     отдельной строки «совместимо с» нет."""
@@ -892,9 +926,9 @@ def test_pricing_controls_and_cards():
                                                ("fa-life-ring", "5")], items
     # понятия владельца 06.12 (FR-SITE236): «диагностика ИИ-зрелости… ИИ-систематизация бизнеса… плейбук ИИ-трансформации, файлы для
     # внедрения ИИ-сотрудников… поддержка после запуска»
-    assert [re.sub(r"<[^>]+>", "", t) for _, _, t in items] == ["Диагностика ИИ-зрелости — бесплатно", "ИИ-систематизация бизнеса",
+    assert [re.sub(r"<[^>]+>", "", t) for _, _, t in items] == ["Диагностика и первый процесс — бесплатно", "ИИ-систематизация бизнеса",
                                                                "Плейбук ИИ-трансформации", "Файлы для внедрения ИИ-сотрудников", "Поддержка после запуска"]
-    assert '<span data-i18n="pb.s1">Диагностика ИИ-зрелости — <b class="fr">бесплатно</b></span>' in card
+    assert '<span data-i18n="pb.s1">Диагностика и первый процесс — <b class="fr">бесплатно</b></span>' in card
     assert card.count("<li>") == 4 and card.count('<li class="pb-fl">') == 1 and "<b data-i18n=" not in card and "pb.v" not in html
     # «Файлы для внедрения ИИ-сотрудников» — значки в той же строке, сразу за текстом (FR-SITE253): Claude, Codex, n8n, Нейроний — в цвете,
     # каждый ссылкой на свою платформу (Нейроний — адрес по языку); «совместимо с» — только название группы для экранного диктора
@@ -921,13 +955,13 @@ def test_pricing_controls_and_cards():
               "@media (hover:hover) { .pb-ic a:hover { transform: translateY(-1px); filter: brightness(1.15); } }",
               ".pb-ic a:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }"):
         assert r in html, r
-    for k, v in (("pb.n", "AI Employees"), ("pb.s1", 'AI Maturity Assessment — <b class="fr">Free</b>'),
+    for k, v in (("pb.n", "AI Employees"), ("pb.s1", 'Assessment & First Process — <b class="fr">Free</b>'),
                  ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "Files to deploy AI employees"), ("pb.s5", "Support After Launch"),
                  ("s8.c.strategy", "Get your AI employees")):
         assert "'%s': '%s'" % (k, v) in html, k
     # убрано: «первый процесс — бесплатно», «Открывается и в Нейронии», тариф, разовая оплата, «закрытая модель», «программа установки»
     seen = re.sub(r"/\*.*?\*/", " ", re.sub(r"<!--.*?-->", " ", html, flags=re.S), flags=re.S)
-    for gone in ("s8.first", "t-foot", "Первый процесс — бесплатно", "First process free", "pb-nr", "'pb.nr'", "Also opens in", "Открывается и в",
+    for gone in ("s8.first", "t-foot", "First process free", "pb-nr", "'pb.nr'", "Also opens in", "Открывается и в",
                  "pb-skl", "'pb.sk'", "one-time", "One-time", "разово", "Разово", "Closed AI model", "Закрытая ИИ-модель", "systematized",
                  "install program", "Программа <span", "ИИ-плейбук</p>", "'pb.n': 'AI Playbook'", "pb-fn", "fns:", "pb-desc", "наборы ИИ-навыков",
                  "100 ИИ-сотрудников", "100 AI employees", "ad.oss"):
@@ -1169,7 +1203,8 @@ def test_faq_is_one_list_of_questions():
     assert "ИИ-зрелости</span></span><span class=\"l\">до" not in html and "AI maturity</span></span><span class=\"l\">to" not in html
     for gone in ("нескольких дней", "двух недель", "a few days", "two weeks"):
         assert gone not in html, ("срока плейбука в FAQ нет", gone)
-    assert "каких ИИ-сотрудников подключить и в каком порядке.</p>" in faq and "which AI employees to add and in what order.\"," in html
+    assert "каких ИИ-сотрудников подключить и в каком порядке. Первый процесс — бесплатно.</p>" in faq   # FR-SITE322
+    assert "which AI employees to add and in what order. Your first process is free.\"," in html
     assert "готового плана</span>" not in html and "a ready plan</span>" not in html
     qs = re.findall(r'data-i18n="fq\.(q\d)">([^<]+)<', faq)
     assert [q for q, _ in qs] == ["q%d" % i for i in range(1, 9)], qs
@@ -1189,10 +1224,12 @@ def test_faq_is_one_list_of_questions():
     assert "ChatGPT" not in faq and "Pick a platform" not in html and "With the free AI maturity assessment" in html
     # цена — подписка по числу сотрудников, та же сетка, что в ценах (FR-SITE214, FR-SITE265: верхний тариф — 250); ИИ-навыков — по 10
     # на сотрудника верхней границы тарифа (FR-SITE221) — в ответе про навык; разовой оплаты и «первого процесса бесплатно» нет
-    assert "от $19 в месяц за одного до $1\xa0990 за 250, отменить" in faq and "from $19 a month for one employee to $1,990 for 250; cancel" in html   # ред. FR-SITE317
+    assert "от $19 в месяц за одного до $1\xa0990 за 250. Отмена — в любой момент" in faq and "from $19 a month for one employee to $1,990 for 250; cancel" in html   # ред. FR-SITE317
     assert "ИИ-навыков — по 10 на сотрудника верхней границы тарифа." in faq and "AI skills: 10 per employee at the plan's upper limit." in html
     assert "По 10 ИИ-навыков на сотрудника." not in faq and "10 AI skills per employee." not in html
-    assert "разово" not in faq and "one-time" not in html and "Первый процесс — бесплатно" not in faq and "first process is free" not in html
+    assert "разово" not in faq and "one-time" not in html
+    # первый процесс — бесплатно: в ответе «С чего начать?», и только в нём (FR-SITE322; в ответе про цену был бы повтор)
+    assert faq.count("Первый процесс — бесплатно") == 1 and html.count("first process is free") == 1
     assert "закрытой ИИ-модели" not in html and "closed AI model" not in html
     # строки под заголовком нет (FR-SITE229; владелец 06.12: «@Веду весь путь — от интервью до поддержки@ - убери»): под заголовком —
     # сразу кнопка (компьютер), на телефоне — список
@@ -3590,8 +3627,13 @@ def test_menu_and_scale_like_neuronium():
     assert "W = Math.round(w / k); H = Math.round(h / k);" in html
     assert "'s5." not in html and "'os.n" not in html and "People review and decide" not in html
     # финал: строки «Бесплатно: ИИ-диагностика и первый процесс» больше нет (FR-SITE216; владелец 04.12, ночь: «И в конце бесплатная
-    # диагностика и первый процесс можешь убрать»)
-    assert 'data-i18n="s10.p"' not in html and "'s10.p'" not in html and "Free: AI assessment and your first process" not in html
+    # диагностика и первый процесс можешь убрать»). Ред. 14.12 (FR-SITE322; владелец: «бесплатный первый процесс… должен быть написан,
+    # да, везде, где можно») — снова одной строкой между заголовком и кнопкой, «бесплатно» оранжевым
+    st = html[html.index('id="start"'):]
+    assert st.index('data-i18n="s10.l2"') < st.index('<p class="hero-sub one st d1" data-i18n="s10.p">Диагностика и первый процесс — '
+                                                     '<b class="fr">бесплатно</b></p>') < st.index('data-i18n="s10.cta"')
+    assert html.count('data-i18n="s10.p"') == 1 and "'s10.p': 'Your assessment and first process — <b class=\"fr\">free</b>'," in html
+    assert ".hero-sub .fr { font-weight: 600; color: var(--o2); }" in html and "Free: AI assessment and your first process" not in html
     assert "function fitOne() {" in html and ".one { white-space: nowrap;" in html and ".split > * { min-width: 0; }" in html
 
 
@@ -3740,6 +3782,8 @@ def test_titles_are_two_lines_and_ledes_one_line():
         else:
             keys = re.findall(r'<span class="l" data-i18n="([\w.]+)">', body)
             assert len(keys) == 2 and all(("'%s': '" % k) in en for k in keys), sid
+        if sid == "start":   # ред. 14.12, FR-SITE322: в финале — строка «Диагностика и первый процесс — бесплатно»
+            sec = sec.replace('<p class="hero-sub one st d1" data-i18n="s10.p">Диагностика и первый процесс — <b class="fr">бесплатно</b></p>', "", 1)
         ones = re.findall(r'<p class="(?:lede|hero-sub) one[^"]*" data-i18n="([\w.]+)">([^<]+)</p>', sec)
         assert not ones and '<p class="lede' not in sec and 'class="hero-sub' not in sec, ("подзаголовка нет (FR-SITE216, FR-SITE233)", sid)
         if sid == "cases":
@@ -3970,22 +4014,28 @@ def test_faq_about_ai_employees_and_headcount_now():
     assert "Подключаете сами или под ключ с моими коллегами." in ra["q5"] and "Connect them yourself or turnkey with my colleagues." in ea["q5"]
     assert "WhatsApp" not in ra["q5"] + ea["q5"]
     # цена: отменить можно в любой момент (FR-SITE317); дешевле, когда ИИ-сотрудники берут больше работы; дороже, чем в начале, не станет
-    assert ra["q6"].startswith("Подписка по числу сотрудников:") and "до $1\u00a0990 за 250, отменить можно в любой момент." in ra["q6"]
-    assert "тем меньше вы платите." in ra["q6"] and "; cancel any time." in ea["q6"] and "the less you pay." in ea["q6"]
+    assert ra["q6"].startswith("Подписка по числу сотрудников:") and "до $1\u00a0990 за 250. Отмена — в любой момент," in ra["q6"]
+    assert "тем меньше вы платите." in ra["q6"] and "; cancel any time," in ea["q6"] and "the less you pay." in ea["q6"]
+    # возврат — 14 дней, ссылкой на раздел условий (FR-SITE323)
+    assert 'Отмена — в любой момент, <a href="/terms/ru/#refund">возврат денег</a> — 14 дней.' in ra["q6"]
+    assert 'with a <a href=\\"/terms/#refund\\">refund</a> in the first 14 days.' in ea["q6"]
     assert ra["q6"].endswith("Дороже, чем в начале, не станет.") and ea["q6"].endswith("It never costs more than when you started.")
     # сами: специалисты и весь путь со мной — как в ролике FAQ
     assert ra["q7"].startswith("Можно, но понадобятся специалисты:") and "Я веду весь путь" in ra["q7"] and "I lead the whole way" in ea["q7"]
     # безопасность — только то, что правда (FR-SITE317): данные идут в модели OpenAI и Anthropic через API, поэтому не «не уходят в
     # публичные модели», а «модели на них не обучаются»; не должны покидать компанию — закрытый контур; подробно — в политике (FR-SITE318)
-    assert ra["q8"].startswith("Данные остаются вашими: модели на них не обучаются") and "закрытый контур" in ra["q8"]
+    # серверы — в ЕС, в Бельгии (FR-SITE321; владелец 14.12: «это там в Бельгии сервера»)
+    assert ra["q8"].startswith("Данные остаются вашими и хранятся в ЕС (Бельгия). Модели на них не обучаются") and "закрытый контур" in ra["q8"]
     assert ra["q8"].endswith('Подробнее — в <a href="/privacy/ru/#security">политике конфиденциальности</a>.')
-    assert ea["q8"].startswith("Your data stays yours: models aren’t trained on it") and "a private deployment" in ea["q8"]
+    assert ea["q8"].startswith("Your data stays yours: it’s stored on servers in the EU (Belgium), models aren’t trained on it") and "a private deployment" in ea["q8"]
     assert ea["q8"].endswith('Details are in the <a href=\\"/privacy/#security\\">Privacy Policy</a>.')
     assert "публичн" not in ra["q8"] and "public models" not in ea["q8"]
     for a in [re.sub(r"<[^>]+>", "", x) for x in list(ra.values()) + list(ea.values())]:
         for gone in ("трансформац", "ransformation", "защищённ", "ecured", "AS-IS", "TO-BE"):
             assert gone not in a, (gone, a)
         assert len(a) <= 240, (len(a), a)  # «не листается» (NFR-SITE117): самый длинный ответ — не длиннее прежних
+    # по-русски строки шире: ответ длиннее 225 знаков на 360×640 уходит на седьмую строку и рамка листается (проверено 14.12, FR-SITE321…323)
+    assert max(len(re.sub(r"<[^>]+>", "", x)) for x in ra.values()) <= 225, {k: len(re.sub(r"<[^>]+>", "", x)) for k, x in ra.items()}
     # ползунок цен — число людей в штате сейчас
     assert '<label class="sz-l" for="emp-in" data-i18n="s8.step1">Сотрудников сейчас</label>' in html and "'s8.step1': 'Employees now'," in html
     assert 'aria-label="Сотрудников сейчас" data-i18n-aria="emp"' in html and 'aria-label="Сотрудников сейчас, числом" data-i18n-aria="empn"' in html

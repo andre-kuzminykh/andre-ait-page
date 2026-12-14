@@ -465,9 +465,10 @@ def test_case_header_cta():
 
 def test_case_offer_matches_home():
     """FR-SITE316: финал кейса говорит то же, что главная, — ИИ-сотрудники и рост без роста штата; «ИИ-стратегии» и «AI-First»
-    в нём больше нет (лендинга стратегии на главной нет с FR-SITE312)."""
-    want = {"ru": ("Масштабируйте бизнес без роста штата", "ИИ-сотрудники", "бесплатной"),
-            "en": ("Scale your business, not your headcount", "AI employees", "free")}
+    в нём больше нет (лендинга стратегии на главной нет с FR-SITE312). FR-SITE322: бесплатны диагностика и первый процесс, как
+    в ценах и на последнем экране главной."""
+    want = {"ru": ("Масштабируйте бизнес без роста штата", "ИИ-сотрудники", "Диагностика и первый процесс — бесплатно"),
+            "en": ("Scale your business, not your headcount", "AI employees", "The assessment and your first process are free")}
     for lang in ("ru", "en"):
         off = _page(lang, PILOT[0])
         off = off[off.index('<section class="offer"'):]
