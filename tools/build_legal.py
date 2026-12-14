@@ -17,7 +17,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://andre.technology"
 UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
-# политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283); 14.12 — обе страницы:
+# Кипр — владелец 14.12: «кипр у нас» (FR-SITE319). Политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283); 14.12 — обе страницы:
 # данные компании и безопасность в политике, подписка, оплата и файлы в условиях (FR-SITE318; владелец 14.12: «Все остальное для
 # службы безопасности должно быть в Privacy Policy Terms of Usage»)
 UPDATED_BY_KIND = {"privacy": {"en": "December 14, 2026", "ru": "14 декабря 2026"},
@@ -48,7 +48,8 @@ LEGAL = {
                     "why we collect it and what rights you have.",
             "sections": [
                 ("Who we are", [
-                    "Andre AI Technologies LTD operates the website andre.technology and is the controller of the personal data described here. "
+                    "Andre AI Technologies LTD, a company registered in Cyprus (EU), operates the website andre.technology and is the controller "
+                    "of the personal data described here. We process personal data under the EU General Data Protection Regulation (GDPR). "
                     "Questions about this policy or your data: " + MAIL + ".",
                 ]),
                 ("What we collect", [
@@ -75,7 +76,8 @@ LEGAL = {
                     "- For Andre AI (strategy.andre.technology): Google Cloud hosts our servers, OpenAI and Anthropic provide the AI models, "
                     "Stripe takes card payments.",
                     "We do not sell personal data and share it only with these providers, or when the law requires it. "
-                    "Some providers are located outside your country; they protect data with standard contractual safeguards.",
+                    "Some providers, including OpenAI, Anthropic and Stripe, process data outside the EU, including in the United States; "
+                    "such transfers are protected by the EU standard contractual clauses or other GDPR safeguards.",
                 ]),
                 ("Company data and security", [
                     "This section is for your security team: how we handle company data when you work with AI employees in Andre AI "
@@ -111,7 +113,8 @@ LEGAL = {
                 ("Your rights", [
                     "You may request access to your data, its correction or deletion, restriction of or objection to processing, "
                     "and a copy in a portable format; you may withdraw consent at any time. Write to " + MAIL + " — we answer within 30 days. "
-                    "You also have the right to complain to your data protection authority.",
+                    "You also have the right to complain to a data protection authority — in Cyprus, the Commissioner for Personal Data "
+                    "Protection — or to the authority of your country.",
                 ]),
                 ("Children", [
                     "The site is intended for businesses and is not directed at children under 16. We do not knowingly collect their data.",
@@ -127,7 +130,8 @@ LEGAL = {
                     "зачем и какие у вас есть права.",
             "sections": [
                 ("Кто мы", [
-                    "Andre AI Technologies LTD — владелец сайта andre.technology и оператор описанных здесь персональных данных. "
+                    "Andre AI Technologies LTD — компания, зарегистрированная на Кипре (ЕС), владелец сайта andre.technology и оператор "
+                    "описанных здесь персональных данных. Персональные данные мы обрабатываем по Общему регламенту ЕС о защите данных (GDPR). "
                     "Вопросы о политике и ваших данных: " + MAIL + ".",
                 ]),
                 ("Что мы собираем", [
@@ -154,7 +158,8 @@ LEGAL = {
                     "- Для Andre AI (strategy.andre.technology): Google Cloud — наши серверы, OpenAI и Anthropic — ИИ-модели, "
                     "Stripe — оплата картой.",
                     "Мы не продаём персональные данные и передаём их только этим сервисам или по требованию закона. "
-                    "Часть сервисов находится за пределами вашей страны; данные у них защищены стандартными договорными гарантиями.",
+                    "Часть сервисов, в том числе OpenAI, Anthropic и Stripe, обрабатывает данные за пределами ЕС, в том числе в США; "
+                    "такая передача защищена стандартными договорными условиями ЕС или другими гарантиями GDPR.",
                 ]),
                 ("Данные компании и безопасность", [
                     "Этот раздел — для вашей службы безопасности: как мы обращаемся с данными компании, когда вы работаете "
@@ -190,7 +195,8 @@ LEGAL = {
                 ("Ваши права", [
                     "Вы можете запросить доступ к своим данным, их исправление или удаление, ограничение обработки или возразить против неё, "
                     "получить копию в переносимом формате и в любой момент отозвать согласие. Напишите на " + MAIL + " — ответим в течение 30 дней. "
-                    "Вы также вправе пожаловаться в орган по защите персональных данных.",
+                    "Вы также вправе пожаловаться в орган по защите персональных данных — на Кипре это Уполномоченный по защите персональных "
+                    "данных (Commissioner for Personal Data Protection) — или в орган вашей страны.",
                 ]),
                 ("Дети", [
                     "Сайт предназначен для бизнеса и не рассчитан на детей младше 16 лет. Мы сознательно не собираем их данные.",
@@ -252,9 +258,9 @@ LEGAL = {
                     "How we handle personal data is described in the <a href=\"/privacy/\">Privacy Policy</a>.",
                 ]),
                 ("Changes and governing law", [
-                    "We may update these terms; the date of the latest version is shown at the top of the page. The terms are governed by "
-                    "the law of the country where Andre AI Technologies LTD is registered, unless mandatory consumer law of your country "
-                    "provides otherwise.",
+                    "We may update these terms; the date of the latest version is shown at the top of the page. Andre AI Technologies LTD "
+                    "is registered in Cyprus; the terms are governed by the law of the Republic of Cyprus, unless mandatory consumer law of "
+                    "your country provides otherwise.",
                 ]),
             ],
         },
@@ -307,8 +313,9 @@ LEGAL = {
                     "Как мы обращаемся с персональными данными, описано в <a href=\"/privacy/ru/\">Политике конфиденциальности</a>.",
                 ]),
                 ("Изменения и применимое право", [
-                    "Мы можем обновлять эти условия; дата последней редакции указана в начале страницы. К условиям применяется право страны "
-                    "регистрации Andre AI Technologies LTD, если обязательные нормы о защите прав потребителей вашей страны не предусматривают иного.",
+                    "Мы можем обновлять эти условия; дата последней редакции указана в начале страницы. Andre AI Technologies LTD "
+                    "зарегистрирована на Кипре; к условиям применяется право Республики Кипр, если обязательные нормы о защите прав потребителей "
+                    "вашей страны не предусматривают иного.",
                 ]),
             ],
         },

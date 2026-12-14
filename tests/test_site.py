@@ -293,7 +293,23 @@ def test_legal_security_section():
             assert w in tt, (lang, w)
         assert "14" in pp[pp.index('class="upd"'):][:80] and "14" in tt[tt.index('class="upd"'):][:80], lang
         for p in (pp, tt):
-            assert not re.search(r"152-ФЗ|GDPR|SOC ?2|ISO 27001|ИИ-стратеги|AI strategy|ИИ-трансформац|AI transformation", p), lang
+            # GDPR — применимый закон (компания на Кипре, FR-SITE319), а не сертификат: «соответствует», SOC 2, ISO и 152-ФЗ не заявляем
+            assert not re.search(r"152-ФЗ|SOC ?2|ISO 27001|сертифиц|certified|compliant|ИИ-стратеги|AI strategy|ИИ-трансформац|AI transformation", p), lang
+
+
+def test_legal_company_in_cyprus():
+    """FR-SITE319 (владелец 14.12: «кипр у нас»): Andre AI Technologies LTD зарегистрирована на Кипре (ЕС) — в политике это сказано
+    вместе с GDPR как применимым законом и кипрским надзорным органом, в условиях — право Республики Кипр, в разметке главной —
+    страна организации. Адреса нет: его владелец не давал."""
+    pr, pe = _read("privacy/ru/index.html"), _read("privacy/index.html")
+    tr, te = _read("terms/ru/index.html"), _read("terms/index.html")
+    assert "компания, зарегистрированная на Кипре (ЕС)" in pr and "по Общему регламенту ЕС о защите данных (GDPR)" in pr
+    assert "a company registered in Cyprus (EU)" in pe and "under the EU General Data Protection Regulation (GDPR)" in pe
+    assert "Уполномоченный по защите персональных данных (Commissioner for Personal Data Protection)" in pr
+    assert "in Cyprus, the Commissioner for Personal Data Protection" in pe
+    assert "стандартными договорными условиями ЕС" in pr and "EU standard contractual clauses" in pe
+    assert "применяется право Республики Кипр" in tr and "governed by the law of the Republic of Cyprus" in te
+    assert '"address": { "@type": "PostalAddress", "addressCountry": "CY" }' in _html()
 
 
 # ── FR-SITE97: соцсети по языку ─────────────────────────────────────────────
