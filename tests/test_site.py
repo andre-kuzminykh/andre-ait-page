@@ -850,13 +850,13 @@ def test_pricing_controls_and_cards():
     # понятия владельца 06.12 (FR-SITE236): «диагностика ИИ-зрелости… ИИ-систематизация бизнеса… плейбук ИИ-трансформации, файлы для
     # внедрения ИИ-сотрудников… поддержка после запуска»
     assert [re.sub(r"<[^>]+>", "", t) for _, _, t in items] == ["Диагностика ИИ-зрелости — бесплатно", "ИИ-систематизация бизнеса",
-                                                               "Плейбук ИИ-трансформации", "Готовые ИИ-сотрудники для", "Поддержка после запуска"]
+                                                               "Плейбук ИИ-трансформации", "Файлы для внедрения ИИ-сотрудников", "Поддержка после запуска"]
     assert '<span data-i18n="pb.s1">Диагностика ИИ-зрелости — <b class="fr">бесплатно</b></span>' in card
     assert card.count("<li>") == 4 and card.count('<li class="pb-fl">') == 1 and "<b data-i18n=" not in card and "pb.v" not in html
     # «Файлы для внедрения ИИ-сотрудников» — значки в той же строке, сразу за текстом (FR-SITE253): Claude, Codex, n8n, Нейроний — в цвете,
     # каждый ссылкой на свою платформу (Нейроний — адрес по языку); «совместимо с» — только название группы для экранного диктора
     fl = card[card.index('<li class="pb-fl">'):card.index('</li>', card.index('<li class="pb-fl">'))]
-    assert ('<span><span data-i18n="pb.s4">Готовые ИИ-сотрудники для</span> <span class="pb-ic" role="group" aria-label="Совместимо с" '
+    assert ('<span><span data-i18n="pb.s4">Файлы для внедрения ИИ-сотрудников</span> <span class="pb-ic" role="group" aria-label="Совместимо с" '
             'data-i18n-aria="cw"><a class="pi-cl" href="https://claude.ai/" target="_blank" rel="noopener" title="Claude" aria-label="Claude">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="') in fl
     assert re.findall(r'<a (?:id="ad-os" )?class="(pi-[a-z0-9]+)" href="([^"]+)"', fl) == [
@@ -868,8 +868,9 @@ def test_pricing_controls_and_cards():
     assert fl.endswith(">Nr</text></svg></a></span></span>") and "nr: 'Нейроний'," in html and "nr: 'Neuronium'," in html
     assert "cw: 'Совместимо с'," in html and "cw: 'Works with'," in html
     # по-английски — «AI Employees for» и значки за ним (FR-SITE271; владелец 07.12: «AI Employees for (... тут иконки)»); по-русски — как было
-    assert "'pb.s4': 'Ready AI employees for'," in html and "Deployment files" not in html and "Files to deploy AI employees" not in html
-    assert '<span data-i18n="pb.s4">Готовые ИИ-сотрудники для</span> <span class="pb-ic"' in html   # (ред. 14.12, FR-SITE312: «он получает готовых сотрудников, которые у него работают»)
+    # ред. 14.12, FR-SITE314 (владелец: «"готовые" сотрудники не говорим»): снова файлы для внедрения, как до FR-SITE312
+    assert "'pb.s4': 'Files to deploy AI employees'," in html and "Deployment files" not in html and "eady AI employees" not in html
+    assert '<span data-i18n="pb.s4">Файлы для внедрения ИИ-сотрудников</span> <span class="pb-ic"' in html and "Готовые ИИ" not in re.sub(r"<!--.*?-->", " ", html, flags=re.S)
     assert "pb-cw" not in html and "'pb.cw'" not in html and "совместимо с</span>" not in html, "отдельной строки «совместимо с» нет"
     for r in (".pb-ic { display: inline-flex; align-items: center; gap: 0.6rem; vertical-align: -2px; white-space: nowrap; }",
               ".pb-ic svg { display: block; width: 15px; height: 15px; }",
@@ -878,7 +879,7 @@ def test_pricing_controls_and_cards():
               ".pb-ic a:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }"):
         assert r in html, r
     for k, v in (("pb.n", "AI Employees"), ("pb.s1", 'AI Maturity Assessment — <b class="fr">Free</b>'),
-                 ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "Ready AI employees for"), ("pb.s5", "Support After Launch"),
+                 ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "Files to deploy AI employees"), ("pb.s5", "Support After Launch"),
                  ("s8.c.strategy", "Get your AI employees")):
         assert "'%s': '%s'" % (k, v) in html, k
     # убрано: «первый процесс — бесплатно», «Открывается и в Нейронии», тариф, разовая оплата, «закрытая модель», «программа установки»
@@ -3478,9 +3479,10 @@ def test_hero_title_is_your_company():
     # владелец 03.12: «AI Transformation of Your Company — Your оранж»: «Your Company» — оранжевым целиком
     # ред. 06.12, ночь (FR-SITE234; владелец: «на главной "вашего бизнеса" и вашего белым»): RU — «вашего бизнеса», «вашего» белым
     # (ред. 14.12, FR-SITE312: «он получает готовых сотрудников, которые у него работают»): «Готовые ИИ-сотрудники / для вашего бизнеса», «вашего» белым, «бизнеса» оранжевым
-    assert '<span class="l" data-i18n="hero.l1">Готовые <span class="pv">ИИ-сотрудники</span></span>' in hero
+    # ред. 14.12, FR-SITE314 (владелец: «"готовые" сотрудники не говорим»): «ИИ-сотрудники / для вашего бизнеса»
+    assert '<span class="l" data-i18n="hero.l1"><span class="pv">ИИ-сотрудники</span></span>' in hero and "Готовые" not in re.sub(r"<!--.*?-->", " ", hero, flags=re.S)
     assert '<span class="l" data-i18n="hero.l2">для вашего <span class="go">бизнеса</span></span>' in hero and "компании" not in hero.split("</h1>")[0]
-    assert 'aria-label="Готовые ИИ-сотрудники для вашего бизнеса"' in hero and "hero: 'Готовые ИИ-сотрудники для вашего бизнеса'," in html
+    assert 'aria-label="ИИ-сотрудники для вашего бизнеса"' in hero and "hero: 'ИИ-сотрудники для вашего бизнеса'," in html
     assert "ИИ-трансформация вашей компании" not in html
     # ред. 07.12 (FR-SITE273; владелец: «of Your Business надо»): EN — как RU, «AI Transformation / of Your Business», «of» белым,
     # «Your Business» оранжевым; подпись для экранного диктора — та же
@@ -3876,7 +3878,7 @@ def test_positioning_ready_ai_employees():
     for x in re.findall(r'<h[12] class="h[12][^"]*"[^>]*>.*?</h[12]>', seen, re.S) + re.findall(r'<a class="btn[^"]*"[^>]*>.*?</a>', seen, re.S):
         assert "ИИ-трансформац" not in x, x
     assert html.count('<span data-i18n="s10.cta">Подобрать <span class="pv">ИИ-сотрудников</span></span>') == 12
-    assert "UI = { ru: { listen: 'Послушать', title: 'Готовые ИИ-сотрудники для бизнеса | Andre AI Technologies' }, en: { listen: 'Listen', title: 'AI Employees for Your Business | Andre AI Technologies' } };" in html
+    assert "UI = { ru: { listen: 'Послушать', title: 'ИИ-сотрудники для бизнеса | Andre AI Technologies' }, en: { listen: 'Listen', title: 'AI Employees for Your Business | Andre AI Technologies' } };" in html
     bp = _read("tools/build_case_pages.py")
     assert "'go': 'Подобрать ИИ-сотрудников', 'diag': 'ИИ-сотрудники'," in bp and "'go': 'Get your AI employees', 'diag': 'AI Employees'," in bp
     assert "'title': '{t} — кейс ИИ-трансформации | Andre AI'," in bp, "заголовки страниц кейсов для поисковиков — как были"
@@ -3951,7 +3953,10 @@ def test_turnkey_block_before_cases_opens_its_own_window():
     sec = sec[:sec.index('</section>')]
     assert ('<h2 class="h2 st" data-i18n="tk.h"><span class="l">Нужно <span class="pv">под ключ</span>?</span><span class="l">Сделаем '
             '<span class="go">в вашем контуре</span></span></h2>') in sec
-    assert '<span data-i18n="tk.k">Консалтинг</span>' in sec
+    # ред. 14.12, FR-SITE314 (владелец: «под ключ… дополнительно ты разворачиваешь закрытый контур»; «Неделя — это я не знаю, кто
+    # говорит»): надзаголовок «Закрытый контур», под рамкой — «Дополнительно к подписке», срока нет
+    assert '<span data-i18n="tk.k">Закрытый контур</span>' in sec and '<span data-i18n="tk.team">Дополнительно к подписке</span>' in sec
+    assert "'tk.k': 'Private deployment'," in html and "'tk.team': 'On top of your subscription'," in html
     opens = re.findall(r'<a class="btn btn-s" href="([^"]+)"[^>]*data-tk-open><span data-i18n="tk.cta">Состав и <span class="pv">цена</span></span>', sec)
     assert opens == ["https://strategy.andre.technology/contour?lang=ru"] * 2 and sec.count(' cta-s">') == 1 and sec.count(' cta-v">') == 1
     assert [re.sub(r"<[^>]+>", "", x) for x in re.findall(r'<div class="tk-n (?:sys|ai|hu)">(.*?)</div>', sec)] == ["Плейбук", "ИИ-сотрудники", "Ваша команда"]
@@ -3959,16 +3964,19 @@ def test_turnkey_block_before_cases_opens_its_own_window():
     win = win[:win.index('<!-- «Написать Андрею»')]
     assert '<span class="num">990</span>' in win and "Дальше $590 в месяц — работа модели и поддержка" in win and "Или $490 за внедрение, если серверы оплачиваете сами" in win
     steps = re.findall(r'<b data-i18n="tkx\.s(\d)">([^<]+)</b></p>', win)
-    assert steps == [("1", "Плейбук ИИ-трансформации"), ("2", "Готовые ИИ-сотрудники"), ("3", "Приложение для команды"),
+    assert steps == [("1", "Плейбук ИИ-трансформации"), ("2", "Своя модель и ИИ-сотрудники"), ("3", "Приложение для команды"),
                      ("4", "Поддержка после запуска")], steps
     plain = re.sub(r"<!--.*?-->", " ", sec + win, flags=re.S)
     for w in ("RAG", "RunPod", "дообуч", "Chief AI Officer", "AI Engineer"):
         assert w not in plain, w
     assert 'id="tkx-go" href="https://strategy.andre.technology/contour?lang=ru" data-href-ru="https://strategy.andre.technology/contour?lang=ru" ' \
            'data-href-en="https://strategy.andre.technology/contour?lang=en"' in win
-    assert "Неделя после получения доступов" in win and '<button type="button" class="cx-x tkx-x" id="tkx-x"' in win
+    assert win.count("Дополнительно к подписке") == 1 and "закрытый контур со своей моделью" in win
+    assert '<button type="button" class="cx-x tkx-x" id="tkx-x"' in win
+    for gone in ("недел", "eek", "tkx.sla", "Готов", "eady AI"):
+        assert gone not in sec + win and gone not in html[html.index("'tk.k'"):html.index("'tkx.go'")], gone
     for k in ("tk.k", "tk.h", "tk.cta", "tk.lb", "tk.n1", "tk.n2", "tk.n3", "tk.team", "tkx.h", "tkx.lead", "tkx.per", "tkx.then", "tkx.alt",
-              "tkx.s1", "tkx.d1", "tkx.s4", "tkx.d4", "tkx.sla", "tkx.team", "tkx.go"):
+              "tkx.s1", "tkx.d1", "tkx.s4", "tkx.d4", "tkx.team", "tkx.go"):
         assert "    '%s': " % k in html or ", '%s': " % k in html, k
     assert "'tkx.then': 'Then $590 a month — running the model and support'" in html and "'tkx.s5'" not in html and "'tkx.sup'" not in html
     for g in ("state.leadOpen || state.cxOpen || state.tkOpen || state.mwOpen || menu.classList.contains('open')) return;",
@@ -4079,8 +4087,8 @@ def test_preview_is_english_and_current():
     assert og["og:image"] == og["twitter:image"] == "https://andre.technology/assets/og/home-en.jpg"
     assert og["og:locale"] == "en_US" and og["og:locale:alternate"] == "ru_RU" and og["og:image:type"] == "image/jpeg"
     assert not re.search("[А-Яа-яЁё]", "".join(v for k, v in og.items()))
-    assert '<meta name="description" content="Рост бизнеса без роста штата: готовые ИИ-сотрудники под процессы вашей компании' in head
-    assert "<title>Готовые ИИ-сотрудники для бизнеса | Andre AI Technologies</title>" in head
+    assert '<meta name="description" content="Рост бизнеса без роста штата: ИИ-сотрудники под процессы вашей компании' in head   # FR-SITE314
+    assert "<title>ИИ-сотрудники для бизнеса | Andre AI Technologies</title>" in head
     from PIL import Image  # noqa: E402
     im = Image.open(os.path.join(_ROOT, "assets", "og", "home-en.jpg"))
     assert im.size == (1200, 630) and os.path.getsize(os.path.join(_ROOT, "assets", "og", "home-en.jpg")) < 300 * 1024
