@@ -1153,8 +1153,7 @@ def test_faq_is_one_list_of_questions():
     assert "ИИ-зрелости</span></span><span class=\"l\">до" not in html and "AI maturity</span></span><span class=\"l\">to" not in html
     for gone in ("нескольких дней", "двух недель", "a few days", "two weeks"):
         assert gone not in html, ("срока плейбука в FAQ нет", gone)
-    # ред. FR-SITE317: после плейбука — «Первый процесс разбираем бесплатно.»
-    assert "каких ИИ-сотрудников подключить и в каком порядке. Первый процесс" in faq and "which AI employees to add and in what order. Your first" in html
+    assert "каких ИИ-сотрудников подключить и в каком порядке.</p>" in faq and "which AI employees to add and in what order.\"," in html
     assert "готового плана</span>" not in html and "a ready plan</span>" not in html
     qs = re.findall(r'data-i18n="fq\.(q\d)">([^<]+)<', faq)
     assert [q for q, _ in qs] == ["q%d" % i for i in range(1, 9)], qs
@@ -1167,14 +1166,14 @@ def test_faq_is_one_list_of_questions():
     for q in [q for _, q in qs] + [q for _, q in en]:
         assert len(q) <= 34, q
     # диагностика — бесплатно, платформы — только здесь (Claude, Codex, n8n, Нейроний; FR-SITE253), дообучение на ваших данных
+    # ред. FR-SITE317: дообучение — на экране «Сопровождение» («ИИ-сотрудники учатся на ваших данных»), в ответе — срок и каналы
     assert "С бесплатной диагностики ИИ-зрелости" in faq and "карта процессов «как есть»" in faq
-    assert "По файлам из плейбука — в Claude, Codex, n8n или Нейронии," in faq
-    assert "With the files from the playbook — in Claude, Codex, n8n or Neuronium," in html
+    assert "по файлам из плейбука — в Claude, Codex, n8n или Нейронии," in faq
+    assert "with the files from the playbook — in Claude, Codex, n8n or Neuronium," in html
     assert "ChatGPT" not in faq and "Pick a platform" not in html and "With the free AI maturity assessment" in html
-    assert "дообучаем их на ваших данных" in faq and "we train them on your data" in html
     # цена — подписка по числу сотрудников, та же сетка, что в ценах (FR-SITE214, FR-SITE265: верхний тариф — 250); ИИ-навыков — по 10
     # на сотрудника верхней границы тарифа (FR-SITE221) — в ответе про навык; разовой оплаты и «первого процесса бесплатно» нет
-    assert "от $19 в месяц за одного до $1\xa0990 за 250." in faq and "from $19 a month for one employee to $1,990 for 250." in html
+    assert "от $19 в месяц за одного до $1\xa0990 за 250, отменить" in faq and "from $19 a month for one employee to $1,990 for 250; cancel" in html   # ред. FR-SITE317
     assert "ИИ-навыков — по 10 на сотрудника верхней границы тарифа." in faq and "AI skills: 10 per employee at the plan's upper limit." in html
     assert "По 10 ИИ-навыков на сотрудника." not in faq and "10 AI skills per employee." not in html
     assert "разово" not in faq and "one-time" not in html and "Первый процесс — бесплатно" not in faq and "first process is free" not in html
@@ -3948,9 +3947,6 @@ def test_faq_about_ai_employees_and_headcount_now():
     # кто управляет: люди; ролевая модель в плейбуке — от числа сотрудников сейчас; роли расставляет клиент
     assert ra["q3"].startswith("Ваши люди. В плейбуке — новая ролевая модель: сколько сотрудников у вас сейчас") and ra["q3"].endswith("Роли расставляете вы.")
     assert ea["q3"].startswith("Your people. The playbook sets out a new role model") and ea["q3"].endswith("You assign the roles.")
-    # с чего начать: диагностика, интервью и плейбук; первый процесс — бесплатно, как в роликах цен и финала (ред. FR-SITE317)
-    assert ra["q4"].startswith("С бесплатной диагностики ИИ-зрелости") and ra["q4"].endswith("Первый процесс разбираем бесплатно.")
-    assert ea["q4"].endswith("Your first process is mapped for free.")
     # как выходят на работу: сразу после подключения (владелец 14.12: «сотрдуники работают сразу же»), пишут там, где команда уже
     # работает, — без WhatsApp: в продукте его нет; сами или под ключ с коллегами (FR-SITE310, ред. FR-SITE317)
     assert ra["q5"].startswith("Сразу после подключения:") and ea["q5"].startswith("Right after they’re connected:")
