@@ -270,6 +270,32 @@ def test_legal_pages_content():
         "политика совпадает с FR-SITE88: cookie нет"
 
 
+def test_legal_security_section():
+    """FR-SITE318: для службы безопасности — раздел «Данные компании и безопасность» в политике (#security, на него ведут FAQ и
+    условия) и подписка, оплата и файлы в условиях; только факты продукта, без заявлений о 152-ФЗ, GDPR и SOC 2."""
+    want = {
+        "ru": ("Данные компании и безопасность", ("Google Cloud", "OpenAI и Anthropic", "Мы не обучаем модели на ваших данных",
+               "Закрытый контур.", "180 дней", "NDA и договор об обработке данных (DPA) подписываем по запросу", "данные карты видит только Stripe"),
+               ("Подписка и оплата", "Автопродление можно отключить в любой момент", "репозиторий в вашем GitHub", 'href="/privacy/ru/#security"')),
+        "en": ("Company data and security", ("Google Cloud", "OpenAI and Anthropic", "We do not train models on your data",
+               "Private deployment.", "180 days", "We sign an NDA and a data processing agreement (DPA) on request", "card details are seen by Stripe only"),
+               ("Subscription and payment", "You can turn off auto-renewal at any time", "repository in your own GitHub", 'href="/privacy/#security"')),
+    }
+    for lang, (h, priv, terms) in want.items():
+        pp = _read("privacy/%sindex.html" % ("ru/" if lang == "ru" else ""))
+        tt = _read("terms/%sindex.html" % ("ru/" if lang == "ru" else ""))
+        assert '<h2 id="security">%s</h2>' % h in pp, lang
+        sec = pp[pp.index('<h2 id="security">'):]
+        sec = sec[:sec.index("<h2>")]
+        for w in priv:
+            assert w in sec, (lang, w)
+        for w in terms:
+            assert w in tt, (lang, w)
+        assert "14" in pp[pp.index('class="upd"'):][:80] and "14" in tt[tt.index('class="upd"'):][:80], lang
+        for p in (pp, tt):
+            assert not re.search(r"152-ФЗ|GDPR|SOC ?2|ISO 27001|ИИ-стратеги|AI strategy|ИИ-трансформац|AI transformation", p), lang
+
+
 # ── FR-SITE97: соцсети по языку ─────────────────────────────────────────────
 
 SOCIAL = {
@@ -549,8 +575,9 @@ def test_all_forms_go_to_the_telegram_relay():
                       ("privacy/ru/index.html", "Cloudflare Workers принимает отправленные формы и передаёт их нам в Telegram и через Resend — на почту.")):
         page = _read(rel)
         assert line in page and "FormSubmit" not in page, rel
-    assert "December 7, 2026" in _read("privacy/index.html") and "7 декабря 2026" in _read("privacy/ru/index.html")
-    assert "November 2, 2026" in _read("terms/index.html"), "условия не менялись — дата прежняя"
+    # ред. 14.12 (FR-SITE318): обе страницы обновлены — раздел о данных компании в политике, подписка и файлы в условиях
+    assert "December 14, 2026" in _read("privacy/index.html") and "14 декабря 2026" in _read("privacy/ru/index.html")
+    assert "December 14, 2026" in _read("terms/index.html") and "14 декабря 2026" in _read("terms/ru/index.html")
     # ретранслятор: поведение на подставном Telegram и Resend
     node = shutil.which("node")
     if not node:
@@ -1126,7 +1153,8 @@ def test_faq_is_one_list_of_questions():
     assert "ИИ-зрелости</span></span><span class=\"l\">до" not in html and "AI maturity</span></span><span class=\"l\">to" not in html
     for gone in ("нескольких дней", "двух недель", "a few days", "two weeks"):
         assert gone not in html, ("срока плейбука в FAQ нет", gone)
-    assert "каких ИИ-сотрудников подключить и в каком порядке.</p>" in faq and "which AI employees to add and in what order.\"," in html
+    # ред. FR-SITE317: после плейбука — «Первый процесс разбираем бесплатно.»
+    assert "каких ИИ-сотрудников подключить и в каком порядке. Первый процесс" in faq and "which AI employees to add and in what order. Your first" in html
     assert "готового плана</span>" not in html and "a ready plan</span>" not in html
     qs = re.findall(r'data-i18n="fq\.(q\d)">([^<]+)<', faq)
     assert [q for q, _ in qs] == ["q%d" % i for i in range(1, 9)], qs
@@ -3906,9 +3934,9 @@ def test_faq_about_ai_employees_and_headcount_now():
     html = _html()
     faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene scene-r" id="start"')]
     ru = dict(re.findall(r'<span data-i18n="fq\.(q\d)">([^<]+)</span>', faq))
-    ra = dict(re.findall(r'<p data-i18n="fa\.(q\d)">([^<]+)</p>', faq))
+    ra = dict(re.findall(r'<p data-i18n="fa\.(q\d)">(.*?)</p>', faq))   # в ответе «Это безопасно?» — ссылка (FR-SITE317)
     en = dict(re.findall(r"'fq\.(q\d)': \"([^\"]+)\"", html))
-    ea = dict(re.findall(r"'fa\.(q\d)': \"([^\"]+)\"", html))
+    ea = dict(re.findall(r"'fa\.(q\d)': \"((?:[^\"\\]|\\.)*)\"", html))
     keys = ["q%d" % i for i in range(1, 9)]
     assert [ru[k] for k in keys] == FAQ_RU and [en[k] for k in keys] == FAQ_EN and sorted(ra) == keys and sorted(ea) == keys
     # кто они: роль, задачи, доступы, менеджер из команды; рутина — им, решения — людям (FR-SITE312)
@@ -3920,16 +3948,29 @@ def test_faq_about_ai_employees_and_headcount_now():
     # кто управляет: люди; ролевая модель в плейбуке — от числа сотрудников сейчас; роли расставляет клиент
     assert ra["q3"].startswith("Ваши люди. В плейбуке — новая ролевая модель: сколько сотрудников у вас сейчас") and ra["q3"].endswith("Роли расставляете вы.")
     assert ea["q3"].startswith("Your people. The playbook sets out a new role model") and ea["q3"].endswith("You assign the roles.")
-    # как выходят на работу: сами или под ключ с коллегами (FR-SITE310)
-    assert "Сами или под ключ с моими коллегами" in ra["q5"] and "On your own or turnkey with my colleagues" in ea["q5"]
-    # цена: дешевле, когда ИИ-сотрудники берут больше работы, — подскажем сами; дороже, чем в начале, не станет
-    assert ra["q6"].startswith("Подписка по числу сотрудников:") and "тем меньше вы платите — подскажем сами." in ra["q6"]
+    # с чего начать: диагностика, интервью и плейбук; первый процесс — бесплатно, как в роликах цен и финала (ред. FR-SITE317)
+    assert ra["q4"].startswith("С бесплатной диагностики ИИ-зрелости") and ra["q4"].endswith("Первый процесс разбираем бесплатно.")
+    assert ea["q4"].endswith("Your first process is mapped for free.")
+    # как выходят на работу: сразу после подключения (владелец 14.12: «сотрдуники работают сразу же»), пишут там, где команда уже
+    # работает, — без WhatsApp: в продукте его нет; сами или под ключ с коллегами (FR-SITE310, ред. FR-SITE317)
+    assert ra["q5"].startswith("Сразу после подключения:") and ea["q5"].startswith("Right after they’re connected:")
+    assert "Пишут вам в Telegram, Slack или на почту." in ra["q5"] and "They message you in Telegram, Slack or email." in ea["q5"]
+    assert "Подключаете сами или под ключ с моими коллегами." in ra["q5"] and "Connect them yourself or turnkey with my colleagues." in ea["q5"]
+    assert "WhatsApp" not in ra["q5"] + ea["q5"]
+    # цена: отменить можно в любой момент (FR-SITE317); дешевле, когда ИИ-сотрудники берут больше работы; дороже, чем в начале, не станет
+    assert ra["q6"].startswith("Подписка по числу сотрудников:") and "до $1\u00a0990 за 250, отменить можно в любой момент." in ra["q6"]
+    assert "тем меньше вы платите." in ra["q6"] and "; cancel any time." in ea["q6"] and "the less you pay." in ea["q6"]
     assert ra["q6"].endswith("Дороже, чем в начале, не станет.") and ea["q6"].endswith("It never costs more than when you started.")
-    assert "the less you pay — we'll tell you." in ea["q6"]
     # сами: специалисты и весь путь со мной — как в ролике FAQ
     assert ra["q7"].startswith("Можно, но понадобятся специалисты:") and "Я веду весь путь" in ra["q7"] and "I lead the whole way" in ea["q7"]
-    assert ra["q8"].startswith("Да: данные компании не уходят в публичные модели") and ea["q8"].startswith("Yes. Company data doesn’t go to public models")
-    for a in list(ra.values()) + list(ea.values()):
+    # безопасность — только то, что правда (FR-SITE317): данные идут в модели OpenAI и Anthropic через API, поэтому не «не уходят в
+    # публичные модели», а «модели на них не обучаются»; не должны покидать компанию — закрытый контур; подробно — в политике (FR-SITE318)
+    assert ra["q8"].startswith("Данные остаются вашими: модели на них не обучаются") and "закрытый контур" in ra["q8"]
+    assert ra["q8"].endswith('Подробнее — в <a href="/privacy/ru/#security">политике конфиденциальности</a>.')
+    assert ea["q8"].startswith("Your data stays yours: models aren’t trained on it") and "a private deployment" in ea["q8"]
+    assert ea["q8"].endswith('Details are in the <a href=\\"/privacy/#security\\">Privacy Policy</a>.')
+    assert "публичн" not in ra["q8"] and "public models" not in ea["q8"]
+    for a in [re.sub(r"<[^>]+>", "", x) for x in list(ra.values()) + list(ea.values())]:
         for gone in ("трансформац", "ransformation", "защищённ", "ecured", "AS-IS", "TO-BE"):
             assert gone not in a, (gone, a)
         assert len(a) <= 240, (len(a), a)  # «не листается» (NFR-SITE117): самый длинный ответ — не длиннее прежних

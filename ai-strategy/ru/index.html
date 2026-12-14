@@ -902,6 +902,8 @@
   .qa summary i { color: var(--tx3); font-size: 12px; transition: transform 0.3s, color 0.3s; flex-shrink: 0; }
   .qa details[open] summary i { transform: rotate(45deg); color: var(--p2); }
   .qa details p { margin: 0 0 1.1rem; font-size: 15px; color: var(--tx2); line-height: 1.65; max-width: 44rem; }
+  /* ответ «Это безопасно?» ведёт в политику, раздел «Данные компании и безопасность» (FR-SITE317, FR-SITE318) */
+  .qa details p a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 3px; }
 
   /* подвал: миссия, соцсети, рассылка и имя — посередине, ссылки и копирайт — в самом низу */
 
@@ -1319,7 +1321,7 @@
     .pbx { width: min(100%, 34rem); --nw: 176px; --cg: 44px; --rh: 42px; --st: 64px; --bk: 16px; --ph: 196px; --tw: 120px;
       --ln: 38px; --af: 13px; --cpm: 0.55rem; --pkm: 0.75rem; }
     .pbx-pick { gap: 0.15rem 0.2rem; }
-    .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.2rem; font-size: var(--pkf, 9px); letter-spacing: 0.03em; }
+    .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.2rem; font-size: var(--pkf, 10px); letter-spacing: 0.02em; }
     .pbx-pick button > i { font-size: 13px; }
   }
   @container stage (max-width:600px) {
@@ -1970,11 +1972,11 @@
     'fq.q1': "Who are AI employees?", 'fa.q1': "AI agents with a role, like someone on your staff: their own tasks, access to the systems they need and a manager from your team. They take the routine; people make the decisions.",
     'fq.q2': "What is an AI skill?", 'fa.q2': "One piece of work an AI employee does with a clear result — say, building a report or answering a customer: steps, a question to the manager when a human decision is needed, and a log. AI skills: 10 per employee at the plan's upper limit.",
     'fq.q3': "Who manages them?", 'fa.q3': "Your people. The playbook sets out a new role model: how many people you have now, which AI employees join and who manages whom. You assign the roles.",
-    'fq.q4': "Where do I start?", 'fa.q4': "With the free AI maturity assessment: 35 questions, about 30 minutes. Then team interviews, an as-is process map and the playbook: which AI employees to add and in what order.",
-    'fq.q5': "How do they start working?", 'fa.q5': "With the files from the playbook — in Claude, Codex, n8n or Neuronium, with access to the systems you already use. On your own or turnkey with my colleagues; after launch we train them on your data.",
-    'fq.q6': "How much does it cost?", 'fa.q6': "A subscription priced by headcount: from $19 a month for one employee to $1,990 for 250. The more work AI employees take over, the less you pay — we'll tell you. It never costs more than when you started.",
+    'fq.q4': "Where do I start?", 'fa.q4': "With the free AI maturity assessment: 35 questions, about 30 minutes. Then team interviews and the playbook: which AI employees to add and in what order. Your first process is mapped for free.",
+    'fq.q5': "How do they start working?", 'fa.q5': "Right after they’re connected: with the files from the playbook — in Claude, Codex, n8n or Neuronium, with access to your systems. They message you in Telegram, Slack or email. Connect them yourself or turnkey with my colleagues.",
+    'fq.q6': "How much does it cost?", 'fa.q6': "A subscription priced by headcount: from $19 a month for one employee to $1,990 for 250; cancel any time. The more work AI employees take over, the less you pay. It never costs more than when you started.",
     'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, map your processes, build the playbook and launch AI employees. I lead the whole way — from the first interviews to support after launch.",
-    'fq.q8': "Is it secure?", 'fa.q8': "Yes. Company data doesn’t go to public models and stays yours. AI employees get access only to the systems they need and follow the rules you approve.",
+    'fq.q8': "Is it secure?", 'fa.q8': "Your data stays yours: models aren’t trained on it, and AI employees see only the systems they need. If data must not leave your company — a private deployment. Details are in the <a href=\"/privacy/#security\">Privacy Policy</a>.",
     's10.l1': 'Scale <span class="go">your business</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.cta': 'Get your <span class="pv">AI employees</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
     'ph.name': 'Your name', 'ph.email': 'Your email *', 'lead.err': 'Please enter a valid email.', 'lead.btn': 'Contact me', 'lead.thx': 'Thank you!', 'lead.thxs': 'We’ll contact you soon.',
@@ -2619,7 +2621,8 @@
   /* вкладки функций (FR-SITE210; владелец 04.12, ночь: «разработка, например, троеточие. Такого быть не должно, там троеточия
      никакого»): подписи — целиком. Самую длинную меряем пробной строкой тем же шрифтом, ничего не переключая: на компьютере влезает в
      ряд со значком (значок до 14 px, зазор и поля кнопки) — вкладки в ряд, нет — значок над словом (html.pk-col), как на телефоне; не
-     влезает и так — кегль меньше (--pkf, не мельче 7 px) */
+     влезает и так — кегль меньше (--pkf, не мельче 7 px). Телефон — 10 px, а не 9 (FR-SITE316; персоны 14.12: подписи вкладок мельче
+     всего текста экрана; владелец 02.12: «всё мелко, ничего не видно»), разрядка 0,02em вместо 0,03em — длинные слова влезают без ужатия */
   function pkFit(phone) {
     var picks = $$('.sc-s .pbx-pick'), p = picks[0], b = p && p.querySelector('button'); if (!b) return;
     picks.forEach(function (x) { x.style.removeProperty('--pkf'); });
@@ -2628,7 +2631,7 @@
     pr.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;text-transform:uppercase;font-weight:600;font-family:' + getComputedStyle(b).fontFamily;
     p.appendChild(pr);
     var tw = function (fs, ls) { var m = 0; pr.style.fontSize = fs + 'px'; pr.style.letterSpacing = ls + 'em'; lab.forEach(function (t) { pr.textContent = t; m = Math.max(m, pr.offsetWidth); }); return m + 1; },
-        col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 9 : 9.5, w = col ? tw(fs, phone ? 0.03 : 0.04) : 0, room = bw - 0.4 * rem;
+        col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 10 : 9.5, w = col ? tw(fs, phone ? 0.02 : 0.04) : 0, room = bw - 0.4 * rem;
     p.removeChild(pr);
     if (!phone) root.classList.toggle('pk-col', col);
     if (col && w > room) { var f = Math.max(7, Math.floor(fs * room / w * 10) / 10); picks.forEach(function (x) { x.style.setProperty('--pkf', f + 'px'); }); }

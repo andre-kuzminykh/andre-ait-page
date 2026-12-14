@@ -17,8 +17,11 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://andre.technology"
 UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
-# политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283); условия — прежние
-UPDATED_BY_KIND = {"privacy": {"en": "December 7, 2026", "ru": "7 декабря 2026"}}
+# политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283); 14.12 — обе страницы:
+# данные компании и безопасность в политике, подписка, оплата и файлы в условиях (FR-SITE318; владелец 14.12: «Все остальное для
+# службы безопасности должно быть в Privacy Policy Terms of Usage»)
+UPDATED_BY_KIND = {"privacy": {"en": "December 14, 2026", "ru": "14 декабря 2026"},
+                   "terms": {"en": "December 14, 2026", "ru": "14 декабря 2026"}}
 EMAIL = "admin@andre.technology"
 LOGO = "/assets/ait-logo.png"  # свой файл, не сторонний хостинг (FR-SITE11, ред. 13.12)
 
@@ -69,13 +72,37 @@ LEGAL = {
                     "- Cloudflare Workers receives form submissions and passes them to us via Telegram and, through Resend, by email.",
                     "- GitHub Pages hosts the site; Google Fonts and Cloudflare cdnjs deliver fonts and icons.",
                     "- Our email provider stores the messages we receive.",
+                    "- For Andre AI (strategy.andre.technology): Google Cloud hosts our servers, OpenAI and Anthropic provide the AI models, "
+                    "Stripe takes card payments.",
                     "We do not sell personal data and share it only with these providers, or when the law requires it. "
                     "Some providers are located outside your country; they protect data with standard contractual safeguards.",
                 ]),
+                ("Company data and security", [
+                    "This section is for your security team: how we handle company data when you work with AI employees in Andre AI "
+                    "(strategy.andre.technology).",
+                    "- <b>Storage.</b> Company data — processes, interview answers, the playbook, AI employee settings — is kept in our database on "
+                    "servers in Google Cloud. Connections are HTTPS only.",
+                    "- <b>Access keys.</b> Passwords, tokens and keys to your systems are stored in protected form and are not shown in the interface.",
+                    "- <b>AI models.</b> For interviews and AI employees to work, the parts of the data they need are sent to AI model providers — "
+                    "OpenAI and Anthropic — through their APIs. We do not train models on your data, and under these providers’ terms data "
+                    "sent through the API is not used to train their models either.",
+                    "- <b>Private deployment.</b> If data must not leave your company, AI employees work in a private deployment: open models run "
+                    "in your infrastructure or in a dedicated environment of an agreed cloud, and company data is not sent to external "
+                    "model providers.",
+                    "- <b>Who sees the data.</b> Our team’s access to client data is limited to what is needed for the work and support. "
+                    "The consultant running your project sees company materials while the project is open; access ends when it closes. "
+                    "Inside your company you assign the roles.",
+                    "- <b>Retention.</b> The AI call log and usage records are kept for 180 days and then deleted automatically; interview voice "
+                    "recordings — for no longer than 180 days. On request to " + MAIL + " we delete the account and company materials, "
+                    "except records the law requires us to keep.",
+                    "- <b>Payments.</b> Card payments go through Stripe’s payment page: card details are seen by Stripe only, we do not store them.",
+                    "- <b>Documents.</b> We sign an NDA and a data processing agreement (DPA) on request.",
+                    "No system is perfectly secure; if a breach affects your data, we will notify you and the data protection authorities "
+                    "as the law requires.",
+                ], "security"),
                 ("Our other services", [
-                    "The AI diagnostic (maturity.andre.technology), AI strategy workspace (strategy.andre.technology), Neuronium (neuronium.ai) "
-                    "and our Telegram bot are separate services with their own terms. Links to social networks lead to sites "
-                    "governed by their own policies.",
+                    "The AI diagnostic (maturity.andre.technology), Neuronium (neuronium.ai) and our Telegram bot are separate services "
+                    "with their own terms. Links to social networks lead to sites governed by their own policies.",
                 ]),
                 ("How long we keep it", [
                     "Requests and correspondence — as long as needed to handle them and for up to 3 years afterwards for our records. "
@@ -124,12 +151,37 @@ LEGAL = {
                     "- Cloudflare Workers принимает отправленные формы и передаёт их нам в Telegram и через Resend — на почту.",
                     "- GitHub Pages размещает сайт; Google Fonts и Cloudflare cdnjs отдают шрифты и значки.",
                     "- Наш почтовый сервис хранит полученные письма.",
+                    "- Для Andre AI (strategy.andre.technology): Google Cloud — наши серверы, OpenAI и Anthropic — ИИ-модели, "
+                    "Stripe — оплата картой.",
                     "Мы не продаём персональные данные и передаём их только этим сервисам или по требованию закона. "
                     "Часть сервисов находится за пределами вашей страны; данные у них защищены стандартными договорными гарантиями.",
                 ]),
+                ("Данные компании и безопасность", [
+                    "Этот раздел — для вашей службы безопасности: как мы обращаемся с данными компании, когда вы работаете "
+                    "с ИИ-сотрудниками в Andre AI (strategy.andre.technology).",
+                    "- <b>Хранение.</b> Данные компании — процессы, ответы интервью, плейбук, настройки ИИ-сотрудников — хранятся в нашей базе "
+                    "на серверах в Google Cloud. Соединение — только по HTTPS.",
+                    "- <b>Ключи доступа.</b> Пароли, токены и ключи от ваших систем хранятся в защищённом виде и не показываются в интерфейсе.",
+                    "- <b>ИИ-модели.</b> Чтобы работали интервью и ИИ-сотрудники, нужные части данных передаются поставщикам ИИ-моделей — "
+                    "OpenAI и Anthropic — через их API. Мы не обучаем модели на ваших данных, а по условиям этих поставщиков данные, "
+                    "переданные через API, не используются и для обучения их моделей.",
+                    "- <b>Закрытый контур.</b> Если данные не должны покидать компанию, ИИ-сотрудники работают в закрытом контуре: открытые модели "
+                    "разворачиваются в вашей инфраструктуре или в выделенной среде согласованного облака, и данные компании внешним "
+                    "поставщикам моделей не передаются.",
+                    "- <b>Кто видит данные.</b> Доступ нашей команды к данным клиентов ограничен тем, что нужно для работы и поддержки. "
+                    "Консультант, который ведёт ваш проект, видит материалы компании, пока проект открыт; после закрытия доступ прекращается. "
+                    "Внутри компании роли расставляете вы.",
+                    "- <b>Сроки.</b> Журнал вызовов ИИ и записи об использовании хранятся 180 дней и затем удаляются автоматически, голосовые "
+                    "записи интервью — не дольше 180 дней. По запросу на " + MAIL + " удаляем аккаунт и материалы компании, кроме записей, "
+                    "которые закон обязывает хранить.",
+                    "- <b>Оплата.</b> Оплата картой проходит на странице Stripe: данные карты видит только Stripe, мы их не храним.",
+                    "- <b>Документы.</b> NDA и договор об обработке данных (DPA) подписываем по запросу.",
+                    "Полностью защищённых систем не бывает; если утечка затронет ваши данные, мы сообщим вам и органам по защите данных, "
+                    "как требует закон.",
+                ], "security"),
                 ("Наши другие сервисы", [
-                    "ИИ-диагностика (maturity.andre.technology), кабинет ИИ-стратегии (strategy.andre.technology), Нейроний (neuronium.ai) "
-                    "и наш Telegram-бот — отдельные сервисы со своими условиями. Ссылки на соцсети ведут на сайты с их собственными политиками.",
+                    "ИИ-диагностика (maturity.andre.technology), Нейроний (neuronium.ai) и наш Telegram-бот — отдельные сервисы "
+                    "со своими условиями. Ссылки на соцсети ведут на сайты с их собственными политиками.",
                 ]),
                 ("Сколько мы храним данные", [
                     "Запросы и переписку — сколько нужно для ответа и до 3 лет после него для нашего учёта. "
@@ -156,13 +208,25 @@ LEGAL = {
                     "By using the site you agree to them.",
             "sections": [
                 ("About the site", [
-                    "The site describes our AI transformation services: AI maturity diagnostic, AI strategy, the Neuronium AI platform, "
-                    "team training and consulting. It is provided for information and to let you contact us.",
+                    "The site describes our services: AI employees for business — the AI maturity assessment, process mapping, the playbook, "
+                    "deploying AI employees and supporting them, private deployment and consulting. It is provided for information and to let "
+                    "you contact us.",
                 ]),
                 ("Prices and services", [
                     "Prices on the site are indicative and may change. A service is provided only under a separate agreement, offer "
                     "or invoice, which sets its exact scope, price and terms; it prevails over the site. The free AI diagnostic is offered "
                     "as long as it is available and may be changed or discontinued.",
+                ]),
+                ("Subscription and payment", [
+                    "- The AI employees subscription is monthly; its price depends on your company’s headcount.",
+                    "- Payment is by card through Stripe, in US dollars or euros; an invoice is available on request.",
+                    "- You can turn off auto-renewal at any time: the subscription runs to the end of the paid month, and no further "
+                    "charges are made.",
+                ]),
+                ("Your data and files", [
+                    "Your company data and results — the playbook and the AI employee files (build guide, PDF and the repository in your "
+                    "own GitHub) — belong to you and stay with you after the subscription ends. How we protect company data is described in "
+                    "the <a href=\"/privacy/#security\">Privacy Policy</a>.",
                 ]),
                 ("No professional advice", [
                     "Materials on the site, including case examples, are general information and not legal, financial or investment advice. "
@@ -200,13 +264,24 @@ LEGAL = {
                     "Пользуясь сайтом, вы с ними соглашаетесь.",
             "sections": [
                 ("О сайте", [
-                    "Сайт рассказывает о наших услугах ИИ-трансформации: ИИ-диагностике, ИИ-стратегии, ИИ-платформе Нейроний, "
-                    "обучении команды и консалтинге. Он носит информационный характер и помогает связаться с нами.",
+                    "Сайт рассказывает о наших услугах — ИИ-сотрудниках для бизнеса: ИИ-диагностике, систематизации процессов, плейбуке, "
+                    "внедрении ИИ-сотрудников и их поддержке, закрытом контуре и консалтинге. Он носит информационный характер и помогает "
+                    "связаться с нами.",
                 ]),
                 ("Цены и услуги", [
                     "Цены на сайте ориентировочные и могут меняться. Услуга оказывается только по отдельному договору, оферте или счёту — "
                     "в них указаны точный объём, цена и условия, и они имеют приоритет над сайтом. Бесплатная ИИ-диагностика доступна, "
                     "пока мы её предлагаем, и может быть изменена или прекращена.",
+                ]),
+                ("Подписка и оплата", [
+                    "- Подписка на ИИ-сотрудников — помесячная, цена зависит от числа сотрудников компании.",
+                    "- Оплата — картой через Stripe, в долларах или евро; по запросу — по счёту.",
+                    "- Автопродление можно отключить в любой момент: подписка работает до конца оплаченного месяца, дальше списаний нет.",
+                ]),
+                ("Ваши данные и файлы", [
+                    "Данные компании и результаты — плейбук и файлы ИИ-сотрудников (книга сборки, PDF и репозиторий в вашем GitHub) — "
+                    "принадлежат вам и остаются у вас и после окончания подписки. Как мы защищаем данные компании — "
+                    "в <a href=\"/privacy/ru/#security\">Политике конфиденциальности</a>.",
                 ]),
                 ("Не профессиональная консультация", [
                     "Материалы сайта, включая примеры кейсов, — общая информация, а не юридическая, финансовая или инвестиционная консультация. "
@@ -259,6 +334,8 @@ CSS = """
   .upd { margin: 0 0 1.8rem; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx3); }
   .lead { margin: 0 0 2.2rem; font-size: 16px; color: var(--tx2); }
   h2 { margin: 2.2rem 0 0.7rem; font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
+  h2[id] { scroll-margin-top: 5.5rem; }
+  li b { color: #fff; font-weight: 700; }
   h2::before { content: ''; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.7rem; border-radius: 50%; background: linear-gradient(135deg, var(--p), var(--o)); vertical-align: 0.08em; }
   p, li { color: var(--tx2); } p { margin: 0 0 0.8rem; }
   ul { margin: 0 0 0.8rem; padding-left: 1.2rem; } li { margin: 0 0 0.45rem; } li::marker { color: var(--o2); }
@@ -321,8 +398,10 @@ PAGE = """<!DOCTYPE html>
 """
 
 
-def _section(title, items):
-    out = ["  <h2>%s</h2>" % html.escape(title)]
+def _section(title, items, anchor=None):
+    """Раздел: заголовок, абзацы и списки. anchor — id заголовка, на него ссылаются извне (FR-SITE318: FAQ «Это безопасно?» и условия
+    ведут на «Данные компании и безопасность» — /privacy/#security)."""
+    out = ["  <h2%s>%s</h2>" % (' id="%s"' % anchor if anchor else "", html.escape(title))]
     ul = []
     for it in items:
         if it.startswith("- "):
@@ -348,7 +427,7 @@ def build():
                 css=CSS, home="/?lang=%s" % lang, logo=LOGO, ui_home=ui["home"],
                 en_on=" active" if lang == "en" else "", ru_on=" active" if lang == "ru" else "",
                 ui_updated=ui["updated"], updated=UPDATED_BY_KIND.get(kind, UPDATED)[lang], lead=doc["lead"],
-                body="\n".join(_section(t, items) for t, items in doc["sections"]),
+                body="\n".join(_section(*sec) for sec in doc["sections"]),
                 copy=ui["copy"], other_href=PATHS[other][lang], other=ui["other"] if kind == "privacy" else ui["other_p"],
                 email=EMAIL)
             rel = PATHS[kind][lang].strip("/") + "/index.html"
