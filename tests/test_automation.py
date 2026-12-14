@@ -128,7 +128,8 @@ def test_header_full_width_and_cta():
 
 # ── FR-SITE11: единый рабочий адрес лого на всех страницах ────────────────
 
-LOGO_URL = "https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png"
+# FR-SITE11, ред. 13.12: свой файл (.nojekyll в корне, имя без «_»), не сторонний хостинг — его закрывают сети и он падает
+LOGO_URL = "/assets/ait-logo.png"
 
 
 def test_logo_url():

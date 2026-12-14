@@ -47,7 +47,8 @@ except ImportError:  # запуск без pytest: python3 tests/test_partners.p
 NIKA, LUKAS, ARUZHAN = "example-nika-vetrova", "example-lukas-brenner", "example-aruzhan-seitova"
 BEST = [NIKA, LUKAS, ARUZHAN]
 RELAY_TEST = "https://relay.test"  # FR-SITE283: адрес ретранслятора на стенде (window.AIT_RELAY)
-LOGO_URL = "https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png"
+# FR-SITE11, ред. 13.12: логотип — свой файл рядом (относительный путь работает и на поддомене, NFR-SITE110), не сторонний хостинг
+LOGO_URL = "ait-logo.png"
 
 
 def _read(rel):
@@ -132,10 +133,12 @@ def test_style_tokens_match_the_main_page():
 
 
 def test_no_dead_links_and_logo_like_the_main_page():
-    """FR-SITE120, FR-SITE11: без заглушек; логотип — с того же адреса, что на главной."""
+    """FR-SITE120, FR-SITE11: без заглушек; логотип — тот же файл, что на главной, копией рядом (ред. 13.12)."""
     html = _html()
     assert 'href="#"' not in html and "заглушк" not in html.lower()
     assert 'src="%s"' % LOGO_URL in html
+    with open(os.path.join(_ROOT, "partners", LOGO_URL), "rb") as a, open(os.path.join(_ROOT, "assets", "ait-logo.png"), "rb") as b:
+        assert a.read() == b.read(), "копия логотипа главной"
     logo = re.search(r'<a class="logo" href="([^"]+)" data-href-ru="([^"]+)" data-href-en="([^"]+)"', html)
     assert logo and logo.groups() == ("https://andre.technology/?lang=ru", "https://andre.technology/?lang=ru", "https://andre.technology/")
     for anchor in re.findall(r'href="#([\w-]+)"', html):
@@ -152,7 +155,7 @@ def test_paths_are_relative_and_main_site_links_are_absolute():
     for m in re.finditer(r'\b(?:src|href)="([^"]+)"', html):
         url = m.group(1)
         assert not url.startswith("/") and not url.startswith("../"), "путь от корня не сработает на поддомене: " + url
-        assert re.match(r"^(https://|mailto:|#|\?p=|(partners\.(css|js)|mail\.js)\?v=|favicon|apple-touch-icon)", url), url
+        assert re.match(r"^(https://|mailto:|#|\?p=|(partners\.(css|js)|mail\.js)\?v=|favicon|apple-touch-icon|ait-logo\.png$)", url), url
     assert "fetch('partners.json'" in js and "'/partners" not in js and '"/partners' not in js
     assert "href=\"?p=' + encodeURIComponent(p.slug)" in js, "адрес профиля — относительный ?p=<slug>"
     for path in re.findall(r'(?:src|href)="(/[^"]*)"', html):

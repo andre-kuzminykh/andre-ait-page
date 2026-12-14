@@ -490,7 +490,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="header-row">
       <div class="header-left">
         <button class="logo-btn" aria-label="{{HOME_LABEL}}" onclick="location.href='https://andre.technology'">
-          <img class="logo-img" src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="Andre AI">
+          <img class="logo-img" src="/assets/ait-logo.png" alt="Andre AI">
         </button>
       </div>
       <div class="header-right">

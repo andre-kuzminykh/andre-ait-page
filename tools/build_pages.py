@@ -143,7 +143,7 @@ def meta(page, lang):
             '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n'
             '<meta property="og:type" content="website">\n<meta property="og:url" content="%s">\n<meta property="og:site_name" content="Andre AI Technologies">\n'
             '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
-            '<meta property="og:image" content="https://andre.technology/assets/og/andre-ai-technologies.png">\n<meta name="twitter:card" content="summary_large_image">\n'
+            '<meta property="og:image" content="https://andre.technology/assets/og/home-en.jpg">\n<meta name="twitter:card" content="summary_large_image">\n'
             % (html.escape(t), html.escape(dsc, quote=True), url, alt, SITE, page['paths']['en'], url, html.escape(t, quote=True), html.escape(dsc, quote=True)))
 
 
