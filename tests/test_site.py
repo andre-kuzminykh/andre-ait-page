@@ -4133,6 +4133,8 @@ def test_preview_is_english_and_current():
     assert og["og:title"] == og["twitter:title"] == "AI Employees for Your Business | Andre AI Technologies"   # FR-SITE312
     assert og["og:description"] == og["twitter:description"] and "without growing headcount" in og["og:description"]
     assert og["og:image"] == og["twitter:image"] == "https://andre.technology/assets/og/home-en.jpg"
+    # подпись картинки в X/Twitter оставалась прежней («AI Transformation of Your Business») — прогон персонами 14.12
+    assert og["og:image:alt"] == og["twitter:image:alt"] == "AI Employees for Your Business — Andre AI Technologies"
     assert og["og:locale"] == "en_US" and og["og:locale:alternate"] == "ru_RU" and og["og:image:type"] == "image/jpeg"
     assert not re.search("[А-Яа-яЁё]", "".join(v for k, v in og.items()))
     assert '<meta name="description" content="Рост бизнеса без роста штата: ИИ-сотрудники под процессы вашей компании' in head   # FR-SITE314

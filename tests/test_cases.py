@@ -476,6 +476,41 @@ def test_case_offer_matches_home():
         assert not re.search("ИИ-стратеги|AI strategy|AI-First", of), (lang, of)
 
 
+def test_case_numbers_formatted():
+    """FR-SITE320: часы на страницах кейсов — с тысячами, как деньги рядом («14 200 ч» / «14,200 h», а не «14200 ч»), и без «2 дн..»
+    там, где цифра сценария со своей точкой встаёт перед точкой шаблона. Проверяем видимый текст всех страниц, «Итог» и шаги схемы
+    (модель страницы) и форматы веб-схемы, которыми докручиваются цифры титула."""
+    import build_case_pages as BP
+    assert BP.thou("14200 ч", "ru") == "14\u00a0200 ч" and BP.thou("3550 h", "en") == "3,550 h"
+    assert BP.thou("14\u00a0200 ч", "ru") == "14\u00a0200 ч" and BP.thou("962 ч", "ru") == "962 ч"
+    assert BP.sentence("стоимость — 2 дн..") == "стоимость — 2 дн." and BP.sentence("и так далее...") == "и так далее..."
+    js = _read("cases/scrolly/diagram.js")
+    out = subprocess.run(["node", "-e", js + "\nconst r = DiagramFmt({lang: 'ru', unit: 'day', of: ' из ', SB: {n: 6}}),"
+                          " e = DiagramFmt({lang: 'en', unit: 'day', of: ' of ', SB: {n: 6}});"
+                          "console.log(JSON.stringify([r[1](14200), e[1](14200), r[1](1365.5), r[2](4970000)]))"],
+                         capture_output=True, text=True) if shutil.which("node") else None
+    if out is not None:
+        assert json.loads(out.stdout) == ["14\u00a0200 ч", "14,200 h", "1\u00a0365,5 ч", "$62\u00a0125"], out.stdout + out.stderr
+    # кадр ролика на компьютере — движок рилса с той же записью часов (ENGINE_PATCH), итоги в данных схем — уже с тысячами
+    eng = _read("cases/scrolly/reel.html")
+    assert 'String(Math.round(h)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, "\\u00a0")) + " ч"; },' in eng
+    assert 'String(Math.round(h)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ",")) + " h"; },' in eng
+    bad = []
+    for lang in ("ru", "en"):
+        for cid in sorted(os.listdir(os.path.join(_ROOT, "cases" if lang == "en" else "cases/ru"))):
+            p = os.path.join(_ROOT, "cases" if lang == "en" else "cases/ru", cid, "index.html")
+            if not re.match(r"^[a-z]+\d+-\d+$", cid) or not os.path.exists(p):
+                continue
+            s = open(p, encoding="utf-8").read()
+            model = re.search(r'<script id="model" type="application/json">(.*?)</script>', s, re.S)
+            vis = html_lib.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script\b[^>]*>.*?</script>", "", s, flags=re.S)))
+            if re.search(r"\d{4,} (ч|h)\b", vis) or (model and re.search(r'"\d{4,} (ч|h)"', model.group(1))):
+                bad.append((lang, cid, "часы без тысяч"))
+            if re.search(r"[^.]\.\.(?!\.)", vis):
+                bad.append((lang, cid, "две точки"))
+    assert not bad, bad[:10]
+
+
 def test_case_scenario_fixes():
     """FR-SITE301: ошибки в самих сценариях кейсов (список в tools/cases/kit/nuance-review.md) исправлены слоями сайта (владелец
     11.12: «правь ошибки»): поля сценария — tools/cases/num, перевод — tools/cases/en, схема — tools/cases/flow, нюанс — его файл.

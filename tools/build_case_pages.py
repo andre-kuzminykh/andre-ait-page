@@ -708,24 +708,46 @@ def nu_html(lang, nu):
     return '<aside class="nu" aria-label="%s"><p>%s</p></aside>' % (UI[lang]['nu'], e(nu[lang]))
 
 
+_THOU = re.compile(r'(?<![\d.,\u00a0])\d{4,}(?![\d])')
+_DOTS = re.compile(r'(?<!\.)\.\.(?!\.)')
+
+
+def thou(s, lang):
+    """FR-SITE320: тысячи — как у денег рядом («$62 125» / «$62,125»): «14 200 ч», «3,550 h». Движок рилса и сценарии пишут часы
+    слитно, а прогон персонами 14.12 спотыкался о «14200 ч» рядом с «$62 125» на одной строке."""
+    sep = '\u00a0' if lang == 'ru' else ','
+    return _THOU.sub(lambda mo: re.sub(r'\B(?=(\d{3})+$)', sep, mo.group(0)), s or '')
+
+
+def fmt_mets(mets, lang):
+    return [dict(m, old=thou(m['old'], lang), now=thou(m['now'], lang)) for m in mets]
+
+
+def sentence(s):
+    """FR-SITE320: цифра сценария со своей точкой («2 дн.») перед точкой шаблона давала «2 дн..»; многоточие не трогаем."""
+    return _DOTS.sub('.', s)
+
+
 def sc_blocks(lang, c, x):
     """Статья кейса блоками @якорь → [(якорь, [(вид, html)])]: вступление (кто, вопрос, как было), шаги «Было», общий план, «Как стало»
     (что делают агенты, их имена, системы), шаги «Стало» (у одного — нюанс, FR-SITE297), что остаётся людям, итог. Тексты шагов — из
     данных схемы, остальное — сценарий."""
-    ui, li, f, m = UI[lang], 0 if lang == 'ru' else 1, x['flow'], x['mets']
+    ui, li, f, m = UI[lang], 0 if lang == 'ru' else 1, x['flow'], fmt_mets(x['mets'], lang)
+    k0, k1 = thou(c[12], lang), thou(c[13], lang)
     nu = nuances().get(c[0])
     P = lambda t: ('p', e(t))  # noqa: E731
     out = [('start', [('co', '%s · %s' % (e(c[4]), e(c[5]))), ('q', e(c[3])), P(c[6])])]
     for i, s in enumerate(f['ops']):
         out.append(('ops:%d' % i, ([('h', ui['was2'])] if i == 0 else []) + [P(s['t'][li])]))
-    out.append(('overview', [P(ui['overview'].format(h=m[1]['old'], m=m[2]['old'], k=c[11], v=c[12]))]))
+    out.append(('overview', [P(sentence(ui['overview'].format(h=m[1]['old'], m=m[2]['old'], k=c[11], v=k0)))]))
     out.append(('switch', [('h', ui['now']), P(c[7]),
                            ('ag', ''.join('<li>%s</li>' % e(a) for a in c[9])), ('sys', '%s: %s' % (ui['sys'], e(c[10])))]))
     for j, s in enumerate(f['tobe']):
         out.append(('tobe:%d' % j, [P(s['t'][li])] + ([('nu', nu_html(lang, nu))] if nu and nu['tobe'] == j else [])))
     out.append(('human', [('h', ui['people']), P(c[8])]))
     out.append(('totals', [('h', ui['total']),
-                           P(ui['totals'].format(k=c[11], a=c[12], b=c[13], h0=m[1]['old'], h1=m[1]['now'], m0=m[2]['old'], m1=m[2]['now'], n=m[3]['now']))]))
+                           P(sentence(ui['totals'].format(k=c[11], a=k0, b=k1, h0=m[1]['old'], h1=m[1]['now'], m0=m[2]['old'], m1=m[2]['now'],
+                                                          n=m[3]['now'])))]))
     return out
 
 
@@ -747,6 +769,7 @@ def kpis_html(mets):
 
 def scrolly_page(lang, d, c, x):
     ui, cid = UI[lang], c[0]
+    x = dict(x, mets=fmt_mets(x['mets'], lang))   # титул, «Итог» схемы и статья — одними цифрами (FR-SITE320)
     T, f = x['T'], x['flow']
     freeze = round(T['outro'] - 0.05, 3)   # дальше в ролике финальная карточка — на схеме её нет
     blocks = []
@@ -768,6 +791,9 @@ def scrolly_page(lang, d, c, x):
             return {'k': k, 'n': len(x['mets'])}
         return {'k': 'hero', 'n': -1} if k == 'start' else {'k': k, 'n': int(n)} if n else {'k': k, 'n': -1}
     model = dict(BF.kpi_model(x['model']), mets=x['mets'], states=[state(b[0]) for b in blocks])
+    for s in (model.get('A') or []) + (model.get('B') or []):   # часы у шагов схемы — тоже с тысячами (FR-SITE320)
+        if s.get('chips'):
+            s['chips'] = [[a, thou(b, lang)] for a, b in s['chips']]
     t1, _, t2 = f['title'][0 if lang == 'ru' else 1].partition(' / ')
     punch, pn = punch_html(f['end'][0 if lang == 'ru' else 1])
     other = path('ru' if lang == 'en' else 'en', cid)
