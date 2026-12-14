@@ -71,7 +71,8 @@ UI = {
         'people': 'Что остаётся людям', 'total': 'Итог', 'agents': 'ИИ-агенты', 'nu': 'Нюанс',
         'overview': 'Итого в месяц — {h} работы людей и {m} стоимости труда. {k} — {v}.',
         'totals': '{k}: {a} → {b}. Людям нужно {h1} в месяц вместо {h0}, стоимость труда — {m1} вместо {m0}. ИИ-агенты делают {n} шагов.',
-        'offer': 'Постройте AI-First компанию. Начните с ИИ-диагностики и ИИ-стратегии вашего бизнеса.',
+        # финал кейса — как главная (FR-SITE316; ред. 14.12): ИИ-сотрудники и «без роста штата», а не «ИИ-стратегия» — её на сайте больше нет
+        'offer': 'Масштабируйте бизнес без роста штата. Начните с бесплатной ИИ-диагностики — дальше ИИ-сотрудники под процессы вашей компании.',
         'by': '2026 &copy; Andre AI Technologies',
     },
     'en': {
@@ -90,7 +91,7 @@ UI = {
         'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents', 'nu': 'The catch',
         'overview': 'In total — {h} of people’s work and {m} of labour a month. {k}: {v}.',
         'totals': '{k}: {a} → {b}. People need {h1} a month instead of {h0}, labour costs {m1} instead of {m0}. AI agents do {n} steps.',
-        'offer': 'Build an AI-First company. Start with an AI assessment and AI strategy for your business.',
+        'offer': 'Scale your business, not your headcount. Start with a free AI assessment — then AI employees built around your processes.',
         'by': '2026 &copy; Andre AI Technologies',
     },
 }

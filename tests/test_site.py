@@ -1737,12 +1737,12 @@ def test_scene_tabs_are_shared_by_four_screens():
     # без многоточий: подпись — целиком
     assert ".pbx-pick button > span { min-width: 0; }" in css and "ellipsis" not in css
     # телефон — значок над словом; кегль может ужаться (--pkf)
-    assert ".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.2rem; font-size: var(--pkf, 9px); letter-spacing: 0.03em; }" in css
+    assert ".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.2rem; font-size: var(--pkf, 10px); letter-spacing: 0.02em; }" in css
     # компьютер, узкое окно — значок над словом у всех четырёх сцен
     assert "html.pk-col .pbx-pick button { flex-direction: column; gap: 0.3rem; height: 38px; padding: 0 0.2rem; font-size: var(--pkf, 9.5px); letter-spacing: 0.04em; }" in css
     # решение — по пробной строке тем же шрифтом, ничего не переключая (прежняя проверка по многоточию — pkCut — снята)
     assert "function pkFit(phone) {" in html and "pkCut" not in html
-    assert "col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 9 : 9.5, w = col ? tw(fs, phone ? 0.03 : 0.04) : 0, room = bw - 0.4 * rem;" in html
+    assert "col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 10 : 9.5, w = col ? tw(fs, phone ? 0.02 : 0.04) : 0, room = bw - 0.4 * rem;" in html
     assert "if (!phone) root.classList.toggle('pk-col', col);" in html
     assert ("if (col && w > room) { var f = Math.max(7, Math.floor(fs * room / w * 10) / 10); picks.forEach(function (x) { "
             "x.style.setProperty('--pkf', f + 'px'); }); }") in html

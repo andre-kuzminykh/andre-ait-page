@@ -1353,7 +1353,7 @@
     .pbx { width: min(100%, 34rem); --nw: 176px; --cg: 44px; --rh: 42px; --st: 64px; --bk: 16px; --ph: 196px; --tw: 120px;
       --ln: 38px; --af: 13px; --cpm: 0.55rem; --pkm: 0.75rem; }
     .pbx-pick { gap: 0.15rem 0.2rem; }
-    .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.2rem; font-size: var(--pkf, 9px); letter-spacing: 0.03em; }
+    .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.2rem; font-size: var(--pkf, 10px); letter-spacing: 0.02em; }
     .pbx-pick button > i { font-size: 13px; }
   }
   @container stage (max-width:600px) {
@@ -2765,7 +2765,8 @@
   /* вкладки функций (FR-SITE210; владелец 04.12, ночь: «разработка, например, троеточие. Такого быть не должно, там троеточия
      никакого»): подписи — целиком. Самую длинную меряем пробной строкой тем же шрифтом, ничего не переключая: на компьютере влезает в
      ряд со значком (значок до 14 px, зазор и поля кнопки) — вкладки в ряд, нет — значок над словом (html.pk-col), как на телефоне; не
-     влезает и так — кегль меньше (--pkf, не мельче 7 px) */
+     влезает и так — кегль меньше (--pkf, не мельче 7 px). Телефон — 10 px, а не 9 (FR-SITE316; персоны 14.12: подписи вкладок мельче
+     всего текста экрана; владелец 02.12: «всё мелко, ничего не видно»), разрядка 0,02em вместо 0,03em — длинные слова влезают без ужатия */
   function pkFit(phone) {
     var picks = $$('.sc-s .pbx-pick'), p = picks[0], b = p && p.querySelector('button'); if (!b) return;
     picks.forEach(function (x) { x.style.removeProperty('--pkf'); });
@@ -2774,7 +2775,7 @@
     pr.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;text-transform:uppercase;font-weight:600;font-family:' + getComputedStyle(b).fontFamily;
     p.appendChild(pr);
     var tw = function (fs, ls) { var m = 0; pr.style.fontSize = fs + 'px'; pr.style.letterSpacing = ls + 'em'; lab.forEach(function (t) { pr.textContent = t; m = Math.max(m, pr.offsetWidth); }); return m + 1; },
-        col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 9 : 9.5, w = col ? tw(fs, phone ? 0.03 : 0.04) : 0, room = bw - 0.4 * rem;
+        col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 10 : 9.5, w = col ? tw(fs, phone ? 0.02 : 0.04) : 0, room = bw - 0.4 * rem;
     p.removeChild(pr);
     if (!phone) root.classList.toggle('pk-col', col);
     if (col && w > room) { var f = Math.max(7, Math.floor(fs * room / w * 10) / 10); picks.forEach(function (x) { x.style.setProperty('--pkf', f + 'px'); }); }

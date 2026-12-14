@@ -463,6 +463,19 @@ def test_case_header_cta():
     assert not nb, nb[:5]
 
 
+def test_case_offer_matches_home():
+    """FR-SITE316: финал кейса говорит то же, что главная, — ИИ-сотрудники и рост без роста штата; «ИИ-стратегии» и «AI-First»
+    в нём больше нет (лендинга стратегии на главной нет с FR-SITE312)."""
+    want = {"ru": ("Масштабируйте бизнес без роста штата", "ИИ-сотрудники", "бесплатной"),
+            "en": ("Scale your business, not your headcount", "AI employees", "free")}
+    for lang in ("ru", "en"):
+        off = _page(lang, PILOT[0])
+        off = off[off.index('<section class="offer"'):]
+        of = re.sub(r"<[^>]+>", "", " ".join(re.findall(r'<p class="of-[ts]">(.*?)</p>', off)))
+        assert all(w in of for w in want[lang]), (lang, of)
+        assert not re.search("ИИ-стратеги|AI strategy|AI-First", of), (lang, of)
+
+
 def test_case_scenario_fixes():
     """FR-SITE301: ошибки в самих сценариях кейсов (список в tools/cases/kit/nuance-review.md) исправлены слоями сайта (владелец
     11.12: «правь ошибки»): поля сценария — tools/cases/num, перевод — tools/cases/en, схема — tools/cases/flow, нюанс — его файл.
