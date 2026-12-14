@@ -828,7 +828,7 @@ def test_pricing_controls_and_cards():
     # одна рамка: название → цена в месяц → ИИ-навыков → ползунок → что входит → кнопка
     assert sec.count('<article class="pb-card"') == 1 and 'class="tier"' not in sec and 'class="tiers"' not in html
     card = sec[sec.index('<article class="pb-card"'):sec.index('</article>')]
-    order = ['data-i18n="pb.n">ИИ-трансформация</p>', 'data-i18n="pb.lock">Защищённая ИИ-модель</span>', 'id="pb-num"', 'id="pb-per"',
+    order = ['data-i18n="pb.n">ИИ-трансформация</p></div>', 'id="pb-num"', 'id="pb-per"',
              '<p class="pb-sk" id="pb-sk">', 'id="emp-n" type="range" min="0" max="1000" step="1" value="291"',
              'id="emp-in" type="text" inputmode="numeric"', '<ul class="pb-inc">',
              'data-pick="strategy"><span data-i18n="s8.c.strategy">Начать ИИ-трансформацию</span>']
@@ -871,7 +871,7 @@ def test_pricing_controls_and_cards():
               "@media (hover:hover) { .pb-ic a:hover { transform: translateY(-1px); filter: brightness(1.15); } }",
               ".pb-ic a:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }"):
         assert r in html, r
-    for k, v in (("pb.n", "AI Transformation"), ("pb.lock", "Secured AI model"), ("pb.s1", 'AI Maturity Assessment — <b class="fr">Free</b>'),
+    for k, v in (("pb.n", "AI Transformation"), ("pb.s1", 'AI Maturity Assessment — <b class="fr">Free</b>'),
                  ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "AI Employees for"), ("pb.s5", "Support After Launch"),
                  ("s8.c.strategy", "Start AI transformation")):
         assert "'%s': '%s'" % (k, v) in html, k
@@ -3844,6 +3844,20 @@ def test_owner_revision_06_12_evening():
 
 
 # ── 13.12: прогон тремя персонами — правки владельца (FR-SITE305…308, FR-SITE11) ─────────────────
+
+def test_price_card_has_no_secured_model_label():
+    """FR-SITE309 (владелец 14.12: «Защищенные и модель писать не надо»). У названия в рамке цен — только «ИИ-трансформация» /
+    «AI Transformation»: ни замка, ни «Защищённая ИИ-модель» / «Secured AI model» — ни в разметке, ни в переводе, ни в стилях."""
+    html = _html()
+    sec = html[html.index('<section class="slide" id="pricing"'):html.index('</section>', html.index('<section class="slide" id="pricing"'))]
+    assert '<div class="pb-top"><p class="pb-name" data-i18n="pb.n">ИИ-трансформация</p></div>' in sec
+    assert "fa-lock" not in sec and "pb-lock" not in html and "pb.lock" not in html
+    seen = re.sub(r"/\*.*?\*/", " ", re.sub(r"<!--.*?-->", " ", html, flags=re.S), flags=re.S)
+    assert "Защищённая ИИ-модель" not in seen and "Secured AI model" not in seen
+    for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):
+        h = _read(rel)
+        assert "pb-lock" not in h and "Secured AI model" not in h and ">Защищённая ИИ-модель<" not in h, rel
+
 
 def test_case_note_is_gone():
     """FR-SITE305 (владелец 13.12: «"компания — собирательный пример, цифры — оценка" — эти все подписи убрать надо»). Подписи нет ни под
