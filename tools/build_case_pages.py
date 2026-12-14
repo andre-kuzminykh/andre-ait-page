@@ -66,7 +66,7 @@ UI = {
         # страница-скроллителлинг (FR-SITE288)
         # кнопка шапки — как на главной (FR-SITE263): «ИИ-трансформация»; дефис обычный — неразрывного «‑» нет в JetBrains Mono,
         # он рисовался чужим шрифтом и надпись была неровной (владелец 11.12, FR-SITE300); перенос и так запрещён (.btn nowrap)
-        'kicker': 'Кейс', 'read': 'Читать кейс', 'go': 'Начать ИИ-трансформацию', 'diag': 'ИИ-трансформация', 'up': 'Наверх', 'lang': 'Язык',
+        'kicker': 'Кейс', 'read': 'Читать кейс', 'go': 'Подобрать ИИ-сотрудников', 'diag': 'ИИ-сотрудники', 'up': 'Наверх', 'lang': 'Язык',
         'scheme': 'Схема процесса', 'frame': 'Схема процесса «было → стало»', 'was2': 'Как было', 'now': 'Как стало',
         'people': 'Что остаётся людям', 'total': 'Итог', 'agents': 'ИИ-агенты', 'nu': 'Нюанс',
         'overview': 'Итого в месяц — {h} работы людей и {m} стоимости труда. {k} — {v}.',
@@ -85,7 +85,7 @@ UI = {
         'how': 'How AI agents do it', 'hum': 'What stays with people', 'was': 'How it was', 'sys': 'Systems',
         'cta': 'Start with the free assessment', 'talk': 'Discuss this process',
         'rel': 'Similar cases', 'prev': 'Back', 'next': 'Next',
-        'kicker': 'Case', 'read': 'Read the case', 'go': 'Start AI transformation', 'diag': 'AI Transformation', 'up': 'Top', 'lang': 'Language',
+        'kicker': 'Case', 'read': 'Read the case', 'go': 'Get your AI employees', 'diag': 'AI Employees', 'up': 'Top', 'lang': 'Language',
         'scheme': 'Process diagram', 'frame': 'Process diagram: before → after', 'was2': 'How it was', 'now': 'How it works now',
         'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents', 'nu': 'The catch',
         'overview': 'In total — {h} of people’s work and {m} of labour a month. {k}: {v}.',

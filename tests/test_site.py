@@ -667,10 +667,10 @@ def test_every_stage_leads_into_the_product():
     assert list(secs) == SLIDES, list(secs)
     # ред. 13.12 (FR-SITE306): ведёт во вход стратегии
     cta = ('href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-entry="strategy">'
-           '<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>')
+           '<span data-i18n="s10.cta">Подобрать <span class="pv">ИИ-сотрудников</span></span>')   # (ред. 14.12, FR-SITE312: «он получает готовых сотрудников, которые у него работают»)
     assert {sid: secs[sid].count(cta) for sid in SLIDES} == home, "кнопка — у каждого экрана, кроме цен"
     assert {sid: secs[sid].count('data-i18n="s10.cta"') for sid in SLIDES} == home, "других кнопок с этой подписью нет"
-    assert "'s10.cta': 'Start <span class=\"pv\">AI transformation</span>'" in html
+    assert "'s10.cta': 'Get your <span class=\"pv\">AI employees</span>'" in html
     for sid, n in home.items():
         s = secs[sid]
         if n == 2 or sid in ("maturity", "turnkey"):
@@ -824,19 +824,20 @@ def test_pricing_controls_and_cards():
     html = _html()
     assert '<div class="inner split pr-split">' in sec and '<div class="pr-r st d1" id="pkgs">' in sec
     assert sec.index('class="pr-h st"') < sec.index('id="pkgs"'), "слева — заголовок, справа — рамка цен"
-    assert ('<h2 class="h2" data-i18n="s8.h"><span class="l"><span class="pv nw">ИИ-трансформация</span></span><span class="l">в '
+    # (ред. 14.12, FR-SITE312: «он получает готовых сотрудников, которые у него работают»)
+    assert ('<h2 class="h2" data-i18n="s8.h"><span class="l"><span class="pv nw">ИИ-сотрудники</span></span><span class="l">в '
             '<span class="go">одной подписке</span></span></h2>') in sec
-    assert ("""'s8.h': '<span class="l"><span class="pv nw">AI Transformation</span></span><span class="l">in <span class="go">one """
+    assert ("""'s8.h': '<span class="l"><span class="pv nw">AI Employees</span></span><span class="l">in <span class="go">one """
             """subscription</span></span>'""") in html
     assert "s8.sub" not in html and "Помесячно, по числу сотрудников" not in html and "Monthly, priced by headcount" not in html
     assert sec[sec.index('class="pr-h st"'):sec.index('id="pkgs"')].count("<p ") == 1, "у заголовка цен — только надзаголовок"
     # одна рамка: название → цена в месяц → ИИ-навыков → ползунок → что входит → кнопка
     assert sec.count('<article class="pb-card"') == 1 and 'class="tier"' not in sec and 'class="tiers"' not in html
     card = sec[sec.index('<article class="pb-card"'):sec.index('</article>')]
-    order = ['data-i18n="pb.n">ИИ-трансформация</p></div>', 'id="pb-num"', 'id="pb-per"',
+    order = ['data-i18n="pb.n">ИИ-сотрудники</p></div>', 'id="pb-num"', 'id="pb-per"',
              '<p class="pb-sk" id="pb-sk">', 'id="emp-n" type="range" min="0" max="1000" step="1" value="291"',
              'id="emp-in" type="text" inputmode="numeric"', '<ul class="pb-inc">',
-             'data-pick="strategy"><span data-i18n="s8.c.strategy">Начать ИИ-трансформацию</span>']
+             'data-pick="strategy"><span data-i18n="s8.c.strategy">Подобрать ИИ-сотрудников</span>']
     at = [card.index(k) for k in order]
     assert at == sorted(at), "порядок в рамке"
     assert card.rstrip().endswith('</a>'), "после кнопки в рамке ничего нет"
@@ -849,13 +850,13 @@ def test_pricing_controls_and_cards():
     # понятия владельца 06.12 (FR-SITE236): «диагностика ИИ-зрелости… ИИ-систематизация бизнеса… плейбук ИИ-трансформации, файлы для
     # внедрения ИИ-сотрудников… поддержка после запуска»
     assert [re.sub(r"<[^>]+>", "", t) for _, _, t in items] == ["Диагностика ИИ-зрелости — бесплатно", "ИИ-систематизация бизнеса",
-                                                               "Плейбук ИИ-трансформации", "Файлы для внедрения ИИ-сотрудников", "Поддержка после запуска"]
+                                                               "Плейбук ИИ-трансформации", "Готовые ИИ-сотрудники для", "Поддержка после запуска"]
     assert '<span data-i18n="pb.s1">Диагностика ИИ-зрелости — <b class="fr">бесплатно</b></span>' in card
     assert card.count("<li>") == 4 and card.count('<li class="pb-fl">') == 1 and "<b data-i18n=" not in card and "pb.v" not in html
     # «Файлы для внедрения ИИ-сотрудников» — значки в той же строке, сразу за текстом (FR-SITE253): Claude, Codex, n8n, Нейроний — в цвете,
     # каждый ссылкой на свою платформу (Нейроний — адрес по языку); «совместимо с» — только название группы для экранного диктора
     fl = card[card.index('<li class="pb-fl">'):card.index('</li>', card.index('<li class="pb-fl">'))]
-    assert ('<span><span data-i18n="pb.s4">Файлы для внедрения ИИ-сотрудников</span> <span class="pb-ic" role="group" aria-label="Совместимо с" '
+    assert ('<span><span data-i18n="pb.s4">Готовые ИИ-сотрудники для</span> <span class="pb-ic" role="group" aria-label="Совместимо с" '
             'data-i18n-aria="cw"><a class="pi-cl" href="https://claude.ai/" target="_blank" rel="noopener" title="Claude" aria-label="Claude">'
             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="') in fl
     assert re.findall(r'<a (?:id="ad-os" )?class="(pi-[a-z0-9]+)" href="([^"]+)"', fl) == [
@@ -867,8 +868,8 @@ def test_pricing_controls_and_cards():
     assert fl.endswith(">Nr</text></svg></a></span></span>") and "nr: 'Нейроний'," in html and "nr: 'Neuronium'," in html
     assert "cw: 'Совместимо с'," in html and "cw: 'Works with'," in html
     # по-английски — «AI Employees for» и значки за ним (FR-SITE271; владелец 07.12: «AI Employees for (... тут иконки)»); по-русски — как было
-    assert "'pb.s4': 'AI Employees for'," in html and "Deployment files" not in html and "Files to deploy AI employees" not in html
-    assert '<span data-i18n="pb.s4">Файлы для внедрения ИИ-сотрудников</span> <span class="pb-ic"' in html
+    assert "'pb.s4': 'Ready AI employees for'," in html and "Deployment files" not in html and "Files to deploy AI employees" not in html
+    assert '<span data-i18n="pb.s4">Готовые ИИ-сотрудники для</span> <span class="pb-ic"' in html   # (ред. 14.12, FR-SITE312: «он получает готовых сотрудников, которые у него работают»)
     assert "pb-cw" not in html and "'pb.cw'" not in html and "совместимо с</span>" not in html, "отдельной строки «совместимо с» нет"
     for r in (".pb-ic { display: inline-flex; align-items: center; gap: 0.6rem; vertical-align: -2px; white-space: nowrap; }",
               ".pb-ic svg { display: block; width: 15px; height: 15px; }",
@@ -876,9 +877,9 @@ def test_pricing_controls_and_cards():
               "@media (hover:hover) { .pb-ic a:hover { transform: translateY(-1px); filter: brightness(1.15); } }",
               ".pb-ic a:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }"):
         assert r in html, r
-    for k, v in (("pb.n", "AI Transformation"), ("pb.s1", 'AI Maturity Assessment — <b class="fr">Free</b>'),
-                 ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "AI Employees for"), ("pb.s5", "Support After Launch"),
-                 ("s8.c.strategy", "Start AI transformation")):
+    for k, v in (("pb.n", "AI Employees"), ("pb.s1", 'AI Maturity Assessment — <b class="fr">Free</b>'),
+                 ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "Ready AI employees for"), ("pb.s5", "Support After Launch"),
+                 ("s8.c.strategy", "Get your AI employees")):
         assert "'%s': '%s'" % (k, v) in html, k
     # убрано: «первый процесс — бесплатно», «Открывается и в Нейронии», тариф, разовая оплата, «закрытая модель», «программа установки»
     seen = re.sub(r"/\*.*?\*/", " ", re.sub(r"<!--.*?-->", " ", html, flags=re.S), flags=re.S)
@@ -1234,8 +1235,9 @@ def test_final_slide_without_path_block():
     # штата" — фиолет» — фиолетовые оба слова, «без» белое
     assert 'data-i18n="s10.l1">Масштабируйте <span class="go">бизнес</span></span>' in start and "без <span class=\"pv\">роста штата</span>" in start
     assert "'s10.l1': 'Scale <span class=\"go\">your business</span>', 's10.l2': 'not <span class=\"pv\">your headcount</span>'" in html
-    assert 'data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span>' in start
-    assert "'s10.cta': 'Start <span class=\"pv\">AI transformation</span>'" in html
+    # (ред. 14.12, FR-SITE312: «он получает готовых сотрудников, которые у него работают»)
+    assert 'data-i18n="s10.cta">Подобрать <span class="pv">ИИ-сотрудников</span>' in start
+    assert "'s10.cta': 'Get your <span class=\"pv\">AI employees</span>'" in html
     assert 'id="path"' not in html and 'id="pth"' not in html
     assert 'href="/privacy/ru/"' in start and 'href="/terms/ru/"' in start and 'class="legal st-legal"' in start
     assert "Антрополит" not in html
@@ -1344,7 +1346,7 @@ def test_compound_words_use_a_glyph_the_font_has():
     assert "&#8209;" not in html and "‑" not in html
     assert ".nw { white-space: nowrap; }" in html
     # «ИИ-трансформацию» с 06.12 — только в кнопке (её от переноса держит .btn), в заголовке «Диагностики» его нет (FR-SITE229)
-    for word in ("ИИ-сотрудников", "ИИ-трансформация"):
+    for word in ("ИИ-сотрудников", "ИИ-сотрудники"):   # FR-SITE312: «ИИ-трансформация» ушла из заголовков
         assert re.search(r'class="[^"]*\bnw\b[^"]*">' + word, html), word
 
 
@@ -2425,9 +2427,10 @@ def test_deploy_and_support_scenes():
     # «Установка»
     assert '<p class="kicker st"><span data-i18n="dp.k">Внедрение ИИ-сотрудников</span></p>' in dep and "'dp.k': 'AI employee deployment'" in html
     assert 'data-i18n="nav.deploy">Внедрение<' in html and "'nav.deploy': 'Deployment'" in html, "в меню — по-прежнему «Внедрение»"
-    assert ('<h2 class="h2 st" data-i18n="dp.h"><span class="l">Подключите <span class="pv nw">ИИ-сотрудников</span></span><span class="l">к '
-            'вашим <span class="go">системам</span></span></h2>') in dep, "«вашим» белым, «системам» оранжевым (FR-SITE256)"
-    assert """'dp.h': '<span class="l">Connect <span class="pv nw">AI Employees</span></span><span class="l">to <span class="go">your systems</span></span>'""" in html
+    # (ред. 14.12, FR-SITE312: «он получает готовых сотрудников, которые у него работают»): результат, а не действие клиента — «ИИ-сотрудники работают в ваших системах»
+    assert ('<h2 class="h2 st" data-i18n="dp.h"><span class="l"><span class="pv nw">ИИ-сотрудники</span> работают</span><span class="l">в '
+            'ваших <span class="go">системах</span></span></h2>') in dep, "«ваших» белым, «системах» оранжевым (FR-SITE256)"
+    assert """'dp.h': '<span class="l"><span class="pv nw">AI Employees</span> work</span><span class="l">in <span class="go">your systems</span></span>'""" in html
     for gone in ('data-i18n="dp.p"', "'dp.p'", "dpx-pf", "'dp.pf'", "Платформы:", "Platforms:"):
         assert gone not in html, ("подзаголовка и платформ нет", gone)
     # системы: у функции 3…5 рабочих, с разными значками; у каждой — подпись по-русски и по-английски, значок её результата и подпись
@@ -3367,8 +3370,8 @@ def test_headline_accents_0312():
     или в Codex — и готов будет агент»."""
     html = _html()
     hero = html[html.index('<section class="slide'):html.index("</h1>")]
-    assert '<span class="l" data-i18n="hero.l2">вашего <span class="go">бизнеса</span></span>' in hero, "FR-SITE234: «вашего» белым"
-    assert "'hero.l2': 'of <span class=\"go\">Your Business</span>'" in html
+    assert '<span class="l" data-i18n="hero.l2">для вашего <span class="go">бизнеса</span></span>' in hero, "FR-SITE234: «вашего» белым (ред. FR-SITE312: «для вашего»)"
+    assert "'hero.l2': 'for <span class=\"go\">Your Business</span>'" in html
     # ред. 04.12, ночь (FR-SITE201): «Расскажите, как вы работаете» — «как» белое, «вы работаете» — оранжевым;
     # ред. 06.12, ночь (FR-SITE234; владелец: «"Расскажите, как вы работаете" вы белым»): «вы» белым, оранжевым — «работаете»
     assert '<span class="l"><span class="pv">Расскажите</span>, как</span><span class="l">вы <span class="go">работаете</span></span>' in html
@@ -3482,12 +3485,15 @@ def test_hero_title_is_your_company():
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
     # владелец 03.12: «AI Transformation of Your Company — Your оранж»: «Your Company» — оранжевым целиком
     # ред. 06.12, ночь (FR-SITE234; владелец: «на главной "вашего бизнеса" и вашего белым»): RU — «вашего бизнеса», «вашего» белым
-    assert '<span class="l" data-i18n="hero.l2">вашего <span class="go">бизнеса</span></span>' in hero and "компании" not in hero.split("</h1>")[0]
-    assert 'aria-label="ИИ-трансформация вашего бизнеса"' in hero and "hero: 'ИИ-трансформация вашего бизнеса'," in html
+    # (ред. 14.12, FR-SITE312: «он получает готовых сотрудников, которые у него работают»): «Готовые ИИ-сотрудники / для вашего бизнеса», «вашего» белым, «бизнеса» оранжевым
+    assert '<span class="l" data-i18n="hero.l1">Готовые <span class="pv">ИИ-сотрудники</span></span>' in hero
+    assert '<span class="l" data-i18n="hero.l2">для вашего <span class="go">бизнеса</span></span>' in hero and "компании" not in hero.split("</h1>")[0]
+    assert 'aria-label="Готовые ИИ-сотрудники для вашего бизнеса"' in hero and "hero: 'Готовые ИИ-сотрудники для вашего бизнеса'," in html
     assert "ИИ-трансформация вашей компании" not in html
     # ред. 07.12 (FR-SITE273; владелец: «of Your Business надо»): EN — как RU, «AI Transformation / of Your Business», «of» белым,
     # «Your Business» оранжевым; подпись для экранного диктора — та же
-    assert "'hero.l2': 'of <span class=\"go\">Your Business</span>'" in html and "hero: 'AI transformation of your business'," in html
+    assert "'hero.l1': '<span class=\"pv\">AI Employees</span>', 'hero.l2': 'for <span class=\"go\">Your Business</span>'," in html
+    assert "hero: 'AI employees for your business'," in html
     assert "Your Company" not in html and "of your company" not in html
 
 
@@ -3843,8 +3849,9 @@ def test_owner_revision_06_12_evening():
     html = _html()
     js, css = _scenes()
     hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
-    assert '<span data-i18n="cta.diag"><span class="pv">ИИ-трансформация</span></span>' in hdr and "ИИ-диагностика" not in hdr
-    assert "'cta.diag': '<span class=\"pv\">AI Transformation</span>'," in html and "'cta.diag': 'Free" not in html
+    # (ред. 14.12, FR-SITE312: «он получает готовых сотрудников, которые у него работают»)
+    assert '<span data-i18n="cta.diag"><span class="pv">ИИ-сотрудники</span></span>' in hdr and "ИИ-диагностика" not in hdr
+    assert "'cta.diag': '<span class=\"pv\">AI Employees</span>'," in html and "'cta.diag': 'Free" not in html
     assert 'class="btn cta" href="https://strategy.andre.technology/?pkg=strategy' in hdr, "кнопка ведёт во вход стратегии (FR-SITE306)"
     # диагностика: на компьютере радар не поднимается над кружком по рамке (deskBub — только у сцен пути); шкалу и подпись из-под
     # кружка на невысоком окне убирает radClear (FR-SITE280), на 1024×768…1920×1080 он ничего не трогает; на телефоне — середина без кружка
@@ -3861,6 +3868,30 @@ def test_owner_revision_06_12_evening():
 
 
 # ── 13.12: прогон тремя персонами — правки владельца (FR-SITE305…308, FR-SITE11) ─────────────────
+
+def test_positioning_ready_ai_employees():
+    """FR-SITE312 (владелец 14.12: «я хочу как бы сайт немножко переделать… он получает готовых сотрудников, которые у него работают. Вот
+    что получает клиент»; «я не хочу переделывать эту озвучку… не хочу много чего менять»). Сайт продаёт результат — готовых
+    ИИ-сотрудников; путь (диагностика → маппинг → плейбук → внедрение → поддержка) остаётся тем, как их подбирают. Меняется рамка:
+    первый экран «Готовые ИИ-сотрудники для вашего бизнеса», кнопка у каждого экрана и в рамке цен — «Подобрать ИИ-сотрудников», кнопка
+    шапки — «ИИ-сотрудники», «Внедрение» — «ИИ-сотрудники работают в ваших системах», цены — «ИИ-сотрудники в одной подписке» и
+    «Готовые ИИ-сотрудники для» Claude, Codex, n8n, Нейроний; заголовок вкладки и превью ссылки — так же. Ролики, экраны и их порядок —
+    как были: озвучка уже говорит про AI-сотрудников («люди становятся их менеджерами»). «ИИ-трансформация» остаётся в описаниях для
+    поиска и у страниц кейсов (их заголовки — запросы поисковиков), из заголовков и кнопок главной ушла."""
+    html = _html()
+    deck = html[html.index('<section class="slide'):html.rindex('</section>')]
+    seen = re.sub(r"<!--.*?-->", " ", deck, flags=re.S)
+    for x in re.findall(r'<h[12] class="h[12][^"]*"[^>]*>.*?</h[12]>', seen, re.S) + re.findall(r'<a class="btn[^"]*"[^>]*>.*?</a>', seen, re.S):
+        assert "ИИ-трансформац" not in x, x
+    assert html.count('<span data-i18n="s10.cta">Подобрать <span class="pv">ИИ-сотрудников</span></span>') == 12
+    assert "UI = { ru: { listen: 'Послушать', title: 'Готовые ИИ-сотрудники для бизнеса | Andre AI Technologies' }, en: { listen: 'Listen', title: 'AI Employees for Your Business | Andre AI Technologies' } };" in html
+    bp = _read("tools/build_case_pages.py")
+    assert "'go': 'Подобрать ИИ-сотрудников', 'diag': 'ИИ-сотрудники'," in bp and "'go': 'Get your AI employees', 'diag': 'AI Employees'," in bp
+    assert "'title': '{t} — кейс ИИ-трансформации | Andre AI'," in bp, "заголовки страниц кейсов для поисковиков — как были"
+    # ролики не перезаписывали: озвучка первого экрана — про AI-сотрудников и людей-менеджеров
+    js = html[html.index("  /* heads:start */\n"):html.index("  /* heads:end */\n")]
+    assert '"делегировать AI-сотрудникам."' in js and '"люди становятся их менеджерами."' in js
+
 
 def test_turnkey_block_before_cases_opens_its_own_window():
     """FR-SITE310 (владелец 14.12: «про консалтинг это будет в целом отдельный блок до кейсов типа если вам надо сделать это так… давай
@@ -3954,7 +3985,7 @@ def test_price_card_has_no_secured_model_label():
     «AI Transformation»: ни замка, ни «Защищённая ИИ-модель» / «Secured AI model» — ни в разметке, ни в переводе, ни в стилях."""
     html = _html()
     sec = html[html.index('<section class="slide" id="pricing"'):html.index('</section>', html.index('<section class="slide" id="pricing"'))]
-    assert '<div class="pb-top"><p class="pb-name" data-i18n="pb.n">ИИ-трансформация</p></div>' in sec
+    assert '<div class="pb-top"><p class="pb-name" data-i18n="pb.n">ИИ-сотрудники</p></div>' in sec   # FR-SITE312
     assert "fa-lock" not in sec and "pb-lock" not in html and "pb.lock" not in html
     seen = re.sub(r"/\*.*?\*/", " ", re.sub(r"<!--.*?-->", " ", html, flags=re.S), flags=re.S)
     assert "Защищённая ИИ-модель" not in seen and "Secured AI model" not in seen
@@ -4000,17 +4031,18 @@ def test_preview_is_english_and_current():
     head = html.split("</head>")[0]
     assert "Нейроний и 3 месяца" not in head and "3 months of team training" not in head and "team training with a mentor" not in head
     og = dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[a-z:_]+)" content="([^"]*)">', head))
-    assert og["og:title"] == og["twitter:title"] == "AI Transformation of Your Business | Andre AI Technologies"
+    assert og["og:title"] == og["twitter:title"] == "AI Employees for Your Business | Andre AI Technologies"   # FR-SITE312
     assert og["og:description"] == og["twitter:description"] and "without growing headcount" in og["og:description"]
     assert og["og:image"] == og["twitter:image"] == "https://andre.technology/assets/og/home-en.jpg"
     assert og["og:locale"] == "en_US" and og["og:locale:alternate"] == "ru_RU" and og["og:image:type"] == "image/jpeg"
     assert not re.search("[А-Яа-яЁё]", "".join(v for k, v in og.items()))
-    assert '<meta name="description" content="Рост бизнеса без роста штата: диагностика ИИ-зрелости, карта процессов' in head
+    assert '<meta name="description" content="Рост бизнеса без роста штата: готовые ИИ-сотрудники под процессы вашей компании' in head
+    assert "<title>Готовые ИИ-сотрудники для бизнеса | Andre AI Technologies</title>" in head
     from PIL import Image  # noqa: E402
     im = Image.open(os.path.join(_ROOT, "assets", "og", "home-en.jpg"))
     assert im.size == (1200, 630) and os.path.getsize(os.path.join(_ROOT, "assets", "og", "home-en.jpg")) < 300 * 1024
     tpl = _read("tools/og/home-en.html")
-    assert "AI Transformation" in tpl and "andre_ai.jpg" in tpl and "$100" not in tpl
+    assert '<span class="v">AI Employees</span><br>for your <span class="o">business</span>' in tpl and "andre_ai.jpg" in tpl and "$100" not in tpl
     assert "/assets/og/home-en.jpg" in _read("tools/build_pages.py") and "/assets/og/home-en.jpg" in _read("tools/build_case_pages.py")
 
 

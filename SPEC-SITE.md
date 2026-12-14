@@ -9484,3 +9484,24 @@ Story: владелец 14.12: «на сайте где про ИИ тест д�
 Тесты: `test_site.test_maturity_starts_with_where_to_begin_and_a_continuous_bar`,
 `test_site.test_diagnostic_buttons_lead_to_maturity_in_the_visitor_language`, `test_site.test_start_buttons_lead_into_the_strategy`,
 `test_site.test_every_stage_leads_into_the_product`.
+
+### FR-SITE312 — Позиционирование: готовые ИИ-сотрудники, а не процесс (ред. FR-SITE165, FR-SITE205, FR-SITE198, FR-SITE234, FR-SITE256, FR-SITE300)
+
+Story: владелец 14.12: «я хочу как бы сайт немножко переделать… он получает готовых сотрудников, которые у него работают. Вот что
+получает клиент. И под это мне нужно подогнать»; «я не хочу переделывать эту озвучку… конечно, я не хочу много чего менять».
+
+Требование: сайт продаёт результат — готовых ИИ-сотрудников; путь (диагностика → маппинг → плейбук → внедрение → поддержка) остаётся
+тем, как их подбирают и ставят. Меняется только рамка, экраны, сцены, порядок и ролики — как были (озвучка уже говорит «часть работы
+можно делегировать AI-сотрудникам… люди становятся их менеджерами»):
+- первый экран — «Готовые ИИ-сотрудники / для вашего бизнеса» / «AI Employees / for Your Business», над ним — «Рост бизнеса без роста штата»;
+- кнопка у каждого экрана и в рамке цен — «Подобрать ИИ-сотрудников» / «Get your AI employees»; кнопка шапки — «ИИ-сотрудники» /
+  «AI Employees» (и у страниц кейсов);
+- «Внедрение» — «ИИ-сотрудники работают / в ваших системах» / «AI Employees work / in your systems»;
+- цены — «ИИ-сотрудники / в одной подписке», название рамки «ИИ-сотрудники», пункт «Готовые ИИ-сотрудники для» + Claude, Codex, n8n,
+  Нейроний / «Ready AI employees for»;
+- заголовок вкладки, описание и превью ссылки — «Готовые ИИ-сотрудники для бизнеса» / «AI Employees for Your Business».
+«ИИ-трансформация» остаётся в описаниях для поиска и в заголовках страниц кейсов; из заголовков и кнопок главной уходит.
+
+Тесты: `test_site.test_positioning_ready_ai_employees` и обновлённые проверки экранов (`test_hero_title_is_your_company`,
+`test_every_stage_leads_into_the_product`, `test_pricing_controls_and_cards`, `test_deploy_and_support_scenes`,
+`test_preview_is_english_and_current`), `test_cases.test_case_header_cta`.

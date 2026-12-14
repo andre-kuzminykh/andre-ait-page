@@ -443,7 +443,7 @@ def test_case_header_cta():
     """FR-SITE300: кнопка в шапке кейса — «ИИ-трансформация» / «AI Transformation», как на главной (владелец 11.12: «"ИИ диагностика"
     неровно и пусть будет ИИ-трансформация»). Неразрывного дефиса «‑» на страницах кейсов нет: в JetBrains Mono его нет, и он
     рисовался чужим шрифтом."""
-    want = {"ru": "ИИ-трансформация", "en": "AI Transformation"}
+    want = {"ru": "ИИ-сотрудники", "en": "AI Employees"}   # ред. 14.12 (FR-SITE312)
     cta = re.compile(r'<a class="btn cta" href="([^"]+)">([^<]+)<')
     nb = []
     for lang, top in (("en", os.path.join(_ROOT, "cases")), ("ru", os.path.join(_ROOT, "cases", "ru"))):
@@ -1325,7 +1325,7 @@ def test_render_header_cta_fits():
                 r = pg.evaluate("""() => { const c = document.querySelector('.cta'), b = c.getBoundingClientRect(),
                     l = document.querySelector('.hdr .logo').getBoundingClientRect(), g = document.querySelector('.hdr-r').getBoundingClientRect();
                     return { t: c.textContent.trim(), r: b.right, h: b.height, gap: g.left - l.right, fit: c.scrollWidth <= c.clientWidth }; }""")
-                assert r["t"] == ("ИИ-трансформация" if lang == "ru" else "AI Transformation"), (lang, size, r)
+                assert r["t"] == ("ИИ-сотрудники" if lang == "ru" else "AI Employees"), (lang, size, r)
                 assert r["r"] <= size[0] and r["h"] < 70 and r["gap"] >= 8 and r["fit"], (lang, size, r)
                 _clean(pg, (lang, size))
             finally:
