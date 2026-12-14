@@ -9473,7 +9473,9 @@ Story: владелец 14.12: «про консалтинг это будет �
 «Внедрить под ключ» — в продукт `/contour` на языке посетителя (без скрипта — туда же сразу). Пока окно открыто, экраны не листаются;
 крестик и Esc — назад на тот же экран. Своего ролика у экрана пока нет (запись за владельцем) — кружок играет общий.
 
-Тесты: `test_site.test_turnkey_block_before_cases_opens_its_own_window`, `test_site.test_render_turnkey_window` (Chromium),
+Ред. 14.12 (FR-SITE315): экрана `#turnkey` нет — окно открывает строка в рамке цен.
+
+Тесты: `test_site.test_closed_contour_line_in_pricing_opens_window`, `test_site.test_render_closed_contour_window` (Chromium),
 `test_site.test_slides_in_order`, `test_site.test_automation_replaces_implementation`.
 
 ### FR-SITE311 — На экране ИИ-теста кнопка «ИИ-диагностика» (ред. FR-SITE205, FR-SITE306)
@@ -9555,5 +9557,21 @@ Story: владелец 14.12: «"готовые" сотрудники не го
   разворачивает закрытый контур со своей моделью, ИИ-сотрудники работают внутри, а мы остаёмся на поддержке», второй пункт — «Своя
   модель и ИИ-сотрудники»; строки «Неделя после получения доступов» и слова «неделя» нет.
 
-Тесты: `test_site.test_turnkey_block_before_cases_opens_its_own_window`, `test_site.test_hero_title_is_your_company`,
+Тесты: `test_site.test_closed_contour_line_in_pricing_opens_window`, `test_site.test_hero_title_is_your_company`,
 `test_site.test_pricing_controls_and_cards`, `test_site.test_positioning_ready_ai_employees`, `test_site.test_preview_is_english_and_current`.
+
+### FR-SITE315 — «Под ключ» — строка в ценах, а не экран (ред. FR-SITE310, FR-SITE314)
+
+Story: владелец 14.12 про экран «Под ключ» (три плашки «Плейбук → ИИ-сотрудники → Ваша команда» и значки консультантов): «на скрине
+это херня»; из двух вариантов — сцена в стиле остальных или строка в ценах — «2».
+
+Требование: отдельного экрана «Под ключ» нет — на главной снова десять экранов, у каждого свой ролик. В рамке цен между пунктами и
+кнопкой — строка «Нужен закрытый контур?» / «Need a private deployment?»: значок сервера, текст приглушённый (как пункты, но ссылкой),
+одним цветом, как вся рамка, без замка (FR-SITE309); на телефоне — 12 px и плотнее вместе с ценами (`--pq`). Строка открывает прежнее окно `#tkx` (надзаголовок
+«Закрытый контур», цена $990 / $590 / $490, что получаете, «Внедрить под ключ» → /contour); без скрипта ведёт прямо в /contour.
+Строка не уходит под кружок и не мешает раскладке цен, которая уводит кнопку от кружка (FR-SITE278).
+
+Проверено в браузере: 390×844, 360×640 (RU и EN), 1024×768, 1440×900 — строка над кнопкой, переполнения нет, окно открывается и
+закрывается, экран не меняется.
+
+Тесты: `test_site.test_closed_contour_line_in_pricing_opens_window`, `test_site.test_render_closed_contour_window` (Chromium).

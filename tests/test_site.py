@@ -79,7 +79,7 @@ def _attr(tag, name):
 
 # ── FR-SITE95: устройство главной ──────────────────────────────────────────
 
-SLIDES = ["hero", "maturity", "mapping", "playbook", "deploy", "support", "turnkey",
+SLIDES = ["hero", "maturity", "mapping", "playbook", "deploy", "support",
           "cases", "pricing", "faq", "start"]
 
 
@@ -660,8 +660,8 @@ def test_every_stage_leads_into_the_product():
     html = _html()
     assert "Узнать об ИИ-мозге" not in html and "Discover AI Brain" not in html and "andre.technology/ai-strategy/" not in html
     assert "Обучаем" not in html and "nav.training" not in html and "nav.change" not in html
-    # ред. 14.12: у экрана ИИ-теста — «ИИ-диагностика» (FR-SITE311), у «Под ключ» — «Состав и цена» (FR-SITE310)
-    home = {"hero": 1, "maturity": 0, "mapping": 2, "playbook": 2, "deploy": 2, "support": 2, "turnkey": 0, "cases": 0, "pricing": 0, "faq": 2,
+    # ред. 14.12: у экрана ИИ-теста — «ИИ-диагностика» (FR-SITE311)
+    home = {"hero": 1, "maturity": 0, "mapping": 2, "playbook": 2, "deploy": 2, "support": 2, "cases": 0, "pricing": 0, "faq": 2,
             "start": 1}
     secs = dict((m.group(1), m.group(0)) for m in re.finditer(r'<section class="slide[^"]*" id="([a-z]+)".*?</section>', html, re.S))
     assert list(secs) == SLIDES, list(secs)
@@ -673,7 +673,7 @@ def test_every_stage_leads_into_the_product():
     assert "'s10.cta': 'Get your <span class=\"pv\">AI employees</span>'" in html
     for sid, n in home.items():
         s = secs[sid]
-        if n == 2 or sid in ("maturity", "turnkey"):
+        if n == 2 or sid == "maturity":
             assert s.count(' cta-s">') == 1 and s.count(' cta-v">') == 1 and s.index(' cta-s">') < s.index(' cta-v">'), sid
     assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=strategy' in secs["hero"]
     assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=strategy' in secs["start"]
@@ -3324,9 +3324,9 @@ def test_automation_replaces_implementation():
     role_ru, role_en = '<span class="role" data-i18n="speaker.role">ИИ-консультант</span>', "'speaker.role': 'AI Consultant',"
     assert role_ru in html and role_en in html and 'speaker.role">ИИ-ассистент' not in html and "'speaker.role': 'AI assistant'" not in html
     low = low.replace(role_ru, " ").replace(role_en, " ")
-    # ред. 14.12 (FR-SITE310; владелец: «про консалтинг это будет в целом отдельный блок до кейсов»): консалтинг вернулся одним экраном
-    # «Под ключ» и его окном — вне них слов о консультантах и консалтинге по-прежнему нет
-    for a, b in (('<section class="slide" id="turnkey"', '</section>'), ('<div class="tkx" id="tkx"', '<div class="mw" id="mw">')):
+    # ред. 14.12 (FR-SITE310, FR-SITE315; владелец: «про консалтинг это будет в целом отдельный блок»): консалтинг вернулся окном
+    # «Под ключ» (его открывает строка в ценах) — вне окна слов о консультантах и консалтинге по-прежнему нет
+    for a, b in (('<div class="tkx" id="tkx"', '<div class="mw" id="mw">'),):
         i = low.index(a); low = low[:i] + low[low.index(b, i):]
     for k in re.findall(r"'(tkx?\.[a-z0-9]+)'", html):
         low = re.sub(r"'%s': '(?:[^'\\]|\\.)*'," % re.escape(k), " ", low)
@@ -3746,8 +3746,8 @@ def test_head_clip_per_screen():
     assert "  /* Собрано tools/cut_heads.py из assets/heads/*.srt и таблицы разрезов — правьте их, не этот участок */\n  var HEADS = {" in js
     heads = re.findall(r"^    (\w+): \{ label: \{ ru: \"([^\"]+)\", en: \"([^\"]+)\" \}, src: \{ ru: \"([^\"]+)\", en: \"([^\"]+)\" \},\n"
                        r"      cues: \{ ru: (\[.*?\]),\n              en: (\[.*?\]) \} \}", js, re.M)
-    # у экрана «Под ключ» (FR-SITE310) своего ролика пока нет — запись за владельцем; до неё кружок играет общий ролик
-    assert [x[0] for x in heads] == [x for x in SLIDES if x != "turnkey"], [x[0] for x in heads]
+    # экрана «Под ключ» нет (FR-SITE315) — у каждого из десяти экранов свой ролик, как до FR-SITE310
+    assert [x[0] for x in heads] == SLIDES, [x[0] for x in heads]
     big = ("hero", "start")
     for k, (sid, lru, len_, sru, sen, cru, cen) in enumerate(heads):
         for lang, src, cues in (("ru", sru, cru), ("en", sen, cen)):
@@ -3938,45 +3938,41 @@ def test_faq_about_ai_employees_and_headcount_now():
     assert 'aria-label="Сотрудников сейчас" data-i18n-aria="emp"' in html and 'aria-label="Сотрудников сейчас, числом" data-i18n-aria="empn"' in html
     assert "emp: 'Сотрудников сейчас', empn: 'Сотрудников сейчас, числом'," in html and "emp: 'Employees now', empn: 'Employees now, as a number'," in html
 
-def test_turnkey_block_before_cases_opens_its_own_window():
-    """FR-SITE310 (владелец 14.12: «про консалтинг это будет в целом отдельный блок до кейсов типа если вам надо сделать это так… давай
-    вариант накинем и там отдельно это будет открываться»). Экран «Под ключ» — сразу перед кейсами: надзаголовок «Консалтинг», заголовок
-    «Нужно под ключ? / Сделаем в вашем контуре», кнопка «Состав и цена» (на компьютере — под заголовком, на телефоне — под рисунком),
-    рисунок — рамка «Ваш контур» (плейбук → ИИ-сотрудники → ваша команда) и пять консультантов. Кнопка открывает окно #tkx: цена из
-    продукта ($990 внедрение и первый месяц, дальше $590 в месяц, $490 — если серверы оплачиваете сами), что получаете — общими словами
-    (владелец 14.12: «может просто написать Готовые ИИ-сотрудники, плейбук — что-то абстрактное»): без RAG, RunPod и ролей; срок,
-    кнопка в продукт /contour на языке посетителя. Без скрипта кнопка ведёт прямо в /contour. Пока окно открыто,
-    экраны не листаются. Без «защищённой» (FR-SITE309)."""
+def test_closed_contour_line_in_pricing_opens_window():
+    """FR-SITE310 → FR-SITE315 (владелец 14.12: «То, что под ключ, это… дополнительно ты разворачиваешь закрытый контур… если нужно,
+    чтобы… закрытая модель, данные не утекали… свое решение»; про экран «Под ключ» — «на скрине это херня», из двух вариантов — «2»):
+    отдельного экрана нет — экранов снова десять, как роликов. В рамке цен между пунктами и кнопкой — строка «Нужен закрытый контур?» /
+    «Need a private deployment?» (замок, стрелка); она открывает окно #tkx: надзаголовок «Закрытый контур», «ИИ под ключ в вашем
+    контуре», «Дополнительно к подписке — когда данные не должны уходить наружу…», цена из продукта ($990 внедрение и первый месяц,
+    дальше $590 в месяц, $490 — если серверы оплачиваете сами), что получаете — общими словами, без RAG, RunPod и ролей; без срока
+    («Неделя — это я не знаю, кто говорит», FR-SITE314) и без «защищённой» (FR-SITE309); кнопка в продукт /contour на языке
+    посетителя. Без скрипта строка ведёт прямо в /contour. Пока окно открыто, экраны не листаются."""
     html = _html()
-    assert SLIDES.index("turnkey") + 1 == SLIDES.index("cases")
-    sec = html[html.index('<section class="slide" id="turnkey" data-head="bubble">'):]
-    sec = sec[:sec.index('</section>')]
-    assert ('<h2 class="h2 st" data-i18n="tk.h"><span class="l">Нужно <span class="pv">под ключ</span>?</span><span class="l">Сделаем '
-            '<span class="go">в вашем контуре</span></span></h2>') in sec
-    # ред. 14.12, FR-SITE314 (владелец: «под ключ… дополнительно ты разворачиваешь закрытый контур»; «Неделя — это я не знаю, кто
-    # говорит»): надзаголовок «Закрытый контур», под рамкой — «Дополнительно к подписке», срока нет
-    assert '<span data-i18n="tk.k">Закрытый контур</span>' in sec and '<span data-i18n="tk.team">Дополнительно к подписке</span>' in sec
-    assert "'tk.k': 'Private deployment'," in html and "'tk.team': 'On top of your subscription'," in html
-    opens = re.findall(r'<a class="btn btn-s" href="([^"]+)"[^>]*data-tk-open><span data-i18n="tk.cta">Состав и <span class="pv">цена</span></span>', sec)
-    assert opens == ["https://strategy.andre.technology/contour?lang=ru"] * 2 and sec.count(' cta-s">') == 1 and sec.count(' cta-v">') == 1
-    assert [re.sub(r"<[^>]+>", "", x) for x in re.findall(r'<div class="tk-n (?:sys|ai|hu)">(.*?)</div>', sec)] == ["Плейбук", "ИИ-сотрудники", "Ваша команда"]
+    assert 'id="turnkey"' not in html and "turnkey" not in SLIDES and ".tk-box" not in html and ".tk-ln" not in html
+    for k in ("tk.h", "tk.cta", "tk.lb", "tk.n1", "tk.n2", "tk.n3", "tk.team"):
+        assert "'%s'" % k not in html and 'data-i18n="%s"' % k not in html, k
+    card = html[html.index('<article class="pb-card" data-pkg="strategy">'):html.index('</article>')]
+    tk = ('<a class="pb-tk" href="https://strategy.andre.technology/contour?lang=ru" data-href-ru="https://strategy.andre.technology/contour?lang=ru" '
+          'data-href-en="https://strategy.andre.technology/contour?lang=en" data-tk-open><i class="fa-solid fa-server" aria-hidden="true"></i>'
+          '<span data-i18n="pb.tk">Нужен закрытый контур?</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>')
+    assert card.count(tk) == 1 and card.index("</ul>") < card.index(tk) < card.index('id="pb-go"'), "строка — под пунктами, над кнопкой"
+    assert html.count("data-tk-open>") == 1 and "'pb.tk': 'Need a private deployment?'," in html
     win = html[html.index('<div class="tkx" id="tkx" hidden role="dialog" aria-modal="true" aria-labelledby="tkx-h">'):]
-    win = win[:win.index('<!-- «Написать Андрею»')]
+    win = win[:win.index('<div class="mw" id="mw">')]
+    assert '<p class="kicker"><span data-i18n="tk.k">Закрытый контур</span></p>' in win and "'tk.k': 'Private deployment'," in html
     assert '<span class="num">990</span>' in win and "Дальше $590 в месяц — работа модели и поддержка" in win and "Или $490 за внедрение, если серверы оплачиваете сами" in win
+    assert win.count("Дополнительно к подписке") == 1 and "закрытый контур со своей моделью" in win
     steps = re.findall(r'<b data-i18n="tkx\.s(\d)">([^<]+)</b></p>', win)
     assert steps == [("1", "Плейбук ИИ-трансформации"), ("2", "Своя модель и ИИ-сотрудники"), ("3", "Приложение для команды"),
                      ("4", "Поддержка после запуска")], steps
-    plain = re.sub(r"<!--.*?-->", " ", sec + win, flags=re.S)
-    for w in ("RAG", "RunPod", "дообуч", "Chief AI Officer", "AI Engineer"):
+    plain = re.sub(r"<!--.*?-->", " ", win, flags=re.S)
+    for w in ("RAG", "RunPod", "дообуч", "Chief AI Officer", "AI Engineer", "недел", "eek", "Готов", "eady AI", "ащищ", "ecure"):
         assert w not in plain, w
+    assert "tkx.sla" not in html
     assert 'id="tkx-go" href="https://strategy.andre.technology/contour?lang=ru" data-href-ru="https://strategy.andre.technology/contour?lang=ru" ' \
            'data-href-en="https://strategy.andre.technology/contour?lang=en"' in win
-    assert win.count("Дополнительно к подписке") == 1 and "закрытый контур со своей моделью" in win
     assert '<button type="button" class="cx-x tkx-x" id="tkx-x"' in win
-    for gone in ("недел", "eek", "tkx.sla", "Готов", "eady AI"):
-        assert gone not in sec + win and gone not in html[html.index("'tk.k'"):html.index("'tkx.go'")], gone
-    for k in ("tk.k", "tk.h", "tk.cta", "tk.lb", "tk.n1", "tk.n2", "tk.n3", "tk.team", "tkx.h", "tkx.lead", "tkx.per", "tkx.then", "tkx.alt",
-              "tkx.s1", "tkx.d1", "tkx.s4", "tkx.d4", "tkx.team", "tkx.go"):
+    for k in ("tk.k", "pb.tk", "tkx.h", "tkx.lead", "tkx.per", "tkx.then", "tkx.alt", "tkx.s1", "tkx.d1", "tkx.s4", "tkx.d4", "tkx.team", "tkx.go"):
         assert "    '%s': " % k in html or ", '%s': " % k in html, k
     assert "'tkx.then': 'Then $590 a month — running the model and support'" in html and "'tkx.s5'" not in html and "'tkx.sup'" not in html
     for g in ("state.leadOpen || state.cxOpen || state.tkOpen || state.mwOpen || menu.classList.contains('open')) return;",
@@ -3984,14 +3980,12 @@ def test_turnkey_block_before_cases_opens_its_own_window():
               "if (state.cxOpen || state.tkOpen || state.mwOpen) return;",
               "$$('[data-tk-open]').forEach(function (a) { a.addEventListener('click', tkOpen); });"):
         assert g in html, g
-    seen = re.sub(r"<!--.*?-->", " ", sec + win, flags=re.S)
-    assert "ащищ" not in seen and "ecure" not in seen
-    assert "@media (prefers-reduced-motion: reduce) { .tk-ln::after { animation: none; display: none; } .tkx { animation: none; } }" in html
+    assert "@media (prefers-reduced-motion: reduce) { .tkx { animation: none; } }" in html
 
 
-def test_render_turnkey_window():
-    """FR-SITE310 в Chromium: на телефоне и компьютере экран «Под ключ» без переполнения; кнопка открывает окно, колесо не уводит с экрана,
-    Esc закрывает окно и оставляет на том же экране."""
+def test_render_closed_contour_window():
+    """FR-SITE315 в Chromium: на телефоне (обычном и невысоком) и компьютере строка «Нужен закрытый контур?» видна в рамке цен над
+    кнопкой и не уходит под кружок; нажатие открывает окно, колесо не уводит с экрана, Esc закрывает окно и оставляет на ценах."""
     try:
         import playwright.sync_api  # noqa: F401
     except ImportError:
@@ -4003,27 +3997,28 @@ def test_render_turnkey_window():
     base, _b2, _s, _sub, stop = C.servers()
     browser = C.launch(C.playwright())
     try:
-        for size, touch in (((390, 844), True), ((1440, 900), False)):
-            ctx, pg = C.new_page(browser, size, lang="ru", touch=touch)
+        for size, touch, lang in (((390, 844), True, "ru"), ((360, 640), True, "en"), ((1440, 900), False, "ru")):
+            ctx, pg = C.new_page(browser, size, lang=lang, touch=touch)
             errs = []
             pg.on("pageerror", lambda e: errs.append(str(e)))
-            pg.goto(base + "/?lang=ru#turnkey", wait_until="load")
-            pg.wait_for_function("document.querySelector('.slide.on') && document.querySelector('.slide.on').id === 'turnkey'")
-            pg.wait_for_timeout(900)
+            pg.goto(base + "/?lang=%s#pricing" % lang, wait_until="load")
+            pg.wait_for_function("document.querySelector('.slide.on') && document.querySelector('.slide.on').id === 'pricing'")
+            pg.wait_for_timeout(1200)
             assert not pg.evaluate("document.documentElement.scrollWidth > innerWidth"), size
-            box = pg.evaluate("(() => { const r = document.querySelector('#turnkey .tk-box').getBoundingClientRect(), n = Array.from("
-                              "document.querySelectorAll('#turnkey .tk-n')).map(e => e.getBoundingClientRect()); "
-                              "return n.every(q => q.left >= r.left - 0.5 && q.right <= r.right + 0.5); })()")
-            assert box, "карточки — внутри рамки"
-            pg.locator("#turnkey [data-tk-open]:visible").first.click()
+            geo = pg.evaluate("(() => { const R = e => e.getBoundingClientRect(), t = R(document.querySelector('.pb-tk')), "
+                              "g = R(document.querySelector('#pb-go')), p = document.querySelector('#bubble-probe'), b = p && p.offsetWidth ? R(p) : null; "
+                              "return { tb: t.bottom, gt: g.top, h: t.height, under: !!b && t.right > b.left && t.bottom > b.top, vh: innerHeight }; })()")
+            assert 0 < geo["h"] < 30 and geo["tb"] <= geo["gt"] and geo["tb"] < geo["vh"], (size, geo)
+            assert not geo["under"], (size, "строка не под кружком", geo)
+            pg.locator("#pricing .pb-tk").click()
             pg.wait_for_timeout(400)
             assert pg.evaluate("!document.querySelector('#tkx').hidden")
             pg.mouse.wheel(0, 700)
             pg.wait_for_timeout(500)
-            assert pg.evaluate("document.querySelector('.slide.on').id") == "turnkey", "пока окно открыто, экраны не листаются"
+            assert pg.evaluate("document.querySelector('.slide.on').id") == "pricing", "пока окно открыто, экраны не листаются"
             pg.keyboard.press("Escape")
             pg.wait_for_timeout(300)
-            assert pg.evaluate("document.querySelector('#tkx').hidden && document.querySelector('.slide.on').id === 'turnkey'")
+            assert pg.evaluate("document.querySelector('#tkx').hidden && document.querySelector('.slide.on').id === 'pricing'")
             assert not errs, errs
             ctx.close()
     finally:
