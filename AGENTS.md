@@ -84,7 +84,8 @@
    `git clone -b claude/gracious-ptolemy-n6q6gj https://github.com/andre-kuzminykh/andre-ai-cases ../andre-ai-cases`
    (без неё `build_cases.py` не собирает, а тест сверки с базой пропускается; страницы кейсов собираются и без неё).
    Незаконченное по кейсам и открытые вопросы к владельцу — `HANDOFF.md`; по главной, юридическим страницам и диагностике
-   (серия FR-SITE305…324, решения владельца, прогон персон `tools/personas/walk.js`) — `HANDOFF-SITE.md`.
+   (серия FR-SITE305…325, решения владельца, прогон персон `tools/personas/walk.js`) — `HANDOFF-SITE.md`, ветка `claude/site-analysis`;
+   анализ сайта и задание следующему агенту — `analysis/README.md`, `analysis/TASK.md` (на сайт не выкладываются, FR-SITE325).
 2. Проверки в браузере в тестах (`test_site`, `test_partners`) — через Python-Playwright той же версии, что у предустановленного
    Chromium (в облачной сессии 08.12 — 1.63.0): `pip install --target <папка> playwright==1.63.0` и `PYTHONPATH=<папка>`;
    `playwright install` не запускать. Без пакета браузерные проверки пропускаются. Свои проверки вёрстки — Node Playwright

@@ -312,6 +312,16 @@ def test_legal_company_in_cyprus():
     assert '"address": { "@type": "PostalAddress", "addressCountry": "CY" }' in _html()
 
 
+def test_site_analysis_is_kept_but_not_deployed():
+    """FR-SITE325 (владелец 15.12: «подпиши эту ветку как анализ сайта и следующему агенту задание дай»): анализ сайта и задание
+    следующему агенту лежат в analysis/, а выкладка их на сайт не отдаёт — иначе внутренние заметки стали бы страницами."""
+    for f in ("README.md", "TASK.md", "diagnostic.md"):
+        assert os.path.isfile(os.path.join(_ROOT, "analysis", f)), "нет analysis/%s" % f
+    wf = open(os.path.join(_ROOT, ".github/workflows/deploy-pages-manual.yml"), encoding="utf-8").read()
+    assert "--exclude=./analysis " in wf, "деплой выкладывает analysis/ на сайт"
+    assert "HANDOFF-SITE.md" in open(os.path.join(_ROOT, "analysis", "TASK.md"), encoding="utf-8").read()
+
+
 def test_legal_refund_section():
     """FR-SITE323 (владелец 14.12: «Возврат денег надо, как и везде, сделать… за потраченные токены только взять, а остальное
     вернуть»): в условиях — раздел «Возврат денег» (#refund) сразу после «Подписки и оплаты»: 14 дней, удерживаются только
