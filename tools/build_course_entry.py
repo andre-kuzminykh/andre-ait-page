@@ -222,7 +222,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{{FONT_CSS}}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- значки и логотип — со своего домена: cdnjs и i.ibb.co в части сетей не открываются (FR-SITE305) -->
+<link rel="stylesheet" href="/assets/fa/css/all.min.css">
 
 <style>
   /* ============================================================
@@ -490,7 +491,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="header-row">
       <div class="header-left">
         <button class="logo-btn" aria-label="{{HOME_LABEL}}" onclick="location.href='https://andre.technology'">
-          <img class="logo-img" src="https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png" alt="Andre AI">
+          <img class="logo-img" src="/assets/ait-logo.png" alt="Andre AI">
         </button>
       </div>
       <div class="header-right">
