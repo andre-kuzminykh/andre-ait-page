@@ -25,6 +25,7 @@ UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
 # Директива ЕС 2011/83/EU (на Кипре — закон 133(I)/2013): 14 дней на отказ от дистанционного договора; за услугу, начатую
 # по просьбе потребителя, — соразмерная плата (ст. 14(3)); возврат тем же способом оплаты за 14 дней без комиссий. Удержать
 # только израсходованные токены по цене поставщика — не больше соразмерной платы; для компаний условия договорные.
+# «14 дней» в разделе возврата — с неразрывным пробелом: на телефоне «14» оставалось в конце строки (снимки 15.12).
 UPDATED_BY_KIND = {"privacy": {"en": "December 14, 2026", "ru": "14 декабря 2026"},
                    "terms": {"en": "December 14, 2026", "ru": "14 декабря 2026"}}
 EMAIL = "admin@andre.technology"
@@ -235,18 +236,18 @@ LEGAL = {
                     "charges are made.",
                 ]),
                 ("Refunds", [
-                    "- <b>14 days.</b> If the subscription isn’t right for you, write to us within 14 days of your first payment and we’ll "
+                    "- <b>14\u00a0days.</b> If the subscription isn’t right for you, write to us within 14\u00a0days of your first payment and we’ll "
                     "refund it. We keep only the cost of the AI models your company has already used (tokens), at their providers’ prices, "
                     "and send you the breakdown. This is available once per company.",
                     "- <b>How.</b> Write to " + MAIL + " from the address the subscription is registered to. We refund to the same card "
-                    "within 14 days, with no fees.",
-                    "- <b>After 14 days.</b> Months already paid are not refunded; you can cancel, and the subscription won’t renew.",
+                    "within 14\u00a0days, with no fees.",
+                    "- <b>After 14\u00a0days.</b> Months already paid are not refunded; you can cancel, and the subscription won’t renew.",
                     "- <b>If we fall short.</b> If the service was down through our fault or we didn’t deliver what was agreed, we refund "
-                    "a proportionate part of the fee — after 14 days too.",
+                    "a proportionate part of the fee — after 14\u00a0days too.",
                     "- <b>Private deployment.</b> Governed by its agreement; unless it says otherwise, we refund the deployment fee in full "
                     "before work starts, and after that minus the work done and the servers already paid for on your behalf.",
                     "- <b>Consumers.</b> If you buy as an individual, these rules don’t limit your statutory rights, including the right "
-                    "to withdraw from a distance contract within 14 days. A message in any form is enough.",
+                    "to withdraw from a distance contract within 14\u00a0days. A message in any form is enough.",
                 ], "refund"),
                 ("Your data and files", [
                     "Your company data and results — the playbook and the AI employee files (build guide, PDF and the repository in your "
@@ -304,18 +305,18 @@ LEGAL = {
                     "- Автопродление можно отключить в любой момент: подписка работает до конца оплаченного месяца, дальше списаний нет.",
                 ]),
                 ("Возврат денег", [
-                    "- <b>14 дней.</b> Если подписка не подошла, напишите нам в течение 14 дней после первой оплаты — вернём деньги. "
+                    "- <b>14\u00a0дней.</b> Если подписка не подошла, напишите нам в течение 14\u00a0дней после первой оплаты — вернём деньги. "
                     "Удержим только стоимость ИИ-моделей, которые ваша компания уже израсходовала (токены), по ценам их поставщиков, "
                     "и пришлём расшифровку. Так можно один раз для компании.",
                     "- <b>Как вернуть.</b> Напишите на " + MAIL + " с адреса, на который оформлена подписка. Деньги вернём на ту же "
-                    "карту в течение 14 дней, без комиссий.",
-                    "- <b>После 14 дней.</b> За уже оплаченные месяцы деньги не возвращаются; подписку можно отменить, и она не продлится.",
+                    "карту в течение 14\u00a0дней, без комиссий.",
+                    "- <b>После 14\u00a0дней.</b> За уже оплаченные месяцы деньги не возвращаются; подписку можно отменить, и она не продлится.",
                     "- <b>Если подвели мы.</b> Если сервис не работал по нашей вине или мы не сделали оговорённое, вернём соразмерную "
-                    "часть платы — и после 14 дней.",
+                    "часть платы — и после 14\u00a0дней.",
                     "- <b>Закрытый контур.</b> По его договору; если в нём не сказано иное, плату за внедрение вернём полностью, пока мы "
                     "не начали работу, а после — за вычетом сделанной работы и серверов, уже оплаченных за вас.",
                     "- <b>Потребителям.</b> Если вы покупаете как частное лицо, эти правила не ограничивают ваших прав по закону, в том "
-                    "числе права отказаться от договора, заключённого дистанционно, в течение 14 дней. Достаточно написать в свободной форме.",
+                    "числе права отказаться от договора, заключённого дистанционно, в течение 14\u00a0дней. Достаточно написать в свободной форме.",
                 ], "refund"),
                 ("Ваши данные и файлы", [
                     "Данные компании и результаты — плейбук и файлы ИИ-сотрудников (книга сборки, PDF и репозиторий в вашем GitHub) — "

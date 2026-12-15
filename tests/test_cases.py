@@ -473,7 +473,8 @@ def test_case_offer_matches_home():
         off = _page(lang, PILOT[0])
         off = off[off.index('<section class="offer"'):]
         of = re.sub(r"<[^>]+>", "", " ".join(re.findall(r'<p class="of-[ts]">(.*?)</p>', off)))
-        assert all(w in of for w in want[lang]), (lang, of)
+        assert all(w in of.replace("\u00a0", " ") for w in want[lang]), (lang, of)
+        assert " — " not in of and "\u00a0— " in of, (lang, "перед тире — неразрывный пробел: строка не начинается с тире")
         assert not re.search("ИИ-стратеги|AI strategy|AI-First", of), (lang, of)
 
 

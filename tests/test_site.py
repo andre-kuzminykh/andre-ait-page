@@ -319,16 +319,16 @@ def test_legal_refund_section():
     ответ FAQ про цену. FR-SITE322: бесплатные диагностика и первый процесс — «пока мы их предлагаем»."""
     want = {
         "ru": ("terms/ru/index.html", "Подписка и оплата", "Возврат денег", "/terms/ru/#refund",
-               ("в течение 14 дней после первой оплаты", "Удержим только стоимость ИИ-моделей, которые ваша компания уже израсходовала (токены), по ценам их поставщиков",
-                "Так можно один раз для компании.", "на ту же карту в течение 14 дней, без комиссий", "За уже оплаченные месяцы деньги не возвращаются",
-                "вернём соразмерную часть платы — и после 14 дней", "<b>Закрытый контур.</b> По его договору",
-                "права отказаться от договора, заключённого дистанционно, в течение 14 дней", 'href="mailto:admin@andre.technology"'),
+               ("в течение 14\u00a0дней после первой оплаты", "Удержим только стоимость ИИ-моделей, которые ваша компания уже израсходовала (токены), по ценам их поставщиков",
+                "Так можно один раз для компании.", "на ту же карту в течение 14\u00a0дней, без комиссий", "За уже оплаченные месяцы деньги не возвращаются",
+                "вернём соразмерную часть платы — и после 14\u00a0дней", "<b>Закрытый контур.</b> По его договору",
+                "права отказаться от договора, заключённого дистанционно, в течение 14\u00a0дней", 'href="mailto:admin@andre.technology"'),
                "Бесплатные ИИ-диагностика и первый процесс доступны, пока мы их предлагаем"),
         "en": ("terms/index.html", "Subscription and payment", "Refunds", "/terms/#refund",
-               ("within 14 days of your first payment", "We keep only the cost of the AI models your company has already used (tokens), at their providers’ prices",
-                "This is available once per company.", "to the same card within 14 days, with no fees", "Months already paid are not refunded",
-                "we refund a proportionate part of the fee — after 14 days too", "<b>Private deployment.</b> Governed by its agreement",
-                "the right to withdraw from a distance contract within 14 days", 'href="mailto:admin@andre.technology"'),
+               ("within 14\u00a0days of your first payment", "We keep only the cost of the AI models your company has already used (tokens), at their providers’ prices",
+                "This is available once per company.", "to the same card within 14\u00a0days, with no fees", "Months already paid are not refunded",
+                "we refund a proportionate part of the fee — after 14\u00a0days too", "<b>Private deployment.</b> Governed by its agreement",
+                "the right to withdraw from a distance contract within 14\u00a0days", 'href="mailto:admin@andre.technology"'),
                "The free AI diagnostic and first process are offered as long as we offer them"),
     }
     html = _html()

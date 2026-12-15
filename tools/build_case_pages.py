@@ -74,7 +74,8 @@ UI = {
         # финал кейса — как главная (FR-SITE316; ред. 14.12): ИИ-сотрудники и «без роста штата», а не «ИИ-стратегия» — её на сайте больше нет
         # бесплатны диагностика и первый процесс — как в ценах и на последнем экране главной (FR-SITE322; владелец 14.12: «бесплатный
         # первый процесс… должен быть написан, да, везде, где можно»)
-        'offer': 'Масштабируйте бизнес без роста штата. Диагностика и первый процесс — бесплатно, дальше — ИИ-сотрудники под процессы вашей компании.',
+        # перед тире — неразрывный пробел: на компьютере строка начиналась с «— ИИ-сотрудники…» (снимки 15.12)
+        'offer': 'Масштабируйте бизнес без роста штата. Диагностика и первый процесс\u00a0— бесплатно, дальше\u00a0— ИИ-сотрудники под процессы вашей компании.',
         'by': '2026 &copy; Andre AI Technologies',
     },
     'en': {
@@ -93,7 +94,7 @@ UI = {
         'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents', 'nu': 'The catch',
         'overview': 'In total — {h} of people’s work and {m} of labour a month. {k}: {v}.',
         'totals': '{k}: {a} → {b}. People need {h1} a month instead of {h0}, labour costs {m1} instead of {m0}. AI agents do {n} steps.',
-        'offer': 'Scale your business, not your headcount. The assessment and your first process are free — then AI employees built around your processes.',
+        'offer': 'Scale your business, not your headcount. The assessment and your first process are free\u00a0— then AI employees built around your processes.',
         'by': '2026 &copy; Andre AI Technologies',
     },
 }
