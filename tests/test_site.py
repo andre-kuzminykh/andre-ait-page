@@ -4049,7 +4049,9 @@ def test_closed_contour_line_in_pricing_opens_window():
     контуре», «Дополнительно к подписке — когда данные не должны уходить наружу…», цена из продукта ($990 внедрение и первый месяц,
     дальше $590 в месяц, $490 — если серверы оплачиваете сами), что получаете — общими словами, без RAG, RunPod и ролей; без срока
     («Неделя — это я не знаю, кто говорит», FR-SITE314) и без «защищённой» (FR-SITE309); кнопка в продукт /contour на языке
-    посетителя. Без скрипта строка ведёт прямо в /contour. Пока окно открыто, экраны не листаются."""
+    посетителя. Без скрипта строка ведёт прямо в /contour. Пока окно открыто, экраны не листаются. Ред. 15.12, FR-SITE324 (владелец:
+    «неделя да, у нас ведь каждая роль SLA 1 день»): под составом команды — срок, как в продукте, «Неделя после получения доступов»;
+    сколько дней у каждой роли — не пишем."""
     html = _html()
     assert 'id="turnkey"' not in html and "turnkey" not in SLIDES and ".tk-box" not in html and ".tk-ln" not in html
     for k in ("tk.h", "tk.cta", "tk.lb", "tk.n1", "tk.n2", "tk.n3", "tk.team"):
@@ -4069,9 +4071,12 @@ def test_closed_contour_line_in_pricing_opens_window():
     assert steps == [("1", "Плейбук ИИ-трансформации"), ("2", "Своя модель и ИИ-сотрудники"), ("3", "Приложение для команды"),
                      ("4", "Поддержка после запуска")], steps
     plain = re.sub(r"<!--.*?-->", " ", win, flags=re.S)
-    for w in ("RAG", "RunPod", "дообуч", "Chief AI Officer", "AI Engineer", "недел", "eek", "Готов", "eady AI", "ащищ", "ecure"):
+    for w in ("RAG", "RunPod", "дообуч", "Chief AI Officer", "AI Engineer", "Готов", "eady AI", "ащищ", "ecure", "сутки", "1 день", "SLA<"):
         assert w not in plain, w
-    assert "tkx.sla" not in html
+    team = '<p class="tkx-m"><i class="fa-solid fa-user-group" aria-hidden="true"></i><span data-i18n="tkx.team">Делают пять консультантов Andre AI</span></p>'
+    sla = '<p class="tkx-m"><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="tkx.sla">Неделя после получения доступов</span></p>'
+    assert win.count(sla) == 1 and win.index(team) < win.index(sla) < win.index('id="tkx-go"') and plain.lower().count("недел") == 1
+    assert "'tkx.sla': 'One week once access is in place'," in html
     assert 'id="tkx-go" href="https://strategy.andre.technology/contour?lang=ru" data-href-ru="https://strategy.andre.technology/contour?lang=ru" ' \
            'data-href-en="https://strategy.andre.technology/contour?lang=en"' in win
     assert '<button type="button" class="cx-x tkx-x" id="tkx-x"' in win
