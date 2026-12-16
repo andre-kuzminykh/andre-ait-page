@@ -178,10 +178,15 @@ def test_direct_link_wins_over_saved_language():
 
 
 def test_main_site_course_link_follows_the_language():
+    """FR-SITE23 п. 6 (ред. 16.12): ссылки на курс на главной нет с ноября (лендинг-слайды, затем меню из восьми пунктов —
+    FR-SITE184). Если она вернётся — только парой data-href-en / data-href-ru, которую главная переключает вместе с языком,
+    как кнопки диагностики."""
     site = _read(_MAIN_SITE)
-    assert 'data-href-en="%s"' % URL_EN in site and 'data-href-ru="%s"' % URL_RU in site
-    assert "querySelectorAll('[data-href-ru]')" in site, \
-        "главная должна переключать ссылку на курс вместе с языком"
+    for m in re.finditer(r'<a\b[^>]*href="https://andre\.technology/automation(?:_ru)?/"[^>]*>', site):
+        assert 'data-href-en="%s"' % URL_EN in m.group(0) and 'data-href-ru="%s"' % URL_RU in m.group(0), m.group(0)
+    assert "$$('[data-href-ru]').forEach(function (el) { el.setAttribute('href', el.getAttribute(lang === 'en' ? " \
+        "'data-href-en' : 'data-href-ru')); })" in site, "главная переключает языковые ссылки вместе с языком"
+    assert 'data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"' in site
 
 
 # ── Один блок в фокусе: ни страница, ни блок не прокручиваются ─────────────
