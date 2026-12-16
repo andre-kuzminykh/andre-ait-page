@@ -1828,13 +1828,15 @@ def test_scene_tabs_are_shared_by_four_screens():
         ".pbx.sc.now .pbx-stage *, .pbx.sc.now .pbx-stage *::before, .pbx.sc.now .pbx-stage *::after", ".pbx-ag::after", ".pbx-ag.tr::after"]
     # без многоточий: подпись — целиком
     assert ".pbx-pick button > span { min-width: 0; }" in css and "ellipsis" not in css
-    # телефон — значок над словом; кегль может ужаться (--pkf)
-    assert ".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.2rem; font-size: var(--pkf, 10px); letter-spacing: 0.02em; }" in css
+    # телефон — значок над словом; кегль может ужаться (--pkf); до 11 px, без разрядки и ярче (FR-SITE327)
+    assert (".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.1rem; font-size: var(--pkf, 11px); letter-spacing: 0;\n"
+            "      color: rgba(255,255,255,0.62); }") in css
     # компьютер, узкое окно — значок над словом у всех четырёх сцен
     assert "html.pk-col .pbx-pick button { flex-direction: column; gap: 0.3rem; height: 38px; padding: 0 0.2rem; font-size: var(--pkf, 9.5px); letter-spacing: 0.04em; }" in css
     # решение — по пробной строке тем же шрифтом, ничего не переключая (прежняя проверка по многоточию — pkCut — снята)
     assert "function pkFit(phone) {" in html and "pkCut" not in html
-    assert "col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 10 : 9.5, w = col ? tw(fs, phone ? 0.02 : 0.04) : 0, room = bw - 0.4 * rem;" in html
+    assert ("col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 11 : 9.5, w = col ? tw(fs, phone ? 0 : 0.04) : 0,\n"
+            "        room = bw - (phone ? 0.2 : 0.4) * rem;") in html
     assert "if (!phone) root.classList.toggle('pk-col', col);" in html
     assert ("if (col && w > room) { var f = Math.max(7, Math.floor(fs * room / w * 10) / 10); picks.forEach(function (x) { "
             "x.style.setProperty('--pkf', f + 'px'); }); }") in html
@@ -4354,6 +4356,42 @@ def test_render_icons_without_outside_hosts():
             assert w > 0, (path, size, "значок без ширины", w)
             assert logo > 0 or path == "/404.html", (path, size, "логотип не загрузился", logo)
             assert not pg.bad, (path, size, pg.bad[:3])
+        finally:
+            ctx.close()
+
+
+def test_render_phone_tabs_are_readable():
+    """FR-SITE327 (прогон персонами 16.12: «вкладки функций на телефоне — 9 px капсом, контраст ниже нормы для чтения»; владелец: «ок»):
+    на телефоне русские подписи вкладок — не мельче 10,5 px на 390 px и 10,2 px на 375, английские (они длиннее) — 9,6 px на 390 и
+    8,7 px на 360; невыбранная — с контрастом не ниже 4,5 : 1 к фону; ни одна подпись не шире своей вкладки, между соседними — не
+    меньше 4 px, страница не шире экрана."""
+    e = _env()
+    for lang, size, least in (("ru", (390, 844), 10.5), ("en", (390, 844), 9.6), ("en", (360, 640), 8.7), ("ru", (375, 667), 10.2)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang=lang, touch=True)
+        try:
+            pg.add_init_script("try { localStorage.setItem('ait_lang', '%s'); } catch (e) {}" % lang)
+            pg.goto(e["base"] + "/#playbook", wait_until="load")
+            pg.wait_for_function("() => document.fonts.status === 'loaded'", timeout=8000)
+            pg.wait_for_timeout(600)
+            r = pg.evaluate("""() => {
+                const p = document.querySelector('#playbook .pbx-pick'), bs = [...p.querySelectorAll('button')];
+                const un = bs.find(b => b.getAttribute('aria-checked') !== 'true'), cs = getComputedStyle(un);
+                const ch = c => c.match(/[\\d.]+/g).map(Number), lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+                const L = rgb => 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+                let el = p, bg = null;
+                while (el && !bg) { const c = getComputedStyle(el).backgroundColor; if (!/rgba\\(0, 0, 0, 0\\)|transparent/.test(c)) bg = ch(c); el = el.parentElement; }
+                bg = bg || [5, 5, 5];
+                const fg = ch(cs.color), a = fg.length > 3 ? fg[3] : 1, mix = [0, 1, 2].map(i => fg[i] * a + bg[i] * (1 - a));
+                const l1 = L(mix), l2 = L(bg), spans = bs.map(b => b.querySelector('span').getBoundingClientRect());
+                const wide = bs.filter((b, i) => spans[i].width > b.getBoundingClientRect().width + 0.5).map(b => b.textContent);
+                const touch = spans.filter((s, i) => i % 5 < 4 && s.right > spans[i + 1].left - 4).length;
+                return { fs: parseFloat(cs.fontSize), ratio: (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05), wide, touch,
+                         over: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+            }""")
+            assert r["fs"] >= least, (lang, size, r)
+            assert r["ratio"] >= 4.5, (lang, size, r)
+            assert not r["wide"] and not r["touch"] and not r["over"], (lang, size, r)
+            assert not pg.bad, (lang, size, pg.bad[:3])
         finally:
             ctx.close()
 
