@@ -37,7 +37,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_case_flows as BF  # noqa: E402  схемы кейсов (FR-SITE288)
 
 SITE = 'https://andre.technology'
-LOGO = '/assets/ait-logo.png'
+LOGO = '/assets/ait-logo.png'   # значки и логотип — со своего домена: cdnjs и сторонний хостинг картинок в части сетей не открываются (FR-SITE11, FR-SITE326)
 OG = SITE + '/assets/og/home-en.jpg'   # превью главной (FR-SITE307)
 IMG_DIR = os.path.join(ROOT, 'assets', 'cases', 'img')   # картинки сценариев (FR-SITE289) — tools/build_case_images.py
 THUMB_DIR = os.path.join(ROOT, 'assets', 'cases', 'thumb')   # их миниатюры для карточек (FR-SITE290)
@@ -151,8 +151,8 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
-<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"></noscript>
+<link rel="stylesheet" href="/assets/fa/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
+<noscript><link rel="stylesheet" href="/assets/fa/css/all.min.css"></noscript>
 {css}
 <script type="application/ld+json">{ld}</script>
 </head>

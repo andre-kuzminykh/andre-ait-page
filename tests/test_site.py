@@ -291,7 +291,8 @@ def test_legal_security_section():
             assert w in sec, (lang, w)
         for w in terms:
             assert w in tt, (lang, w)
-        assert "14" in pp[pp.index('class="upd"'):][:80] and "14" in tt[tt.index('class="upd"'):][:80], lang
+        # политика обновлена 15.12 (значки со своего домена, FR-SITE326), условия — 14.12
+        assert "15" in pp[pp.index('class="upd"'):][:80] and "14" in tt[tt.index('class="upd"'):][:80], lang
         for p in (pp, tt):
             # GDPR — применимый закон (компания на Кипре, FR-SITE319), а не сертификат: «соответствует», SOC 2, ISO и 152-ФЗ не заявляем
             assert not re.search(r"152-ФЗ|SOC ?2|ISO 27001|сертифиц|certified|compliant|ИИ-стратеги|AI strategy|ИИ-трансформац|AI transformation", p), lang
@@ -633,8 +634,9 @@ def test_all_forms_go_to_the_telegram_relay():
                       ("privacy/ru/index.html", "Cloudflare Workers принимает отправленные формы и передаёт их нам в Telegram и через Resend — на почту.")):
         page = _read(rel)
         assert line in page and "FormSubmit" not in page, rel
-    # ред. 14.12 (FR-SITE318): обе страницы обновлены — раздел о данных компании в политике, подписка и файлы в условиях
-    assert "December 14, 2026" in _read("privacy/index.html") and "14 декабря 2026" in _read("privacy/ru/index.html")
+    # ред. 14.12 (FR-SITE318): обе страницы обновлены — раздел о данных компании в политике, подписка и файлы в условиях;
+    # 15.12 — значки со своего домена, без cdnjs: дата политики 15.12, условия — 14.12 (FR-SITE326)
+    assert "December 15, 2026" in _read("privacy/index.html") and "15 декабря 2026" in _read("privacy/ru/index.html")
     assert "December 14, 2026" in _read("terms/index.html") and "14 декабря 2026" in _read("terms/ru/index.html")
     # ретранслятор: поведение на подставном Telegram и Resend
     node = shutil.which("node")
@@ -2525,11 +2527,17 @@ def test_deploy_and_support_scenes():
         assert len(d["s"]) == len(d["ru"]["t"]) == 4 and len(set(d["s"])) == 4 and all(0 <= i < len(d["y"]) for i in d["s"]), d["k"]
     sy = {d["k"]: [(y[1], y[3]) for y in d["y"]] for d in data}
     assert sy["mgmt"] == [("Видеозвонок", "fa-circle-play"), ("Почта", "fa-envelope"), ("Календарь", "fa-bell"), ("Трекер задач", "fa-square-check")], \
-        "записи, письма, напоминания о сроках (FR-SITE277), задачи «сделано»"
+        "записи, письма, напоминания о сроках (FR-SITE277), задачи «сделано»; системы — общими словами (ред. FR-SITE304)"
+    # ред. FR-SITE304 (владелец 13.12: «системы должны быть обобщены»): ни одного сервиса по имени, кроме Telegram
+    brands = {"Zoom", "Notion", "Instagram", "1С", "Figma", "Jira", "GitHub", "Excel", "Slack", "Trello", "amoCRM", "Bitrix24"}
+    assert not [y[k] for d in data for y in d["y"] for k in (1, 2) if y[k] in brands], "в сценках главной — только общие названия систем"
+    assert [y[1] for d in data for y in d["y"] if y[0].startswith("fa-brands") or y[3].startswith("fa-brands")] == ["Telegram"], \
+        "значки систем — общие, свой значок — только у Telegram"
     task_sys = {d["k"]: [(t[0], d["y"][i][1]) for t, i in zip(d["ru"]["t"], d["s"])] for d in data}
     assert task_sys["mgmt"] == [("Составить протокол", "Видеозвонок"), ("Выделить задачи", "Трекер задач"), ("Утвердить итоги", "Почта"),
                                 ("Разослать и напомнить", "Календарь")], "система — по смыслу задачи"
-    assert task_sys["dev"] == [("Разобрать задачу", "Трекер"), ("Написать код", "Редактор кода"), ("Проверить код", "Репозиторий"), ("Выкатить релиз", "CI/CD")]
+    assert task_sys["dev"] == [("Разобрать задачу", "Трекер"), ("Написать код", "Редактор кода"), ("Проверить код", "Репозиторий"),
+                               ("Выкатить релиз", "CI/CD")]
     assert "function pbxSys(d) { return d.s.map(function (i) { return d.y[i]; }); }" in js
     assert "hh.ru" not in re.sub(r"/\*.*?\*/", " ", html, flags=re.S), "площадок вроде hh.ru нет — только рабочие системы"
     # цилиндр: серый слой и тот же цилиндр фиолетово-оранжевым поверх (проявляется «в работе»); градиенты — один раз на экране
@@ -2808,8 +2816,11 @@ def test_ten_functions_hold_together_end_to_end():
     # «Аналитика»: второй вход — отчёты отделов на почту (почта — и вход, и рассылка отчёта, как у «Поддержки»); «Инжиниринг»: исправление
     # человек утверждает в инциденте хелпдеска; по-английски артефакты — те же
     an = {d["k"]: d for d in data}
-    assert an["analytics"]["ru"]["say"] == ("«Выгружаем данные из учётной системы, отчёты отделов приходят на почту, сводим всё в таблицу, проверяем цифры — не "
-                                            "сходится, сводим заново, — и отправляем отчёт»")
+    assert an["analytics"]["ru"]["say"] == ("«Выгружаем данные из учётной системы, отчёты отделов приходят на почту, сводим всё в таблицу, "
+                                            "проверяем цифры — не сходится, сводим заново, — и отправляем отчёт»"), "общими словами (ред. FR-SITE304)"
+    assert not [d["k"] for d in data for lang in ("ru", "en") if any(b in d[lang]["say"] for b in ("Zoom", "Notion", "1С", "Excel", "Figma",
+                                                                                                    "Jira", "GitHub", "Instagram"))], \
+        "и в рассказе сотрудника — без названий сервисов (FR-SITE304)"
     assert an["analytics"]["en"]["a"][1] == ["by email", "Receive reports", "s", "fa-envelope"] and "CRM" not in str(an["analytics"])
     assert "Серверы" not in str(an["eng"]) and [y[5] for y in an["eng"]["y"]] == ["Alert", "Incident", "Root cause", "Postmortem"]
     assert an["mgmt"]["y"][2][3:] == ["fa-bell", "Напоминание", "Reminder"]
@@ -4249,6 +4260,102 @@ def test_render_price_slider_after_back():
     finally:
         browser.close()
         stop()
+
+
+# ── FR-SITE326: значки и логотип — со своего домена ────────────────────────
+
+FA_CSS = "/assets/fa/css/all.min.css"
+LOGO = "/assets/ait-logo.png"
+_CDN = re.compile(r'(?:src|href)="https://(?:cdnjs\.cloudflare\.com/ajax/libs/font-awesome|i\.ibb\.co)/')
+
+
+def _site_html():
+    for d, ds, fs in os.walk(_ROOT):
+        ds[:] = [x for x in ds if x not in (".git", "backup", "node_modules")]
+        for f in fs:
+            if f.endswith(".html"):
+                p = os.path.join(d, f)
+                with open(p, encoding="utf-8", errors="ignore") as fh:
+                    yield os.path.relpath(p, _ROOT), fh.read()
+
+
+def test_icons_and_logo_are_self_hosted():
+    """FR-SITE326 (15.12: «i cant see any icons on the site»): Font Awesome и логотип лежат на andre.technology —
+    cdnjs (Cloudflare) и i.ibb.co в части сетей не открываются, и вместе с ними пропадали все значки и логотип."""
+    css = _read(FA_CSS.lstrip("/"))
+    assert css.startswith("/*!\n * Font Awesome Free 6.4.2 "), "копия Font Awesome Free 6.4.2 как есть, с лицензией в шапке"
+    fonts = re.findall(r"url\(\.\./webfonts/([\w-]+\.woff2)\)", css)
+    assert len(fonts) >= 4, fonts
+    for f in fonts:
+        assert os.path.isfile(os.path.join(_ROOT, "assets/fa/webfonts", f)), "нет шрифта значков " + f
+    assert os.path.isfile(os.path.join(_ROOT, "assets/fa/LICENSE.txt"))
+    with open(os.path.join(_ROOT, LOGO.lstrip("/")), "rb") as f:
+        assert f.read(8) == b"\x89PNG\r\n\x1a\n", LOGO
+    bad, nolink, n = [], [], 0
+    for rel, html in _site_html():
+        if _CDN.search(html):
+            bad.append(rel)
+        if re.search(r'class="fa-(?:solid|regular|brands)\b', html):
+            n += 1
+            if FA_CSS not in html:
+                nolink.append(rel)
+    assert not bad, ("значки или логотип со стороннего CDN", len(bad), bad[:5])
+    assert n > 2000 and not nolink, ("страница со значками без своей копии Font Awesome", n, nolink[:5])
+    for gen in ("tools/build_case_pages.py", "tools/build_course_entry.py", "tools/build_legal.py"):
+        assert "cdnjs.cloudflare.com/ajax" not in _read(gen) and "https://i.ibb.co" not in _read(gen), gen
+    home = _html()
+    assert '<link rel="stylesheet" href="%s" media="print" onload="this.media=\'all\';this.onload=null">' % FA_CSS in home, \
+        "значки по-прежнему не блокируют первый кадр"
+    assert 'preconnect" href="https://cdnjs' not in home and '<img src="%s" alt="AIT">' % LOGO in home
+
+
+def _env():
+    if "browser" in _B:
+        return _B
+    try:
+        import playwright.sync_api  # noqa: F401
+    except ImportError:
+        _skip("нет Playwright")
+    import atexit
+    if os.path.join(_ROOT, "tools") not in sys.path:
+        sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import partners_check as C
+    from tg_miniapp_check import serve
+    if not os.path.exists(C.CHROMIUM):
+        _skip("нет Chromium: " + C.CHROMIUM)
+    srv, base = serve(_ROOT)
+    browser = C.launch(C.playwright())
+    _B.update(C=C, browser=browser, base=base)
+
+    def close():
+        try:
+            browser.close()
+        finally:
+            srv.shutdown()
+    atexit.register(close)
+    return _B
+
+
+def test_render_icons_without_outside_hosts():
+    """FR-SITE326: все чужие хосты закрыты (так видит сайт посетитель, у которого не открываются CDN) — значки и логотип всё
+    равно на месте: шрифт Font Awesome загружен, у значка в шапке есть ширина, логотип нарисован."""
+    e = _env()
+    for path, size, icon in (("/", (1440, 900), "#hdr-q i"), ("/", (390, 844), "#burger i"), ("/about/", (1440, 900), "#hdr-q i"),
+                             ("/cases/m09-01/", (1440, 900), "i.fa-arrow-right"), ("/404.html", (1024, 768), "i")):
+        ctx, pg = e["C"].new_page(e["browser"], size)
+        try:
+            pg.goto(e["base"] + path, wait_until="load")
+            pg.wait_for_function("() => [...document.fonts].some(f => f.family.includes('Font Awesome 6') && f.status === 'loaded')",
+                                 timeout=8000)
+            w, logo = pg.evaluate("""s => {
+                const i = document.querySelector(s), l = document.querySelector('img[src$="ait-logo.png"]');
+                return [i ? i.getBoundingClientRect().width : -1, l ? l.naturalWidth : -1];
+            }""", icon)
+            assert w > 0, (path, size, "значок без ширины", w)
+            assert logo > 0 or path == "/404.html", (path, size, "логотип не загрузился", logo)
+            assert not pg.bad, (path, size, pg.bad[:3])
+        finally:
+            ctx.close()
 
 if __name__ == "__main__":
     n = skipped = 0
