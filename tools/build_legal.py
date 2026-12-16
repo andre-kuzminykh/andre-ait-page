@@ -26,7 +26,8 @@ UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
 # по просьбе потребителя, — соразмерная плата (ст. 14(3)); возврат тем же способом оплаты за 14 дней без комиссий. Удержать
 # только израсходованные токены по цене поставщика — не больше соразмерной платы; для компаний условия договорные.
 # «14 дней» в разделе возврата — с неразрывным пробелом: на телефоне «14» оставалось в конце строки (снимки 15.12).
-UPDATED_BY_KIND = {"privacy": {"en": "December 14, 2026", "ru": "14 декабря 2026"},
+# 15.12: значки — со своего домена, cdnjs больше не получает запросы посетителей (FR-SITE326) — дата политики 15.12.
+UPDATED_BY_KIND = {"privacy": {"en": "December 15, 2026", "ru": "15 декабря 2026"},
                    "terms": {"en": "December 14, 2026", "ru": "14 декабря 2026"}}
 EMAIL = "admin@andre.technology"
 LOGO = "/assets/ait-logo.png"  # свой файл, не сторонний хостинг (FR-SITE11, ред. 13.12)
@@ -77,7 +78,7 @@ LEGAL = {
                 ]),
                 ("Who processes it for us", [
                     "- Cloudflare Workers receives form submissions and passes them to us via Telegram and, through Resend, by email.",
-                    "- GitHub Pages hosts the site; Google Fonts and Cloudflare cdnjs deliver fonts and icons.",
+                    "- GitHub Pages hosts the site with its icons; Google Fonts delivers fonts.",
                     "- Our email provider stores the messages we receive.",
                     "- For Andre AI (strategy.andre.technology): Google Cloud hosts our servers, OpenAI and Anthropic provide the AI models, "
                     "Stripe takes card payments.",
@@ -159,7 +160,7 @@ LEGAL = {
                 ]),
                 ("Кто обрабатывает данные по нашему поручению", [
                     "- Cloudflare Workers принимает отправленные формы и передаёт их нам в Telegram и через Resend — на почту.",
-                    "- GitHub Pages размещает сайт; Google Fonts и Cloudflare cdnjs отдают шрифты и значки.",
+                    "- GitHub Pages размещает сайт вместе со значками; Google Fonts отдаёт шрифты.",
                     "- Наш почтовый сервис хранит полученные письма.",
                     "- Для Andre AI (strategy.andre.technology): Google Cloud — наши серверы, OpenAI и Anthropic — ИИ-модели, "
                     "Stripe — оплата картой.",

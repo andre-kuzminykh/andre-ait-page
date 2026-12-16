@@ -133,6 +133,7 @@ LOGO_URL = "/assets/ait-logo.png"
 
 
 def test_logo_url():
+    assert os.path.isfile(os.path.join(_ROOT, LOGO_URL.lstrip("/"))), LOGO_URL + ": файла лого нет"
     for rel, html in _pages():
         assert 'src="%s"' % LOGO_URL in html, rel + ": лого должно грузиться с " + LOGO_URL
         assert "/assets/_ait_logo.png" not in html, \
