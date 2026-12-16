@@ -127,11 +127,13 @@ def test_header_full_width_and_cta():
 
 
 # ── FR-SITE11: единый рабочий адрес лого на всех страницах ────────────────
+# (ред. FR-SITE305: адрес — своя копия; i.ibb.co в части сетей не открывается)
 
-LOGO_URL = "https://i.ibb.co/gn7SmgY/866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png"
+LOGO_URL = "/assets/ait-logo.png"
 
 
 def test_logo_url():
+    assert os.path.isfile(os.path.join(_ROOT, LOGO_URL.lstrip("/"))), LOGO_URL + ": файла лого нет"
     for rel, html in _pages():
         assert 'src="%s"' % LOGO_URL in html, rel + ": лого должно грузиться с " + LOGO_URL
         assert "/assets/_ait_logo.png" not in html, \

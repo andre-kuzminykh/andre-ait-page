@@ -17,11 +17,11 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://andre.technology"
 UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
-# политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283); условия — прежние
-UPDATED_BY_KIND = {"privacy": {"en": "December 7, 2026", "ru": "7 декабря 2026"}}
+# политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283);
+# 15.12: значки и логотип — со своего домена, cdnjs больше не получает запросы посетителей (FR-SITE305); условия — прежние
+UPDATED_BY_KIND = {"privacy": {"en": "December 15, 2026", "ru": "15 декабря 2026"}}
 EMAIL = "admin@andre.technology"
-LOGO = ("https://i.ibb.co/gn7SmgY/"
-        "866f2500-dd81-4d09-8c0f-2b55c25a3464-removalai-preview.png")
+LOGO = "/assets/ait-logo.png"   # своя копия: i.ibb.co в части сетей не открывается (FR-SITE305)
 
 PATHS = {
     "privacy": {"en": "/privacy/", "ru": "/privacy/ru/"},
@@ -68,7 +68,7 @@ LEGAL = {
                 ]),
                 ("Who processes it for us", [
                     "- Cloudflare Workers receives form submissions and passes them to us via Telegram and, through Resend, by email.",
-                    "- GitHub Pages hosts the site; Google Fonts and Cloudflare cdnjs deliver fonts and icons.",
+                    "- GitHub Pages hosts the site with its icons; Google Fonts delivers fonts.",
                     "- Our email provider stores the messages we receive.",
                     "We do not sell personal data and share it only with these providers, or when the law requires it. "
                     "Some providers are located outside your country; they protect data with standard contractual safeguards.",
@@ -123,7 +123,7 @@ LEGAL = {
                 ]),
                 ("Кто обрабатывает данные по нашему поручению", [
                     "- Cloudflare Workers принимает отправленные формы и передаёт их нам в Telegram и через Resend — на почту.",
-                    "- GitHub Pages размещает сайт; Google Fonts и Cloudflare cdnjs отдают шрифты и значки.",
+                    "- GitHub Pages размещает сайт вместе со значками; Google Fonts отдаёт шрифты.",
                     "- Наш почтовый сервис хранит полученные письма.",
                     "Мы не продаём персональные данные и передаём их только этим сервисам или по требованию закона. "
                     "Часть сервисов находится за пределами вашей страны; данные у них защищены стандартными договорными гарантиями.",
