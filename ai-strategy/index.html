@@ -252,6 +252,9 @@
   .hdr-q { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: clamp(2.3rem, 10cqw, 40px); height: clamp(2.3rem, 10cqw, 40px); padding: 0;
     border: 0; border-radius: 999px; background: none; cursor: pointer; color: #fff; font-size: 16px; transition: color 0.2s; }
   @media (hover:hover) { .hdr-q:hover { color: #b794ff; } }
+  /* телефон: с английской надписью («AI Transformation», на знак длиннее русской) кнопка заходила на поле экрана — 7 px до края вместо
+     16 (FR-SITE328). Разрядка растёт с шириной плавно: 0,055em до 412 px, 0,1em — от 460 */
+  .hdr .cta { letter-spacing: clamp(0.055em, calc(1.167cqw - 4.22px), 0.1em); }
   @container stage (max-width:380px) { .cta .cta-long { display: none; } .cta { padding: 0 0.75rem; } }
 
   .menu { position: fixed; inset: 0; z-index: 80; background: var(--bg); display: none; flex-direction: column; justify-content: center; align-items: center;
@@ -753,51 +756,49 @@
   @container stage (max-width:767px) { .mc { width: 20rem; height: 4.4rem; gap: 0.8rem; padding: 0 2rem 0 1rem; border-radius: 15px; } .mc > i { font-size: 15px; } .mc > span { font-size: 12px; } }
 
   /* ===== 8. цены (владелец 03.12: «где прайс двигаю — это один виджет, одна рамка… сделай очень красиво… 5 разных и выбери самую
-     топовую минималистичную»): слева — заголовок на чёрном, справа — одна рамка «чек». Ред. 04.12, вечер (FR-SITE198): название —
-     ИИ-трансформация и защищённая ИИ-модель, цена в месяц, ползунок с числом, шаги пути строками без пунктира, кнопка. Ред. 04.12, ночь
-     (FR-SITE214): под ценой — ИИ-навыков (по десять на сотрудника), что входит — одной строкой слева, Нейроний — ссылкой в строке
-     «Файлы для внедрения»; строки «первый процесс — бесплатно» нет. Ред. 14.12 (FR-SITE309): «защищённой ИИ-модели» у названия нет. Без градиентов
-     (владелец 03.12: «фиолетово-оранжевые переходы не надо»): рамка, дорожка и кнопка — одним цветом ===== */
+     топовую минималистичную»): слева — заголовок на чёрном, справа — одна рамка «чек»: размер компании, цена, что входит,
+     кнопка. Ред. 23.12 (FR-SITE329; владелец: «мы именно ИИ-трансформацию продаём… и месячная подписка уже на Нейроний будет только»):
+     цена — один платёж, размер — четыре ступени вместо ползунка, поддержка — ссылкой на подписку Нейрония, ИИ-навыков под ценой нет.
+     Без градиентов (владелец 03.12: «фиолетово-оранжевые переходы не надо»): рамка, переключатель и кнопка — одним цветом ===== */
   .sz-l { padding: 0; font-family: var(--fm); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tx3); white-space: nowrap; }
-  /* ползунок: тонкая белая дорожка с заливкой до бегунка (--fill ставит скрипт), белый бегунок; поле по высоте — под палец */
-  .rng { flex: 1 1 auto; min-width: 0; height: 36px; margin: 0; padding: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; --fill: 10%; }
-  .rng::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: linear-gradient(#fff, #fff) 0 0 / var(--fill) 100% no-repeat, rgba(255,255,255,0.14); }
-  .rng::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; margin-top: -7px; border: 0; border-radius: 50%; background: #fff;
-    box-shadow: 0 0 0 5px rgba(255,255,255,0.08); transition: box-shadow 0.2s ease, transform 0.2s ease; }
-  .rng:active::-webkit-slider-thumb { transform: scale(1.15); box-shadow: 0 0 0 7px rgba(255,255,255,0.12); }
-  .rng::-moz-range-track { height: 2px; border-radius: 2px; background: rgba(255,255,255,0.14); }
-  .rng::-moz-range-progress { height: 2px; border-radius: 2px; background: #fff; }
-  .rng::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px rgba(255,255,255,0.08); }
-  .rng:focus-visible { outline: none; } .rng:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(255,255,255,0.3); } .rng:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px rgba(255,255,255,0.3); }
+  /* размер компании — четыре ступени цены одним переключателем (FR-SITE329). Цен всего три, а ползунок с полем числа обещал расчёт:
+     от 1 до 10 на нём ничего не менялось, на 11-м сотруднике цена прыгала впятеро. Выбранная ступень — светлая плашка, она переезжает
+     (--i ставит скрипт). Внутри — обычные радиокнопки: стрелки, фокус и «выбрано» для экранного диктора — от браузера */
+  .szs { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 44px; padding: 3px; border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); }
+  .szs::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 4); border-radius: 11px; background: rgba(255,255,255,0.14);
+    transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .szs label { position: relative; display: grid; place-items: center; min-width: 0; cursor: pointer; }
+  .szs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .szs span { font: 600 13px/1 var(--fm); white-space: nowrap; color: var(--tx2); transition: color 0.2s ease; }
+  .szs input:checked + span { color: #fff; }
+  @media (hover:hover) { .szs label:hover span { color: #fff; } }
+  .szs input:focus-visible + span { outline: 1.5px solid rgba(255,255,255,0.6); outline-offset: 7px; border-radius: 4px; }
 
   .pr-split .pr-h { display: block; margin: 0; }
   .pr-r { position: relative; display: flex; flex-direction: column; width: min(100%, 31rem); min-width: 0; }
   .pb-card { --nf: 60px; position: relative; display: flex; flex-direction: column; padding: 1.55rem 1.6rem 1.3rem; border-radius: 26px;
     border: 1px solid rgba(255,255,255,0.11); background: #0a0a0e; }
-  .pb-top { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; }
-  .pb-name { margin: 0; font: 600 12.5px/1 var(--fm); letter-spacing: 0.22em; text-transform: uppercase; color: #b48cff; }
-  /* подписи «Защищённая ИИ-модель» у названия нет (владелец 14.12: «Защищенные и модель писать не надо», FR-SITE309) */
-  /* цена: «$99», справа от неё — «в месяц» (FR-SITE198) */
-  .t-pr { margin: 1.1rem 0 0; color: #fff; }
+  /* «Сотрудников сейчас» и размер — первой строкой рамки: выбрал размер — ниже его цена. Названия «ИИ-трансформация» в рамке нет:
+     оно в заголовке экрана рядом, на телефоне — прямо над рамкой (владелец — против повторов) */
+  .emp { display: flex; flex-direction: column; gap: 0.65rem; }
+  .emp .sz-l { margin: 0; }
+  /* цена: «$100», справа от неё — «один раз» (FR-SITE329) */
+  .t-pr { margin: 1.25rem 0 0; color: #fff; }
   .t-pr .pr-row { display: flex; align-items: flex-start; flex-wrap: nowrap; white-space: nowrap; min-height: var(--nf); }
   .t-pr .cur { font-size: 22px; color: var(--tx3); margin: 0.4rem 0.2rem 0 0; }
   .t-pr .num { font-size: var(--nf); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
-  .pb-sub { align-self: flex-end; display: flex; flex-direction: column; margin: 0 0 0.3rem 0.75rem; font-size: 12.5px; line-height: 1.45; color: var(--tx3); }
+  .pb-sub { align-self: flex-end; margin: 0 0 0.3rem 0.8rem; font-size: 15px; line-height: 1.45; color: var(--tx2); }
   .t-pr .req .cur, .t-pr .req .per { display: none; }
   .t-pr .req .num { align-self: center; font-size: calc(var(--nf) * 0.52); letter-spacing: -0.01em; }
   .t-pr .req .pb-sub { align-self: center; margin-bottom: 0; }
   .t-pr .th { display: inline-block; width: 0.32em; }
-  /* под ценой — ИИ-навыков, по десять на сотрудника по верхней границе тарифа (FR-SITE214, ред. 05.12 — FR-SITE221; владелец 04.12,
-     ночь: «250 сотрудников. Значит, там 2500 процессов можно сделать… 2500 ИИ-навыков») */
-  .pb-sk { margin: 0.6rem 0 0; font-size: 14px; line-height: 1.35; color: #fff; }
-  /* «Сотрудников», ползунок и число — одной строкой внутри рамки */
-  .emp { display: flex; align-items: center; gap: 0.9rem; margin-top: 1rem; }
   /* что входит — шаги пути, как в меню (FR-SITE198; владелец 04.12, вечер: «AI maturity free — самое первое», «пунктирные линии —
      мусорно», «как выше — маппинг, плейбук и т. д.»): значок и шаг слева, без пунктира; ИИ-зрелость — бесплатно (оранжевым). Ред. 04.12,
      ночь (FR-SITE214; владелец: «И не надо вот так вот справа… просто напиши, что в себя включает… Просто слева напиши»): каждый пункт —
      одной строкой слева, справа ничего; в «Файлах для внедрения» — Claude, Codex, n8n (владелец 05.12: «Файлы для внедрения еще N8N») и
      Нейроний ссылкой */
-  .pb-inc { list-style: none; margin: 1rem 0 1.25rem; padding: 1.1rem 0 0; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 0.75rem; }
+  .pb-inc { list-style: none; margin: 1rem 0; padding: 1.1rem 0 0; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 0.75rem; }
   .pb-inc li { display: flex; align-items: baseline; gap: 0.65rem; font-size: 13px; line-height: 1.4; }
   .pb-inc li > i { flex: 0 0 14px; text-align: center; font-size: 11px; color: var(--tx3); }
   .pb-inc li > span { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #fff; }
@@ -818,13 +819,17 @@
   .pb-ic .pi-cl svg { fill: #D97757; } .pb-ic .pi-cx svg { fill: #fff; } .pb-ic .pi-n8 svg { fill: #EA4B71; } .pb-ic .pi-nr rect { fill: #fff; }
   @media (hover:hover) { .pb-ic a:hover { transform: translateY(-1px); filter: brightness(1.15); } }
   .pb-ic a:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }
-  /* «Нужен закрытый контур?» (FR-SITE315) — под пунктами, над кнопкой: как пункт, но приглушённая и ссылкой; одним цветом, как вся
-     рамка, и без замка (FR-SITE309: «Защищенные и модель писать не надо») */
-  .pb-tk { display: flex; align-items: baseline; gap: 0.65rem; margin: -0.35rem 0 1.15rem; font-size: 13px; line-height: 1.4; color: var(--tx2);
+  /* отдельно от платежа — под такой же чертой, как у пунктов: выше — что входит в один платёж, ниже — что отдельно (без черты строка
+     «Поддержка» читалась как пятый пункт того, за что заплатили). Поддержка — подпиской в Нейронии (FR-SITE329), «Нужен закрытый
+     контур?» (FR-SITE315) — приглушённо и ссылками; одним цветом, как вся рамка, и без замка (FR-SITE309: «Защищенные и модель писать
+     не надо»). Стрелка Нейрония — наискосок: открывается другой сайт */
+  .pb-ex { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin: 0 0 1.3rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); }
+  .pb-tk { display: flex; align-items: baseline; gap: 0.65rem; font-size: 13px; line-height: 1.4; color: var(--tx2);
     text-decoration: none; transition: color 0.25s ease; }
-  .pb-tk > .fa-server { flex: 0 0 14px; text-align: center; font-size: 11px; color: var(--tx3); }
+  .pb-tk > i:first-child { flex: 0 0 14px; text-align: center; font-size: 11px; color: var(--tx3); }
   .pb-tk > .fa-arrow-right { font-size: 10px; transition: transform 0.25s ease; }
-  @media (hover:hover) { .pb-tk:hover { color: #fff; } .pb-tk:hover > .fa-arrow-right { transform: translateX(3px); } }
+  .pb-nr > .fa-arrow-right { margin-right: 3px; transform: rotate(-45deg); }
+  @media (hover:hover) { .pb-tk:hover { color: #fff; } .pb-tk:hover > .fa-arrow-right { transform: translateX(3px); } .pb-nr:hover > .fa-arrow-right { transform: translate(2px, -2px) rotate(-45deg); } }
   .pb-tk:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; border-radius: 4px; }
   /* кнопка во всю ширину рамки: светлая, при наведении — белая, стрелка сдвигается (без перелива цветом) */
   .pb-card .t-go { display: flex; align-items: center; justify-content: center; gap: 0.65rem; height: 52px; padding: 0 1.3rem; border: 0; border-radius: 15px;
@@ -851,18 +856,16 @@
     #pricing .kicker { margin-bottom: calc(0.7rem - 0.25rem * var(--pq, 0)); }
     .pr-split { gap: calc(1rem - 0.5rem * var(--pq, 0)); } .pr-r { width: 100%; }
     .pb-card { --nf: calc(46px - 4px * var(--pq, 0)); padding: calc(1.15rem - 0.3rem * var(--pq, 0)) 1.1rem 1rem; border-radius: 22px; }
-    .pb-name { font-size: 11.5px; letter-spacing: 0.16em; white-space: nowrap; }
-    .t-pr { margin-top: calc(0.85rem - 0.35rem * var(--pq, 0)); } .t-pr .cur { font-size: 17px; } .pb-sub { font-size: 11.5px; line-height: 1.3; margin-left: 0.6rem; }
-    .pb-sk { margin-top: calc(0.45rem - 0.2rem * var(--pq, 0)); font-size: 13px; }
-    /* телефон: «Сотрудников» и число строкой, ползунок под ними во всю ширину — под палец */
-    .emp { flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.5rem; margin-top: calc(0.9rem - 0.4rem * var(--pq, 0)); }
-    .emp .rng { order: 1; flex: 1 1 100%; height: calc(40px - 12px * var(--pq, 0)); }
-    .pb-inc { margin: calc(0.5rem - 0.15rem * var(--pq, 0)) 0 calc(1rem - 0.4rem * var(--pq, 0)); padding-top: calc(0.9rem - 0.4rem * var(--pq, 0));
+    .t-pr { margin-top: calc(1rem - 0.4rem * var(--pq, 0)); } .t-pr .cur { font-size: 17px; } .pb-sub { font-size: 13.5px; line-height: 1.3; margin-left: 0.65rem; }
+    .emp { gap: calc(0.6rem - 0.25rem * var(--pq, 0)); }
+    .szs { height: calc(44px - 8px * var(--pq, 0)); border-radius: 13px; } .szs::before { border-radius: 10px; }
+    .pb-inc { margin: calc(0.9rem - 0.35rem * var(--pq, 0)) 0 calc(0.8rem - 0.4rem * var(--pq, 0)); padding-top: calc(0.9rem - 0.4rem * var(--pq, 0));
       gap: calc(0.6rem - 0.35rem * var(--pq, 0)); }
     /* пункты — 12 px; самый длинный («Файлы для внедрения ИИ-сотрудников») на узком телефоне переносится под свой текст, а не
        мельчит весь список (FR-SITE214; владелец 04.12: «не мельчи сильно») */
     .pb-inc li { gap: 0.5rem; font-size: 12px; }
-    .pb-tk { gap: 0.5rem; margin: calc(-0.4rem + 0.15rem * var(--pq, 0)) 0 calc(0.9rem - 0.35rem * var(--pq, 0)); font-size: 12px; }
+    .pb-ex { gap: calc(0.6rem - 0.35rem * var(--pq, 0)); margin-bottom: calc(1rem - 0.45rem * var(--pq, 0)); padding-top: calc(0.8rem - 0.4rem * var(--pq, 0)); }
+    .pb-tk { gap: 0.5rem; font-size: 12px; }
     .pb-card .t-go { height: 46px; font-size: 12px; }
     /* запасной ход (FR-SITE278): поднять не вышло и плотнее, и мельче до 0,9 — это только 375×548 (iPhone SE в Safari с панелями):
        кнопка короче, до кольца кружка (ширину ставит prLift), надпись по её середине; не помещается — плотнее на --ck */
@@ -872,9 +875,10 @@
   /* невысокий телефон (до 700 px): рамка влезает целиком */
   @container stage (max-width:767px) and (max-height:700px) {
     /* строка «Файлы для внедрения ИИ-сотрудников» со значками (FR-SITE214, FR-SITE236, FR-SITE253): пункты чуть плотнее,
-       ползунок ниже — рамка цен над кнопкой письма без прокрутки (360 × 640) */
+       переключатель размера ниже — рамка цен над кнопкой письма без прокрутки (360 × 640) */
     #pricing .pb-inc { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); padding-top: calc(0.75rem - 0.25rem * var(--pq, 0)); }
-    #pricing .emp .rng { height: calc(34px - 6px * var(--pq, 0)); } }
+    #pricing .pb-ex { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); }
+    #pricing .szs { height: calc(38px - 4px * var(--pq, 0)); } }
   /* ===== 9. вопросы ===== */
   /* FAQ — как кейсы и цены (владелец 03.12: «FAQ тоже слева и справа как везде»): на компьютере заголовок слева у середины, вопросы
      справа; на телефоне и в мобильной версии — заголовок по центру, вопросы под ним */
@@ -1018,11 +1022,6 @@
     text-align: center; color: var(--tx3); font-size: 14px; line-height: 1.6; }
   .cx-empty p { margin: 0; }
   .cx-tail { grid-column: 1 / -1; height: 1px; } /* метка конца списка: подошла к экрану — догружаются следующие карточки */
-
-  /* ===== цены 30.11: число сотрудников ползунком или цифрами ===== */
-  .emp-in { flex: 0 0 auto; width: 4.2em; height: 32px; margin: 0; padding: 0 0.6rem; border-radius: 10px; border: 1px solid var(--line2); background: rgba(255,255,255,0.03); color: #fff;
-    font: 700 14px var(--fm); text-align: right; outline: none; -moz-appearance: textfield; }
-  .emp-in:focus { border-color: rgba(255,255,255,0.6); box-shadow: 0 0 0 3px rgba(255,255,255,0.08); }
 
   /* ===== FAQ (владелец 02.12: «без оранжевого», «убери остальные плашки»): вопросы одним списком, без тем; каждый вопрос — в одну строку ===== */
   .qa summary > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1471,7 +1470,7 @@
     <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="Language"><span id="lang-v">RU</span><i class="fa-solid fa-chevron-down"></i></button><div class="lang-m" id="lang-m" hidden><button type="button" data-lang="en" onclick="location.href='/ai-strategy/'+location.hash">EN</button><button type="button" data-lang="ru" onclick="location.href='/ai-strategy/ru/'+location.hash">RU</button></div></div>
     <!-- владелец 01.12: «на мобиле сначала меню, а потом кнопка бесплатной оценки» -->
     <button class="burger" type="button" id="burger" aria-label="Menu" data-i18n-aria="menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-    <a class="btn cta" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-entry="strategy"><span data-i18n="cta.diag"><span class="pv">AI Employees</span></span><i class="fa-solid fa-arrow-right cta-long"></i></a>
+    <a class="btn cta" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"><span data-i18n="cta.diag"><span class="pv">AI Transformation</span></span><i class="fa-solid fa-arrow-right cta-long"></i></a>
   </div>
 </header>
 
@@ -1533,7 +1532,7 @@
         <p class="kicker st"><span class="stepn">02</span><span data-i18n="pb.s2.k">Interview</span></p>
         <h2 class="h2 st" data-i18n="pb.s2.h"><span class="l">Just <span class="pv">tell</span> me</span><span class="l">how you work</span></h2>
         <p class="lede st d1" data-i18n="pb.s2.p">Out loud, as you would to a colleague: where clients come from, who does what, where things get stuck.</p>
-        <div class="actions st d2"><a class="link" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-ask="strategy"><span data-i18n="pb.go">Start</span><i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="actions st d2"><a class="link" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-ask="strategy"><span data-i18n="pb.go">Start</span><i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
       <div class="vis st d2 vis-fill">
         <div class="vc" aria-hidden="true">
@@ -1555,7 +1554,7 @@
         <p class="kicker st"><span class="stepn">03</span><span data-i18n="pb.s3.k">Processes</span></p>
         <h2 class="h2 st" data-i18n="pb.s3.h"><span class="l">Your <span class="go">business</span></span><span class="l">as <span class="pv">processes</span></span></h2>
         <p class="lede st d1" data-i18n="pb.s3.p">Your story becomes a process map: steps, roles, systems and where time gets lost.</p>
-        <div class="actions st d2"><a class="link" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-ask="strategy"><span data-i18n="pb.go">Start</span><i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="actions st d2"><a class="link" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-ask="strategy"><span data-i18n="pb.go">Start</span><i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
       <div class="vis st d2 vis-fill">
         <div class="pm" aria-hidden="true">
@@ -1585,7 +1584,7 @@
         <p class="kicker st"><span class="stepn">04</span><span data-i18n="pb.s4.k">Where AI fits</span></p>
         <h2 class="h2 st" data-i18n="pb.s4.h"><span class="l">What</span><span class="l"><span class="pv">AI agents</span> take over</span></h2>
         <p class="lede st d1" data-i18n="pb.s4.p">You see which steps to automate, where a person decides and what the process becomes.</p>
-        <div class="actions st d2"><a class="link" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-ask="strategy"><span data-i18n="pb.go">Start</span><i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="actions st d2"><a class="link" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-ask="strategy"><span data-i18n="pb.go">Start</span><i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
       <div class="vis st d2">
         <svg id="flow" viewBox="0 0 600 390" aria-label="Process as-is and to-be" data-i18n-aria="flow"></svg>
@@ -1599,7 +1598,7 @@
         <p class="kicker st"><span class="stepn">05</span><span data-i18n="pb.s5.k">Plan</span></p>
         <h2 class="h2 st" data-i18n="pb.s5.h"><span class="l">What to build</span><span class="l">and in what <span class="go">order</span></span></h2>
         <p class="lede st d1" data-i18n="pb.s5.p">A spec for every AI agent — inputs, outputs, systems, the human’s role — and the rollout order.</p>
-        <div class="actions st d2"><a class="btn btn-s" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-ask="strategy"><span data-i18n="s4.cta">Get your AI Playbook</span><i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="actions st d2"><a class="btn btn-s" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-ask="strategy"><span data-i18n="s4.cta">Get your AI Playbook</span><i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
       <div class="vis st d2 vis-fill">
         <div class="ag" aria-hidden="true">
@@ -1674,38 +1673,38 @@
     <div class="frame"><div class="inner split pr-split">
       <div class="pr-h st">
         <p class="kicker"><span data-i18n="s8.k">Pricing</span></p>
-        <h2 class="h2" data-i18n="s8.h"><span class="l"><span class="pv nw">AI Employees</span></span><span class="l">in <span class="go">one subscription</span></span></h2>
+        <h2 class="h2" data-i18n="s8.h"><span class="l"><span class="pv nw">AI Transformation</span></span><span class="l">for <span class="go">one payment</span></span></h2>
       </div>
       <div class="pr-r st d1" id="pkgs">
-        <!-- владелец 03.12: «где прайс двигаю — это один виджет, одна рамка… сделай 5 разных и выбери самую топовую минималистичную».
-             Из пяти вариантов выбран «чек»: название и защищённая ИИ-модель, цена в месяц, ползунок с числом, шаги пути строками, кнопка,
-             без плашек функций и без «100 сотрудников» («щас прайсинг нейрослоп»). Ред. 04.12, вечер (FR-SITE198): «в прайсе не AI
-             Playbook, а AI Transformation»; «AI maturity
-             free — самое первое», «пунктирные линии — мусорно», шаги — как в меню (ИИ-зрелость, маппинг, плейбук, внедрение, поддержка);
-             «это ежемесячная подписка»; «Closed AI model — secured»; «во внедрении пишем, что можно установить сотрудников в Claude, Codex,
-             n8n или Нейроний (с Нейронием — гиперссылка)»; «недолго, минималистично». Ред. 04.12, ночь (FR-SITE214): «И не надо вот так
-             вот справа… Просто слева напиши» — пункты одной строкой слева: «AI зрелость… бесплатно… систематизация бизнеса… плейбук и
-             трансформации… файлы для внедрения, там типа Claude, кодекса нейроний… И поддержка после запуска»; «скидок нет» — сетка
-             владельца; «2500 и навыков» на 250 сотрудников — ИИ-навыков по десять на сотрудника; «первый процесс — бесплатно» убран -->
+        <!-- владелец 03.12: «где прайс двигаю — это один виджет, одна рамка… сделай 5 разных и выбери самую топовую минималистичную» —
+             выбран «чек»: размер, цена, что входит строками, кнопка; без плашек функций и без «100 сотрудников» («щас прайсинг
+             нейрослоп»). «AI maturity free — самое первое», «пунктирные линии — мусорно»; «во внедрении пишем, что можно установить
+             сотрудников в Claude, Codex, n8n или Нейроний (с Нейронием — гиперссылка)»; пункты — одной строкой слева (04.12, ночь:
+             «Просто слева напиши»). Подписка и ИИ-навыки под ценой ушли 23.12 (FR-SITE329) -->
         <article class="pb-card" data-pkg="strategy">
-          <div class="pb-top"><p class="pb-name" data-i18n="pb.n">AI Employees</p></div>
-          <div class="t-pr"><div class="pr-row" id="pb-row"><span class="cur">$</span><span class="num" id="pb-num"></span><span class="pb-sub"><span class="per" id="pb-per"></span></span></div><p class="pb-sk" id="pb-sk">100 AI skills</p></div>
           <div class="emp">
-            <label class="sz-l" for="emp-in" data-i18n="s8.step1">Employees now</label>
-            <input class="rng" id="emp-n" type="range" min="0" max="1000" step="1" value="291" autocomplete="off" aria-label="Employees now" data-i18n-aria="emp">
-            <input class="emp-in" id="emp-in" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" value="5" autocomplete="off" aria-label="Employees now, as a number" data-i18n-aria="empn">
+            <p class="sz-l" data-i18n="s8.step1">Employees now</p>
+            <div class="szs" id="emp-s" role="radiogroup" aria-label="Employees now" data-i18n-aria="emp">
+              <label><input type="radio" name="emp" value="10" autocomplete="off" checked><span>1–10</span></label>
+              <label><input type="radio" name="emp" value="100" autocomplete="off"><span>11–100</span></label>
+              <label><input type="radio" name="emp" value="249" autocomplete="off"><span>101–249</span></label>
+              <label><input type="radio" name="emp" value="250" autocomplete="off"><span>250+</span></label>
+            </div>
           </div>
+          <div class="t-pr"><div class="pr-row" id="pb-row"><span class="cur">$</span><span class="num" id="pb-num">100</span><span class="pb-sub"><span class="per" data-i18n="pb.per">one-time</span></span></div></div>
           <ul class="pb-inc">
             <li><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span data-i18n="pb.s1">Assessment & First Process — <b class="fr">Free</b></span></li>
             <li><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="pb.s2">AI Business Process Mapping</span></li>
             <li><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-i18n="pb.s3">AI Transformation Playbook</span></li>
-            <li class="pb-fl"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span><span data-i18n="pb.s4">Files to deploy AI employees</span> <span class="pb-ic" role="group" aria-label="Works with" data-i18n-aria="cw"><a class="pi-cl" href="https://claude.ai/" target="_blank" rel="noopener" title="Claude" aria-label="Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a><a class="pi-cx" href="https://openai.com/codex/" target="_blank" rel="noopener" title="Codex" aria-label="Codex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></a><a class="pi-n8" href="https://n8n.io/" target="_blank" rel="noopener" title="n8n" aria-label="n8n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg></a><a id="ad-os" class="pi-nr" href="https://neuronium.ai/" data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" target="_blank" rel="noopener" title="Нейроний" aria-label="Neuronium" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><text x="12" y="16.9" text-anchor="middle" fill="#0a0a0e" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="800" textLength="16" lengthAdjust="spacingAndGlyphs">Nr</text></svg></a></span></span></li>
-            <li><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span data-i18n="pb.s5">Support After Launch</span></li>
+            <li class="pb-fl"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i><span><span data-i18n="pb.s4">Files to deploy AI employees</span> <span class="pb-ic" role="group" aria-label="Works with" data-i18n-aria="cw"><a class="pi-cl" href="https://claude.ai/" target="_blank" rel="noopener" title="Claude" aria-label="Claude"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></a><a class="pi-cx" href="https://openai.com/codex/" target="_blank" rel="noopener" title="Codex" aria-label="Codex"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></a><a class="pi-n8" href="https://n8n.io/" target="_blank" rel="noopener" title="n8n" aria-label="n8n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4737 5.6842c-1.1772 0-2.1663.8051-2.4468 1.8947h-2.8955c-1.235 0-2.289.893-2.492 2.111l-.1038.623a1.263 1.263 0 0 1-1.246 1.0555H11.289c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947s-2.1663.8051-2.4467 1.8947H4.973c-.2805-1.0896-1.2696-1.8947-2.4468-1.8947C1.1311 9.4737 0 10.6047 0 12s1.131 2.5263 2.5263 2.5263c1.1772 0 2.1663-.8051 2.4468-1.8947h1.4223c.2804 1.0896 1.2696 1.8947 2.4467 1.8947 1.1772 0 2.1663-.8051 2.4468-1.8947h1.0008a1.263 1.263 0 0 1 1.2459 1.0555l.1038.623c.203 1.218 1.257 2.111 2.492 2.111h.3692c.2804 1.0895 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263c-1.1772 0-2.1664.805-2.4468 1.8947h-.3692a1.263 1.263 0 0 1-1.246-1.0555l-.1037-.623A2.52 2.52 0 0 0 13.9607 12a2.52 2.52 0 0 0 .821-1.4794l.1038-.623a1.263 1.263 0 0 1 1.2459-1.0555h2.8955c.2805 1.0896 1.2696 1.8947 2.4468 1.8947 1.3952 0 2.5263-1.131 2.5263-2.5263s-1.131-2.5263-2.5263-2.5263m0 1.2632a1.263 1.263 0 0 1 1.2631 1.2631 1.263 1.263 0 0 1-1.2631 1.2632 1.263 1.263 0 0 1-1.2632-1.2632 1.263 1.263 0 0 1 1.2632-1.2631M2.5263 10.7368A1.263 1.263 0 0 1 3.7895 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 1.2632 12a1.263 1.263 0 0 1 1.2631-1.2632m6.3158 0A1.263 1.263 0 0 1 10.1053 12a1.263 1.263 0 0 1-1.2632 1.2632A1.263 1.263 0 0 1 7.579 12a1.263 1.263 0 0 1 1.2632-1.2632m10.1053 3.7895a1.263 1.263 0 0 1 1.2631 1.2632 1.263 1.263 0 0 1-1.2631 1.2631 1.263 1.263 0 0 1-1.2632-1.2631 1.263 1.263 0 0 1 1.2632-1.2632"/></svg></a><a id="ad-os" class="pi-nr" href="https://neuronium.ai/" target="_blank" rel="noopener" title="Нейроний" aria-label="Neuronium" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><text x="12" y="16.9" text-anchor="middle" fill="#0a0a0e" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="800" textLength="16" lengthAdjust="spacingAndGlyphs">Nr</text></svg></a></span></span></li>
           </ul>
           <!-- закрытый контур под ключ (FR-SITE315; владелец 14.12: «под ключ… дополнительно ты разворачиваешь закрытый контур»; экран
                «Под ключ» — «на скрине это херня», выбран вариант «2»: строка в ценах, открывает окно #tkx; без скрипта — сразу /contour) -->
+          <div class="pb-ex">
+          <a class="pb-tk pb-nr" href="https://neuronium.ai/" target="_blank" rel="noopener"><i class="fa-solid fa-life-ring" aria-hidden="true"></i><span data-i18n="pb.nr">Support — a Neuronium subscription</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <a class="pb-tk" href="https://strategy.andre.technology/contour?lang=en" data-href-ru="https://strategy.andre.technology/contour?lang=ru" data-href-en="https://strategy.andre.technology/contour?lang=en" data-tk-open><i class="fa-solid fa-server" aria-hidden="true"></i><span data-i18n="pb.tk">Need a private deployment?</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <a class="t-go" id="pb-go" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-pick="strategy"><span data-i18n="s8.c.strategy">Get your AI employees</span><i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <a class="t-go" id="pb-go" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=10&amp;lang=ru" data-pick="strategy"><span data-i18n="s8.c.strategy">Start AI transformation</span><i class="fa-solid fa-arrow-right"></i></a>
         </article>
       </div>
     </div></div>
@@ -1785,10 +1784,10 @@
     <button type="button" class="cx-x tkx-x" id="tkx-x" aria-label="Close" data-i18n-aria="close"><i class="fa-solid fa-xmark"></i></button>
     <p class="kicker"><span data-i18n="tk.k">Private deployment</span></p>
     <h3 class="tkx-h" id="tkx-h" data-i18n="tkx.h"><span class="pv">Turnkey AI</span> <span class="go">in your own cloud</span></h3>
-    <p class="tkx-lead" data-i18n="tkx.lead">On top of your subscription — when data must not leave your company: the Andre AI team sets up a private deployment with your own model, AI employees work inside it, and we stay on for support.</p>
+    <p class="tkx-lead" data-i18n="tkx.lead">When data must not leave your company: the Andre AI team sets up a private deployment with your own model, AI employees work inside it, and we stay on for support.</p>
     <div class="tkx-pr">
       <p class="pr-row"><span class="cur">$</span><span class="num">990</span><span class="tkx-per" data-i18n="tkx.per">rollout + first month</span></p>
-      <p class="tkx-then" data-i18n="tkx.then">Then $590 a month — running the model and support</p>
+      <p class="tkx-then" data-i18n="tkx.then">Then $590 a month — servers and support</p>
       <p class="tkx-alt" data-i18n="tkx.alt">Or $490 for the rollout if you pay for the servers yourself</p>
     </div>
     <ol class="tkx-steps">
@@ -1868,8 +1867,8 @@
       cues: { ru: [[0.27,"Не знаете, с чего начать?"],[1.85,"Я больше 12 лет"],[3.19,"помогаю компаниям внедрять AI."],[5.01,"За это время я собрал сотни"],[7.09,"кейсов о том, как AI решает"],[9.01,"конкретные бизнес-задачи."],[11.03,"Возможно, вашу задачу я уже решал."]],
               en: [[0.21,"Not sure where to start?"],[1.51,"I've spent more than 12 years"],[3.09,"helping companies put AI to work."],[5.27,"Along the way, I've"],[6.21,"collected hundreds of case"],[7.47,"studies showing how AI"],[8.73,"solves specific business problems."],[11.03,"I may have already solved yours."]] } },
     pricing: { label: { ru: "Стоимость", en: "Pricing" }, src: { ru: "/assets/heads/ru/08-pricing.mp4", en: "/assets/heads/en/08-pricing.mp4" },
-      cues: { ru: [[0.28,"Диагностика и разбор первого"],[1.88,"процесса бесплатна."],[3.8,"В подписку входят систематизация"],[5.5,"вашего бизнеса,"],[6.76,"разработка инструкций"],[7.74,"по подключению AI-сотрудников"],[9.54,"и моя поддержка после запуска."],[12.0,"Стоимость зависит от числа"],[13.38,"сотрудников в вашей компании."]],
-              en: [[0.16,"The assessment and the"],[1.14,"review of your first"],[2.0,"business process are both free."],[3.74,"Your subscription includes a"],[5.4,"map of your processes,"],[6.8,"a setup guide for connecting AI"],[8.4,"employees to your systems,"],[9.86,"and my support after launch."],[11.88,"Pricing depends on the number of"],[13.24,"employees in your company."]] } },
+      cues: { ru: [[0.28,"Диагностика и разбор первого"],[1.88,"процесса бесплатна."],[3.88,"Стоимость зависит от числа"],[5.26,"сотрудников в вашей компании."]],
+              en: [[0.16,"The assessment and the"],[1.14,"review of your first"],[2.0,"business process are both free."],[4.3,"Pricing depends on the number of"],[5.66,"employees in your company."]] } },
     faq: { label: { ru: "Вопросы", en: "FAQ" }, src: { ru: "/assets/heads/ru/09-faq.mp4", en: "/assets/heads/en/09-faq.mp4" },
       cues: { ru: [[0.28,"Можете ли вы сами"],[1.14,"составить план автоматизации?"],[2.66,"Для этого вам понадобятся"],[4.36,"специалисты, которые"],[5.6,"опросят сотрудников,"],[6.98,"соберут их ответы в"],[7.94,"единую картину и на её основе"],[9.98,"составят план AI-трансформации."],[12.46,"Я профессионально веду весь"],[13.88,"процесс — от интервью"],[15.28,"до готового плана и поддержки."]],
               en: [[0.15,"Can you put together"],[0.89,"an automation plan yourself?"],[2.69,"You'll need specialists to"],[3.87,"interview your employees, piece"],[5.51,"together how the company"],[6.49,"works, and use what"],[7.75,"they learn to build your AI"],[9.11,"transformation plan."],[10.63,"I manage that entire process, from"],[12.83,"the first interview through"],[13.93,"planning and ongoing support."]] } },
@@ -1882,42 +1881,27 @@
     en: [[0.69,"Hi, I'm Andre AI"],[2.11,"also known as Dataist"],[3.93,"I help companies adapt"],[5.31,"to the new AI economy"],[7.53,"and scale without growing headcount"],[9.71,"I start by assessing"],[10.89,"where your business is today"],[12.93,"then build a clear"],[14.11,"AI transformation strategy"],[15.45,"and redesign how your company operates"],[18.05,"with AI employees working"],[20.01,"alongside your team"],[21.71,"Beyond business"],[22.91,"I'm building a personal AI assistant"],[24.81,"for a more mindful life"],[26.85,"And I teach people how to build"],[28.07,"AI agents, AI products"],[30.69,"and even AI companies"],[31.89,"on their own, without a team"],[34.27,"Because I believe the new economy"],[36.23,"will be built by people"],[37.17,"who create real value"],[38.83,"and take responsibility"],[39.67,"for what they build"],[41.47,"Through my media"],[42.77,"I share the news, technologies"],[44.41,"and insights shaping what comes next"],[46.95,"Everything I do"],[47.91,"is connected by one mission"],[49.77,"AI for Human Good"],[51.77,"The new AI economy is coming"],[53.97,"Let's build it together"]],
     ru: [[0.49,"Привет, я Андре AI"],[1.65,"также известный как Датаист"],[3.13,"Я помогаю компаниям адаптироваться"],[4.81,"к новой AI-экономике"],[6.15,"и масштабироваться без роста штата"],[8.09,"Сначала я оцениваю"],[9.51,"текущее состояние бизнеса"],[10.79,"затем выстраиваю"],[11.61,"понятную стратегию AI-трансформации"],[13.81,"и перестраиваю работу компании"],[15.49,"так, чтобы AI-сотрудники"],[17.29,"работали вместе с вашей командой"],[19.23,"Помимо бизнеса"],[20.15,"я создаю персонального AI-ассистента"],[22.59,"для более осознанной жизни"],[24.13,"А ещё я учу людей самостоятельно"],[25.87,"создавать AI-агентов, AI-продукты"],[28.53,"и даже AI-компании — без команды"],[30.85,"Я верю, что новую экономику"],[32.59,"будут строить люди"],[33.43,"которые создают реальную ценность"],[35.11,"и берут ответственность"],[36.29,"за то, что они делают"],[37.55,"В своих медиа я рассказываю"],[39.19,"о новостях, технологиях и идеях"],[41.19,"которые формируют наше будущее"],[43.01,"Всё, что я делаю"],[43.99,"объединяет одна миссия"],[45.43,"AI во благо людей"],[46.81,"Новая AI-экономика уже зарождается"],[49.65,"давайте строить её вместе"]]
   };
-  /* Цены (владелец 03.12, вечер — таблица «сотрудников · прайс · цена для клиента»: «мне прайс надо перетащить, без „цена со скидкой“»;
-     на сайте — «только прайс»). Ред. 04.12, вечер (FR-SITE198): продаём ИИ-трансформацию целиком («в прайсе не AI Playbook, а AI
-     Transformation») — ежемесячная подписка по числу сотрудников («это ежемесячная подписка»). Ред. 04.12, ночь (FR-SITE214; владелец:
-     «Ценники я тебе сейчас вышлю. Правильные»; «скидок нет»): 1 — $19; 2–3 — $49; 4–10 — $99; 11–30 — $249; 31–48 — $390; 49–98 — $790;
-     99–148 — $1 190; 149–198 — $1 590; 199–248 — $1 990 в месяц; 249+ — по запросу (ред. 06.12 — FR-SITE265: 199–250 — $1 990, 251+ — по
-     запросу; владелец: «до $1 990 за 250… включительно 250»). Бесплатного первого процесса больше нет («в конце
-     бесплатная диагностика и первый процесс можешь убрать») — бесплатна только ИИ-зрелость; ползунок — от одного сотрудника. ИИ-навыков —
-     по десять на сотрудника («250 сотрудников. Значит, там 2500 процессов можно сделать… 2500 ИИ-навыков»). Цен Нейрония на сайте нет —
-     ни в ценах, ни в FAQ (владелец 02.12, ночь: «цена одна в ценах»): Нейроний — ссылкой в строке «Файлы для внедрения». Консультантов
-     на сайте нет (владелец 02.12: «убери всё, что касается консультантов»). Та же сетка — на лендинге ИИ-стратегии (собирается из этого
-     файла) */
-  /* от 251 — по запросу (FR-SITE265, было «249+ — По запросу», FR-SITE214; владелец 06.12: «до $1 990 за 250… включительно 250»):
-     MAXN — первое число без цены, оно же край ползунка («251+»), потолок набранного числа и порог заявки — «Связаться» открывает форму,
-     а не почту */
-  var MAXN = 251, RNG_MAX = 251;
-  var PB_TIERS = [[1, 19], [3, 49], [10, 99], [30, 249], [48, 390], [98, 790], [148, 1190], [198, 1590], [250, 1990]];
-  /* ИИ-трансформация — в месяц по сетке, в долларах; больше 250 — null (по запросу) */
+  /* Цены (FR-SITE329; владелец 23.12: «мы именно ИИ-трансформацию продаём, давай и месячная подписка уже на Нейроний будет только»):
+     ИИ-трансформация — один платёж по числу сотрудников, те же ступени и цены, что в продукте: до 10 — $100, 11–100 — $500,
+     101–249 — $1 000, от 250 — по договору. Прежняя помесячная сетка от $19 до $1 990 (FR-SITE214, FR-SITE265) и ИИ-навыки под ценой
+     (FR-SITE221) сняты. Подписка — только в Нейронии, его цен на сайте нет (владелец 02.12, ночь: «цена одна в ценах») — ссылка.
+     Консультантов на сайте нет (владелец 02.12: «убери всё, что касается консультантов»). Те же цены — на лендинге ИИ-стратегии
+     (собирается из этого файла) */
+  /* MAXN — от скольких сотрудников по договору: «Связаться» открывает заявку, а не продукт */
+  var MAXN = 250;
+  var PB_TIERS = [[10, 100], [100, 500], [249, 1000]];
+  /* один платёж за ИИ-трансформацию, доллары; от 250 сотрудников — null (по договору) */
   function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }
-  /* ИИ-навыков — по десять на сотрудника по верхней границе тарифа (владелец 05.12: «навыки привязываем типа к самой высокой точке.
-     Например, если у нас стоит 1990 в месяц, значит у нас типа 2500 навыков… у каждого тарифа есть максимальное количество навыков,
-     зависит от самого большого правого числа, сколько там сотрудников»): 4–10 сотрудников — 100, 199–250 — 2 500; от 251 — «2 510+» */
-  function pbSkills(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][0] * 10; return n * 10; }
 
-  /* ползунок: 1…251 по логарифму (1 — 16 — 251 на равных отрезках); набрать можно любое число — от 251 «по запросу» */
-  function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, Math.max(0, v) / 1000)))); }
-  function nToPos(n) { return n >= RNG_MAX ? 1000 : Math.round(Math.log(Math.max(1, n)) / Math.log(RNG_MAX) * 1000); }
   /* разряды: по-русски — неразрывным пробелом («1 490»), по-английски — запятой («1,490») */
   function grp(d, L) { return String(d).replace(/\B(?=(\d{3})+(?!\d))/g, L === 'en' ? ',' : ' '); }
   /* деньги — целые доллары: по-русски «$1 490», по-английски «$1,490» */
   function money(d, L) { return '$' + grp(Math.round(d), L); }
   function plural(n, f) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? f[0] : d >= 2 && d <= 4 && (h < 12 || h > 14) ? f[1] : f[2]; }
   var TXT = {
-    ru: { req: 'По запросу', contact: 'Связаться', month: 'в месяц', from: 'от',
-          skills: function (k, more) { return grp(k, 'ru') + (more ? '+' : '') + ' ' + (more ? 'ИИ-навыков' : plural(k, ['ИИ-навык', 'ИИ-навыка', 'ИИ-навыков'])); },
+    ru: { req: 'По договору', contact: 'Связаться', from: 'от',
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
-          ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к плейбуку'],
+          ask: { strategy: ['Сначала бесплатная ИИ-диагностика?', 'С ней плейбук точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью'],
                  map: ['Сначала бесплатная ИИ-диагностика?', 'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью'] },
           cs: { none: 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', back: 'Все кейсы',
                 how: 'Как это делают ИИ-агенты', hum: 'Что остаётся человеку', was: 'Как было', sys: 'Системы',
@@ -1926,10 +1910,9 @@
                 loading: 'Загружаем кейсы…', fail: 'Кейсы не загрузились. Обновите страницу.', write: 'Написать Андрею' },
           path: { pick: 'ваш выбор', note: function (s, n) { return 'Вы выбрали: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'продолжить' },
           mw: { bad: 'Укажите Telegram (@username) или email' } },
-    en: { req: 'On request', contact: 'Contact us', month: 'per month', from: 'from',
-          skills: function (k, more) { return grp(k, 'en') + (more ? '+' : '') + ' AI skills'; },
+    en: { req: 'By agreement', contact: 'Contact us', from: 'from',
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
-          ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the playbook'],
+          ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview'],
                  map: ['Start with the free AI assessment?', 'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview'] },
           cs: { none: 'No such case yet — message Andre and we’ll work through your task.', back: 'All cases',
                 how: 'How AI agents do it', hum: 'What stays with people', was: 'How it was', sys: 'Systems',
@@ -1947,9 +1930,9 @@
 
   var EN = {
     'nav.maturity': 'Assessment', 'nav.mapping': 'Mapping', 'nav.playbook': 'Playbook', 'nav.deploy': 'Deployment', 'nav.support': 'Support', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',
-    'cta.diag': '<span class="pv">AI Employees</span>', 'speaker.role': 'AI Consultant', 'speaker.tag': 'Business growth without headcount growth',
+    'cta.diag': '<span class="pv">AI Transformation</span>', 'speaker.role': 'AI Consultant', 'speaker.tag': 'Business growth without headcount growth',
     'hero.k': 'Grow your business without growing headcount',
-    'hero.l1': '<span class="pv">AI Employees</span>', 'hero.l2': 'for <span class="go">Your Business</span>',
+    'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of <span class="go">Your Business</span>',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     'rc0': 'AI is barely used at work', 'rc1': 'AI is used in pockets, with no system', 'rc2': 'AI works in several departments',
     'rc3': 'Decisions rely on data and AI', 'rc4': 'Processes are built around AI',
@@ -1961,8 +1944,8 @@
     'su.k': 'Support after launch', 'su.h': '<span class="l"><span class="pv">AI Employees</span> learn</span><span class="l">from <span class="go">your data</span></span>',
     'tk.k': 'Private deployment', 'pb.tk': 'Need a private deployment?',
     'tkx.h': '<span class="pv">Turnkey AI</span> <span class="go">in your own cloud</span>',
-    'tkx.lead': 'On top of your subscription — when data must not leave your company: the Andre AI team sets up a private deployment with your own model, AI employees work inside it, and we stay on for support.',
-    'tkx.per': 'rollout + first month', 'tkx.then': 'Then $590 a month — running the model and support', 'tkx.alt': 'Or $490 for the rollout if you pay for the servers yourself',
+    'tkx.lead': 'When data must not leave your company: the Andre AI team sets up a private deployment with your own model, AI employees work inside it, and we stay on for support.',
+    'tkx.per': 'rollout + first month', 'tkx.then': 'Then $590 a month — servers and support', 'tkx.alt': 'Or $490 for the rollout if you pay for the servers yourself',
     'tkx.s1': 'AI transformation playbook', 'tkx.d1': 'Which AI employees you need, in what order and with what effect.',
     'tkx.s2': 'Your own model and AI employees', 'tkx.d2': 'They run inside your perimeter and answer from your data.',
     'tkx.s3': 'An app for your team', 'tkx.d3': 'Screens by role and a metrics dashboard.',
@@ -1973,21 +1956,21 @@
     'cs.ph': 'Describe your task',
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
-    's8.k': 'Pricing', 's8.h': '<span class="l"><span class="pv nw">AI Employees</span></span><span class="l">in <span class="go">one subscription</span></span>', 's8.step1': 'Employees now',
-    's8.c.strategy': 'Get your AI employees',
-    'pb.n': 'AI Employees', 'pb.s1': 'Assessment & First Process — <b class="fr">Free</b>', 'pb.s2': 'AI Business Process Mapping',
+    's8.k': 'Pricing', 's8.h': '<span class="l"><span class="pv nw">AI Transformation</span></span><span class="l">for <span class="go">one payment</span></span>', 's8.step1': 'Employees now',
+    's8.c.strategy': 'Start AI transformation',
+    'pb.per': 'one-time', 'pb.s1': 'Assessment & First Process — <b class="fr">Free</b>', 'pb.s2': 'AI Business Process Mapping',
     'pb.s3': 'AI Transformation Playbook', 'pb.s4': 'Files to deploy AI employees',
-    'pb.s5': 'Support After Launch',
+    'pb.nr': 'Support — a Neuronium subscription',
     's9.h': '<span class="l">From <span class="go">AI assessment</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
-    'fq.q1': "Who are AI employees?", 'fa.q1': "AI agents with a role, like someone on your staff: their own tasks, access to the systems they need and a manager from your team. They take the routine; people make the decisions.",
-    'fq.q2': "What is an AI skill?", 'fa.q2': "One piece of work an AI employee does with a clear result — say, building a report or answering a customer: steps, a question to the manager when a human decision is needed, and a log. AI skills: 10 per employee at the plan's upper limit.",
+    'fq.q1': "What is AI transformation?", 'fa.q1': "AI employees take the routine; people make the decisions. For one payment you get an as-is map of your processes, a to-be plan and AI employees for every process. All of it stays yours.",
+    'fq.q2': "Who are AI employees?", 'fa.q2': "AI agents with a role, like someone on your staff: their own tasks, skills, access to the systems they need and a manager from your team. A skill is one piece of work with a clear result: build a report, answer a customer.",
     'fq.q3': "Who manages them?", 'fa.q3': "Your people. The playbook sets out a new role model: how many people you have now, which AI employees join and who manages whom. You assign the roles.",
     'fq.q4': "Where do I start?", 'fa.q4': "With the free AI maturity assessment: 35 questions, about 30 minutes. Then team interviews, an as-is process map and the playbook: which AI employees to add and in what order. Your first process is free.",
-    'fq.q5': "How do they start working?", 'fa.q5': "Right after they’re connected: with the files from the playbook — in Claude, Codex, n8n or Neuronium, with access to your systems. They message you in Telegram, Slack or email. Connect them yourself or turnkey with my colleagues.",
-    'fq.q6': "How much does it cost?", 'fa.q6': "A subscription priced by headcount: from $19 a month for one employee to $1,990 for 250; cancel any time, with a <a href=\"/terms/#refund\">refund</a> in the first 14 days. The more work AI employees take over, the less you pay. It never costs more than when you started.",
-    'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, map your processes, build the playbook and launch AI employees. I lead the whole way — from the first interviews to support after launch.",
-    'fq.q8': "Is it secure?", 'fa.q8': "Your data stays yours: it’s stored on servers in the EU (Belgium), models aren’t trained on it, and AI employees see only the systems they need. If data must not leave your company — a private deployment. Details are in the <a href=\"/privacy/#security\">Privacy Policy</a>.",
-    's10.l1': 'Scale <span class="go">your business</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.p': 'Your assessment and first process — <b class="fr">free</b>', 's10.cta': 'Get your <span class="pv">AI employees</span>',
+    'fq.q5': "How do they start working?", 'fa.q5': "Right after they’re connected: in Neuronium — by subscription, in your own Claude, Codex and n8n — with the playbook files. They message you in Telegram, Slack or email. Connect them yourself or with my colleagues.",
+    'fq.q6': "How much does it cost?", 'fa.q6': "One payment: up to 10 people — $100, up to 100 — $500, up to 249 — $1,000, 250 or more — by agreement. <a href=\"/terms/#refund\">Refunds</a> within 14 days. The only monthly subscription is Neuronium, once your AI employees go to work.",
+    'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, map your processes, build the playbook and launch AI employees. We lead the whole way — from the first interviews to launch.",
+    'fq.q8': "Is it secure?", 'fa.q8': "Your data stays yours: it’s stored in the EU (Belgium), models aren’t trained on it, and AI employees see only the systems they need. If data must not leave your company — a private deployment. More in the <a href=\"/privacy/#security\">Privacy Policy</a>.",
+    's10.l1': 'Scale <span class="go">your business</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.p': 'Your assessment and first process — <b class="fr">free</b>', 's10.cta': 'Start <span class="pv">AI transformation</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
     'ph.name': 'Your name', 'ph.email': 'Your email *', 'lead.err': 'Please enter a valid email.', 'lead.btn': 'Contact me', 'lead.thx': 'Thank you!', 'lead.thxs': 'We’ll contact you soon.',
     'lead.fail': 'Not sent', 'lead.fails': 'The sending service isn’t responding. Email admin@andre.technology — the button opens a message with your details.', 'lead.mail': 'Open email',
@@ -2002,27 +1985,27 @@
   Object.keys(MQ_EN).forEach(function (k) { EN[k] = MQ_EN[k]; });
   var ARIA = {
     ru: { send: 'Отправить', write: 'Написать Андрею', path: 'Ваш путь', sound: 'Включить звук', sections: 'Разделы', menu: 'Меню', close: 'Закрыть',
-          hero: 'ИИ-сотрудники для вашего бизнеса', seal: '$100+ миллионов сэкономлено', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', mq: 'Задачи, которые решают ИИ-сотрудники',
+          hero: 'ИИ-трансформация вашего бизнеса', seal: '$100+ миллионов сэкономлено', radar: '7 измерений ИИ-зрелости', flow: 'Процесс как есть и как будет', procs: 'Процессы', mq: 'Задачи, которые решают ИИ-сотрудники',
           scmap: 'Интервью становится картой процессов «как есть»', scpb: 'Карта «как есть» становится процессом «как будет»: три задачи ИИ и решение человека рождают ИИ-сотрудника',
           scdp: 'ИИ-сотрудник подключается к рабочим системам', scsp: 'ИИ-сотрудник учится на ваших данных: скорость, качество и стоимость становятся лучше', pbxpick: 'Функция',
           player: 'Плеер', hprev: 'Назад', hagain: 'Повторить', hnext: 'Дальше',
           start: 'Масштабируйте бизнес без роста штата',
-          emp: 'Сотрудников сейчас', empn: 'Сотрудников сейчас, числом', pkgs: 'Пакеты', nr: 'Нейроний', cw: 'Совместимо с', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', social: 'Соцсети' },
+          emp: 'Сотрудников сейчас', pkgs: 'Пакеты', nr: 'Нейроний', cw: 'Совместимо с', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
-          hero: 'AI employees for your business', seal: '$100+ millions saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
+          hero: 'AI transformation of your business', seal: '$100+ millions saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
           scmap: 'An interview becomes an as-is process map', scpb: 'The as-is map becomes the to-be process: three AI tasks and one human decision give birth to an AI employee',
           scdp: 'The AI employee connects to your work systems', scsp: 'The AI employee learns from your data: speed, quality and cost improve', pbxpick: 'Function',
           player: 'Player', hprev: 'Back', hagain: 'Replay', hnext: 'Next',
           start: 'Scale your business without growing headcount',
-          emp: 'Employees now', empn: 'Employees now, as a number', pkgs: 'Packages', nr: 'Neuronium', cw: 'Works with', csearch: 'Search cases', find: 'Search', cases: 'Cases', social: 'Social media' }
+          emp: 'Employees now', pkgs: 'Packages', nr: 'Neuronium', cw: 'Works with', csearch: 'Search cases', find: 'Search', cases: 'Cases', social: 'Social media' }
   };
   var LEAD_TXT = {
-    ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Расчёт пакета', 'Оставьте контакт — пришлю расчёт для вашей компании.'],
+    ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Цена по договору', 'Оставьте контакт — пришлю расчёт для вашей компании.'],
           deploy: ['Помощь с внедрением', 'Оставьте контакт — мои коллеги помогут подключить ИИ-сотрудников к вашим системам.'], support: ['Поддержка после запуска', 'Оставьте контакт — расскажу, как помогу команде и как дообучать агентов.'], sending: 'Отправка…' },
-    en: { early: ['Coming soon', 'Leave your email to get early access.'], base: ['Leave your contact', 'I’ll get back to you with the details.'], quote: ['Package quote', 'Leave your contact and I’ll send a quote for your company.'],
+    en: { early: ['Coming soon', 'Leave your email to get early access.'], base: ['Leave your contact', 'I’ll get back to you with the details.'], quote: ['Price by agreement', 'Leave your contact and I’ll send a quote for your company.'],
           deploy: ['Deployment help', 'Leave your contact — my colleagues will help connect AI employees to your systems.'], support: ['Support after launch', 'Leave your contact — I’ll show how I help your team and train your agents.'], sending: 'Sending…' }
   };
-  var UI = { ru: { listen: 'Послушать', title: 'ИИ-сотрудники для бизнеса | Andre AI Technologies' }, en: { listen: 'Listen', title: 'AI Employees for Your Business | Andre AI Technologies' } };
+  var UI = { ru: { listen: 'Послушать', title: 'ИИ-трансформация бизнеса | Andre AI Technologies' }, en: { listen: 'Listen', title: 'AI Transformation of Your Business | Andre AI Technologies' } };
   if (PAGE.title) { UI.ru.title = PAGE.title.ru; UI.en.title = PAGE.title.en; }
   if (PAGE.cues) CUES = PAGE.cues;
 
@@ -2044,7 +2027,7 @@
 
   function rr(el) { var r = el.getBoundingClientRect(), c = CV(); return { left: (r.left - c.x) / c.k, top: (r.top - c.y) / c.k, width: r.width / c.k, height: r.height / c.k }; }
   var slides = $$('.slide'), ORDER = slides.map(function (s) { return s.id; });
-  var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, emp: 5, period: 'month', pkg: 'platform', mwOpen: false, cxOpen: false, lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
+  var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, emp: 10, pkg: 'strategy', mwOpen: false, cxOpen: false, lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
   var BASE = null, BASE_PH = null, DICT = PAGE.base === 'ru' ? EN : {};
   function t(k) { return state.lang === PAGE.base ? BASE[k] : (DICT[k] != null ? DICT[k] : BASE[k]); }
 
@@ -2928,11 +2911,11 @@
   var CAP = {
     ru: { m0: 'Беру у вас интервью', m1: 'Ваш рассказ становится картой процесса', p0: 'Вместе ищем точки автоматизации',
           p1: 'ИИ берёт задачи, люди — решения', p2: 'Собираю задачи в ИИ-сотрудника',
-          d0: 'У каждой задачи — своя система', d1: 'ИИ-сотрудник работает в ваших системах', s0: 'Вы видите, как ИИ-сотрудник решает задачи',
+          d0: 'У каждой задачи — своя система', d1: 'ИИ-сотрудник сам берёт из них данные', s0: 'Вы видите, как ИИ-сотрудник решает задачи',
           s1: 'Новый случай — показатели просели', s2: 'Человек решает — ИИ дообучается', s3: 'Мы держим работу стабильной' },
     en: { m0: 'I interview your team', m1: 'Your story becomes a process map', p0: 'Together we find automation opportunities',
           p1: 'AI takes tasks, people make decisions', p2: 'I assemble the tasks into an AI employee',
-          d0: 'Every task gets its own system', d1: 'The AI employee goes live in your systems', s0: 'You watch the AI employee solve tasks',
+          d0: 'Every task gets its own system', d1: 'The AI employee pulls data from each one', s0: 'You watch the AI employee solve tasks',
           s1: 'A new case — the numbers dip', s2: 'A person decides — the AI learns', s3: 'We keep the work stable' } };
   var pbxI = 0, pbxT = [], pbxR = [], pbxLang = '', PB = null, PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
   /* PB — сцена на экране; pq / pqa — поиск внутри неё (части у сцен одинаковые, без id). pbxR — кадры анимаций (кольцо, числа) */
@@ -4158,8 +4141,10 @@
     el.animate([{ opacity: 0, transform: 'translateY(0.35em)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
   }
   /* ---------- вход в продукт (FR-SITE140…142) ---------- */
-  /* Контракт входа с сайта (Andre AI, §1): strategy.andre.technology/?pkg=…&emp=…&period=month&lang=…[&promo=…][&partner=…] — продукт запоминает
-     выбор и ведёт гостя во вход стратегии. Период теперь всегда month (годовой оплаты нет); pkg=transformation — это «ИИ-внедрение» */
+  /* Контракт входа с сайта: strategy.andre.technology/?pkg=…[&emp=…]&lang=…[&promo=…][&partner=…] — продукт запоминает выбор и ведёт
+     гостя во вход, а не в тест зрелости. pkg=strategy с emp (кнопка цен) — после входа сразу открывается оплата этого размера;
+     pkg=interview (все остальные «Начать ИИ-трансформацию», FR-SITE330) — первый процесс бесплатно, как обещает сайт: окно оплаты
+     само не открывается. period не передаём: оплата разовая */
   var PRODUCT = 'https://strategy.andre.technology/', DIAG = 'https://maturity.andre.technology/', PARTNERS = 'https://partners.andre.technology/';
   /* FR-SITE141: промокод и партнёр — из адреса, с которым открыли страницу. Читаются здесь, при разборе скрипта: первый же показ слайда (syncUrl)
      переписывает адрес на ?lang=…, и к нажатию кнопки их там уже нет. Только латиница, цифры, «_» и «-», до 64 знаков */
@@ -4173,42 +4158,33 @@
     return out;
   })();
   function curN() { return state.emp; }
-  function entryUrl(pkg, n) { return PRODUCT + '?pkg=' + pkg + '&emp=' + Math.min(n, MAXN) + '&period=' + state.period + '&lang=' + state.lang + REF; }
+  function entryUrl(pkg, n) { return PRODUCT + '?pkg=' + pkg + (n ? '&emp=' + Math.min(n, MAXN) : '') + '&lang=' + state.lang + REF; }
   function diagUrl() { return DIAG + (state.lang === 'ru' ? '?lang=ru' : ''); }
   function partnersUrl() { return PARTNERS + (state.lang === 'ru' ? '?lang=ru' : ''); }
-  /* от 251: заявка; источник называет размер и пакет: «Pricing: 251+ / strategy» */
+  /* от 250: заявка; источник называет размер и пакет: «Pricing: 250+ / strategy» */
   function leadSource(pkg) { var n = curN(); return 'Pricing: ' + (n >= MAXN ? MAXN + '+' : n) + ' / ' + pkg; }
   var calcLang = null;
   function renderCalc() {
-    var rg = $('#emp-n'), n = curN(), L = state.lang;
-    /* кнопки слайдов и последнего блока ведут туда же, с тем же размером и языком. «Начать ИИ-трансформацию» у экранов и кнопка шапки
-       ([data-entry], FR-SITE306; владелец 13.12: «в стратегию пока веди») — тоже во вход стратегии, как кнопка цен: с pkg продукт ведёт
-       гостя во вход стратегии, а не в тест зрелости (FR-SITE140), промокод партнёра доезжает (FR-SITE141) */
-    $$('[data-entry="strategy"], [data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) { a.setAttribute('href', entryUrl('strategy', n)); });
+    var seg = $('#emp-s'), n = curN(), L = state.lang;
+    /* «Начать ИИ-трансформацию» у экранов и кнопка шапки ([data-entry]) и кнопки лендинга ИИ-стратегии ([data-ask]) — во вход стратегии
+       (FR-SITE306; владелец 13.12: «в стратегию пока веди») с бесплатным первым процессом (FR-SITE330): кто ещё не видел цен, не
+       упирается в оплату. Промокод и партнёр доезжают (FR-SITE141) */
+    $$('[data-entry], [data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) { a.setAttribute('href', entryUrl('interview')); });
     $$('#pth [data-step="transformation"]').forEach(function (a) { a.setAttribute('href', entryUrl('transformation', n)); });
     $$('#pth [data-step="diag"]').forEach(function (a) { a.setAttribute('href', diagUrl()); });
-    if (!rg) return;
-    var P = TXT[L], more = n >= MAXN, quiet = calcLang !== L, pos = nToPos(n);
+    if (!seg) return;
+    var P = TXT[L], quiet = calcLang !== L;
     calcLang = L;
-    rg.value = String(pos); rg.style.setProperty('--fill', (pos / 10).toFixed(2) + '%');
-    rg.setAttribute('aria-valuetext', P.emp(n, more));
-    var inp = $('#emp-in'); if (document.activeElement !== inp) inp.value = more ? MAXN + '+' : String(n);
+    $$('input', seg).forEach(function (r, i) { r.checked = +r.value === n; if (r.checked) seg.style.setProperty('--i', i); });
     /* крупно: разряды — узким промежутком */
     function big(d) { return thin(money(d, L).slice(1)); }
-    /* карточка ИИ-трансформации: цена по сетке (прайс, без скидки) — в месяц (владелец 04.12, вечер: «это ежемесячная подписка»); под
-       ней — ИИ-навыков, по десять на сотрудника по верхней границе тарифа (FR-SITE214, FR-SITE221); больше 250 — «По запросу» и
-       «Связаться» (заявка) */
-    var S = more ? null : pbPrice(n);
-    var row = $('#pb-row'); row.classList.toggle('req', !S);
+    /* карточка ИИ-трансформации: один платёж по размеру компании (FR-SITE329); от 250 — «По договору» и «Связаться» (заявка) */
+    var S = pbPrice(n);
+    $('#pb-row').classList.toggle('req', !S);
     roll($('#pb-num'), S ? big(S) : P.req, quiet);
-    $('#pb-per').textContent = S ? P.month : '';
-    $('#pb-sk').textContent = P.skills(pbSkills(Math.min(n, MAXN)), more);
     var go = $('#pb-go'), gs = $('[data-i18n]', go); gs.innerHTML = S ? t(gs.getAttribute('data-i18n')) : P.contact;
     go.setAttribute('href', S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource('strategy')));
     if (S) go.removeAttribute('aria-haspopup'); else go.setAttribute('aria-haspopup', 'dialog');
-    /* Нейроний — ссылкой в строке «Внедрение» (владелец 04.12, вечер: «во внедрении пишем, что можете установить сотрудников в Claude,
-       Codex, n8n или Нейроний — с Нейронием гиперссылка») */
-    if ($('#ad-os')) $('#ad-os').setAttribute('href', L === 'ru' ? 'https://neuronium.ai/ru/' : 'https://neuronium.ai/');
     fitPricing();
   }
   /* длинная цена не переносится и не распирает карточку: цифры ужимаются по ширине карточки, высота строки цены прежняя (--nf, NFR-SITE103) */
@@ -4246,7 +4222,7 @@
       if (w > 0 && sw > w + 0.5) { var fs = parseFloat(getComputedStyle(el).fontSize); el.style.fontSize = Math.max(14, Math.floor(fs * w / sw * 10) / 10) + 'px'; }
     });
     /* кегль заголовка цен мог поменяться — высота экрана цен тоже: масштаб и место по высоте (FR-SITE276) считаем заново, иначе при
-       первом показе карточка стояла на 5 px ниже, чем после первого движения ползунка (390 × 844) */
+       первом показе карточка стояла на 5 px ниже, чем после первого переключения размера (390 × 844) */
     fitPricing();
   }
   function fitPricing() {
@@ -4291,12 +4267,12 @@
   /* цены, невысокий телефон (FR-SITE278; владелец 07.12: «финально проверь что на всех любых размерах все ок отображается»): кружок
      закрывал правую часть кнопки (390×664, 393×659, 375×667, 360×640, 320×568 — на 62–71 px). Как под рисунком (FR-SITE232), кнопка
      остаётся во всю ширину карточки, а группа над ней поднимается — по шагам и ровно на нужное:
-     1) отступы и зазоры цен плотнее (--pq до 1: надзаголовок, заголовок → карточка, поля карточки, цена, ползунок, пункты) — это
+     1) отступы и зазоры цен плотнее (--pq до 1: надзаголовок, заголовок → карточка, поля карточки, цена, размер, пункты) — это
         поднимает кнопку на 52–63 px; доля — по прямой, потом замером;
      2) не хватило — мельче, но не мельче 0,9 (владелец 02.12: «всё мелко, ничего не видно»);
      3) не хватило и так (375×548 — iPhone SE в Safari с панелями) — кнопка короче: от левого края карточки до кольца кружка, надпись
         по её середине; не помещается — плотнее (--ck); не помещается и так — во всю ширину, как было (кружок не прячется, FR-SITE217).
-     Сброс и пересчёт — при каждой раскладке и движении ползунка (fitPricing) и когда карточка меняет высоту (значки и шрифт пришли) */
+     Сброс и пересчёт — при каждой раскладке и переключении размера (fitPricing) и когда карточка меняет высоту (значки и шрифт пришли) */
   function prLift(fr, inn) {
     prOff(inn);
     var sl = $('#pricing'), a = $('#pb-go'), nd = prNeed(fr); if (nd <= 0) return;
@@ -4324,7 +4300,7 @@
   /* телефон (FR-SITE276; владелец 07.12 к экрану цен: «тут можно чуть ниже поставить элементы все»): заголовок и карточка цен — не
      под самой шапкой, а по середине места между шапкой и кружком справа внизу, как группы других экранов (mobLayout): карточка во
      всю ширину, поэтому её низ — над кружком (bubTop, с запасом 10 px). Невысокий телефон — места нет, всё стоит как было. Высота
-     карточки от числа сотрудников не меняется (строка цены — --nf), так что при перетаскивании ползунка ничего не прыгает */
+     карточки от размера компании не меняется (строка цены — --nf), так что при переключении ничего не прыгает */
   function prMid(fr, inn) {
     if (SW() >= 768) return;
     var bt = bubTop($('#pricing')); if (bt == null) return;
@@ -4334,8 +4310,8 @@
         sh = Math.floor(Math.max(0, bt - b) / 2), z = parseFloat(inn.style.zoom) || 1;
     if (sh > 0) inn.style.marginTop = (sh / z).toFixed(2) + 'px';
   }
-  /* значки и шрифты приходят позже и прибавляют карточке 4–6 px — без перерасчёта она стояла ниже середины, а после первого движения
-     ползунка вставала на место. Отступ сверху размер блока не меняет — наблюдатель сам себя не будит */
+  /* значки и шрифты приходят позже и прибавляют карточке 4–6 px — без перерасчёта она стояла ниже середины, а после первого
+     переключения размера вставала на место. Отступ сверху размер блока не меняет — наблюдатель сам себя не будит */
   var prRaf = 0;
   if (window.ResizeObserver && $('#pricing .frame > .inner')) new ResizeObserver(function () {
     var fr = $('#pricing .frame'), inn = fr.firstElementChild; inn.style.marginTop = ''; prMid(fr, inn);
@@ -4345,14 +4321,14 @@
        карточке даёт тот же размер — наблюдатель будит себя не больше одного раза */
     if (prNeed(fr) > 0 || $('#pricing').style.getPropertyValue('--pq')) { cancelAnimationFrame(prRaf); prRaf = requestAnimationFrame(fitPricing); }
   }).observe($('#pricing .frame > .inner'));
-  if ($('#emp-n')) {
-    /* цена меняется во время перетаскивания — событие input; число можно набрать: от 251 — «251+» и «По запросу» (FR-SITE214, FR-SITE265) */
-    $('#emp-n').addEventListener('input', function (e) { state.emp = posToN(+e.target.value); renderCalc(); });
-    var empIn = $('#emp-in');
-    empIn.addEventListener('input', function () { var v = parseInt(empIn.value.replace(/\D/g, ''), 10); if (v >= 1) { state.emp = Math.min(v, MAXN); renderCalc(); } });
-    empIn.addEventListener('blur', function () { renderCalc(); });
-    empIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); empIn.blur(); } });
-    /* до 250 — обычный переход в продукт по кнопке пакета; от 251 — прежняя заявка */
+  if ($('#emp-s')) {
+    /* размер компании (FR-SITE329): выбрали мышью или пальцем — фокус с переключателя снимаем, иначе ↑/↓ меняли бы размер, а не
+       листали экраны; с клавиатуры фокус остаётся */
+    $('#emp-s').addEventListener('change', function (e) {
+      state.emp = +e.target.value; renderCalc();
+      try { if (!e.target.matches(':focus-visible')) e.target.blur(); } catch (x) {}
+    });
+    /* до 249 — обычный переход в продукт по кнопке цен; от 250 — заявка */
     $('#pkgs').addEventListener('click', function (e) { var b = e.target.closest('[data-pick]'); if (!b) return; state.pkg = b.getAttribute('data-pick');
       if (curN() < MAXN) return;
       e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); });
@@ -4360,7 +4336,7 @@
 
   /* ---------- заявки и сообщения: ретранслятор → Telegram (FR-SITE283) ---------- */
   /* Владелец 07.12: «меняем сервис отправки» — FormSubmit с ноября отвечает 521. Всё, что отправляет посетитель («Написать», заявка
-     251+, очередь), идёт в ретранслятор tools/contact-relay (Cloudflare Worker): бот пишет владельцу в Telegram, с ключом Resend — и на
+     250+, очередь), идёт в ретранслятор tools/contact-relay (Cloudflare Worker): бот пишет владельцу в Telegram, с ключом Resend — и на
      почту; токен бота хранится в Cloudflare, на сайт его класть нельзя. Адрес — RELAY, тот же — в partners/mail.js и partners.js;
      window.AIT_RELAY — стенд и тесты. Пусто или ретранслятор не принял — не ушло: форма честно говорит «Не отправилось» и даёт письмо
      (FR-SITE282), сообщение ждёт в очереди */

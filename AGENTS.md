@@ -84,7 +84,7 @@
    `git clone -b claude/gracious-ptolemy-n6q6gj https://github.com/andre-kuzminykh/andre-ai-cases ../andre-ai-cases`
    (без неё `build_cases.py` не собирает, а тест сверки с базой пропускается; страницы кейсов собираются и без неё).
    Незаконченное по кейсам и открытые вопросы к владельцу — `HANDOFF.md`; по главной, юридическим страницам и диагностике
-   (серия FR-SITE305…325, решения владельца, прогон персон `tools/personas/walk.js`) — `HANDOFF-SITE.md`, ветка `claude/site-analysis`;
+   (серия FR-SITE305…335, решения владельца, прогон персон `tools/personas/walk.js`) — `HANDOFF-SITE.md`, ветка `claude/elegant-goodall-o64quh`;
    анализ сайта и задание следующему агенту — `analysis/README.md`, `analysis/TASK.md` (на сайт не выкладываются, FR-SITE325).
 2. Проверки в браузере в тестах (`test_site`, `test_partners`) — через Python-Playwright той же версии, что у предустановленного
    Chromium (в облачной сессии 08.12 — 1.63.0): `pip install --target <папка> playwright==1.63.0` и `PYTHONPATH=<папка>`;
@@ -125,9 +125,10 @@
    1440×900 и 1024×768, мобилка 390×844; для automation-страниц — обе темы
    (тёмная/светлая). Смотри переполнения (`scrollWidth > clientWidth`),
    перекрытия шапки и ошибки в консоли; для главной — ещё 1920×1080 и 2560×1440 (FR-SITE151, FR-SITE164).
-   Цены (FR-SITE198) — сетка `PB_TIERS` в `index.html` (ИИ-трансформация, подписка в месяц), контрольные значения — в
-   `test_site.test_ai_os_tiers`; лендинг ИИ-стратегии берёт её из главной при сборке. Вход в продукт —
-   `strategy.andre.technology/?pkg=…&emp=…&period=month&lang=…` (FR-SITE140/141).
+   Цены (FR-SITE329) — сетка `PB_TIERS` в `index.html`: ИИ-трансформация, один платёж по числу сотрудников ($100 · $500 · $1 000, от 250 —
+   по договору; те же цены берёт продукт), контрольные значения — в `test_site.test_ai_os_tiers`; лендинг ИИ-стратегии берёт её из главной
+   при сборке. Ежемесячная подписка — только в Нейронии (neuronium.ai), на сайте — ссылкой. Вход в продукт (FR-SITE330, FR-SITE141):
+   кнопки «Начать» — `strategy.andre.technology/?pkg=interview&lang=…`, кнопка цен — `?pkg=strategy&emp=…&lang=…`.
 6. **Комментарии в коде объясняют «почему»** (со ссылкой на FR-SITE-N или
    жалобу пользователя), а не «что». Стиль — как в существующем коде.
 

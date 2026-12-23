@@ -443,7 +443,7 @@ def test_case_header_cta():
     """FR-SITE300: кнопка в шапке кейса — «ИИ-трансформация» / «AI Transformation», как на главной (владелец 11.12: «"ИИ диагностика"
     неровно и пусть будет ИИ-трансформация»). Неразрывного дефиса «‑» на страницах кейсов нет: в JetBrains Mono его нет, и он
     рисовался чужим шрифтом."""
-    want = {"ru": "ИИ-сотрудники", "en": "AI Employees"}   # ред. 14.12 (FR-SITE312)
+    want = {"ru": "ИИ-трансформация", "en": "AI Transformation"}   # ред. 14.12 (FR-SITE312) и 23.12 (FR-SITE328)
     cta = re.compile(r'<a class="btn cta" href="([^"]+)">([^<]+)<')
     nb = []
     for lang, top in (("en", os.path.join(_ROOT, "cases")), ("ru", os.path.join(_ROOT, "cases", "ru"))):
@@ -453,8 +453,9 @@ def test_case_header_cta():
                 continue
             h = open(p, encoding="utf-8").read()
             m = cta.search(h)
-            # ред. 13.12 (FR-SITE306): шапка, первый экран и оффер кейса — во вход стратегии, как на главной
-            entry = "https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=" + lang
+            # ред. 13.12 (FR-SITE306): шапка, первый экран и оффер кейса — во вход стратегии, как на главной; ред. 23.12 (FR-SITE330):
+            # с бесплатного первого процесса, как обещает финал кейса
+            entry = "https://strategy.andre.technology/?pkg=interview&amp;lang=" + lang
             assert m and m.group(2) == want[lang] and m.group(1) == entry, (lang, cid, m and m.groups())
             assert h.count('href="%s"' % entry) == 3 and "maturity.andre.technology" not in h, (lang, cid)
             assert "собирательн" not in h and "composite example" not in h, ("подписи «собирательный пример» нет (FR-SITE305)", lang, cid)
@@ -464,11 +465,11 @@ def test_case_header_cta():
 
 
 def test_case_offer_matches_home():
-    """FR-SITE316: финал кейса говорит то же, что главная, — ИИ-сотрудники и рост без роста штата; «ИИ-стратегии» и «AI-First»
-    в нём больше нет (лендинга стратегии на главной нет с FR-SITE312). FR-SITE322: бесплатны диагностика и первый процесс, как
-    в ценах и на последнем экране главной."""
-    want = {"ru": ("Масштабируйте бизнес без роста штата", "ИИ-сотрудники", "Диагностика и первый процесс — бесплатно"),
-            "en": ("Scale your business, not your headcount", "AI employees", "The assessment and your first process are free")}
+    """FR-SITE316 → FR-SITE328: финал кейса говорит то же, что главная, — рост без роста штата и ИИ-трансформация за один платёж;
+    «ИИ-стратегии» и «AI-First» в нём нет. FR-SITE322: бесплатны диагностика и первый процесс, как в ценах и на последнем экране
+    главной."""
+    want = {"ru": ("Масштабируйте бизнес без роста штата", "Диагностика и первый процесс — бесплатно, дальше — ИИ-трансформация за один платёж."),
+            "en": ("Scale your business, not your headcount", "The assessment and your first process are free — then AI transformation for one payment.")}
     for lang in ("ru", "en"):
         off = _page(lang, PILOT[0])
         off = off[off.index('<section class="offer"'):]
@@ -1375,7 +1376,7 @@ def test_render_header_cta_fits():
                 r = pg.evaluate("""() => { const c = document.querySelector('.cta'), b = c.getBoundingClientRect(),
                     l = document.querySelector('.hdr .logo').getBoundingClientRect(), g = document.querySelector('.hdr-r').getBoundingClientRect();
                     return { t: c.textContent.trim(), r: b.right, h: b.height, gap: g.left - l.right, fit: c.scrollWidth <= c.clientWidth }; }""")
-                assert r["t"] == ("ИИ-сотрудники" if lang == "ru" else "AI Employees"), (lang, size, r)
+                assert r["t"] == ("ИИ-трансформация" if lang == "ru" else "AI Transformation"), (lang, size, r)
                 assert r["r"] <= size[0] and r["h"] < 70 and r["gap"] >= 8 and r["fit"], (lang, size, r)
                 _clean(pg, (lang, size))
             finally:

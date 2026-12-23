@@ -43,8 +43,9 @@ IMG_DIR = os.path.join(ROOT, 'assets', 'cases', 'img')   # картинки сц
 THUMB_DIR = os.path.join(ROOT, 'assets', 'cases', 'thumb')   # их миниатюры для карточек (FR-SITE290)
 DIAG = {'ru': 'https://maturity.andre.technology/?lang=ru', 'en': 'https://maturity.andre.technology/'}
 # «Начать ИИ-трансформацию» и кнопка шапки — во вход стратегии, как на главной (FR-SITE306; владелец 13.12: «в стратегию пока веди»):
-# с pkg продукт ведёт гостя во вход стратегии, а не в тест зрелости (FR-SITE140); размер — по умолчанию главной
-ENTRY = {l: 'https://strategy.andre.technology/?pkg=strategy&emp=5&period=month&lang=' + l for l in ('ru', 'en')}
+# с pkg продукт ведёт гостя во вход стратегии, а не в тест зрелости (FR-SITE140); pkg=interview — с бесплатного первого процесса,
+# как обещает конец кейса, а не с окна оплаты (FR-SITE330)
+ENTRY = {l: 'https://strategy.andre.technology/?pkg=interview&lang=' + l for l in ('ru', 'en')}
 CASE_ID = re.compile(r'^(?:s|m|sm|md|lg)\d{2}-\d{2}$')
 SEGS = ['s', 'm', 'sm', 'md', 'lg']
 STRIP = 24  # кейсов в ленте «Похожие кейсы»: весь этот бизнес (9), дальше — та же задача у бизнеса близкого размера
@@ -66,16 +67,16 @@ UI = {
         # страница-скроллителлинг (FR-SITE288)
         # кнопка шапки — как на главной (FR-SITE263): «ИИ-трансформация»; дефис обычный — неразрывного «‑» нет в JetBrains Mono,
         # он рисовался чужим шрифтом и надпись была неровной (владелец 11.12, FR-SITE300); перенос и так запрещён (.btn nowrap)
-        'kicker': 'Кейс', 'read': 'Читать кейс', 'go': 'Подобрать ИИ-сотрудников', 'diag': 'ИИ-сотрудники', 'up': 'Наверх', 'lang': 'Язык',
+        'kicker': 'Кейс', 'read': 'Читать кейс', 'go': 'Начать ИИ-трансформацию', 'diag': 'ИИ-трансформация', 'up': 'Наверх', 'lang': 'Язык',
         'scheme': 'Схема процесса', 'frame': 'Схема процесса «было → стало»', 'was2': 'Как было', 'now': 'Как стало',
         'people': 'Что остаётся людям', 'total': 'Итог', 'agents': 'ИИ-агенты', 'nu': 'Нюанс',
         'overview': 'Итого в месяц — {h} работы людей и {m} стоимости труда. {k} — {v}.',
         'totals': '{k}: {a} → {b}. Людям нужно {h1} в месяц вместо {h0}, стоимость труда — {m1} вместо {m0}. ИИ-агенты делают {n} шагов.',
-        # финал кейса — как главная (FR-SITE316; ред. 14.12): ИИ-сотрудники и «без роста штата», а не «ИИ-стратегия» — её на сайте больше нет
+        # финал кейса — как главная (FR-SITE316; ред. 23.12 — FR-SITE328): «без роста штата», бесплатное начало и ИИ-трансформация за один платёж
         # бесплатны диагностика и первый процесс — как в ценах и на последнем экране главной (FR-SITE322; владелец 14.12: «бесплатный
         # первый процесс… должен быть написан, да, везде, где можно»)
         # перед тире — неразрывный пробел: на компьютере строка начиналась с «— ИИ-сотрудники…» (снимки 15.12)
-        'offer': 'Масштабируйте бизнес без роста штата. Диагностика и первый процесс\u00a0— бесплатно, дальше\u00a0— ИИ-сотрудники под процессы вашей компании.',
+        'offer': 'Масштабируйте бизнес без роста штата. Диагностика и первый процесс\u00a0— бесплатно, дальше\u00a0— ИИ-трансформация за один платёж.',
         'by': '2026 &copy; Andre AI Technologies',
     },
     'en': {
@@ -89,12 +90,12 @@ UI = {
         'how': 'How AI agents do it', 'hum': 'What stays with people', 'was': 'How it was', 'sys': 'Systems',
         'cta': 'Start with the free assessment', 'talk': 'Discuss this process',
         'rel': 'Similar cases', 'prev': 'Back', 'next': 'Next',
-        'kicker': 'Case', 'read': 'Read the case', 'go': 'Get your AI employees', 'diag': 'AI Employees', 'up': 'Top', 'lang': 'Language',
+        'kicker': 'Case', 'read': 'Read the case', 'go': 'Start AI transformation', 'diag': 'AI Transformation', 'up': 'Top', 'lang': 'Language',
         'scheme': 'Process diagram', 'frame': 'Process diagram: before → after', 'was2': 'How it was', 'now': 'How it works now',
         'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents', 'nu': 'The catch',
         'overview': 'In total — {h} of people’s work and {m} of labour a month. {k}: {v}.',
         'totals': '{k}: {a} → {b}. People need {h1} a month instead of {h0}, labour costs {m1} instead of {m0}. AI agents do {n} steps.',
-        'offer': 'Scale your business, not your headcount. The assessment and your first process are free\u00a0— then AI employees built around your processes.',
+        'offer': 'Scale your business, not your headcount. The assessment and your first process are free\u00a0— then AI transformation for one payment.',
         'by': '2026 &copy; Andre AI Technologies',
     },
 }

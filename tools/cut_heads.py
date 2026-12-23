@@ -16,11 +16,17 @@ assets/heads/en.srt; английская снята со склейки трё�
 голова (половина экрана) — до 960×960, кружки — до 720×720 (кружок ≤ 240 px × 1,35 × 2 dpr); выше исходника не растягиваем
 (en1 записан 640×640).
 
+Ролик из двух кусков (FR-SITE332; владелец 23.12: «месячная подписка уже на нейроний будет только», а про записи прежде: «я не хочу
+переделывать эту озвучку»). В «Стоимости» середина говорила «В подписку входят…» — подписки на сайте больше нет. Фраза вырезана,
+голос тот же: в таблице у ролика два отрезка, стык — в паузах между фразами, на кадрах с почти той же позой, с наплывом XF
+(4 кадра): пауза на стыке ≈0,5 с, как между другими фразами.
+
 Субтитры кружка — фразы из SRT по времени ролика: фраза кончается на точке, вопросе, восклицании; на запятой или тире —
 если уже не короче 14 знаков; длиннее 34 знаков не растёт. Куски слов («AI» + «-сотрудникам», «x» + «-ray») склеиваются.
 Пишутся в index.html между метками /* heads:start */ … /* heads:end */ — руками этот участок не правится.
 
   python3 tools/cut_heads.py            # режет ролики в assets/heads/<язык>/NN-<экран>.mp4 и пишет HEADS в index.html
+  python3 tools/cut_heads.py --only pricing   # то же для одного экрана (остальные ролики не пережимаются)
   python3 tools/cut_heads.py --cues     # только HEADS (субтитры) — без ffmpeg
   python3 tools/cut_heads.py --check    # ничего не пишет; падает, если HEADS разошёлся с SRT и таблицей или ролика нет
 """
@@ -42,13 +48,22 @@ OFF = {'ru': 0.0, 'en1': -0.07, 'en2': 49.90, 'en3': 94.88}
 # разрезы: (файл, начало, конец) в секундах файла; None — край файла. Середины пауз между частями (silencedetect):
 # ru  13,44–14,01 · 26,42–26,95 · 42,96–43,43 · 55,85–56,36 · 65,17–65,62 · 75,24–75,75 · 88,61–89,09 · 103,74–104,24 · 121,20–121,70
 # en1 12,32–12,72 · 23,62–24,03 · 38,05–38,40;  en2 (тишина до 0,43) 8,49–8,85 · 17,54–17,90 · 30,17–30,53 · (до 44,72);  en3 15,63–16,00
+# «Стоимость» — без фразы «В подписку входят…» (FR-SITE332), паузы вокруг неё: ru 92,17–92,74 · 100,33–100,81;  en2 34,09–34,48 · 41,81–42,17
+XF = 0.16    # наплыв на стыке двух отрезков, с
+TAIL = 0.4   # конец отрезка перед стыком — уже тишина: фраза, которую расшифровка начинает здесь, в ролик не вошла
 CUTS = {
     'ru': [('ru', 0.0, 13.72), ('ru', 13.72, 26.69), ('ru', 26.69, 43.20), ('ru', 43.20, 56.10), ('ru', 56.10, 65.40),
-           ('ru', 65.40, 75.50), ('ru', 75.50, 88.85), ('ru', 88.85, 103.99), ('ru', 103.99, 121.45), ('ru', 121.45, None)],
+           ('ru', 65.40, 75.50), ('ru', 75.50, 88.85), [('ru', 88.85, 92.60), ('ru', 100.56, 103.99)], ('ru', 103.99, 121.45), ('ru', 121.45, None)],
     'en': [('en1', 0.0, 12.52), ('en1', 12.52, 23.83), ('en1', 23.83, 38.23), ('en1', 38.23, None), ('en2', 0.15, 8.67),
-           ('en2', 8.67, 17.72), ('en2', 17.72, 30.35), ('en2', 30.35, 45.00), ('en3', 0.0, 15.82), ('en3', 15.82, None)],
+           ('en2', 8.67, 17.72), ('en2', 17.72, 30.35), [('en2', 30.35, 34.46), ('en2', 41.88, 45.00)], ('en3', 0.0, 15.82), ('en3', 15.82, None)],
 }
 WATERMARK = re.compile(r'\(Transcribed by TurboScribe[^)]*\)\s*')
+
+
+def segs(lang, k):
+    """Отрезки записи, из которых собран ролик экрана: обычно один."""
+    c = CUTS[lang][k]
+    return c if isinstance(c, list) else [c]
 
 
 def src_path(name):
@@ -137,7 +152,7 @@ def owner(lang, t):
     """Файл, на чей отрезок расшифровки приходится время t: английская снята со склейки en1 + en2 + en3 — кусок принадлежит последнему
     файлу, чей сдвиг не больше t (без этого последний кусок en1 забирал бы субтитры всех следующих файлов)."""
     own = None
-    for f in sorted({c[0] for c in CUTS[lang]}, key=lambda g: OFF[g]):
+    for f in sorted({c[0] for k in range(len(SCREENS)) for c in segs(lang, k)}, key=lambda g: OFF[g]):
         if own is None or OFF[f] <= t:
             own = f
     return own
@@ -146,10 +161,15 @@ def owner(lang, t):
 def cues(lang):
     """Субтитры каждого ролика: [[время в ролике, фраза]]."""
     units, res = srt(lang), []
-    for f, a, b in CUTS[lang]:
-        end = b if b is not None else 1e9
-        mine = [(t - OFF[f], s) for t, s in units if owner(lang, t) == f and a - 0.05 <= t - OFF[f] < end]
-        res.append([[round(max(0.0, t - a), 2), p] for t, p in phrases(mine)])
+    for k in range(len(SCREENS)):
+        out, at, sg = [], 0.0, segs(lang, k)
+        for i, (f, a, b) in enumerate(sg):
+            end = (b if b is not None else 1e9) - (TAIL if i + 1 < len(sg) else 0)
+            mine = [(t - OFF[f], s) for t, s in units if owner(lang, t) == f and a - 0.05 <= t - OFF[f] < end]
+            out += [[round(max(0.0, t - a) + at, 2), p] for t, p in phrases(mine)]
+            if i + 1 < len(sg):
+                at += b - a - XF
+        res.append(out)
     return res
 
 
@@ -177,18 +197,33 @@ def write_heads(check=False):
 
 # ---------------------------------------------------------------- нарезка
 def cut(lang, k):
-    f, a, b = CUTS[lang][k]
-    b = duration(f) if b is None else b
-    d = round(b - a, 3)
+    sg = [(f, a, duration(f) if b is None else b) for f, a, b in segs(lang, k)]
     big = SCREENS[k][0] in BIG
-    size = min(960 if big else 720, side(f))
+    size = min(960 if big else 720, side(sg[0][0]))
     out = os.path.join(ROOT, clip_path(lang, k))
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', '%.3f' % a, '-i', src_path(f), '-t', '%.3f' % d,
-                    '-map', '0:v:0', '-map', '0:a:0', '-vf', 'scale=%d:%d:flags=lanczos,format=yuv420p' % (size, size),
+    scale = 'scale=%d:%d:flags=lanczos,format=yuv420p' % (size, size)
+    if len(sg) == 1:
+        f, a, b = sg[0]
+        d = round(b - a, 3)
+        src = ['-ss', '%.3f' % a, '-i', src_path(f), '-t', '%.3f' % d, '-map', '0:v:0', '-map', '0:a:0', '-vf', scale]
+    else:                                        # куски встык с наплывом XF: картинка — xfade, звук — acrossfade
+        src, flt, v, w, d = [], [], '[v0]', '[a0]', 0.0
+        for i, (f, a, b) in enumerate(sg):
+            src += ['-ss', '%.3f' % a, '-t', '%.3f' % (b - a), '-i', src_path(f)]
+            flt.append('[%d:v]%s,fps=25,settb=AVTB,setpts=PTS-STARTPTS[v%d];[%d:a]asetpts=PTS-STARTPTS[a%d]' % (i, scale, i, i, i))
+            if i:
+                flt.append('%s[v%d]xfade=transition=fade:duration=%.2f:offset=%.3f[x%d];%s[a%d]acrossfade=d=%.2f[y%d]' % (
+                    v, i, XF, d - XF, i, w, i, XF, i))
+                v, w, d = '[x%d]' % i, '[y%d]' % i, d - XF
+            d = round(d + b - a, 3)
+        # xfade отдаёт 4:4:4 — iPhone такое не играет, возвращаем 4:2:0
+        flt.append('%sformat=yuv420p[vout];%safade=t=in:d=0.03,afade=t=out:st=%.3f:d=0.06[aout]' % (v, w, max(0.0, d - 0.06)))
+        src += ['-filter_complex', ';'.join(flt), '-map', '[vout]', '-map', '[aout]']
+    fade = ['-af', 'afade=t=in:d=0.03,afade=t=out:st=%.3f:d=0.06' % max(0.0, d - 0.06)] if len(sg) == 1 else []
+    subprocess.run(['ffmpeg', '-y', '-v', 'error'] + src + [
                     '-c:v', 'libx264', '-preset', 'slow', '-crf', '22' if big else '23', '-profile:v', 'high', '-level', '4.0',
-                    '-g', '50', '-x264-params', 'aq-mode=3',
-                    '-af', 'afade=t=in:d=0.03,afade=t=out:st=%.3f:d=0.06' % max(0.0, d - 0.06),
+                    '-g', '50', '-x264-params', 'aq-mode=3'] + fade + [
                     '-c:a', 'aac', '-b:a', '96k', '-ac', '1', '-ar', '48000',
                     '-movflags', '+faststart', '-map_metadata', '-1', '-map_chapters', '-1', out], check=True)
     return out
@@ -198,7 +233,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true', help='ничего не писать; упасть, если HEADS или ролики разошлись')
     ap.add_argument('--cues', action='store_true', help='только HEADS (субтитры), без нарезки')
+    ap.add_argument('--only', default='', help='нарезать только этот экран: ' + ', '.join(s[0] for s in SCREENS))
     a = ap.parse_args()
+    if a.only and a.only not in [s[0] for s in SCREENS]:
+        sys.exit('нет такого экрана: ' + a.only)
     if a.check:
         bad = [clip_path(lang, k) for lang in CUTS for k in range(len(SCREENS)) if not os.path.isfile(os.path.join(ROOT, clip_path(lang, k)))]
         if bad:
@@ -210,7 +248,8 @@ def main():
     if not a.cues:
         for lang in CUTS:
             for k in range(len(SCREENS)):
-                print(cut(lang, k))
+                if not a.only or SCREENS[k][0] == a.only:
+                    print(cut(lang, k))
     write_heads()
     print('HEADS записан')
 

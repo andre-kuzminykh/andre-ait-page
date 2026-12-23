@@ -1,4 +1,4 @@
-// Прогон персон по локальному сайту — чем мерили «оценки персон» 13–15.12 (HANDOFF-SITE.md): десять экранов, цены со своим числом
+// Прогон персон по локальному сайту — чем мерили «оценки персон» 13–15.12 (HANDOFF-SITE.md): десять экранов, цены для своего числа
 // сотрудников, окно закрытого контура, FAQ, поиск кейсов лупой, страница кейса, форма «Написать», кнопка первого экрана, меню.
 // Ретранслятор форм подменён ответом {ok:true} — владельцу в Telegram и на почту ничего не уходит (FR-SITE283).
 //
@@ -104,8 +104,10 @@ async function run(name) {
   await page.goto(BASE + '/?v=' + Date.now() + '#pricing', { waitUntil: 'load' }); await sleep(3000);
   const onPricing = await page.evaluate(() => document.querySelector('.slide.on') && document.querySelector('.slide.on').id);
   if (onPricing === 'pricing') {
-    const emp = await page.$('#emp-in');
-    if (emp && await emp.isVisible()) { await emp.click(); await emp.fill(String(P.emp)); await page.keyboard.press('Enter'); await sleep(800); }
+    // размер компании — четыре ступени (FR-SITE329): первая, в которую помещается персона, иначе «250+»
+    const sizes = await page.$$eval('#emp-s input', els => els.map(e => +e.value));
+    const size = sizes.find(v => P.emp <= v && v < 250) || 250;
+    await page.click('#emp-s label:has(input[value="' + size + '"])'); await sleep(800);
     log.pricing = await page.evaluate(() => document.querySelector('#pricing').innerText.replace(/\n+/g, ' | ').slice(0, 1500));
     await page.screenshot({ path: path.join(dir, '20-pricing-emp.png') });
     // куда ведёт кнопка покупки
@@ -114,7 +116,7 @@ async function run(name) {
 
   // закрытый контур: строка в рамке цен → окно (FR-SITE315)
   await page.goto(BASE + '/?v=' + Date.now() + '#pricing', { waitUntil: 'load' }); await sleep(3000);
-  const tkb = await page.$('.slide.on .pb-tk');
+  const tkb = await page.$('.slide.on [data-tk-open]');
   log.tkLine = tkb ? await tkb.evaluate(e => e.innerText.trim()) : null;
   if (tkb) { await tkb.click(); await sleep(900); log.turnkeyWin = await page.evaluate(() => document.querySelector('#tkx').innerText.replace(/\n+/g, ' | ').slice(0, 1500));
     await page.screenshot({ path: path.join(dir, '16-contour-window.png') }); await page.keyboard.press('Escape'); await sleep(600);

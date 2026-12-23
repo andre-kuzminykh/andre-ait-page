@@ -27,8 +27,11 @@ UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
 # только израсходованные токены по цене поставщика — не больше соразмерной платы; для компаний условия договорные.
 # «14 дней» в разделе возврата — с неразрывным пробелом: на телефоне «14» оставалось в конце строки (снимки 15.12).
 # 15.12: значки — со своего домена, cdnjs больше не получает запросы посетителей (FR-SITE326) — дата политики 15.12.
+# 23.12: ИИ-трансформация — один платёж, ежемесячная подписка — только на Нейроний (FR-SITE333; владелец: «мы именно
+# ИИ-трансформацию продаём… и месячная подписка уже на Нейроний будет только»). Условия покрывают и то и другое: сайт Нейрония
+# ссылается на эту же страницу. Возврат за 14 дней — одинаковый для обеих оплат. Дата условий — 23.12.
 UPDATED_BY_KIND = {"privacy": {"en": "December 15, 2026", "ru": "15 декабря 2026"},
-                   "terms": {"en": "December 14, 2026", "ru": "14 декабря 2026"}}
+                   "terms": {"en": "December 23, 2026", "ru": "23 декабря 2026"}}
 EMAIL = "admin@andre.technology"
 LOGO = "/assets/ait-logo.png"  # свой файл, не сторонний хостинг (FR-SITE11, ред. 13.12)
 
@@ -221,28 +224,29 @@ LEGAL = {
                     "By using the site you agree to them.",
             "sections": [
                 ("About the site", [
-                    "The site describes our services: AI employees for business — the AI maturity assessment, process mapping, the playbook, "
-                    "deploying AI employees and supporting them, private deployment and consulting. It is provided for information and to let "
-                    "you contact us.",
+                    "The site describes our services: AI transformation of your business — the AI maturity assessment, process mapping, the "
+                    "playbook and AI employees for your processes — as well as Neuronium, private deployment and consulting. It is provided "
+                    "for information and to let you contact us.",
                 ]),
                 ("Prices and services", [
                     "Prices on the site are indicative and may change. A service is provided only under a separate agreement, offer "
                     "or invoice, which sets its exact scope, price and terms; it prevails over the site. The free AI diagnostic and first process are "
                     "offered as long as we offer them and may be changed or discontinued.",
                 ]),
-                ("Subscription and payment", [
-                    "- The AI employees subscription is monthly; its price depends on your company’s headcount.",
+                ("Payment", [
+                    "- <b>AI transformation</b> is a one-time payment; its price depends on your company’s headcount. Nothing renews.",
+                    "- <b>Neuronium</b> (neuronium.ai), where your AI employees can work, is a separate monthly subscription. You can turn off "
+                    "auto-renewal at any time: the subscription runs to the end of the paid month, and no further charges are made.",
                     "- Payment is by card through Stripe, in US dollars or euros; an invoice is available on request.",
-                    "- You can turn off auto-renewal at any time: the subscription runs to the end of the paid month, and no further "
-                    "charges are made.",
                 ]),
                 ("Refunds", [
-                    "- <b>14\u00a0days.</b> If the subscription isn’t right for you, write to us within 14\u00a0days of your first payment and we’ll "
-                    "refund it. We keep only the cost of the AI models your company has already used (tokens), at their providers’ prices, "
+                    "- <b>14\u00a0days.</b> If AI transformation or Neuronium isn’t right for you, write to us within 14\u00a0days of your first "
+                    "payment and we’ll refund it. We keep only the cost of the AI models your company has already used (tokens), at their providers’ prices, "
                     "and send you the breakdown. This is available once per company.",
-                    "- <b>How.</b> Write to " + MAIL + " from the address the subscription is registered to. We refund to the same card "
+                    "- <b>How.</b> Write to " + MAIL + " from the email address on your order. We refund to the same card "
                     "within 14\u00a0days, with no fees.",
-                    "- <b>After 14\u00a0days.</b> Months already paid are not refunded; you can cancel, and the subscription won’t renew.",
+                    "- <b>After 14\u00a0days.</b> The one-time payment and months already paid are not refunded; you can cancel Neuronium, and the "
+                    "subscription won’t renew.",
                     "- <b>If we fall short.</b> If the service was down through our fault or we didn’t deliver what was agreed, we refund "
                     "a proportionate part of the fee — after 14\u00a0days too.",
                     "- <b>Private deployment.</b> Governed by its agreement; unless it says otherwise, we refund the deployment fee in full "
@@ -252,8 +256,8 @@ LEGAL = {
                 ], "refund"),
                 ("Your data and files", [
                     "Your company data and results — the playbook and the AI employee files (build guide, PDF and the repository in your "
-                    "own GitHub) — belong to you and stay with you after the subscription ends. How we protect company data is described in "
-                    "the <a href=\"/privacy/#security\">Privacy Policy</a>.",
+                    "own GitHub) — belong to you and stay with you, with or without a Neuronium subscription. How we protect company data is "
+                    "described in the <a href=\"/privacy/#security\">Privacy Policy</a>.",
                 ]),
                 ("No professional advice", [
                     "Materials on the site, including case examples, are general information and not legal, financial or investment advice. "
@@ -291,27 +295,30 @@ LEGAL = {
                     "Пользуясь сайтом, вы с ними соглашаетесь.",
             "sections": [
                 ("О сайте", [
-                    "Сайт рассказывает о наших услугах — ИИ-сотрудниках для бизнеса: ИИ-диагностике, систематизации процессов, плейбуке, "
-                    "внедрении ИИ-сотрудников и их поддержке, закрытом контуре и консалтинге. Он носит информационный характер и помогает "
-                    "связаться с нами.",
+                    "Сайт рассказывает о наших услугах — ИИ-трансформации бизнеса: ИИ-диагностике, систематизации процессов, плейбуке "
+                    "и ИИ-сотрудниках под ваши процессы, — а также о Нейронии, закрытом контуре и консалтинге. Он носит информационный "
+                    "характер и помогает связаться с нами.",
                 ]),
                 ("Цены и услуги", [
                     "Цены на сайте ориентировочные и могут меняться. Услуга оказывается только по отдельному договору, оферте или счёту — "
                     "в них указаны точный объём, цена и условия, и они имеют приоритет над сайтом. Бесплатные ИИ-диагностика и первый "
                     "процесс доступны, пока мы их предлагаем, и могут быть изменены или прекращены.",
                 ]),
-                ("Подписка и оплата", [
-                    "- Подписка на ИИ-сотрудников — помесячная, цена зависит от числа сотрудников компании.",
+                ("Оплата", [
+                    "- <b>ИИ-трансформация</b> — один платёж, цена зависит от числа сотрудников компании. Автопродления нет.",
+                    "- <b>Нейроний</b> (neuronium.ai), где могут работать ваши ИИ-сотрудники, — отдельная ежемесячная подписка. Автопродление "
+                    "можно отключить в любой момент: подписка работает до конца оплаченного месяца, дальше списаний нет.",
                     "- Оплата — картой через Stripe, в долларах или евро; по запросу — по счёту.",
-                    "- Автопродление можно отключить в любой момент: подписка работает до конца оплаченного месяца, дальше списаний нет.",
                 ]),
                 ("Возврат денег", [
-                    "- <b>14\u00a0дней.</b> Если подписка не подошла, напишите нам в течение 14\u00a0дней после первой оплаты — вернём деньги. "
+                    "- <b>14\u00a0дней.</b> Если ИИ-трансформация или Нейроний не подошли, напишите нам в течение 14\u00a0дней после первой "
+                    "оплаты — вернём деньги. "
                     "Удержим только стоимость ИИ-моделей, которые ваша компания уже израсходовала (токены), по ценам их поставщиков, "
                     "и пришлём расшифровку. Так можно один раз для компании.",
-                    "- <b>Как вернуть.</b> Напишите на " + MAIL + " с адреса, на который оформлена подписка. Деньги вернём на ту же "
+                    "- <b>Как вернуть.</b> Напишите на " + MAIL + " с адреса, на который оформлен заказ. Деньги вернём на ту же "
                     "карту в течение 14\u00a0дней, без комиссий.",
-                    "- <b>После 14\u00a0дней.</b> За уже оплаченные месяцы деньги не возвращаются; подписку можно отменить, и она не продлится.",
+                    "- <b>После 14\u00a0дней.</b> Разовый платёж и уже оплаченные месяцы не возвращаются; подписку на Нейроний можно отменить, и она "
+                    "не продлится.",
                     "- <b>Если подвели мы.</b> Если сервис не работал по нашей вине или мы не сделали оговорённое, вернём соразмерную "
                     "часть платы — и после 14\u00a0дней.",
                     "- <b>Закрытый контур.</b> По его договору; если в нём не сказано иное, плату за внедрение вернём полностью, пока мы "
@@ -321,7 +328,7 @@ LEGAL = {
                 ], "refund"),
                 ("Ваши данные и файлы", [
                     "Данные компании и результаты — плейбук и файлы ИИ-сотрудников (книга сборки, PDF и репозиторий в вашем GitHub) — "
-                    "принадлежат вам и остаются у вас и после окончания подписки. Как мы защищаем данные компании — "
+                    "принадлежат вам и остаются у вас, есть у вас подписка на Нейроний или нет. Как мы защищаем данные компании — "
                     "в <a href=\"/privacy/ru/#security\">Политике конфиденциальности</a>.",
                 ]),
                 ("Не профессиональная консультация", [
