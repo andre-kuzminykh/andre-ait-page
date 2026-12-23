@@ -1247,6 +1247,8 @@ def test_faq_is_one_list_of_questions():
     assert "ИИ-зрелости</span></span><span class=\"l\">до" not in html and "AI maturity</span></span><span class=\"l\">to" not in html
     for gone in ("нескольких дней", "двух недель", "a few days", "two weeks"):
         assert gone not in html, ("срока плейбука в FAQ нет", gone)
+    # дальше сверяются слова ответов: обёртка .nw («ИИ-сотрудники» не рвутся по дефису, FR-SITE331) — не текст
+    faq = re.sub(r'<span class="nw">([^<]*)</span>', r"\1", faq)
     assert "каких ИИ-сотрудников подключить и в каком порядке. Первый процесс — бесплатно.</p>" in faq   # FR-SITE322
     assert "which AI employees to add and in what order. Your first process is free.\"," in html
     assert "готового плана</span>" not in html and "a ready plan</span>" not in html
@@ -4111,7 +4113,10 @@ def test_faq_about_ai_transformation_and_headcount_now():
     html = _html()
     faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene scene-r" id="start"')]
     ru = dict(re.findall(r'<span data-i18n="fq\.(q\d)">([^<]+)</span>', faq))
-    ra = dict(re.findall(r'<p data-i18n="fa\.(q\d)">(.*?)</p>', faq))   # в ответе «Это безопасно?» — ссылка (FR-SITE317)
+    raw = dict(re.findall(r'<p data-i18n="fa\.(q\d)">(.*?)</p>', faq))   # в ответе «Это безопасно?» — ссылка (FR-SITE317)
+    # «ИИ-сотрудники» не рвётся по дефису: каждое такое слово в ответах — в .nw (FR-SITE331)
+    assert not [k for k, v in raw.items() if re.search(r'(?<!<span class="nw">)ИИ-[а-яё]', v)], raw
+    ra = {k: re.sub(r'<span class="nw">([^<]*)</span>', r'\1', v) for k, v in raw.items()}
     en = dict(re.findall(r"'fq\.(q\d)': \"([^\"]+)\"", html))
     ea = dict(re.findall(r"'fa\.(q\d)': \"((?:[^\"\\]|\\.)*)\"", html))
     keys = ["q%d" % i for i in range(1, 9)]
