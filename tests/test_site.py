@@ -1895,9 +1895,10 @@ def test_scene_tabs_are_shared_by_four_screens():
         ".pbx.sc.now .pbx-stage *, .pbx.sc.now .pbx-stage *::before, .pbx.sc.now .pbx-stage *::after", ".pbx-ag::after", ".pbx-ag.tr::after"]
     # без многоточий: подпись — целиком
     assert ".pbx-pick button > span { min-width: 0; }" in css and "ellipsis" not in css
-    # телефон — значок над словом; кегль может ужаться (--pkf); до 11 px, без разрядки и ярче (FR-SITE327)
-    assert (".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.1rem; font-size: var(--pkf, 11px); letter-spacing: 0;\n"
-            "      color: rgba(255,255,255,0.62); }") in css
+    # телефон — значок над словом; кегль может ужаться (--pkf); до 11 px, без разрядки (FR-SITE327)
+    assert ".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.1rem; font-size: var(--pkf, 11px); letter-spacing: 0; }" in css
+    # невыбранная — 62 % белого и на телефоне, и на компьютере (FR-SITE337): один цвет в общем правиле
+    assert "background: none; color: rgba(255,255,255,0.62); font: 600 var(--pkf, 10.5px)/1 var(--fm); letter-spacing: 0.06em;" in css
     # компьютер, узкое окно — значок над словом у всех четырёх сцен
     assert "html.pk-col .pbx-pick button { flex-direction: column; gap: 0.3rem; height: 38px; padding: 0 0.2rem; font-size: var(--pkf, 9.5px); letter-spacing: 0.04em; }" in css
     # решение — по пробной строке тем же шрифтом, ничего не переключая (прежняя проверка по многоточию — pkCut — снята)
@@ -4506,14 +4507,42 @@ def test_render_icons_without_outside_hosts():
             ctx.close()
 
 
+def test_render_sound_is_one_keyboard_stop():
+    """FR-SITE336 (обход персонами 16.12: «первые две остановки Tab — „Включить звук“, дважды подряд»): на первом экране и финале Tab
+    останавливается на звуке один раз — на кнопке плашки, рамка фокуса у неё видна; у кружка плашки нет, остановка — сам кружок."""
+    e = _env()
+    for size, touch in (((1440, 900), False), ((390, 844), True)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang="ru", touch=touch)
+        try:
+            pg.goto(e["base"] + "/", wait_until="load")
+            pg.wait_for_function("() => document.documentElement.classList.contains('head-big')", timeout=8000)
+            stops = []
+            for _ in range(3):
+                pg.keyboard.press("Tab")
+                stops.append(pg.evaluate("() => document.activeElement.id || document.activeElement.className"))
+            assert stops[0] == "snd" and "head" not in stops and stops.count("snd") == 1, (size, stops)
+            pg.evaluate("() => document.querySelector('.snd').focus()")
+            pg.keyboard.press("Enter")
+            assert pg.evaluate("() => document.querySelector('.snd').classList.contains('live')"), (size, "звук с клавиатуры не включился")
+            pg.evaluate("() => { location.hash = 'pricing'; }")
+            pg.wait_for_function("() => document.documentElement.classList.contains('has-bubble')", timeout=8000)
+            assert pg.evaluate("() => document.querySelector('#head').tabIndex") == 0, (size, "до звука у кружка с клавиатуры не дойти")
+            assert pg.evaluate("() => getComputedStyle(document.querySelector('.speaker')).visibility") == "hidden", size
+            assert not pg.bad, (size, pg.bad[:3])
+        finally:
+            ctx.close()
+
+
 def test_render_phone_tabs_are_readable():
     """FR-SITE327 (прогон персонами 16.12: «вкладки функций на телефоне — 9 px капсом, контраст ниже нормы для чтения»; владелец: «ок»):
     на телефоне русские подписи вкладок — не мельче 10,5 px на 390 px и 10,2 px на 375, английские (они длиннее) — 9,6 px на 390 и
     8,7 px на 360; невыбранная — с контрастом не ниже 4,5 : 1 к фону; ни одна подпись не шире своей вкладки, между соседними — не
     меньше 4 px, страница не шире экрана."""
     e = _env()
-    for lang, size, least in (("ru", (390, 844), 10.5), ("en", (390, 844), 9.6), ("en", (360, 640), 8.7), ("ru", (375, 667), 10.2)):
-        ctx, pg = e["C"].new_page(e["browser"], size, lang=lang, touch=True)
+    # ред. 24.12, FR-SITE337: контраст — и на компьютере (кегль и разрядка там прежние)
+    for lang, size, least in (("ru", (390, 844), 10.5), ("en", (390, 844), 9.6), ("en", (360, 640), 8.7), ("ru", (375, 667), 10.2),
+                              ("ru", (1440, 900), 10.5), ("en", (1024, 768), 9)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang=lang, touch=size[0] < 1000)
         try:
             pg.add_init_script("try { localStorage.setItem('ait_lang', '%s'); } catch (e) {}" % lang)
             pg.goto(e["base"] + "/#playbook", wait_until="load")

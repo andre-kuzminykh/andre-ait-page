@@ -86,7 +86,7 @@
    `git clone -b claude/gracious-ptolemy-n6q6gj https://github.com/andre-kuzminykh/andre-ai-cases ../andre-ai-cases`
    (без неё `build_cases.py` не собирает, а тест сверки с базой пропускается; страницы кейсов собираются и без неё).
    Незаконченное по главной, ценам, условиям и FAQ — **`HANDOFF-SITE.md`: единственная инструкция** — репозитории и ветки, что сделано
-   (FR-SITE305…335), что делать по шагам, решения владельца; работа — в ветке `claude/elegant-goodall-o64quh`, а не в `main`.
+   (FR-SITE305…337), что делать по шагам, решения владельца; работа — в ветке `claude/elegant-goodall-o64quh`, а не в `main`.
    По кейсам — `HANDOFF.md`. Оценки персон и снимки — `analysis/README.md` (на сайт не выкладывается, FR-SITE325).
 2. Проверки в браузере в тестах (`test_site`, `test_partners`) — через Python-Playwright той же версии, что у предустановленного
    Chromium (в облачной сессии 08.12 — 1.63.0): `pip install --target <папка> playwright==1.63.0` и `PYTHONPATH=<папка>`;

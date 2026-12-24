@@ -1064,10 +1064,11 @@
      сильнее правил с !important у карточек (.pbx .pbx-nd.vf > i) */
   .pbx.sc.now .pbx-stage *, .pbx.sc.now .pbx-stage *::before, .pbx.sc.now .pbx-stage *::after { transition: none !important; }
   /* вкладки десяти функций (FR-SITE200): два ряда по пять — значок и слово; выбранная — белая, без черты под ней (владелец 04.12, ночь:
-     «там не нужны дополнительные какое-то подчеркивание, чтобы лишнего не было такого») */
+     «там не нужны дополнительные какое-то подчеркивание, чтобы лишнего не было такого»). Невыбранная — 62 % белого на всех экранах
+     (FR-SITE337): 40 % давали контраст 3,7 : 1 — ниже нормы 4,5 : 1 для такого мелкого капса */
   .pbx-pick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.2rem 0.3rem; margin: 0 0 var(--pkm, 1rem); }
   .pbx-pick button { position: relative; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 0.45rem; height: 32px; padding: 0 0.35rem;
-    border: 0; border-radius: 8px; background: none; color: rgba(255,255,255,0.4); font: 600 var(--pkf, 10.5px)/1 var(--fm); letter-spacing: 0.06em; text-transform: uppercase;
+    border: 0; border-radius: 8px; background: none; color: rgba(255,255,255,0.62); font: 600 var(--pkf, 10.5px)/1 var(--fm); letter-spacing: 0.06em; text-transform: uppercase;
     white-space: nowrap; cursor: pointer; transition: color 0.25s ease; }
   .pbx-pick button > i { flex: 0 0 auto; font-size: 11px; }
   /* подпись — целиком, без многоточия (владелец 04.12, ночь: «разработка, например, троеточие. Такого быть не должно, там троеточия
@@ -1324,10 +1325,9 @@
       --ln: 38px; --af: 13px; --cpm: 0.55rem; --pkm: 0.75rem; }
     .pbx-pick { gap: 0.15rem 0.2rem; }
     /* FR-SITE327 (прогон персонами 16.12: «вкладки функций на телефоне — 9 px капсом, контраст ниже нормы для чтения»; владелец: «ок»):
-       невыбранная вкладка — 62 % белого (контраст 7,6 : 1 вместо 3,7 : 1), кегль до 11 px без разрядки; поля кнопки 0,1rem — подписи
-       берут ширину вкладки почти целиком, между соседними остаётся не меньше 0,4rem (зазор сетки и поля) */
-    .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.1rem; font-size: var(--pkf, 11px); letter-spacing: 0;
-      color: rgba(255,255,255,0.62); }
+       кегль до 11 px без разрядки; поля кнопки 0,1rem — подписи берут ширину вкладки почти целиком, между соседними остаётся не
+       меньше 0,4rem (зазор сетки и поля); цвет невыбранной — общий с компьютером */
+    .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.1rem; font-size: var(--pkf, 11px); letter-spacing: 0; }
     .pbx-pick button > i { font-size: 13px; }
   }
   @container stage (max-width:600px) {
@@ -3713,6 +3713,9 @@
     ['position', 'left', 'top', 'height', 'transform', 'transformOrigin', 'filter'].forEach(function (k) { vset(k, ''); }); head.style.opacity = kind === 'none' ? '0' : '1';
     root.classList.toggle('head-big', kind === 'big'); root.classList.toggle('has-bubble', kind === 'bubble');
     head.classList.toggle('bubble', kind === 'bubble');
+    /* Tab останавливается на звуке один раз (FR-SITE336): у портрета звук включает кнопка на плашке — её рамка фокуса видна, а рамка
+       портрета уходит за края экрана; у кружка плашки нет, остановка — он сам */
+    head.tabIndex = kind === 'bubble' ? 0 : -1;
     ring.style.opacity = kind === 'bubble' ? '1' : '0';
     if (kind === 'bubble') capTick();
     placeAux();
