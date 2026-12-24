@@ -5,10 +5,9 @@
 
 ## Открыто после FR-SITE302 (13.12)
 
-- **Векторы поиска по смыслу не пересчитаны** (`build_case_search.py --check`: устарели ru 621, en 753). В облачной сессии
-  13.12 huggingface.co закрыт сетью окружения, владелец доступ не открыл. Сайт ищет по старым векторам (смысл кейсов почти не
-  менялся, менялись названия). Пересчитать на машине с доступом: `pip install sentence-transformers`,
-  `python3 tools/build_case_search.py --embed`, коммит `assets/cases/{sem,vec}-*`. До этого падает тест `test_case_search_build_is_fresh`.
+- ~~Векторы поиска по смыслу не пересчитаны~~ — пересчитаны 16.12 (`4d0e378f3`), `build_case_search.py --check` — OK. После правки
+  текстов кейсов пересчитать снова там, где открыт huggingface.co: `pip install sentence-transformers`,
+  `python3 tools/build_case_search.py --embed`, коммит `assets/cases/{sem,vec}-*`.
 - `check_en.py all` даёт 5 «ERROR» вида «number(s) ['60'] not found in EN» (lg08-03, m10-05, md17-10, s08-06, sm07-05): это суммы
   в рублях без «₽» в заголовке, в английском они в долларах. Ложные, правило проверки не доучено.
 - `neukit.py` считает брендами английские слова After, Project, Resolve, Store, Ads, Analytics, Play (из EN_BRANDS). Агенты обходили
@@ -21,8 +20,7 @@
 
 - Рабочая ветка у каждой сессии своя (последние — `claude/bold-johnson-vbvzxz`, `claude/optimistic-ptolemy-to3ohy`). PR
   открываются черновиками, сливает владелец сам. В `main` напрямую не коммитить.
-- Открыт черновик andre-kuzminykh/andre-ait-page#114 (FR-SITE302, раздел выше). Всё до andre-kuzminykh/andre-ait-page#113
-  включительно владелец слил.
+- Всё до andre-kuzminykh/andre-ait-page#119 включительно владелец слил (24.12). Главная, цены и условия — `HANDOFF-SITE.md`.
 - PR andre-kuzminykh/andre-ait-page#107 (FR-SITE293…295) владелец слил 11.12. В нём:
   - кейс из поиска открывается полной страницей со схемой;
   - списки кейсов догружаются при прокрутке;

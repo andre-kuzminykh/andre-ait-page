@@ -5,14 +5,12 @@
 // Запуск: сайт — `python3 -m http.server 8765 --bind 127.0.0.1` из корня репозитория, затем
 //   node tools/personas/walk.js olga igor dmitry sarah
 // Скриншоты и log.json (тексты экранов, ответы FAQ, выдача поиска, ошибки консоли) — в $OUT/<персона>/ (по умолчанию /tmp/personas).
-// Font Awesome грузится с cdnjs; где он закрыт сетью (облачная сессия), — локальная копия 6.4.2:
-//   npm pack @fortawesome/fontawesome-free@6.4.2 && tar xzf fortawesome-fontawesome-free-6.4.2.tgz  →  FA=$PWD/package
+// Значки — со своего домена (FR-SITE326), отдельный пакет Font Awesome больше не нужен.
 // Оценку ставит агент, читая скриншоты и log.json глазами персоны, — скрипт её не считает.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
 const OUT = process.env.OUT || '/tmp/personas';
-const FA = process.env.FA || '';
 const BASE = process.env.BASE || 'http://127.0.0.1:8765';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -60,12 +58,6 @@ async function run(name) {
   const log = { name, console: [], pageErrors: [], failed: [], external: new Set(), steps: [], bytes: 0 };
   const browser = await chromium.launch();
   const ctx = await browser.newContext(P.ctx);
-  if (FA) await ctx.route(/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/6\.4\.2\/(.*)$/, (route) => {
-    const rel = route.request().url().split('/6.4.2/')[1].split('?')[0];
-    const f = path.join(FA, rel);
-    if (fs.existsSync(f)) return route.fulfill({ path: f, headers: { 'access-control-allow-origin': '*' } });
-    return route.abort();
-  });
   await ctx.route(/contact-relay\..*workers\.dev/, route => {
     log.steps.push({ relay: route.request().method() + ' ' + route.request().url(), body: route.request().postData() });
     return route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}', headers: { 'access-control-allow-origin': '*' } });

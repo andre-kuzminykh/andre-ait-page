@@ -9808,9 +9808,13 @@ Story: владелец 15.12: «Передай все, что ты сделал
 следующей сессии. Выкладка `deploy-pages` отдаёт на сайт весь репозиторий, и без исключения папка стала бы страницами
 andre.technology.
 
-Требование: `analysis/` (`README.md` — отчёт, `TASK.md` — задание следующему агенту, `diagnostic.md`, `screens/`) лежит
-в репозитории, а `.github/workflows/deploy-pages-manual.yml` её не выкладывает (`--exclude=./analysis`). На сайте `/analysis/` —
-404. Ветка серии — `claude/site-analysis`.
+Требование: `analysis/` (`README.md` — отчёт, `diagnostic.md`, `walk-16-12.md`, `screens/`) лежит в репозитории, а
+`.github/workflows/deploy-pages-manual.yml` её не выкладывает (`--exclude=./analysis`). На сайте `/analysis/` — 404. Ветка серии —
+`claude/site-analysis`.
+
+Ред. 24.12 (владелец: «все что ты сделал сохрани в мд файле инструкцию для следующего агента»): задание следующему агенту — одно,
+`HANDOFF-SITE.md` в корне; `analysis/TASK.md` остаётся указателем на него. Передачи (`HANDOFF*.md`) на сайт не выкладываются по той же
+причине, что и `analysis/`.
 
 Тесты: `test_site.test_site_analysis_is_kept_but_not_deployed`.
 

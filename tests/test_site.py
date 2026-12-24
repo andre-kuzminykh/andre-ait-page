@@ -329,6 +329,8 @@ def test_site_analysis_is_kept_but_not_deployed():
         assert os.path.isfile(os.path.join(_ROOT, "analysis", f)), "нет analysis/%s" % f
     wf = open(os.path.join(_ROOT, ".github/workflows/deploy-pages-manual.yml"), encoding="utf-8").read()
     assert "--exclude=./analysis " in wf, "деплой выкладывает analysis/ на сайт"
+    # ред. 24.12: передача работы следующему агенту — одна, HANDOFF-SITE.md в корне; страницей сайта она тоже не становится
+    assert "--exclude='./HANDOFF*.md' " in wf, "деплой выкладывает передачу работы на сайт"
     assert "HANDOFF-SITE.md" in open(os.path.join(_ROOT, "analysis", "TASK.md"), encoding="utf-8").read()
 
 
