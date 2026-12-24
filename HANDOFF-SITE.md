@@ -129,7 +129,7 @@ git clone --depth 1 -b claude/inspiring-shannon-ab101s https://github.com/andre-
 
 ### Что проверено 23–24.12
 
-- **Тесты:** 347 прошли, упал один — `test_course_entry.test_pages_artifact_stays_light_enough_to_deploy` (роликов в git 553 МБ при пороге
+- **Тесты** (24.12, на чистой копии ветки): 348 прошли, пропущенных нет, упал один — `test_course_entry.test_pages_artifact_stays_light_enough_to_deploy` (роликов в git 553 МБ при пороге
   400). Владелец решил оставить как есть: не чинить и ролики не удалять.
 - **Сборка:** все `--check` из `AGENTS.md`, правило 4, — OK.
 - **Вёрстка:** цены и FAQ на 15 размерах, RU и EN, каждый размер компании и каждый ответ — прокрутки нет, кнопка не под кружком
@@ -259,7 +259,7 @@ pip install --target /tmp/pw playwright==1.63.0 pillow
 PYTHONPATH=/tmp/pw python3 tools/qa/run_tests.py
 ```
 
-Без пакета браузерные тесты в `test_site.py` пропускаются, а `test_cases.py` и `test_partners.py` обрываются на первом же — это не ошибка сайта.
+Без пакета проверки в браузере пропускаются: «прошло» без них — ещё не проверено, смотреть на число пропущенных.
 
 Свежесть собранных файлов:
 

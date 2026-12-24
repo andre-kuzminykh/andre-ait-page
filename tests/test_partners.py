@@ -608,7 +608,8 @@ _B = {}
 
 
 def _skip(msg):
-    if pytest is not None:
+    # pytest.skip — только под самим pytest: при запуске файлом его пропуск никто не ловит, и прогон обрывался на первом же тесте
+    if pytest is not None and os.environ.get("PYTEST_CURRENT_TEST"):
         pytest.skip(msg)
     raise Skip(msg)
 
