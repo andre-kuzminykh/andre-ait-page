@@ -1579,7 +1579,7 @@
   .bk.shut .bk-p { transform: translate3d(calc(var(--k) * 0.5em), 0, calc(var(--k) * -1em)) rotateY(-8deg) rotateX(2deg); }
   .bk-p h4 { margin: 0 0 1.6em; font-size: 1.24em; line-height: 1.3; font-weight: 800; letter-spacing: 0; color: #17131f; }
   .bk-c { background: linear-gradient(120deg, #1c1826, #0d0b13 62%); color: #fff; box-shadow: -1.8em 2.6em 5em -1em rgba(0,0,0,0.85), inset 0 0 0 0.1em rgba(255,255,255,0.12); display: flex; flex-direction: column; justify-content: space-between; }
-  .bk-c b { font-size: 2.1em; line-height: 1.2; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; } .bk-c small { font-size: 1.15em; color: rgba(255,255,255,0.6); }
+  .bk-c b { font-size: 2em; line-height: 1.24; white-space: nowrap; font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; } .bk-c small { font-size: 1.15em; color: rgba(255,255,255,0.6); }
   .bk-r { width: 8.4em; height: 8.4em; }
   /* кольцо ИИ-сотрудника — как на экранах: оранжевое слева, дальше фиолетовое */
   .rg-a { position: relative; display: grid; place-items: center; border-radius: 50%; color: #fff; }
@@ -1700,7 +1700,7 @@
     .tt { grid-template-columns: 1fr 1fr; gap: 10px; top: 64px; bottom: 4px; } .tt label { padding: 15px 15px 14px; border-radius: 18px; } .tt span { font-size: 12.5px; } .tt i { font-size: 17px; } .tt b { font-size: 30px; } .tt b.q { font-size: 16px; } .tt label:has(input:checked) { transform: none; }
     .og-n.me { --s: 52px; font-size: 17px; } .og-n.h { --s: 44px; font-size: 14px; } .og-n.a { --s: 32px; font-size: 11px; --rw: 2px; }
   }
-  @container lm (max-width: 379px) { .xw p { font-size: 11px; line-height: 1.4; } }
+  @container lm (max-width: 379px) { .xw p { font-size: 11px; line-height: 1.4; } .v-bk .bk { font-size: 6.2px; } }
   @keyframes xrMv { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
   @keyframes xrTv { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0 0); } }
   @keyframes xrBv { 0% { top: 0; opacity: 0; } 8%, 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
@@ -2597,7 +2597,7 @@
     'lm.u.g2': 'New cases', 'lm.u.g2d': 'When something is unfamiliar, they stop and ask.',
     'lm.u.g3': 'Team edits', 'lm.u.g3d': 'Corrected once, remembered from then on.',
     'lm.u.big': 'Your team learns too. <span>I help people become managers of <span class="nw">AI employees</span>: set tasks, check results, teach by example.</span>',
-    'lm.u.n': 'Support comes with the Neuronium subscription',
+    'lm.u.n': 'Support — a Neuronium subscription',
     'lm.c.h': '<span class="l">What’s in</span><span class="l"><span class="go">one payment</span></span>',
     'lm.c.p': 'You pay once. The process map, the playbook and the <span class="nw">AI employees</span> stay with you.',
     'lm.c.t1': 'Your AI maturity index and a six-step plan, <em class="fr">free</em>',
@@ -5550,9 +5550,9 @@
   var lm = $('#lm'), lmS = $('#lm-s'), lmW = $('#lm-w'), LM = { id: '', el: null, vid: null, hist: false, t: 0, io: null, raf: 0 };
   /* слова на рисунках: ссылка и вопрос-ответ интервью, правка, отметки на кривой, подписи к «как есть» и «как будет» */
   var LMT = {
-    ru: { link: 'Интервью для команды', q: 'А если клиент не согласен с ценой?', a: 'Зову руководителя, он решает', ed: ['Отвечаем в течение ', 'трёх дней', 'одного дня', ' и сразу называем срок.'],
+    ru: { link: 'Интервью для команды', q: 'А если клиент не\u00a0согласен с\u00a0ценой?', a: 'Зову руководителя, он\u00a0решает', ed: ['Отвечаем в\u00a0течение ', 'трёх дней', 'одного дня', ' и\u00a0сразу называем срок.'],
           nw: 'Новый случай', hd: 'Решение человека', as: 'Как есть', to: 'Как будет', you: 'Вы',
-          asn: function (h, n) { return 'Люди делают ' + h + '\u00a0' + plural(h, ['шаг', 'шага', 'шагов']) + ' из ' + n; }, ton: 'Три задачи берёт ИИ, решение — за человеком',
+          asn: function (h, n) { return 'Люди делают ' + h + '\u00a0' + plural(h, ['шаг', 'шага', 'шагов']) + ' из ' + n; }, ton: 'Три задачи берёт ИИ, решение\u00a0— за\u00a0человеком',
           own: 'Ваша компания', emp: 'сотрудников', pb: ['Как есть и как будет', 'Команда', 'Порядок и эффект'], one: 'один раз' },
     en: { link: 'Team interview', q: 'What if the client disagrees with the price?', a: 'I call my manager, they decide', ed: ['We reply within ', 'three days', 'one day', ' and name the date right away.'],
           nw: 'New case', hd: 'Human decision', as: 'As is', to: 'To be', you: 'You',
@@ -5658,7 +5658,7 @@
   function lmBook(el, L) {
     var W = LMT[L].pb, who = ['', 'a', 'a', 'h', 'a', 'a'];
     el.innerHTML = '<div class="bk shut">' +
-      '<div class="bk-p bk-c" style="--k:0"><span class="rg-a bk-r">' + ROB.replace('<i', '<i style="font-size:2.9em"') + '</span><span><b>' + (L === 'ru' ? 'Плейбук ИИ-трансфор&shy;мации' : 'AI transfor&shy;mation playbook') + '</b><small style="display:block;margin-top:1em">' + LMT[L].own + '</small></span></div>' +
+      '<div class="bk-p bk-c" style="--k:0"><span class="rg-a bk-r">' + ROB.replace('<i', '<i style="font-size:2.9em"') + '</span><span><b>' + (L === 'ru' ? 'Плейбук<br>ИИ-трансформации' : 'AI transformation<br>playbook') + '</b><small style="display:block;margin-top:1em">' + LMT[L].own + '</small></span></div>' +
       '<div class="bk-p" style="--k:1"><h4>' + W[0] + '</h4><div class="mf"><i></i><i class="h"></i><i class="h"></i><i class="h"></i></div><div class="mf"><i class="a"></i><i class="a"></i><i class="h"></i><i class="a"></i></div></div>' +
       '<div class="bk-p" style="--k:2"><h4>' + W[1] + '</h4>' + who.map(function (c, i) { return c === '' ? '' : '<div class="bl' + (c === 'a' ? ' in' : '') + '"><span class="rg-a ' + c + '"><i class="fa-solid ' + (c === 'h' ? 'fa-user' : 'fa-robot') + '"></i></span><u></u><u class="s"></u></div>'; }).join('').replace(/^/, '<div class="bl"><span class="rg-a h"><i class="fa-solid fa-user"></i></span><u></u><u class="s"></u></div>') + '</div>' +
       '<div class="bk-p" style="--k:3"><h4>' + W[2] + '</h4><div class="mt"><i style="--a:0;--b:34"></i><i style="--a:20;--b:38"></i><i style="--a:40;--b:36"></i><i style="--a:62;--b:38"></i></div><div class="mh"><i style="--h:24"></i><i style="--h:34"></i><i style="--h:46"></i><i style="--h:60"></i><i style="--h:78"></i><i style="--h:100"></i></div></div></div>';

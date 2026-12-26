@@ -121,7 +121,19 @@ async function run(name) {
   // первый экран: печать и подзаголовок
   await page.goto(BASE + '/', { waitUntil: 'load' }); await sleep(3500);
   log.heroText = await page.evaluate(() => document.querySelector('#hero').innerText.replace(/\n+/g, ' | ').slice(0, 800));
-  log.diagLinks = await page.evaluate(() => Array.from(document.querySelectorAll('#maturity a.btn')).map(a => a.innerText.trim() + ' -> ' + a.href));
+  // окна «Узнать больше» (FR-SITE338): открыть настоящей кнопкой блока, пролистать, записать заголовок и куда ведёт кнопка, закрыть
+  log.windows = [];
+  for (const id of ['hero', 'maturity', 'mapping', 'playbook', 'deploy', 'support', 'pricing']) {
+    await page.goto('about:blank'); await page.goto(BASE + '/#' + id, { waitUntil: 'load' }); await sleep(1800);
+    await page.click(`#${id} [data-more]:visible`); await sleep(id === 'mapping' ? 5200 : 2600);
+    await page.screenshot({ path: path.join(dir, `22-win-${id}.png`) });
+    const w = await page.evaluate(async () => { const p = document.querySelector('.lm-p:not([hidden])'), s = document.querySelector('#lm-s'), a = p.querySelector('.lm-b a');
+      s.scrollTop = 1e6; await new Promise(r => setTimeout(r, 900));
+      return { h: p.querySelector('.lm-h').innerText.replace(/\s+/g, ' '), text: p.innerText.replace(/\n+/g, ' | ').slice(0, 1600), go: a.innerText.trim() + ' -> ' + a.href, wide: s.scrollWidth > s.clientWidth }; });
+    await page.screenshot({ path: path.join(dir, `22-win-${id}-end.png`) });
+    await page.keyboard.press('Escape'); await sleep(450);
+    w.closed = await page.evaluate(() => document.querySelector('#lm').hidden); log.windows.push({ id, ...w });
+  }
 
   // поиск кейсов лупой
   await page.click('#hdr-q');
@@ -175,7 +187,7 @@ async function run(name) {
   // кнопка «Начать ИИ-трансформацию» с первого экрана — куда ведёт
   await page.goto(BASE + '/', { waitUntil: 'load' }); await sleep(2500);
   log.ctaHero = await page.evaluate(() => Array.from(document.querySelectorAll('.slide.on a.btn, .slide.on button.btn, .cta-s a, .cta-v a, .cta-s button, .cta-v button')).filter(b => b.getBoundingClientRect().width > 0).map(b => b.innerText.trim() + ' -> ' + (b.href || b.getAttribute('data-go') || b.id || 'button')));
-  const cta = await page.$('.cta-v .btn:visible, .cta-s .btn:visible, .slide.on .btn:visible');
+  const cta = await page.$('.slide.on a.btn:visible');   // рядом — «Узнать больше», это <button>
   if (cta) {
     const [popup] = await Promise.all([page.waitForEvent('popup', { timeout: 2500 }).catch(() => null), cta.click()]);
     await sleep(1500);
