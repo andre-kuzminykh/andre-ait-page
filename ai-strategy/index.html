@@ -1690,7 +1690,7 @@
             <li><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span data-i18n="pb.s1">Assessment & First Process — <b class="fr">Free</b></span></li>
             <li><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="pb.s2">AI Business Process Mapping</span></li>
             <li><i class="fa-solid fa-book-open" aria-hidden="true"></i><span data-i18n="pb.s3">AI Transformation Playbook</span></li>
-            <li class="pb-fl"><i class="fa-solid fa-robot" aria-hidden="true"></i><span><span data-i18n="pb.s4">Ready-to-work AI employees</span> <a id="ad-os" class="pb-ic" href="https://neuronium.ai/" target="_blank" rel="noopener" title="Нейроний" aria-label="Neuronium" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><text x="12" y="16.9" text-anchor="middle" fill="#0a0a0e" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="800" textLength="16" lengthAdjust="spacingAndGlyphs">Nr</text></svg></a></span></li>
+            <li class="pb-fl"><i class="fa-solid fa-robot" aria-hidden="true"></i><span><span data-i18n="pb.s4">Ready-to-Work AI Employees</span> <a id="ad-os" class="pb-ic" href="https://neuronium.ai/" target="_blank" rel="noopener" title="Нейроний" aria-label="Neuronium" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/><text x="12" y="16.9" text-anchor="middle" fill="#0a0a0e" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="800" textLength="16" lengthAdjust="spacingAndGlyphs">Nr</text></svg></a></span></li>
           </ul>
           <!-- закрытый контур под ключ (FR-SITE315; владелец 14.12: «под ключ… дополнительно ты разворачиваешь закрытый контур»; экран
                «Под ключ» — «на скрине это херня», выбран вариант «2»: строка в ценах, открывает окно #tkx; без скрипта — сразу /contour) -->
@@ -1931,7 +1931,7 @@
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
     'rc0': 'AI is barely used at work', 'rc1': 'AI is used in pockets, with no system', 'rc2': 'AI works in several departments',
     'rc3': 'Decisions rely on data and AI', 'rc4': 'Processes are built around AI',
-    's3.k': 'AI maturity assessment', 's3.cta': '<span class="pv">AI Assessment</span>', 's3.h': '<span class="l">Answer <span class="pv">35 questions</span></span><span class="l">and see <span class="go">where to start</span></span>',
+    's3.k': 'AI maturity assessment', 's3.h': '<span class="l">Answer <span class="pv">35 questions</span></span><span class="l">and see <span class="go">where to start</span></span>',
     's4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">you work</span></span>', 's4.cta': 'Get your AI Playbook',
     'mp.k': 'AI business process mapping',
     'pl.k': 'AI Transformation Playbook', 'pl.h': '<span class="l">What <span class="pv">AI</span> does,</span><span class="l">what <span class="go">humans</span> decide</span>',
@@ -1954,7 +1954,7 @@
     's8.k': 'Pricing', 's8.h': '<span class="l"><span class="pv nw">AI Transformation</span></span><span class="l">for <span class="go">one payment</span></span>', 's8.step1': 'Employees now',
     's8.c.strategy': 'Start AI transformation',
     'pb.per': 'one-time', 'pb.s1': 'Assessment & First Process — <b class="fr">Free</b>', 'pb.s2': 'AI Business Process Mapping',
-    'pb.s3': 'AI Transformation Playbook', 'pb.s4': 'Ready-to-work AI employees',
+    'pb.s3': 'AI Transformation Playbook', 'pb.s4': 'Ready-to-Work AI Employees',
     'pb.nr': 'Support — a Neuronium subscription',
     's9.h': '<span class="l">From <span class="go">AI assessment</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
     'fq.q1': "What is AI transformation?", 'fa.q1': "AI employees take the routine; people make the decisions. For one payment you get an as-is map of your processes, a to-be plan and AI employees for every process. All of it stays yours.",
@@ -2318,7 +2318,7 @@
   }
   /* плотные экраны: на телефоне кружок на них меньше (html.bub-s) — у других страниц; на главной кружок везде одного размера (FR-SITE217) */
   var DENSE = /^(maturity|strategy|mapping|playbook|deploy|support)$/;
-  /* главная (FR-SITE205): у экранов кнопка «Начать ИИ-трансформацию» под контентом (.cta-v), кружок на телефоне — справа внизу */
+  /* главная (FR-SITE205, FR-SITE338): кнопка экрана — под контентом (.cta-v), кружок на телефоне — справа внизу */
   var CTAV = !!document.querySelector('.cta-v');
   /* кольцо прогресса вокруг кружка — на RINGP px шире кружка с каждой стороны (placeAux); кнопка в ряду кружка держит от кольца 8 px */
   var RINGP = 5;
@@ -4164,7 +4164,7 @@
   var calcLang = null;
   function renderCalc() {
     var seg = $('#emp-s'), n = curN(), L = state.lang;
-    /* «Начать ИИ-трансформацию» у экранов и кнопка шапки ([data-entry]) и кнопки лендинга ИИ-стратегии ([data-ask]) — во вход стратегии
+    /* кнопка шапки, «Начать ИИ-трансформацию», кнопки окон «Узнать больше» ([data-entry]) и кнопки лендинга ИИ-стратегии ([data-ask]) — во вход стратегии
        (FR-SITE306; владелец 13.12: «в стратегию пока веди») с бесплатным первым процессом (FR-SITE330): кто ещё не видел цен, не
        упирается в оплату. Промокод и партнёр доезжают (FR-SITE141) */
     $$('[data-entry], [data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) { a.setAttribute('href', entryUrl('interview')); });

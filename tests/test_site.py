@@ -99,10 +99,12 @@ def test_diagnostic_buttons_lead_to_maturity_in_the_visitor_language():
     «Начать ИИ-трансформацию» и шапки ведут во вход стратегии — в диагностику ведёт только кнопка, которая так и называется."""
     html = _html()
     tags = [m.group(0) for m in re.finditer(r"<a\s[^>]*maturity\.andre\.technology[^>]*>", html)]
-    # ред. 14.12 (FR-SITE311): и кнопка «ИИ-диагностика» экрана ИИ-теста — на компьютере и на телефоне
-    assert len(tags) == 4 and [_attr(t, "id") for t in tags].count("ask-first") == 1, "в диагностику — меню, вопрос лендинга и экран ИИ-теста"
+    # ред. 26.12 (FR-SITE338): экран ИИ-теста ведёт в диагностику через своё окно — кнопка «Пройти диагностику»
+    assert len(tags) == 3 and [_attr(t, "id") for t in tags].count("ask-first") == 1, "в диагностику — меню, вопрос лендинга и окно экрана ИИ-теста"
     mat = html[html.index('<section class="slide" id="maturity"'):html.index('<section class="slide sc-s" id="mapping"')]
-    assert len([t for t in tags if t in mat]) == 2
+    assert "maturity.andre.technology" not in mat
+    win = html[html.index('<article class="lm-p" data-lm="maturity"'):html.index('<article class="lm-p" data-lm="mapping"')]
+    assert win.count("maturity.andre.technology/?lang=ru\" data-href-en=") == 1 and '<span data-i18n="lm.m.go">Пройти диагностику</span>' in win
     for t in tags:
         assert _attr(t, "data-href-en") == "https://maturity.andre.technology/", t
         assert _attr(t, "data-href-ru") == "https://maturity.andre.technology/?lang=ru", t
@@ -118,17 +120,19 @@ def test_start_buttons_lead_into_the_strategy():
     html = _html()
     entry = 'href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"'
     tags = [m.group(0) for m in re.finditer(r'<a\s[^>]*data-entry="[a-z]+"[^>]*>', html)]
-    assert len(tags) == 13 and all(entry in t for t in tags), tags   # ред. 14.12: у экрана ИИ-теста — «ИИ-диагностика» (FR-SITE311)
+    # ред. 26.12 (FR-SITE338): шапка, первый экран, FAQ (два места кнопки), финал — и окна первого экрана, «Систематизации» и «Плейбука»
+    assert len(tags) == 8 and all(entry in t for t in tags), tags
     hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
     assert 'class="btn cta" ' + entry in hdr
-    assert html.count('data-i18n="s10.cta"') == 12 and all(
+    assert html.count('data-i18n="s10.cta"') == 5 and all(
         entry in m.group(0) for m in re.finditer(r'<a\s[^>]*>(?=<span data-i18n="s10.cta">)', html))
     assert ("$$('[data-entry], [data-ask=\"strategy\"], [data-ask=\"map\"], #pth [data-step=\"strategy\"]').forEach(function (a) "
             "{ a.setAttribute('href', entryUrl('interview')); });") in html
     assert not any("data-href-ru" in t for t in tags), "язык подставляет entryUrl, а не data-href-*"
     # платный вход — только у кнопки цен; размер — верхняя граница ступени, периода в адресе нет (платёж разовый)
     seen = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S)
-    assert seen.count("?pkg=strategy") == 1 and 'id="pb-go" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=10&amp;lang=ru"' in seen
+    paid = 'href="https://strategy.andre.technology/?pkg=strategy&amp;emp=10&amp;lang=ru"'
+    assert seen.count("?pkg=strategy") == 2 and 'id="pb-go" ' + paid in seen and 'id="lm-go" ' + paid in seen   # рамка цен и её окно
     assert "period" not in seen, "ни в адресах, ни в состоянии"
     for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):   # лендинг ИИ-стратегии — туда же (язык — тоже renderCalc)
         asks = [m.group(0) for m in re.finditer(r'<a\s[^>]*data-ask="(?:strategy|map)"[^>]*>', _read(rel))]
@@ -775,33 +779,37 @@ def test_message_card_grows_from_envelope_and_is_plain():
 
 
 def test_every_stage_leads_into_the_product():
-    """FR-SITE156 → FR-SITE205 (владелец 04.12, ночь: «первая кнопка на главном "Начать ИИ-трансформацию"»; «и эта кнопка везде до
-    последнего!»). У каждого экрана главной, кроме цен (у них — кнопки пакетов), — кнопка «Начать ИИ-трансформацию»: ведёт на
-    диагностику на языке посетителя. На компьютере она в тексте блока (.cta-s), на телефоне — под контентом экрана (.cta-v); у первого и
-    последнего экранов — одна кнопка под текстом. Вопроса «сначала диагностика?» и заявок на экранах главной больше нет — кнопка одна и
+    """FR-SITE156 → FR-SITE205 → FR-SITE338 (владелец 26.12: «на каждом блоке кнопка будет про узнать больше об этом и будет открываться
+    типа всплывающее окно»). У экранов пути и у цен — «Узнать больше» (окно о блоке), «Начать ИИ-трансформацию» — в шапке, на первом
+    экране, в рамке цен, у FAQ и в финале. На компьютере кнопка экрана — в тексте блока (.cta-s), на телефоне — под контентом
+    (.cta-v), у цен на телефоне — в рамке, справа от цены. Вопроса «сначала диагностика?» и заявок на экранах главной больше нет — кнопка одна и
     ведёт в начало пути; у лендинга ИИ-стратегии вопрос остаётся, кнопки главной у него нет. «Никакого „узнать об ИИ-мозге“».
     Ред. 05.12 (FR-SITE216; владелец 04.12, ночь, про кейсы: «кнопку убери просто… только задачу оставишь, поиск»): у кейсов кнопки
     нет — заголовок и поиск."""
     html = _html()
     assert "Узнать об ИИ-мозге" not in html and "Discover AI Brain" not in html and "andre.technology/ai-strategy/" not in html
     assert "Обучаем" not in html and "nav.training" not in html and "nav.change" not in html
-    # ред. 14.12: у экрана ИИ-теста — «ИИ-диагностика» (FR-SITE311)
-    home = {"hero": 1, "maturity": 0, "mapping": 2, "playbook": 2, "deploy": 2, "support": 2, "cases": 0, "pricing": 0, "faq": 2,
-            "start": 1}
+    home = dict.fromkeys(SLIDES, 0)
+    home.update(hero=1, faq=2, start=1)
+    more = dict.fromkeys(SLIDES, 2)
+    more.update(hero=1, cases=0, faq=0, start=0)
     secs = dict((m.group(1), m.group(0)) for m in re.finditer(r'<section class="slide[^"]*" id="([a-z]+)".*?</section>', html, re.S))
     assert list(secs) == SLIDES, list(secs)
     # ред. 13.12 (FR-SITE306): ведёт во вход стратегии; ред. 23.12 (FR-SITE328, FR-SITE330): снова «Начать ИИ-трансформацию» — с
     # бесплатного первого процесса
     cta = ('href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview">'
            '<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>')
-    assert {sid: secs[sid].count(cta) for sid in SLIDES} == home, "кнопка — у каждого экрана, кроме цен"
+    assert {sid: secs[sid].count(cta) for sid in SLIDES} == home, "«Начать ИИ-трансформацию» — первый экран, FAQ, финал"
+    assert {sid: secs[sid].count('data-more="%s" aria-haspopup="dialog"' % sid) for sid in SLIDES} == more, "«Узнать больше» — своё окно у каждого"
+    assert sum(secs[sid].count("data-more=") for sid in SLIDES) == sum(more.values()), "кнопка блока открывает окно только своего блока"
+    assert html.count('data-i18n="more">Узнать больше<') == sum(more.values()) and "'more': 'Learn more'," in html
     assert {sid: secs[sid].count('data-i18n="s10.cta"') for sid in SLIDES} == home, "других кнопок с этой подписью нет"
     assert "'s10.cta': 'Start <span class=\"pv\">AI transformation</span>'" in html
-    for sid, n in home.items():
+    for sid in SLIDES:
         s = secs[sid]
-        if n == 2 or sid == "maturity":
+        if sid in ("maturity", "mapping", "playbook", "deploy", "support", "faq"):
             assert s.count(' cta-s">') == 1 and s.count(' cta-v">') == 1 and s.index(' cta-s">') < s.index(' cta-v">'), sid
-    assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=interview' in secs["hero"]
+    assert '<div class="hero-b st d2"><a class="btn cta-s" href="https://strategy.andre.technology/?pkg=interview' in secs["hero"]
     assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=interview' in secs["start"]
     deck = html[html.index('<section class="slide'):html.rindex('</section>')]
     assert "data-ask=" not in deck and "data-lead=" not in deck, "на экранах главной — одна кнопка, без вопроса и заявки"
@@ -931,9 +939,9 @@ def test_pricing_controls_and_cards():
     переключатель из четырёх ступеней, цена и «один раз», черта, четыре пункта «что входит», черта, отдельно — поддержка подпиской в
     Нейронии и «Нужен закрытый контур?», кнопка «Начать ИИ-трансформацию». Названия внутри рамки нет — оно в заголовке рядом.
     FR-SITE322: первый пункт — «Диагностика и первый процесс — бесплатно».
-    06.12 (FR-SITE253): «клоды и прочие n8n сделай в цвете и тоже с гиперссылками»; «"совместимы" — или как лучше, может в одну
-    строчку» — значки Claude, Codex, n8n, Нейроний сразу за текстом «Файлов для внедрения», в цветах платформ и ссылками на их сайты;
-    отдельной строки «совместимо с» нет."""
+    26.12 (FR-SITE339, вместо FR-SITE253): «мы не будем для нейрония клод кода и тд выводить, только для нейрония типа Готовые к работе
+    ИИ-сотрудники» — четвёртый пункт так и называется, сразу за текстом — один знак Нейрония ссылкой на его сайт. FR-SITE338: «Узнать
+    больше» — на компьютере под заголовком, на телефоне в рамке справа от цены."""
     sec = _pricing()
     html = _html()
     assert '<div class="inner split pr-split">' in sec and '<div class="pr-r st d1" id="pkgs">' in sec
@@ -959,44 +967,38 @@ def test_pricing_controls_and_cards():
     # что входит — четыре пункта, каждый одной строкой слева: значок и текст, справа ничего; диагностика — первой, «бесплатно» оранжевым;
     # поддержки среди них нет — она подпиской в Нейронии, строкой ниже черты
     items = re.findall(r'<li(?: class="pb-fl")?><i class="fa-solid (fa-[a-z-]+)" aria-hidden="true"></i>(?:<span>)?<span data-i18n="pb\.s(\d)">(.*?)</span>'
-                       r'(?:</li>| <span class="pb-ic")', card)
-    assert [(ic, n) for ic, n, _ in items] == [("fa-gauge-high", "1"), ("fa-sitemap", "2"), ("fa-book-open", "3"), ("fa-file-arrow-down", "4")], items
-    # понятия владельца 06.12 (FR-SITE236): «диагностика ИИ-зрелости… ИИ-систематизация бизнеса… плейбук ИИ-трансформации, файлы для
-    # внедрения ИИ-сотрудников»
+                       r'(?:</li>| <a id="ad-os")', card)
+    assert [(ic, n) for ic, n, _ in items] == [("fa-gauge-high", "1"), ("fa-sitemap", "2"), ("fa-book-open", "3"), ("fa-robot", "4")], items
+    # понятия владельца 06.12 (FR-SITE236): «диагностика ИИ-зрелости… ИИ-систематизация бизнеса… плейбук ИИ-трансформации»; 26.12
+    # (FR-SITE339): «Готовые к работе ИИ-сотрудники»
     assert [re.sub(r"<[^>]+>", "", t) for _, _, t in items] == ["Диагностика и первый процесс — бесплатно", "ИИ-систематизация бизнеса",
-                                                               "Плейбук ИИ-трансформации", "Файлы для внедрения ИИ-сотрудников"]
+                                                               "Плейбук ИИ-трансформации", "Готовые к работе ИИ-сотрудники"]
     assert '<span data-i18n="pb.s1">Диагностика и первый процесс — <b class="fr">бесплатно</b></span>' in card
     assert card.count("<li>") == 3 and card.count('<li class="pb-fl">') == 1 and "<b data-i18n=" not in card and "pb.v" not in html and "pb.s5'" not in html
     # отдельно от платежа: поддержка — ссылкой на Нейроний в новой вкладке, без его цены (владелец 02.12: «цена одна в ценах»)
     assert ('<a class="pb-tk pb-nr" href="https://neuronium.ai/" target="_blank" rel="noopener"><i class="fa-solid fa-life-ring" aria-hidden="true"></i>'
             '<span data-i18n="pb.nr">Поддержка — подписка в Нейронии</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>') in card
     assert "'pb.nr': 'Support — a Neuronium subscription'," in html and card.count('class="pb-tk') == 2
-    # «Файлы для внедрения ИИ-сотрудников» — значки в той же строке, сразу за текстом (FR-SITE253): Claude, Codex, n8n, Нейроний — в цвете,
-    # каждый ссылкой на свою платформу; «совместимо с» — только название группы для экранного диктора. У Нейрония один адрес на оба
-    # языка: русской версии у него нет, /ru/ открывал «Not found» (FR-SITE334)
+    # «Готовые к работе ИИ-сотрудники» — в той же строке, сразу за текстом, один знак Нейрония ссылкой (FR-SITE339). У Нейрония один
+    # адрес на оба языка: русской версии у него нет, /ru/ открывал «Not found» (FR-SITE334)
     fl = card[card.index('<li class="pb-fl">'):card.index('</li>', card.index('<li class="pb-fl">'))]
-    assert ('<span><span data-i18n="pb.s4">Файлы для внедрения ИИ-сотрудников</span> <span class="pb-ic" role="group" aria-label="Совместимо с" '
-            'data-i18n-aria="cw"><a class="pi-cl" href="https://claude.ai/" target="_blank" rel="noopener" title="Claude" aria-label="Claude">'
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="') in fl
-    assert re.findall(r'<a (?:id="ad-os" )?class="(pi-[a-z0-9]+)" href="([^"]+)"', fl) == [
-        ("pi-cl", "https://claude.ai/"), ("pi-cx", "https://openai.com/codex/"), ("pi-n8", "https://n8n.io/"), ("pi-nr", "https://neuronium.ai/")]
-    assert re.findall(r'<a [^>]*aria-label="([^"]+)"', fl) == ["Claude", "Codex", "n8n", "Нейроний"] and fl.count('target="_blank" rel="noopener"') == 4
-    assert ('<a id="ad-os" class="pi-nr" href="https://neuronium.ai/" target="_blank" rel="noopener" title="Нейроний" aria-label="Нейроний" '
-            'data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5"/>') in fl
-    assert fl.endswith(">Nr</text></svg></a></span></span>") and "nr: 'Нейроний'," in html and "nr: 'Neuronium'," in html
-    assert "cw: 'Совместимо с'," in html and "cw: 'Works with'," in html
-    # ред. 14.12, FR-SITE314 (владелец: «"готовые" сотрудники не говорим»): файлы для внедрения, как до FR-SITE312
-    assert "'pb.s4': 'Files to deploy AI employees'," in html and "Deployment files" not in html and "eady AI employees" not in html
-    assert '<span data-i18n="pb.s4">Файлы для внедрения ИИ-сотрудников</span> <span class="pb-ic"' in html and "Готовые ИИ" not in re.sub(r"<!--.*?-->", " ", html, flags=re.S)
-    assert "pb-cw" not in html and "'pb.cw'" not in html and "совместимо с</span>" not in html, "отдельной строки «совместимо с» нет"
-    for r in (".pb-ic { display: inline-flex; align-items: center; gap: 0.6rem; vertical-align: -2px; white-space: nowrap; }",
-              ".pb-ic svg { display: block; width: 15px; height: 15px; }",
-              ".pb-ic .pi-cl svg { fill: #D97757; } .pb-ic .pi-cx svg { fill: #fff; } .pb-ic .pi-n8 svg { fill: #EA4B71; } .pb-ic .pi-nr rect { fill: #fff; }",
-              "@media (hover:hover) { .pb-ic a:hover { transform: translateY(-1px); filter: brightness(1.15); } }",
-              ".pb-ic a:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }"):
+    assert ('<span><span data-i18n="pb.s4">Готовые к работе ИИ-сотрудники</span> <a id="ad-os" class="pb-ic" href="https://neuronium.ai/" '
+            'target="_blank" rel="noopener" title="Нейроний" aria-label="Нейроний" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true">'
+            '<rect width="24" height="24" rx="5"/>') in fl
+    assert fl.count("<a ") == 1 and fl.endswith(">Nr</text></svg></a></span>") and "nr: 'Нейроний'," in html and "nr: 'Neuronium'," in html
+    # других платформ на страницах нет: ни названий, ни значков, ни «совместимо с»
+    for rel in ("index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html", "about/index.html", "about/ru/index.html"):
+        page = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", _read(rel), flags=re.S)
+        for gone in ("Claude", "Codex", "n8n", "claude.ai", "openai.com", "pi-cl", "pi-cx", "pi-n8", "Совместимо с", "Works with",
+                     "Файлы для внедрения", "Files to deploy"):
+            assert gone not in page, (rel, gone)
+    assert "Готовые ИИ" not in re.sub(r"<!--.*?-->", " ", html, flags=re.S), "«готовые» — только «готовые к работе»"
+    for r in (".pb-ic { display: inline-block; line-height: 0; vertical-align: -2px; margin-left: 0.2rem; text-decoration: none; border-radius: 4px; transition: transform 0.2s ease; }",
+              ".pb-ic svg { display: block; width: 15px; height: 15px; } .pb-ic rect { fill: #fff; }",
+              ".pb-ic:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }"):
         assert r in html, r
     for k, v in (("pb.per", "one-time"), ("pb.s1", 'Assessment & First Process — <b class="fr">Free</b>'),
-                 ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "Files to deploy AI employees"),
+                 ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "Ready-to-Work AI Employees"),
                  ("s8.c.strategy", "Start AI transformation"), ("s8.step1", "Employees now")):
         assert "'%s': '%s'" % (k, v) in html, k
     # убрано: «в одной подписке», цена в месяц, «Открывается и в Нейронии», «закрытая модель», «программа установки»
@@ -1032,8 +1034,11 @@ def test_pricing_controls_and_cards():
     assert "$('#pb-row').classList.toggle('req', !S);" in js and ".t-pr .req .num {" in html and ".t-pr .ask" not in html
     # телефон: переключатель — 44 px под палец; на невысоком плотнее вместе с отступами (--pq, FR-SITE278); ужатие не мельче 0,9
     assert ".szs { height: calc(44px - 8px * var(--pq, 0)); border-radius: 13px; }" in css
-    assert ("@container stage (max-width:767px) and (max-height:700px) {\n    /* строка «Файлы для внедрения ИИ-сотрудников» со значками "
-            "(FR-SITE214, FR-SITE236, FR-SITE253): пункты чуть плотнее,") in html
+    assert "@container stage (max-width:767px) and (max-height:700px) {\n    /* пункты чуть плотнее," in html
+    # «Узнать больше» у цен (FR-SITE338): контуром — главная кнопка здесь в рамке; на телефоне — в строке цены, рамка от неё не растёт
+    assert ('<div class="actions cta-s"><button type="button" class="btn btn-s btn-ghost" data-more="pricing" aria-haspopup="dialog">') in sec
+    assert ('<button type="button" class="pb-mo" data-more="pricing" aria-haspopup="dialog" data-i18n="more">Узнать больше</button></div>') in card
+    assert "#cv .pb-mo { position: absolute; right: 0; top: 50%; transform: translateY(-50%); height: 36px;" in html
     assert ("#pricing .pb-inc { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); padding-top: calc(0.75rem - 0.25rem * var(--pq, 0)); }\n"
             "    #pricing .pb-ex { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); }\n"
             "    #pricing .szs { height: calc(38px - 4px * var(--pq, 0)); } }") in css
@@ -1231,7 +1236,7 @@ def test_faq_is_one_list_of_questions():
     готовый план, а уже готовые сотрудники и поддержка»; «вопросов пусть 8 максимум будет»; «не мельчи сильно». На компьютере заголовок
     «От ИИ-зрелости до ИИ-сотрудников» слева, вопросы справа (пара .split, как кейсы и цены); восемь вопросов по экранам пути: диагностика
     → маппинг → плейбук → внедрение → поддержка, потом цена, «сами ли», безопасность; вопрос — в одну строку; открыт один ответ за раз.
-    Платформы внедрения названы здесь (Claude, ChatGPT, Codex, n8n, Нейроний), а не на экране «Внедрение»; цена — подписка в месяц;
+    ИИ-сотрудники работают в Нейронии, других платформ нет (FR-SITE339); цена — один платёж;
     безопасность — защищённая ИИ-модель. FR-SITE263 (владелец 06.12): заголовок — «От ИИ-диагностики до ИИ-сотрудников» («давай так»);
     в ответе про плейбук срока нет («Готов за срок от нескольких дней до двух недель» — «убери»). FR-SITE331 (владелец 23.12: «мы именно
     ИИ-трансформацию продаём… и месячная подписка уже на Нейроний будет только»): первый вопрос — про ИИ-трансформацию, цена — один
@@ -1264,12 +1269,12 @@ def test_faq_is_one_list_of_questions():
     assert [q for _, q in en] == FAQ_EN
     for q in [q for _, q in qs] + [q for _, q in en]:
         assert len(q) <= 34, q
-    # диагностика — бесплатно, платформы — только здесь (Claude, Codex, n8n, Нейроний; FR-SITE253), дообучение на ваших данных
+    # диагностика — бесплатно; работают в Нейронии (FR-SITE339, владелец 26.12: «не будем для нейрония клод кода и тд выводить»)
     # ред. FR-SITE317: дообучение — на экране «Сопровождение» («ИИ-сотрудники учатся на ваших данных»), в ответе — срок и каналы
     assert "С бесплатной диагностики ИИ-зрелости" in faq and "карта процессов «как есть»" in faq
-    assert "в Нейронии — по подписке, в ваших Claude, Codex и n8n — по файлам из плейбука." in faq
-    assert "in Neuronium — by subscription, in your own Claude, Codex and n8n — with the playbook files." in html
-    assert "ChatGPT" not in faq and "Pick a platform" not in html and "With the free AI maturity assessment" in html
+    assert "Запускаете их в Нейронии одной кнопкой и подключаете к своим системам — они уже готовы к работе." in faq
+    assert "You launch them in Neuronium with one button and connect your systems: they come ready to work." in html
+    assert "ChatGPT" not in faq and "Claude" not in faq and "n8n" not in faq and "Pick a platform" not in html and "With the free AI maturity assessment" in html
     # цена — один платёж по числу сотрудников, та же сетка, что в ценах (FR-SITE329); подписка — только в Нейронии, без его цены
     # цена и её размер — одной связкой из неразрывных пробелов: строка рвётся только по запятым, а не «до 10 — / $100»
     nb = lambda t: t.replace(" ", "\xa0")
@@ -1704,7 +1709,9 @@ def test_hero_has_no_subtitle():
     txt = hero[hero.index('<div class="hero-txt">'):hero.index('<div class="hint"')]
     # ред. 07.12 (FR-SITE285): над заголовком — надпись, как у других экранов; между заголовком и кнопкой — по-прежнему ничего
     assert re.findall(r'<(h1|p|a)\b', txt) == ["p", "h1", "a"], "надпись, заголовок и кнопка — между заголовком и кнопкой ничего"
-    assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=interview' in txt
+    # ред. 26.12 (FR-SITE338): рядом с главной кнопкой — «Узнать больше» контуром
+    assert '<div class="hero-b st d2"><a class="btn cta-s" href="https://strategy.andre.technology/?pkg=interview' in txt
+    assert txt.count("<button") == 1 and '<button type="button" class="btn btn-ghost" data-more="hero" aria-haspopup="dialog"><span data-i18n="more">Узнать больше</span></button></div>' in txt
     assert "  .hero-sub { margin: 0;" in html and ".hero-sub.pb-sub" in _read("ai-strategy/index.html") and ".hero-sub.cv-sub" in _read("about/index.html")
 
 
@@ -1722,12 +1729,10 @@ def test_maturity_starts_with_where_to_begin_and_a_continuous_bar():
             '<span class="go">с чего начать</span></span></h2>') in mat
     assert """'s3.h': '<span class="l">Answer <span class="pv">35 questions</span></span><span class="l">and see <span class="go">where to start</span></span>'""" in html
     assert 'ИИ-трансформацию</span></span></h2>' not in mat and 'Where to <span class="go">start</span>' not in html
-    # ред. 14.12 (FR-SITE311; владелец: «на сайте где про ИИ тест давай там кнопка в блоке будет "ИИ-диагностика"»): кнопка экрана —
-    # «ИИ-диагностика», в тест зрелости на языке посетителя (компьютер и телефон)
-    btn = ('<a class="btn btn-s" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" '
-           'data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="s3.cta"><span class="pv">ИИ-диагностика</span></span>')
-    assert mat.count(btn) == 2 and 'data-i18n="s10.cta"' not in mat, "кнопка — «ИИ-диагностика» (компьютер и телефон)"
-    assert "'s3.cta': '<span class=\"pv\">AI Assessment</span>'," in html
+    # ред. 14.12 (FR-SITE311): кнопка экрана вела в тест зрелости; ред. 26.12 (FR-SITE338; владелец: «в всплывающем окне кнопка пройти
+    # диагностику»): у экрана — «Узнать больше», в тест зрелости ведёт кнопка окна
+    btn = '<button type="button" class="btn btn-s" data-more="maturity" aria-haspopup="dialog"><span data-i18n="more">Узнать больше</span>'
+    assert mat.count(btn) == 2 and 'data-i18n="s10.cta"' not in mat and "s3.cta" not in html, "«Узнать больше» (компьютер и телефон)"
     assert 'data-i18n="s3.p"' not in mat and "'s3.p'" not in html and "Is your business AI-ready?" not in html, "подзаголовка нет"
     assert "35 вопросов о том" not in mat and '<p class="lede' not in mat
     assert '<span data-i18n="s3.k">Диагностика ИИ-зрелости</span>' in mat and "'s3.k': 'AI maturity assessment'," in html and "бесплатно" not in mat
@@ -3086,7 +3091,7 @@ def test_reduced_motion_has_no_transitions_that_delay_layout():
     первого экрана) — место одно и высота сцен та же, что без него."""
     html = _html()
     css = html[:html.index("</style>")]
-    rm = css[css.rindex("@media (prefers-reduced-motion: reduce) {"):]
+    rm = "".join(re.findall(r"@media \(prefers-reduced-motion: reduce\) \{\n.*?\n  \}", css, re.S))   # ниже — ещё и у окон (FR-SITE338)
     assert "*, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition: none !important; }" in rm
     assert "transition-duration: 0.001s" not in css
     assert "transitionend" not in html, "конца перехода никто не ждёт — без переходов ничего не зависает"
@@ -3189,7 +3194,7 @@ def test_cta_under_the_content_and_left_column_in_place():
     for r in ("#cv .cta-v { display: none; }", "#cv .cta-s { display: none; }", "#cv #hero .cta-s, #cv #start .cta-s { display: inline-flex; }",
               "#cv .cta-v { display: flex; justify-content: center; margin: clamp(1.1rem, 3cqh, 1.6rem) 0 0; }",
               "#cv .vis-top > .vis { order: 0; margin: clamp(1.1rem, 3cqh, 1.8rem) 0 0; }", "#cv .vis-top > .cta-v { order: 1; }",
-              "#cv .fq-l .cta-s { position: absolute; top: 100%; right: 0; }"):
+              "#cv .fq-l .cta-s, #cv .pr-h .cta-s { position: absolute; top: 100%; right: 0; }"):
         assert r in pcss, r
     assert ".cases-h .cta-s" not in html, "у кейсов кнопки нет — и её стилей тоже"
     assert pcss.index("@container stage (max-width:1023px) {\n    #cv .cta-s { display: none; }") < pcss.index("#cv .vis-top > .cta-v { order: 1; }")
@@ -3794,7 +3799,7 @@ def test_no_ai_os_block():
     low = re.sub(r"/\*.*?\*/", " ", low, flags=re.S)
     for gone in ("Company Brain", "ИИ-мозг", "ИИ ОС", "AI OS"):
         assert gone not in low, gone
-    assert '<a id="ad-os" class="pi-nr" href="https://neuronium.ai/"' in html, "Нейроний — ссылкой в ценах (значком в строке файлов, FR-SITE253)"
+    assert '<a id="ad-os" class="pb-ic" href="https://neuronium.ai/"' in html, "Нейроний — ссылкой в ценах (знаком в строке ИИ-сотрудников, FR-SITE339)"
 
 
 def test_neuronium_link_opens_a_real_page():
@@ -4073,18 +4078,19 @@ def test_owner_revision_06_12_evening():
 def test_positioning_ai_transformation():
     """FR-SITE312 (14.12: «он получает готовых сотрудников, которые у него работают») → FR-SITE328 (владелец 23.12: «мы именно
     ИИ-трансформацию продаём, давай и месячная подписка уже на Нейроний будет только»). Продаём ИИ-трансформацию: первый экран, кнопка у
-    каждого экрана и в рамке цен, кнопка шапки, заголовок вкладки, превью ссылки и страницы кейсов — про неё; ИИ-сотрудники — то, что
-    компания получает: «Внедрение», «Поддержка», файлы в ценах, FAQ. «ИИ-сотрудников в одной подписке» нет — это Нейроний. Ролики и
+    первого экрана, у FAQ, в финале и в рамке цен, кнопка шапки, заголовок вкладки, превью ссылки и страницы кейсов — про неё;
+    ИИ-сотрудники — то, что компания получает: «Внедрение», «Поддержка», пункт цен, FAQ. «ИИ-сотрудников в одной подписке» нет — это Нейроний. Ролики и
     экраны — как были (14.12: «я не хочу переделывать эту озвучку»): озвучка говорит и про трансформацию, и про AI-сотрудников."""
     html = _html()
     deck = html[html.index('<section class="slide'):html.rindex('</section>')]
     seen = re.sub(r"<!--.*?-->", " ", deck, flags=re.S)
     btns = [re.sub(r"<[^>]+>", "", x) for x in re.findall(r'<a class="(?:btn|t-go)[^"]*"[^>]*>.*?</a>', seen, re.S)]
-    assert btns.count("Начать ИИ-трансформацию") == 13 and not any("Подобрать" in b for b in btns), btns   # 12 у экранов и одна в ценах
+    # ред. 26.12 (FR-SITE338): первый экран, FAQ (компьютер и телефон), финал и рамка цен; у экранов пути — «Узнать больше»
+    assert btns.count("Начать ИИ-трансформацию") == 5 and not any("Подобрать" in b for b in btns), btns
     heads = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r'<h[12] class="h[12][^"]*"[^>]*>.*?</h[12]>', seen, re.S)]
     assert sum("ИИ-трансформация" in h for h in heads) == 2, heads   # первый экран и цены
     assert sum("ИИ-сотрудник" in h for h in heads) == 3, heads       # «Внедрение», «Поддержка», FAQ
-    assert html.count('<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>') == 12
+    assert html.count('<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>') == 5   # четыре на экранах и одна в окне первого
     assert "UI = { ru: { listen: 'Послушать', title: 'ИИ-трансформация бизнеса | Andre AI Technologies' }, en: { listen: 'Listen', title: 'AI Transformation of Your Business | Andre AI Technologies' } };" in html
     plain = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S)
     for gone in ("Подобрать ИИ-сотрудников", "Get your AI employees", "ИИ-сотрудники для вашего бизнеса", "AI Employees for Your Business", "в одной подписке",
@@ -4134,11 +4140,11 @@ def test_faq_about_ai_transformation_and_headcount_now():
     # кто управляет: люди; ролевая модель в плейбуке — от числа сотрудников сейчас; роли расставляет клиент
     assert ra["q3"].startswith("Ваши люди. В плейбуке — новая ролевая модель: сколько сотрудников у вас сейчас") and ra["q3"].endswith("Роли расставляете вы.")
     assert ea["q3"].startswith("Your people. The playbook sets out a new role model") and ea["q3"].endswith("You assign the roles.")
-    # как выходят на работу: сразу после подключения (владелец 14.12: «сотрдуники работают сразу же») — в Нейронии по подписке или в своих
-    # Claude, Codex и n8n по файлам; пишут там, где команда уже работает, — без WhatsApp: в продукте его нет
-    assert ra["q5"].startswith("Сразу после подключения: в Нейронии — по подписке,") and ea["q5"].startswith("Right after they’re connected: in Neuronium — by subscription,")
+    # как выходят на работу: в Нейронии, одной кнопкой, уже готовые к работе (FR-SITE339; владелец 14.12: «сотрдуники работают сразу же»,
+    # 26.12: «только для нейрония типа Готовые к работе ИИ-сотрудники»); пишут там, где команда уже работает, — без WhatsApp: в продукте его нет
+    assert ra["q5"].startswith("Запускаете их в Нейронии одной кнопкой") and ea["q5"].startswith("You launch them in Neuronium with one button")
     assert "Пишут вам в Telegram, Slack или на почту." in ra["q5"] and "They message you in Telegram, Slack or email." in ea["q5"]
-    assert ra["q5"].endswith("Подключаете сами или с моими коллегами.") and ea["q5"].endswith("Connect them yourself or with my colleagues.")
+    assert "подключат мои коллеги. Подписка — в\xa0Нейронии." in ra["q5"].replace("в Нейронии.", "в\xa0Нейронии.") and "My colleagues will connect them." in ea["q5"]
     assert "WhatsApp" not in ra["q5"] + ea["q5"]
     # цена: один платёж; возврат — 14 дней, ссылкой на раздел условий (FR-SITE323); подписка — только в Нейронии
     assert ra["q6"].startswith("Один платёж: до\xa010\xa0сотрудников") and ea["q6"].startswith("One payment: up\xa0to\xa010\xa0people")
@@ -4189,9 +4195,9 @@ def test_closed_contour_line_in_pricing_opens_window():
           'data-href-en="https://strategy.andre.technology/contour?lang=en" data-tk-open><i class="fa-solid fa-server" aria-hidden="true"></i>'
           '<span data-i18n="pb.tk">Нужен закрытый контур?</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>')
     assert card.count(tk) == 1 and card.index("</ul>") < card.index(tk) < card.index('id="pb-go"'), "строка — под пунктами, над кнопкой"
-    assert html.count("data-tk-open>") == 1 and "'pb.tk': 'Need a private deployment?'," in html
+    assert html.count("data-tk-open>") == 2 and "'pb.tk': 'Need a private deployment?'," in html   # рамка цен и её окно (FR-SITE338)
     win = html[html.index('<div class="tkx" id="tkx" hidden role="dialog" aria-modal="true" aria-labelledby="tkx-h">'):]
-    win = win[:win.index('<div class="mw" id="mw">')]
+    win = win[:win.index('<!-- page:more:start -->')]
     assert '<p class="kicker"><span data-i18n="tk.k">Закрытый контур</span></p>' in win and "'tk.k': 'Private deployment'," in html
     assert '<span class="num">990</span>' in win and "Дальше $590 в месяц — серверы и поддержка" in win and "Или $490 за внедрение, если серверы оплачиваете сами" in win
     assert "подписк" not in win and 'data-i18n="tkx.lead">Когда данные не должны уходить наружу: команда Andre AI разворачивает закрытый контур со своей моделью' in win
@@ -4212,9 +4218,9 @@ def test_closed_contour_line_in_pricing_opens_window():
     for k in ("tk.k", "pb.tk", "tkx.h", "tkx.lead", "tkx.per", "tkx.then", "tkx.alt", "tkx.s1", "tkx.d1", "tkx.s4", "tkx.d4", "tkx.team", "tkx.go"):
         assert "    '%s': " % k in html or ", '%s': " % k in html, k
     assert "'tkx.then': 'Then $590 a month — servers and support'" in html and "'tkx.s5'" not in html and "'tkx.sup'" not in html
-    for g in ("state.leadOpen || state.cxOpen || state.tkOpen || state.mwOpen || menu.classList.contains('open')) return;",
-              "state.leadOpen || state.cxOpen || state.tkOpen || state.mwOpen || menu.classList.contains('open') || tx == null) return;",
-              "if (state.cxOpen || state.tkOpen || state.mwOpen) return;",
+    for g in ("state.leadOpen || state.cxOpen || state.tkOpen || state.lmOpen || state.mwOpen || menu.classList.contains('open')) return;",
+              "state.leadOpen || state.cxOpen || state.tkOpen || state.lmOpen || state.mwOpen || menu.classList.contains('open') || tx == null) return;",
+              "if (state.cxOpen || state.tkOpen || state.lmOpen || state.mwOpen) return;",
               "$$('[data-tk-open]').forEach(function (a) { a.addEventListener('click', tkOpen); });"):
         assert g in html, g
     assert "@media (prefers-reduced-motion: reduce) { .tkx { animation: none; } }" in html
