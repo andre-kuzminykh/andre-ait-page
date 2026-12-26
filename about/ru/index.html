@@ -769,8 +769,7 @@
   /* что входит — шаги пути, как в меню (FR-SITE198; владелец 04.12, вечер: «AI maturity free — самое первое», «пунктирные линии —
      мусорно», «как выше — маппинг, плейбук и т. д.»): значок и шаг слева, без пунктира; ИИ-зрелость — бесплатно (оранжевым). Ред. 04.12,
      ночь (FR-SITE214; владелец: «И не надо вот так вот справа… просто напиши, что в себя включает… Просто слева напиши»): каждый пункт —
-     одной строкой слева, справа ничего; в «Файлах для внедрения» — Claude, Codex, n8n (владелец 05.12: «Файлы для внедрения еще N8N») и
-     Нейроний ссылкой */
+     одной строкой слева, справа ничего; у «Готовых к работе ИИ-сотрудников» — знак Нейрония ссылкой (FR-SITE339) */
   .pb-inc { list-style: none; margin: 1rem 0; padding: 1.1rem 0 0; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 0.75rem; }
   .pb-inc li { display: flex; align-items: baseline; gap: 0.65rem; font-size: 13px; line-height: 1.4; }
   .pb-inc li > i { flex: 0 0 14px; text-align: center; font-size: 11px; color: var(--tx3); }
@@ -781,17 +780,13 @@
   .hero-sub .fr { font-weight: 600; color: var(--o2); }
   .pb-inc a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.35); text-underline-offset: 3px; transition: text-decoration-color 0.25s ease; }
   @media (hover:hover) { .pb-inc a:hover { text-decoration-color: #fff; } }
-  /* «Файлы для внедрения ИИ-сотрудников» — с чем совместимы (FR-SITE236, ред. FR-SITE253; владелец 06.12: «клоды и прочие n8n сделай в
-     цвете и тоже с гиперссылками», «"совместимы" — или как лучше, может в одну строчку»): значки — сразу за текстом пункта, в той же
-     строке, в цветах платформ (Claude — терракотовый, n8n — розовый, Codex и Нейроний — белые, как их знаки на тёмном) и ссылками на
-     их сайты. Отдельной строки «совместимо с» нет — это название группы для экранного диктора. Не помещаются в строку (узкий телефон) —
-     переносятся целиком под текст пункта, с его левого края */
-  .pb-ic { display: inline-flex; align-items: center; gap: 0.6rem; vertical-align: -2px; white-space: nowrap; }
-  .pb-ic a { display: block; line-height: 0; text-decoration: none; border-radius: 4px; transition: transform 0.2s ease, filter 0.2s ease; }
-  .pb-ic svg { display: block; width: 15px; height: 15px; }
-  .pb-ic .pi-cl svg { fill: #D97757; } .pb-ic .pi-cx svg { fill: #fff; } .pb-ic .pi-n8 svg { fill: #EA4B71; } .pb-ic .pi-nr rect { fill: #fff; }
-  @media (hover:hover) { .pb-ic a:hover { transform: translateY(-1px); filter: brightness(1.15); } }
-  .pb-ic a:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }
+  /* «Готовые к работе ИИ-сотрудники» — работают в Нейронии (FR-SITE339; владелец 26.12: «мы не будем для нейрония клод кода и тд выводить,
+     только для нейрония типа Готовые к работе ИИ-сотрудники»; ред. FR-SITE236, FR-SITE253): за текстом пункта, в той же строке, — один
+     знак Нейрония ссылкой на его сайт. Не помещается в строку (узкий телефон) — переносится под текст пункта, с его левого края */
+  .pb-ic { display: inline-block; line-height: 0; vertical-align: -2px; margin-left: 0.2rem; text-decoration: none; border-radius: 4px; transition: transform 0.2s ease; }
+  .pb-ic svg { display: block; width: 15px; height: 15px; } .pb-ic rect { fill: #fff; }
+  @media (hover:hover) { .pb-ic:hover { transform: translateY(-1px); } }
+  .pb-ic:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }
   /* отдельно от платежа — под такой же чертой, как у пунктов: выше — что входит в один платёж, ниже — что отдельно (без черты строка
      «Поддержка» читалась как пятый пункт того, за что заплатили). Поддержка — подпиской в Нейронии (FR-SITE329), «Нужен закрытый
      контур?» (FR-SITE315) — приглушённо и ссылками; одним цветом, как вся рамка, и без замка (FR-SITE309: «Защищенные и модель писать
@@ -834,8 +829,8 @@
     .szs { height: calc(44px - 8px * var(--pq, 0)); border-radius: 13px; } .szs::before { border-radius: 10px; }
     .pb-inc { margin: calc(0.9rem - 0.35rem * var(--pq, 0)) 0 calc(0.8rem - 0.4rem * var(--pq, 0)); padding-top: calc(0.9rem - 0.4rem * var(--pq, 0));
       gap: calc(0.6rem - 0.35rem * var(--pq, 0)); }
-    /* пункты — 12 px; самый длинный («Файлы для внедрения ИИ-сотрудников») на узком телефоне переносится под свой текст, а не
-       мельчит весь список (FR-SITE214; владелец 04.12: «не мельчи сильно») */
+    /* пункты — 12 px; самый длинный на узком телефоне переносится под свой текст, а не мельчит весь список (FR-SITE214; владелец
+       04.12: «не мельчи сильно») */
     .pb-inc li { gap: 0.5rem; font-size: 12px; }
     .pb-ex { gap: calc(0.6rem - 0.35rem * var(--pq, 0)); margin-bottom: calc(1rem - 0.45rem * var(--pq, 0)); padding-top: calc(0.8rem - 0.4rem * var(--pq, 0)); }
     .pb-tk { gap: 0.5rem; font-size: 12px; }
@@ -847,8 +842,7 @@
   }
   /* невысокий телефон (до 700 px): рамка влезает целиком */
   @container stage (max-width:767px) and (max-height:700px) {
-    /* строка «Файлы для внедрения ИИ-сотрудников» со значками (FR-SITE214, FR-SITE236, FR-SITE253): пункты чуть плотнее,
-       переключатель размера ниже — рамка цен над кнопкой письма без прокрутки (360 × 640) */
+    /* пункты чуть плотнее, переключатель размера ниже — рамка цен над кнопкой письма без прокрутки (360 × 640; FR-SITE214) */
     #pricing .pb-inc { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); padding-top: calc(0.75rem - 0.25rem * var(--pq, 0)); }
     #pricing .pb-ex { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); }
     #pricing .szs { height: calc(38px - 4px * var(--pq, 0)); } }
@@ -1653,6 +1647,7 @@
   </div>
 </div>
 
+
 <!-- «Написать Андрею» — конверт справа внизу на каждом экране, как на neuronium.ai -->
 <div class="mw" id="mw">
   <div class="mw-c" id="mw-c" role="dialog" aria-labelledby="mw-t" hidden>
@@ -1808,14 +1803,14 @@
     's8.k': 'Pricing', 's8.h': '<span class="l"><span class="pv nw">AI Transformation</span></span><span class="l">for <span class="go">one payment</span></span>', 's8.step1': 'Employees now',
     's8.c.strategy': 'Start AI transformation',
     'pb.per': 'one-time', 'pb.s1': 'Assessment & First Process — <b class="fr">Free</b>', 'pb.s2': 'AI Business Process Mapping',
-    'pb.s3': 'AI Transformation Playbook', 'pb.s4': 'Files to deploy AI employees',
+    'pb.s3': 'AI Transformation Playbook', 'pb.s4': 'Ready-to-work AI employees',
     'pb.nr': 'Support — a Neuronium subscription',
     's9.h': '<span class="l">From <span class="go">AI assessment</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
     'fq.q1': "What is AI transformation?", 'fa.q1': "AI employees take the routine; people make the decisions. For one payment you get an as-is map of your processes, a to-be plan and AI employees for every process. All of it stays yours.",
     'fq.q2': "Who are AI employees?", 'fa.q2': "AI agents with a role, like someone on your staff: their own tasks, skills, access to the systems they need and a manager from your team. A skill is one piece of work with a clear result: build a report, answer a customer.",
     'fq.q3': "Who manages them?", 'fa.q3': "Your people. The playbook sets out a new role model: how many people you have now, which AI employees join and who manages whom. You assign the roles.",
     'fq.q4': "Where do I start?", 'fa.q4': "With the free AI maturity assessment: 35 questions, about 30 minutes. Then team interviews, an as-is process map and the playbook: which AI employees to add and in what order. Your first process is free.",
-    'fq.q5': "How do they start working?", 'fa.q5': "Right after they’re connected: in Neuronium — by subscription, in your own Claude, Codex and n8n — with the playbook files. They message you in Telegram, Slack or email. Connect them yourself or with my colleagues.",
+    'fq.q5': "How do they start working?", 'fa.q5': "You launch them in Neuronium with one button and connect your systems: they come ready to work. They message you in Telegram, Slack or email. Need help? My colleagues will connect them. The subscription is in Neuronium.",
     'fq.q6': "How much does it cost?", 'fa.q6': "One payment: up to 10 people — $100, up to 100 — $500, up to 249 — $1,000, 250 or more — by agreement. <a href=\"/terms/#refund\">Refunds</a> within 14 days. The only monthly subscription is Neuronium, once your AI employees go to work.",
     'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, map your processes, build the playbook and launch AI employees. We lead the whole way — from the first interviews to launch.",
     'fq.q8': "Is it secure?", 'fa.q8': "Your data stays yours: it’s stored in the EU (Belgium), models aren’t trained on it, and AI employees see only the systems they need. If data must not leave your company — a private deployment. More in the <a href=\"/privacy/#security\">Privacy Policy</a>.",
@@ -1839,14 +1834,14 @@
           scdp: 'ИИ-сотрудник подключается к рабочим системам', scsp: 'ИИ-сотрудник учится на ваших данных: скорость, качество и стоимость становятся лучше', pbxpick: 'Функция',
           player: 'Плеер', hprev: 'Назад', hagain: 'Повторить', hnext: 'Дальше',
           start: 'Масштабируйте бизнес без роста штата',
-          emp: 'Сотрудников сейчас', pkgs: 'Пакеты', nr: 'Нейроний', cw: 'Совместимо с', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', social: 'Соцсети' },
+          emp: 'Сотрудников сейчас', pkgs: 'Пакеты', nr: 'Нейроний', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
           hero: 'AI transformation of your business', seal: '$100+ millions saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees solve',
           scmap: 'An interview becomes an as-is process map', scpb: 'The as-is map becomes the to-be process: three AI tasks and one human decision give birth to an AI employee',
           scdp: 'The AI employee connects to your work systems', scsp: 'The AI employee learns from your data: speed, quality and cost improve', pbxpick: 'Function',
           player: 'Player', hprev: 'Back', hagain: 'Replay', hnext: 'Next',
           start: 'Scale your business without growing headcount',
-          emp: 'Employees now', pkgs: 'Packages', nr: 'Neuronium', cw: 'Works with', csearch: 'Search cases', find: 'Search', cases: 'Cases', social: 'Social media' }
+          emp: 'Employees now', pkgs: 'Packages', nr: 'Neuronium', csearch: 'Search cases', find: 'Search', cases: 'Cases', social: 'Social media' }
   };
   var LEAD_TXT = {
     ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Цена по договору', 'Оставьте контакт — пришлю расчёт для вашей компании.'],
@@ -3827,7 +3822,7 @@
   }
   function step(dir) { var now = Date.now(); if (now < lock) return; lock = now + 950; go(state.i + dir); }
   window.addEventListener('wheel', function (e) {
-    if (state.leadOpen || state.cxOpen || state.tkOpen || state.mwOpen || menu.classList.contains('open')) return;
+    if (state.leadOpen || state.cxOpen || state.tkOpen || state.lmOpen || state.mwOpen || menu.classList.contains('open')) return;
     if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
     if (innerCanScroll(e.target, e.deltaY > 0)) return;
     e.preventDefault();
@@ -3837,7 +3832,7 @@
   var tx = null, ty = null, tTarget = null;
   window.addEventListener('touchstart', function (e) { var p = e.touches && e.touches[0]; if (!p) return; tx = p.clientX; ty = p.clientY; tTarget = e.target; }, { passive: true });
   window.addEventListener('touchend', function (e) {
-    if (state.leadOpen || state.cxOpen || state.tkOpen || state.mwOpen || menu.classList.contains('open') || tx == null) return;
+    if (state.leadOpen || state.cxOpen || state.tkOpen || state.lmOpen || state.mwOpen || menu.classList.contains('open') || tx == null) return;
     var p = e.changedTouches && e.changedTouches[0]; if (!p) return;
     var dx = p.clientX - tx, dy = p.clientY - ty; tx = null;
     if (Math.abs(dy) < 50 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
@@ -3847,7 +3842,7 @@
   }, { passive: true });
   window.addEventListener('keydown', function (e) {
     if (state.leadOpen) { if (e.key === 'Escape') closeLead(); return; }
-    if (state.cxOpen || state.tkOpen || state.mwOpen) return;
+    if (state.cxOpen || state.tkOpen || state.lmOpen || state.mwOpen) return;
     if (menu.classList.contains('open')) { if (e.key === 'Escape') closeMenu(); return; }
     var tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea') return;
     if (['ArrowDown', 'PageDown', ' '].indexOf(e.key) >= 0) { if (!innerCanScroll(document.activeElement, true)) { e.preventDefault(); step(1); } }

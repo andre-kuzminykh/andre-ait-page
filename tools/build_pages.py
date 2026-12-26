@@ -126,7 +126,21 @@ def section(s, sid):
 def no_home_cta(sec):
     """Кнопка «Начать ИИ-трансформацию» у каждого экрана — только у главной (FR-SITE205: «и эта кнопка везде до последнего!»;
     в тексте блока — .cta-s, на телефоне под контентом — .cta-v): экран кейсов лендинга ИИ-стратегии остаётся, как был, без неё"""
-    return re.sub(r'\n *<div class="actions[^"]*\bcta-[sv]\b[^"]*">[^\n]*?</div>(?=\n)', '', sec)
+    sec = re.sub(r'\n *<div class="actions[^"]*\bcta-[sv]\b[^"]*">[^\n]*?</div>(?=\n)', '', sec)
+    # «Узнать больше» у цены (телефон) — тоже только у главной: окон на других страницах нет
+    return re.sub(r'<button type="button" class="pb-mo"[^>]*>[^<]*</button>', '', sec)
+
+
+# окна «Узнать больше» (FR-SITE338) — только у главной: в страницы, собранные из неё, не попадают ни стили, ни разметка, ни тексты, ни скрипт
+MORE = (('  /* page:more-css:start */', '  /* page:more-css:end */\n'), ('<!-- page:more:start -->', '<!-- page:more:end -->\n'),
+        ('    /* page:more-en:start */', '    /* page:more-en:end */\n'), ('  /* page:more-js:start */', '  /* page:more-js:end */\n'))
+
+
+def no_home_more(s):
+    for a, b in MORE:
+        i, j = s.index(a), s.index(b)
+        s = s[:i] + s[j + len(b):]
+    return s
 
 
 # ---------------------------------------------------------------- страницы
@@ -145,7 +159,7 @@ def meta(page, lang):
 
 
 def build(page, home, lang):
-    s = home
+    s = home = no_home_more(home)
     en, aria_en, aria_ru = home_dicts(home)
     d = dict(en); d.update(page['en'])
     # меню и слайды — разметка страницы на русском (как на главной), английская версия переводится ниже
@@ -283,7 +297,7 @@ def pb_deck(home):
     </div>
   </section>
 '''
-    return hero + steps + no_home_cta(section(home, 'cases')) + section(home, 'pricing') + start
+    return hero + steps + no_home_cta(section(home, 'cases')) + no_home_cta(section(home, 'pricing')) + start
 
 
 PB_CSS = r'''  /* ===== лендинг ИИ-стратегии: номер шага, интервью голосом, карта процессов, ТЗ на агентов ===== */
