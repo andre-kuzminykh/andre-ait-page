@@ -248,7 +248,7 @@ def test_scrolly_case_pages():
             t1, _, t2 = f["title"][li].partition(" / ")
             assert h1 and _text(h1.group(1)) == t1 and _text(h1.group(2)) == t2, where
             # четыре цифры: метрика сценария, часы людей, стоимость труда, шаги агентов
-            kp = re.findall(r'<div class="kpi" style="--i:\d"><s class="ko"[^>]*>(.*?)</s><b class="kn">(.*?)</b><span class="kc">(.*?)</span></div>', p)
+            kp = re.findall(r'<div class="kpi" style="--i:\d"><s class="ko"[^>]*>(.*?)</s><b class="kn"(?: style="--n:\d+")?>(.*?)</b><span class="kc">(.*?)</span></div>', p)
             assert len(kp) == 4, (where, kp)
             assert (_text(kp[0][0]), _text(kp[0][1]), _text(kp[0][2])) == (c[12].replace("\u00a0", " "), c[13].replace("\u00a0", " "), f["kc"][li]), (where, kp[0])
             assert re.search(r"\d", kp[1][1]) and re.search(r"\d", kp[2][1]) and re.search(r"\d", kp[3][1]), where
@@ -457,6 +457,68 @@ def test_case_header_cta():
             if "\u2011" in h:
                 nb.append((lang, cid))
     assert not nb, nb[:5]
+
+
+def test_case_numbers_formatted():
+    """FR-SITE320: часы на страницах кейсов — с тысячами, как деньги рядом («14 200 ч» / «14,200 h», а не «14200 ч»), и без «2 дн..»
+    там, где цифра сценария со своей точкой встаёт перед точкой шаблона. Проверяем видимый текст всех страниц, «Итог» и шаги схемы
+    (модель страницы) и форматы веб-схемы, которыми докручиваются цифры титула."""
+    import build_case_pages as BP
+    assert BP.thou("14200 ч", "ru") == "14\u00a0200 ч" and BP.thou("3550 h", "en") == "3,550 h"
+    assert BP.thou("14\u00a0200 ч", "ru") == "14\u00a0200 ч" and BP.thou("962 ч", "ru") == "962 ч"
+    assert BP.sentence("стоимость — 2 дн..") == "стоимость — 2 дн." and BP.sentence("и так далее...") == "и так далее..."
+    js = _read("cases/scrolly/diagram.js")
+    out = subprocess.run(["node", "-e", js + "\nconst r = DiagramFmt({lang: 'ru', unit: 'day', of: ' из ', SB: {n: 6}}),"
+                          " e = DiagramFmt({lang: 'en', unit: 'day', of: ' of ', SB: {n: 6}});"
+                          "console.log(JSON.stringify([r[1](14200), e[1](14200), r[1](1365.5), r[2](4970000)]))"],
+                         capture_output=True, text=True) if shutil.which("node") else None
+    if out is not None:
+        assert json.loads(out.stdout) == ["14\u00a0200 ч", "14,200 h", "1\u00a0365,5 ч", "$62\u00a0125"], out.stdout + out.stderr
+    # кадр ролика на компьютере — движок рилса с той же записью часов (ENGINE_PATCH), итоги в данных схем — уже с тысячами
+    eng = _read("cases/scrolly/reel.html")
+    assert 'String(Math.round(h)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, "\\u00a0")) + " ч"; },' in eng
+    assert 'String(Math.round(h)).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ",")) + " h"; },' in eng
+    bad = []
+    for lang in ("ru", "en"):
+        for cid in sorted(os.listdir(os.path.join(_ROOT, "cases" if lang == "en" else "cases/ru"))):
+            p = os.path.join(_ROOT, "cases" if lang == "en" else "cases/ru", cid, "index.html")
+            if not re.match(r"^[a-z]+\d+-\d+$", cid) or not os.path.exists(p):
+                continue
+            s = open(p, encoding="utf-8").read()
+            model = re.search(r'<script id="model" type="application/json">(.*?)</script>', s, re.S)
+            vis = html_lib.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<script\b[^>]*>.*?</script>", "", s, flags=re.S)))
+            if re.search(r"\d{4,} (ч|h)\b", vis) or (model and re.search(r'"\d{4,} (ч|h)"', model.group(1))):
+                bad.append((lang, cid, "часы без тысяч"))
+            if re.search(r"[^.]\.\.(?!\.)", vis):
+                bad.append((lang, cid, "две точки"))
+    assert not bad, bad[:10]
+
+def test_phone_cover_starts_under_header():
+    """FR-SITE328: на телефоне картинка титула — под шапкой, а не за ней: голова у самого верха кадра, и шапка закрывала лицо."""
+    css = _read("tools/cases/scrolly/page.css")
+    ph = css[css.index("/* ── телефон и планшет стоя ── */"):]
+    img = re.search(r"\n  \.cov img\{(.*?)\}", ph, re.S).group(1)
+    assert "top:calc(var(--hdt) - 10px)" in img and "height:max(100% - var(--hdt) + 46px,56.25vw)" in img and "object-position:72% 0" in img, img
+    assert "mask-image:linear-gradient(180deg,transparent 0,#000 26px," in img
+    assert re.search(r"\.cov\{[^}]*overflow:visible\}", ph), "картинка уходит под заголовок — не обрезаем"
+    low = ph[ph.index("(max-width:559px) and (max-height:740px){"):]
+    assert ".im .kicker{display:none}" in low[:low.index("(max-height:600px)")], "надпись «Кейс» на невысоком экране ложилась на лицо"
+
+
+def test_long_case_numbers_fit():
+    """FR-SITE329: у числа длиннее KN_MAX знаков кегль — по ширине карточки (--n), у остальных — обычный."""
+    import build_case_pages as BP
+    css = _read("cases/scrolly/page.css")
+    assert "container-type:inline-size" in re.search(r"\n\.kpi\{([^}]*)\}", css).group(1)
+    assert len(re.findall(r"\.kn\{[^}]*calc\(100cqi / var\(--n,1\) / \.6\)", css)) == 2, "и на компьютере, и на телефоне"
+    seen = 0
+    for lang in ("ru", "en"):
+        for cid in _index()[lang]:
+            for old, n, now in re.findall(r'<s class="ko"[^>]*>(.*?)</s><b class="kn"(?: style="--n:(\d+)")?>(.*?)</b>', _page(lang, cid)):
+                w = max(len(html_lib.unescape(old)), len(html_lib.unescape(now)))
+                assert (int(n) == w) if n else w <= BP.KN_MAX, (lang, cid, old, now, n)
+                seen += bool(n)
+    assert seen > 100, seen
 
 
 def test_case_scenario_fixes():
@@ -1220,6 +1282,44 @@ def test_render_long_kpi_fits():
             _clean(pg, where)
         finally:
             ctx.close()
+
+
+def test_render_phone_cover_shows_the_face():
+    """FR-SITE328: на телефоне лицо на обложке — не под шапкой: верх картинки у её нижнего края, до заголовка видно не меньше трети
+    кадра (лицо — в верхней трети), кнопка и «Читать кейс» — на первом экране, заголовок — поверх затемнения."""
+    for lang, cid, size in (("ru", "s16-06", (390, 664)), ("ru", "lg16-08", (390, 844)), ("ru", "sm06-05", (360, 640)), ("en", "m05-01", (430, 932)),
+                            ("ru", "md17-07", (768, 1024))):
+        ctx, pg = _open(lang, cid, size)
+        where = (lang, cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            pg.wait_for_timeout(900)
+            r = pg.evaluate("""() => { const q = (s) => document.querySelector(s).getBoundingClientRect(), i = q('.cov img');
+              return { top: i.top, h: i.height, hdr: q('#hdr').bottom, h1: q('h1').top, act: q('.intro .actions').bottom, vh: innerHeight, vw: innerWidth }; }""")
+            assert -11 <= r["top"] - r["hdr"] <= 0, (where, "картинка начинается у нижнего края шапки", r)
+            assert r["h"] >= r["vw"] * 9 / 16 - 1 and r["h1"] - r["top"] >= r["h"] * 0.34, (where, "лицо — над заголовком", r)
+            assert r["act"] <= r["vh"], (where, "кнопка — на первом экране", r)
+            _clean(pg, where)
+        finally:
+            ctx.close()
+
+
+def test_render_long_numbers_fit_the_card():
+    """FR-SITE329: самое длинное число титула — внутри своей карточки на телефоне и компьютере."""
+    idx = _index()
+    for lang in ("ru", "en"):
+        cid = max(idx[lang], key=lambda c: (max(len(idx[lang][c][12]), len(idx[lang][c][13])), c))
+        for size in ((320, 568), (390, 844), (1440, 900)):
+            ctx, pg = _open(lang, cid, size)
+            try:
+                pg.evaluate("() => document.fonts.ready")
+                pg.wait_for_timeout(2600)
+                r = pg.evaluate("""() => [...document.querySelectorAll('.kpi')].map((e) => { const s = getComputedStyle(e), n = e.querySelector('.kn'), g = document.createRange();
+                  g.selectNodeContents(n); return [n.textContent, g.getBoundingClientRect().width, e.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)]; })""")
+                assert len(r) == 4 and all(w <= box + 1 for _, w, box in r), (lang, cid, size, r)
+                _clean(pg, (lang, cid, size))
+            finally:
+                ctx.close()
 
 
 def test_render_long_word_fits_card():
