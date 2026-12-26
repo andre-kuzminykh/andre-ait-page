@@ -3992,6 +3992,27 @@ def test_pricing_clip_has_no_subscription_phrase():
         assert word not in cues, (lang, "субтитры")
 
 
+def test_deploy_clip_starts_after_choosing_a_platform():
+    """FR-SITE340 (владелец 26.12: «мы не будем для нейрония клод кода и тд выводить, только для нейрония»). В записи «Внедрения» первые
+    слова — «Вы выбираете платформу и…», а платформа теперь одна: ролик начинается сразу с «По инструкции подключаете…». Записи — как
+    были; перед первым словом — короткая тишина, как у остальных роликов, субтитры — по новому началу."""
+    sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import cut_heads as H
+    html = _html()
+    k = SLIDES.index("deploy")
+    i = html.index('    deploy: { label: {')
+    cues = html[i:html.index("    support: { label: {", i)]
+    assert "платформ" not in cues and "platform" not in cues, "субтитры"
+    for lang, said, first in (("ru", "платформу", "По инструкции"), ("en", "a platform", "Follow the instructions")):
+        said_at = [t for t, s in H.srt(lang) if said in s]
+        assert len(said_at) == 1, (lang, "запись владельца — как была")
+        (f, a, b, *head), = H.segs(lang, k)
+        assert head and a > said_at[0] - H.OFF[f] + 0.3, (lang, "слова о выборе платформы — до начала ролика")
+        assert '[[%s,"%s' % (H.LEAD, first) in cues, (lang, "первая фраза — с большой буквы и после тишины")
+        dur = _mp4(os.path.join(_ROOT, "assets", "heads", lang, "05-deploy.mp4"))["dur"]
+        assert abs(b - a + H.LEAD - dur) <= 0.15, (lang, dur)
+
+
 def test_head_clips_switch_smoothly_and_load_one_by_one():
     """FR-SITE192, NFR-SITE116. Владелец 04.12: «нарезать ролики на части под каждый блок, но так, чтобы всё плавно переключалось и сразу
     подгружалось видео следующего блока — эффективно: не все видео сразу скачиваются, а сначала 1-й блок, сразу же второй и т. д.».

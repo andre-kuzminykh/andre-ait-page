@@ -21,6 +21,12 @@ assets/heads/en.srt; английская снята со склейки трё�
 голос тот же: в таблице у ролика два отрезка, стык — в паузах между фразами, на кадрах с почти той же позой, с наплывом XF
 (4 кадра): пауза на стыке ≈0,5 с, как между другими фразами.
 
+Ролик без первых слов (FR-SITE340; владелец 26.12: «мы не будем для нейрония клод кода и тд выводить, только для нейрония»).
+«Внедрение» начиналось с «Вы выбираете платформу и…» — выбирать больше не из чего. Ролик просто стартует позже, без склейки: в паузе
+перед «по инструкции…» / “follow the instructions…”. Расшифровка держит слово на разрезе в одном куске с вырезанным («and follow»),
+поэтому у отрезка есть четвёртое поле — с каких слов он начинается. Перед словом — LEAD тишины на первом кадре, как у остальных
+роликов: без неё при включённом звуке первый слог съедался бы, пока ролик сменяет предыдущий.
+
 Субтитры кружка — фразы из SRT по времени ролика: фраза кончается на точке, вопросе, восклицании; на запятой или тире —
 если уже не короче 14 знаков; длиннее 34 знаков не растёт. Куски слов («AI» + «-сотрудникам», «x» + «-ray») склеиваются.
 Пишутся в index.html между метками /* heads:start */ … /* heads:end */ — руками этот участок не правится.
@@ -48,13 +54,16 @@ OFF = {'ru': 0.0, 'en1': -0.07, 'en2': 49.90, 'en3': 94.88}
 # разрезы: (файл, начало, конец) в секундах файла; None — край файла. Середины пауз между частями (silencedetect):
 # ru  13,44–14,01 · 26,42–26,95 · 42,96–43,43 · 55,85–56,36 · 65,17–65,62 · 75,24–75,75 · 88,61–89,09 · 103,74–104,24 · 121,20–121,70
 # en1 12,32–12,72 · 23,62–24,03 · 38,05–38,40;  en2 (тишина до 0,43) 8,49–8,85 · 17,54–17,90 · 30,17–30,53 · (до 44,72);  en3 15,63–16,00
+# «Внедрение» — без «Вы выбираете платформу и» / “You choose a platform and” (FR-SITE340): ru — тишина 57,83–57,88 перед «по»;
+# en2 — 1,55, глухое начало «follow» (слово целиком)
 # «Стоимость» — без фразы «В подписку входят…» (FR-SITE332), паузы вокруг неё: ru 92,17–92,74 · 100,33–100,81;  en2 34,09–34,48 · 41,81–42,17
 XF = 0.16    # наплыв на стыке двух отрезков, с
+LEAD = 0.2   # тишина перед первым словом, если ролик начат с середины предложения (пять кадров — первый кадр стоит)
 TAIL = 0.4   # конец отрезка перед стыком — уже тишина: фраза, которую расшифровка начинает здесь, в ролик не вошла
 CUTS = {
-    'ru': [('ru', 0.0, 13.72), ('ru', 13.72, 26.69), ('ru', 26.69, 43.20), ('ru', 43.20, 56.10), ('ru', 56.10, 65.40),
+    'ru': [('ru', 0.0, 13.72), ('ru', 13.72, 26.69), ('ru', 26.69, 43.20), ('ru', 43.20, 56.10), ('ru', 57.85, 65.40, 'По инструкции'),
            ('ru', 65.40, 75.50), ('ru', 75.50, 88.85), [('ru', 88.85, 92.60), ('ru', 100.56, 103.99)], ('ru', 103.99, 121.45), ('ru', 121.45, None)],
-    'en': [('en1', 0.0, 12.52), ('en1', 12.52, 23.83), ('en1', 23.83, 38.23), ('en1', 38.23, None), ('en2', 0.15, 8.67),
+    'en': [('en1', 0.0, 12.52), ('en1', 12.52, 23.83), ('en1', 23.83, 38.23), ('en1', 38.23, None), ('en2', 1.55, 8.67, 'Follow'),
            ('en2', 8.67, 17.72), ('en2', 17.72, 30.35), [('en2', 30.35, 34.46), ('en2', 41.88, 45.00)], ('en3', 0.0, 15.82), ('en3', 15.82, None)],
 }
 WATERMARK = re.compile(r'\(Transcribed by TurboScribe[^)]*\)\s*')
@@ -64,6 +73,11 @@ def segs(lang, k):
     """Отрезки записи, из которых собран ролик экрана: обычно один."""
     c = CUTS[lang][k]
     return c if isinstance(c, list) else [c]
+
+
+def lead(sg):
+    """Тишина перед роликом, который начат не с начала предложения."""
+    return LEAD if len(sg[0]) > 3 else 0.0
 
 
 def src_path(name):
@@ -162,10 +176,12 @@ def cues(lang):
     """Субтитры каждого ролика: [[время в ролике, фраза]]."""
     units, res = srt(lang), []
     for k in range(len(SCREENS)):
-        out, at, sg = [], 0.0, segs(lang, k)
-        for i, (f, a, b) in enumerate(sg):
+        sg = segs(lang, k)
+        out, at = [], lead(sg)
+        for i, (f, a, b, *head) in enumerate(sg):
             end = (b if b is not None else 1e9) - (TAIL if i + 1 < len(sg) else 0)
-            mine = [(t - OFF[f], s) for t, s in units if owner(lang, t) == f and a - 0.05 <= t - OFF[f] < end]
+            mine = [(t - OFF[f], s) for t, s in units if owner(lang, t) == f and a - (0 if head else 0.05) <= t - OFF[f] < end]
+            mine = [(a, h) for h in head] + mine
             out += [[round(max(0.0, t - a) + at, 2), p] for t, p in phrases(mine)]
             if i + 1 < len(sg):
                 at += b - a - XF
@@ -197,7 +213,8 @@ def write_heads(check=False):
 
 # ---------------------------------------------------------------- нарезка
 def cut(lang, k):
-    sg = [(f, a, duration(f) if b is None else b) for f, a, b in segs(lang, k)]
+    ld = lead(segs(lang, k))
+    sg = [(f, a, duration(f) if b is None else b) for f, a, b, *_ in segs(lang, k)]
     big = SCREENS[k][0] in BIG
     size = min(960 if big else 720, side(sg[0][0]))
     out = os.path.join(ROOT, clip_path(lang, k))
@@ -205,8 +222,9 @@ def cut(lang, k):
     scale = 'scale=%d:%d:flags=lanczos,format=yuv420p' % (size, size)
     if len(sg) == 1:
         f, a, b = sg[0]
-        d = round(b - a, 3)
-        src = ['-ss', '%.3f' % a, '-i', src_path(f), '-t', '%.3f' % d, '-map', '0:v:0', '-map', '0:a:0', '-vf', scale]
+        d = round(b - a + ld, 3)
+        pad = 'tpad=start_mode=clone:start_duration=%.2f,' % ld if ld else ''
+        src = ['-ss', '%.3f' % a, '-i', src_path(f), '-t', '%.3f' % d, '-map', '0:v:0', '-map', '0:a:0', '-vf', pad + scale]
     else:                                        # куски встык с наплывом XF: картинка — xfade, звук — acrossfade
         src, flt, v, w, d = [], [], '[v0]', '[a0]', 0.0
         for i, (f, a, b) in enumerate(sg):
@@ -220,7 +238,8 @@ def cut(lang, k):
         # xfade отдаёт 4:4:4 — iPhone такое не играет, возвращаем 4:2:0
         flt.append('%sformat=yuv420p[vout];%safade=t=in:d=0.03,afade=t=out:st=%.3f:d=0.06[aout]' % (v, w, max(0.0, d - 0.06)))
         src += ['-filter_complex', ';'.join(flt), '-map', '[vout]', '-map', '[aout]']
-    fade = ['-af', 'afade=t=in:d=0.03,afade=t=out:st=%.3f:d=0.06' % max(0.0, d - 0.06)] if len(sg) == 1 else []
+    fade = ['-af', 'afade=t=in:d=0.03%s,afade=t=out:st=%.3f:d=0.06' % (',adelay=%d:all=1' % (ld * 1000) if ld else '', max(0.0, d - 0.06))
+            ] if len(sg) == 1 else []
     subprocess.run(['ffmpeg', '-y', '-v', 'error'] + src + [
                     '-c:v', 'libx264', '-preset', 'slow', '-crf', '22' if big else '23', '-profile:v', 'high', '-level', '4.0',
                     '-g', '50', '-x264-params', 'aq-mode=3'] + fade + [
