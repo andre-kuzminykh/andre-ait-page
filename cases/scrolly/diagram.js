@@ -19,10 +19,10 @@ function DiagramFmt(M) {   // FR-SITE288: язык страницы, $ на об
     weeks(d) { return d < 4.5 ? F.days(d) : F.num(d / 5, en ? ["week", "weeks"] : ["неделя", "недели", "недель"]); },
     durHour(h) { return h < 1 ? Math.round(h * 60) + (en ? " min" : " мин") : String(Math.round(h * 10) / 10).replace(".", dot) + (en ? " h" : " ч"); },
     durMin(m) { return m < 1 ? Math.round(m * 60) + (en ? " s" : " с") : String(Math.round(m * (m < 10 ? 10 : 1)) / (m < 10 ? 10 : 1)).replace(".", dot) + (en ? " min" : " мин"); },
+    th(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, en ? "," : "\u00a0"); },   // тысячи — как у денег (FR-SITE320)
     hours(h) { const fl = Math.floor(h);
-      return (h > 0 && h < 1 ? String(Math.round(h * 10) / 10).replace(".", dot) : Math.abs(h - fl - 0.5) < 0.15 ? fl + dot + "5" : Math.round(h)) + (en ? " h" : " ч"); },
-    money(v) { const s = String(Math.round(v / 80));
-      return "$" + s.replace(/\B(?=(\d{3})+(?!\d))/g, en ? "," : "\u00a0"); }
+      return (h > 0 && h < 1 ? String(Math.round(h * 10) / 10).replace(".", dot) : Math.abs(h - fl - 0.5) < 0.15 ? F.th(fl) + dot + "5" : F.th(Math.round(h))) + (en ? " h" : " ч"); },
+    money(v) { return "$" + F.th(Math.round(v / 80)); }
   };
   // метрика кейса: модель страницы ведёт её от 0 («было») к 1 («стало») — число докручивается, если у обоих одна запись (14% → 8%)
   const KP = M.kpi && M.kpi.map((s) => /^(\D*?)(\d+(?:[.,]\d+)?)(\D*)$/.exec(s)),

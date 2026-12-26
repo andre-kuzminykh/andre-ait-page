@@ -102,6 +102,11 @@ ENGINE_PATCH = [
      '    $("segA").style.color = mix(VIOLET, INK2, g); $("segB").style.color = mix(INK2, VIOLET, g);',
      '    $("knob").style.transform = "translateX(" + (62 * g) + "px)";\n'
      '    $("segA").style.opacity = 1 - 0.55 * g; $("segB").style.opacity = 0.45 + 0.55 * g;'),
+    # часы людей — с тысячами, как деньги рядом: «14 200 ч» / «14,200 h», а не «14200 ч» (FR-SITE320, прогон кейсов 14.12)
+    ('? fl + ",5" : Math.round(h)) + " ч"; },',
+     r'? String(fl).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + ",5" : String(Math.round(h)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0")) + " ч"; },'),
+    ('? fl + ".5" : Math.round(h)) + " h"; },',
+     r'? String(fl).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + ".5" : String(Math.round(h)).replace(/\B(?=(\d{3})+(?!\d))/g, ",")) + " h"; },'),
 ]
 # деньги: в долларах на обоих языках (FR-SITE302 — английский, владелец 12.12: «EN — в долларах»; FR-SITE304 — и русский,
 # владелец 13.12: «я нацелен на доллары даже на русском языке»). Ставки шагов (r) в данных — рубли в час; страница делит суммы
@@ -122,10 +127,10 @@ DIAG_FMT = r'''function DiagramFmt(M) {   // FR-SITE288: язык страниц
     weeks(d) { return d < 4.5 ? F.days(d) : F.num(d / 5, en ? ["week", "weeks"] : ["неделя", "недели", "недель"]); },
     durHour(h) { return h < 1 ? Math.round(h * 60) + (en ? " min" : " мин") : String(Math.round(h * 10) / 10).replace(".", dot) + (en ? " h" : " ч"); },
     durMin(m) { return m < 1 ? Math.round(m * 60) + (en ? " s" : " с") : String(Math.round(m * (m < 10 ? 10 : 1)) / (m < 10 ? 10 : 1)).replace(".", dot) + (en ? " min" : " мин"); },
+    th(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, en ? "," : "\u00a0"); },   // тысячи — как у денег (FR-SITE320)
     hours(h) { const fl = Math.floor(h);
-      return (h > 0 && h < 1 ? String(Math.round(h * 10) / 10).replace(".", dot) : Math.abs(h - fl - 0.5) < 0.15 ? fl + dot + "5" : Math.round(h)) + (en ? " h" : " ч"); },
-    money(v) { const s = String(Math.round(v / USD_RUB));
-      return "$" + s.replace(/\B(?=(\d{3})+(?!\d))/g, en ? "," : "\u00a0"); }
+      return (h > 0 && h < 1 ? String(Math.round(h * 10) / 10).replace(".", dot) : Math.abs(h - fl - 0.5) < 0.15 ? F.th(fl) + dot + "5" : F.th(Math.round(h))) + (en ? " h" : " ч"); },
+    money(v) { return "$" + F.th(Math.round(v / USD_RUB)); }
   };
   // метрика кейса: модель страницы ведёт её от 0 («было») к 1 («стало») — число докручивается, если у обоих одна запись (14% → 8%)
   const KP = M.kpi && M.kpi.map((s) => /^(\D*?)(\d+(?:[.,]\d+)?)(\D*)$/.exec(s)),
