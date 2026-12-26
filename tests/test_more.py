@@ -76,7 +76,7 @@ def test_window_texts_have_english_and_follow_the_owner():
     assert set(have) == keys | {"more"}, (sorted(keys - set(have)), sorted(set(have) - keys - {"more"}))
     assert not re.search(r"[А-Яа-яЁё]", re.sub(r"/\*.*?\*/", "", en, flags=re.S)), "английский — без кириллицы"
     pages = _pages()
-    assert '<span class="l">Готовые к работе</span><span class="l pv">' in pages["deploy"]
+    assert '<span class="l">Готовые к работе</span><span class="l pv">ИИ-сотрудники</span>' in pages["deploy"].replace("\xa0", " ")
     assert "бесплатно" not in pages["maturity"] and "free" not in "".join(re.findall(r"'lm\.m\.[\w]+': '[^']*'", en))
     js = _part("/* page:more-js:start */", "/* page:more-js:end */")
     both = w + en + re.sub(r"/\*.*?\*/", " ", js, flags=re.S)
@@ -127,7 +127,6 @@ _ST = """() => { const l = document.querySelector('#lm'), s = document.querySele
 def _go(size, lang="ru", touch=False, hash_=""):
     e = S._env()
     ctx, pg = e["C"].new_page(e["browser"], size, lang=lang, touch=touch)
-    ctx.route(re.compile(r"\.mp4"), lambda r: r.abort())
     pg.goto(e["base"] + "/?lang=" + lang + hash_, wait_until="load")
     pg.wait_for_function("() => document.fonts.status === 'loaded'", timeout=8000)
     pg.wait_for_timeout(900)
