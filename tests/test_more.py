@@ -124,9 +124,9 @@ _ST = """() => { const l = document.querySelector('#lm'), s = document.querySele
              foc: document.activeElement.getAttribute('data-more') || document.activeElement.id, url: location.href }; }"""
 
 
-def _go(size, lang="ru", touch=False, hash_=""):
+def _go(size, lang="ru", touch=False, hash_="", reduced=False):
     e = S._env()
-    ctx, pg = e["C"].new_page(e["browser"], size, lang=lang, touch=touch)
+    ctx, pg = e["C"].new_page(e["browser"], size, lang=lang, touch=touch, reduced=reduced)
     pg.goto(e["base"] + "/?lang=" + lang + hash_, wait_until="load")
     pg.wait_for_function("() => document.fonts.status === 'loaded'", timeout=8000)
     pg.wait_for_timeout(900)
@@ -256,6 +256,22 @@ def test_render_windows_fit_every_size():
                 assert not pg.errors, (size, lang, pg.errors[:3])
             finally:
                 ctx.close()
+
+
+def test_render_windows_are_ready_at_once_without_motion():
+    """Движение выключено в системе: всё на местах сразу — «рентген» показывает готовую карту (общее правило укорачивает анимацию, но не её
+    задержку: первую секунду карта была бы пустой), разделы не ждут прокрутки, шкала стоит на числе."""
+    ctx, pg = _go((1440, 900), reduced=True)
+    try:
+        for k in PAGES:
+            pg.evaluate(_OPEN, k); pg.wait_for_timeout(120)
+            r = pg.evaluate("""() => { const p = document.querySelector('.lm-p:not([hidden])'), G = getComputedStyle, m = p.querySelector('.xr-m');
+                return { id: p.dataset.lm, dim: [...p.querySelectorAll('.rv, .lm-lead, .lm-h .l')].filter(e => G(e).opacity !== '1' || /[( ][1-9]/.test(G(e).clipPath)).length,
+                         map: !m || (G(m).clipPath === 'none' && m.querySelectorAll('.xc').length > 10), run: p.getAnimations({ subtree: true }).filter(a => a.playState === 'running').length }; }""")
+            assert r["id"] == k and r["dim"] == 0 and r["map"] and r["run"] == 0, r
+        assert not pg.errors, pg.errors[:3]
+    finally:
+        ctx.close()
 
 
 if __name__ == "__main__":

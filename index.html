@@ -1714,10 +1714,11 @@
     .lm-gr { display: block; position: absolute; z-index: 6; left: 50%; top: 8px; width: 38px; height: 5px; margin-left: -19px; border-radius: 9px; background: rgba(255,255,255,0.34); pointer-events: none; }
     .lm-x { top: 14px; right: 14px; font-size: 15px; }
   }
-  /* уменьшение движения: переходов нет (правило для всей страницы, NFR-SITE120), всё сразу на местах; «рентген» — готовая карта */
+  /* уменьшение движения: переходов нет (правило для всей страницы, NFR-SITE120), всё сразу на местах; «рентген» — готовая карта: общее
+     правило укорачивает анимацию, но не её задержку, и карта первую секунду была бы пустой */
   @media (prefers-reduced-motion: reduce) {
     .lm .rv, .lm-lead { opacity: 1; transform: none; } .lm-h .l { clip-path: none; transform: none; } .lm-v > * { translate: none; }
-    .xr .xr-m { clip-path: none; } .xr .xr-t, .xr .xr-b { display: none; }
+    .xr.lmr .xr-m { clip-path: none; animation: none; } .xr .xr-t, .xr .xr-b { display: none; }
   }
   /* page:more-css:end */
 </style>
