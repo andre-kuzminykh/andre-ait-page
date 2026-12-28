@@ -26,9 +26,6 @@ from tg_miniapp import head_snippet  # noqa: E402 — FR-SITE87: страниц�
 
 SITE = 'https://andre.technology'
 NOTE = '<!-- Собрано tools/build_pages.py из index.html — правьте их, не этот файл -->\n'
-# тексты, которые до скрипта стоят в разметке без ключа словаря (дальше их пишет скрипт): «100 ИИ-навыков» под ценой держит высоту
-# карточки до первого расчёта (FR-SITE214) — английской версии нужна английская заглушка, иначе до скрипта на ней русский текст
-STATIC_EN = (('<p class="pb-sk" id="pb-sk">100 ИИ-навыков</p>', '<p class="pb-sk" id="pb-sk">100 AI skills</p>'),)
 
 
 # ---------------------------------------------------------------- разбор словаря главной (JS-литерал: 'ключ': 'значение')
@@ -129,7 +126,21 @@ def section(s, sid):
 def no_home_cta(sec):
     """Кнопка «Начать ИИ-трансформацию» у каждого экрана — только у главной (FR-SITE205: «и эта кнопка везде до последнего!»;
     в тексте блока — .cta-s, на телефоне под контентом — .cta-v): экран кейсов лендинга ИИ-стратегии остаётся, как был, без неё"""
-    return re.sub(r'\n *<div class="actions[^"]*\bcta-[sv]\b[^"]*">[^\n]*?</div>(?=\n)', '', sec)
+    sec = re.sub(r'\n *<div class="actions[^"]*\bcta-[sv]\b[^"]*">[^\n]*?</div>(?=\n)', '', sec)
+    # «Узнать больше» у цены (телефон) — тоже только у главной: окон на других страницах нет
+    return re.sub(r'<button type="button" class="pb-mo"[^>]*>[^<]*</button>', '', sec)
+
+
+# окна «Узнать больше» (FR-SITE338) — только у главной: в страницы, собранные из неё, не попадают ни стили, ни разметка, ни тексты, ни скрипт
+MORE = (('  /* page:more-css:start */', '  /* page:more-css:end */\n'), ('<!-- page:more:start -->', '<!-- page:more:end -->\n'),
+        ('    /* page:more-en:start */', '    /* page:more-en:end */\n'), ('  /* page:more-js:start */', '  /* page:more-js:end */\n'))
+
+
+def no_home_more(s):
+    for a, b in MORE:
+        i, j = s.index(a), s.index(b)
+        s = s[:i] + s[j + len(b):]
+    return s
 
 
 # ---------------------------------------------------------------- страницы
@@ -143,12 +154,12 @@ def meta(page, lang):
             '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n'
             '<meta property="og:type" content="website">\n<meta property="og:url" content="%s">\n<meta property="og:site_name" content="Andre AI Technologies">\n'
             '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n'
-            '<meta property="og:image" content="https://andre.technology/assets/og/andre-ai-technologies.png">\n<meta name="twitter:card" content="summary_large_image">\n'
+            '<meta property="og:image" content="https://andre.technology/assets/og/home-en.jpg">\n<meta name="twitter:card" content="summary_large_image">\n'
             % (html.escape(t), html.escape(dsc, quote=True), url, alt, SITE, page['paths']['en'], url, html.escape(t, quote=True), html.escape(dsc, quote=True)))
 
 
 def build(page, home, lang):
-    s = home
+    s = home = no_home_more(home)
     en, aria_en, aria_ru = home_dicts(home)
     d = dict(en); d.update(page['en'])
     # меню и слайды — разметка страницы на русском (как на главной), английская версия переводится ниже
@@ -169,8 +180,6 @@ def build(page, home, lang):
     body = s[a:b]
     if lang == 'en':
         body = translate(body, d, aria_en)
-        for ru_s, en_s in STATIC_EN:
-            body = body.replace(ru_s, en_s)
         s = s.replace('<html lang="ru">', '<html lang="en">', 1)
     else:
         body = ru_aria(body, aria_ru)
@@ -264,8 +273,9 @@ def pb_deck(home):
     radar = re.search(r'        <div class="radar">.*?\n        </div>\n', section(home, 'maturity'), re.S).group(0).rstrip('\n')
     flow = '        <svg id="flow" viewBox="0 0 600 390" aria-label="Процесс как есть и как будет" data-i18n-aria="flow"></svg>'
     diag_btn = '<a class="btn btn-s" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="pb.s1.cta">Пройти бесплатно</span><i class="fa-solid fa-arrow-right"></i></a>'
-    strat_link = '<a class="link" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-ask="strategy"><span data-i18n="pb.go">Начать</span><i class="fa-solid fa-arrow-right"></i></a>'
-    strat_btn = '<a class="btn btn-s" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=5&amp;period=month&amp;lang=ru" data-ask="strategy"><span data-i18n="s4.cta">Построить ИИ-стратегию</span><i class="fa-solid fa-arrow-right"></i></a>'
+    # вход с лендинга — бесплатный первый процесс, как у «Начать ИИ-трансформацию» главной (FR-SITE330); цена — на своём экране
+    strat_link = '<a class="link" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-ask="strategy"><span data-i18n="pb.go">Начать</span><i class="fa-solid fa-arrow-right"></i></a>'
+    strat_btn = '<a class="btn btn-s" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-ask="strategy"><span data-i18n="s4.cta">Построить ИИ-стратегию</span><i class="fa-solid fa-arrow-right"></i></a>'
     steps = (
         step('maturity', '01', 'pb.s1.k', 'Где вы сейчас', 'pb.s1.h', '<span class="l">Посмотрите,</span><span class="l">где вы <span class="go">сейчас</span></span>',
              'pb.s1.p', '35 вопросов о бизнесе — уровень ИИ-зрелости по 7 измерениям за 30 минут.', radar, diag_btn) +
@@ -287,7 +297,7 @@ def pb_deck(home):
     </div>
   </section>
 '''
-    return hero + steps + no_home_cta(section(home, 'cases')) + section(home, 'pricing') + start
+    return hero + steps + no_home_cta(section(home, 'cases')) + no_home_cta(section(home, 'pricing')) + start
 
 
 PB_CSS = r'''  /* ===== лендинг ИИ-стратегии: номер шага, интервью голосом, карта процессов, ТЗ на агентов ===== */

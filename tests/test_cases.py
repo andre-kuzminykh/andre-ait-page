@@ -33,7 +33,8 @@ class Skip(Exception):
 
 
 def _skip(msg):
-    if pytest is not None:
+    # pytest.skip — только под самим pytest: при запуске файлом его пропуск никто не ловит, и прогон обрывался на первом же тесте
+    if pytest is not None and os.environ.get("PYTEST_CURRENT_TEST"):
         pytest.skip(msg)
     raise Skip(msg)
 
@@ -443,7 +444,7 @@ def test_case_header_cta():
     """FR-SITE300: кнопка в шапке кейса — «ИИ-трансформация» / «AI Transformation», как на главной (владелец 11.12: «"ИИ диагностика"
     неровно и пусть будет ИИ-трансформация»). Неразрывного дефиса «‑» на страницах кейсов нет: в JetBrains Mono его нет, и он
     рисовался чужим шрифтом."""
-    want = {"ru": "ИИ-трансформация", "en": "AI Transformation"}
+    want = {"ru": "ИИ-трансформация", "en": "AI Transformation"}   # ред. 14.12 (FR-SITE312) и 23.12 (FR-SITE328)
     cta = re.compile(r'<a class="btn cta" href="([^"]+)">([^<]+)<')
     nb = []
     for lang, top in (("en", os.path.join(_ROOT, "cases")), ("ru", os.path.join(_ROOT, "cases", "ru"))):
@@ -453,10 +454,30 @@ def test_case_header_cta():
                 continue
             h = open(p, encoding="utf-8").read()
             m = cta.search(h)
-            assert m and m.group(2) == want[lang] and "maturity.andre.technology" in m.group(1), (lang, cid, m and m.group(2))
+            # ред. 13.12 (FR-SITE306): шапка, первый экран и оффер кейса — во вход стратегии, как на главной; ред. 23.12 (FR-SITE330):
+            # с бесплатного первого процесса, как обещает финал кейса
+            entry = "https://strategy.andre.technology/?pkg=interview&amp;lang=" + lang
+            assert m and m.group(2) == want[lang] and m.group(1) == entry, (lang, cid, m and m.groups())
+            assert h.count('href="%s"' % entry) == 3 and "maturity.andre.technology" not in h, (lang, cid)
+            assert "собирательн" not in h and "composite example" not in h, ("подписи «собирательный пример» нет (FR-SITE305)", lang, cid)
             if "\u2011" in h:
                 nb.append((lang, cid))
     assert not nb, nb[:5]
+
+
+def test_case_offer_matches_home():
+    """FR-SITE316 → FR-SITE328: финал кейса говорит то же, что главная, — рост без роста штата и ИИ-трансформация за один платёж;
+    «ИИ-стратегии» и «AI-First» в нём нет. FR-SITE322: бесплатны диагностика и первый процесс, как в ценах и на последнем экране
+    главной."""
+    want = {"ru": ("Масштабируйте бизнес без роста штата", "Диагностика и первый процесс — бесплатно, дальше — ИИ-трансформация за один платёж."),
+            "en": ("Scale your business, not your headcount", "The assessment and your first process are free — then AI transformation for one payment.")}
+    for lang in ("ru", "en"):
+        off = _page(lang, PILOT[0])
+        off = off[off.index('<section class="offer"'):]
+        of = re.sub(r"<[^>]+>", "", " ".join(re.findall(r'<p class="of-[ts]">(.*?)</p>', off)))
+        assert all(w in of.replace("\u00a0", " ") for w in want[lang]), (lang, of)
+        assert " — " not in of and "\u00a0— " in of, (lang, "перед тире — неразрывный пробел: строка не начинается с тире")
+        assert not re.search("ИИ-стратеги|AI strategy|AI-First", of), (lang, of)
 
 
 def test_case_numbers_formatted():
@@ -494,7 +515,7 @@ def test_case_numbers_formatted():
     assert not bad, bad[:10]
 
 def test_phone_cover_starts_under_header():
-    """FR-SITE328: на телефоне картинка титула — под шапкой, а не за ней: голова у самого верха кадра, и шапка закрывала лицо."""
+    """FR-SITE341: на телефоне картинка титула — под шапкой, а не за ней: голова у самого верха кадра, и шапка закрывала лицо."""
     css = _read("tools/cases/scrolly/page.css")
     ph = css[css.index("/* ── телефон и планшет стоя ── */"):]
     img = re.search(r"\n  \.cov img\{(.*?)\}", ph, re.S).group(1)
@@ -506,7 +527,7 @@ def test_phone_cover_starts_under_header():
 
 
 def test_long_case_numbers_fit():
-    """FR-SITE329: у числа длиннее KN_MAX знаков кегль — по ширине карточки (--n), у остальных — обычный."""
+    """FR-SITE342: у числа длиннее KN_MAX знаков кегль — по ширине карточки (--n), у остальных — обычный."""
     import build_case_pages as BP
     css = _read("cases/scrolly/page.css")
     assert "container-type:inline-size" in re.search(r"\n\.kpi\{([^}]*)\}", css).group(1)
@@ -1285,7 +1306,7 @@ def test_render_long_kpi_fits():
 
 
 def test_render_phone_cover_shows_the_face():
-    """FR-SITE328: на телефоне лицо на обложке — не под шапкой: верх картинки у её нижнего края, до заголовка видно не меньше трети
+    """FR-SITE341: на телефоне лицо на обложке — не под шапкой: верх картинки у её нижнего края, до заголовка видно не меньше трети
     кадра (лицо — в верхней трети), кнопка и «Читать кейс» — на первом экране, заголовок — поверх затемнения."""
     for lang, cid, size in (("ru", "s16-06", (390, 664)), ("ru", "lg16-08", (390, 844)), ("ru", "sm06-05", (360, 640)), ("en", "m05-01", (430, 932)),
                             ("ru", "md17-07", (768, 1024))):
@@ -1305,7 +1326,7 @@ def test_render_phone_cover_shows_the_face():
 
 
 def test_render_long_numbers_fit_the_card():
-    """FR-SITE329: самое длинное число титула — внутри своей карточки на телефоне и компьютере."""
+    """FR-SITE342: самое длинное число титула — внутри своей карточки на телефоне и компьютере."""
     idx = _index()
     for lang in ("ru", "en"):
         cid = max(idx[lang], key=lambda c: (max(len(idx[lang][c][12]), len(idx[lang][c][13])), c))

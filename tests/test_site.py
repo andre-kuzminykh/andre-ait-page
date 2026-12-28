@@ -17,7 +17,7 @@ FR-SITE99 — подвал: иконки почти под меню, «ANDRE AI�
 FR-SITE100 — составные слова с «ИИ-» — обычный дефис и запрет переноса, без
             неразрывного дефиса U+2011 (его нет в JetBrains Mono).
 FR-SITE140/141 — вход с сайта в продукт: кнопка пакета — ссылка на strategy.andre.technology/?pkg=…&emp=…
-            &period=month&lang=…, промокод и партнёр из ссылки партнёра идут дальше.
+            &lang=…, промокод и партнёр из ссылки партнёра идут дальше.
 FR-SITE149 — подгонка цены детерминированная: у того, что она ужимает и меряет, нет переходов.
 FR-SITE165…173 (владелец 01.12, озвучка) — «Масштабирую бизнес без роста штата»; диагностика «С чего начать внедрять ИИ?» и шкала
             без кружка; ИИ-плейбук: интервью → «как есть» (6 операций) → «как будет» (3), 10 процессов; ИИ-автоматизация вместо внедрения,
@@ -38,6 +38,8 @@ FR-SITE207…220, NFR-SITE118 (владелец 04.12, ночь — 05.12) — �
             значки баз данных и бегущий пунктир; «Сопровождение» — файлы и три полоски; вкладки без многоточий и без автопереключения;
             всё по центру; глитч в конце превращений; цены владельца; кружок на телефоне крупный и не прячется; поиск кейсов на месте
             кнопки; FAQ на телефоне — с воздухом, кнопка внизу, в ряду кружка.
+FR-SITE328…335 (владелец 23.12) — сайт продаёт ИИ-трансформацию: один платёж по размеру компании (четыре ступени), месячная
+            подписка — только в Нейронии; «Начать ИИ-трансформацию» — с бесплатного первого процесса; FAQ, условия, ролик цен — про то же.
 FR-SITE150…164 (владелец 30.11, озвучка) — главная без «Дорожной карты» и «Обучения», каждый экран ведёт в продукт
             (с вопросом «сначала …?»); размеры как на neuronium.ai; без неона; лента прогресса и конверт «Написать»
             как на neuronium.ai, сообщения — в Telegram и на почту; цены по числу сотрудников (стратегия разово,
@@ -93,15 +95,48 @@ def test_no_dead_links():
 
 
 def test_diagnostic_buttons_lead_to_maturity_in_the_visitor_language():
-    """Первый шаг воронки — бесплатная ИИ-диагностика; русская версия ведёт в
-    продукт на русском (FR-SITE85/86)."""
+    """Кнопка «Бесплатная ИИ-диагностика» (меню) ведёт в диагностику на языке посетителя (FR-SITE85/86). Ред. 13.12 (FR-SITE306): кнопки
+    «Начать ИИ-трансформацию» и шапки ведут во вход стратегии — в диагностику ведёт только кнопка, которая так и называется."""
     html = _html()
     tags = [m.group(0) for m in re.finditer(r"<a\s[^>]*maturity\.andre\.technology[^>]*>", html)]
-    assert len(tags) >= 4, "кнопки диагностики: шапка, первый слайд, зрелость, финал"
+    # ред. 26.12 (FR-SITE338): экран ИИ-теста ведёт в диагностику через своё окно — кнопка «Пройти диагностику»
+    assert len(tags) == 3 and [_attr(t, "id") for t in tags].count("ask-first") == 1, "в диагностику — меню, вопрос лендинга и окно экрана ИИ-теста"
+    mat = html[html.index('<section class="slide" id="maturity"'):html.index('<section class="slide sc-s" id="mapping"')]
+    assert "maturity.andre.technology" not in mat
+    win = html[html.index('<article class="lm-p" data-lm="maturity"'):html.index('<article class="lm-p" data-lm="mapping"')]
+    assert win.count("maturity.andre.technology/?lang=ru\" data-href-en=") == 1 and '<span data-i18n="lm.m.go">Пройти диагностику</span>' in win
     for t in tags:
         assert _attr(t, "data-href-en") == "https://maturity.andre.technology/", t
         assert _attr(t, "data-href-ru") == "https://maturity.andre.technology/?lang=ru", t
+    m = html[html.index('<a class="btn" href="https://maturity.andre.technology/?lang=ru"'):]
+    assert m[:m.index('</a>')].count('data-i18n="hero.cta">Бесплатная <span class="pv">ИИ-диагностика</span>') == 1
 
+
+def test_start_buttons_lead_into_the_strategy():
+    """FR-SITE306 (владелец 13.12, на «одна кнопка ведёт в два разных места»: «в стратегию пока веди а не плейбук») → FR-SITE330. «Начать
+    ИИ-трансформацию» у каждого экрана и кнопка шапки «ИИ-трансформация» ведут во вход стратегии: без pkg продукт отправил бы гостя в
+    тест зрелости. pkg=interview — с бесплатного первого процесса, как обещает сайт: с pkg=strategy продукт сразу после входа открывает
+    оплату, а человек цен ещё не видел. Промокод партнёра (FR-SITE141) и язык подставляет renderCalc; в разметке — русский адрес."""
+    html = _html()
+    entry = 'href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"'
+    tags = [m.group(0) for m in re.finditer(r'<a\s[^>]*data-entry="[a-z]+"[^>]*>', html)]
+    # ред. 26.12 (FR-SITE338): шапка, первый экран, FAQ (два места кнопки), финал — и окна первого экрана, «Систематизации» и «Плейбука»
+    assert len(tags) == 8 and all(entry in t for t in tags), tags
+    hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
+    assert 'class="btn cta" ' + entry in hdr
+    assert html.count('data-i18n="s10.cta"') == 5 and all(
+        entry in m.group(0) for m in re.finditer(r'<a\s[^>]*>(?=<span data-i18n="s10.cta">)', html))
+    assert ("$$('[data-entry], [data-ask=\"strategy\"], [data-ask=\"map\"], #pth [data-step=\"strategy\"]').forEach(function (a) "
+            "{ a.setAttribute('href', entryUrl('interview')); });") in html
+    assert not any("data-href-ru" in t for t in tags), "язык подставляет entryUrl, а не data-href-*"
+    # платный вход — только у кнопки цен; размер — верхняя граница ступени, периода в адресе нет (платёж разовый)
+    seen = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S)
+    paid = 'href="https://strategy.andre.technology/?pkg=strategy&amp;emp=10&amp;lang=ru"'
+    assert seen.count("?pkg=strategy") == 2 and 'id="pb-go" ' + paid in seen and 'id="lm-go" ' + paid in seen   # рамка цен и её окно
+    assert "period" not in seen, "ни в адресах, ни в состоянии"
+    for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):   # лендинг ИИ-стратегии — туда же (язык — тоже renderCalc)
+        asks = [m.group(0) for m in re.finditer(r'<a\s[^>]*data-ask="(?:strategy|map)"[^>]*>', _read(rel))]
+        assert len(asks) == 4 and all('?pkg=interview&amp;lang=ru"' in a for a in asks), (rel, asks)
 
 
 def test_language_switch_and_shared_key():
@@ -126,6 +161,7 @@ def test_head_metadata_is_complete():
     for name in ("twitter:card", "twitter:title", "twitter:image"):
         assert 'name="%s"' % name in head, name
     assert os.path.exists(os.path.join(_ROOT, "assets/og/andre-ai-technologies.png"))
+    assert os.path.exists(os.path.join(_ROOT, "assets/og/home-en.jpg"))
     assert '"@type": "Organization"' in head and '"legalName": "Andre AI Technologies LTD"' in head
     for alt in ('hreflang="ru"', 'hreflang="en"', 'hreflang="x-default"'):
         assert alt in head, alt
@@ -247,6 +283,120 @@ def test_legal_pages_content():
         "политика совпадает с FR-SITE88: cookie нет"
 
 
+def test_legal_security_section():
+    """FR-SITE318: для службы безопасности — раздел «Данные компании и безопасность» в политике (#security, на него ведут FAQ и
+    условия) и подписка, оплата и файлы в условиях; только факты продукта, без заявлений о 152-ФЗ, GDPR и SOC 2."""
+    want = {
+        "ru": ("Данные компании и безопасность", ("на серверах Google Cloud в Бельгии (ЕС)", "OpenAI и Anthropic", "Мы не обучаем модели на ваших данных",
+               "Закрытый контур.", "180 дней", "NDA и договор об обработке данных (DPA) подписываем по запросу", "данные карты видит только Stripe"),
+               ("<h2>Оплата</h2>", "Автопродление можно отключить в любой момент", "репозиторий в вашем GitHub", 'href="/privacy/ru/#security"')),
+        "en": ("Company data and security", ("Google Cloud servers in Belgium (EU)", "OpenAI and Anthropic", "We do not train models on your data",
+               "Private deployment.", "180 days", "We sign an NDA and a data processing agreement (DPA) on request", "card details are seen by Stripe only"),
+               ("<h2>Payment</h2>", "You can turn off auto-renewal at any time", "repository in your own GitHub", 'href="/privacy/#security"')),
+    }
+    for lang, (h, priv, terms) in want.items():
+        pp = _read("privacy/%sindex.html" % ("ru/" if lang == "ru" else ""))
+        tt = _read("terms/%sindex.html" % ("ru/" if lang == "ru" else ""))
+        assert '<h2 id="security">%s</h2>' % h in pp, lang
+        sec = pp[pp.index('<h2 id="security">'):]
+        sec = sec[:sec.index("<h2>")]
+        for w in priv:
+            assert w in sec, (lang, w)
+        for w in terms:
+            assert w in tt, (lang, w)
+        # политика обновлена 15.12 (значки со своего домена, FR-SITE326), условия — 23.12 (один платёж, FR-SITE333)
+        assert "15" in pp[pp.index('class="upd"'):][:80] and "23" in tt[tt.index('class="upd"'):][:80], lang
+        for p in (pp, tt):
+            # GDPR — применимый закон (компания на Кипре, FR-SITE319), а не сертификат: «соответствует», SOC 2, ISO и 152-ФЗ не заявляем
+            assert not re.search(r"152-ФЗ|SOC ?2|ISO 27001|сертифиц|certified|compliant|ИИ-стратеги|AI strategy", p), lang
+
+
+def test_legal_company_in_cyprus():
+    """FR-SITE319 (владелец 14.12: «кипр у нас»): Andre AI Technologies LTD зарегистрирована на Кипре (ЕС) — в политике это сказано
+    вместе с GDPR как применимым законом и кипрским надзорным органом, в условиях — право Республики Кипр, в разметке главной —
+    страна организации. Адреса нет: его владелец не давал."""
+    pr, pe = _read("privacy/ru/index.html"), _read("privacy/index.html")
+    tr, te = _read("terms/ru/index.html"), _read("terms/index.html")
+    assert "компания, зарегистрированная на Кипре (ЕС)" in pr and "по Общему регламенту ЕС о защите данных (GDPR)" in pr
+    assert "a company registered in Cyprus (EU)" in pe and "under the EU General Data Protection Regulation (GDPR)" in pe
+    assert "Уполномоченный по защите персональных данных (Commissioner for Personal Data Protection)" in pr
+    assert "in Cyprus, the Commissioner for Personal Data Protection" in pe
+    assert "стандартными договорными условиями ЕС" in pr and "EU standard contractual clauses" in pe
+    assert "применяется право Республики Кипр" in tr and "governed by the law of the Republic of Cyprus" in te
+    assert '"address": { "@type": "PostalAddress", "addressCountry": "CY" }' in _html()
+
+
+def test_site_analysis_is_kept_but_not_deployed():
+    """FR-SITE325 (владелец 15.12: «подпиши эту ветку как анализ сайта и следующему агенту задание дай»): анализ сайта и задание
+    следующему агенту лежат в analysis/, а выкладка их на сайт не отдаёт — иначе внутренние заметки стали бы страницами."""
+    for f in ("README.md", "TASK.md", "diagnostic.md"):
+        assert os.path.isfile(os.path.join(_ROOT, "analysis", f)), "нет analysis/%s" % f
+    wf = open(os.path.join(_ROOT, ".github/workflows/deploy-pages-manual.yml"), encoding="utf-8").read()
+    assert "--exclude=./analysis " in wf, "деплой выкладывает analysis/ на сайт"
+    # ред. 24.12: передача работы следующему агенту — одна, HANDOFF-SITE.md в корне; страницей сайта она тоже не становится
+    assert "--exclude='./HANDOFF*.md' " in wf, "деплой выкладывает передачу работы на сайт"
+    assert "HANDOFF-SITE.md" in open(os.path.join(_ROOT, "analysis", "TASK.md"), encoding="utf-8").read()
+
+
+def test_terms_one_payment_and_neuronium_subscription():
+    """FR-SITE333 (владелец 23.12: «мы именно ИИ-трансформацию продаём… и месячная подписка уже на Нейроний будет только»). Условия — одни
+    на оба сайта (Нейроний ссылается на эту же страницу): ИИ-трансформация — один платёж без автопродления, Нейроний — отдельная
+    ежемесячная подписка, её можно отключить; файлы — клиента и без подписки. Подписки «на ИИ-сотрудников» в условиях нет; цифр цен —
+    тоже: они в ценах сайта и на странице оплаты."""
+    want = {
+        "ru": ("terms/ru/index.html", ("Сайт рассказывает о наших услугах — ИИ-трансформации бизнеса:", "а также о Нейронии, закрытом контуре и консалтинге",
+               "<b>ИИ-трансформация</b> — один платёж, цена зависит от числа сотрудников компании. Автопродления нет.",
+               "<b>Нейроний</b> (neuronium.ai), где могут работать ваши ИИ-сотрудники, — отдельная ежемесячная подписка.",
+               "подписка работает до конца оплаченного месяца, дальше списаний нет", "есть у вас подписка на Нейроний или нет", "23 декабря 2026"),
+               ("Подписка на ИИ-сотрудников", "Подписка и оплата", "после окончания подписки", "адрес, на который оформлена подписка")),
+        "en": ("terms/index.html", ("The site describes our services: AI transformation of your business —", "as well as Neuronium, private deployment and consulting",
+               "<b>AI transformation</b> is a one-time payment; its price depends on your company’s headcount. Nothing renews.",
+               "<b>Neuronium</b> (neuronium.ai), where your AI employees can work, is a separate monthly subscription.",
+               "the subscription runs to the end of the paid month, and no further charges are made", "with or without a Neuronium subscription", "December 23, 2026"),
+               ("The AI employees subscription", "Subscription and payment", "after the subscription ends")),
+    }
+    for lang, (path, has, gone) in want.items():
+        t = _read(path)
+        for w in has:
+            assert w in t, (lang, w)
+        for w in gone:
+            assert w not in t, (lang, w)
+        assert not re.search(r"\$\s?\d", t), (lang, "цифр цен в условиях нет")
+
+
+def test_legal_refund_section():
+    """FR-SITE323 (владелец 14.12: «Возврат денег надо, как и везде, сделать… за потраченные токены только взять, а остальное
+    вернуть»): в условиях — раздел «Возврат денег» (#refund) сразу после «Оплаты»: 14 дней, удерживаются только
+    израсходованные токены по ценам поставщиков, на ту же карту без комиссий, права потребителя не ограничиваются; на раздел ведёт
+    ответ FAQ про цену. FR-SITE322: бесплатные диагностика и первый процесс — «пока мы их предлагаем». Ред. 23.12 (FR-SITE333):
+    возврат — и за разовый платёж за ИИ-трансформацию, и за подписку на Нейроний."""
+    want = {
+        "ru": ("terms/ru/index.html", "Оплата", "Возврат денег", "/terms/ru/#refund",
+               ("Если ИИ-трансформация или Нейроний не подошли, напишите нам в течение 14\u00a0дней после первой оплаты", "Удержим только стоимость ИИ-моделей, которые ваша компания уже израсходовала (токены), по ценам их поставщиков",
+                "Так можно один раз для компании.", "на ту же карту в течение 14\u00a0дней, без комиссий", "Разовый платёж и уже оплаченные месяцы не возвращаются",
+                "вернём соразмерную часть платы — и после 14\u00a0дней", "<b>Закрытый контур.</b> По его договору",
+                "права отказаться от договора, заключённого дистанционно, в течение 14\u00a0дней", 'href="mailto:admin@andre.technology"'),
+               "Бесплатные ИИ-диагностика и первый процесс доступны, пока мы их предлагаем"),
+        "en": ("terms/index.html", "Payment", "Refunds", "/terms/#refund",
+               ("If AI transformation or Neuronium isn’t right for you, write to us within 14\u00a0days of your first payment", "We keep only the cost of the AI models your company has already used (tokens), at their providers’ prices",
+                "This is available once per company.", "to the same card within 14\u00a0days, with no fees", "The one-time payment and months already paid are not refunded",
+                "we refund a proportionate part of the fee — after 14\u00a0days too", "<b>Private deployment.</b> Governed by its agreement",
+                "the right to withdraw from a distance contract within 14\u00a0days", 'href="mailto:admin@andre.technology"'),
+               "The free AI diagnostic and first process are offered as long as we offer them"),
+    }
+    html = _html()
+    for lang, (path, prev, h, href, items, free) in want.items():
+        t = _read(path)
+        assert '<h2 id="refund">%s</h2>' % h in t, lang
+        assert t.index("<h2>%s</h2>" % prev) < t.index('<h2 id="refund">') < t.index("<h2>", t.index('<h2 id="refund">')), lang
+        sec = t[t.index('<h2 id="refund">'):]
+        sec = sec[:sec.index("<h2>")]
+        for w in items:
+            assert w in sec, (lang, w)
+        assert free in t, lang
+        assert ('href="%s"' % href if lang == "ru" else 'href=\\"%s\\"' % href) in html, (lang, href)
+
+
 # ── FR-SITE97: соцсети по языку ─────────────────────────────────────────────
 
 SOCIAL = {
@@ -304,7 +454,7 @@ def _pricing():
 
 def _calc_js():
     html = _html()
-    return html[html.index("/* Цены (владелец 03.12"):html.index("var DIMS = {")] + \
+    return html[html.index("  /* Цены (FR-SITE329;"):html.index("var DIMS = {")] + \
         html[html.index("/* ---------- калькулятор (30.11) ---------- */"):html.index("/* ---------- заявки и сообщения")]
 
 
@@ -426,7 +576,7 @@ def test_failed_send_is_honest_and_offers_email():
     521, ретранслятор не подключён, а формы всё равно писали «Отправлено» / «Спасибо!»: сообщение тихо ложилось в очередь браузера
     посетителя. Теперь FormSubmit верим по полю success (отказ он отдаёт с кодом 200); не ушло ни одним путём — честное «Не
     отправилось», адрес почты в тексте и кнопка «Открыть письмо» (mailto с той же темой и текстом), текст в форме остаётся, очередь —
-    как была. Так же — заявка 251+, конверт и заявки сайта партнёров."""
+    как была. Так же — заявка 250+, конверт и заявки сайта партнёров."""
     import shutil
     import subprocess
     html = _html()
@@ -443,7 +593,7 @@ def test_failed_send_is_honest_and_offers_email():
     assert '<div class="mw-done" id="mw-fail" hidden role="alert">' in html and 'id="mw-mail" href="mailto:admin@andre.technology"' in html
     assert "$('#mw-back').addEventListener('click', function () { $('#mw-fail').hidden = true; f.hidden = false;" in html, "назад — к тому же тексту"
     assert "$('#mw-done').hidden = true; $('#mw-fail').hidden = true; f.hidden = false; open(); };" in html
-    # заявка 251+
+    # заявка 250+
     assert "send(payload).then(function () { done(gen); }, function () { queue(payload); failed(gen, payload); });" in html
     assert '<div id="lead-fail" hidden role="alert">' in html and 'id="lead-mail" href="mailto:admin@andre.technology"' in html
     assert "$('#lead-done').hidden = true; $('#lead-fail').hidden = true;" in html
@@ -495,7 +645,7 @@ def test_failed_send_is_honest_and_offers_email():
 
 def test_all_forms_go_to_the_telegram_relay():
     """FR-SITE283. Владелец 07.12: «8739736994 — чат айди, токен тоже есть, меняем сервис отправки»; «но мне будут только в тг
-    тогда отправлять, а не на почту?». FormSubmit (с ноября — 521) убран: «Написать», заявка 251+, очередь, конверт и заявки сайта
+    тогда отправлять, а не на почту?». FormSubmit (с ноября — 521) убран: «Написать», заявка 250+, очередь, конверт и заявки сайта
     партнёров идут в ретранслятор tools/contact-relay — один адрес RELAY на всех страницах; токен бота и ключ почты — в Cloudflare,
     не на сайте (сайт статический, репозиторий открыт). Ретранслятор пишет в Telegram и — с ключом Resend — на admin@andre.technology;
     заявки без текста собирает из их полей; чужой Origin и ловушка для ботов — ничего не шлют; не ушло никуда — 502 и ok: false.
@@ -518,7 +668,7 @@ def test_all_forms_go_to_the_telegram_relay():
             assert "var RELAY = '%s';" % relay in src, ("один адрес ретранслятора", rel)
             assert ("function relayUrl() { var w = window.AIT_RELAY; return (typeof w === 'string' && /^https?:\\/\\/[^\\s\"'<>]+$/.test(w) ? w : "
                     "RELAY).replace(/\\/+$/, ''); }") in src, ("адрес — RELAY или стенд", rel)
-    assert "send(payload).then(function () { done(gen); }, function () { queue(payload); failed(gen, payload); });" in html, "заявка 251+"
+    assert "send(payload).then(function () { done(gen); }, function () { queue(payload); failed(gen, payload); });" in html, "заявка 250+"
     assert "      send(h).then(function () {" in html, "очередь — тоже в ретранслятор"
     assert "sendMsg" not in html and "LEAD_ENDPOINT" not in html
     # политика конфиденциальности
@@ -526,9 +676,10 @@ def test_all_forms_go_to_the_telegram_relay():
                       ("privacy/ru/index.html", "Cloudflare Workers принимает отправленные формы и передаёт их нам в Telegram и через Resend — на почту.")):
         page = _read(rel)
         assert line in page and "FormSubmit" not in page, rel
-    # дата политики: 07.12 — ретранслятор вместо FormSubmit; 15.12 — значки со своего домена, без cdnjs (FR-SITE305)
+    # ред. 14.12 (FR-SITE318): обе страницы обновлены — раздел о данных компании в политике, подписка и файлы в условиях;
+    # 15.12 — значки со своего домена, без cdnjs: дата политики 15.12 (FR-SITE326); 23.12 — один платёж: дата условий (FR-SITE333)
     assert "December 15, 2026" in _read("privacy/index.html") and "15 декабря 2026" in _read("privacy/ru/index.html")
-    assert "November 2, 2026" in _read("terms/index.html"), "условия не менялись — дата прежняя"
+    assert "December 23, 2026" in _read("terms/index.html") and "23 декабря 2026" in _read("terms/ru/index.html")
     # ретранслятор: поведение на подставном Telegram и Resend
     node = shutil.which("node")
     if not node:
@@ -546,7 +697,7 @@ const env = { TG_BOT_TOKEN: 'T', TG_CHAT_ID: '42', RESEND_API_KEY: 'R' };
 const post = (b, e = env, origin = 'https://andre.technology') => W.fetch(new Request('https://relay.test/message', { method: 'POST',
   headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }), e);
 const out = {}; let r;
-r = await post({ name: 'Тест', email: 'test@example.com', interested_in: 'Pricing: 251+ / strategy', page: 'https://andre.technology/',
+r = await post({ name: 'Тест', email: 'test@example.com', interested_in: 'Pricing: 250+ / strategy', page: 'https://andre.technology/',
   submitted_at: '2026-12-07T20:00:00Z', _subject: 'New lead — andre.technology', _template: 'table', _captcha: 'false' });
 out.lead = { s: r.status, b: await r.json(), tg: calls.find((c) => c.u.includes('telegram')), mail: calls.find((c) => c.u.includes('resend')) };
 calls.length = 0; r = await post({ site: 'andre.technology', kind: 'message', contact: 'tester_name', message: 'Нужен ассистент', lang: 'ru' });
@@ -569,7 +720,7 @@ out.logs = logs; print(JSON.stringify(out));
     assert lead["tg"]["u"] == "https://api.telegram.org/botT/sendMessage" and lead["tg"]["b"]["chat_id"] == "42"
     text = lead["tg"]["b"]["text"]
     for part in ("<b>andre.technology</b> · request", "<b>От:</b> test@example.com", "<b>Тема:</b> New lead — andre.technology",
-                 "name: Тест", "interested_in: Pricing: 251+ / strategy", "<i>https://andre.technology/</i>"):
+                 "name: Тест", "interested_in: Pricing: 250+ / strategy", "<i>https://andre.technology/</i>"):
         assert part in text, (part, text)
     assert "_template" not in text and "submitted_at" not in text and "_captcha" not in text, text
     mail = lead["mail"]["b"]
@@ -628,30 +779,38 @@ def test_message_card_grows_from_envelope_and_is_plain():
 
 
 def test_every_stage_leads_into_the_product():
-    """FR-SITE156 → FR-SITE205 (владелец 04.12, ночь: «первая кнопка на главном "Начать ИИ-трансформацию"»; «и эта кнопка везде до
-    последнего!»). У каждого экрана главной, кроме цен (у них — кнопки пакетов), — кнопка «Начать ИИ-трансформацию»: ведёт на
-    диагностику на языке посетителя. На компьютере она в тексте блока (.cta-s), на телефоне — под контентом экрана (.cta-v); у первого и
-    последнего экранов — одна кнопка под текстом. Вопроса «сначала диагностика?» и заявок на экранах главной больше нет — кнопка одна и
+    """FR-SITE156 → FR-SITE205 → FR-SITE338 (владелец 26.12: «на каждом блоке кнопка будет про узнать больше об этом и будет открываться
+    типа всплывающее окно»). У экранов пути и у цен — «Узнать больше» (окно о блоке), «Начать ИИ-трансформацию» — в шапке, на первом
+    экране, в рамке цен, у FAQ и в финале. На компьютере кнопка экрана — в тексте блока (.cta-s), на телефоне — под контентом
+    (.cta-v), у цен на телефоне — в рамке, справа от цены. Вопроса «сначала диагностика?» и заявок на экранах главной больше нет — кнопка одна и
     ведёт в начало пути; у лендинга ИИ-стратегии вопрос остаётся, кнопки главной у него нет. «Никакого „узнать об ИИ-мозге“».
     Ред. 05.12 (FR-SITE216; владелец 04.12, ночь, про кейсы: «кнопку убери просто… только задачу оставишь, поиск»): у кейсов кнопки
     нет — заголовок и поиск."""
     html = _html()
     assert "Узнать об ИИ-мозге" not in html and "Discover AI Brain" not in html and "andre.technology/ai-strategy/" not in html
     assert "Обучаем" not in html and "nav.training" not in html and "nav.change" not in html
-    home = {"hero": 1, "maturity": 2, "mapping": 2, "playbook": 2, "deploy": 2, "support": 2, "cases": 0, "pricing": 0, "faq": 2, "start": 1}
+    home = dict.fromkeys(SLIDES, 0)
+    home.update(hero=1, faq=2, start=1)
+    more = dict.fromkeys(SLIDES, 2)
+    more.update(hero=1, cases=0, faq=0, start=0)
     secs = dict((m.group(1), m.group(0)) for m in re.finditer(r'<section class="slide[^"]*" id="([a-z]+)".*?</section>', html, re.S))
     assert list(secs) == SLIDES, list(secs)
-    cta = ('href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" '
-           'data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>')
-    assert {sid: secs[sid].count(cta) for sid in SLIDES} == home, "кнопка — у каждого экрана, кроме цен"
+    # ред. 13.12 (FR-SITE306): ведёт во вход стратегии; ред. 23.12 (FR-SITE328, FR-SITE330): снова «Начать ИИ-трансформацию» — с
+    # бесплатного первого процесса
+    cta = ('href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview">'
+           '<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>')
+    assert {sid: secs[sid].count(cta) for sid in SLIDES} == home, "«Начать ИИ-трансформацию» — первый экран, FAQ, финал"
+    assert {sid: secs[sid].count('data-more="%s" aria-haspopup="dialog"' % sid) for sid in SLIDES} == more, "«Узнать больше» — своё окно у каждого"
+    assert sum(secs[sid].count("data-more=") for sid in SLIDES) == sum(more.values()), "кнопка блока открывает окно только своего блока"
+    assert html.count('data-i18n="more">Узнать больше<') == sum(more.values()) and "'more': 'Learn more'," in html
     assert {sid: secs[sid].count('data-i18n="s10.cta"') for sid in SLIDES} == home, "других кнопок с этой подписью нет"
     assert "'s10.cta': 'Start <span class=\"pv\">AI transformation</span>'" in html
-    for sid, n in home.items():
+    for sid in SLIDES:
         s = secs[sid]
-        if n == 2:
+        if sid in ("maturity", "mapping", "playbook", "deploy", "support", "faq"):
             assert s.count(' cta-s">') == 1 and s.count(' cta-v">') == 1 and s.index(' cta-s">') < s.index(' cta-v">'), sid
-    assert '<a class="btn st d2 cta-s" href="https://maturity.andre.technology/?lang=ru"' in secs["hero"]
-    assert '<a class="btn st d2 cta-s" href="https://maturity.andre.technology/?lang=ru"' in secs["start"]
+    assert '<div class="hero-b st d2"><a class="btn cta-s" href="https://strategy.andre.technology/?pkg=interview' in secs["hero"]
+    assert '<a class="btn st d2 cta-s" href="https://strategy.andre.technology/?pkg=interview' in secs["start"]
     deck = html[html.index('<section class="slide'):html.rindex('</section>')]
     assert "data-ask=" not in deck and "data-lead=" not in deck, "на экранах главной — одна кнопка, без вопроса и заявки"
     # лендинг ИИ-стратегии: вопрос «сначала диагностика?» перед интервью и плейбуком — как был; кнопки главной у него нет
@@ -659,7 +818,10 @@ def test_every_stage_leads_into_the_product():
     assert "'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью']" in html
     assert "'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview']" in html
     assert "var df = k === 'strategy' || k === 'map', fh = df ? diagUrl() : entryUrl('strategy', curN());" in html
-    assert """$$('[data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) {""" in html
+    assert """$$('[data-entry], [data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) {""" in html
+    # из вопроса можно сразу к делу — теперь это интервью первого процесса и у «стратегии», и у «карты» (FR-SITE330)
+    assert html.count("'Сначала диагностика', 'Сразу к интервью']") == 2 and html.count("'Assessment first', 'Straight to the interview']") == 2
+    assert "Сразу к плейбуку" not in html and "Straight to the playbook" not in html
     for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):
         page = _read(rel)
         assert page.count('data-ask="strategy"') == 5 and page.count('data-ask="map"') == 1, rel
@@ -674,7 +836,7 @@ def test_seat_price_formula():
     js = _calc_js()
     # владелец 02.12 (ночь): «цена одна в ценах», «из FAQ тоже убери цены ИИ ОС» — формулы ИИ ОС на сайте нет; сама формула —
     # на neuronium.ai (nr-page, src/data/pricing.ts), здесь — проверка, что она не разошлась с прежней (если цены вернут)
-    assert "var MAXN = 251, RNG_MAX = 251;" in js and "RNG_FREE" not in js and "CONSULT" not in js and "WORKFLOW" not in js
+    assert "RNG_FREE" not in js and "CONSULT" not in js and "WORKFLOW" not in js
     assert "osPrice" not in _html() and "OS_MAX" not in _html() and "function nice(" not in _html()
 
     def nice(x):
@@ -690,222 +852,210 @@ def test_seat_price_formula():
         prev = os_price(n)
     # 02.12 (вечер): ИИ ОС — допом на карточке цен: своя цена в месяц (больше 100 — по запросу), консультанты — от $59 за воркфлоу
     # владелец 02.12 (ночь): «цена одна в ценах» — у Нейрония цены нет, только ссылка (с 04.12, вечер — в строке «Внедрение», FR-SITE198)
-    assert "ad-os-p" not in _html() and "osP:" not in js and "/* Нейроний — ссылкой в строке «Внедрение»" in js
+    # ред. 23.12 (FR-SITE329): подписка — только в Нейронии, его цены на сайте по-прежнему нет — ссылка на neuronium.ai
+    assert "ad-os-p" not in _html() and "osP:" not in js and _pricing().count('href="https://neuronium.ai/"') == 2
     assert "own:" not in js and "$19/мес со своим ключом" not in js and "own AI key" not in js, "владелец 02.12: «or $19/mo with your own AI key — убери»"
     assert "своим ключом ИИ-провайдера" not in _html() and "own AI provider key" not in _html(), "и в FAQ свой ключ не упоминаем"
     assert "pkgPrice" not in js and "bxP" not in js and "addOs:" not in js
 
 
 def test_ai_os_tiers():
-    """FR-SITE170 (ред. 03.12, вечер, третий круг) → FR-SITE198 (ред. 04.12, вечер) → FR-SITE214 (ред. 04.12, ночь). Владелец: «Ценники
-    я тебе сейчас вышлю. Правильные»; «скидок нет» — подписка в месяц по числу сотрудников: 1 — $19; 2–3 — $49; 4–10 — $99; 11–30 — $249;
-    31–48 — $390; 49–98 — $790; 99–148 — $1 190; 149–198 — $1 590; 199–248 — $1 990; 249+ — по запросу. Бесплатного первого процесса
-    нет («в конце бесплатная диагностика и первый процесс можешь убрать») — ползунок от одного сотрудника; под ценой — ИИ-навыков, по
-    десять на сотрудника («250 сотрудников. Значит, там 2500 процессов можно сделать… 2500 ИИ-навыков»).
-    FR-SITE265 (владелец 06.12: «до $1 990 за 250; от 250 — по запросу — включительно 250»): верхний тариф — 199–250, $1 990, 2 500
-    ИИ-навыков; по запросу — от 251 («251+»)."""
-    import math
+    """FR-SITE170 → FR-SITE198 → FR-SITE214 → FR-SITE265 → FR-SITE329. Владелец 23.12: «мы именно ИИ-трансформацию продаём, давай и
+    месячная подписка уже на Нейроний будет только»: цена — один платёж по числу сотрудников, те же ступени, что в продукте: 1–10 — $100,
+    11–100 — $500, 101–249 — $1 000, от 250 — по договору. Прежней помесячной сетки (от $19 до $1 990), ИИ-навыков под ценой и ползунка
+    нет. Проверка прогоняет сам код страницы (pbPrice, money, entryUrl) в Node, если он есть."""
     js = _calc_js()
     html = _html()
     m = re.search(r"var PB_TIERS = (\[\[.*?\]\]);", js)
     assert m, "сетка цен"
     tiers = json.loads(m.group(1))
-    assert tiers == [[1, 19], [3, 49], [10, 99], [30, 249], [48, 390], [98, 790], [148, 1190], [198, 1590], [250, 1990]]
-    assert "var MAXN = 251, RNG_MAX = 251;" in js
+    assert tiers == [[10, 100], [100, 500], [249, 1000]]
+    assert "var MAXN = 250;" in js
 
     def price(n):
         for top, p in tiers:
             if n <= top:
                 return p
         return None
-    owner = {1: 19, 2: 49, 3: 49, 4: 99, 10: 99, 11: 249, 30: 249, 31: 390, 48: 390, 49: 790, 98: 790, 99: 1190, 148: 1190,
-             149: 1590, 198: 1590, 199: 1990, 248: 1990, 249: 1990, 250: 1990}
-    assert {n: price(n) for n in owner} == owner and price(251) is None and price(1000) is None
-    assert "function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }" in js
-    assert "var S = more ? null : pbPrice(n);" in js and "more = n >= MAXN" in js
-    # в месяц; бесплатной ступени у ползунка нет
-    assert "$('#pb-per').textContent = S ? P.month : '';" in js
-    assert "month: 'в месяц'," in js and "month: 'per month'," in js
-    assert "rg.setAttribute('aria-valuetext', P.emp(n, more));" in js
-    for gone in ("RNG_FREE", "state.free", "P.first", "first: '", "P.free", "free: '", "start: 'Начать бесплатно'", "start: 'Start free'",
-                 "s8.first", "Первый процесс — бесплатно", "First process free", "PB_SKILLS", "pb-tier", "pb-skills", "skFirst", "tierTop",
-                 "P.tier(", "tier: function"):
+    owner = {1: 100, 10: 100, 11: 500, 100: 500, 101: 1000, 249: 1000, 250: None, 1000: None}
+    assert {n: price(n) for n in owner} == owner
+    assert ("function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }") in js
+    # ступени переключателя — верхние границы сетки и «от 250»; подписи — те же границы
+    seg = re.findall(r'<label><input type="radio" name="emp" value="(\d+)" autocomplete="off"( checked)?><span>([^<]+)</span></label>', _pricing())
+    assert [(int(v), t) for v, _, t in seg] == [(10, "1–10"), (100, "11–100"), (249, "101–249"), (250, "250+")], seg
+    assert [bool(c) for _, c, _ in seg] == [True, False, False, False] and "emp: 10, pkg: 'strategy'," in html
+    # прежнего нет: месяца, навыков, ползунка с полем, бесплатной ступени
+    for gone in ("в месяц',", "per month", "pbSkills", "pb-sk", "RNG_MAX", "posToN", "nToPos", 'id="emp-n"', 'id="emp-in"', "state.period", "1990]", "[1, 19]",
+                 "RNG_FREE", "state.free", "Начать бесплатно", "Start free", "s8.first", "pb-tier", "tier: function"):
         assert gone not in html, gone
-    # ИИ-навыков — по десять на сотрудника по верхней границе тарифа, под ценой (FR-SITE221; владелец 05.12: «если у нас стоит 1990 в
-    # месяц, значит у нас типа 2500 навыков… зависит от самого большого правого числа, сколько там сотрудников»)
-    assert ("function pbSkills(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][0] * 10; "
-            "return n * 10; }") in js
-    assert "$('#pb-sk').textContent = P.skills(pbSkills(Math.min(n, MAXN)), more);" in js
-
-    def skills(n):
-        for top, _ in tiers:
-            if n <= top:
-                return top * 10
-        return n * 10
-    assert {n: skills(n) for n in (1, 2, 3, 4, 10, 11, 30, 31, 48, 49, 98, 99, 148, 149, 190, 198, 199, 248, 250, 251)} == {
-        1: 10, 2: 30, 3: 30, 4: 100, 10: 100, 11: 300, 30: 300, 31: 480, 48: 480, 49: 980, 98: 980, 99: 1480, 148: 1480, 149: 1980,
-        190: 1980, 198: 1980, 199: 2500, 248: 2500, 250: 2500, 251: 2510}
-    assert '<p class="pb-sk" id="pb-sk">100 ИИ-навыков</p>' in html, "до скрипта — пять сотрудников, тариф до 10 — 100 ИИ-навыков"
-    assert "skills: function (k, more) { return grp(k, 'en') + (more ? '+' : '') + ' AI skills'; }," in js
     # только прайс: без зачёркнутой цены, без «−10%», без копеек и без слова «скидка» на странице
     assert "roll($('#pb-num'), S ? big(S) : P.req, quiet);" in js
     assert "function big(d) { return thin(money(d, L).slice(1)); }" in js
     seen = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S)
-    for gone in ("pb-was", "pb-old", "pb-off", "pbDeal", "PB_OFF", 'class="ct"', ".t-pr .ct", "−10%", "10% off", "17,10", "17.10", "2 691", "2,691"):
+    for gone in ("pb-was", "pb-old", "pb-off", "pbDeal", "PB_OFF", 'class="ct"', ".t-pr .ct", "−10%", "10% off"):
         assert gone not in seen, gone
     assert "скидк" not in seen and "discount" not in seen.lower()
-    # деньги — целые доллары: «$1 490» (разряды неразрывным пробелом), по-английски «$1,490»
+    # деньги — целые доллары: «$1 000» (разряды неразрывным пробелом), по-английски «$1,000»
     assert "function money(d, L) { return '$' + grp(Math.round(d), L); }" in js
     assert "function grp(d, L) { return String(d).replace(/\\B(?=(\\d{3})+(?!\\d))/g, L === 'en' ? ',' : '\xa0'); }" in js
-    # ползунок: 1…251 по логарифму, край — «251+» (по запросу); 5 сотрудников — 291
-    assert "function posToN(v) { return Math.max(1, Math.min(RNG_MAX, Math.round(Math.pow(RNG_MAX, Math.max(0, v) / 1000)))); }" in js
-    assert "function nToPos(n) { return n >= RNG_MAX ? 1000 : Math.round(Math.log(Math.max(1, n)) / Math.log(RNG_MAX) * 1000); }" in js
-
-    def n_to_pos(n):
-        return 1000 if n >= 251 else round(math.log(max(1, n)) / math.log(251) * 1000)
-
-    def pos_to_n(v):
-        return max(1, min(251, round(251 ** (max(0, v) / 1000))))
-    assert n_to_pos(5) == 291 and n_to_pos(1) == 0 and pos_to_n(0) == 1 and pos_to_n(1000) == 251
-    assert 'id="emp-n" type="range" min="0" max="1000" step="1" value="291"' in html
-    # ползунком достаётся каждое число до ста, каждая ступень сетки, её края (148/149, 198/199, 250) и «251+»
-    assert all(pos_to_n(n_to_pos(n)) == n for n in range(1, 101))
-    got = set(price(pos_to_n(v)) for v in range(0, 1001))
-    assert got == set(p for _, p in tiers) | {None}, got
-    reach = set(pos_to_n(v) for v in range(0, 1001))
-    assert {148, 149, 198, 199, 250, 251} <= reach, sorted({148, 149, 198, 199, 250, 251} - reach)
-    assert "$('#emp-n').addEventListener('input', function (e) { state.emp = posToN(+e.target.value); renderCalc(); });" in js
-    assert "if (v >= 1) { state.emp = Math.min(v, MAXN); renderCalc(); }" in js, "набранное число — до «251+»"
     assert "gs.innerHTML = S ? t(gs.getAttribute('data-i18n')) : P.contact;" in js
-    # «Связаться» при 251+ открывает заявку — порог тот же, что у цены
+    assert "ru: { req: 'По договору', contact: 'Связаться'," in js and "en: { req: 'By agreement', contact: 'Contact us'," in js
+    # «Связаться» от 250 открывает заявку — порог тот же, что у цены
     assert "if (curN() < MAXN) return;\n      e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); });" in js
-    assert "OS_TIERS" not in js and "seatPrice" not in js and "osTier" not in js
+    # цена в FAQ и в описании — та же сетка
+    assert "до 10 сотрудников — $100, до 100 — $500, до 249 — $1 000, от 250 — по договору" in html.replace("\xa0", " ")
+    assert "up to 10 people — $100, up to 100 — $500, up to 249 — $1,000, 250 or more — by agreement" in html.replace("\xa0", " ")
+
+
+def test_price_code_runs_like_the_table():
+    """FR-SITE329, FR-SITE330: код страницы, а не его копия в тесте, — в Node: цена по числу сотрудников, деньги на двух языках, адреса
+    входа (промокод партнёра — в конце, периода нет), источник заявки от 250."""
+    import shutil
+    import subprocess
+    node = shutil.which("node")
+    if not node:
+        _skip("нет node")
+    js = _calc_js()
+    pick = [re.search(r"^  var MAXN = .*?;$", js, re.M).group(0), re.search(r"^  var PB_TIERS = .*?;$", js, re.M).group(0)]
+    pick += [re.search(r"^  function %s\(.*\}$" % f, js, re.M).group(0) for f in ("pbPrice", "grp", "money", "curN", "entryUrl", "leadSource")]
+    code = ("var PRODUCT = 'https://strategy.andre.technology/', REF = '&promo=NIKA10&partner=nika', state = { emp: 10, lang: 'ru' };\n" + "\n".join(pick) + """
+    var out = { p: [1, 10, 11, 100, 101, 249, 250, 5000].map(pbPrice), ru: money(1000, 'ru'), en: money(1000, 'en'),
+      free: entryUrl('interview'), pay: entryUrl('strategy', 249) };
+    state.lang = 'en'; out.en2 = entryUrl('strategy', 100); state.emp = 250; out.src = leadSource('strategy'); console.log(JSON.stringify(out));""")
+    r = subprocess.run([node, "-e", code], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    o = json.loads(r.stdout)
+    assert o["p"] == [100, 100, 500, 500, 1000, 1000, None, None] and o["ru"] == "$1\xa0000" and o["en"] == "$1,000", o
+    assert o["free"] == "https://strategy.andre.technology/?pkg=interview&lang=ru&promo=NIKA10&partner=nika", o
+    assert o["pay"] == "https://strategy.andre.technology/?pkg=strategy&emp=249&lang=ru&promo=NIKA10&partner=nika", o
+    assert o["en2"] == "https://strategy.andre.technology/?pkg=strategy&emp=100&lang=en&promo=NIKA10&partner=nika" and o["src"] == "Pricing: 250+ / strategy", o
 
 
 def test_pricing_controls_and_cards():
-    """FR-SITE170 (ред. 03.12) → FR-SITE198 (ред. 04.12, вечер) → FR-SITE214 (ред. 04.12, ночь). Владелец 03.12: «где прайс двигаю —
-    это один виджет, одна рамка… самую топовую минималистичную»; «фиолетово-оранжевые переходы не надо». 04.12, вечер: «в прайсе не AI
-    Playbook, а AI Transformation»; «пунктирные линии — мусорно»; «Closed AI model — secured». 04.12, ночь: «И не надо вот так вот
-    справа… просто напиши, что в себя включает… AI зрелость… бесплатно… систематизация бизнеса… плейбук и трансформации… файлы для
-    внедрения, там типа Claude, кодекса нейроний… И поддержка после запуска»; «2500 и навыков»; «в конце бесплатная диагностика и первый
-    процесс можешь убрать». 05.12 (FR-SITE221): «там, где и трансформация в одной подписке, там надо убрать вот это по числу
-    сотрудников, помесячно»; «Файлы для внедрения еще N8N». Слева — надзаголовок и заголовок «ИИ-трансформация в одной подписке», строки
-    под ним нет; справа — одна рамка: название и защищённая ИИ-модель, цена в месяц, под ней — ИИ-навыков, ползунок с числом, пять
-    пунктов «что входит» — каждый одной строкой слева, кнопка «Начать ИИ-трансформацию». Строки «Первый процесс — бесплатно» нет.
-    06.12 (FR-SITE253): «клоды и прочие n8n сделай в цвете и тоже с гиперссылками»; «"совместимы" — или как лучше, может в одну
-    строчку» — значки Claude, Codex, n8n, Нейроний сразу за текстом «Файлов для внедрения», в цветах платформ и ссылками на их сайты;
-    отдельной строки «совместимо с» нет."""
+    """FR-SITE170 → FR-SITE198 → FR-SITE214 → FR-SITE329. Владелец 03.12: «где прайс двигаю — это один виджет, одна рамка… самую топовую
+    минималистичную»; «фиолетово-оранжевые переходы не надо»; 04.12: «пунктирные линии — мусорно», «И не надо вот так вот справа… просто
+    напиши, что в себя включает»; 23.12: «мы именно ИИ-трансформацию продаём… и месячная подписка уже на Нейроний будет только». Слева —
+    надзаголовок и заголовок «ИИ-трансформация за один платёж», строки под ним нет; справа — одна рамка: «Сотрудников сейчас» и
+    переключатель из четырёх ступеней, цена и «один раз», черта, четыре пункта «что входит», черта, отдельно — поддержка подпиской в
+    Нейронии и «Нужен закрытый контур?», кнопка «Начать ИИ-трансформацию». Названия внутри рамки нет — оно в заголовке рядом.
+    FR-SITE322: первый пункт — «Диагностика и первый процесс — бесплатно».
+    26.12 (FR-SITE339, вместо FR-SITE253): «мы не будем для нейрония клод кода и тд выводить, только для нейрония типа Готовые к работе
+    ИИ-сотрудники» — четвёртый пункт так и называется, сразу за текстом — один знак Нейрония ссылкой на его сайт. FR-SITE338: «Узнать
+    больше» — на компьютере под заголовком, на телефоне в рамке справа от цены."""
     sec = _pricing()
     html = _html()
     assert '<div class="inner split pr-split">' in sec and '<div class="pr-r st d1" id="pkgs">' in sec
     assert sec.index('class="pr-h st"') < sec.index('id="pkgs"'), "слева — заголовок, справа — рамка цен"
-    assert ('<h2 class="h2" data-i18n="s8.h"><span class="l"><span class="pv nw">ИИ-трансформация</span></span><span class="l">в '
-            '<span class="go">одной подписке</span></span></h2>') in sec
-    assert ("""'s8.h': '<span class="l"><span class="pv nw">AI Transformation</span></span><span class="l">in <span class="go">one """
-            """subscription</span></span>'""") in html
+    assert ('<h2 class="h2" data-i18n="s8.h"><span class="l"><span class="pv nw">ИИ-трансформация</span></span><span class="l">за '
+            '<span class="go">один платёж</span></span></h2>') in sec
+    assert ("""'s8.h': '<span class="l"><span class="pv nw">AI Transformation</span></span><span class="l">for <span class="go">one """
+            """payment</span></span>'""") in html
     assert "s8.sub" not in html and "Помесячно, по числу сотрудников" not in html and "Monthly, priced by headcount" not in html
     assert sec[sec.index('class="pr-h st"'):sec.index('id="pkgs"')].count("<p ") == 1, "у заголовка цен — только надзаголовок"
-    # одна рамка: название → цена в месяц → ИИ-навыков → ползунок → что входит → кнопка
+    # одна рамка: размер → цена один раз → что входит → отдельно → кнопка
     assert sec.count('<article class="pb-card"') == 1 and 'class="tier"' not in sec and 'class="tiers"' not in html
     card = sec[sec.index('<article class="pb-card"'):sec.index('</article>')]
-    order = ['data-i18n="pb.n">ИИ-трансформация</p>', 'data-i18n="pb.lock">Защищённая ИИ-модель</span>', 'id="pb-num"', 'id="pb-per"',
-             '<p class="pb-sk" id="pb-sk">', 'id="emp-n" type="range" min="0" max="1000" step="1" value="291"',
-             'id="emp-in" type="text" inputmode="numeric"', '<ul class="pb-inc">',
-             'data-pick="strategy"><span data-i18n="s8.c.strategy">Начать ИИ-трансформацию</span>']
+    order = ['<p class="sz-l" data-i18n="s8.step1">Сотрудников сейчас</p>',
+             '<div class="szs" id="emp-s" role="radiogroup" aria-label="Сотрудников сейчас" data-i18n-aria="emp">', '<span>1–10</span>', '<span>250+</span>',
+             'id="pb-num">100</span>', '<span class="per" data-i18n="pb.per">один раз</span>', '<ul class="pb-inc">', '</ul>', '<div class="pb-ex">',
+             'class="pb-tk pb-nr"', 'data-tk-open', 'data-pick="strategy"><span data-i18n="s8.c.strategy">Начать ИИ-трансформацию</span>']
     at = [card.index(k) for k in order]
     assert at == sorted(at), "порядок в рамке"
     assert card.rstrip().endswith('</a>'), "после кнопки в рамке ничего нет"
-    assert sec.count('id="emp-n"') == 1 and sec.count('id="ad-os"') == 1 and '<a class="ad"' not in html and "'ad.os'" not in html
-    # что входит — пять пунктов, каждый одной строкой слева: значок и текст, справа ничего; ИИ-зрелость — первой, «бесплатно» оранжевым
+    assert "pb-name" not in html and "'pb.n'" not in html, "название — в заголовке экрана, в рамке был бы повтор"
+    assert sec.count('id="emp-s"') == 1 and sec.count('id="ad-os"') == 1 and '<a class="ad"' not in html and "'ad.os'" not in html
+    # что входит — четыре пункта, каждый одной строкой слева: значок и текст, справа ничего; диагностика — первой, «бесплатно» оранжевым;
+    # поддержки среди них нет — она подпиской в Нейронии, строкой ниже черты
     items = re.findall(r'<li(?: class="pb-fl")?><i class="fa-solid (fa-[a-z-]+)" aria-hidden="true"></i>(?:<span>)?<span data-i18n="pb\.s(\d)">(.*?)</span>'
-                       r'(?:</li>| <span class="pb-ic")', card)
-    assert [(ic, n) for ic, n, _ in items] == [("fa-gauge-high", "1"), ("fa-sitemap", "2"), ("fa-book-open", "3"), ("fa-file-arrow-down", "4"),
-                                               ("fa-life-ring", "5")], items
-    # понятия владельца 06.12 (FR-SITE236): «диагностика ИИ-зрелости… ИИ-систематизация бизнеса… плейбук ИИ-трансформации, файлы для
-    # внедрения ИИ-сотрудников… поддержка после запуска»
-    assert [re.sub(r"<[^>]+>", "", t) for _, _, t in items] == ["Диагностика ИИ-зрелости — бесплатно", "ИИ-систематизация бизнеса",
-                                                               "Плейбук ИИ-трансформации", "Файлы для внедрения ИИ-сотрудников", "Поддержка после запуска"]
-    assert '<span data-i18n="pb.s1">Диагностика ИИ-зрелости — <b class="fr">бесплатно</b></span>' in card
-    assert card.count("<li>") == 4 and card.count('<li class="pb-fl">') == 1 and "<b data-i18n=" not in card and "pb.v" not in html
-    # «Файлы для внедрения ИИ-сотрудников» — значки в той же строке, сразу за текстом (FR-SITE253): Claude, Codex, n8n, Нейроний — в цвете,
-    # каждый ссылкой на свою платформу (Нейроний — адрес по языку); «совместимо с» — только название группы для экранного диктора
+                       r'(?:</li>| <a id="ad-os")', card)
+    assert [(ic, n) for ic, n, _ in items] == [("fa-gauge-high", "1"), ("fa-sitemap", "2"), ("fa-book-open", "3"), ("fa-robot", "4")], items
+    # понятия владельца 06.12 (FR-SITE236): «диагностика ИИ-зрелости… ИИ-систематизация бизнеса… плейбук ИИ-трансформации»; 26.12
+    # (FR-SITE339): «Готовые к работе ИИ-сотрудники»
+    assert [re.sub(r"<[^>]+>", "", t) for _, _, t in items] == ["Диагностика и первый процесс — бесплатно", "ИИ-систематизация бизнеса",
+                                                               "Плейбук ИИ-трансформации", "Готовые к работе ИИ-сотрудники"]
+    assert '<span data-i18n="pb.s1">Диагностика и первый процесс — <b class="fr">бесплатно</b></span>' in card
+    assert card.count("<li>") == 3 and card.count('<li class="pb-fl">') == 1 and "<b data-i18n=" not in card and "pb.v" not in html and "pb.s5'" not in html
+    # отдельно от платежа: поддержка — ссылкой на Нейроний в новой вкладке, без его цены (владелец 02.12: «цена одна в ценах»)
+    assert ('<a class="pb-tk pb-nr" href="https://neuronium.ai/" target="_blank" rel="noopener"><i class="fa-solid fa-life-ring" aria-hidden="true"></i>'
+            '<span data-i18n="pb.nr">Поддержка — подписка в Нейронии</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>') in card
+    assert "'pb.nr': 'Support — a Neuronium subscription'," in html and card.count('class="pb-tk') == 2
+    # «Готовые к работе ИИ-сотрудники» — в той же строке, сразу за текстом, один знак Нейрония ссылкой (FR-SITE339). У Нейрония один
+    # адрес на оба языка: русской версии у него нет, /ru/ открывал «Not found» (FR-SITE334)
     fl = card[card.index('<li class="pb-fl">'):card.index('</li>', card.index('<li class="pb-fl">'))]
-    assert ('<span><span data-i18n="pb.s4">Файлы для внедрения ИИ-сотрудников</span> <span class="pb-ic" role="group" aria-label="Совместимо с" '
-            'data-i18n-aria="cw"><a class="pi-cl" href="https://claude.ai/" target="_blank" rel="noopener" title="Claude" aria-label="Claude">'
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="') in fl
-    assert re.findall(r'<a (?:id="ad-os" )?class="(pi-[a-z0-9]+)" href="([^"]+)"', fl) == [
-        ("pi-cl", "https://claude.ai/"), ("pi-cx", "https://openai.com/codex/"), ("pi-n8", "https://n8n.io/"), ("pi-nr", "https://neuronium.ai/ru/")]
-    assert re.findall(r'<a [^>]*aria-label="([^"]+)"', fl) == ["Claude", "Codex", "n8n", "Нейроний"] and fl.count('target="_blank" rel="noopener"') == 4
-    assert ('<a id="ad-os" class="pi-nr" href="https://neuronium.ai/ru/" data-href-ru="https://neuronium.ai/ru/" data-href-en="https://neuronium.ai/" '
+    assert ('<span><span data-i18n="pb.s4">Готовые к работе ИИ-сотрудники</span> <a id="ad-os" class="pb-ic" href="https://neuronium.ai/" '
             'target="_blank" rel="noopener" title="Нейроний" aria-label="Нейроний" data-i18n-aria="nr"><svg viewBox="0 0 24 24" aria-hidden="true">'
             '<rect width="24" height="24" rx="5"/>') in fl
-    assert fl.endswith(">Nr</text></svg></a></span></span>") and "nr: 'Нейроний'," in html and "nr: 'Neuronium'," in html
-    assert "cw: 'Совместимо с'," in html and "cw: 'Works with'," in html
-    # по-английски — «AI Employees for» и значки за ним (FR-SITE271; владелец 07.12: «AI Employees for (... тут иконки)»); по-русски — как было
-    assert "'pb.s4': 'AI Employees for'," in html and "Deployment files" not in html and "Files to deploy AI employees" not in html
-    assert '<span data-i18n="pb.s4">Файлы для внедрения ИИ-сотрудников</span> <span class="pb-ic"' in html
-    assert "pb-cw" not in html and "'pb.cw'" not in html and "совместимо с</span>" not in html, "отдельной строки «совместимо с» нет"
-    for r in (".pb-ic { display: inline-flex; align-items: center; gap: 0.6rem; vertical-align: -2px; white-space: nowrap; }",
-              ".pb-ic svg { display: block; width: 15px; height: 15px; }",
-              ".pb-ic .pi-cl svg { fill: #D97757; } .pb-ic .pi-cx svg { fill: #fff; } .pb-ic .pi-n8 svg { fill: #EA4B71; } .pb-ic .pi-nr rect { fill: #fff; }",
-              "@media (hover:hover) { .pb-ic a:hover { transform: translateY(-1px); filter: brightness(1.15); } }",
-              ".pb-ic a:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }"):
+    assert fl.count("<a ") == 1 and fl.endswith(">Nr</text></svg></a></span>") and "nr: 'Нейроний'," in html and "nr: 'Neuronium'," in html
+    # других платформ на страницах нет: ни названий, ни значков, ни «совместимо с»
+    for rel in ("index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html", "about/index.html", "about/ru/index.html"):
+        page = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", _read(rel), flags=re.S)
+        for gone in ("Claude", "Codex", "n8n", "claude.ai", "openai.com", "pi-cl", "pi-cx", "pi-n8", "Совместимо с", "Works with",
+                     "Файлы для внедрения", "Files to deploy"):
+            assert gone not in page, (rel, gone)
+    assert "Готовые ИИ" not in re.sub(r"<!--.*?-->", " ", html, flags=re.S), "«готовые» — только «готовые к работе»"
+    for r in (".pb-ic { display: inline-block; line-height: 0; vertical-align: -2px; margin-left: 0.2rem; text-decoration: none; border-radius: 4px; transition: transform 0.2s ease; }",
+              ".pb-ic svg { display: block; width: 15px; height: 15px; } .pb-ic rect { fill: #fff; }",
+              ".pb-ic:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 3px; }"):
         assert r in html, r
-    for k, v in (("pb.n", "AI Transformation"), ("pb.lock", "Secured AI model"), ("pb.s1", 'AI Maturity Assessment — <b class="fr">Free</b>'),
-                 ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "AI Employees for"), ("pb.s5", "Support After Launch"),
-                 ("s8.c.strategy", "Start AI transformation")):
+    for k, v in (("pb.per", "one-time"), ("pb.s1", 'Assessment & First Process — <b class="fr">Free</b>'),
+                 ("pb.s2", "AI Business Process Mapping"), ("pb.s3", "AI Transformation Playbook"), ("pb.s4", "Ready-to-Work AI Employees"),
+                 ("s8.c.strategy", "Start AI transformation"), ("s8.step1", "Employees now")):
         assert "'%s': '%s'" % (k, v) in html, k
-    # убрано: «первый процесс — бесплатно», «Открывается и в Нейронии», тариф, разовая оплата, «закрытая модель», «программа установки»
+    # убрано: «в одной подписке», цена в месяц, «Открывается и в Нейронии», «закрытая модель», «программа установки»
     seen = re.sub(r"/\*.*?\*/", " ", re.sub(r"<!--.*?-->", " ", html, flags=re.S), flags=re.S)
-    for gone in ("s8.first", "t-foot", "Первый процесс — бесплатно", "First process free", "pb-nr", "'pb.nr'", "Also opens in", "Открывается и в",
-                 "pb-skl", "'pb.sk'", "one-time", "One-time", "разово", "Разово", "Closed AI model", "Закрытая ИИ-модель", "systematized",
-                 "install program", "Программа <span", "ИИ-плейбук</p>", "'pb.n': 'AI Playbook'", "pb-fn", "fns:", "pb-desc", "наборы ИИ-навыков",
+    for gone in ("s8.first", "t-foot", "First process free", "Also opens in", "Открывается и в", "одной подписке", "one subscription", "в месяц</span>",
+                 "pb-skl", "'pb.sk'", "Closed AI model", "Закрытая ИИ-модель", "systematized",
+                 "install program", "Программа <span", "ИИ-плейбук</p>", "pb-fn", "fns:", "pb-desc", "наборы ИИ-навыков",
                  "100 ИИ-сотрудников", "100 AI employees", "ad.oss"):
         assert gone not in seen, gone
     assert 'ad.h' not in html and sec.count('class="num"') == 1, "в ценах одна цена"
     assert "Private model" not in html and 'id="ad-cons"' not in sec and "ИИ-консультант" not in sec and "wfP" not in html and "партнёр" not in sec
     assert '≈' not in sec and 'Рекомендуем' not in sec and 'id="period"' not in sec and "−17%" not in html
-    # без пунктира и «точек-проводников» (владелец: «пунктирные линии — мусорно»)
+    # без пунктира и «точек-проводников» (владелец: «пунктирные линии — мусорно»); что входит и что отдельно — под одинаковыми чертами
     css = html[html.index("  /* ===== 8. цены (владелец 03.12"):html.index("  /* ===== 9. вопросы ===== */")]
     assert "dashed" not in css and "dotted" not in css and '<i aria-hidden="true"></i><b' not in card
+    assert ".pb-inc { list-style: none; margin: 1rem 0; padding: 1.1rem 0 0; border-top: 1px solid rgba(255,255,255,0.08);" in css
+    assert ".pb-ex { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; margin: 0 0 1.3rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.08); }" in css
     assert ".pb-inc li > span { flex: 1 1 auto; min-width: 0; font-weight: 600; color: #fff; }" in css
     assert ".pb-inc .fr { font-weight: 600; color: var(--o2); }" in css
-    assert ".pb-sk { margin: 0.6rem 0 0; font-size: 14px; line-height: 1.35; color: #fff; }" in css
-    # без фиолетово-оранжевых переходов: рамка, дорожка ползунка, поле числа и кнопка — одним цветом
-    for gone in ("#8854F3", "#F97316", "rgba(136,84,243", "rgba(249,115,22", "gradientShimmer", "#a071ff, #ff8a33", "border-box"):
+    # без фиолетово-оранжевых переходов: рамка, переключатель и кнопка — одним цветом
+    for gone in ("#8854F3", "#F97316", "rgba(136,84,243", "rgba(249,115,22", "gradientShimmer", "#a071ff, #ff8a33", "border-box", "linear-gradient("):
         assert gone not in css, gone
-    assert css.count("linear-gradient(") == 1 and "background: linear-gradient(#fff, #fff) 0 0 / var(--fill) 100% no-repeat, rgba(255,255,255,0.14);" in css
     assert ".pb-card { --nf: 60px; position: relative; display: flex; flex-direction: column; padding: 1.55rem 1.6rem 1.3rem; border-radius: 26px;" in css
     assert "border: 1px solid rgba(255,255,255,0.11); background: #0a0a0e; }" in css
-    assert ".emp-in:focus { border-color: rgba(255,255,255,0.6); box-shadow: 0 0 0 3px rgba(255,255,255,0.08); }" in html
+    # переключатель — радиокнопки браузера: стрелки, фокус и диктор — его; плашка едет за выбранной ступенью
+    assert "transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }" in css
+    assert ".szs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }" in css
+    assert ".szs input:checked + span { color: #fff; }" in css and ".szs input:focus-visible + span { outline: 1.5px solid" in css
     js = _calc_js()
-    assert "empIn.addEventListener('input'" in js and "state.emp = Math.min(v, MAXN)" in js
-    # «По запросу» — свой класс: .ask — это всплывающая подсказка
-    assert "var row = $('#pb-row'); row.classList.toggle('req', !S);" in js and ".t-pr .req .num {" in html
-    assert ".t-pr .ask" not in html and "row.classList.toggle('free'" not in js
-    # телефон: «Сотрудников» и число строкой, ползунок под ними во всю ширину; ужатие не мельче 0,9; на невысоком — без строки-повтора
-    # отступы телефона — с поджатием над кружком (--pq, FR-SITE278): без него — прежние 0.9rem, 40 px, 0.45rem, 0.75rem, 34 px
-    assert ".emp { flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.5rem; margin-top: calc(0.9rem - 0.4rem * var(--pq, 0)); }" in css
-    assert ".emp .rng { order: 1; flex: 1 1 100%; height: calc(40px - 12px * var(--pq, 0)); }" in css
-    assert ("@container stage (max-width:767px) and (max-height:700px) {\n    /* строка «Файлы для внедрения ИИ-сотрудников» со значками "
-            "(FR-SITE214, FR-SITE236, FR-SITE253): пункты чуть плотнее,") in html
+    assert "$$('input', seg).forEach(function (r, i) { r.checked = +r.value === n; if (r.checked) seg.style.setProperty('--i', i); });" in js
+    assert "$('#emp-s').addEventListener('change', function (e) {\n      state.emp = +e.target.value; renderCalc();\n      try { if (!e.target.matches(':focus-visible')) e.target.blur(); }" in js
+    # «По договору» — свой класс: .ask — это всплывающая подсказка
+    assert "$('#pb-row').classList.toggle('req', !S);" in js and ".t-pr .req .num {" in html and ".t-pr .ask" not in html
+    # телефон: переключатель — 44 px под палец; на невысоком плотнее вместе с отступами (--pq, FR-SITE278); ужатие не мельче 0,9
+    assert ".szs { height: calc(44px - 8px * var(--pq, 0)); border-radius: 13px; }" in css
+    assert "@container stage (max-width:767px) and (max-height:700px) {\n    /* пункты чуть плотнее," in html
+    # «Узнать больше» у цен (FR-SITE338): контуром — главная кнопка здесь в рамке; на телефоне — в строке цены, рамка от неё не растёт
+    assert ('<div class="actions cta-s"><button type="button" class="btn btn-s btn-ghost" data-more="pricing" aria-haspopup="dialog">') in sec
+    assert ('<button type="button" class="pb-mo" data-more="pricing" aria-haspopup="dialog" data-i18n="more">Узнать больше</button></div>') in card
+    assert "#cv .pb-mo { position: absolute; right: 0; top: 50%; transform: translateY(-50%); height: 36px;" in html
     assert ("#pricing .pb-inc { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); padding-top: calc(0.75rem - 0.25rem * var(--pq, 0)); }\n"
-            "    #pricing .emp .rng { height: calc(34px - 6px * var(--pq, 0)); } }") in css
+            "    #pricing .pb-ex { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); }\n"
+            "    #pricing .szs { height: calc(38px - 4px * var(--pq, 0)); } }") in css
     assert "zmin = SW() < 768 ? 0.9 : 0.5" in js
     # телефон: пункты — 12 px, длинный переносится под свой текст, а не мельчит весь список (владелец: «не мельчи сильно»)
     assert ".pb-inc li { gap: 0.5rem; font-size: 12px; }\n" in css and "--pbk" not in css
-    assert ".pb-name { font-size: 11.5px; letter-spacing: 0.16em; white-space: nowrap; }" in css
     # компьютер: колонка заголовка не шире своей дорожки — длинный заголовок ужимается, а не уходит за экран (окно 1024…1179)
     assert ".split > :first-child { justify-self: end; max-width: 100%; text-align: right; }" in html
-    # прежних цен (01.12, 30.11) в стилях нет
-    for gone in (".pr-n ", ".t-box", ".t-hl", ".t-incl", ".t-note", ".pr-sub"):
+    # прежних цен (01.12, 30.11, 04.12) в стилях нет
+    for gone in (".pr-n ", ".t-box", ".t-hl", ".t-incl", ".t-note", ".pr-sub", ".rng", ".emp-in", ".pb-top"):
         assert gone not in html, gone
 
 
 def test_every_card_has_its_own_button_and_team_box():
-    """FR-SITE170 (ред. 02.12 вечер) → FR-SITE198. Кнопка карточки ведёт в продукт с пакетом, размером и языком (FR-SITE140/141); от 251
-    — «Связаться» (заявка). Строки тарифа («до 29 сотрудников») нет (владелец 04.12, вечер: «one-time up to 29 employees — убери, это
-    ежемесячная подписка»): размер команды — в поле числа, у цены — «в месяц»."""
+    """FR-SITE170 (ред. 02.12 вечер) → FR-SITE198 → FR-SITE329. Кнопка карточки ведёт в продукт с пакетом, размером и языком
+    (FR-SITE140/141); от 250 — «Связаться» (заявка). Строки тарифа («до 29 сотрудников») нет: размер команды — в переключателе, у цены —
+    «один раз» (23.12: подписка в месяц — только в Нейронии)."""
     js = _calc_js()
     html = _html()
     assert "go.setAttribute('href', S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource('strategy')));" in js
@@ -913,14 +1063,17 @@ def test_every_card_has_its_own_button_and_team_box():
     assert 'id="pb-tier"' not in html and 'id="pb-skills"' not in html and "tier: function" not in html
 
 
-def test_251_plus_is_on_request_and_opens_the_lead_form():
-    """FR-SITE158 (ред. 01.12). От 251 сотрудника — «По запросу» и «Связаться»: прежняя заявка; до 251 — ссылка в продукт с пакетом,
-    числом, языком и промокодом партнёра (FR-SITE140/141)."""
+def test_250_plus_is_by_agreement_and_opens_the_lead_form():
+    """FR-SITE158 → FR-SITE265 → FR-SITE329. От 250 сотрудников — «По договору» и «Связаться»: заявка; до 249 — ссылка в продукт с пакетом,
+    размером, языком и промокодом партнёра (FR-SITE140/141)."""
     js = _calc_js()
     assert "if (curN() < MAXN) return;\n      e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); });" in js
-    assert "return PRODUCT + '?pkg=' + pkg + '&emp=' + Math.min(n, MAXN) + '&period=' + state.period + '&lang=' + state.lang + REF;" in js
+    assert "return PRODUCT + '?pkg=' + pkg + (n ? '&emp=' + Math.min(n, MAXN) : '') + '&lang=' + state.lang + REF; }" in js
     html = _html()
     assert html.index("var REF = (function () {") < html.index("go(start, true);"), "промокод читается до перезаписи адреса"
+    # окно заявки называет дело без слова «пакет»: пакетов на сайте нет
+    assert "quote: ['Цена по договору', 'Оставьте контакт — пришлю расчёт для вашей компании.']" in html
+    assert "quote: ['Price by agreement', 'Leave your contact and I’ll send a quote for your company.']" in html
 
 
 def test_price_fit_has_no_transitions_to_wait_for():
@@ -983,13 +1136,14 @@ def test_phone_pricing_button_clears_the_bubble():
     for rule in ("#pricing .kicker { margin-bottom: calc(0.7rem - 0.25rem * var(--pq, 0)); }",
                  ".pr-split { gap: calc(1rem - 0.5rem * var(--pq, 0)); }",
                  ".pb-card { --nf: calc(46px - 4px * var(--pq, 0)); padding: calc(1.15rem - 0.3rem * var(--pq, 0)) 1.1rem 1rem;",
-                 ".t-pr { margin-top: calc(0.85rem - 0.35rem * var(--pq, 0)); }",
-                 ".pb-sk { margin-top: calc(0.45rem - 0.2rem * var(--pq, 0)); font-size: 13px; }",
-                 "margin-top: calc(0.9rem - 0.4rem * var(--pq, 0)); }",
-                 ".emp .rng { order: 1; flex: 1 1 100%; height: calc(40px - 12px * var(--pq, 0)); }",
+                 ".t-pr { margin-top: calc(1rem - 0.4rem * var(--pq, 0)); }",
+                 ".emp { gap: calc(0.6rem - 0.25rem * var(--pq, 0)); }",
+                 ".szs { height: calc(44px - 8px * var(--pq, 0)); border-radius: 13px; }",
+                 ".pb-inc { margin: calc(0.9rem - 0.35rem * var(--pq, 0)) 0 calc(0.8rem - 0.4rem * var(--pq, 0));",
                  "gap: calc(0.6rem - 0.35rem * var(--pq, 0)); }",
+                 ".pb-ex { gap: calc(0.6rem - 0.35rem * var(--pq, 0)); margin-bottom: calc(1rem - 0.45rem * var(--pq, 0)); padding-top: calc(0.8rem - 0.4rem * var(--pq, 0)); }",
                  "#pricing .pb-inc { gap: calc(0.45rem - 0.2rem * var(--pq, 0)); padding-top: calc(0.75rem - 0.25rem * var(--pq, 0)); }",
-                 "#pricing .emp .rng { height: calc(34px - 6px * var(--pq, 0)); }",
+                 "#pricing .szs { height: calc(38px - 4px * var(--pq, 0)); }",
                  "#pricing .pb-card .t-go.pq-x { padding: 0 calc(1.3rem - 0.8rem * var(--ck, 0)); font-size: calc(12px - 1.5px * var(--ck, 0));"):
         assert rule in html, rule
     assert ".pb-card .t-go { height: 46px; font-size: 12px; }" in html, "высота кнопки — прежняя: под палец"
@@ -1082,10 +1236,11 @@ def test_faq_is_one_list_of_questions():
     готовый план, а уже готовые сотрудники и поддержка»; «вопросов пусть 8 максимум будет»; «не мельчи сильно». На компьютере заголовок
     «От ИИ-зрелости до ИИ-сотрудников» слева, вопросы справа (пара .split, как кейсы и цены); восемь вопросов по экранам пути: диагностика
     → маппинг → плейбук → внедрение → поддержка, потом цена, «сами ли», безопасность; вопрос — в одну строку; открыт один ответ за раз.
-    Платформы внедрения названы здесь (Claude, ChatGPT, Codex, n8n, Нейроний), а не на экране «Внедрение»; цена — подписка в месяц;
+    ИИ-сотрудники работают в Нейронии, других платформ нет (FR-SITE339); цена — один платёж;
     безопасность — защищённая ИИ-модель. FR-SITE263 (владелец 06.12): заголовок — «От ИИ-диагностики до ИИ-сотрудников» («давай так»);
-    в ответе про плейбук срока нет («Готов за срок от нескольких дней до двух недель» — «убери»). FR-SITE265: верхний тариф — до 250
-    включительно, по запросу — от 251."""
+    в ответе про плейбук срока нет («Готов за срок от нескольких дней до двух недель» — «убери»). FR-SITE331 (владелец 23.12: «мы именно
+    ИИ-трансформацию продаём… и месячная подписка уже на Нейроний будет только»): первый вопрос — про ИИ-трансформацию, цена — один
+    платёж по сетке цен, подписка — только в Нейронии."""
     html = _html()
     assert '<div class="frame"><div class="inner split faq-split">' in html
     assert "@container stage (min-width:1024px) { .faq-split > .fq-r { justify-self: start; width: min(100%, 36rem); } }" in html
@@ -1099,39 +1254,36 @@ def test_faq_is_one_list_of_questions():
     assert "ИИ-зрелости</span></span><span class=\"l\">до" not in html and "AI maturity</span></span><span class=\"l\">to" not in html
     for gone in ("нескольких дней", "двух недель", "a few days", "two weeks"):
         assert gone not in html, ("срока плейбука в FAQ нет", gone)
-    assert "и каких ИИ-сотрудников подключить.</p>" in faq and "and which AI employees to add.\"," in html
+    # дальше сверяются слова ответов: обёртка .nw («ИИ-сотрудники» не рвутся по дефису, FR-SITE331) — не текст
+    faq = re.sub(r'<span class="nw">([^<]*)</span>', r"\1", faq)
+    assert "каких ИИ-сотрудников подключить и в каком порядке. Первый процесс — бесплатно.</p>" in faq   # FR-SITE322
+    assert "which AI employees to add and in what order. Your first process is free.\"," in html
     assert "готового плана</span>" not in html and "a ready plan</span>" not in html
     qs = re.findall(r'data-i18n="fq\.(q\d)">([^<]+)<', faq)
     assert [q for q, _ in qs] == ["q%d" % i for i in range(1, 9)], qs
-    # понятия — как в ценах (FR-SITE237; владелец 06.12: «такие же должны быть понятия использованы, как и в прайсе»)
-    assert [q for _, q in qs] == ["С чего начать?", "Что даёт ИИ-систематизация?", "Что в плейбуке ИИ-трансформации?", "Как внедрить ИИ-сотрудников?",
-                                  "Что даёт поддержка после запуска?", "Сколько это стоит?", "Можно ли всё сделать самим?", "Это безопасно?"]
+    # вопросы — про ИИ-трансформацию и ИИ-сотрудников (FR-SITE313, FR-SITE331; раньше — по экранам пути, FR-SITE237)
+    assert [q for _, q in qs] == FAQ_RU
     assert faq.count("<details") == 8 and "fq.q9" not in html and "'fq.g1'" not in html and "'fq.s1'" not in html
     en = re.findall(r"'fq\.(q\d)': \"([^\"]+)\"", html)
     assert [q for q, _ in en] == ["q%d" % i for i in range(1, 9)] and all(("'fa.%s': \"" % q) in html for q, _ in en)
-    assert [q for _, q in en] == ["Where do I start?", "What is AI process mapping?", "What is in the AI Playbook?", "How do I deploy AI employees?",
-                                  "What’s in support after launch?", "How much does it cost?", "Can we do it all ourselves?", "Is it secure?"]
+    assert [q for _, q in en] == FAQ_EN
     for q in [q for _, q in qs] + [q for _, q in en]:
         assert len(q) <= 34, q
-    # по экранам: зрелость — бесплатно, маппинг — систематизация («как есть»), плейбук — что забирает ИИ и что остаётся команде («как
-    # будет»), внедрение — платформы (только здесь), поддержка — дообучение на ваших данных
-    assert "С бесплатной диагностики ИИ-зрелости" in faq and "Карту процессов «как есть» (AS-IS). Это маппинг:" in faq
-    assert "какие решения остаются за человеком (процесс «как будет», TO-BE)" in faq and "Диагностика ИИ-зрелости — бесплатно." in faq
-    assert "По файлам для внедрения ИИ-сотрудников из плейбука — они совместимы с Claude, Codex, n8n и Нейронием." in faq
-    assert "With the files to deploy AI employees from the playbook — they work with Claude, Codex, n8n and Neuronium." in html
-    assert "ChatGPT" not in faq and "Pick a platform" not in html and "The AI maturity assessment is free." in html
-    assert "как дообучать ИИ-сотрудников на ваших данных" in faq and "how to train AI employees on your data" in html
-    # цена — подписка в месяц, та же сетка, что в ценах (FR-SITE214, ред. FR-SITE265 — владелец 06.12: «до $1 990 за 250… включительно
-    # 250»): от 251 — по запросу; ИИ-навыков — по 10 на сотрудника верхней границы тарифа (FR-SITE221, владелец 05.12: «навыки
-    # привязываем типа к самой высокой точке… зависит от самого большого правого числа, сколько там сотрудников»): за $1 990 — 2 500;
-    # разовой оплаты и «первого процесса бесплатно» нет
-    assert ("Диагностика ИИ-зрелости — бесплатно. ИИ-трансформация — подписка в месяц по числу сотрудников: от $19 за одного до $1\xa0990 за 250; "
-            "от 251 — по запросу. ИИ-навыков — по 10 на сотрудника верхней границы тарифа: за $1\xa0990 — 2\xa0500.") in faq
-    assert ("AI transformation is a monthly subscription priced by headcount: from $19 for one employee to $1,990 for 250; 251 and more — "
-            "on request. AI skills: 10 per employee at the plan's upper limit — 2,500 for $1,990.") in html
-    assert "По 10 ИИ-навыков на сотрудника." not in faq and "10 AI skills per employee." not in html
-    assert "разово" not in faq and "one-time" not in html and "Первый процесс — бесплатно" not in faq and "first process is free" not in html
-    assert "защищённой ИИ-модели" in faq and "secured AI model" in html and "закрытой ИИ-модели" not in html and "closed AI model" not in html
+    # диагностика — бесплатно; работают в Нейронии (FR-SITE339, владелец 26.12: «не будем для нейрония клод кода и тд выводить»)
+    # ред. FR-SITE317: дообучение — на экране «Сопровождение» («ИИ-сотрудники учатся на ваших данных»), в ответе — срок и каналы
+    assert "С бесплатной диагностики ИИ-зрелости" in faq and "карта процессов «как есть»" in faq
+    assert "Запускаете их в Нейронии одной кнопкой и подключаете к своим системам — они уже готовы к работе." in faq
+    assert "You launch them in Neuronium with one button and connect your systems: they come ready to work." in html
+    assert "ChatGPT" not in faq and "Claude" not in faq and "n8n" not in faq and "Pick a platform" not in html and "With the free AI maturity assessment" in html
+    # цена — один платёж по числу сотрудников, та же сетка, что в ценах (FR-SITE329); подписка — только в Нейронии, без его цены
+    # цена и её размер — одной связкой из неразрывных пробелов: строка рвётся только по запятым, а не «до 10 — / $100»
+    nb = lambda t: t.replace(" ", "\xa0")
+    assert "Один платёж: " + ", ".join(map(nb, ("до 10 сотрудников — $100", "до 100 — $500", "до 249 — $1 000", "от 250 — по договору."))) in faq
+    assert "One payment: " + ", ".join(map(nb, ("up to 10 people — $100", "up to 100 — $500", "up to 249 — $1,000", "250 or more — by agreement."))) in html
+    assert "ИИ-навыков" not in re.sub(r"<!--.*?-->", " ", faq, flags=re.S) and "AI skills" not in html and "$19" not in faq and "$1\xa0990" not in faq
+    # первый процесс — бесплатно: в ответе «С чего начать?», и только в нём (FR-SITE322; в ответе про цену был бы повтор)
+    assert faq.count("Первый процесс — бесплатно") == 1 and html.count("first process is free") == 1
+    assert "закрытой ИИ-модели" not in html and "closed AI model" not in html
     # строки под заголовком нет (FR-SITE229; владелец 06.12: «@Веду весь путь — от интервью до поддержки@ - убери»): под заголовком —
     # сразу кнопка (компьютер), на телефоне — список
     assert 'data-i18n="s9.p"' not in html and "'s9.p'" not in html and "Веду весь путь" not in html and "I lead the way" not in html
@@ -1140,6 +1292,38 @@ def test_faq_is_one_list_of_questions():
     assert "Can we do it all ourselves?" in html and "онсультант" not in faq
     assert ("$$('.qa').forEach(function (qa) { qa.addEventListener('toggle', function (e) { var d = e.target; if (!d.open) return; "
             "$$('details', qa).forEach(function (o) { if (o !== d) o.open = false; }); }, true); });") in html, "открыт один ответ"
+
+
+def test_render_faq_answers_fit_small_phones():
+    """NFR-SITE117, FR-SITE331 в Chromium: на самых низких телефонах каждый из восьми ответов раскрывается без прокрутки — по-русски и
+    по-английски. Правка 23.12 сделала английский «How do they start working?» на строку длиннее, и на 360×640 рамка листалась на 8 px;
+    длина в знаках (≤ 240) этого не ловила."""
+    try:
+        import playwright.sync_api  # noqa: F401
+    except ImportError:
+        _skip("нет Playwright")
+    sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import partners_check as C
+    if not os.path.exists(C.CHROMIUM):
+        _skip("нет Chromium: " + C.CHROMIUM)
+    base, _b2, _s, _sub, stop = C.servers()
+    browser = C.launch(C.playwright())
+    try:
+        for size in ((320, 568), (360, 640)):
+            for lang in ("ru", "en"):
+                ctx, pg = C.new_page(browser, size, lang=lang, touch=True)
+                pg.goto(base + "/?lang=%s#faq" % lang, wait_until="load")
+                pg.wait_for_function("document.querySelector('.slide.on') && document.querySelector('.slide.on').id === 'faq'")
+                pg.wait_for_timeout(700)
+                over = pg.evaluate("""async () => {
+                  const f = document.querySelector('#faq .frame'), ds = [...document.querySelectorAll('#faq details')].filter(d => d.querySelector('[data-i18n]')), out = [];
+                  for (const d of ds) { d.querySelector('summary').click(); await new Promise(r => setTimeout(r, 380)); out.push(f.scrollHeight - f.clientHeight); }
+                  return out; }""")
+                assert len(over) == 8 and max(over) <= 1, (size, lang, "экран FAQ листается, px по вопросам", over)
+                ctx.close()
+    finally:
+        browser.close()
+        stop()
 
 
 def test_faq_never_scrolls_and_stays_clear_of_the_bubble():
@@ -1209,7 +1393,7 @@ def test_final_slide_without_path_block():
     # штата" — фиолет» — фиолетовые оба слова, «без» белое
     assert 'data-i18n="s10.l1">Масштабируйте <span class="go">бизнес</span></span>' in start and "без <span class=\"pv\">роста штата</span>" in start
     assert "'s10.l1': 'Scale <span class=\"go\">your business</span>', 's10.l2': 'not <span class=\"pv\">your headcount</span>'" in html
-    assert 'data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span>' in start
+    assert 'data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span>' in start   # ред. 23.12 (FR-SITE328)
     assert "'s10.cta': 'Start <span class=\"pv\">AI transformation</span>'" in html
     assert 'id="path"' not in html and 'id="pth"' not in html
     assert 'href="/privacy/ru/"' in start and 'href="/terms/ru/"' in start and 'class="legal st-legal"' in start
@@ -1319,7 +1503,7 @@ def test_compound_words_use_a_glyph_the_font_has():
     assert "&#8209;" not in html and "‑" not in html
     assert ".nw { white-space: nowrap; }" in html
     # «ИИ-трансформацию» с 06.12 — только в кнопке (её от переноса держит .btn), в заголовке «Диагностики» его нет (FR-SITE229)
-    for word in ("ИИ-сотрудников", "ИИ-трансформация"):
+    for word in ("ИИ-сотрудников", "ИИ-сотрудники"):   # FR-SITE312: «ИИ-трансформация» ушла из заголовков
         assert re.search(r'class="[^"]*\bnw\b[^"]*">' + word, html), word
 
 
@@ -1388,8 +1572,8 @@ def test_cases_are_1000_scenarios_in_ru_and_en():
     assert ".cx-it::before { content: \"\"; position: absolute; right: 0.95rem; bottom: 1rem;" in html, "стрелка — карточку можно нажать"
     assert "neuronium" not in js and not re.search(r"cx-emp\b", html) and "cx-steps" not in html
     assert "b.href = cxPage(c[0]); b.className = 'cx-it';" in js and '<article class="cx-case"' not in html, "карточка — ссылка на страницу кейса"
-    assert "note: 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.'," in html
-    assert "note: 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.'," in html
+    # ред. 13.12 (FR-SITE305, владелец: «"компания — собирательный пример, цифры — оценка" — эти все подписи убрать надо»)
+    assert "собирательн" not in html and "composite example" not in html
     assert "else if (ASK) cxLoad().then(function (d) { var c = d.byId[ASK]; openMsg(c ? TXT[state.lang].cs.ask(c[2]) : ''); });" in js, \
         "«Обсудить такой процесс» со страницы кейса — письмо Андрею"
     # поиск в node: по виду бизнеса и по задаче — на обоих языках
@@ -1525,7 +1709,9 @@ def test_hero_has_no_subtitle():
     txt = hero[hero.index('<div class="hero-txt">'):hero.index('<div class="hint"')]
     # ред. 07.12 (FR-SITE285): над заголовком — надпись, как у других экранов; между заголовком и кнопкой — по-прежнему ничего
     assert re.findall(r'<(h1|p|a)\b', txt) == ["p", "h1", "a"], "надпись, заголовок и кнопка — между заголовком и кнопкой ничего"
-    assert '<a class="btn st d2 cta-s" href="https://maturity.andre.technology/?lang=ru"' in txt
+    # ред. 26.12 (FR-SITE338): рядом с главной кнопкой — «Узнать больше» контуром
+    assert '<div class="hero-b st d2"><a class="btn cta-s" href="https://strategy.andre.technology/?pkg=interview' in txt
+    assert txt.count("<button") == 1 and '<button type="button" class="btn btn-ghost" data-more="hero" aria-haspopup="dialog"><span data-i18n="more">Узнать больше</span></button></div>' in txt
     assert "  .hero-sub { margin: 0;" in html and ".hero-sub.pb-sub" in _read("ai-strategy/index.html") and ".hero-sub.cv-sub" in _read("about/index.html")
 
 
@@ -1543,7 +1729,10 @@ def test_maturity_starts_with_where_to_begin_and_a_continuous_bar():
             '<span class="go">с чего начать</span></span></h2>') in mat
     assert """'s3.h': '<span class="l">Answer <span class="pv">35 questions</span></span><span class="l">and see <span class="go">where to start</span></span>'""" in html
     assert 'ИИ-трансформацию</span></span></h2>' not in mat and 'Where to <span class="go">start</span>' not in html
-    assert mat.count('<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>') == 2, "кнопка — та же (компьютер и телефон)"
+    # ред. 14.12 (FR-SITE311): кнопка экрана вела в тест зрелости; ред. 26.12 (FR-SITE338; владелец: «в всплывающем окне кнопка пройти
+    # диагностику»): у экрана — «Узнать больше», в тест зрелости ведёт кнопка окна
+    btn = '<button type="button" class="btn btn-s" data-more="maturity" aria-haspopup="dialog"><span data-i18n="more">Узнать больше</span>'
+    assert mat.count(btn) == 2 and 'data-i18n="s10.cta"' not in mat and "s3.cta" not in html, "«Узнать больше» (компьютер и телефон)"
     assert 'data-i18n="s3.p"' not in mat and "'s3.p'" not in html and "Is your business AI-ready?" not in html, "подзаголовка нет"
     assert "35 вопросов о том" not in mat and '<p class="lede' not in mat
     assert '<span data-i18n="s3.k">Диагностика ИИ-зрелости</span>' in mat and "'s3.k': 'AI maturity assessment'," in html and "бесплатно" not in mat
@@ -1711,13 +1900,16 @@ def test_scene_tabs_are_shared_by_four_screens():
         ".pbx.sc.now .pbx-stage *, .pbx.sc.now .pbx-stage *::before, .pbx.sc.now .pbx-stage *::after", ".pbx-ag::after", ".pbx-ag.tr::after"]
     # без многоточий: подпись — целиком
     assert ".pbx-pick button > span { min-width: 0; }" in css and "ellipsis" not in css
-    # телефон — значок над словом; кегль может ужаться (--pkf)
-    assert ".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.2rem; font-size: var(--pkf, 9px); letter-spacing: 0.03em; }" in css
+    # телефон — значок над словом; кегль может ужаться (--pkf); до 11 px, без разрядки (FR-SITE327)
+    assert ".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.1rem; font-size: var(--pkf, 11px); letter-spacing: 0; }" in css
+    # невыбранная — 62 % белого и на телефоне, и на компьютере (FR-SITE337): один цвет в общем правиле
+    assert "background: none; color: rgba(255,255,255,0.62); font: 600 var(--pkf, 10.5px)/1 var(--fm); letter-spacing: 0.06em;" in css
     # компьютер, узкое окно — значок над словом у всех четырёх сцен
     assert "html.pk-col .pbx-pick button { flex-direction: column; gap: 0.3rem; height: 38px; padding: 0 0.2rem; font-size: var(--pkf, 9.5px); letter-spacing: 0.04em; }" in css
     # решение — по пробной строке тем же шрифтом, ничего не переключая (прежняя проверка по многоточию — pkCut — снята)
     assert "function pkFit(phone) {" in html and "pkCut" not in html
-    assert "col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 9 : 9.5, w = col ? tw(fs, phone ? 0.03 : 0.04) : 0, room = bw - 0.4 * rem;" in html
+    assert ("col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 11 : 9.5, w = col ? tw(fs, phone ? 0 : 0.04) : 0,\n"
+            "        room = bw - (phone ? 0.2 : 0.4) * rem;") in html
     assert "if (!phone) root.classList.toggle('pk-col', col);" in html
     assert ("if (col && w > room) { var f = Math.max(7, Math.floor(fs * room / w * 10) / 10); picks.forEach(function (x) { "
             "x.style.setProperty('--pkf', f + 'px'); }); }") in html
@@ -2395,9 +2587,10 @@ def test_deploy_and_support_scenes():
     # «Установка»
     assert '<p class="kicker st"><span data-i18n="dp.k">Внедрение ИИ-сотрудников</span></p>' in dep and "'dp.k': 'AI employee deployment'" in html
     assert 'data-i18n="nav.deploy">Внедрение<' in html and "'nav.deploy': 'Deployment'" in html, "в меню — по-прежнему «Внедрение»"
-    assert ('<h2 class="h2 st" data-i18n="dp.h"><span class="l">Подключите <span class="pv nw">ИИ-сотрудников</span></span><span class="l">к '
-            'вашим <span class="go">системам</span></span></h2>') in dep, "«вашим» белым, «системам» оранжевым (FR-SITE256)"
-    assert """'dp.h': '<span class="l">Connect <span class="pv nw">AI Employees</span></span><span class="l">to <span class="go">your systems</span></span>'""" in html
+    # (ред. 14.12, FR-SITE312: «он получает готовых сотрудников, которые у него работают»): результат, а не действие клиента — «ИИ-сотрудники работают в ваших системах»
+    assert ('<h2 class="h2 st" data-i18n="dp.h"><span class="l"><span class="pv nw">ИИ-сотрудники</span> работают</span><span class="l">в '
+            'ваших <span class="go">системах</span></span></h2>') in dep, "«ваших» белым, «системах» оранжевым (FR-SITE256)"
+    assert """'dp.h': '<span class="l"><span class="pv nw">AI Employees</span> work</span><span class="l">in <span class="go">your systems</span></span>'""" in html
     for gone in ('data-i18n="dp.p"', "'dp.p'", "dpx-pf", "'dp.pf'", "Платформы:", "Platforms:"):
         assert gone not in html, ("подзаголовка и платформ нет", gone)
     # системы: у функции 3…5 рабочих, с разными значками; у каждой — подпись по-русски и по-английски, значок её результата и подпись
@@ -2764,7 +2957,8 @@ def test_scene_captions_say_what_happens():
     ИИ-сотрудник решает задачи» (было «делает задачи»), по-английски — «I watch the AI employee solve tasks» (было «do the tasks»).
     Ред. 07.12 (FR-SITE275; владелец: «"I retrain the AI on a human decision" — давай не I, а просто друг за другом не только Я, но
     и Вы и что еще чтобы разнообразие было»): строки — по очереди от разных лиц: я, вы, мы, ИИ и сами вещи; две соседние строки не
-    начинаются с одного лица."""
+    начинаются с одного лица. Ред. 23.12 (FR-SITE335): «ИИ-сотрудник работает в ваших системах» слово в слово повторял заголовок экрана
+    «Внедрение» — теперь говорит, что происходит на сцене: «ИИ-сотрудник сам берёт из них данные» (из систем строкой раньше)."""
     html = _html()
     js, css = _scenes()
     m = re.search(r"  var CAP = (\{.*?\});\n", js, re.S)
@@ -2782,13 +2976,13 @@ def test_scene_captions_say_what_happens():
                 assert term.lower() not in plain.lower(), ("без терминов", lang, k, term)
     assert [cap["ru"][k] for k in keys] == [
         "Беру у вас интервью", "Ваш рассказ становится картой процесса", "Вместе ищем точки автоматизации", "ИИ берёт задачи, люди — решения",
-        "Собираю задачи в ИИ-сотрудника", "У каждой задачи — своя система", "ИИ-сотрудник работает в ваших системах",
+        "Собираю задачи в ИИ-сотрудника", "У каждой задачи — своя система", "ИИ-сотрудник сам берёт из них данные",
         "Вы видите, как ИИ-сотрудник решает задачи", "Новый случай — показатели просели", "Человек решает — ИИ дообучается",
         "Мы держим работу стабильной"]
     assert [cap["en"][k] for k in keys] == [
         "I interview your team", "Your story becomes a process map", "Together we find automation opportunities",
         "AI takes tasks, people make decisions", "I assemble the tasks into an AI employee", "Every task gets its own system",
-        "The AI employee goes live in your systems", "You watch the AI employee solve tasks", "A new case — the numbers dip",
+        "The AI employee pulls data from each one", "You watch the AI employee solve tasks", "A new case — the numbers dip",
         "A person decides — the AI learns", "We keep the work stable"]
     # не только «я» (FR-SITE275, ред. FR-SITE261): строки от разных лиц — я, вы, мы, ИИ и вещи; соседние — не от одного лица
     en = [cap["en"][k] for k in keys]
@@ -2804,9 +2998,9 @@ def test_scene_captions_say_what_happens():
     for lang in ("ru", "en"):
         for k in keys:
             assert len(cap[lang][k]) * 0.6 * 12.5 <= 328, ("в одну строку и на телефоне", lang, k)
-    # заголовки экранов строки не повторяют: «Расскажите, как вы работаете», «Подключите ИИ-сотрудников к вашим системам»,
+    # заголовки экранов строки не повторяют: «Расскажите, как вы работаете», «ИИ-сотрудники работают в ваших системах»,
     # «ИИ-сотрудники учатся на ваших данных»
-    for gone in ("Расскажите", "Вы рассказываете", "Подключите", "к вашим системам", "учатся на ваших данных", "Connect AI", "learn from"):
+    for gone in ("Расскажите", "Вы рассказываете", "Подключите", "ваших системах", "учатся на ваших данных", "Connect AI", "your systems", "learn from"):
         assert all(gone.lower() not in cap[lang][k].lower() for lang in ("ru", "en") for k in keys), gone
     # строка — под каждой из четырёх сцен, сразу за ней (FR-SITE259); над сценой — вкладки функций
     assert html.count('<p class="pbx-cap" aria-hidden="true"></p>') == 4
@@ -2897,7 +3091,7 @@ def test_reduced_motion_has_no_transitions_that_delay_layout():
     первого экрана) — место одно и высота сцен та же, что без него."""
     html = _html()
     css = html[:html.index("</style>")]
-    rm = css[css.rindex("@media (prefers-reduced-motion: reduce) {"):]
+    rm = "".join(re.findall(r"@media \(prefers-reduced-motion: reduce\) \{\n.*?\n  \}", css, re.S))   # ниже — ещё и у окон (FR-SITE338)
     assert "*, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition: none !important; }" in rm
     assert "transition-duration: 0.001s" not in css
     assert "transitionend" not in html, "конца перехода никто не ждёт — без переходов ничего не зависает"
@@ -3000,7 +3194,7 @@ def test_cta_under_the_content_and_left_column_in_place():
     for r in ("#cv .cta-v { display: none; }", "#cv .cta-s { display: none; }", "#cv #hero .cta-s, #cv #start .cta-s { display: inline-flex; }",
               "#cv .cta-v { display: flex; justify-content: center; margin: clamp(1.1rem, 3cqh, 1.6rem) 0 0; }",
               "#cv .vis-top > .vis { order: 0; margin: clamp(1.1rem, 3cqh, 1.8rem) 0 0; }", "#cv .vis-top > .cta-v { order: 1; }",
-              "#cv .fq-l .cta-s { position: absolute; top: 100%; right: 0; }"):
+              "#cv .fq-l .cta-s, #cv .pr-h .cta-s { position: absolute; top: 100%; right: 0; }"):
         assert r in pcss, r
     assert ".cases-h .cta-s" not in html, "у кейсов кнопки нет — и её стилей тоже"
     assert pcss.index("@container stage (max-width:1023px) {\n    #cv .cta-s { display: none; }") < pcss.index("#cv .vis-top > .cta-v { order: 1; }")
@@ -3307,6 +3501,12 @@ def test_automation_replaces_implementation():
     role_ru, role_en = '<span class="role" data-i18n="speaker.role">ИИ-консультант</span>', "'speaker.role': 'AI Consultant',"
     assert role_ru in html and role_en in html and 'speaker.role">ИИ-ассистент' not in html and "'speaker.role': 'AI assistant'" not in html
     low = low.replace(role_ru, " ").replace(role_en, " ")
+    # ред. 14.12 (FR-SITE310, FR-SITE315; владелец: «про консалтинг это будет в целом отдельный блок»): консалтинг вернулся окном
+    # «Под ключ» (его открывает строка в ценах) — вне окна слов о консультантах и консалтинге по-прежнему нет
+    for a, b in (('<div class="tkx" id="tkx"', '<div class="mw" id="mw">'),):
+        i = low.index(a); low = low[:i] + low[low.index(b, i):]
+    for k in re.findall(r"'(tkx?\.[a-z0-9]+)'", html):
+        low = re.sub(r"'%s': '(?:[^'\\]|\\.)*'," % re.escape(k), " ", low)
     for gone in ("ИИ-консультант", "AI consultant", "AI Consultant", "Консалтинг", "Consulting", "консультанта", "Ask AI Consultant"):
         assert gone not in low, gone
     assert "automation: ['" not in html, "вопроса перед консультантом нет"
@@ -3455,12 +3655,16 @@ def test_hero_title_is_your_company():
     hero = html[html.index('id="hero"'):html.index('id="maturity"')]
     # владелец 03.12: «AI Transformation of Your Company — Your оранж»: «Your Company» — оранжевым целиком
     # ред. 06.12, ночь (FR-SITE234; владелец: «на главной "вашего бизнеса" и вашего белым»): RU — «вашего бизнеса», «вашего» белым
+    # 14.12 (FR-SITE312) здесь было «ИИ-сотрудники для вашего бизнеса»; ред. 23.12 (FR-SITE328; владелец: «мы именно ИИ-трансформацию
+    # продаём»): снова «ИИ-трансформация / вашего бизнеса»; «готовых» нет (FR-SITE314)
+    assert '<span class="l" data-i18n="hero.l1"><span class="pv">ИИ-трансформация</span></span>' in hero and "Готовые" not in re.sub(r"<!--.*?-->", " ", hero, flags=re.S)
     assert '<span class="l" data-i18n="hero.l2">вашего <span class="go">бизнеса</span></span>' in hero and "компании" not in hero.split("</h1>")[0]
     assert 'aria-label="ИИ-трансформация вашего бизнеса"' in hero and "hero: 'ИИ-трансформация вашего бизнеса'," in html
     assert "ИИ-трансформация вашей компании" not in html
     # ред. 07.12 (FR-SITE273; владелец: «of Your Business надо»): EN — как RU, «AI Transformation / of Your Business», «of» белым,
     # «Your Business» оранжевым; подпись для экранного диктора — та же
-    assert "'hero.l2': 'of <span class=\"go\">Your Business</span>'" in html and "hero: 'AI transformation of your business'," in html
+    assert "'hero.l1': '<span class=\"pv\">AI Transformation</span>', 'hero.l2': 'of <span class=\"go\">Your Business</span>'," in html
+    assert "hero: 'AI transformation of your business'," in html
     assert "Your Company" not in html and "of your company" not in html
 
 
@@ -3520,8 +3724,13 @@ def test_menu_and_scale_like_neuronium():
     assert "W = Math.round(w / k); H = Math.round(h / k);" in html
     assert "'s5." not in html and "'os.n" not in html and "People review and decide" not in html
     # финал: строки «Бесплатно: ИИ-диагностика и первый процесс» больше нет (FR-SITE216; владелец 04.12, ночь: «И в конце бесплатная
-    # диагностика и первый процесс можешь убрать»)
-    assert 'data-i18n="s10.p"' not in html and "'s10.p'" not in html and "Free: AI assessment and your first process" not in html
+    # диагностика и первый процесс можешь убрать»). Ред. 14.12 (FR-SITE322; владелец: «бесплатный первый процесс… должен быть написан,
+    # да, везде, где можно») — снова одной строкой между заголовком и кнопкой, «бесплатно» оранжевым
+    st = html[html.index('id="start"'):]
+    assert st.index('data-i18n="s10.l2"') < st.index('<p class="hero-sub one st d1" data-i18n="s10.p">Диагностика и первый процесс — '
+                                                     '<b class="fr">бесплатно</b></p>') < st.index('data-i18n="s10.cta"')
+    assert html.count('data-i18n="s10.p"') == 1 and "'s10.p': 'Your assessment and first process — <b class=\"fr\">free</b>'," in html
+    assert ".hero-sub .fr { font-weight: 600; color: var(--o2); }" in html and "Free: AI assessment and your first process" not in html
     assert "function fitOne() {" in html and ".one { white-space: nowrap;" in html and ".split > * { min-width: 0; }" in html
 
 
@@ -3590,7 +3799,15 @@ def test_no_ai_os_block():
     low = re.sub(r"/\*.*?\*/", " ", low, flags=re.S)
     for gone in ("Company Brain", "ИИ-мозг", "ИИ ОС", "AI OS"):
         assert gone not in low, gone
-    assert '<a id="ad-os" class="pi-nr" href="https://neuronium.ai/ru/"' in html, "Нейроний — ссылкой в ценах (значком в строке файлов, FR-SITE253)"
+    assert '<a id="ad-os" class="pb-ic" href="https://neuronium.ai/"' in html, "Нейроний — ссылкой в ценах (знаком в строке ИИ-сотрудников, FR-SITE339)"
+
+
+def test_neuronium_link_opens_a_real_page():
+    """FR-SITE334: у Нейрония только английский сайт — neuronium.ai/ru/ открывал «Not found» и через 4 секунды возвращал на главную. На
+    страницах сайта и в генераторах — один адрес на оба языка, https://neuronium.ai/."""
+    for rel in ("index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html", "about/index.html", "about/ru/index.html", "terms/index.html",
+                "terms/ru/index.html", "privacy/index.html", "privacy/ru/index.html", "tools/build_pages.py", "tools/build_legal.py", "tools/build_case_pages.py"):
+        assert "neuronium.ai/ru" not in _read(rel), rel
 
 
 def _nesting_errors(rel):
@@ -3670,6 +3887,8 @@ def test_titles_are_two_lines_and_ledes_one_line():
         else:
             keys = re.findall(r'<span class="l" data-i18n="([\w.]+)">', body)
             assert len(keys) == 2 and all(("'%s': '" % k) in en for k in keys), sid
+        if sid == "start":   # ред. 14.12, FR-SITE322: в финале — строка «Диагностика и первый процесс — бесплатно»
+            sec = sec.replace('<p class="hero-sub one st d1" data-i18n="s10.p">Диагностика и первый процесс — <b class="fr">бесплатно</b></p>', "", 1)
         ones = re.findall(r'<p class="(?:lede|hero-sub) one[^"]*" data-i18n="([\w.]+)">([^<]+)</p>', sec)
         assert not ones and '<p class="lede' not in sec and 'class="hero-sub' not in sec, ("подзаголовка нет (FR-SITE216, FR-SITE233)", sid)
         if sid == "cases":
@@ -3719,6 +3938,7 @@ def test_head_clip_per_screen():
     assert "  /* Собрано tools/cut_heads.py из assets/heads/*.srt и таблицы разрезов — правьте их, не этот участок */\n  var HEADS = {" in js
     heads = re.findall(r"^    (\w+): \{ label: \{ ru: \"([^\"]+)\", en: \"([^\"]+)\" \}, src: \{ ru: \"([^\"]+)\", en: \"([^\"]+)\" \},\n"
                        r"      cues: \{ ru: (\[.*?\]),\n              en: (\[.*?\]) \} \}", js, re.M)
+    # экрана «Под ключ» нет (FR-SITE315) — у каждого из десяти экранов свой ролик, как до FR-SITE310
     assert [x[0] for x in heads] == SLIDES, [x[0] for x in heads]
     big = ("hero", "start")
     for k, (sid, lru, len_, sru, sen, cru, cen) in enumerate(heads):
@@ -3750,6 +3970,47 @@ def test_head_clip_per_screen():
         assert os.path.isfile(os.path.join(_ROOT, "assets", "heads", lang + ".srt")), lang
     r = subprocess.run([sys.executable, os.path.join(_ROOT, "tools", "cut_heads.py"), "--check"], capture_output=True, text=True)
     assert r.returncode == 0 and "HEADS OK" in r.stdout, (r.stdout, r.stderr)
+
+
+def test_pricing_clip_has_no_subscription_phrase():
+    """FR-SITE332 (владелец 23.12: «месячная подписка уже на Нейроний будет только»; про записи, 14.12: «я не хочу переделывать эту
+    озвучку»). В записи «Стоимости» есть фраза «В подписку входят…» — подписки на сайте нет, и ролик собран из двух отрезков той же
+    записи без неё; у остальных роликов отрезок один. Длина ролика — сумма отрезков минус наплыв на стыке, субтитры — без этой фразы."""
+    sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import cut_heads as H
+    html = _html()
+    k = SLIDES.index("pricing")
+    for lang, said, word in (("ru", "В подписку", "одписк"), ("en", "Your subscription", "ubscription")):
+        assert said in _read("assets/heads/%s.srt" % lang), "запись владельца — как была"
+        assert [len(H.segs(lang, i)) for i in range(len(SLIDES))] == [2 if i == k else 1 for i in range(len(SLIDES))], lang
+        parts = H.segs(lang, k)
+        assert parts[0][0] == parts[1][0] and parts[0][2] < parts[1][1], (lang, "из одной записи, между отрезками — вырезанная фраза")
+        dur = _mp4(os.path.join(_ROOT, "assets", "heads", lang, "08-pricing.mp4"))["dur"]
+        assert abs(sum(b - a for _, a, b in parts) - H.XF - dur) <= 0.15, (lang, dur)
+        i = html.index('    pricing: { label: {')
+        cues = html[i:html.index("    faq: { label: {", i)]
+        assert word not in cues, (lang, "субтитры")
+
+
+def test_deploy_clip_starts_after_choosing_a_platform():
+    """FR-SITE340 (владелец 26.12: «мы не будем для нейрония клод кода и тд выводить, только для нейрония»). В записи «Внедрения» первые
+    слова — «Вы выбираете платформу и…», а платформа теперь одна: ролик начинается сразу с «По инструкции подключаете…». Записи — как
+    были; перед первым словом — короткая тишина, как у остальных роликов, субтитры — по новому началу."""
+    sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import cut_heads as H
+    html = _html()
+    k = SLIDES.index("deploy")
+    i = html.index('    deploy: { label: {')
+    cues = html[i:html.index("    support: { label: {", i)]
+    assert "платформ" not in cues and "platform" not in cues, "субтитры"
+    for lang, said, first in (("ru", "платформу", "По инструкции"), ("en", "a platform", "Follow the instructions")):
+        said_at = [t for t, s in H.srt(lang) if said in s]
+        assert len(said_at) == 1, (lang, "запись владельца — как была")
+        (f, a, b, *head), = H.segs(lang, k)
+        assert head and a > said_at[0] - H.OFF[f] + 0.3, (lang, "слова о выборе платформы — до начала ролика")
+        assert '[[%s,"%s' % (H.LEAD, first) in cues, (lang, "первая фраза — с большой буквы и после тишины")
+        dur = _mp4(os.path.join(_ROOT, "assets", "heads", lang, "05-deploy.mp4"))["dur"]
+        assert abs(b - a + H.LEAD - dur) <= 0.15, (lang, dur)
 
 
 def test_head_clips_switch_smoothly_and_load_one_by_one():
@@ -3815,9 +4076,10 @@ def test_owner_revision_06_12_evening():
     html = _html()
     js, css = _scenes()
     hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
+    # 14.12 (FR-SITE312) здесь было «ИИ-сотрудники»; ред. 23.12 (FR-SITE328): снова «ИИ-трансформация»
     assert '<span data-i18n="cta.diag"><span class="pv">ИИ-трансформация</span></span>' in hdr and "ИИ-диагностика" not in hdr
     assert "'cta.diag': '<span class=\"pv\">AI Transformation</span>'," in html and "'cta.diag': 'Free" not in html
-    assert 'class="btn cta" href="https://maturity.andre.technology/?lang=ru"' in hdr, "кнопка ведёт в диагностику, как раньше"
+    assert 'class="btn cta" href="https://strategy.andre.technology/?pkg=interview' in hdr, "кнопка ведёт во вход стратегии (FR-SITE306, FR-SITE330)"
     # диагностика: на компьютере радар не поднимается над кружком по рамке (deskBub — только у сцен пути); шкалу и подпись из-под
     # кружка на невысоком окне убирает radClear (FR-SITE280), на 1024×768…1920×1080 он ничего не трогает; на телефоне — середина без кружка
     assert "list.forEach(function (a) { if (a[2].querySelector('.sc')) path.push(a); else { deskVt(a[0], a[1], a[2]); radClear(a[2]); } });" in html
@@ -3832,7 +4094,351 @@ def test_owner_revision_06_12_evening():
     assert "mr = m.getBoundingClientRect(), nr = nm.getBoundingClientRect()," in js
 
 
-# ── FR-SITE305: значки и логотип — со своего домена ────────────────────────
+# ── 13.12: прогон тремя персонами — правки владельца (FR-SITE305…308, FR-SITE11) ─────────────────
+
+def test_positioning_ai_transformation():
+    """FR-SITE312 (14.12: «он получает готовых сотрудников, которые у него работают») → FR-SITE328 (владелец 23.12: «мы именно
+    ИИ-трансформацию продаём, давай и месячная подписка уже на Нейроний будет только»). Продаём ИИ-трансформацию: первый экран, кнопка у
+    первого экрана, у FAQ, в финале и в рамке цен, кнопка шапки, заголовок вкладки, превью ссылки и страницы кейсов — про неё;
+    ИИ-сотрудники — то, что компания получает: «Внедрение», «Поддержка», пункт цен, FAQ. «ИИ-сотрудников в одной подписке» нет — это Нейроний. Ролики и
+    экраны — как были (14.12: «я не хочу переделывать эту озвучку»): озвучка говорит и про трансформацию, и про AI-сотрудников."""
+    html = _html()
+    deck = html[html.index('<section class="slide'):html.rindex('</section>')]
+    seen = re.sub(r"<!--.*?-->", " ", deck, flags=re.S)
+    btns = [re.sub(r"<[^>]+>", "", x) for x in re.findall(r'<a class="(?:btn|t-go)[^"]*"[^>]*>.*?</a>', seen, re.S)]
+    # ред. 26.12 (FR-SITE338): первый экран, FAQ (компьютер и телефон), финал и рамка цен; у экранов пути — «Узнать больше»
+    assert btns.count("Начать ИИ-трансформацию") == 5 and not any("Подобрать" in b for b in btns), btns
+    heads = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r'<h[12] class="h[12][^"]*"[^>]*>.*?</h[12]>', seen, re.S)]
+    assert sum("ИИ-трансформация" in h for h in heads) == 2, heads   # первый экран и цены
+    assert sum("ИИ-сотрудник" in h for h in heads) == 3, heads       # «Внедрение», «Поддержка», FAQ
+    assert html.count('<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>') == 5   # четыре на экранах и одна в окне первого
+    assert "UI = { ru: { listen: 'Послушать', title: 'ИИ-трансформация бизнеса | Andre AI Technologies' }, en: { listen: 'Listen', title: 'AI Transformation of Your Business | Andre AI Technologies' } };" in html
+    plain = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S)
+    for gone in ("Подобрать ИИ-сотрудников", "Get your AI employees", "ИИ-сотрудники для вашего бизнеса", "AI Employees for Your Business", "в одной подписке",
+                 "in one subscription", "одной подпиской"):
+        assert gone not in plain and gone not in re.sub(r"<[^>]+>", "", plain), gone
+    bp = _read("tools/build_case_pages.py")
+    assert "'go': 'Начать ИИ-трансформацию', 'diag': 'ИИ-трансформация'," in bp and "'go': 'Start AI transformation', 'diag': 'AI Transformation'," in bp
+    assert "'title': '{t} — кейс ИИ-трансформации | Andre AI'," in bp, "заголовки страниц кейсов для поисковиков — как были"
+    # ролики не перезаписывали: озвучка первого экрана — про AI-сотрудников и людей-менеджеров
+    js = html[html.index("  /* heads:start */\n"):html.index("  /* heads:end */\n")]
+    assert '"делегировать AI-сотрудникам."' in js and '"люди становятся их менеджерами."' in js
+    # телефон: разрядка кнопки шапки растёт с шириной плавно — английская надпись на знак длиннее, кнопка стояла в 7 px от края экрана
+    assert ".hdr .cta { letter-spacing: clamp(0.055em, calc(1.167cqw - 4.22px), 0.1em); }" in html
+
+
+FAQ_RU = ["Что такое ИИ-трансформация?", "Кто такие ИИ-сотрудники?", "Кто ими управляет?", "С чего начать?", "Как они выходят на работу?",
+          "Сколько это стоит?", "Можно ли всё сделать самим?", "Это безопасно?"]
+FAQ_EN = ["What is AI transformation?", "Who are AI employees?", "Who manages them?", "Where do I start?", "How do they start working?",
+          "How much does it cost?", "Can we do it all ourselves?", "Is it secure?"]
+
+
+def test_faq_about_ai_transformation_and_headcount_now():
+    """FR-SITE313 (ред. FR-SITE199) → FR-SITE331. Владелец 14.12: «мы спрашиваем у клиента, сколько у него сотрудников и сколько сотрудников
+    у него в итоге станет… как новая ролевая модель. И ею будут управлять вот такие вот роли. Он сам их может расставить»; 23.12: «мы
+    именно ИИ-трансформацию продаём… и месячная подписка уже на Нейроний будет только». Первый вопрос — что такое ИИ-трансформация и
+    что компания получает за один платёж; потом — кто такие ИИ-сотрудники (навык — одной фразой там же), кто ими управляет, с чего
+    начать, как выходят на работу, цена, «сами ли», безопасность; восемь вопросов, как было (NFR-SITE117: каждый ответ влезает без
+    прокрутки — проверено в браузере). «Защищённой модели» в ответах нет (владелец 13.12: «Защищенные и модель писать не надо»)."""
+    html = _html()
+    faq = html[html.index('<section class="slide" id="faq"'):html.index('<section class="slide scene scene-r" id="start"')]
+    ru = dict(re.findall(r'<span data-i18n="fq\.(q\d)">([^<]+)</span>', faq))
+    raw = dict(re.findall(r'<p data-i18n="fa\.(q\d)">(.*?)</p>', faq))   # в ответе «Это безопасно?» — ссылка (FR-SITE317)
+    # «ИИ-сотрудники» не рвётся по дефису: каждое такое слово в ответах — в .nw (FR-SITE331)
+    assert not [k for k, v in raw.items() if re.search(r'(?<!<span class="nw">)ИИ-[а-яё]', v)], raw
+    ra = {k: re.sub(r'<span class="nw">([^<]*)</span>', r'\1', v) for k, v in raw.items()}
+    en = dict(re.findall(r"'fq\.(q\d)': \"([^\"]+)\"", html))
+    ea = dict(re.findall(r"'fa\.(q\d)': \"((?:[^\"\\]|\\.)*)\"", html))
+    keys = ["q%d" % i for i in range(1, 9)]
+    assert [ru[k] for k in keys] == FAQ_RU and [en[k] for k in keys] == FAQ_EN and sorted(ra) == keys and sorted(ea) == keys
+    # что такое ИИ-трансформация: рутина — ИИ-сотрудникам, решения — людям; что получает компания за один платёж — и это остаётся у неё
+    assert ra["q1"].startswith("Рутину берут ИИ-сотрудники, решения остаются за людьми. За один платёж вы получаете") and ra["q1"].endswith("Всё это остаётся у вас.")
+    assert all(w in ra["q1"] for w in ("карту процессов «как есть»", "план «как будет»", "ИИ-сотрудников под каждый процесс"))
+    assert ea["q1"].startswith("AI employees take the routine; people make the decisions. For one payment you get") and ea["q1"].endswith("All of it stays yours.")
+    # кто такие ИИ-сотрудники: роль, задачи, навыки, доступы, менеджер из команды; навык — одна работа с результатом, как в продукте
+    assert ra["q2"].startswith("ИИ-агенты с ролью, как у человека в штате:") and "менеджер из вашей команды" in ra["q2"]
+    assert "Навык — одна работа с понятным результатом:" in ra["q2"] and "A skill is one piece of work with a clear result:" in ea["q2"]
+    # кто управляет: люди; ролевая модель в плейбуке — от числа сотрудников сейчас; роли расставляет клиент
+    assert ra["q3"].startswith("Ваши люди. В плейбуке — новая ролевая модель: сколько сотрудников у вас сейчас") and ra["q3"].endswith("Роли расставляете вы.")
+    assert ea["q3"].startswith("Your people. The playbook sets out a new role model") and ea["q3"].endswith("You assign the roles.")
+    # как выходят на работу: в Нейронии, одной кнопкой, уже готовые к работе (FR-SITE339; владелец 14.12: «сотрдуники работают сразу же»,
+    # 26.12: «только для нейрония типа Готовые к работе ИИ-сотрудники»); пишут там, где команда уже работает, — без WhatsApp: в продукте его нет
+    assert ra["q5"].startswith("Запускаете их в Нейронии одной кнопкой") and ea["q5"].startswith("You launch them in Neuronium with one button")
+    assert "Пишут вам в Telegram, Slack или на почту." in ra["q5"] and "They message you in Telegram, Slack or email." in ea["q5"]
+    assert "подключат мои коллеги. Подписка — в\xa0Нейронии." in ra["q5"].replace("в Нейронии.", "в\xa0Нейронии.") and "My colleagues will connect them." in ea["q5"]
+    assert "WhatsApp" not in ra["q5"] + ea["q5"]
+    # цена: один платёж; возврат — 14 дней, ссылкой на раздел условий (FR-SITE323); подписка — только в Нейронии
+    assert ra["q6"].startswith("Один платёж: до\xa010\xa0сотрудников") and ea["q6"].startswith("One payment: up\xa0to\xa010\xa0people")
+    assert '<a href="/terms/ru/#refund">Возврат\xa0денег</a>\xa0—\xa014\xa0дней.' in ra["q6"]
+    assert '<a href=\\"/terms/#refund\\">Refunds</a> within\xa014\xa0days.' in ea["q6"]
+    assert ra["q6"].endswith("Ежемесячная подписка — только в Нейронии, когда ИИ-сотрудники выходят на работу.")
+    assert ea["q6"].endswith("The only monthly subscription is Neuronium, once your AI employees go to work.")
+    # сами: специалисты и весь путь с нами — как в ролике FAQ
+    assert ra["q7"].startswith("Можно, но понадобятся специалисты:") and "Мы ведём весь путь" in ra["q7"] and "We lead the whole way" in ea["q7"]
+    # безопасность — только то, что правда (FR-SITE317): данные идут в модели OpenAI и Anthropic через API, поэтому не «не уходят в
+    # публичные модели», а «модели на них не обучаются»; не должны покидать компанию — закрытый контур; подробно — в политике (FR-SITE318)
+    # серверы — в ЕС, в Бельгии (FR-SITE321; владелец 14.12: «это там в Бельгии сервера»)
+    assert ra["q8"].startswith("Данные остаются вашими и хранятся в ЕС (Бельгия). Модели на них не обучаются") and "закрытый контур" in ra["q8"]
+    assert ra["q8"].endswith('Подробнее — в <a href="/privacy/ru/#security">политике конфиденциальности</a>.')
+    assert ea["q8"].startswith("Your data stays yours: it’s stored in the EU (Belgium), models aren’t trained on it") and "a private deployment" in ea["q8"]
+    assert ea["q8"].endswith('More in the <a href=\\"/privacy/#security\\">Privacy Policy</a>.')
+    assert "публичн" not in ra["q8"] and "public models" not in ea["q8"]
+    for a in [re.sub(r"<[^>]+>", "", x) for x in list(ra.values()) + list(ea.values())]:
+        for gone in ("защищённ", "ecured", "AS-IS", "TO-BE", "под ключ", "turnkey"):
+            assert gone not in a, (gone, a)
+        assert len(a) <= 240, (len(a), a)  # «не листается» (NFR-SITE117): самый длинный ответ — не длиннее прежних
+    # по-русски строки шире: ответ длиннее 225 знаков на 360×640 уходит на седьмую строку и рамка листается (проверено 14.12, FR-SITE321…323)
+    assert max(len(re.sub(r"<[^>]+>", "", x)) for x in ra.values()) <= 225, {k: len(re.sub(r"<[^>]+>", "", x)) for k, x in ra.items()}
+    # размер в ценах — число людей в штате сейчас
+    assert '<p class="sz-l" data-i18n="s8.step1">Сотрудников сейчас</p>' in html and "'s8.step1': 'Employees now'," in html
+    assert 'aria-label="Сотрудников сейчас" data-i18n-aria="emp"' in html and "data-i18n-aria=\"empn\"" not in html
+    assert "emp: 'Сотрудников сейчас', pkgs" in html and "emp: 'Employees now', pkgs" in html and "empn:" not in html
+
+
+def test_closed_contour_line_in_pricing_opens_window():
+    """FR-SITE310 → FR-SITE315 (владелец 14.12: «То, что под ключ, это… дополнительно ты разворачиваешь закрытый контур… если нужно,
+    чтобы… закрытая модель, данные не утекали… свое решение»; про экран «Под ключ» — «на скрине это херня», из двух вариантов — «2»):
+    отдельного экрана нет — экранов снова десять, как роликов. В рамке цен между пунктами и кнопкой — строка «Нужен закрытый контур?» /
+    «Need a private deployment?» (замок, стрелка); она открывает окно #tkx: надзаголовок «Закрытый контур», «ИИ под ключ в вашем
+    контуре», «Когда данные не должны уходить наружу…», цена из продукта ($990 внедрение и первый месяц,
+    дальше $590 в месяц, $490 — если серверы оплачиваете сами), что получаете — общими словами, без RAG, RunPod и ролей; без срока
+    («Неделя — это я не знаю, кто говорит», FR-SITE314) и без «защищённой» (FR-SITE309); кнопка в продукт /contour на языке
+    посетителя. Без скрипта строка ведёт прямо в /contour. Пока окно открыто, экраны не листаются. Ред. 15.12, FR-SITE324 (владелец:
+    «неделя да, у нас ведь каждая роль SLA 1 день»): под составом команды — срок, как в продукте, «Неделя после получения доступов»;
+    сколько дней у каждой роли — не пишем. Ред. 23.12 (FR-SITE335): «Дополнительно к подписке» нет — подписки на сайте нет; $590 в месяц —
+    «серверы и поддержка»: так понятно, чем эта цена отличается от $490, «если серверы оплачиваете сами»."""
+    html = _html()
+    assert 'id="turnkey"' not in html and "turnkey" not in SLIDES and ".tk-box" not in html and ".tk-ln" not in html
+    for k in ("tk.h", "tk.cta", "tk.lb", "tk.n1", "tk.n2", "tk.n3", "tk.team"):
+        assert "'%s'" % k not in html and 'data-i18n="%s"' % k not in html, k
+    card = html[html.index('<article class="pb-card" data-pkg="strategy">'):html.index('</article>')]
+    tk = ('<a class="pb-tk" href="https://strategy.andre.technology/contour?lang=ru" data-href-ru="https://strategy.andre.technology/contour?lang=ru" '
+          'data-href-en="https://strategy.andre.technology/contour?lang=en" data-tk-open><i class="fa-solid fa-server" aria-hidden="true"></i>'
+          '<span data-i18n="pb.tk">Нужен закрытый контур?</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>')
+    assert card.count(tk) == 1 and card.index("</ul>") < card.index(tk) < card.index('id="pb-go"'), "строка — под пунктами, над кнопкой"
+    assert html.count("data-tk-open>") == 2 and "'pb.tk': 'Need a private deployment?'," in html   # рамка цен и её окно (FR-SITE338)
+    win = html[html.index('<div class="tkx" id="tkx" hidden role="dialog" aria-modal="true" aria-labelledby="tkx-h">'):]
+    win = win[:win.index('<!-- page:more:start -->')]
+    assert '<p class="kicker"><span data-i18n="tk.k">Закрытый контур</span></p>' in win and "'tk.k': 'Private deployment'," in html
+    assert '<span class="num">990</span>' in win and "Дальше $590 в месяц — серверы и поддержка" in win and "Или $490 за внедрение, если серверы оплачиваете сами" in win
+    assert "подписк" not in win and 'data-i18n="tkx.lead">Когда данные не должны уходить наружу: команда Andre AI разворачивает закрытый контур со своей моделью' in win
+    assert "'tkx.lead': 'When data must not leave your company: the Andre AI team sets up a private deployment" in html
+    steps = re.findall(r'<b data-i18n="tkx\.s(\d)">([^<]+)</b></p>', win)
+    assert steps == [("1", "Плейбук ИИ-трансформации"), ("2", "Своя модель и ИИ-сотрудники"), ("3", "Приложение для команды"),
+                     ("4", "Поддержка после запуска")], steps
+    plain = re.sub(r"<!--.*?-->", " ", win, flags=re.S)
+    for w in ("RAG", "RunPod", "дообуч", "Chief AI Officer", "AI Engineer", "Готов", "eady AI", "ащищ", "ecure", "сутки", "1 день", "SLA<"):
+        assert w not in plain, w
+    team = '<p class="tkx-m"><i class="fa-solid fa-user-group" aria-hidden="true"></i><span data-i18n="tkx.team">Делают пять консультантов Andre AI</span></p>'
+    sla = '<p class="tkx-m"><i class="fa-regular fa-clock" aria-hidden="true"></i><span data-i18n="tkx.sla">Неделя после получения доступов</span></p>'
+    assert win.count(sla) == 1 and win.index(team) < win.index(sla) < win.index('id="tkx-go"') and plain.lower().count("недел") == 1
+    assert "'tkx.sla': 'One week once access is in place'," in html
+    assert 'id="tkx-go" href="https://strategy.andre.technology/contour?lang=ru" data-href-ru="https://strategy.andre.technology/contour?lang=ru" ' \
+           'data-href-en="https://strategy.andre.technology/contour?lang=en"' in win
+    assert '<button type="button" class="cx-x tkx-x" id="tkx-x"' in win
+    for k in ("tk.k", "pb.tk", "tkx.h", "tkx.lead", "tkx.per", "tkx.then", "tkx.alt", "tkx.s1", "tkx.d1", "tkx.s4", "tkx.d4", "tkx.team", "tkx.go"):
+        assert "    '%s': " % k in html or ", '%s': " % k in html, k
+    assert "'tkx.then': 'Then $590 a month — servers and support'" in html and "'tkx.s5'" not in html and "'tkx.sup'" not in html
+    for g in ("state.leadOpen || state.cxOpen || state.tkOpen || state.lmOpen || state.mwOpen || menu.classList.contains('open')) return;",
+              "state.leadOpen || state.cxOpen || state.tkOpen || state.lmOpen || state.mwOpen || menu.classList.contains('open') || tx == null) return;",
+              "if (state.cxOpen || state.tkOpen || state.lmOpen || state.mwOpen) return;",
+              "$$('[data-tk-open]').forEach(function (a) { a.addEventListener('click', tkOpen); });"):
+        assert g in html, g
+    assert "@media (prefers-reduced-motion: reduce) { .tkx { animation: none; } }" in html
+
+
+def test_render_closed_contour_window():
+    """FR-SITE315 в Chromium: на телефоне (обычном и невысоком) и компьютере строка «Нужен закрытый контур?» видна в рамке цен над
+    кнопкой и не уходит под кружок; нажатие открывает окно, колесо не уводит с экрана, Esc закрывает окно и оставляет на ценах."""
+    try:
+        import playwright.sync_api  # noqa: F401
+    except ImportError:
+        _skip("нет Playwright")
+    sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import partners_check as C
+    if not os.path.exists(C.CHROMIUM):
+        _skip("нет Chromium: " + C.CHROMIUM)
+    base, _b2, _s, _sub, stop = C.servers()
+    browser = C.launch(C.playwright())
+    try:
+        for size, touch, lang in (((390, 844), True, "ru"), ((360, 640), True, "en"), ((1440, 900), False, "ru")):
+            ctx, pg = C.new_page(browser, size, lang=lang, touch=touch)
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.goto(base + "/?lang=%s#pricing" % lang, wait_until="load")
+            pg.wait_for_function("document.querySelector('.slide.on') && document.querySelector('.slide.on').id === 'pricing'")
+            pg.wait_for_timeout(1200)
+            assert not pg.evaluate("document.documentElement.scrollWidth > innerWidth"), size
+            geo = pg.evaluate("(() => { const R = e => e.getBoundingClientRect(), t = R(document.querySelector('.pb-tk[data-tk-open]')), "
+                              "g = R(document.querySelector('#pb-go')), p = document.querySelector('#bubble-probe'), b = p && p.offsetWidth ? R(p) : null; "
+                              "return { tb: t.bottom, gt: g.top, h: t.height, under: !!b && t.right > b.left && t.bottom > b.top, vh: innerHeight }; })()")
+            assert 0 < geo["h"] < 30 and geo["tb"] <= geo["gt"] and geo["tb"] < geo["vh"], (size, geo)
+            assert not geo["under"], (size, "строка не под кружком", geo)
+            pg.locator("#pricing [data-tk-open]").click()
+            pg.wait_for_timeout(400)
+            assert pg.evaluate("!document.querySelector('#tkx').hidden")
+            pg.mouse.wheel(0, 700)
+            pg.wait_for_timeout(500)
+            assert pg.evaluate("document.querySelector('.slide.on').id") == "pricing", "пока окно открыто, экраны не листаются"
+            pg.keyboard.press("Escape")
+            pg.wait_for_timeout(300)
+            assert pg.evaluate("document.querySelector('#tkx').hidden && document.querySelector('.slide.on').id === 'pricing'")
+            assert not errs, errs
+            ctx.close()
+    finally:
+        browser.close()
+        stop()
+
+
+def test_price_card_has_no_secured_model_label():
+    """FR-SITE309 (владелец 14.12: «Защищенные и модель писать не надо»). В ценах ни замка, ни «Защищённая ИИ-модель» / «Secured AI
+    model» — ни в разметке, ни в переводе, ни в стилях. Названия в рамке нет с FR-SITE329 — «ИИ-трансформация» в заголовке экрана."""
+    html = _html()
+    sec = html[html.index('<section class="slide" id="pricing"'):html.index('</section>', html.index('<section class="slide" id="pricing"'))]
+    assert "pb-name" not in sec and '<span class="pv nw">ИИ-трансформация</span>' in sec
+    assert "fa-lock" not in sec and "pb-lock" not in html and "pb.lock" not in html
+    seen = re.sub(r"/\*.*?\*/", " ", re.sub(r"<!--.*?-->", " ", html, flags=re.S), flags=re.S)
+    assert "Защищённая ИИ-модель" not in seen and "Secured AI model" not in seen
+    for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):
+        h = _read(rel)
+        assert "pb-lock" not in h and "Secured AI model" not in h and ">Защищённая ИИ-модель<" not in h, rel
+
+
+def test_case_note_is_gone():
+    """FR-SITE305 (владелец 13.12: «"компания — собирательный пример, цифры — оценка" — эти все подписи убрать надо»). Подписи нет ни под
+    кейсом, ни в оглавлении кейсов, ни в стилях: сборщик страниц её не пишет."""
+    html = _html()
+    bp = _read("tools/build_case_pages.py")
+    for src in (html, bp, _read("tools/cases/scrolly/page.css")):
+        assert "собирательн" not in src and "composite example" not in src
+    assert "'note'" not in bp and 'class="note"' not in bp and ".step .note" not in _read("tools/cases/scrolly/page.css")
+    for rel in ("cases/index.html", "cases/ru/index.html"):
+        h = _read(rel)
+        assert "собирательн" not in h and "composite" not in h, rel
+
+
+def test_logo_is_served_by_the_site():
+    """FR-SITE11, ред. 13.12 (прогон персонами: на телефоне вместо лого — битая картинка, сторонний хостинг i.ibb.co закрыт сетью). Лого —
+    свой файл `assets/ait-logo.png` (256 px, имя без «_», в корне .nojekyll); сторонних адресов картинок нет ни на главной, ни у собранных
+    страниц, ни у сборщиков."""
+    html = _html()
+    assert '<img src="/assets/ait-logo.png" alt="AIT">' in html
+    assert os.path.exists(os.path.join(_ROOT, ".nojekyll"))
+    from PIL import Image  # noqa: E402 — Pillow нужен и сборке картинок кейсов
+    assert Image.open(os.path.join(_ROOT, "assets", "ait-logo.png")).size == (256, 256)
+    for rel in ("index.html", "about/index.html", "ai-strategy/index.html", "privacy/index.html", "terms/ru/index.html", "cases/index.html",
+                "cases/ru/lg01-01/index.html", "partners/index.html", "tools/build_case_pages.py", "tools/build_legal.py",
+                "tools/build_course_entry.py", "automation/index.html"):
+        assert "i.ibb.co" not in _read(rel), rel
+
+
+def test_preview_is_english_and_current():
+    """FR-SITE307 (владелец 13.12: «мета чини и чтобы вебвью были классные на англ»). Превью ссылки на главную — по-английски и про
+    нынешний оффер (без «Neuronium AI Business OS и 3 месяцев обучения»): заголовок героя, путь от диагностики до ИИ-сотрудников, один
+    платёж (FR-SITE328); картинка 1200×630 — как первый экран (лицо на фиолетово-оранжевом), новый адрес — соцсети не держат прежнюю из кэша. Описание
+    для поиска — по-русски, тем же оффером."""
+    html = _html()
+    head = html.split("</head>")[0]
+    assert "Нейроний и 3 месяца" not in head and "3 months of team training" not in head and "team training with a mentor" not in head
+    og = dict(re.findall(r'<meta (?:property|name)="((?:og|twitter):[a-z:_]+)" content="([^"]*)">', head))
+    assert og["og:title"] == og["twitter:title"] == "AI Transformation of Your Business | Andre AI Technologies"   # FR-SITE328
+    assert og["og:description"] == og["twitter:description"] and "without growing headcount" in og["og:description"]
+    metas = " ".join(re.findall(r'<meta [^>]*content="([^"]*)"', head)) + head[head.index('<script type="application/ld+json">'):head.index("</script>", head.index('<script type="application/ld+json">'))]
+    assert "AI transformation for one payment" in og["og:description"] and "ubscription" not in metas and "одписк" not in metas
+    assert og["og:image"] == og["twitter:image"] == "https://andre.technology/assets/og/home-en.jpg"
+    # подпись картинки — как заголовок: в X/Twitter однажды осталась прежней (прогон персонами 14.12)
+    assert og["og:image:alt"] == og["twitter:image:alt"] == "AI Transformation of Your Business — Andre AI Technologies"
+    assert og["og:locale"] == "en_US" and og["og:locale:alternate"] == "ru_RU" and og["og:image:type"] == "image/jpeg"
+    assert not re.search("[А-Яа-яЁё]", "".join(v for k, v in og.items()))
+    assert '<meta name="description" content="Рост бизнеса без роста штата. ИИ-трансформация за один платёж:' in head   # FR-SITE328
+    assert "<title>ИИ-трансформация бизнеса | Andre AI Technologies</title>" in head
+    from PIL import Image  # noqa: E402
+    im = Image.open(os.path.join(_ROOT, "assets", "og", "home-en.jpg"))
+    assert im.size == (1200, 630) and os.path.getsize(os.path.join(_ROOT, "assets", "og", "home-en.jpg")) < 300 * 1024
+    tpl = _read("tools/og/home-en.html")
+    assert '<span class="v">AI Transformation</span><br>of your <span class="o">business</span>' in tpl and "andre_ai.jpg" in tpl and "$100" not in tpl
+    assert "/assets/og/home-en.jpg" in _read("tools/build_pages.py") and "/assets/og/home-en.jpg" in _read("tools/build_case_pages.py")
+
+
+def test_company_size_does_not_restore_a_stale_choice():
+    """FR-SITE308 (прогон персонами 13.12: «Назад» возвращал ползунок на 25, а цену — за 5) → FR-SITE329: переключатель размера — тоже
+    поля формы, и браузер вернул бы прежний выбор поверх состояния страницы; у каждой ступени `autocomplete="off"`, а отметку и цену
+    ставит один renderCalc."""
+    seg = _pricing()
+    seg = seg[seg.index('id="emp-s"'):seg.index('</div>', seg.index('id="emp-s"'))]
+    assert seg.count('type="radio"') == seg.count('autocomplete="off"') == 4 and seg.count(" checked>") == 1
+
+
+def test_render_company_size_switch():
+    """FR-SITE329 в Chromium (телефон и компьютер, RU и EN): каждая ступень ставит свою цену, адрес кнопки и плашку, рамка при этом не
+    прыгает; после нажатия ↓ листает экраны, а не ступени; с клавиатуры — Tab и стрелки меняют размер; от 250 кнопка открывает заявку
+    «Pricing: 250+ / strategy»; после страницы кейса и «Назад» (FR-SITE308) отметка и цена — одного состояния."""
+    try:
+        import playwright.sync_api  # noqa: F401
+    except ImportError:
+        _skip("нет Playwright")
+    sys.path.insert(0, os.path.join(_ROOT, "tools"))
+    import partners_check as C
+    if not os.path.exists(C.CHROMIUM):
+        _skip("нет Chromium: " + C.CHROMIUM)
+    base, _b2, _s, _sub, stop = C.servers()
+    browser = C.launch(C.playwright())
+    st = ("() => { const R = e => e.getBoundingClientRect(), c = R(document.querySelector('.pb-card')), r = document.querySelector('#emp-s input:checked'), "
+          "t = getComputedStyle(document.querySelector('#emp-s'), '::before').transform, l = R(r.parentNode), s = R(document.querySelector('#emp-s')); "
+          "return { v: r.value, p: document.querySelector('#pb-num').textContent.replace(/\\s/g, ''), h: document.querySelector('#pb-go').getAttribute('href'), "
+          "g: document.querySelector('#pb-go').textContent.trim(), top: Math.round(c.top), ht: Math.round(c.height), i: +document.querySelector('#emp-s').style.getPropertyValue('--i'), "
+          "foc: document.activeElement && document.activeElement.name || '' }; }")
+    try:
+        for size, touch, lang in (((1440, 900), False, "ru"), ((390, 844), True, "en"), ((360, 640), True, "ru")):
+            ctx, pg = C.new_page(browser, size, lang=lang, touch=touch)
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.goto(base + "/?lang=%s#pricing" % lang, wait_until="load")
+            pg.wait_for_function("document.querySelector('.slide.on') && document.querySelector('.slide.on').id === 'pricing'")
+            pg.wait_for_timeout(1200)
+            first = pg.evaluate(st)
+            assert first["v"] == "10" and first["p"] == "100" and first["i"] == 0, (size, first)
+            want = [("100", "500"), ("249", "1000" if lang == "ru" else "1,000"), ("250", "Подоговору" if lang == "ru" else "Byagreement"), ("10", "100")]
+            for k, (v, p) in enumerate(want):
+                pg.click('#emp-s label:has(input[value="%s"])' % v)
+                pg.wait_for_timeout(380)
+                got = pg.evaluate(st)
+                assert got["v"] == v and got["p"] == p and got["i"] == (k + 1) % 4 and got["foc"] == "", (size, got)
+                assert abs(got["top"] - first["top"]) <= 1 and abs(got["ht"] - first["ht"]) <= 1, (size, "рамка не прыгает", first, got)
+                if v == "250":
+                    assert got["h"].startswith("mailto:") and got["g"] == ("Связаться" if lang == "ru" else "Contact us"), got
+                else:
+                    assert got["h"] == "https://strategy.andre.technology/?pkg=strategy&emp=%s&lang=%s" % (v, lang), got
+            if not touch:
+                # с клавиатуры: Tab до переключателя, стрелка — следующая ступень, фокус остаётся
+                pg.focus('#emp-s input[value="10"]')
+                pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(350)
+                kb = pg.evaluate(st)
+                assert kb["v"] == "100" and kb["foc"] == "emp" and pg.evaluate("document.querySelector('.slide.on').id") == "pricing", kb
+                # заявка от 250
+                pg.click('#emp-s label:has(input[value="250"])'); pg.wait_for_timeout(300)
+                pg.click("#pb-go"); pg.wait_for_timeout(500)
+                assert pg.evaluate("document.querySelector('#lead').classList.contains('open') || !document.querySelector('#lead').hidden"), "от 250 — заявка"
+                pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
+                # «Назад» со страницы кейса: заново — по умолчанию, из bfcache — прежнее; разнобоя нет
+                pg.click('#emp-s label:has(input[value="100"])'); pg.wait_for_timeout(350)
+                before = pg.evaluate(st)
+                pg.goto(base + "/cases/ru/m09-03/", wait_until="load")
+                pg.go_back(wait_until="load"); pg.wait_for_timeout(1200)
+                after = pg.evaluate(st)
+                assert (after["v"], after["p"], after["i"]) in (("10", "100", 0), (before["v"], before["p"], before["i"])), (before, after)
+                # мышью — и снова листаем: ↓ уводит на следующий экран
+                pg.click('#emp-s label:has(input[value="249"])'); pg.wait_for_timeout(300)
+                pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(1300)
+                assert pg.evaluate("document.querySelector('.slide.on').id") == "faq", "после мыши стрелки листают экраны"
+            assert not errs, errs
+            ctx.close()
+    finally:
+        browser.close()
+        stop()
+
+
+# ── FR-SITE326: значки и логотип — со своего домена ────────────────────────
 
 FA_CSS = "/assets/fa/css/all.min.css"
 LOGO = "/assets/ait-logo.png"
@@ -3850,7 +4456,7 @@ def _site_html():
 
 
 def test_icons_and_logo_are_self_hosted():
-    """FR-SITE305 (15.12: «i cant see any icons on the site»): Font Awesome и логотип лежат на andre.technology —
+    """FR-SITE326 (15.12: «i cant see any icons on the site»): Font Awesome и логотип лежат на andre.technology —
     cdnjs (Cloudflare) и i.ibb.co в части сетей не открываются, и вместе с ними пропадали все значки и логотип."""
     css = _read(FA_CSS.lstrip("/"))
     assert css.startswith("/*!\n * Font Awesome Free 6.4.2 "), "копия Font Awesome Free 6.4.2 как есть, с лицензией в шапке"
@@ -3907,7 +4513,7 @@ def _env():
 
 
 def test_render_icons_without_outside_hosts():
-    """FR-SITE305: все чужие хосты закрыты (так видит сайт посетитель, у которого не открываются CDN) — значки и логотип всё
+    """FR-SITE326: все чужие хосты закрыты (так видит сайт посетитель, у которого не открываются CDN) — значки и логотип всё
     равно на месте: шрифт Font Awesome загружен, у значка в шапке есть ширина, логотип нарисован."""
     e = _env()
     for path, size, icon in (("/", (1440, 900), "#hdr-q i"), ("/", (390, 844), "#burger i"), ("/about/", (1440, 900), "#hdr-q i"),
@@ -3924,6 +4530,70 @@ def test_render_icons_without_outside_hosts():
             assert w > 0, (path, size, "значок без ширины", w)
             assert logo > 0 or path == "/404.html", (path, size, "логотип не загрузился", logo)
             assert not pg.bad, (path, size, pg.bad[:3])
+        finally:
+            ctx.close()
+
+
+def test_render_sound_is_one_keyboard_stop():
+    """FR-SITE336 (обход персонами 16.12: «первые две остановки Tab — „Включить звук“, дважды подряд»): на первом экране и финале Tab
+    останавливается на звуке один раз — на кнопке плашки, рамка фокуса у неё видна; у кружка плашки нет, остановка — сам кружок."""
+    e = _env()
+    for size, touch in (((1440, 900), False), ((390, 844), True)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang="ru", touch=touch)
+        try:
+            pg.goto(e["base"] + "/", wait_until="load")
+            pg.wait_for_function("() => document.documentElement.classList.contains('head-big')", timeout=8000)
+            stops = []
+            for _ in range(3):
+                pg.keyboard.press("Tab")
+                stops.append(pg.evaluate("() => document.activeElement.id || document.activeElement.className"))
+            assert stops[0] == "snd" and "head" not in stops and stops.count("snd") == 1, (size, stops)
+            pg.evaluate("() => document.querySelector('.snd').focus()")
+            pg.keyboard.press("Enter")
+            assert pg.evaluate("() => document.querySelector('.snd').classList.contains('live')"), (size, "звук с клавиатуры не включился")
+            pg.evaluate("() => { location.hash = 'pricing'; }")
+            pg.wait_for_function("() => document.documentElement.classList.contains('has-bubble')", timeout=8000)
+            assert pg.evaluate("() => document.querySelector('#head').tabIndex") == 0, (size, "до звука у кружка с клавиатуры не дойти")
+            assert pg.evaluate("() => getComputedStyle(document.querySelector('.speaker')).visibility") == "hidden", size
+            assert not pg.bad, (size, pg.bad[:3])
+        finally:
+            ctx.close()
+
+
+def test_render_phone_tabs_are_readable():
+    """FR-SITE327 (прогон персонами 16.12: «вкладки функций на телефоне — 9 px капсом, контраст ниже нормы для чтения»; владелец: «ок»):
+    на телефоне русские подписи вкладок — не мельче 10,5 px на 390 px и 10,2 px на 375, английские (они длиннее) — 9,6 px на 390 и
+    8,7 px на 360; невыбранная — с контрастом не ниже 4,5 : 1 к фону; ни одна подпись не шире своей вкладки, между соседними — не
+    меньше 4 px, страница не шире экрана."""
+    e = _env()
+    # ред. 24.12, FR-SITE337: контраст — и на компьютере (кегль и разрядка там прежние)
+    for lang, size, least in (("ru", (390, 844), 10.5), ("en", (390, 844), 9.6), ("en", (360, 640), 8.7), ("ru", (375, 667), 10.2),
+                              ("ru", (1440, 900), 10.5), ("en", (1024, 768), 9)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang=lang, touch=size[0] < 1000)
+        try:
+            pg.add_init_script("try { localStorage.setItem('ait_lang', '%s'); } catch (e) {}" % lang)
+            pg.goto(e["base"] + "/#playbook", wait_until="load")
+            pg.wait_for_function("() => document.fonts.status === 'loaded'", timeout=8000)
+            pg.wait_for_timeout(600)
+            r = pg.evaluate("""() => {
+                const p = document.querySelector('#playbook .pbx-pick'), bs = [...p.querySelectorAll('button')];
+                const un = bs.find(b => b.getAttribute('aria-checked') !== 'true'), cs = getComputedStyle(un);
+                const ch = c => c.match(/[\\d.]+/g).map(Number), lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+                const L = rgb => 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+                let el = p, bg = null;
+                while (el && !bg) { const c = getComputedStyle(el).backgroundColor; if (!/rgba\\(0, 0, 0, 0\\)|transparent/.test(c)) bg = ch(c); el = el.parentElement; }
+                bg = bg || [5, 5, 5];
+                const fg = ch(cs.color), a = fg.length > 3 ? fg[3] : 1, mix = [0, 1, 2].map(i => fg[i] * a + bg[i] * (1 - a));
+                const l1 = L(mix), l2 = L(bg), spans = bs.map(b => b.querySelector('span').getBoundingClientRect());
+                const wide = bs.filter((b, i) => spans[i].width > b.getBoundingClientRect().width + 0.5).map(b => b.textContent);
+                const touch = spans.filter((s, i) => i % 5 < 4 && s.right > spans[i + 1].left - 4).length;
+                return { fs: parseFloat(cs.fontSize), ratio: (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05), wide, touch,
+                         over: document.documentElement.scrollWidth > document.documentElement.clientWidth };
+            }""")
+            assert r["fs"] >= least, (lang, size, r)
+            assert r["ratio"] >= 4.5, (lang, size, r)
+            assert not r["wide"] and not r["touch"] and not r["over"], (lang, size, r)
+            assert not pg.bad, (lang, size, pg.bad[:3])
         finally:
             ctx.close()
 

@@ -17,11 +17,23 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://andre.technology"
 UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
-# политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283);
-# 15.12: значки и логотип — со своего домена, cdnjs больше не получает запросы посетителей (FR-SITE305); условия — прежние
-UPDATED_BY_KIND = {"privacy": {"en": "December 15, 2026", "ru": "15 декабря 2026"}}
+# Кипр — владелец 14.12: «кипр у нас» (FR-SITE319). Политика изменилась 07.12: формы — через Cloudflare Workers в Telegram и Resend вместо FormSubmit (FR-SITE283); 14.12 — обе страницы:
+# данные компании и безопасность в политике, подписка, оплата и файлы в условиях (FR-SITE318; владелец 14.12: «Все остальное для
+# службы безопасности должно быть в Privacy Policy Terms of Usage»). Тоже 14.12: серверы — Google Cloud в Бельгии (владелец:
+# «это там в Бельгии сервера», FR-SITE321); бесплатны диагностика и первый процесс (FR-SITE322); возврат денег (владелец:
+# «возврат денег надо, как и везде… за потраченные токены только взять, а остальное вернуть», FR-SITE323). Основа возврата —
+# Директива ЕС 2011/83/EU (на Кипре — закон 133(I)/2013): 14 дней на отказ от дистанционного договора; за услугу, начатую
+# по просьбе потребителя, — соразмерная плата (ст. 14(3)); возврат тем же способом оплаты за 14 дней без комиссий. Удержать
+# только израсходованные токены по цене поставщика — не больше соразмерной платы; для компаний условия договорные.
+# «14 дней» в разделе возврата — с неразрывным пробелом: на телефоне «14» оставалось в конце строки (снимки 15.12).
+# 15.12: значки — со своего домена, cdnjs больше не получает запросы посетителей (FR-SITE326) — дата политики 15.12.
+# 23.12: ИИ-трансформация — один платёж, ежемесячная подписка — только на Нейроний (FR-SITE333; владелец: «мы именно
+# ИИ-трансформацию продаём… и месячная подписка уже на Нейроний будет только»). Условия покрывают и то и другое: сайт Нейрония
+# ссылается на эту же страницу. Возврат за 14 дней — одинаковый для обеих оплат. Дата условий — 23.12.
+UPDATED_BY_KIND = {"privacy": {"en": "December 15, 2026", "ru": "15 декабря 2026"},
+                   "terms": {"en": "December 23, 2026", "ru": "23 декабря 2026"}}
 EMAIL = "admin@andre.technology"
-LOGO = "/assets/ait-logo.png"   # своя копия: i.ibb.co в части сетей не открывается (FR-SITE305)
+LOGO = "/assets/ait-logo.png"  # свой файл, не сторонний хостинг (FR-SITE11, ред. 13.12)
 
 PATHS = {
     "privacy": {"en": "/privacy/", "ru": "/privacy/ru/"},
@@ -46,7 +58,8 @@ LEGAL = {
                     "why we collect it and what rights you have.",
             "sections": [
                 ("Who we are", [
-                    "Andre AI Technologies LTD operates the website andre.technology and is the controller of the personal data described here. "
+                    "Andre AI Technologies LTD, a company registered in Cyprus (EU), operates the website andre.technology and is the controller "
+                    "of the personal data described here. We process personal data under the EU General Data Protection Regulation (GDPR). "
                     "Questions about this policy or your data: " + MAIL + ".",
                 ]),
                 ("What we collect", [
@@ -70,13 +83,38 @@ LEGAL = {
                     "- Cloudflare Workers receives form submissions and passes them to us via Telegram and, through Resend, by email.",
                     "- GitHub Pages hosts the site with its icons; Google Fonts delivers fonts.",
                     "- Our email provider stores the messages we receive.",
+                    "- For Andre AI (strategy.andre.technology): Google Cloud hosts our servers, OpenAI and Anthropic provide the AI models, "
+                    "Stripe takes card payments.",
                     "We do not sell personal data and share it only with these providers, or when the law requires it. "
-                    "Some providers are located outside your country; they protect data with standard contractual safeguards.",
+                    "Some providers, including OpenAI, Anthropic and Stripe, process data outside the EU, including in the United States; "
+                    "such transfers are protected by the EU standard contractual clauses or other GDPR safeguards.",
                 ]),
+                ("Company data and security", [
+                    "This section is for your security team: how we handle company data when you work with AI employees in Andre AI "
+                    "(strategy.andre.technology).",
+                    "- <b>Storage.</b> Company data — processes, interview answers, the playbook, AI employee settings — is kept in our database on "
+                    "Google Cloud servers in Belgium (EU). Connections are HTTPS only.",
+                    "- <b>Access keys.</b> Passwords, tokens and keys to your systems are stored in protected form and are not shown in the interface.",
+                    "- <b>AI models.</b> For interviews and AI employees to work, the parts of the data they need are sent to AI model providers — "
+                    "OpenAI and Anthropic — through their APIs. We do not train models on your data, and under these providers’ terms data "
+                    "sent through the API is not used to train their models either.",
+                    "- <b>Private deployment.</b> If data must not leave your company, AI employees work in a private deployment: open models run "
+                    "in your infrastructure or in a dedicated environment of an agreed cloud, and company data is not sent to external "
+                    "model providers.",
+                    "- <b>Who sees the data.</b> Our team’s access to client data is limited to what is needed for the work and support. "
+                    "The consultant running your project sees company materials while the project is open; access ends when it closes. "
+                    "Inside your company you assign the roles.",
+                    "- <b>Retention.</b> The AI call log and usage records are kept for 180 days and then deleted automatically; interview voice "
+                    "recordings — for no longer than 180 days. On request to " + MAIL + " we delete the account and company materials, "
+                    "except records the law requires us to keep.",
+                    "- <b>Payments.</b> Card payments go through Stripe’s payment page: card details are seen by Stripe only, we do not store them.",
+                    "- <b>Documents.</b> We sign an NDA and a data processing agreement (DPA) on request.",
+                    "No system is perfectly secure; if a breach affects your data, we will notify you and the data protection authorities "
+                    "as the law requires.",
+                ], "security"),
                 ("Our other services", [
-                    "The AI diagnostic (maturity.andre.technology), AI strategy workspace (strategy.andre.technology), Neuronium (neuronium.ai) "
-                    "and our Telegram bot are separate services with their own terms. Links to social networks lead to sites "
-                    "governed by their own policies.",
+                    "The AI diagnostic (maturity.andre.technology), Neuronium (neuronium.ai) and our Telegram bot are separate services "
+                    "with their own terms. Links to social networks lead to sites governed by their own policies.",
                 ]),
                 ("How long we keep it", [
                     "Requests and correspondence — as long as needed to handle them and for up to 3 years afterwards for our records. "
@@ -85,7 +123,8 @@ LEGAL = {
                 ("Your rights", [
                     "You may request access to your data, its correction or deletion, restriction of or objection to processing, "
                     "and a copy in a portable format; you may withdraw consent at any time. Write to " + MAIL + " — we answer within 30 days. "
-                    "You also have the right to complain to your data protection authority.",
+                    "You also have the right to complain to a data protection authority — in Cyprus, the Commissioner for Personal Data "
+                    "Protection — or to the authority of your country.",
                 ]),
                 ("Children", [
                     "The site is intended for businesses and is not directed at children under 16. We do not knowingly collect their data.",
@@ -101,7 +140,8 @@ LEGAL = {
                     "зачем и какие у вас есть права.",
             "sections": [
                 ("Кто мы", [
-                    "Andre AI Technologies LTD — владелец сайта andre.technology и оператор описанных здесь персональных данных. "
+                    "Andre AI Technologies LTD — компания, зарегистрированная на Кипре (ЕС), владелец сайта andre.technology и оператор "
+                    "описанных здесь персональных данных. Персональные данные мы обрабатываем по Общему регламенту ЕС о защите данных (GDPR). "
                     "Вопросы о политике и ваших данных: " + MAIL + ".",
                 ]),
                 ("Что мы собираем", [
@@ -125,12 +165,38 @@ LEGAL = {
                     "- Cloudflare Workers принимает отправленные формы и передаёт их нам в Telegram и через Resend — на почту.",
                     "- GitHub Pages размещает сайт вместе со значками; Google Fonts отдаёт шрифты.",
                     "- Наш почтовый сервис хранит полученные письма.",
+                    "- Для Andre AI (strategy.andre.technology): Google Cloud — наши серверы, OpenAI и Anthropic — ИИ-модели, "
+                    "Stripe — оплата картой.",
                     "Мы не продаём персональные данные и передаём их только этим сервисам или по требованию закона. "
-                    "Часть сервисов находится за пределами вашей страны; данные у них защищены стандартными договорными гарантиями.",
+                    "Часть сервисов, в том числе OpenAI, Anthropic и Stripe, обрабатывает данные за пределами ЕС, в том числе в США; "
+                    "такая передача защищена стандартными договорными условиями ЕС или другими гарантиями GDPR.",
                 ]),
+                ("Данные компании и безопасность", [
+                    "Этот раздел — для вашей службы безопасности: как мы обращаемся с данными компании, когда вы работаете "
+                    "с ИИ-сотрудниками в Andre AI (strategy.andre.technology).",
+                    "- <b>Хранение.</b> Данные компании — процессы, ответы интервью, плейбук, настройки ИИ-сотрудников — хранятся в нашей базе "
+                    "на серверах Google Cloud в Бельгии (ЕС). Соединение — только по HTTPS.",
+                    "- <b>Ключи доступа.</b> Пароли, токены и ключи от ваших систем хранятся в защищённом виде и не показываются в интерфейсе.",
+                    "- <b>ИИ-модели.</b> Чтобы работали интервью и ИИ-сотрудники, нужные части данных передаются поставщикам ИИ-моделей — "
+                    "OpenAI и Anthropic — через их API. Мы не обучаем модели на ваших данных, а по условиям этих поставщиков данные, "
+                    "переданные через API, не используются и для обучения их моделей.",
+                    "- <b>Закрытый контур.</b> Если данные не должны покидать компанию, ИИ-сотрудники работают в закрытом контуре: открытые модели "
+                    "разворачиваются в вашей инфраструктуре или в выделенной среде согласованного облака, и данные компании внешним "
+                    "поставщикам моделей не передаются.",
+                    "- <b>Кто видит данные.</b> Доступ нашей команды к данным клиентов ограничен тем, что нужно для работы и поддержки. "
+                    "Консультант, который ведёт ваш проект, видит материалы компании, пока проект открыт; после закрытия доступ прекращается. "
+                    "Внутри компании роли расставляете вы.",
+                    "- <b>Сроки.</b> Журнал вызовов ИИ и записи об использовании хранятся 180 дней и затем удаляются автоматически, голосовые "
+                    "записи интервью — не дольше 180 дней. По запросу на " + MAIL + " удаляем аккаунт и материалы компании, кроме записей, "
+                    "которые закон обязывает хранить.",
+                    "- <b>Оплата.</b> Оплата картой проходит на странице Stripe: данные карты видит только Stripe, мы их не храним.",
+                    "- <b>Документы.</b> NDA и договор об обработке данных (DPA) подписываем по запросу.",
+                    "Полностью защищённых систем не бывает; если утечка затронет ваши данные, мы сообщим вам и органам по защите данных, "
+                    "как требует закон.",
+                ], "security"),
                 ("Наши другие сервисы", [
-                    "ИИ-диагностика (maturity.andre.technology), кабинет ИИ-стратегии (strategy.andre.technology), Нейроний (neuronium.ai) "
-                    "и наш Telegram-бот — отдельные сервисы со своими условиями. Ссылки на соцсети ведут на сайты с их собственными политиками.",
+                    "ИИ-диагностика (maturity.andre.technology), Нейроний (neuronium.ai) и наш Telegram-бот — отдельные сервисы "
+                    "со своими условиями. Ссылки на соцсети ведут на сайты с их собственными политиками.",
                 ]),
                 ("Сколько мы храним данные", [
                     "Запросы и переписку — сколько нужно для ответа и до 3 лет после него для нашего учёта. "
@@ -139,7 +205,8 @@ LEGAL = {
                 ("Ваши права", [
                     "Вы можете запросить доступ к своим данным, их исправление или удаление, ограничение обработки или возразить против неё, "
                     "получить копию в переносимом формате и в любой момент отозвать согласие. Напишите на " + MAIL + " — ответим в течение 30 дней. "
-                    "Вы также вправе пожаловаться в орган по защите персональных данных.",
+                    "Вы также вправе пожаловаться в орган по защите персональных данных — на Кипре это Уполномоченный по защите персональных "
+                    "данных (Commissioner for Personal Data Protection) — или в орган вашей страны.",
                 ]),
                 ("Дети", [
                     "Сайт предназначен для бизнеса и не рассчитан на детей младше 16 лет. Мы сознательно не собираем их данные.",
@@ -157,13 +224,40 @@ LEGAL = {
                     "By using the site you agree to them.",
             "sections": [
                 ("About the site", [
-                    "The site describes our AI transformation services: AI maturity diagnostic, AI strategy, the Neuronium AI platform, "
-                    "team training and consulting. It is provided for information and to let you contact us.",
+                    "The site describes our services: AI transformation of your business — the AI maturity assessment, process mapping, the "
+                    "playbook and AI employees for your processes — as well as Neuronium, private deployment and consulting. It is provided "
+                    "for information and to let you contact us.",
                 ]),
                 ("Prices and services", [
                     "Prices on the site are indicative and may change. A service is provided only under a separate agreement, offer "
-                    "or invoice, which sets its exact scope, price and terms; it prevails over the site. The free AI diagnostic is offered "
-                    "as long as it is available and may be changed or discontinued.",
+                    "or invoice, which sets its exact scope, price and terms; it prevails over the site. The free AI diagnostic and first process are "
+                    "offered as long as we offer them and may be changed or discontinued.",
+                ]),
+                ("Payment", [
+                    "- <b>AI transformation</b> is a one-time payment; its price depends on your company’s headcount. Nothing renews.",
+                    "- <b>Neuronium</b> (neuronium.ai), where your AI employees can work, is a separate monthly subscription. You can turn off "
+                    "auto-renewal at any time: the subscription runs to the end of the paid month, and no further charges are made.",
+                    "- Payment is by card through Stripe, in US dollars or euros; an invoice is available on request.",
+                ]),
+                ("Refunds", [
+                    "- <b>14\u00a0days.</b> If AI transformation or Neuronium isn’t right for you, write to us within 14\u00a0days of your first "
+                    "payment and we’ll refund it. We keep only the cost of the AI models your company has already used (tokens), at their providers’ prices, "
+                    "and send you the breakdown. This is available once per company.",
+                    "- <b>How.</b> Write to " + MAIL + " from the email address on your order. We refund to the same card "
+                    "within 14\u00a0days, with no fees.",
+                    "- <b>After 14\u00a0days.</b> The one-time payment and months already paid are not refunded; you can cancel Neuronium, and the "
+                    "subscription won’t renew.",
+                    "- <b>If we fall short.</b> If the service was down through our fault or we didn’t deliver what was agreed, we refund "
+                    "a proportionate part of the fee — after 14\u00a0days too.",
+                    "- <b>Private deployment.</b> Governed by its agreement; unless it says otherwise, we refund the deployment fee in full "
+                    "before work starts, and after that minus the work done and the servers already paid for on your behalf.",
+                    "- <b>Consumers.</b> If you buy as an individual, these rules don’t limit your statutory rights, including the right "
+                    "to withdraw from a distance contract within 14\u00a0days. A message in any form is enough.",
+                ], "refund"),
+                ("Your data and files", [
+                    "Your company data and results — the playbook and the AI employee files (build guide, PDF and the repository in your "
+                    "own GitHub) — belong to you and stay with you, with or without a Neuronium subscription. How we protect company data is "
+                    "described in the <a href=\"/privacy/#security\">Privacy Policy</a>.",
                 ]),
                 ("No professional advice", [
                     "Materials on the site, including case examples, are general information and not legal, financial or investment advice. "
@@ -189,9 +283,9 @@ LEGAL = {
                     "How we handle personal data is described in the <a href=\"/privacy/\">Privacy Policy</a>.",
                 ]),
                 ("Changes and governing law", [
-                    "We may update these terms; the date of the latest version is shown at the top of the page. The terms are governed by "
-                    "the law of the country where Andre AI Technologies LTD is registered, unless mandatory consumer law of your country "
-                    "provides otherwise.",
+                    "We may update these terms; the date of the latest version is shown at the top of the page. Andre AI Technologies LTD "
+                    "is registered in Cyprus; the terms are governed by the law of the Republic of Cyprus, unless mandatory consumer law of "
+                    "your country provides otherwise.",
                 ]),
             ],
         },
@@ -201,13 +295,41 @@ LEGAL = {
                     "Пользуясь сайтом, вы с ними соглашаетесь.",
             "sections": [
                 ("О сайте", [
-                    "Сайт рассказывает о наших услугах ИИ-трансформации: ИИ-диагностике, ИИ-стратегии, ИИ-платформе Нейроний, "
-                    "обучении команды и консалтинге. Он носит информационный характер и помогает связаться с нами.",
+                    "Сайт рассказывает о наших услугах — ИИ-трансформации бизнеса: ИИ-диагностике, систематизации процессов, плейбуке "
+                    "и ИИ-сотрудниках под ваши процессы, — а также о Нейронии, закрытом контуре и консалтинге. Он носит информационный "
+                    "характер и помогает связаться с нами.",
                 ]),
                 ("Цены и услуги", [
                     "Цены на сайте ориентировочные и могут меняться. Услуга оказывается только по отдельному договору, оферте или счёту — "
-                    "в них указаны точный объём, цена и условия, и они имеют приоритет над сайтом. Бесплатная ИИ-диагностика доступна, "
-                    "пока мы её предлагаем, и может быть изменена или прекращена.",
+                    "в них указаны точный объём, цена и условия, и они имеют приоритет над сайтом. Бесплатные ИИ-диагностика и первый "
+                    "процесс доступны, пока мы их предлагаем, и могут быть изменены или прекращены.",
+                ]),
+                ("Оплата", [
+                    "- <b>ИИ-трансформация</b> — один платёж, цена зависит от числа сотрудников компании. Автопродления нет.",
+                    "- <b>Нейроний</b> (neuronium.ai), где могут работать ваши ИИ-сотрудники, — отдельная ежемесячная подписка. Автопродление "
+                    "можно отключить в любой момент: подписка работает до конца оплаченного месяца, дальше списаний нет.",
+                    "- Оплата — картой через Stripe, в долларах или евро; по запросу — по счёту.",
+                ]),
+                ("Возврат денег", [
+                    "- <b>14\u00a0дней.</b> Если ИИ-трансформация или Нейроний не подошли, напишите нам в течение 14\u00a0дней после первой "
+                    "оплаты — вернём деньги. "
+                    "Удержим только стоимость ИИ-моделей, которые ваша компания уже израсходовала (токены), по ценам их поставщиков, "
+                    "и пришлём расшифровку. Так можно один раз для компании.",
+                    "- <b>Как вернуть.</b> Напишите на " + MAIL + " с адреса, на который оформлен заказ. Деньги вернём на ту же "
+                    "карту в течение 14\u00a0дней, без комиссий.",
+                    "- <b>После 14\u00a0дней.</b> Разовый платёж и уже оплаченные месяцы не возвращаются; подписку на Нейроний можно отменить, и она "
+                    "не продлится.",
+                    "- <b>Если подвели мы.</b> Если сервис не работал по нашей вине или мы не сделали оговорённое, вернём соразмерную "
+                    "часть платы — и после 14\u00a0дней.",
+                    "- <b>Закрытый контур.</b> По его договору; если в нём не сказано иное, плату за внедрение вернём полностью, пока мы "
+                    "не начали работу, а после — за вычетом сделанной работы и серверов, уже оплаченных за вас.",
+                    "- <b>Потребителям.</b> Если вы покупаете как частное лицо, эти правила не ограничивают ваших прав по закону, в том "
+                    "числе права отказаться от договора, заключённого дистанционно, в течение 14\u00a0дней. Достаточно написать в свободной форме.",
+                ], "refund"),
+                ("Ваши данные и файлы", [
+                    "Данные компании и результаты — плейбук и файлы ИИ-сотрудников (книга сборки, PDF и репозиторий в вашем GitHub) — "
+                    "принадлежат вам и остаются у вас, есть у вас подписка на Нейроний или нет. Как мы защищаем данные компании — "
+                    "в <a href=\"/privacy/ru/#security\">Политике конфиденциальности</a>.",
                 ]),
                 ("Не профессиональная консультация", [
                     "Материалы сайта, включая примеры кейсов, — общая информация, а не юридическая, финансовая или инвестиционная консультация. "
@@ -233,8 +355,9 @@ LEGAL = {
                     "Как мы обращаемся с персональными данными, описано в <a href=\"/privacy/ru/\">Политике конфиденциальности</a>.",
                 ]),
                 ("Изменения и применимое право", [
-                    "Мы можем обновлять эти условия; дата последней редакции указана в начале страницы. К условиям применяется право страны "
-                    "регистрации Andre AI Technologies LTD, если обязательные нормы о защите прав потребителей вашей страны не предусматривают иного.",
+                    "Мы можем обновлять эти условия; дата последней редакции указана в начале страницы. Andre AI Technologies LTD "
+                    "зарегистрирована на Кипре; к условиям применяется право Республики Кипр, если обязательные нормы о защите прав потребителей "
+                    "вашей страны не предусматривают иного.",
                 ]),
             ],
         },
@@ -260,6 +383,8 @@ CSS = """
   .upd { margin: 0 0 1.8rem; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx3); }
   .lead { margin: 0 0 2.2rem; font-size: 16px; color: var(--tx2); }
   h2 { margin: 2.2rem 0 0.7rem; font-size: 15px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
+  h2[id] { scroll-margin-top: 5.5rem; }
+  li b { color: #fff; font-weight: 700; }
   h2::before { content: ''; display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.7rem; border-radius: 50%; background: linear-gradient(135deg, var(--p), var(--o)); vertical-align: 0.08em; }
   p, li { color: var(--tx2); } p { margin: 0 0 0.8rem; }
   ul { margin: 0 0 0.8rem; padding-left: 1.2rem; } li { margin: 0 0 0.45rem; } li::marker { color: var(--o2); }
@@ -322,8 +447,10 @@ PAGE = """<!DOCTYPE html>
 """
 
 
-def _section(title, items):
-    out = ["  <h2>%s</h2>" % html.escape(title)]
+def _section(title, items, anchor=None):
+    """Раздел: заголовок, абзацы и списки. anchor — id заголовка, на него ссылаются извне (FR-SITE318: FAQ «Это безопасно?» и условия
+    ведут на «Данные компании и безопасность» — /privacy/#security)."""
+    out = ["  <h2%s>%s</h2>" % (' id="%s"' % anchor if anchor else "", html.escape(title))]
     ul = []
     for it in items:
         if it.startswith("- "):
@@ -349,7 +476,7 @@ def build():
                 css=CSS, home="/?lang=%s" % lang, logo=LOGO, ui_home=ui["home"],
                 en_on=" active" if lang == "en" else "", ru_on=" active" if lang == "ru" else "",
                 ui_updated=ui["updated"], updated=UPDATED_BY_KIND.get(kind, UPDATED)[lang], lead=doc["lead"],
-                body="\n".join(_section(t, items) for t, items in doc["sections"]),
+                body="\n".join(_section(*sec) for sec in doc["sections"]),
                 copy=ui["copy"], other_href=PATHS[other][lang], other=ui["other"] if kind == "privacy" else ui["other_p"],
                 email=EMAIL)
             rel = PATHS[kind][lang].strip("/") + "/index.html"

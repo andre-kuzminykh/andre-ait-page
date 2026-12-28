@@ -37,11 +37,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_case_flows as BF  # noqa: E402  схемы кейсов (FR-SITE288)
 
 SITE = 'https://andre.technology'
-LOGO = '/assets/ait-logo.png'   # значки и логотип — со своего домена: cdnjs и i.ibb.co в части сетей не открываются (FR-SITE305)
-OG = SITE + '/assets/og/andre-ai-technologies.png'
+LOGO = '/assets/ait-logo.png'   # значки и логотип — со своего домена: cdnjs и сторонний хостинг картинок в части сетей не открываются (FR-SITE11, FR-SITE326)
+OG = SITE + '/assets/og/home-en.jpg'   # превью главной (FR-SITE307)
 IMG_DIR = os.path.join(ROOT, 'assets', 'cases', 'img')   # картинки сценариев (FR-SITE289) — tools/build_case_images.py
 THUMB_DIR = os.path.join(ROOT, 'assets', 'cases', 'thumb')   # их миниатюры для карточек (FR-SITE290)
 DIAG = {'ru': 'https://maturity.andre.technology/?lang=ru', 'en': 'https://maturity.andre.technology/'}
+# «Начать ИИ-трансформацию» и кнопка шапки — во вход стратегии, как на главной (FR-SITE306; владелец 13.12: «в стратегию пока веди»):
+# с pkg продукт ведёт гостя во вход стратегии, а не в тест зрелости (FR-SITE140); pkg=interview — с бесплатного первого процесса,
+# как обещает конец кейса, а не с окна оплаты (FR-SITE330)
+ENTRY = {l: 'https://strategy.andre.technology/?pkg=interview&lang=' + l for l in ('ru', 'en')}
 CASE_ID = re.compile(r'^(?:s|m|sm|md|lg)\d{2}-\d{2}$')
 SEGS = ['s', 'm', 'sm', 'md', 'lg']
 STRIP = 24  # кейсов в ленте «Похожие кейсы»: весь этот бизнес (9), дальше — та же задача у бизнеса близкого размера
@@ -54,11 +58,10 @@ UI = {
         'hub_title': '1000 кейсов ИИ-трансформации для бизнеса | Andre AI Technologies',
         'hub_h1': '1000 кейсов ИИ-трансформации',
         'hub_desc': 'Как бизнес передаёт рутину ИИ-агентам и растёт без роста штата: 100 видов бизнеса — от одного человека до '
-                    'крупных компаний, по 10 сценариев на каждый. Компании — собирательные примеры, цифры — оценка для такого бизнеса.',
+                    'крупных компаний, по 10 сценариев на каждый.',
         'ph': 'Опишите вашу задачу', 'search': 'Поиск кейсов', 'close': 'Закрыть поиск',
         'none': 'Такого кейса пока нет — напишите Андрею, разберём вашу задачу.', 'write': 'Написать Андрею',
         'how': 'Как это делают ИИ-агенты', 'hum': 'Что остаётся человеку', 'was': 'Как было', 'sys': 'Системы',
-        'note': 'Типовой сценарий: компания — собирательный пример, цифры — оценка для такого бизнеса.',
         'cta': 'Начать с бесплатной диагностики', 'talk': 'Обсудить такой процесс',
         'rel': 'Похожие кейсы', 'prev': 'Назад', 'next': 'Дальше',
         # страница-скроллителлинг (FR-SITE288)
@@ -69,7 +72,11 @@ UI = {
         'people': 'Что остаётся людям', 'total': 'Итог', 'agents': 'ИИ-агенты', 'nu': 'Нюанс',
         'overview': 'Итого в месяц — {h} работы людей и {m} стоимости труда. {k} — {v}.',
         'totals': '{k}: {a} → {b}. Людям нужно {h1} в месяц вместо {h0}, стоимость труда — {m1} вместо {m0}. ИИ-агенты делают {n} шагов.',
-        'offer': 'Постройте AI-First компанию. Начните с ИИ-диагностики и ИИ-стратегии вашего бизнеса.',
+        # финал кейса — как главная (FR-SITE316; ред. 23.12 — FR-SITE328): «без роста штата», бесплатное начало и ИИ-трансформация за один платёж
+        # бесплатны диагностика и первый процесс — как в ценах и на последнем экране главной (FR-SITE322; владелец 14.12: «бесплатный
+        # первый процесс… должен быть написан, да, везде, где можно»)
+        # перед тире — неразрывный пробел: на компьютере строка начиналась с «— ИИ-сотрудники…» (снимки 15.12)
+        'offer': 'Масштабируйте бизнес без роста штата. Диагностика и первый процесс\u00a0— бесплатно, дальше\u00a0— ИИ-трансформация за один платёж.',
         'by': '2026 &copy; Andre AI Technologies',
     },
     'en': {
@@ -77,12 +84,10 @@ UI = {
         'hub_title': '1,000 AI transformation cases for business | Andre AI Technologies',
         'hub_h1': '1,000 AI transformation cases',
         'hub_desc': 'How businesses hand routine work to AI agents and grow without growing headcount: 100 kinds of business — from '
-                    'one-person to large companies, 10 scenarios each. The companies are composite examples, the numbers are '
-                    'estimates for this kind of business.',
+                    'one-person to large companies, 10 scenarios each.',
         'ph': 'Describe your task', 'search': 'Search cases', 'close': 'Close search',
         'none': 'No such case yet — message Andre and we’ll work through your task.', 'write': 'Message Andre',
         'how': 'How AI agents do it', 'hum': 'What stays with people', 'was': 'How it was', 'sys': 'Systems',
-        'note': 'A typical scenario: the company is a composite example, the numbers are estimates for this kind of business.',
         'cta': 'Start with the free assessment', 'talk': 'Discuss this process',
         'rel': 'Similar cases', 'prev': 'Back', 'next': 'Next',
         'kicker': 'Case', 'read': 'Read the case', 'go': 'Start AI transformation', 'diag': 'AI Transformation', 'up': 'Top', 'lang': 'Language',
@@ -90,7 +95,7 @@ UI = {
         'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents', 'nu': 'The catch',
         'overview': 'In total — {h} of people’s work and {m} of labour a month. {k}: {v}.',
         'totals': '{k}: {a} → {b}. People need {h1} a month instead of {h0}, labour costs {m1} instead of {m0}. AI agents do {n} steps.',
-        'offer': 'Build an AI-First company. Start with an AI assessment and AI strategy for your business.',
+        'offer': 'Scale your business, not your headcount. The assessment and your first process are free\u00a0— then AI transformation for one payment.',
         'by': '2026 &copy; Andre AI Technologies',
     },
 }
@@ -428,7 +433,6 @@ h2 { margin: 2rem 0 0.6rem; font-size: 16px; line-height: 1.4; font-weight: 700;
 .sys { margin: 0.7rem 0 0; font-size: 13px; line-height: 1.6; color: var(--tx3); }
 .prob { margin: 0 0 1rem; font-size: 16px; line-height: 1.65; color: var(--tx2); }
 .qq { margin: 0 0 0.6rem; font-size: 16px; line-height: 1.55; font-weight: 600; color: #fff; }
-.note { margin: 0.4rem 0 0; font-size: 12px; line-height: 1.6; color: var(--tx3); }
 .list, .row { list-style: none; margin: 0; padding: 0; }
 .list .tail { grid-column: 1 / -1; height: 1px; } /* метка конца списка: подошла к экрану — догружаются следующие кейсы */
 /* карточка кейса — картинка сценария и заголовок, без описаний (владелец 10.12: «карточки с картинками… только тайтлы и картинка»,
@@ -609,7 +613,6 @@ def case_page(lang, d, c, sc=None):
         '  <h2>%s</h2>' % ui['was'],
         '  <p class="qq">%s</p>' % e(c[3]),
         '  <p class="prob">%s</p>' % e(c[6]),
-        '  <p class="note">%s</p>' % e(ui['note']),
     ] + strip(lang, d, c) + [
         '  <div class="act"><a class="btn" href="%s"><span>%s</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>'
         '<a class="link" href="/?lang=%s&amp;ask=%s#cases"><span>%s</span><i class="fa-regular fa-paper-plane" aria-hidden="true"></i></a></div>'
@@ -748,23 +751,22 @@ def sc_blocks(lang, c, x):
     out.append(('human', [('h', ui['people']), P(c[8])]))
     out.append(('totals', [('h', ui['total']),
                            P(sentence(ui['totals'].format(k=c[11], a=k0, b=k1, h0=m[1]['old'], h1=m[1]['now'], m0=m[2]['old'], m1=m[2]['now'],
-                                                          n=m[3]['now']))),
-                           ('note', e(ui['note']))]))
+                                                          n=m[3]['now'])))]))
     return out
 
 
 def sc_html(items):
     tag = {'h': '<h2>%s</h2>', 'q': '<p class="q">%s</p>', 'p': '<p>%s</p>', 'co': '<p class="co">%s</p>', 'ag': '<ul class="ag">%s</ul>',
-           'sys': '<p class="sys">%s</p>', 'note': '<p class="note">%s</p>', 'nu': '%s'}
+           'sys': '<p class="sys">%s</p>', 'nu': '%s'}
     return ''.join(tag[k] % v for k, v in items)
 
 
-KN_MAX = 9   # длиннее — число карточки на телефоне 390 px шире самой карточки (FR-SITE329)
+KN_MAX = 9   # длиннее — число карточки на телефоне 390 px шире самой карточки (FR-SITE342)
 
 
 def kpis_html(mets):
     """Итоги на титуле: было (зачёркнуто) → стало, подпись; число докручивает page.js. Длинному числу («1 business day», «10 тыс.
-    коробок») — --n знаков: кегль по ширине карточки (FR-SITE329); с запасом на «было» — оно видно, пока число докручивается."""
+    коробок») — --n знаков: кегль по ширине карточки (FR-SITE342); с запасом на «было» — оно видно, пока число докручивается."""
     out = []
     for k, m in enumerate(mets):
         cap = m['caps'][1] or m['caps'][0]
@@ -820,7 +822,7 @@ def scrolly_page(lang, d, c, x):
         % (ui['lang'], lang.upper(), CARET),
         '        <div class="lang-m" id="lang-m" hidden>%s%s</div>' % langs,
         '      </div>',
-        '      <a class="btn cta" href="%s">%s%s</a>' % (DIAG[lang], ui['diag'], ARROW),
+        '      <a class="btn cta" href="%s">%s%s</a>' % (e(ENTRY[lang]), ui['diag'], ARROW),
         '    </div>',
         '  </div>',
         '</header>',
@@ -836,7 +838,7 @@ def scrolly_page(lang, d, c, x):
         '    <p class="lead rise" style="--d:2">%s</p>' % ' '.join('<span class="s">%s</span>' % e(t) for t in sentences(c[15])),
         '    <div class="kpis">%s</div>' % kpis_html(x['mets']),
         '    <div class="actions rise" style="--d:7">',
-        '      <a class="btn" href="%s">%s%s</a>' % (DIAG[lang], ui['go'], ARROW),
+        '      <a class="btn" href="%s">%s%s</a>' % (e(ENTRY[lang]), ui['go'], ARROW),
         '      <a class="link more" href="#story">%s%s</a>' % (ui['read'], DOWN),
         '    </div>',
         '  </div>',
@@ -859,7 +861,7 @@ def scrolly_page(lang, d, c, x):
         '  <h2 class="of-h of-r" id="of-h" style="--d:0;--n:%d">%s</h2>' % (pn, punch),
         '  <div class="of-cw of-r" style="--d:1"><div class="of-card">',
         '    ' + offer_html(ui['offer']),
-        '    <a class="btn" href="%s">%s%s</a>' % (DIAG[lang], ui['go'], ARROW),
+        '    <a class="btn" href="%s">%s%s</a>' % (e(ENTRY[lang]), ui['go'], ARROW),
         '  </div></div>',
         '  <p class="by of-r" style="--d:2">%s</p>' % ui['by'],
         '</section>',

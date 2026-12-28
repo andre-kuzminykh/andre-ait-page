@@ -47,7 +47,8 @@ except ImportError:  # запуск без pytest: python3 tests/test_partners.p
 NIKA, LUKAS, ARUZHAN = "example-nika-vetrova", "example-lukas-brenner", "example-aruzhan-seitova"
 BEST = [NIKA, LUKAS, ARUZHAN]
 RELAY_TEST = "https://relay.test"  # FR-SITE283: адрес ретранслятора на стенде (window.AIT_RELAY)
-LOGO_URL = "ait-logo.png"  # FR-SITE305: копия assets/ait-logo.png рядом — путь от корня на поддомене ушёл бы в /partners/
+# FR-SITE11, ред. 13.12: логотип — свой файл рядом (относительный путь работает и на поддомене, NFR-SITE110), не сторонний хостинг
+LOGO_URL = "ait-logo.png"
 
 
 def _read(rel):
@@ -132,13 +133,12 @@ def test_style_tokens_match_the_main_page():
 
 
 def test_no_dead_links_and_logo_like_the_main_page():
-    """FR-SITE120, FR-SITE11: без заглушек; логотип — тот же, что на главной (FR-SITE305: своя копия
-    рядом, байт в байт как assets/ait-logo.png)."""
+    """FR-SITE120, FR-SITE11: без заглушек; логотип — тот же файл, что на главной, копией рядом (ред. 13.12)."""
     html = _html()
     assert 'href="#"' not in html and "заглушк" not in html.lower()
     assert 'src="%s"' % LOGO_URL in html
-    with open(os.path.join(_ROOT, "partners", LOGO_URL), "rb") as a, open(os.path.join(_ROOT, "assets/ait-logo.png"), "rb") as b:
-        assert a.read() == b.read(), "логотип партнёров должен совпадать с логотипом главной"
+    with open(os.path.join(_ROOT, "partners", LOGO_URL), "rb") as a, open(os.path.join(_ROOT, "assets", "ait-logo.png"), "rb") as b:
+        assert a.read() == b.read(), "копия логотипа главной"
     logo = re.search(r'<a class="logo" href="([^"]+)" data-href-ru="([^"]+)" data-href-en="([^"]+)"', html)
     assert logo and logo.groups() == ("https://andre.technology/?lang=ru", "https://andre.technology/?lang=ru", "https://andre.technology/")
     for anchor in re.findall(r'href="#([\w-]+)"', html):
@@ -608,7 +608,8 @@ _B = {}
 
 
 def _skip(msg):
-    if pytest is not None:
+    # pytest.skip — только под самим pytest: при запуске файлом его пропуск никто не ловит, и прогон обрывался на первом же тесте
+    if pytest is not None and os.environ.get("PYTEST_CURRENT_TEST"):
         pytest.skip(msg)
     raise Skip(msg)
 
