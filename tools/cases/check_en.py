@@ -99,6 +99,9 @@ def check(code, subs, data):
                 if re.match(r'\s*(?:(?:до|по|или|–|—|-)\s*\d+(?:[.,]\d+)?\s*)?(?:тыс\.?|млн|млрд)?\s*(?:₽|руб)', ru[m.end():m.end() + 30]):
                     continue
                 n = float(m.group(0).replace(',', '.'))
+                # «в 5 раз меньше» по-английски — “80% less”: “5x less” носители читают как рекламу или ошибку (FR-SITE361, персоны 29.12)
+                if n > 1 and re.match(r'\s*раза?\b', ru[m.end():]) and round(100 * (1 - 1 / n)) in en:
+                    continue
                 tail = ru[m.end():m.end() + 6].strip().lower()
                 # «с 9 до 14 тысяч» — у 9 тот же множитель, что у 14
                 span = re.sub(r'^\s*(?:до|по|или|–|—|-)\s*\d+(?:[.,]\d+)?\s*', '', ru[m.end():m.end() + 24]).strip().lower()

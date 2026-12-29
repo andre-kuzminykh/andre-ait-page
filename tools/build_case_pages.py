@@ -49,7 +49,7 @@ DIAG = {'ru': 'https://maturity.andre.technology/?lang=ru', 'en': 'https://matur
 ENTRY = {l: 'https://strategy.andre.technology/?pkg=interview&lang=' + l for l in ('ru', 'en')}
 CASE_ID = re.compile(r'^(?:s|m|sm|md|lg)\d{2}-\d{2}$')
 SEGS = ['s', 'm', 'sm', 'md', 'lg']
-STRIP = 24  # кейсов в ленте «Похожие кейсы»: весь этот бизнес (9), дальше — та же задача у бизнеса близкого размера
+STRIP = 24  # кейсов в ленте «Похожие кейсы»: ближайшие по смыслу (FR-SITE364)
 # карта сайта: собранные страницы, у которых свой адрес и canonical на себя; главная — одна (у неё язык в ?lang=)
 PAGES = ['/', '/about/', '/about/ru/', '/ai-strategy/', '/ai-strategy/ru/', '/privacy/', '/privacy/ru/', '/terms/', '/terms/ru/']
 
@@ -89,7 +89,7 @@ UI = {
         'rel': 'Similar cases', 'prev': 'Back', 'next': 'Next',
         'go': 'Start AI transformation', 'diag': 'AI Transformation', 'up': 'Top', 'lang': 'Language',
         'now': 'After',
-        'offer': 'Scale your business, not your headcount. The assessment and your first process are free\u00a0— then an AI transformation plan built around your company.',
+        'offer': 'Scale your business, not your headcount. The assessment and your first process are free. Then you get an AI transformation plan built around your company.',
         'by': '2026 &copy; Andre AI Technologies',
     },
 }
@@ -171,7 +171,7 @@ HDR = """<header class="hdr">
 # поиска на весь экран, как на главной: строка размером с элементы шапки, найденное — по две карточки в ряд, крестик — назад на
 # страницу, туда же, где был
 ICON_Q = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">'
-          '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>')
+          '<circle cx="10.25" cy="10.25" r="7"/><path d="m15.75 15.75 5 5"/></svg>')
 ICON_X = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'
           '<path d="M6 6l12 12M18 6 6 18"/></svg>')
 QBTN = ('<a class="cq-b" id="cq-b" href="{hub}" role="button" aria-haspopup="dialog" aria-controls="cso" aria-label="{label}">'
@@ -354,7 +354,7 @@ SO_CSS = """/* поиск (FR-SITE296; владелец 11.12: «просто и
    экран, как на главной: строка — как элементы шапки (44 px, текст 14 px), найденное — по две карточки в ряд (телефон — по одной),
    «Такого кейса пока нет» — по центру, кнопка под текстом; крестик и Esc — назад на страницу, туда же, где был */
 .cq-b{display:grid;place-items:center;flex:0 0 auto;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:999px;background:none;color:#fff;cursor:pointer;transition:color .2s}
-.cq-b svg{width:17px;height:17px}
+.cq-b svg{width:18px;height:18px}
 @media (hover:hover){.cq-b:hover{color:#b794ff}}
 html.cso-on,html.cso-on body{overflow:hidden}
 .cso{position:fixed;inset:0;z-index:100;overflow-y:auto;overscroll-behavior:contain;background:rgba(5,5,7,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:csoIn .28s ease}
@@ -501,8 +501,12 @@ def seg_of(cid):
 
 
 def similar(d, c, n=STRIP):
-    """Похожие сначала: весь этот вид бизнеса, дальше — та же функция у бизнеса того же размера, потом соседних размеров;
-    при равенстве — порядок индекса (вперемешку по видам бизнеса). Тот же порядок — у ленты в оверлее главной (cxSimilar)."""
+    """Похожие — ближайшие по смыслу (FR-SITE364), порядок посчитан заранее: tools/case-search/near.json (build_case_search.py --near).
+    Кейса там ещё нет (новый, векторы не посчитаны) — весь этот вид бизнеса, дальше — та же функция у бизнеса близкого размера."""
+    row = {x[0]: x for x in d['cases']}
+    got = [row[x] for x in NEAR.get(c[0], '').split() if x in row]
+    if len(got) >= n:
+        return got[:n]
     si = SEGS.index(seg_of(c[0]))
 
     def tier(x):
@@ -513,6 +517,9 @@ def similar(d, c, n=STRIP):
         return 9
     ranked = sorted(((tier(x), i, x) for i, x in enumerate(d['cases']) if x[0] != c[0]), key=lambda t: (t[0], t[1]))
     return [x for _, _, x in ranked[:n]]
+
+
+NEAR = json.load(open(os.path.join(ROOT, 'tools', 'case-search', 'near.json'), encoding='utf-8'))['near']
 
 
 def case_img(cid):
@@ -627,13 +634,14 @@ def case_page(lang, d, c, f=None):
             + '\n'.join(x for x in body if x.strip()) + '\n' + TAIL.format(lang=lang))
 
 
+# рисунок каждого значка — по середине своего поля 24 × 24 (FR-SITE365): у лупы, стрелки вверх и шеврона он был сдвинут на 0,2–0,5
 # ── страница кейса (FR-SITE351…353) ─────────────────────────────────────────────────────────────────────────────────────────
 ARROW = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" '
          'stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg>')
 UP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
-      'stroke-linejoin="round" d="M12 19.5v-14M6.2 11 12 5.2 17.8 11"/></svg>')
+      'stroke-linejoin="round" d="M12 18.8v-13M6.2 11 12 5.2 17.8 11"/></svg>')
 CARET = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" '
-         'stroke-linejoin="round" d="M5 9l7 7 7-7"/></svg>')
+         'stroke-linejoin="round" d="M5 8.5l7 7 7-7"/></svg>')
 SENT = re.compile(r'(?<=[.!?…])\s+')
 
 
@@ -752,20 +760,25 @@ def story_page(lang, d, c, f):
 
     def clock(steps, lane, b, end):
         """Что стоит крупно у каждого шага: сколько прошло; «Спорный случай?» — если шаг только для таких случаев. В кейсе с равными клетками
-        время шагов не складывается в срок — там счётчик ведёт часы людей в месяц и приходит к цифре под точками; у шага, который в
-        часы не входит, — значок исполнителя (FR-SITE355). Он же — у шага, на котором часы ещё не пошли: «0 минут» ничего не говорили, — а в
-        счёте по работе людей (FR-SITE362) и пока её почти нет: «11 секунд работы людей» — это надзор за агентом, а не шаг."""
-        out, h, low = [], 0, .02 * A.total if P.get('work') else 0
+        время шагов не складывается в срок — там счётчик ведёт часы людей в месяц и приходит к цифре под точками (FR-SITE355).
+        Шаг, который к счёту ничего не добавил, показывает, кто его делает (FR-SITE363): «вне времени», чужая работа, агент там, где считаем
+        часы людей, — и начало, пока часы не пошли. Прежнее число ещё раз читалось как время самого шага: «Утвердить закупку» и «Купить
+        детали» — оба «3,1 дня с начала» (персоны 29.12). Совсем мелочь в счёте по работе людей — тоже: «11 секунд работы людей» — это
+        надзор за агентом, а не шаг (FR-SITE362)."""
+        out, h, low, key = [], 0, .02 * A.total if P.get('work') else 0, 'b' if b else 'a'
         big = iter(SY.run(lang, [t for s, t in zip(steps, lane.end) if not s.get('alt')], u, lane.total, end) if P['scale'] else ())
-        for s in steps:
+        for i, s in enumerate(steps):
             if s.get('alt'):
                 out.append({'q': s['alt'][li]})
-            elif P['scale']:
-                x = next(big)       # часы ещё не пошли: вместо «0 минут» — значок того, кто решает заранее
-                out.append(dict(x, w=(SY.EFFORT if P.get('work') else SY.SINCE)[lang] % x['w']) if x['v'] > low else {'i': ic(kind(s, b)), 'c': kind(s, b)})
+                continue
+            if P['scale']:
+                x, own = next(big), lane.t[i]
+                x = dict(x, w=(SY.EFFORT if P.get('work') else SY.SINCE)[lang] % x['w']) if x['v'] > low else None
             else:
-                h += 0 if s.get('ns') else s['b' if b else 'a'][1]
-                out.append({'i': ic(kind(s, b)), 'c': kind(s, b)} if s.get('ns') else SY.work(lang, h))
+                own = 0 if s.get('ns') else s[key][1]
+                h += own
+                x = SY.work(lang, h)
+            out.append(x if own and x else {'i': ic(kind(s, b)), 'c': kind(s, b)})
         return out
 
     was, now = (SY.nominal(lang, c[k]) if P['same'] else None for k in (12, 13))
@@ -797,7 +810,7 @@ def story_page(lang, d, c, f):
         '  <div class="hero-t">',
         '    <h1 class="h1 r" id="h1"><span class="l">%s</span> <span class="l pv">%s</span></h1>' % (tx(t1), tx(t2)),
         '    <p class="lead r" style="--d:1">%s</p>' % tx(c[15]),
-        '    <p class="r" style="--d:2;margin:0"><a class="btn big" href="%s">%s%s</a></p>' % (e(ENTRY[lang]), ui['go'], ARROW),
+        '    <p class="r" style="--d:2;margin:0"><a class="btn big" href="%s"><span>%s</span>%s</a></p>' % (e(ENTRY[lang]), ui['go'], ARROW),
         '  </div>',
         '  <figure class="hero-i r"><img src="%s" alt="" width="1600" height="900" style="--op:%s%%" fetchpriority="high" decoding="async"></figure>' % (img, story_face(cid)),
         '</div></section>',
@@ -827,7 +840,7 @@ def story_page(lang, d, c, f):
     ] + strip(lang, d, c) + [
         '</div>',
         '<section class="fin in" id="offer"><h2 class="r">%s</h2><p class="r" style="--d:1">%s</p>' % (e(ss[0].rstrip('.')), tx(' '.join(ss[1:]))),
-        '  <a class="btn big r" style="--d:2" href="%s">%s%s</a>' % (e(ENTRY[lang]), ui['go'], ARROW),
+        '  <a class="btn big r" style="--d:2" href="%s"><span>%s</span>%s</a>' % (e(ENTRY[lang]), ui['go'], ARROW),
         '  <p class="by">%s</p>' % ui['by'],
         '</section>',
         '</main>',
@@ -855,7 +868,7 @@ def story_hdr(lang, other):
             '    <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="%s"><span>%s</span>%s</button>'
             % (ui['lang'], lang.upper(), CARET),
             '      <div class="lang-m" id="lang-m" hidden>%s</div></div>' % langs,
-            '    <a class="btn cta" href="%s">%s%s</a></div>' % (e(ENTRY[lang]), ui['diag'], ARROW),
+            '    <a class="btn cta" href="%s"><span>%s</span>%s</a></div>' % (e(ENTRY[lang]), ui['diag'], ARROW),
             '</div></header>']
 
 

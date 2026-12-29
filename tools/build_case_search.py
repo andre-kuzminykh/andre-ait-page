@@ -11,6 +11,7 @@
   assets/cases/vec-{ru,en}.i8       — векторы кейсов моделью bge-m3 (1024 int8 на кейс, по порядку ids);
   assets/cases/sem-{ru,en}.json     — модель, размерность, ids, масштаб каждого вектора, отпечатки текстов, хэш файла векторов;
   assets/cases/sem.js               — копия tools/case-search/sem.js (общий код поиска по смыслу);
+  tools/case-search/near.json       — «Похожие кейсы» под каждым кейсом: ближайшие по смыслу (FR-SITE364), их берёт build_case_pages.py;
   tools/case-search/probe.json      — векторы трёх контрольных запросов: --probe сверяет с ними воркер.
 Вектор запроса считает воркер tools/case-search (Workers AI, @cf/baai/bge-m3) — та же модель, поэтому косинусы сравнимы.
 
@@ -19,6 +20,7 @@
                                                 BAAI/bge-m3 ≈ 2,3 ГБ: pip install sentence-transformers; CPU — ≈ 10 мин на всё)
   python3 tools/build_case_search.py --keep     в текстах поменяли только слова, смысл тот же, а модели под рукой нет: оставить прежние
                                                 векторы и записать эти кейсы в tools/case-search/kept.json — --embed их пересчитает
+  python3 tools/build_case_search.py --near     пересчитать «похожие» по готовым векторам (нужен numpy; --embed делает это сам)
   python3 tools/build_case_search.py --check    всё собрано и векторы свежие (для тестов, без модели)
   python3 tools/build_case_search.py --probe https://case-search.<аккаунт>.workers.dev
                                                 воркер отвечает той же моделью: косинус с контрольными векторами ≥ 0,98
@@ -36,6 +38,7 @@ OUT = os.path.join(ROOT, 'assets', 'cases')
 SEM_SRC = os.path.join(ROOT, 'tools', 'case-search', 'sem.js')
 PROBE = os.path.join(ROOT, 'tools', 'case-search', 'probe.json')
 KEPT = os.path.join(ROOT, 'tools', 'case-search', 'kept.json')   # {язык: {кейс: [отпечаток, с которого вектор, отпечаток нынешнего текста]}}
+NEAR = os.path.join(ROOT, 'tools', 'case-search', 'near.json')   # {h: хэши обоих файлов векторов, near: {кейс: "id id …"}}
 MODEL = '@cf/baai/bge-m3'
 HF_MODEL = 'BAAI/bge-m3'
 DIM = 1024
@@ -176,6 +179,44 @@ def vectors(lang, d, ph, embed):
     return (json.dumps(meta, ensure_ascii=False, separators=(',', ':')), raw), 0
 
 
+def near_hash():
+    return ' '.join(json.load(open(os.path.join(OUT, 'sem-%s.json' % lang), encoding='utf-8'))['h'] for lang in LANGS)
+
+
+def near(n=24, own=.04, same=.2):
+    """Что показать под кейсом (FR-SITE364). Раньше сначала шли девять кейсов того же вида бизнеса, какими бы они ни были, и трое из семи
+    персон 29.12 читали под своим кейсом чужое: под ответами покупателям — магазины и химчистки, под складами запчастей — карьеры, а звонков
+    в клинику под неявками не было вовсе. Теперь — ближайшие по смыслу: среднее косинусов русского и английского текста; своему бизнесу —
+    небольшая надбавка (own), а почти одинаковым между собой — вычет (same), иначе под «отвечать за 5 минут» стоят двадцать четыре «отвечать за N
+    минут». Порядок один на оба языка."""
+    import numpy as np
+    ids = json.load(open(os.path.join(OUT, 'sem-ru.json'), encoding='utf-8'))['ids']
+    cos = 0
+    for lang in LANGS:
+        v = np.frombuffer(open(os.path.join(OUT, 'vec-%s.i8' % lang), 'rb').read(), dtype=np.int8).reshape(len(ids), -1).astype(np.float64)
+        v /= np.linalg.norm(v, axis=1, keepdims=True)
+        cos = cos + v @ v.T / len(LANGS)
+    sub, out = np.array([x.split('-')[0] for x in ids]), {}
+    for i, cid in enumerate(ids):
+        score, far, got = cos[i] + own * (sub == sub[i]), np.zeros(len(ids)), []
+        score[i] = -9
+        for _ in range(n):
+            v = np.round(score - same * far, 6)
+            v[got] = -9
+            got.append(int(np.argmax(v)))
+            far = np.maximum(far, cos[got[-1]])
+        out[cid] = ' '.join(ids[j] for j in got)
+    open(NEAR, 'w', encoding='utf-8').write(json.dumps({'h': near_hash(), 'near': out}, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
+    print('похожие: %d кейсов → tools/case-search/near.json' % len(out))
+
+
+def near_fresh():
+    if not os.path.exists(NEAR):
+        return False
+    d = json.load(open(NEAR, encoding='utf-8'))
+    return d['h'] == near_hash() and set(d['near']) == {c[0] for c in index('ru')['cases']}
+
+
 def probe_json():
     vs = encode(PROBES)
     return json.dumps({'model': MODEL, 'q': PROBES, 'v': [[round(float(x), 5) for x in v] for v in vs]}, separators=(',', ':'))
@@ -238,6 +279,8 @@ def main():
         msg = ['устарел %s' % p for p in bad] + ['векторы %s устарели у %d кейсов' % (k, n) for k, n in stale.items()]
         if msg:
             sys.exit('\n'.join(msg) + '\n→ python3 tools/build_case_search.py --embed')
+        if not near_fresh():
+            sys.exit('«похожие» посчитаны по другим векторам\n→ python3 tools/build_case_search.py --near')
         n = sum(map(len, kept().values()))
         print('build_case_search: OK — фразы, векторы и sem.js свежие' + (' (у %d векторов слова текста с тех пор поправлены, kept.json)' % n if n else ''))
         return
@@ -251,6 +294,8 @@ def main():
     if embed and os.path.exists(KEPT):
         os.remove(KEPT)
     print('build_case_search: записано %d файлов' % len(bad))
+    if not stale and (embed or '--near' in a or not near_fresh()):
+        near()
     if stale:
         sys.exit('векторы устарели: %s → python3 tools/build_case_search.py --embed' % ', '.join('%s %d' % kv for kv in stale.items()))
 

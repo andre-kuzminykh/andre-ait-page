@@ -432,6 +432,8 @@ def _apply(sub, path):
 
 TITLE_X = re.compile(r'в\s+(\d+(?:[.,]\d+)?)\s+раз')
 TITLE_X_EN = re.compile(r'(\d+(?:\.\d+)?)\s*(?:x\b|×|times)', re.I)
+LESS_X = re.compile(r'\b\d+(?:\.\d+)?x (?:less|fewer)\b|\b(?:cut|down)\b.*\b\d+(?:\.\d+)?x\b(?! (?:faster|more|cheaper))')   # “5x less”, “cut … 5x”
+LESS_P = re.compile(r'\bby (\d+)%|\b(\d+)% (?:less|fewer)\b')
 
 
 def lint(subs_wanted):
@@ -460,6 +462,12 @@ def lint(subs_wanted):
                 if len(e[k]) > me:
                     bad.append('%s %s en: %d знаков, можно ≤ %d' % (cid, k, len(e[k]), me))
             g = B.metric_gain(s['before'], s['after'], s['better'])
+            for k in ('title', 'hook'):     # меньше в пять раз — это “80% less” (FR-SITE361)
+                if LESS_X.search(e[k]):
+                    bad.append('%s %s en: «%s» — по-английски это “80%% less”, “by 80%%”' % (cid, k, LESS_X.search(e[k]).group(0)[-40:]))
+            m = LESS_P.search(e['title'])
+            if m and g and g > 1 and s['better'] == '↓' and int(m.group(1) or m.group(2)) > 100 * (1 - 1 / g) + 1.6:
+                bad.append('%s title en: «%s» больше, чем в метрике %s → %s' % (cid, m.group(0), s['before'], s['after']))
             for lang, t, rx in (('ru', s['title'], TITLE_X), ('en', e['title'], TITLE_X_EN)):
                 m = rx.search(t)
                 if m and g:

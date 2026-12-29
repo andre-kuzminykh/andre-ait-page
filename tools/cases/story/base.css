@@ -15,11 +15,13 @@ a{color:inherit;text-decoration:none}
 .grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.035;background-size:180px 180px;
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* кнопки — как на главной: белая пилюля, на наведении — переливающийся градиент бренда */
+/* кнопки — как на главной: белая пилюля, на наведении — переливающийся градиент бренда. Строка — normal: при 1,6 браузер округлял её середину
+   вниз, и надпись стояла на 1 px выше середины кнопки (FR-SITE365) */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;white-space:nowrap;cursor:pointer;background:#fff;color:#050505;border:1px solid rgba(255,255,255,.1);
-  border-radius:999px;font:700 .75rem/1.6 var(--fm);text-transform:uppercase;letter-spacing:.14em;padding:.82rem 1.55rem;box-shadow:0 4px 15px rgba(0,0,0,.18);
+  border-radius:999px;font:700 .75rem/normal var(--fm);text-transform:uppercase;letter-spacing:.14em;padding:.82rem 1.55rem;box-shadow:0 4px 15px rgba(0,0,0,.18);
   transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease}
 .btn svg{flex:none;width:1.05em;height:1.05em}
+.btn>span{position:relative;top:.03em}
 @keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @media (hover:hover){.btn:hover{background:linear-gradient(100deg,#8854F3 0%,#F97316 50%,#8854F3 100%);background-size:250% 250%;color:#fff;border-color:transparent;
   box-shadow:0 10px 25px -5px rgba(136,84,243,.45);transform:translateY(-2px);animation:shimmer 4.5s ease infinite}}
@@ -36,9 +38,9 @@ a{color:inherit;text-decoration:none}
 .logo img{display:block;width:2.75rem;height:2.75rem;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
 .hdr-r{display:flex;align-items:center;gap:.9rem}
 .lang{position:relative;display:flex;align-items:center}
-.lang-b{display:inline-flex;align-items:center;gap:.4rem;height:2.4rem;padding:0 .7rem;border:0;border-radius:999px;background:none;cursor:pointer;
-  font:600 .75rem/1 var(--fm);letter-spacing:.1em;color:#fff;transition:background .2s}
-.lang-b svg{width:9px;height:9px;color:var(--ink3);transition:transform .25s ease}
+.lang-b{display:inline-flex;align-items:center;gap:.4rem;height:2.5rem;padding:0 .7rem;border:0;border-radius:999px;background:none;cursor:pointer;
+  font:600 .75rem/normal var(--fm);letter-spacing:.1em;color:#fff;transition:background .2s}
+.lang-b svg{width:10px;height:10px;color:var(--ink3);transition:transform .25s ease}
 .lang-b[aria-expanded="true"] svg{transform:rotate(180deg)}
 @media (hover:hover){.lang-b:hover{background:rgba(255,255,255,.07)}}
 .lang-m{position:absolute;z-index:5;top:calc(100% + .4rem);left:50%;min-width:4.6rem;padding:.3rem;border-radius:14px;border:1px solid var(--line2);background:rgba(12,12,17,.96);
@@ -49,7 +51,7 @@ a{color:inherit;text-decoration:none}
 .lang-m a,.lang-m button{display:block;background:none;border:0;padding:.55rem .8rem;border-radius:10px;cursor:pointer;text-align:center;font:600 12px/1 var(--fm);letter-spacing:.1em;color:var(--ink3)}
 .lang-m .on{color:#fff;background:rgba(255,255,255,.08)}
 @media (hover:hover){.lang-m a:hover,.lang-m button:hover{color:#fff}}
-.cta{height:2.5rem;padding:0 1.15rem;font-size:.72rem;letter-spacing:.1em;gap:.45rem}
+.cta{height:2.5rem;padding:0 1.15rem;font-size:.75rem;letter-spacing:.1em;gap:.45rem}
 /*SO-CSS*/
 /* найденное — карточками с картинкой сценария и заголовком, без описаний (владелец 10.12, FR-SITE290) — те же, что в ленте «Похожие кейсы» */
 .cres a,.row a{position:relative;isolation:isolate;display:flex;align-items:flex-end;aspect-ratio:16/9;overflow:hidden;padding:.8rem .95rem;border-radius:16px;
@@ -88,12 +90,12 @@ a{color:inherit;text-decoration:none}
 
 /* ── наверх (как конверт «Написать» на главной: серый круг, на наведении выезжает подпись) и лента прогресса ── */
 .up{position:fixed;z-index:20;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;gap:0;
-  height:46px;min-width:46px;padding:0 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(38,38,42,.72);color:#fff;cursor:pointer;
-  font:500 12px/1 var(--fm);box-shadow:0 10px 30px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  height:46px;min-width:46px;padding:0 13px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(38,38,42,.72);color:#fff;cursor:pointer;
+  font:500 12px/normal var(--fm);box-shadow:0 10px 30px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
   opacity:0;visibility:hidden;transform:translateY(12px) scale(.88);
   transition:opacity .3s ease,transform .45s var(--ease),visibility 0s linear .3s,gap .42s var(--ease),background .25s ease,border-color .25s ease}
 .up.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s,gap .42s var(--ease),background .25s ease,border-color .25s ease}
-.up svg{flex:none;width:17px;height:17px}
+.up svg{flex:none;width:18px;height:18px}
 .up span{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;opacity:0;transition:max-width .42s var(--ease),opacity .3s ease}
 @media (hover:hover){.up:hover,.up:focus-visible{gap:10px;background:rgba(58,58,64,.82);border-color:rgba(255,255,255,.22)}.up:hover span,.up:focus-visible span{max-width:120px;opacity:1}}
 .up:active{transform:scale(.95)}

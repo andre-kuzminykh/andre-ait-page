@@ -174,8 +174,14 @@
   @container stage (max-width:767px) { .grain { display: none; } }
 
   /* ===== кнопки ===== */
+  /* значок и надпись — ровно в середине кнопки (FR-SITE365; владелец 29.12, снимок шапки: «по середине все — че неровно то»). Рамки и раньше
+     стояли ровно, но при line-height 1 или 1,6 браузер округлял базовую линию вниз, и нарисованное оказывалось на 1 px выше: при normal
+     строка равна высоте самих букв и округлять почти нечего (у 12 px остаётся треть пикселя — её и добавляет top). Значок точен при кегле,
+     кратном 4: у шрифта значков верх — 7/8, низ — 1/8. Проверка — tools/qa/centered.js */
+  .fa-solid, .fa-regular, .fa-brands { line-height: normal; }
+  .btn > span { position: relative; top: 0.03em; } @container stage (max-width:460px) { .cta > span { top: 0; } }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; white-space: nowrap; cursor: pointer; background: #fff; color: #050505;
-    border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; font-weight: 700; line-height: normal; text-transform: uppercase; letter-spacing: 0.14em;
     font-size: 12px; padding: 0.82rem 1.55rem; box-shadow: 0 4px 15px rgba(0,0,0,0.18);
     transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
   /* переходы у кнопки — только цвета, тени и сдвига при наведении (FR-SITE226; владелец 05.12: «проверь, чтобы кнопка «Начать
@@ -208,10 +214,12 @@
   @container stage (min-width:1280px) and (max-width:1439px) { .nav { padding: 0 0.4rem; left: calc(50% - (1440px - 100cqw) * 0.2); } .nav a { padding: 0.3rem 0.42rem; font-size: 13px; } }
   .hdr-r { display: flex; align-items: center; gap: clamp(0.4rem, 1.6cqw, 0.9rem); }
   .lang { position: relative; display: flex; align-items: center; }
-  .lang-b { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.4rem; padding: 0 0.7rem; border: 0; border-radius: 999px; background: none; cursor: pointer;
-    font: 600 12px/1 var(--fm); letter-spacing: 0.1em; color: #fff; transition: background 0.2s; }
-  .lang-b i { font-size: 9px; color: var(--tx3); transition: transform 0.25s ease; }
-  .lang-b[aria-expanded="true"] i { transform: rotate(180deg); }
+  .lang-b { display: inline-flex; align-items: center; gap: 0.4rem; height: var(--hbt); padding: 0 0.7rem; border: 0; border-radius: 999px; background: none; cursor: pointer;
+    font: 600 12px/normal var(--fm); letter-spacing: 0.1em; color: #fff; transition: background 0.2s; }
+  /* у шевронов рисунок в знаке стоит не по середине (на 1/16 кегля ниже или правее), и ещё полпикселя добавляет округление строки — сдвигаем
+     обратно, FR-SITE365 */
+  .lang-b i { font-size: 9px; color: var(--tx3); transform: translateY(-1px); transition: transform 0.25s ease; }
+  .lang-b[aria-expanded="true"] i { transform: rotate(180deg) translateY(-1px); }
   @media (hover:hover) { .lang-b:hover { background: rgba(255,255,255,0.07); } }
   .lang-m { position: absolute; top: calc(100% + 0.4rem); left: 50%; min-width: 4.6rem; padding: 0.3rem; border-radius: 14px; border: 1px solid var(--line2);
     background: rgba(12,12,17,0.96); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 18px 40px rgba(0,0,0,0.5);
@@ -222,24 +230,30 @@
   .lang-m button { background: none; border: 0; padding: 0.55rem 0.8rem; border-radius: 10px; cursor: pointer; text-align: center; font: 600 12px/1 var(--fm); letter-spacing: 0.1em; color: var(--tx3); }
   .lang-m button.on { color: #fff; background: rgba(255,255,255,0.08); }
   @media (hover:hover) { .lang-m button:hover { color: #fff; } }
-  .cta { height: clamp(2.2rem, 9cqw, 40px); padding: 0 clamp(0.8rem, 3cqw, 1.15rem); font-size: clamp(9.5px, 2.6cqw, 11.5px); letter-spacing: 0.1em; gap: 0.45rem; }
-  .burger { display: flex; align-items: center; justify-content: center; width: clamp(2.3rem, 10cqw, 40px); height: clamp(2.3rem, 10cqw, 40px); border-radius: 999px;
+  /* справа всё одной высоты — лупа, язык, меню и кнопка (FR-SITE365): кружок меню был 40 px, а кнопка рядом — 37 */
+  .hdr { --hbt: 40px; } @container stage (max-width:359px) { .hdr { --hbt: 36px; } }
+  .cta { height: var(--hbt); padding: 0 clamp(0.8rem, 3cqw, 1.15rem); font-size: clamp(9.5px, 2.6cqw, 12px); letter-spacing: 0.1em; gap: 0.45rem; } .cta > i { font-size: 12px; transform: translateY(-0.5px); }
+  .burger { display: flex; align-items: center; justify-content: center; width: var(--hbt); height: var(--hbt); border-radius: 999px; font-size: 16px;
     background: rgba(10,10,16,0.55); border: 1px solid var(--line2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); cursor: pointer; padding: 0; color: #fff; }
+  /* полоски меню — рамкой, а не буквой шрифта значков: кружок стоит на дробном пикселе (ширина надписи соседней кнопки любая), букву браузер ставит на
+     целый, и рисунок уходил вбок на 0,7 px (FR-SITE365). Размеры — как у fa-bars в 16 px: 14 × 2, шаг 5 */
+  .burger i { width: 14px; height: 2px; border-radius: 1px; background: currentColor; box-shadow: 0 -5px, 0 5px; } .burger i::before { content: none; }
   @container stage (min-width:1280px) { .burger { display: none; } }
   /* лупа — поиск кейсов (FR-SITE291): одна иконка, без кружка (владелец 11.12: «кнопка лупа поиска без кружка сзади»); место под палец —
      прежнее, кнопка того же размера, только прозрачная */
-  .hdr-q { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: clamp(2.3rem, 10cqw, 40px); height: clamp(2.3rem, 10cqw, 40px); padding: 0;
+  .hdr-q { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: var(--hbt); height: var(--hbt); padding: 0;
     border: 0; border-radius: 999px; background: none; cursor: pointer; color: #fff; font-size: 16px; transition: color 0.2s; }
   @media (hover:hover) { .hdr-q:hover { color: #b794ff; } }
   /* телефон: с английской надписью («AI Transformation», на знак длиннее русской) кнопка заходила на поле экрана — 7 px до края вместо
      16 (FR-SITE328). Разрядка растёт с шириной плавно: 0,055em до 412 px, 0,1em — от 460 */
   .hdr .cta { letter-spacing: clamp(0.055em, calc(1.167cqw - 4.22px), 0.1em); }
   @container stage (max-width:380px) { .cta .cta-long { display: none; } .cta { padding: 0 0.75rem; } }
+  @container stage (max-width:399px) { .cta > span { transform: translateY(-0.4px); } }   /* кегль 9,5…10,3 px: строка нечётной высоты, полпикселя вниз — обратно */
 
   .menu { position: fixed; inset: 0; z-index: 80; background: var(--bg); display: none; flex-direction: column; justify-content: center; align-items: center;
     padding: 5rem 1.75rem calc(2rem + var(--safe-b, env(safe-area-inset-bottom, 0px))); overflow-y: auto; }
   .menu.open { display: flex; }
-  .menu-close { position: absolute; top: max(1.1rem, env(safe-area-inset-top, 0px)); right: 1.1rem; width: 2.6rem; height: 2.6rem; background: none; border: 0; color: #fff; font-size: 24px; cursor: pointer; }
+  .menu-close { position: absolute; top: max(1.1rem, env(safe-area-inset-top, 0px)); right: 1.1rem; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; background: none; border: 0; color: #fff; font-size: 24px; cursor: pointer; }
   .menu nav { width: 100%; max-width: 23rem; display: flex; flex-direction: column; }
   .menu nav a { display: flex; align-items: center; gap: 1rem; padding: clamp(0.65rem, 1.9cqh, 1rem) 0.2rem; border-top: 1px solid var(--line2); font-size: clamp(14px, 2.2cqh, 18px);
     text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; color: #fff; }
@@ -362,7 +376,7 @@
   html.mw-cover .head.bubble, html.mw-cover .ring, html.mw-cover #bcap { opacity: 0 !important; visibility: hidden; pointer-events: none; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
   .mw-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
   .mw-t { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: #fff; }
-  .mw-x { display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -8px 0 0; border: 0; border-radius: 50%; background: none; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 14px; }
+  .mw-x { display: grid; place-items: center; width: 32px; height: 32px; margin: -6px -8px 0 0; border: 0; border-radius: 50%; background: none; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 16px; }
   .mw-x:hover { background: rgba(255,255,255,0.08); color: #fff; }
   .mw form { display: flex; flex-direction: column; gap: 10px; }
   .mw label { display: flex; flex-direction: column; gap: 6px; }
@@ -375,10 +389,11 @@
   .mw .bad input, .mw .bad textarea { border-color: var(--o); }
   .mw-send { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 46px; margin-top: 2px; border: 0; border-radius: 999px; background: #fff; color: #0d0b12; cursor: pointer;
     font: 700 12px var(--fm); letter-spacing: 0.12em; text-transform: uppercase; transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s; }
+  .mw-send > span { transform: translateY(0.5px); }
   .mw-send:hover { background: #e4e4e7; }
   .mw-send:disabled { opacity: 0.6; cursor: progress; }
   .mw-tg { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 12px; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx3); }
-  .mw-tg .fa-telegram { font-size: 13px; } .mw-tg:hover { color: #fff; }
+  .mw-tg .fa-telegram { font-size: 12px; } .mw-tg:hover { color: #fff; }
   .mw-done { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; color: rgba(255,255,255,0.85); }
   .mw-tick { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; background: rgba(255,255,255,0.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
   .mw-mail { align-self: stretch; padding: 0 18px; }
@@ -541,7 +556,7 @@
   /* звук — слева в плашке (владелец 30.11: «микрофон слева — что там действительно можно громкость включить»); владелец 01.12:
      «круг на фоне убери — просто иконка»: без подложки, рамки и кольца, место для нажатия прежнее */
   .snd { position: relative; flex: 0 0 auto; width: 2.5rem; height: 2.5rem; margin: -1px; display: inline-flex; align-items: center; justify-content: center; padding: 0;
-    cursor: pointer; border: 0; background: none; color: #fff; font-size: 14px; transition: color 0.2s; }
+    cursor: pointer; border: 0; background: none; color: #fff; font-size: 16px; transition: color 0.2s; }
   @media (hover:hover) { .snd:hover { color: var(--p2); } }
   .speaker .role { font-size: 12px; color: rgba(255,255,255,0.8); text-transform: uppercase; letter-spacing: 0.08em; }
   /* эксперимент (FR-SITE243, ?x=1; владелец 06.12: «там, где Андрей и консультант написано… чтобы снизу было написано…»; ред. 06.12:
@@ -718,7 +733,7 @@
   .tkx-in::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); pointer-events: none; }
   .tkx-s { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom; scrollbar-width: none; outline: none; container: tkx / size; } .tkx-s::-webkit-scrollbar { display: none; }
   .tkx-p { min-height: 100cqh; display: grid; grid-template-rows: auto minmax(min-content, 1fr) auto; padding: 6.5cqh 52px 4cqh; text-align: center; }
-  .tkx .tkx-x { position: absolute; z-index: 6; top: 20px; right: 20px; width: max(44px, calc(38px / var(--sk, 1))); height: auto; aspect-ratio: 1; border: 1px solid rgba(255,255,255,0.14); background: #08080b; font-size: 15px; } .tkx-gr { display: none; }
+  .tkx .tkx-x { position: absolute; z-index: 6; top: 20px; right: 20px; width: max(44px, calc(38px / var(--sk, 1))); height: auto; aspect-ratio: 1; border: 1px solid rgba(255,255,255,0.14); background: #08080b; font-size: 16px; } .tkx-gr { display: none; }
   .tkx-h { margin: 0; font-size: clamp(32px, 6cqh, 48px); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; text-transform: uppercase; color: #fff; } .tkx-h .l { display: block; white-space: nowrap; }
   .tkx-lead { margin: 1.9cqh 0 0; font-size: 16.5px; line-height: 1.5; color: var(--tx2); text-wrap: balance; }
   .tkx-o { min-width: 0; display: grid; align-content: center; justify-items: center; gap: 4.6cqh; padding: 3.8cqh 0 3cqh; }
@@ -960,7 +975,7 @@
   /* колонки пары «текст + рисунок» не растягиваются под строку без переноса — её ужимает fitOne() */
   .split > * { min-width: 0; }
   .btn-s { height: 40px; padding: 0 1.15rem; font-size: 11.5px; letter-spacing: 0.1em; gap: 0.55rem; }
-  .btn-s i { font-size: 11px; }
+  .btn-s i { font-size: 12px; }
   /* ===== кнопка блока — одна на все экраны и окна (FR-SITE346; владелец 29.12: «почему кнопки разного размера каждый блок???? БРЕД») =====
      Одни ширина, высота, кегль и разрядка: ширина — по самой длинной надписи («Начать ИИ-трансформацию», 23 знака), короткие стоят в
      такой же. На телефоне ширина — та, что в окне блока остаётся рядом со стрелкой «дальше» (поля по 20 px, зазор 11, стрелка 51): нажал
@@ -970,7 +985,7 @@
   @container stage (min-width:1024px) and (max-width:1179px) { #cv, .lm, .tkx { --btw: 234px; } }
   @container stage (max-width:1023px) { #cv, .lm, .tkx { --btw: min(288px, 100cqw - 102px); } }
   .slide .btn, .lm-b .btn, .tkx-go { flex: 0 0 auto; width: var(--btw); height: var(--bth); padding: 0 0.5rem; font-size: 12px; letter-spacing: 0.06em; gap: 0.6rem; }
-  .slide .btn i, .lm-b .btn i, .tkx-go i { font-size: 11px; }
+  .slide .btn i, .lm-b .btn i, .tkx-go i { font-size: 12px; }
 
   /* ===== «Сначала …?» — карточка у кнопки ===== */
   .ask { position: fixed; z-index: 75; width: min(21rem, calc(100cqw - 2rem)); padding: 1.1rem 1.15rem 1rem; border-radius: 18px; border: 1px solid transparent;
@@ -991,7 +1006,7 @@
   .cs-q input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; color: #fff; font: 14px var(--fm); }
   .cs-q input::placeholder { color: rgba(255,255,255,0.42); }
   .cs-q input::-webkit-search-cancel-button { display: none; }
-  .cs-q button { width: 40px; height: 40px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #fff; color: #0d0b12; cursor: pointer; font-size: 13px; }
+  .cs-q button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; flex: 0 0 auto; border: 0; border-radius: 50%; background: #fff; color: #0d0b12; cursor: pointer; font-size: 12px; }
   @container stage (max-width:767px) { .cs-q { margin-left: auto; margin-right: auto; } .cs-q input { font-size: 16px; } .cs-q input::placeholder { font-size: 14px; } }
   /* телефон 360 px (почти все Android): строка поиска — той же ширины, что кнопки (FR-SITE346), подсказка входит целиком */
   @container stage (max-width:374px) { .cs-q { gap: 0.4rem; padding-left: 1rem; } }
@@ -1012,7 +1027,7 @@
   .cx-q > i { color: var(--tx3); font-size: 13px; }
   .cx-q input { flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: none; color: #fff; font: 14px var(--fm); }
   .cx-q input::-webkit-search-cancel-button { display: none; }
-  .cx-x { width: 34px; height: 34px; flex: 0 0 auto; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; font-size: 14px; }
+  .cx-x { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; flex: 0 0 auto; border: 0; border-radius: 50%; background: rgba(255,255,255,0.08); color: #fff; cursor: pointer; font-size: 16px; }
   .cx-x:hover { background: rgba(255,255,255,0.16); }
   .cx-n:empty { display: none; }
   .cx-n { margin: 0.4rem 0 0.9rem; font-size: 12px; letter-spacing: 0.08em; color: var(--tx3); }
@@ -1086,7 +1101,7 @@
   .pbx-pick button { position: relative; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 0.45rem; height: 32px; padding: 0 0.35rem;
     border: 0; border-radius: 8px; background: none; color: rgba(255,255,255,0.62); font: 600 var(--pkf, 10.5px)/1 var(--fm); letter-spacing: 0.06em; text-transform: uppercase;
     white-space: nowrap; cursor: pointer; transition: color 0.25s ease; }
-  .pbx-pick button > i { flex: 0 0 auto; font-size: 11px; }
+  .pbx-pick button > i { flex: 0 0 auto; font-size: 12px; }
   /* подпись — целиком, без многоточия (владелец 04.12, ночь: «разработка, например, троеточие. Такого быть не должно, там троеточия
      никакого»): место под самую длинную подпись считает pkFit — вид вкладок и кегль (--pkf) */
   .pbx-pick button > span { min-width: 0; }
@@ -1307,8 +1322,8 @@
     /* FR-SITE327 (прогон персонами 16.12: «вкладки функций на телефоне — 9 px капсом, контраст ниже нормы для чтения»; владелец: «ок»):
        кегль до 11 px без разрядки; поля кнопки 0,1rem — подписи берут ширину вкладки почти целиком, между соседними остаётся не
        меньше 0,4rem (зазор сетки и поля); цвет невыбранной — общий с компьютером */
-    .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.1rem; font-size: var(--pkf, 11px); letter-spacing: 0; }
-    .pbx-pick button > i { font-size: 13px; }
+    .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0.6px 0.1rem 0; font-size: var(--pkf, 11px); letter-spacing: 0; }
+    .pbx-pick button > i { font-size: 12px; }
   }
   @container stage (max-width:600px) {
     .pbx { --nw: 140px; --cg: 32px; --rh: 38px; --st: 56px; --bk: 13px; --ph: 180px; --tw: 104px;
@@ -1363,7 +1378,7 @@
   @keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
   .modal { position: relative; width: min(100%, 25rem); margin: auto; background: #15151b; border: 1px solid rgba(255,255,255,0.12); border-radius: 1.1rem; padding: 2rem 1.6rem 1.75rem;
     text-align: center; box-shadow: 0 24px 70px rgba(0,0,0,0.6), 0 0 60px rgba(136,84,243,0.10); animation: modalIn 0.35s cubic-bezier(0.22,1,0.36,1); }
-  .modal-x { position: absolute; top: 0.7rem; right: 0.7rem; width: 2.1rem; height: 2.1rem; background: none; border: 0; border-radius: 999px; color: rgba(255,255,255,0.55); font-size: 17px; cursor: pointer; }
+  .modal-x { position: absolute; top: 0.7rem; right: 0.7rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; background: none; border: 0; border-radius: 999px; color: rgba(255,255,255,0.55); font-size: 16px; cursor: pointer; }
   .modal h3 { margin: 0 0 0.5rem; font-size: 1.15rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #fff; }
   .modal .sub { margin: 0 0 1.3rem; font-size: 13px; line-height: 1.55; color: var(--tx2); }
   .lf { display: flex; flex-direction: column; gap: 0.7rem; }
@@ -1657,8 +1672,8 @@
         <p class="tkx-pr"><b>$990</b><span data-i18n="tkx.per">one-time: we install it<br>and hand it over to you</span></p>
       </div>
       <div class="tkx-b">
-        <p class="tkx-m" data-i18n="tkx.sla">One week once access is in place</p>
-        <a class="btn tkx-go" id="tkx-go" href="https://strategy.andre.technology/contour?lang=en" data-href-ru="https://strategy.andre.technology/contour?lang=ru" data-href-en="https://strategy.andre.technology/contour?lang=en"><span data-i18n="tkx.go">Set it up <span class="pv">for us</span></span><i class="fa-solid fa-arrow-right"></i></a>
+        <p class="tkx-m" data-i18n="tkx.sla">One week after we get access</p>
+        <a class="btn tkx-go" id="tkx-go" href="https://strategy.andre.technology/contour?lang=en" data-href-ru="https://strategy.andre.technology/contour?lang=ru" data-href-en="https://strategy.andre.technology/contour?lang=en"><span data-i18n="tkx.go">Have us <span class="pv">set it up</span></span><i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div></div>
     <button type="button" class="cx-x tkx-x" id="tkx-x" aria-label="Close" data-i18n-aria="close"><i class="fa-solid fa-xmark"></i></button>
@@ -1677,10 +1692,10 @@
       <input class="hp" type="text" name="website" id="mw-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="mw-send" type="submit" id="mw-send"><span data-i18n="mw.send">Send</span><i class="fa-solid fa-arrow-up"></i></button>
     </form>
-    <div class="mw-done" id="mw-done" hidden role="status"><span class="mw-tick"><i class="fa-solid fa-check"></i></span><p data-i18n="mw.ok">Sent. I’ll reply personally.</p><button class="mw-again" type="button" id="mw-again" data-i18n="mw.again">Write another</button></div>
+    <div class="mw-done" id="mw-done" hidden role="status"><span class="mw-tick"><i class="fa-solid fa-check"></i></span><p data-i18n="mw.ok">Sent. I’ll reply personally.</p><button class="mw-again" type="button" id="mw-again" data-i18n="mw.again">Send another message</button></div>
     <!-- FR-SITE282: не ушло ни одним путём — честно, с письмом, где уже стоит текст; текст в форме остаётся -->
     <div class="mw-done" id="mw-fail" hidden role="alert"><span class="mw-tick"><i class="fa-solid fa-exclamation"></i></span><p data-i18n="mw.fail">Not sent: the sending service isn’t responding. Email admin@andre.technology — the button opens a message with your text.</p><a class="mw-send mw-mail" id="mw-mail" href="mailto:admin@andre.technology"><span data-i18n="mw.mail">Open email</span><i class="fa-regular fa-envelope"></i></a><button class="mw-again" type="button" id="mw-back" data-i18n="mw.back">Back to the text</button></div>
-    <a class="mw-tg" href="https://t.me/andre_ai_bot" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><span data-i18n="mw.tg">Or straight to Telegram</span></a>
+    <a class="mw-tg" href="https://t.me/andre_ai_bot" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><span data-i18n="mw.tg">Or message me on Telegram</span></a>
   </div>
   <button class="mw-l" type="button" id="mw-l" aria-expanded="false" aria-controls="mw-c" aria-label="Message Andre" data-i18n-aria="write"><i class="fa-regular fa-envelope"></i><span data-i18n="mw.l">Message</span></button>
 </div>
@@ -1795,7 +1810,7 @@
     'hero.k': 'Grow your business without growing headcount',
     'hero.l1': '<span class="pv">AI Transformation</span>', 'hero.l2': 'of <span class="go">Your Business</span>',
     'hero.cta': 'Free <span class="pv">AI Assessment</span>', 'hero.scroll': 'Scroll', 'lv0': 'Starter',
-    'rc0': 'AI is barely used at work', 'rc1': 'AI is used in pockets, with no system', 'rc2': 'AI works in several departments',
+    'rc0': 'AI is barely used at work', 'rc1': 'A few people use AI, but there’s no system', 'rc2': 'AI works in several departments',
     'rc3': 'Decisions rely on data and AI', 'rc4': 'Processes are built around AI',
     's3.k': 'AI maturity assessment', 's3.h': '<span class="l">Answer <span class="pv">35 questions</span></span><span class="l">and see <span class="go">where to start</span></span>',
     's4.h': '<span class="l"><span class="pv">Tell me</span> how</span><span class="l"><span class="go">you work</span></span>', 's4.cta': 'Get your AI Playbook',
@@ -1808,8 +1823,8 @@
     'tkx.h': '<span class="l">Turnkey AI</span><span class="l pv">in your own cloud</span>',
     'tkx.lead': 'When your data can’t leave the company',
     'tkx.per': 'one-time: we install it<br>and hand it over to you',
-    'tkx.sla': 'One week once access is in place',
-    'tkx.go': 'Set it up <span class="pv">for us</span>',
+    'tkx.sla': 'One week after we get access',
+    'tkx.go': 'Have us <span class="pv">set it up</span>',
     's7.k': 'Cases', 's7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI solves</span> it</span>',
     'cs.ph': 'Describe your task',
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
@@ -1817,27 +1832,27 @@
     's8.k': 'Pricing', 's8.h': '<span class="l"><span class="go">Pay once</span> for the plan<span class="hc">,</span></span><span class="l"><span class="pv">then</span> for the work</span>', 's8.step1': 'Team size',
     'pb.free': 'free', 'pb.s1': 'Assessment and first process', 'pb.d1': 'Try it on your own work',
     'pb.per': 'one-time', 'pb.s2': 'Analysis and plan', 'pb.i1': 'Process map', 'pb.i2': 'Playbook', 'pb.i3': '<span class="nw">Ready-to-work</span> <span class="nw">AI employees</span>', 'pb.i4': 'in Neuronium',
-    'pb.solo': 'Solo', 'pb.pm': 'a month and up', 'pb.s3': 'AI employees at work', 'pb.d3': 'In Neuronium, credits based on workload',
+    'pb.solo': 'Solo', 'pb.pm': 'a month and up', 'pb.s3': 'AI employees at work', 'pb.d3': 'In Neuronium, with usage-based credits',
     's9.h': '<span class="l">From <span class="go">AI assessment</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
-    'fq.q1': "What is AI transformation?", 'fa.q1': "AI employees handle the routine; your people make the decisions. You pay once for the analysis and the plan: a process map, a playbook and AI employees for every process. All of it stays yours.",
+    'fq.q1': "What is AI transformation?", 'fa.q1': "AI employees do the routine work, and your people make the decisions. You pay once for the analysis and the plan: a process map, a playbook and AI employees for every process. It’s all yours to keep.",
     'fq.q2': "What are AI employees?", 'fa.q2': "AI agents with a role, like someone on your staff: their own tasks, skills, access to the systems they need and a manager from your team. A skill is one piece of work with a clear result: build a report, answer a customer.",
     'fq.q3': "Who manages them?", 'fa.q3': "Your people do. The playbook includes a new org chart: how many people you have now, which AI employees join and who manages whom. You assign the roles.",
     'fq.q4': "Where do I start?", 'fa.q4': "With the free AI maturity assessment: 35 questions, about 30 minutes. Then team interviews, an as-is process map and the playbook: which AI employees to add and in what order. Your first process is free.",
-    'fq.q5': "How do they start working?", 'fa.q5': "You launch them in Neuronium in one click and connect your systems: they come ready to work. They message you on Telegram, Slack or email. Need a human? My colleagues will connect them.",
-    'fq.q6': "How much does it cost?", 'fa.q6': "Analysis and plan, one-time: $19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, custom pricing above that. AI employees in Neuronium start at $59 a month. Changed your mind? <a href=\"/terms/#refund\">We refund</a> within 14 days of payment.",
+    'fq.q5': "How do they start working?", 'fa.q5': "You launch them in Neuronium in one click and connect your systems: they come ready to work. They message you on Telegram, Slack or email. Need a human? My team will set it up.",
+    'fq.q6': "How much does it cost?", 'fa.q6': "Analysis and plan, one-time: $19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, custom above that. AI employees in Neuronium start at $59 a month. <a href=\"/terms/#refund\">Money back</a> within 14 days of payment.",
     'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, map your processes, build the playbook and launch AI employees. We guide you the whole way, from the first interviews to launch.",
     'fq.q8': "Is it secure?", 'fa.q8': "Your data stays yours: it’s stored in the EU (Belgium), models aren’t trained on it, and AI employees see only the systems they need. If your data can’t leave the company, we set up a private deployment. More in the <a href=\"/privacy/#security\">Privacy Policy</a>.",
-    's10.l1': 'Scale <span class="go">your business</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.p': 'Your assessment and first process — <b class="fr">free</b>', 's10.cta': 'Start <span class="pv">AI transformation</span>',
+    's10.l1': 'Scale <span class="go">your business</span><span class="hc">,</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.p': 'Your assessment and first process are <b class="fr">free</b>', 's10.cta': 'Start <span class="pv">AI transformation</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
     'ph.name': 'Your name', 'ph.email': 'Your email *', 'lead.err': 'Please enter a valid email.', 'lead.btn': 'Contact me', 'lead.thx': 'Thank you!', 'lead.thxs': 'We’ll contact you soon.',
     'lead.fail': 'Not sent', 'lead.fails': 'The sending service isn’t responding. Email admin@andre.technology — the button opens a message with your details.', 'lead.mail': 'Open email',
     'mw.t': 'Message Andre', 'mw.c': 'Telegram or email', 'mw.cph': '@username or you@company.com',
-    'mw.m': 'Message', 'mw.mph': 'Tell me about your task', 'mw.send': 'Send', 'mw.ok': 'Sent. I’ll reply personally.', 'mw.again': 'Write another', 'mw.tg': 'Or straight to Telegram',
+    'mw.m': 'Message', 'mw.mph': 'Tell me about your task', 'mw.send': 'Send', 'mw.ok': 'Sent. I’ll reply personally.', 'mw.again': 'Send another message', 'mw.tg': 'Or message me on Telegram',
     'mw.fail': 'Not sent: the sending service isn’t responding. Email admin@andre.technology — the button opens a message with your text.', 'mw.mail': 'Open email', 'mw.back': 'Back to the text', 'mw.l': 'Message'
   };
   /* английские заголовки лент кейсов — пишет tools/build_cases.py */
   /* cases:mq-en:start */
-  var MQ_EN = { 'mq.1': "How to turn 60% more inquiries into consultations", 'mq.2': "How to launch an AI automation pilot in 3 days instead of 15", 'mq.3': "How to cut fittings delayed by the lab 5x", 'mq.4': "How to get gym members to renew a third more often", 'mq.5': "How to win 60% more chargeback disputes", 'mq.6': "How to cut clients’ wasted ad spend 4x", 'mq.7': "How to fit 6 visits into a technician’s day instead of 4", 'mq.8': "How to throw out 3x less prepared food", 'mq.9': "How to cut the cost of hiring a call center rep 3x", 'mq.10': "How to answer passengers in 1 minute instead of 25", 'mq.11': "How to turn 60% more inquiries into students", 'mq.12': "How to run an AI assessment in 2 weeks instead of 8", 'mq.13': "How to run out of bestsellers 4x less often", 'mq.14': "How to analyze an A/B test in 1 day instead of 5", 'mq.15': "How to cut the share of <span class=\"nw\">money-losing</span> promotions 4x", 'mq.16': "How to cut late arrivals 5x", 'mq.17': "How to run teacher payroll in 4 hours instead of 28", 'mq.18': "How to hire sewing machine operators in 1 week instead of 4", 'mq.19': "How to prep for a routine doctor visit 5 times faster", 'mq.20': "How to turn 80% more chats into orders", 'mq.21': "How to reply to guests in 2 minutes instead of 3 hours", 'mq.22': "How to sell 60% more spa gift certificates", 'mq.23': "How to cut empty shelves 4x across a store chain", 'mq.24': "How to review a lease application in 1 day instead of 5", 'mq.25': "How to improve demand forecast accuracy from 55% to 83%" };
+  var MQ_EN = { 'mq.1': "How to turn 60% more inquiries into consultations", 'mq.2': "How to launch an AI automation pilot in 3 days instead of 15", 'mq.3': "How to get 80% fewer fittings delayed by the lab", 'mq.4': "How to get gym members to renew a third more often", 'mq.5': "How to win 60% more chargeback disputes", 'mq.6': "How to cut clients’ wasted ad spend by 75%", 'mq.7': "How to fit 6 visits into a technician’s day instead of 4", 'mq.8': "How to throw out 67% less prepared food", 'mq.9': "How to cut the cost of hiring a call center rep by 67%", 'mq.10': "How to answer passengers in 1 minute instead of 25", 'mq.11': "How to turn 60% more inquiries into students", 'mq.12': "How to run an AI assessment in 2 weeks instead of 8", 'mq.13': "How to run out of bestsellers 75% less often", 'mq.14': "How to analyze an A/B test in 1 day instead of 5", 'mq.15': "How to cut the share of <span class=\"nw\">money-losing</span> promotions by 75%", 'mq.16': "How to cut late arrivals by 80%", 'mq.17': "How to run teacher payroll in 4 hours instead of 28", 'mq.18': "How to hire sewing machine operators in 1 week instead of 4", 'mq.19': "How to prep for a routine doctor visit 5 times faster", 'mq.20': "How to turn 80% more chats into orders", 'mq.21': "How to reply to guests in 2 minutes instead of 3 hours", 'mq.22': "How to sell 60% more spa gift certificates", 'mq.23': "How to cut empty shelves by 75% across a store chain", 'mq.24': "How to review a lease application in 1 day instead of 5", 'mq.25': "How to improve demand forecast accuracy from 55% to 83%" };
   /* cases:mq-en:end */
   Object.keys(MQ_EN).forEach(function (k) { EN[k] = MQ_EN[k]; });
   var ARIA = {
@@ -2660,9 +2675,9 @@
             a: [['запись видеозвонка', 'Записать встречу', 's', 'fa-video'], ['выписываю задачи', 'Выписать задачи', 'h'], ['согласую итоги', 'Согласовать итоги', 'h'], ['рассылаю их', 'Разослать итоги', 'h'], ['напоминаю о сроках', 'Напомнить о сроках', 'h']],
             t: [['Составить протокол', 'a', 'fa-file-lines'], ['Выделить задачи', 'a', 'fa-list-check'], ['Утвердить итоги', 'h', 'fa-user-check'], ['Разослать и напомнить', 'a', 'fa-paper-plane']],
             b: 'ИИ-ассистент руководителя' },
-      en: { n: 'Management', p: 'Meeting follow-ups', say: '“After a meeting I grab the call recording, pull out the tasks, check the summary with attendees — if something’s off, I fix it — send it out and chase the deadlines”',
-            a: [['the call recording', 'Record the meeting', 's', 'fa-video'], ['pull out the tasks', 'Pull out the tasks', 'h'], ['check the summary', 'Check the summary', 'h'], ['send it out', 'Send the summary', 'h'], ['chase the deadlines', 'Chase deadlines', 'h']],
-            t: [['Write the minutes', 'a', 'fa-file-lines'], ['Extract the tasks', 'a', 'fa-list-check'], ['Approve the summary', 'h', 'fa-user-check'], ['Send and remind', 'a', 'fa-paper-plane']],
+      en: { n: 'Management', p: 'Meeting follow-ups', say: '“After a meeting I grab the call recording, pull out the tasks, check the notes with attendees — if something’s off, I fix it — send them out and follow up on deadlines”',
+            a: [['the call recording', 'Record the meeting', 's', 'fa-video'], ['pull out the tasks', 'Pull out the tasks', 'h'], ['check the notes', 'Check the notes', 'h'], ['send them out', 'Send the notes', 'h'], ['follow up on deadlines', 'Follow up on tasks', 'h']],
+            t: [['Write the notes', 'a', 'fa-file-lines'], ['Pull out the tasks', 'a', 'fa-list-check'], ['Approve the notes', 'h', 'fa-user-check'], ['Send and follow up', 'a', 'fa-paper-plane']],
             b: 'AI Executive Assistant' } },
     { k: 'hr', ic: 'fa-user-plus', lay: 'F', g: [[0], [1, 2, 3], [], [4]],
       y: [['fa-id-card', 'ATS', 'ATS', 'fa-user-check', 'Кандидат', 'Candidate'], ['fa-envelope', 'Почта', 'Email', 'fa-envelope', 'Отклик', 'Application'], ['fa-calendar-days', 'Календарь', 'Calendar', 'fa-calendar-check', 'Интервью', 'Interview'], ['fa-file-lines', 'Документы', 'Docs', 'fa-file-pen', 'Вакансия', 'Job post']],
@@ -2799,8 +2814,8 @@
           d0: 'У каждой задачи — своя система', d1: 'ИИ-сотрудник сам берёт из них данные', c0: 'Всё то же — внутри вашего контура',
           c1: 'Модель тоже ваша', c2: 'Наружу не уходит ничего', c3: 'Мы устанавливаем и передаём вам' },
     en: { m0: 'I interview your team', m1: 'Your story becomes a process map', p0: 'Together we find automation opportunities',
-          p1: 'AI takes tasks, people make decisions', p2: 'I assemble the tasks into an AI employee',
-          d0: 'Every task gets its own system', d1: 'The AI employee pulls data from each one', c0: 'The same team, now inside your walls',
+          p1: 'AI does the work, people make the decisions', p2: 'I assemble the tasks into an AI employee',
+          d0: 'Every task gets its own system', d1: 'The AI employee pulls data from all of them', c0: 'The same team, now inside your walls',
           c1: 'The model is yours too', c2: 'Nothing gets out', c3: 'We install it and hand it over to you' } };
   var pbxI = 0, pbxT = [], pbxR = [], pbxLang = '', PB = null, PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
   /* PB — сцена на экране; pq / pqa — поиск внутри неё (части у сцен одинаковые, без id). pbxR — кадры анимаций (кольцо, числа) */
@@ -4377,7 +4392,8 @@
      была»): кнопка — внизу, в ряду кружка (ctaBot), а место под раскрытый ответ заранее не держится. Закрытый список — с полями строк
      до 0,85rem и не ниже верха кружка (кружок не закрывает вопросы); раскрыт ответ — строки плотнее ровно настолько, чтобы ответ не
      дошёл до кнопки (на низ длинного ответа кружок может зайти — FR-SITE217), но не плотнее 4 px, и плавно (CSS). Заголовок стоит
-     на месте, экран не листается (NFR-SITE117). false — так не помещается (кнопка над кружком, очень низкий экран): тогда как раньше —
+     на месте, экран не листается (NFR-SITE117). QM — 3,5 px, а не 4: на 390 × 844 длинному ответу не хватало 0,2 px, и кнопка
+     уходила под кружок (персоны 29.12). false — так не помещается (кнопка над кружком, очень низкий экран): тогда как раньше —
      кнопка под списком, место под самый длинный ответ заранее. strict (кнопка по центру над кружком, FR-SITE232): раскрытый ответ над
      ней не помещается и при строках в 4 px — кнопка остаётся по центру и уходит ниже (FR-SITE252; владелец 06.12: «когда вопросы
      открываются — это ок, чтобы кнопка ниже уходила! это ок, что кружок может что-то перекрывать: мы изначально проектируем так, чтобы
@@ -4385,7 +4401,7 @@
      закрытого списка, кнопка — сразу под ответом (её обычный отступ), не ниже 10 px от низа экрана; внизу тесно — строки плотнее, до
      4 px. Возвращает { y } — где встать кнопке (pinFaq ставит её туда, ctaBot) */
   function faqLoose(f, fr, qa, hd, cv, strict) {
-    var rows = $$('details', qa), n = rows.length, sm = $('summary', qa), prev = f.style.getPropertyValue('--qp');
+    var QM = 3.5, rows = $$('details', qa), n = rows.length, sm = $('summary', qa), prev = f.style.getPropertyValue('--qp');
     if (!n || !sm || !cv || cv._y == null) return false;
     f.classList.add('qa-mz'); f.style.removeProperty('--qp'); f.style.marginTop = '0px'; f.style.marginBottom = 'auto'; hd.style.marginTop = '';
     var y0 = frOff(f, fr).y, top = frOff(qa, fr).y - y0, q0 = parseFloat(getComputedStyle(sm).paddingTop) || 0, a = 0, L = qa.offsetHeight,
@@ -4394,10 +4410,10 @@
     var qc = Math.min(cap, q0 + (l1 - top - L) / (2 * n));
     if (qc < 5) qc = Math.min(cap, q0 + (l2 - top - L) / (2 * n));
     if (qc < 5) return false;
-    var qt = a ? Math.max(4, Math.min(qc, q0 + (l2 - top - L - a) / (2 * n))) : qc, low = null;
-    if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < 4) {
+    var qt = a ? Math.max(QM, Math.min(qc, q0 + (l2 - top - L - a) / (2 * n))) : qc, low = null;
+    if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < QM) {
       var ym = fr.clientHeight - 10 - cv.firstElementChild.offsetHeight, yb = function (q) { return y0 + top + L + a + 2 * n * (q - q0) + (cv._g || 0); };
-      qt = Math.max(4, Math.min(qc, qc - (yb(qc) - ym) / (2 * n))); low = { y: Math.min(ym, Math.round(yb(Math.floor(qt * 10) / 10))) };
+      qt = Math.max(QM, Math.min(qc, qc - (yb(qc) - ym) / (2 * n))); low = { y: Math.min(ym, Math.round(yb(Math.floor(qt * 10) / 10))) };
     }
     var v = (Math.floor(qt * 10) / 10).toFixed(1) + 'px';
     /* новое значение — плавно от прежнего (прежнее на место, стиль посчитан, переходы включены, новое); первый расчёт — сразу */

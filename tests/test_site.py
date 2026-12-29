@@ -51,6 +51,8 @@ import html as html_lib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -514,7 +516,7 @@ def test_canvas_matches_neuronium_sizes():
     assert "m = h >= 500 && (w < 922 || w / h < (w < 1024 ? 1.2 : 0.9))" in html, "окно уже 922, почти квадратное или портретное — мобильная версия"
     assert "k < 0.8" not in html and "Math.max(1440, w / s)" not in html
     assert "transform: translate(-50%, -50%); height: 40px;" in html and ".nav a { font-size: 14px;" in html
-    assert ".cta { height: clamp(2.2rem, 9cqw, 40px);" in html
+    assert ".cta { height: var(--hbt);" in html and ".hdr { --hbt: 40px; }" in html   # высота одна на всю шапку (FR-SITE365)
     for w, k in ((1440, 1), (1920, 1.15), (2560, 1.35), (3440, 1.35), (1280, 1)):
         s = min(1.35, max(1, 1 + (w - 1440) / 3200))
         assert abs(s - k) < 0.001, (w, s)
@@ -1035,7 +1037,7 @@ def test_pricing_controls_and_cards():
     assert "Готовые ИИ" not in re.sub(r"<!--.*?-->", " ", html, flags=re.S), "«готовые» — только «готовые к работе»"
     for k, v in (("pb.free", "free"), ("pb.s1", "Assessment and\u00a0first process"), ("pb.d1", "Try it on your own work"), ("pb.per", "one-time"),
                  ("pb.s2", "Analysis and plan"), ("pb.i1", "Process map"), ("pb.i2", "Playbook"), ("pb.i4", "in Neuronium"), ("pb.solo", "Solo"),
-                 ("pb.pm", "a month and up"), ("pb.s3", "AI employees at work"), ("pb.d3", "In Neuronium, credits based on workload"),
+                 ("pb.pm", "a month and up"), ("pb.s3", "AI employees at work"), ("pb.d3", "In Neuronium, with usage-based credits"),
                  ("s8.step1", "Team size")):
         assert "'%s': '%s'" % (k, v) in html, k
     assert re.search(r"""'pb\.i3': '(?:<span class="nw">)?Ready-to-work(?:</span>)? <span class="nw">AI employees</span>'""", html), "третий пункт"
@@ -1380,7 +1382,7 @@ def test_final_slide_without_path_block():
     # владелец 03.12: «Scale your business (скейл белые, остальное оранж,) your headcount — фиолетов»; 06.12 (FR-SITE263): «"роста
     # штата" — фиолет» — фиолетовые оба слова, «без» белое
     assert 'data-i18n="s10.l1">Масштабируйте <span class="go">бизнес</span></span>' in start and "без <span class=\"pv\">роста штата</span>" in start
-    assert "'s10.l1': 'Scale <span class=\"go\">your business</span>', 's10.l2': 'not <span class=\"pv\">your headcount</span>'" in html
+    assert "'s10.l1': 'Scale <span class=\"go\">your business</span><span class=\"hc\">,</span>', 's10.l2': 'not <span class=\"pv\">your headcount</span>'" in html
     assert 'data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span>' in start   # ред. 23.12 (FR-SITE328)
     assert "'s10.cta': 'Start <span class=\"pv\">AI transformation</span>'" in html
     assert 'id="path"' not in html and 'id="pth"' not in html
@@ -1757,8 +1759,8 @@ def test_maturity_level_captions_change_with_the_level():
     """FR-SITE258 (владелец 06.12, вечер: «и где диагностика где подписи»; раньше про сцены пути: «вот такие все фразы серые и они
     меняются по мере анимации»). Под шкалой уровней диагностики — серая строка: что значит уровень, который сейчас на радаре, простыми
     словами, как в отчёте самой диагностики: «ИИ почти не используется в работе» → «ИИ используют точечно, без системы» → «ИИ работает в
-    нескольких отделах» → «Решения опираются на данные и ИИ» → «Процессы выстроены вокруг ИИ» (EN — «AI is barely used at work» → «AI is
-    used in pockets, with no system» → «AI works in several departments» → «Decisions rely on data and AI» → «Processes are built around
+    нескольких отделах» → «Решения опираются на данные и ИИ» → «Процессы выстроены вокруг ИИ» (EN — «AI is barely used at work» → «A few
+    people use AI, but there’s no system» → «AI works in several departments» → «Decisions rely on data and AI» → «Processes are built around
     AI»). Строка меняется вместе с названием уровня над радаром — те же 10 с, строка уровня k — с 2k до 2k+2 с; старая гаснет, новая
     проступает, без наложения; к концу остаётся последняя (без движения — сразу она, как и название); при входе на экран — с начала,
     вместе с радаром. Одна строка (не длиннее 44 знаков), как подписи сцен пути: 12,5 px, серым (--tx3), по центру, для глаз (aria-hidden)."""
@@ -1773,7 +1775,7 @@ def test_maturity_level_captions_change_with_the_level():
     assert [t for _, t in ru] == ["ИИ почти не используется в работе", "ИИ используют точечно, без системы", "ИИ работает в нескольких отделах",
                                   "Решения опираются на данные и ИИ", "Процессы выстроены вокруг ИИ"]
     en = [re.search(r"'rc%d': '([^']+)'" % k, html).group(1) for k in range(5)]
-    assert en == ["AI is barely used at work", "AI is used in pockets, with no system", "AI works in several departments",
+    assert en == ["AI is barely used at work", "A few people use AI, but there’s no system", "AI works in several departments",
                   "Decisions rely on data and AI", "Processes are built around AI"]
     for t in [t for _, t in ru] + en:
         assert 10 <= len(t) <= 44 and "<" not in t and "&" not in t, ("одна строка простым текстом", t)
@@ -2753,8 +2755,8 @@ def test_scene_captions_say_what_happens():
         "Всё то же — внутри вашего контура", "Модель тоже ваша", "Наружу не уходит ничего", "Мы устанавливаем и передаём вам"]
     assert [cap["en"][k] for k in keys] == [
         "I interview your team", "Your story becomes a process map", "Together we find automation opportunities",
-        "AI takes tasks, people make decisions", "I assemble the tasks into an AI employee", "Every task gets its own system",
-        "The AI employee pulls data from each one", "The same team, now inside your walls", "The model is yours too", "Nothing gets out",
+        "AI does the work, people make the decisions", "I assemble the tasks into an AI employee", "Every task gets its own system",
+        "The AI employee pulls data from all of them", "The same team, now inside your walls", "The model is yours too", "Nothing gets out",
         "We install it and hand it over to you"]
     # не только «я» (FR-SITE275, ред. FR-SITE261): строки от разных лиц — я, вы, мы, ИИ и вещи; соседние — не от одного лица
     en = [cap["en"][k] for k in keys]
@@ -3107,14 +3109,14 @@ def test_phone_faq_has_air_and_the_button_in_the_bubble_row():
     fl = html[html.index("  function faqLoose(f, fr, qa, hd, cv, strict) {"):html.index("  function pinFaq() {")]
     # кнопка по центру над кружком (strict): раскрытый ответ над ней не помещается и при строках в 4 px — кнопка по центру ниже, сразу
     # под ответом (FR-SITE252), строки — как у закрытого списка, внизу тесно — плотнее, до 4 px; кнопка — не ниже 10 px от низа экрана
-    assert fl.index("if (qc < 5) return false;") < fl.index("var qt = ") < fl.index("if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < 4) {")
+    assert fl.index("if (qc < 5) return false;") < fl.index("var qt = ") < fl.index("if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < QM) {")
     assert "if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < 4) return false;" not in html, "раньше — запасной ход, кнопка уезжала влево"
     assert ("var ym = fr.clientHeight - 10 - cv.firstElementChild.offsetHeight, yb = function (q) { return y0 + top + L + a + 2 * n * (q - q0) + "
             "(cv._g || 0); };") in fl
-    assert "qt = Math.max(4, Math.min(qc, qc - (yb(qc) - ym) / (2 * n))); low = { y: Math.min(ym, Math.round(yb(Math.floor(qt * 10) / 10))) };" in fl
+    assert "var QM = 3.5, rows" in fl and "qt = Math.max(QM, Math.min(qc, qc - (yb(qc) - ym) / (2 * n))); low = { y: Math.min(ym, Math.round(yb(Math.floor(qt * 10) / 10))) };" in fl
     assert fl.rstrip().endswith("return low || true;\n  }")
     assert "cap = 0.85 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16), l1 = cv._y - y0, l2 = cv._ct - cv._g - y0;" in fl
-    assert "var qt = a ? Math.max(4, Math.min(qc, q0 + (l2 - top - L - a) / (2 * n))) : qc, low = null;" in fl
+    assert "var qt = a ? Math.max(QM, Math.min(qc, q0 + (l2 - top - L - a) / (2 * n))) : qc, low = null;" in fl
     assert "f._qt = Date.now();" in fl
     pf = html[html.index("  function pinFaq() {"):]
     j1 = pf.index("var qp0 = f.style.getPropertyValue('--qp'), cp = cv1 && cv1.classList.contains('cta-b') ? "
@@ -3330,7 +3332,7 @@ def test_headline_accents_0312():
     assert '<span class="l">Найдите <span class="go">свою задачу</span></span><span class="l">и как её <span class="pv">решает ИИ</span></span></h2>' in html
     assert """'s7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI solves</span> it</span>'""" in html
     assert 'data-i18n="s10.l1">Масштабируйте <span class="go">бизнес</span></span>' in html
-    assert "'s10.l1': 'Scale <span class=\"go\">your business</span>', 's10.l2': 'not <span class=\"pv\">your headcount</span>'" in html
+    assert "'s10.l1': 'Scale <span class=\"go\">your business</span><span class=\"hc\">,</span>', 's10.l2': 'not <span class=\"pv\">your headcount</span>'" in html
     # ред. 04.12, вечер (FR-SITE196): строки про Claude и Codex на экране «Внедрение» больше нет — «это в вопросах будет»; ред. 05.12
     # (FR-SITE216): подзаголовка «По плейбуку — сами или с моими коллегами» тоже нет
     assert 'data-i18n="dp.p"' not in html and "'dp.p'" not in html and "Playbook into Claude" not in html
@@ -3540,7 +3542,7 @@ def test_menu_and_scale_like_neuronium():
     st = html[html.index('id="start"'):]
     assert st.index('data-i18n="s10.l2"') < st.index('<p class="hero-sub one st d1" data-i18n="s10.p">Диагностика и первый процесс — '
                                                      '<b class="fr">бесплатно</b></p>') < st.index('data-i18n="s10.cta"')
-    assert html.count('data-i18n="s10.p"') == 1 and "'s10.p': 'Your assessment and first process — <b class=\"fr\">free</b>'," in html
+    assert html.count('data-i18n="s10.p"') == 1 and "'s10.p': 'Your assessment and first process are <b class=\"fr\">free</b>'," in html
     assert ".hero-sub .fr { font-weight: 600; color: var(--o2); }" in html and "Free: AI assessment and your first process" not in html
     assert "function fitOne() {" in html and ".one { white-space: nowrap;" in html and ".split > * { min-width: 0; }" in html
 
@@ -3977,8 +3979,8 @@ def test_faq_about_ai_transformation_and_headcount_now():
     assert ra1.startswith("Рутину берут ИИ-сотрудники, решения остаются за людьми. Вы один раз платите за анализ и план:")
     assert all(w in ra1 for w in ("карту процессов", "плейбук", "ИИ-сотрудников под каждый процесс", "Всё это остаётся у вас."))
     assert ra1.endswith("Всё это остаётся у вас.") and "подпис" not in ra1 and "Дальше платите" not in ra1
-    assert ea["q1"].startswith("AI employees handle the routine; your people make the decisions. You pay once for the analysis and the plan:")
-    assert ea["q1"].endswith("All of it stays yours.")
+    assert ea["q1"].startswith("AI employees do the routine work, and your people make the decisions. You pay once for the analysis and the plan:")
+    assert ea["q1"].endswith("It’s all yours to keep.")
     # кто такие ИИ-сотрудники: роль, задачи, навыки, доступы, менеджер из команды; навык — одна работа с результатом, как в продукте
     assert ra["q2"].startswith("ИИ-агенты с ролью, как у человека в штате:") and "менеджер из вашей команды" in ra["q2"]
     assert "Навык — одна работа с понятным результатом:" in ra["q2"] and "A skill is one piece of work with a clear result:" in ea["q2"]
@@ -3991,7 +3993,7 @@ def test_faq_about_ai_transformation_and_headcount_now():
     assert ra5.startswith("Запускаете их в Нейронии одной кнопкой") and ea["q5"].startswith("You launch them in Neuronium in one click")
     assert "Пишут вам в Telegram, Slack или на почту." in ra5 and "They message you on Telegram, Slack or email." in ea["q5"]
     # и «если нужен человек» (владелец 29.12 — вместо окна «Поддержки»)
-    assert ra5.endswith("Нужен человек — подключат мои коллеги.") and ea["q5"].endswith("Need a human? My colleagues will connect them.")
+    assert ra5.endswith("Нужен человек — подключат мои коллеги.") and ea["q5"].endswith("Need a human? My team will set it up.")
     assert "WhatsApp" not in ra5 + ea["q5"]
     # цена (ред. FR-SITE347): анализ и план — один раз, все пять размеров с ценами — те же, что в PB_TIERS; ИИ-сотрудники — в Нейронии,
     # в месяц; возврат — 14 дней, ссылкой на раздел условий (FR-SITE323). Размер не отрывается от своей цены: «— $19» со строки не начинается
@@ -4002,10 +4004,10 @@ def test_faq_about_ai_transformation_and_headcount_now():
     for n_, p in tiers[1:]:
         assert ("до\xa0%d%s\xa0—\xa0$%s" % (n_, "\xa0человек" if n_ == 10 else "", num(p, "\xa0"))) in q6, (n_, p, q6)
         assert ("$%s\xa0up\xa0to\xa0%d" % (num(p, ","), n_)) in e6, (n_, p, e6)
-    assert "больше\xa0— по\xa0договору." in q6 and "custom pricing above that." in e6
+    assert "больше\xa0— по\xa0договору." in q6 and "custom above that." in e6
     assert "ИИ-сотрудники в Нейронии — от $59 в месяц." in q6.replace("\xa0", " ") and "AI employees in Neuronium start at $59 a month." in e6.replace("\xa0", " ")
     assert q6.endswith('<a href="/terms/ru/#refund">Возврат</a>\xa0—\xa014\xa0дней.'), q6
-    assert e6.replace("\xa0", " ").endswith('Changed your mind? <a href=\\"/terms/#refund\\">We refund</a> within 14 days of payment.'), e6
+    assert e6.replace("\xa0", " ").endswith('<a href=\\"/terms/#refund\\">Money back</a> within 14 days of payment.'), e6
     # сами: специалисты и весь путь с нами — как в ролике FAQ
     assert ra["q7"].startswith("Можно, но понадобятся специалисты:") and "Мы ведём весь путь" in ra["q7"] and "We guide you the whole way" in ea["q7"]
     # безопасность — только то, что правда (FR-SITE317): данные идут в модели OpenAI и Anthropic через API, поэтому не «не уходят в
@@ -4077,7 +4079,7 @@ def test_closed_contour_line_in_pricing_opens_window():
         assert w not in plain, w
     sla = '<p class="tkx-m" data-i18n="tkx.sla">Неделя после получения доступов</p>'
     assert win.count(sla) == 1 and win.index('class="tkx-pr"') < win.index(sla) < win.index('id="tkx-go"') and plain.lower().count("недел") == 1
-    assert "'tkx.sla': 'One week once access is in place'," in html
+    assert "'tkx.sla': 'One week after we get access'," in html
     assert 'id="tkx-go" href="https://strategy.andre.technology/contour?lang=ru" data-href-ru="https://strategy.andre.technology/contour?lang=ru" ' \
            'data-href-en="https://strategy.andre.technology/contour?lang=en"' in win
     assert '<button type="button" class="cx-x tkx-x" id="tkx-x"' in win
@@ -4581,6 +4583,46 @@ def test_render_one_button_on_every_screen():
             for g in row:
                 left = 80 if g[0] == "faq" and 1024 <= size[0] < 1180 else 1.6
                 assert abs(g[3] - y) <= 1.6 and x - left <= g[2] <= x + 1.6, (lang, size, g[0], "место", g[2:4], (x, y))
+
+
+def test_everything_is_centred():
+    """FR-SITE365. Владелец 29.12, снимок шапки с телефона: «по середине все - че неровно то». Кружок меню был 40 px, кнопка рядом — 37, а значок и
+    надпись стояли на 1 px выше середины. Высота у шапки одна (--hbt), и у страниц кейсов та же; line-height: normal — браузер ставит базовую
+    линию сам, без округления вверх; кегль значков кратен четырём — рисунок попадает в целые пиксели."""
+    html = _html()
+    assert ".hdr { --hbt: 40px; } @container stage (max-width:359px) { .hdr { --hbt: 36px; } }" in html
+    for sel in (".cta { height: var(--hbt);", ".lang-b { display: inline-flex; align-items: center; gap: 0.4rem; height: var(--hbt);"):
+        assert html.count(sel) == 1, sel
+    assert len(re.findall(r"\.(?:burger|hdr-q) \{[^}]*width: var\(--hbt\); height: var\(--hbt\);", html)) == 2, "меню и лупа — кружки той же высоты"
+    assert ".fa-solid, .fa-regular, .fa-brands { line-height: normal; }" in html and re.search(r"\n  \.btn \{[^}]*line-height: normal;", html)
+    # кегль значков в кнопках: 11, 13, 14 и 15 px рисунок размазывают по двум строкам пикселей
+    css = html[html.index("<style"):html.index("</style>")]
+    for sel in (r"\.btn-s i", r"\.lm-nx i", r"\.mw-x", r"\.nt-i button", r"\.tkx \.tkx-x", r"\.burger", r"\.cx-x"):
+        got = re.findall(r"(?:^|[\s,}])%s(?:, [^{]*)? \{[^}]*?font(?:-size)?: (?:\d+ )?(\d+)px" % sel, css)
+        assert got and all(int(x) % 4 == 0 for x in got), (sel, got)
+    page, base = _read("tools/cases/story/page.css"), _read("tools/cases/story/base.css")
+    assert re.search(r"\.cta ?\{height:40px;", page.replace("; ", ";").replace(": ", ":").replace(" {", "{").replace("{ ", "{")), "у страниц кейсов на телефоне — те же 40 px"
+    assert "font:700 .75rem/normal var(--fm)" in base and ".btn>span{position:relative;top:.03em}" in base
+    # полоски меню — рамкой, а не буквой: кружок стоит на дробном пикселе, букву браузер ставит на целый
+    assert ".burger i { width: 14px; height: 2px;" in html and ".burger i::before { content: none; }" in html
+
+
+def test_render_everything_is_centred():
+    """FR-SITE365 в Chromium: tools/qa/centered.js меряет нарисованное, а не рамки. Шапка, первый экран, окно, письмо, поиск и страница кейса — ничего не
+    сдвинуто больше чем на 0,6 px; все размеры и экраны — тот же скрипт без --quick."""
+    e = _env()
+    node = shutil.which("node")
+    env = dict(os.environ)
+    if node and "NODE_PATH" not in env:
+        env["NODE_PATH"] = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    if not node or subprocess.run([node, "-e", "require('playwright')"], env=env, capture_output=True).returncode:
+        _skip("нет Node или Playwright для него")
+    runs = [subprocess.Popen([node, os.path.join(_ROOT, "tools", "qa", "centered.js"), e["base"], size, "--quick"], env=env, stdout=subprocess.PIPE, text=True)
+            for size in ("390x844", "1440x900")]
+    for r in runs:
+        out = r.communicate()[0]
+        n = re.search(r"промерено (\d+), неровно (\d+)", out)
+        assert n and int(n.group(1)) > 60 and n.group(2) == "0", out[-1500:]
 
 
 def test_render_transitions_between_screens():

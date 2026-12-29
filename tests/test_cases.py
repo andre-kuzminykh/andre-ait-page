@@ -254,7 +254,9 @@ def test_cells_count_the_hours():
             p = _page(lang, cid)
             d = _json(p, "data")
             st, k = d["st"], len(f["ops"])
-            assert [bool(x.get("h")) for x in st] == [cells and not (s or {"ns": 1}).get("alt") and not (s or {"ns": 1}).get("ns") for s in f["ops"] + [None] + f["tobe"]], (lang, cid)
+            # число — у шага, у которого есть свои часы; у остальных — значок того, кто делает (FR-SITE363)
+            own = [bool(s) and not s.get("alt") and not s.get("ns") and s[key][1] > 0 for s, key in [(s, "a") for s in f["ops"]] + [(None, "")] + [(s, "b") for s in f["tobe"]]]
+            assert [bool(x.get("h")) for x in st] == [cells and x for x in own], (lang, cid)
             if not cells:
                 continue
             for part, end in ((st[:k], d["h"][0]), (st[k + 1:], d["h"][1])):
@@ -459,7 +461,7 @@ def test_case_header_cta():
     неровно и пусть будет ИИ-трансформация»). Неразрывного дефиса «‑» на страницах кейсов нет: в JetBrains Mono его нет, и он
     рисовался чужим шрифтом."""
     want = {"ru": "ИИ-трансформация", "en": "AI Transformation"}   # ред. 14.12 (FR-SITE312) и 23.12 (FR-SITE328)
-    cta = re.compile(r'<a class="btn cta" href="([^"]+)">([^<]+)<')
+    cta = re.compile(r'<a class="btn cta" href="([^"]+)"><span>([^<]+)</span>')   # надпись — в своём span: её середину держит CSS (FR-SITE365)
     nb = []
     for lang, top in (("en", os.path.join(_ROOT, "cases")), ("ru", os.path.join(_ROOT, "cases", "ru"))):
         for cid in sorted(os.listdir(top)):
@@ -484,13 +486,13 @@ def test_case_offer_matches_home():
     «ИИ-стратегии» и «AI-First» в нём нет. FR-SITE322: бесплатны диагностика и первый процесс, как в ценах и на последнем экране
     главной. «За один платёж» — тоже нет: за план платят один раз, за работу ИИ-сотрудников — в месяц (ред. FR-SITE343)."""
     want = {"ru": ("Масштабируйте бизнес без роста штата", "Диагностика и первый процесс — бесплатно, дальше — план ИИ-трансформации под вашу компанию."),
-            "en": ("Scale your business, not your headcount", "The assessment and your first process are free — then an AI transformation plan built around your company.")}
+            "en": ("Scale your business, not your headcount", "The assessment and your first process are free. Then you get an AI transformation plan built around your company.")}
     for lang in ("ru", "en"):
         off = _page(lang, PILOT[0])
         off = off[off.index('<section class="fin in" id="offer">'):off.index("</section>", off.index('<section class="fin in" id="offer">'))]
         of = html_lib.unescape(re.sub(r"</?span[^>]*>", "", off))
         assert all(w in of.replace("\u00a0", " ") for w in want[lang]), (lang, of)
-        assert " — " not in of and "\u00a0— " in of, (lang, "перед тире — неразрывный пробел: строка не начинается с тире")
+        assert " — " not in of and ("\u00a0— " in of or lang == "en"), (lang, "перед тире — неразрывный пробел: строка не начинается с тире; по-английски тире нет")
         assert not re.search("ИИ-стратеги|AI strategy|AI-First|один платёж|one payment", of), (lang, of)
 
 
@@ -574,7 +576,7 @@ def test_case_scenario_fixes():
     assert "Простоять без клиента" not in [s["n"][0] for s in flow("m12-05")["tobe"]]
     # цифры и текст
     assert "28 часов" in ru("s10-08", "as_is") and "3 рабочих дня" not in ru("sm15-01", "as_is")
-    assert "в 4,5 раза" in ru("sm16-02", "title") and "4.5x" in case[("en", "sm16-02")]["title"]
+    assert "в 4,5 раза" in ru("sm16-02", "title") and "78% fewer" in case[("en", "sm16-02")]["title"]   # «в 4,5 раза меньше» (FR-SITE361)
     assert "6 млрд" not in ru("lg13-09", "company") and "150 заказов" not in ru("sm15-06", "company")
     assert "вместо 2" not in ru("sm01-10", "title") and "на 10 дней вперёд" in ru("sm01-10", "title")
     assert "у ушедших" not in text("s10-09")
@@ -765,6 +767,49 @@ def test_counter_never_goes_back():
                     else:
                         assert units.index(a[0]) < units.index(b[0]), (lang, cid, a[2], b[2])
     assert n > 10000, n
+
+
+def test_step_without_its_own_time_shows_who_does_it():
+    """FR-SITE363 (персона 29.12, Игорь: «“Утвердить закупку” и “Купить детали” — оба “3,1 дня с начала”»): крупное число — только у шага, который к счёту
+    что-то добавил; у остальных — значок того, кто его делает. Часы людей стоят на шагах людей. Все кейсы, оба языка."""
+    import build_case_flows as BF
+    SY, idx, icons = _story(), _index(), 0
+    for cid, f in BF.load_flows().items():
+        P = SY.plan(f, *idx["ru"][cid][11:14])
+        own = lambda s, k: (s[k][1] and not s.get("ns") and not s.get("off")) if P.get("work") or not P["scale"] else SY.spent(s, k)  # noqa: E731
+        for lang in ("ru", "en"):
+            st, k = _json(_page(lang, cid), "data")["st"], len(f["ops"])
+            for x, s, side in [(x, s, "a") for x, s in zip(st[:k], f["ops"])] + [(x, s, "b") for x, s in zip(st[k + 1:], f["tobe"])]:
+                if s.get("alt"):
+                    assert x.get("q") and not x.get("n"), (lang, cid, s["n"][0])
+                    continue
+                if x.get("n"):
+                    assert own(s, side), (lang, cid, s["n"][0], "число у шага без своего времени", x)
+                else:
+                    icons += 1
+                    assert x["i"].startswith("fa-") and x["c"] == (s["x"] if side == "b" and s["x"] in ("ai", "system") else ""), (lang, cid, s["n"][0], x)
+    assert icons > 1500, icons
+
+
+def test_similar_cases_are_similar_by_meaning():
+    """FR-SITE364 (персона 29.12, Марк: «“SIMILAR CASES” под кейсом о поддержке — в основном магазины, салоны и химчистки»): лента идёт по смыслу, порядок
+    посчитан заранее (near.json) и один у двух языков; кейса самого по себе в ней нет; свой вид бизнеса её не занимает целиком."""
+    near = json.loads(_read("tools/case-search/near.json"))["near"]
+    ids = set(_index()["ru"])
+    assert set(near) == ids
+    own = 0
+    for cid, row in near.items():
+        got = row.split()
+        assert len(got) == 24 == len(set(got)) and cid not in got and set(got) <= ids, (cid, got)
+        own += sum(x.split("-")[0] == cid.split("-")[0] for x in got)
+    assert 2 < own / 1000 < 7, own      # свои — рядом, но не вся лента: раньше первыми шли все девять
+    for cid in ("m09-01", "m16-03", "lg15-02", "s01-06"):
+        for lang in ("ru", "en"):
+            p = _page(lang, cid)
+            strip = p[p.index('<ul class="row"'):]
+            assert re.findall(r'href="/cases/(?:ru/)?([a-z]{1,2}\d\d-\d\d)/"', strip[:strip.index("</ul>")]) == near[cid].split(), (lang, cid)
+    assert near["m09-01"].split()[0] == "m12-05", "неявки у стоматолога → неявки у грумера"
+    assert {"s11-04", "md17-02", "lg03-05"} <= set(near["m16-03"].split()[:6]), "ответы покупателям → ответы подписчикам, ученикам, мерчантам"
 
 
 def test_number_of_a_step_says_what_it_is():
