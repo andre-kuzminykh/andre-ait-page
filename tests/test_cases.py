@@ -812,6 +812,25 @@ def test_step_without_its_own_time_shows_who_does_it():
     assert icons > 1500, icons
 
 
+_PERSON = re.compile(r"человек|\bлюд|менеджер|администратор|специалист|сотрудник|врач|мастер|оператор|инженер|бухгалтер|юрист|аналитик|хозя|владел|собственник|"
+                     r"руководител|диспетчер|тренер|продав[ец]|консультант|редактор|дизайнер|водител|репетитор|преподавател|кладовщик|флорист|хостес|старший", re.I)
+
+
+def test_people_hours_stand_on_people_steps():
+    """FR-SITE363: там, где счётчик ведёт часы людей, у шага агента они стоят, только если человек прямо назван в его тексте (сверяет, читает,
+    подтверждает), — иначе «36 часов работы людей» растут на шаге, где никто из людей не работает."""
+    import build_case_flows as BF
+    SY, idx, bad = _story(), _index(), []
+    for cid, f in BF.load_flows().items():
+        plan = SY.plan(f, *idx["ru"][cid][11:14])
+        if plan["scale"] and not plan.get("work"):
+            continue
+        roles = {w[:5] for s in f["ops"] + f["tobe"] if s["x"] == "human" for w in re.findall("[а-яё]{4,}", s["w"][0].lower())}
+        bad += [(cid, i, s["b"][1], s["t"][0]) for i, s in enumerate(f["tobe"]) if s["x"] == "ai" and s.get("b") and s["b"][1]
+                and not _PERSON.search(s["t"][0]) and not any(r in s["t"][0].lower() for r in roles)]
+    assert not bad, (len(bad), bad[:5])
+
+
 def test_similar_cases_are_similar_by_meaning():
     """FR-SITE364 (персона 29.12, Марк: «“SIMILAR CASES” под кейсом о поддержке — в основном магазины, салоны и химчистки»): лента идёт по смыслу, порядок
     посчитан заранее (near.json) и один у двух языков; кейса самого по себе в ней нет; свой вид бизнеса её не занимает целиком."""

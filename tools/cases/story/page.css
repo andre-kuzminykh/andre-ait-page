@@ -73,7 +73,7 @@ s{text-decoration:none}
 /* в кейсе с равными клетками — часы людей в месяц: слов под числом больше (FR-SITE355) */
 .ct[data-k=h] span{font-size:clamp(1.15rem,1.75vw,1.8rem);text-wrap:balance}
 /* вместо числа: «Спорный случай?» — у шага только для таких случаев; значок — у шага без времени */
-.ct[data-k=q]{--ns:min(4.6rem,4.6vw,calc(31vw/(var(--len)*.56)))}.ct[data-k=q] b{line-height:1.1;letter-spacing:-.03em;white-space:normal;text-wrap:balance}.ct[data-k=i]{--ns:min(20svh,9rem)}.ct[data-k=i] b{color:var(--o2)}.ct[data-k=i].ai b{color:var(--p2)}.ct span:empty{display:none}
+.ct[data-k=q]{--ns:min(4.6rem,4.6vw,calc(31vw/(var(--len)*.56)))}.ct[data-k=q] b{line-height:1.1;letter-spacing:-.03em;white-space:normal;text-wrap:balance}.ct[data-k=i]{--ns:min(20svh,9rem)}.ct[data-k=i] b{margin-left:0;color:var(--o2)}.ct[data-k=i].ai b{color:var(--p2)}.ct span:empty{display:none}
 .sx{--hs:clamp(1.55rem,2.8vw,3rem);--ts:1.15rem;list-style:none;display:grid;margin:0;padding:0}
 .sx li{grid-area:1/1;align-self:center}
 .js .sx li{opacity:0;visibility:hidden;transform:translateY(1.5rem);transition:opacity .16s ease,transform .16s ease,visibility 0s .16s}
@@ -164,10 +164,12 @@ s{text-decoration:none}
   :root{--hdr:52px}.logo img{width:2.3rem;height:2.3rem}
   .hero{padding-bottom:1rem}.hero>.in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem}.h1{font-size:1.4rem}.lead{margin:.7rem 0 1rem;font-size:.92rem;line-height:1.5}.btn.big{height:2.75rem}
   .pin{padding:calc(var(--hdt) + .75rem) 0 .7rem}.ph h2{font-size:1.1rem}.wk{height:2.5rem;margin:1.3rem 0 2.8rem}.wk.lo{margin-top:1.75rem}
-  .lp{height:.6rem;bottom:calc(100% + .6rem)}.lp span{left:max(var(--C),8.5rem);bottom:calc(100% + .5rem);font-size:.85rem}
+  /* подпись — над своей стрелкой, но не левее заголовка */
+  .lp{display:flex;height:.6rem;bottom:calc(100% + .6rem)}.lp::before,.lp::after{content:"";flex:var(--c) 0 0;min-width:8.5rem}.lp::after{flex-grow:calc(100 - var(--c));min-width:0}
+  .lp span{position:relative;left:auto;bottom:calc(100% + .5rem);flex:none;align-self:flex-end;transform:none;font-size:.85rem}
   .tx{padding-top:0}.ct{--ns:min(4.6rem,calc(35vw/(var(--len)*.55)))}.ct span{margin-top:.45rem;font-size:1.1rem}.sx li{align-self:start}
   .who{margin-bottom:.4rem;font-size:.88rem}.sx{--hs:1.15rem;--ts:.9rem}.sx .t{margin-top:.45rem;padding-right:3.6rem;line-height:1.45}
-  .n1{font-size:5.4rem}.n2{font-size:3rem}.nl{font-size:.95rem}
+  .n1{font-size:min(5.4rem,calc(36vw/(var(--len)*.57)))}.n2{font-size:3rem}.nl{font-size:.95rem}
 }
 /* он же вместе с панелью браузера — 340 px */
 @media (max-height:360px){.h1{font-size:1.24rem}.lead{margin:.55rem 0 .8rem;font-size:.86rem;line-height:1.42}.btn.big{height:2.6rem}.wk{height:2.3rem;margin:1.2rem 0 2.6rem}.wk.lo{margin-top:1.65rem}.ct{--ns:min(4rem,calc(35vw/(var(--len)*.55)))}}
