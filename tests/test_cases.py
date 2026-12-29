@@ -89,6 +89,7 @@ def test_words_fit_the_phone():
     import build_case_pages as P
     t = P.st_text
     assert t("за 2 дня вместо 12 — и без 3 правок") == "за\u00a02\u00a0дня вместо 12\u00a0— и\u00a0без 3\u00a0правок"
+    assert t("$1 900 вместо $12 500 000 за год") == "$1\u00a0900\u00a0вместо $12\u00a0500\u00a0000\u00a0за\u00a0год", "число не рвётся посередине"
     assert t("что-то в Telegram-канале") == '<span class="nw">что-то</span> в\u00a0<span class="nw">Telegram-канале</span>'
     assert "nw" not in t("inquiry-to-sales-office-visit conversion")
     idx, flows, nu = _index(), BF.load_flows(), P.nuances()
@@ -349,6 +350,13 @@ def test_case_country_neutral():
             bad += ["ru %s flow: %s" % (cid, h) for h in NK.hits(ru, "ru")] + ["en %s flow: %s" % (cid, h) for h in NK.hits(en, "en")]
             if NK.MONEY_EN.search(en) or RUB_RU.search(ru):
                 bad.append("%s flow: рубли — %s" % (cid, (en if NK.MONEY_EN.search(en) else ru)[:60]))
+    # фразы, которыми кейс ищут, — теми же словами: «авито» и «осаго» в запросе понимает сам поиск (FR-SITE357, test_case_search_knows_service_names)
+    for lang in ("ru", "en"):
+        for cid, q in json.loads(_read("assets/cases/q-%s.json" % lang)).items():
+            bad += ["%s %s фраза: %s" % (lang, cid, h) for x in q.split(" · ") for h in NK.hits(x, lang)]
+    # апостроф в английском — один на весь сайт, типографский
+    for n in sorted(os.listdir(os.path.join(_ROOT, "tools", "cases", "en"))):
+        bad += ["en %s: прямой апостроф — %s" % (n, x) for x in re.findall(r"[^\"]{0,16}[a-z]'[^\"]{0,8}", _read("tools/cases/en/" + n))]
     # и собранные страницы: труд в месяц — в долларах на обоих языках (ставки шагов в данных — рубли, страница делит на курс)
     for cid in flows:
         bad += ["%s %s: ₽ на странице" % (lang, cid) for lang in ("ru", "en") if "₽" in _page(lang, cid)]
@@ -396,8 +404,8 @@ def test_case_nuance_on_page():
 def test_no_whatsapp_in_cases():
     """FR-SITE298: в кейсах WhatsApp заменён на Telegram (владелец 11.12: «вотсап на тг»). Пара «WhatsApp и Telegram» — один Telegram,
     союз в перечне остаётся, системы без повтора, «Telegram-канал» не склеивается с чатом. Слова WhatsApp нет ни в индексе кейсов, ни в
-    слоях сайта (переводы, схемы, цифры, нюансы), ни на страницах и в лентах главной. Фразы людей для поиска (tools/cases/q) — как люди
-    пишут запрос, их не трогаем: «запись в ватсапе» по-прежнему находит такой кейс."""
+    слоях сайта (переводы, схемы, цифры, нюансы), ни на страницах и в лентах главной. «Запись в ватсапе» находит такой кейс и без этого
+    слова во фразах: поиск подменяет его сам (say в sem.js, test_case_search_knows_service_names)."""
     import build_cases as B
     f = B.no_whatsapp
     assert f("WhatsApp, Telegram, телефония", True) == "Telegram, телефония"
@@ -495,7 +503,8 @@ def test_case_photo_shows_the_face():
 def test_case_scenario_fixes():
     """FR-SITE301: ошибки в самих сценариях кейсов (список в tools/cases/kit/nuance-review.md) исправлены слоями сайта (владелец
     11.12: «правь ошибки»): поля сценария — tools/cases/num, перевод — tools/cases/en, схема — tools/cases/flow, нюанс — его файл.
-    Проверяем по собранному индексу кейсов (RU и EN) и по схемам."""
+    Проверяем по собранному индексу кейсов (RU и EN) и по схемам. Правила одной страны, на которых держались исправления 11.12 (реестр
+    инвестсоветников, критерии одного экзамена, выписка без имени, «Мой налог», поверка), 29.12 сменились общими (FR-SITE357)."""
     import build_cases as B
     case = {}
     for lang in ("ru", "en"):
@@ -522,13 +531,13 @@ def test_case_scenario_fixes():
     # по существу
     assert "ставит диагноз" not in text("md18-08") and "назначает лечение" in ru("md18-08", "human")
     assert "с лицензией" in ru("s03-08", "company")   # планы и советы по деньгам — работа с лицензией; как она называется, в каждой стране своё
-    assert "формулировка проблемы" not in text("s05-03") and "позиция автора по заданной проблеме" in ru("s05-03", "to_be")
-    assert "выписку просят у него самого" in ru("m07-05", "to_be") and "выписку просит у него самого" in step("m07-05", "T2")["t"][0]
+    assert "формулировка проблемы" not in text("s05-03") and "главная мысль, доводы, примеры и связь между ними" in ru("s05-03", "to_be")
+    assert "по выписке из реестра недвижимости" in ru("m07-05", "to_be") and "берёт выписку из реестра" in step("m07-05", "T2")["t"][0]
     assert "допускающий выдаёт" not in text("lg15-02") and step("lg15-02", "T3")["w"][0] == "Начальник участка"
-    assert "Мой налог" not in text("lg16-07") and "My Tax" not in text("lg16-07", "en") and "сайт налоговой" in ru("lg16-07", "systems")
+    assert "Мой налог" not in text("lg16-07") and "My Tax" not in text("lg16-07", "en") and "разрешение на работу" in ru("lg16-07", "to_be")
     assert "продлени" not in text("md09-06") and "renewal" not in text("md09-06", "en").lower()
     assert "Агент сроков и загрузки документов" in ru("md09-06", "agents")
-    assert "аккредитованную метрологическую организацию" in ru("sm05-10", "to_be")
+    assert "калибровку в аккредитованную лабораторию, а на обслуживание — в сервисную фирму" in ru("sm05-10", "to_be")
     assert "премиям и штрафам по договору" in ru("sm03-10", "to_be")
     assert "декабре–феврале" in ru("m18-05", "to_be") and not re.search("октябр|ноябре|летом", text("m18-05"), re.I)
     assert "уполномоченн" not in text("lg07-07").lower() and "authorized" not in text("lg07-07", "en").lower()
@@ -919,7 +928,53 @@ def test_case_search_build_is_fresh():
     assert sem == _read("tools/case-search/sem.js") and "var API = '%s'" % SEARCH_API in sem
     home, js = _read("index.html"), _read("cases/cases.js")
     for where, t in (("главная", home), ("страницы кейсов", js)):
-        assert "/assets/cases/sem.js" in t and ".phrases(" in t and ".scores(" in t and ".blend(" in t, where
+        assert "/assets/cases/sem.js" in t and ".phrases(" in t and ".scores(" in t and ".blend(" in t and "caseSem.say(" in t, where
+
+
+def test_case_search_knows_service_names():
+    """FR-SITE357: в кейсах и фразах нет названий сервисов и местных бумаг, а люди ищут так, как говорят, — «запись в ватсапе», «ремонт по
+    осаго», “quickbooks”. Поиск подменяет такие слова словами кейсов (say в sem.js) и для поиска по словам, и для вектора; обычные слова
+    не трогает; то, на что подменил, в кейсах есть, и свой кейс находится по словам в первой тройке."""
+    import shutil
+    node = shutil.which("node")
+    if not node:
+        _skip("нет node — подмена слов в поиске не проверена")
+    sem = _read("tools/case-search/sem.js")
+    assert "q = clean(say(q));" in sem, "вектор — от запроса с подменёнными словами"
+    say = {"Запись в ватсапе": "запись в telegram", "заявки с авито": "заявки с площадка объявлений", "остатки на вайлдберриз": "остатки на маркетплейс",
+           "отчёт в экселе": "отчет в таблица", "выгрузка из 1С": "выгрузка из учетная система", "отзывы на 2ГИС": "отзывы на карты", "кп за час": "коммерческое предложение за час",
+           "егэ": "экзамен", "medical spa": "medical spa", "укладка волос": "укладка волос", "вклад": "вклад", "11 смен": "11 смен", "кпд станка": "кпд станка",
+           "WhatsApp booking": "telegram booking", "Excel report": "spreadsheet report", "excellent service": "excellent service", "отчёт в excel": "отчет в таблица"}
+    top = {"ru": {"ремонт по осаго": "lg02", "медкнижки": "sm14", "путевые листы": "sm18", "егэ сочинения": "s05", "егаис": "sm07", "кп за час": "md14", "маркировка этикетки": "md09"},
+           "en": {"airbnb cleaning": "s19", "zillow leads": "m07", "doordash commission": "lg18", "quickbooks receipts": "s01"}}
+    js = _read("index.html")
+    probe = js[js.index("  function norm(s)"):js.index("  function cxPage(id)")] + """
+    var fs = require('fs'), S = {}, out = { say: {}, to: [], top: {} }, IN = JSON.parse(fs.readFileSync(0, 'utf8'));
+    new Function('window', fs.readFileSync('tools/case-search/sem.js', 'utf8'))(S); S = S.caseSem;
+    Object.keys(IN.say).forEach(function (q) { out.say[q] = S.say(q); });
+    ['ru', 'en'].forEach(function (L) {
+      var d = JSON.parse(fs.readFileSync('assets/cases/' + L + '.json', 'utf8')); d.ph = JSON.parse(fs.readFileSync('assets/cases/q-' + L + '.json', 'utf8')); cxIndex(d);
+      out.to = out.to.concat(IN.to[L].filter(function (w) { return words(w).some(function (x) { return !d.cases.some(function (c) { return c._a.indexOf(' ' + x) >= 0; }); }); }));
+      Object.keys(IN.top[L]).forEach(function (q) { var qs = words(S.say(q)), W = weights(d, qs);
+        out.top[q] = d.cases.map(function (c, i) { return [score(c, qs, W), i, c[0]]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }).slice(0, 3).map(function (x) { return x[2]; }); });
+    });
+    console.log(JSON.stringify(out));"""
+    # правая часть таблицы: слово кейсов того же языка
+    to = {"ru": [], "en": []}
+    for a, both, one in re.findall(r"^    \['(.+)', (?:\{ (.+) \}|'(.+)')\],?$", sem, re.M):
+        if both:
+            for lang, w in re.findall(r"(ru|en): '([^']+)'", both):
+                to[lang].append(w)
+        else:
+            to["ru" if CYR.search(one) else "en"].append(one)
+    assert len(to["ru"]) >= 24 and len(to["en"]) >= 14, to
+    r = subprocess.run([node, "-e", probe], input=json.dumps({"say": say, "to": to, "top": top}), capture_output=True, text=True, timeout=60, cwd=_ROOT)
+    assert r.returncode == 0, r.stderr[-800:]
+    got = json.loads(r.stdout)
+    assert got["say"] == say, [(k, v, say[k]) for k, v in got["say"].items() if v != say[k]]
+    assert not got["to"], ("слов, на которые подменяем, в кейсах нет", got["to"])
+    for q, sub in {**top["ru"], **top["en"]}.items():
+        assert any(x.startswith(sub + "-") for x in got["top"][q]), (q, sub, got["top"][q])
 
 
 def _env():

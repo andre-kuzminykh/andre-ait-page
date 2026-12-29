@@ -94,10 +94,12 @@
   };
   /* каждое слово запроса — начало слова в заголовке (весит больше), в компании, виде бизнеса или во фразах людей */
   var run = function () {
-    var ws = words(inp.value), q = inp.value.trim();
-    if (!ws.length) return hide();
+    var q = inp.value.trim();
+    if (!words(q).length) return hide();
     load().then(function () {
       if (inp.value.trim() !== q) return;
+      /* «ватсап», «авито», «осаго» — словами кейсов (say в sem.js, FR-SITE357) */
+      var ws = words(window.caseSem ? caseSem.say(q) : q);
       var hits = [], lex = {}, own = {}, byId = {}, all = 0;
       /* редкое слово решает больше: «стоматология» важнее, чем «запись» и «пациенты» (как на главной, weights) */
       var W = ws.map(function (w) { var n = 0; idx.forEach(function (o) { if ((o.t + o.k + o.q).indexOf(w) >= 0) n++; }); n = Math.log(1 + idx.length / (1 + n)); all += n; return n; });

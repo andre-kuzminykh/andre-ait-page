@@ -50,7 +50,8 @@ HARD_RU = _rx([
     # строчными и в косвенных падежах — так их набирают в поиске (фразы tools/cases/q, FR-SITE357)
     r'авито', r'яндекс', r'инстаграм', r'эксел', r'гугл', r'ватсап|вотсап', r'[Вв]айлдберр', _W + r'(?:Мо[йяюе]|Моего|Моему|Моём)\s?[Сс]клад[аеу]?', r'Островк',
     r'Альфа\s?(?:CRM|СРМ)', r'[Чч]естн\w+ [Зз]нак', r'(?:на|с|из) Профи' + _E, r'Альбато|Кворк', r'[Мм]еркури', r'[Мм]инсельхоз', r'[Бб]ракераж', r'[Гг]игиеническ\w+ аттестац', r'[Жж]енск\w+ день',
-    r'ВетИС|Хорриот', r'Агбис', r'Гранд-?Смет|ГРАНД-?Смет', r'Базис-?Мебельщик', r'КОМПАС', r'ЛОЦМАН', r'ТестИТ', r'Газел[ьи]',
+    r'ВетИС|Хорриот', r'Агбис', r'Гранд-?Смет|ГРАНД-?Смет', r'Базис-?Мебельщик', r'КОМПАС', r'ЛОЦМАН', r'ТестИТ', r'[Гг]азел',
+    _W + r'(?:в|из|с) (?:Директ|Метрик)', _W + r'(?:в|из) Консультант[ае]' + _E, r'[Жж]илинспекц', r'[Фф]инуполномоч', r'[Кк]артотек\w+ арбитражн', r'[Тт]ехрегламент',
     r'«Зерно»', r'«Правосудие»', r'Мой арбитр', r'Федресурс', r'Росфинмониторинг', r'Минпромторг', r'Минцифры', r'Роспатент',
     r'Росздравнадзор', r'Роспотребнадзор', r'Роскомнадзор', r'Росреестр', r'Рособрнадзор', r'Ростехнадзор', r'Россельхознадзор',
     r'Росприроднадзор', r'Росаккредитац', r'Росстат', r'Минздрав', r'Минобр', r'Минтруд', r'Минфин', r'Центробанк|Банк\w* России',
@@ -76,7 +77,7 @@ HARD_RU = _rx([
 # латиница в русском тексте: общие термины и обозначения, остальное — названия сервисов (их — общими словами)
 LAT_OK = set('''Telegram CRM ERP WMS TMS PMS DMS VIN API PDF SLA EDI SMM PR HR SPA IP BI SMS SEO B2B B2C MCC GPS PIM QR IT UX UI RGB RFP
 CAPA PLM SCADA OTIF NPS QMS SIM eSIM PDU SSL OEE MES IMEI PACS SIEM VIP PDM CMR SaaS CI UTM Email E-mail CMS EDR Wi-Fi CPA DIY GMP LMS DCIM
-TV HSK FBS FBO BPO NDA VPN VPS SQL XBRL MedDRA Python No-code No Frost E-commerce EdTech FMCG Performance Digital Push Service Desk Secure
+TV HSK BPO NDA VPN VPS SQL XBRL MedDRA Python No-code No Frost E-commerce EdTech FMCG Performance Digital Push Service Desk Secure
 D A B C L M S XL XS B1 B2 C1 C2 A1 A2 KPI ID OCR LIS MIS EDMS SKU POS HACCP AI MS PL Markdown Smart Seller Z I II III IV V pH Yulia Iuliia
 JSON XML CSV HTML URL'''.split())
 LAT_BAD_LOWER = re.compile(r'^(?:iiko|erid|n8n|amocrm|hh|ozon|wildberries|yclients)', re.I)
@@ -108,7 +109,7 @@ HARD_EN = _rx([
     _W + r'Ufa' + _E, r'Chelyabinsk', _W + r'Perm' + _E, r'Voronezh', r'Vladivostok', r'Kaliningrad', r'Tyumen', r'Krasnoyarsk', _W + r'Omsk', r'Irkutsk',
     r'Khabarovsk', r'Yakutsk', r'Murmansk', r'Yaroslavl', _W + r'Tula' + _E, r'Crimea', r'Siberia', r'Urals?' + _E, r'Far East', r'Caucasus', r'Tatarstan',
     r'Bashkir', r'Dagestan', r'Karelia', r'March 8|8 March|Women.s Day', r'Defender', r'Maslenitsa|Shrovetide', r'Knowledge Day', r'Victory Day',
-    r'May 9|9 May', r'[Ii]mport substitution', r'Russian-made',
+    r'May 9|9 May', r'[Ii]mport substitution', r'Russian-made', r'Metrica', r'Alfa ?CRM', r'[Hh]ousing inspectorate', r'[Gg]rain registry',
 ])
 # суммы в английском — в долларах (владелец 12.12: «EN — в долларах»); переводит ведущий одним проходом, агентам не трогать
 MONEY_EN = re.compile(r'₽|\broubles?\b|\brubles?\b|\bRUB\b')
@@ -142,7 +143,9 @@ LOCAL = {
            (r'ветсертификат|ветконтрол|ветсправк', 'документы на партию'), (r'автогражданк', 'обязательная автостраховка'), (r'онлайн-касс', 'касса'), (r'банк-клиент|клиент-банк', 'онлайн-банк'),
            (r'(?<![А-Яа-яЁё])(?:[Уу]збек|[Тт]аджик|[Кк]азах|[Бб]елару|[Бб]елорус|[Кк]иргиз|[Кк]ыргыз|[Аа]рмен|[Аа]зербайдж|[Мм]олдав|[Тт]уркмен)', 'без страны'), (r'[Рр]усск', 'язык и литература; по-человечески'),
            (r'[Гг]осуслуг', 'городской портал'), (r'соцзащит', 'социальная служба'), (r'[Сс]анатор', 'курорт с лечением'), (r'[Пп]ут[её]вк', 'отдых, бронь, тур'),
-           (r'гарантирующ\w+ поставщик|[Ээ]нергосбыт', 'поставщик электроэнергии'), (r'[Фф]едеральн', 'национальный, крупный'), (r'перевод\w* (?:на карт|по номер)', 'быстрый перевод')],
+           (r'гарантирующ\w+ поставщик|[Ээ]нергосбыт', 'поставщик электроэнергии'), (r'[Фф]едеральн', 'национальный, крупный'), (r'перевод\w* (?:на карт|по номер)', 'быстрый перевод'),
+           (r'акт\w* сверк', 'сверка, отчёт о сверке'), (r'акт\w{0,3} и сч[её]т|сч[её]т\w{0,2} и акт', 'счёт и отчёт'), (r'договор\w*-заявк', 'заявка на рейс, договор на рейс'), (r'диагностическ\w+ карт', 'техосмотр'),
+           (r'декларац\w+ соответстви', 'сертификат'), (r'протокол\w* разногласи', 'правки к договору'), (r'банкротств\w+ граждан', 'банкротство частных лиц'), (r'обращени\w+ граждан', 'письма жителей')],
     'en': [(r'[Ss]ole proprietor|[Ii]ndividual entrepreneur|' + _W + r'LLCs?' + _E + r'|[Ll]egal entit|[Nn]atural person', 'freelancer, small business; company'), (r'[Ss]implified tax', 'tax'),
            (r'(?:[Mm]edical|[Hh]ealth) (?:record )?book', 'food handler card'), (r'[Bb]ailiff', 'court-ordered collection'), (r'[Ss]tate (?:duty|fee)', 'court fee'), (r'[Cc]urrency control', 'cross-border payment checks'),
            (r'[Oo]lympiad', 'contest, competition'), (r'[Pp]olyclinic', 'clinic'), (r'[Ss]anatori', 'health resort'), (r'[Oo]blast|[Rr]egional capital|[Mm]illion-plus', 'major city, metro area'),
@@ -150,7 +153,7 @@ LOCAL = {
            (r'FB[OS]' + _E, 'marketplace-fulfilled; seller-fulfilled'), (r'Uzbek|Tajik|Kazakh|Belarus|Kyrgyz|Armenia|Azerbaij|Moldov|' + _W + r'CIS' + _E, 'no country'), (r'Russian', 'language arts'),
            (r'[Gg]overnment services portal|[Ss]tate (?:services|housing) portal|[Hh]ousing (?:services )?portal', 'city services portal'), (r'[Oo]nline cash register', 'POS, register'),
            (r'[Ee]quity holder|[Ss]hared construction', 'home buyer'), (r'[Tt]ax invoice', 'invoice'), (r'[Ee]-document|[Ee]lectronic document (?:exchange|management|flow)', 'EDI; e-signature'),
-           (r'[Gg]uaranteeing supplier', 'electricity supplier'), (r'[Cc]losing documents', 'final paperwork'), (r'\b[Aa]cts? of (?:completed|acceptance|reconciliation)', 'sign-off; statement')],
+           (r'[Gg]uaranteeing supplier', 'electricity supplier'), (r'[Cc]losing documents', 'final paperwork'), (r'\b[Aa]cts? of (?:completed|acceptance|reconciliation)|[Aa]cceptance acts?' + _E, 'sign-off; statement')],
 }
 # сокращения, которые знает любой владелец; остальные — словами (или международным: CRM, ERP, EDI)
 ABBR_OK = set('ИИ СМС ТЗ ТО НДС МРТ КТ УЗИ ЭКГ ПО ИТ ТВ ПК ЧПУ СМИ ЛОР ПВХ МФУ ООН ОАЭ США ЕС ОС СДВГ КПТ ЛФК ЭКО МСФО ЧП УЗО ТЭН ЛЭП ФИО ДНК ТРИЗ'.split())
@@ -180,7 +183,7 @@ def hits(t, lang):
             if m.group(0) in EN_BRANDS or m.group(0).split('.')[0] in ('Kontur', 'Yandex', 'Bitrix24'):
                 out.append(m.group(0))
         out += EN_BRAND2.findall(t)
-    out += ['%s → %s' % (m.group(0), hint) for rx, hint in LOCAL[lang] for m in re.finditer(rx, t)]
+    out += ['%s → %s' % (m.group(0), hint) for rx, hint in LOCAL[lang] for m in re.finditer(rx, t, re.I)]   # «Завуч» и «Поликлиника» в начале фразы — те же слова
     if lang == 'ru':
         out += ['%s → %s' % (w, ABBR_HINT.get(w, 'словами')) for w in ABBR.findall(t) if w not in ABBR_OK]
     return sorted(set(out))

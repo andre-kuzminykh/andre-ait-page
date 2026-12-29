@@ -5391,7 +5391,8 @@
   }
   function cxRender() {
     var L = state.lang, d = CX.data[L], lt = CX.lite[L]; if (!cxEl || !d && !lt) return;
-    var qs = words(CX.q), list;
+    /* «ватсап», «авито», «осаго» — словами кейсов (say в sem.js, FR-SITE357) */
+    var qs = words(window.caseSem ? caseSem.say(CX.q) : CX.q), list;
     CX.lex = {};
     /* полная база ещё едет — список из лёгкого индекса, а запрос — по заголовку (весит больше), компании и виду бизнеса, все слова;
        ничего не нашлось — не «Такого кейса нет», а «Загружаем кейсы…»: точный поиск по полной базе может найти */

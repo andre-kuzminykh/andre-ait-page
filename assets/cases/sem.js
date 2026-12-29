@@ -44,8 +44,57 @@
     });
   }
   function clean(q) { return String(q || '').replace(/\s+/g, ' ').trim().toLowerCase().slice(0, 200); }
+  /* слова посетителя → слова кейсов (FR-SITE357). В кейсах и фразах нет названий сервисов и местных бумаг (владелец 29.12: «ничего про
+     русское, обобщены инструменты»), а ищут люди так, как говорят: «запись в ватсапе», «заявки с авито», «осаго», “quickbooks”. Подменяем в
+     запросе и для поиска по словам (say зовут обе страницы), и для вектора. Справа — слово, которое в кейсах есть (сторожит test_cases) */
+  var SAY = [
+    ['(?:ватс|вацц?|вотс|воцц?)ап[а-я]*|вайбер[а-я]*|whats ?app|viber|wechat', 'telegram'],
+    ['инстаграм[а-я]*|инст[аеуы]|вконтакте|вк|тик ?ток[а-я]*|фейсбук[а-я]*', 'соцсети'],
+    ['авито|циан[а-я]*|юл[аеуы]|домклик[а-я]*|avito|cian', 'площадка объявлений'],
+    ['озон[а-я]*|в[аи]йлдберри?[а-я]*|вб|мегамаркет[а-я]*|яндекс ?маркет[а-я]*|ozon|wildberries|wb', 'маркетплейс'],
+    ['[эе]ксел[а-я]*|гугл ?таблиц[а-я]*', 'таблица'],
+    ['1 ?[сc]', 'учетная система'],
+    ['битрикс[а-я]*(?: ?24)?|амо ?(?:срм|crm)|bitrix(?: ?24)?|amo ?crm|hubspot|salesforce|pipedrive|zoho', 'crm'],
+    ['юклаентс|юклиентс|дикиди|yclients|dikidi', 'онлайн-запись'],
+    ['2 ?гис|2 ?gis|(?:яндекс|гугл) ?карт[а-я]*', 'карты'],
+    ['хедхантер[а-я]*|хх|hh(?:\\.ru)?', 'сайт вакансий'],
+    ['яндекс ?директ[а-я]*|(?:в|из) директ[ае]', 'контекстная реклама'],
+    ['осаго|каско', 'автострахование'],
+    ['егэ|огэ', 'экзамен'],
+    ['егаис', 'учет алкоголя'],
+    ['честн[а-я]+ знак[а-я]*|маркировк[а-я]*', 'этикетки и штрихкоды'],
+    ['(?:мед|сан)книжк[а-я]*', 'допуск к работе с продуктами'],
+    ['эдо|диадок[а-я]*|сбис[а-я]*', 'электронная подпись'],
+    ['упд|ттн', 'накладная'],
+    ['путев[а-я]+ лист[а-я]*', 'маршрутный лист'],
+    ['госуслуг[а-я]*', 'городской портал'],
+    ['самозанят[а-я]*', 'фрилансер'],
+    ['юр ?лиц[а-я]*|юридическ[а-я]+ лиц[а-я]*', 'компания'],
+    ['тсж|жкх|ук', 'управляющая компания'],
+    ['кп', 'коммерческое предложение'],
+    ['дтп', 'авария'],
+    ['google sheets?|excel', { ru: 'таблица', en: 'spreadsheet' }],
+    ['instagram|facebook|tik ?tok', { ru: 'соцсети', en: 'social media' }],
+    ['google maps', { ru: 'карты', en: 'maps' }],
+    ['yelp|trustpilot', { ru: 'отзывы на картах', en: 'review sites' }],
+    ['amazon|ebay|etsy', { ru: 'маркетплейс', en: 'marketplace' }],
+    ['quickbooks|xero|netsuite', 'accounting software'],
+    ['shopify|woocommerce', 'online store'],
+    ['doordash|uber ?eats|grubhub|deliveroo', 'delivery apps'],
+    ['zillow|realtor\\.com|rightmove', 'listing sites'],
+    ['indeed|glassdoor', 'job boards'],
+    ['airbnb|vrbo', 'short-term rental'],
+    ['mindbody|calendly', 'online booking'],
+    ['trello|jira|asana', 'task tracker']
+  ].map(function (x) { return [new RegExp('(^|[^a-zа-я0-9])(?:' + x[0] + ')(?![a-zа-я0-9])', 'g'), x[1]]; });
+  function say(q) {
+    q = String(q || '').toLowerCase().replace(/ё/g, 'е');
+    var L = /[а-я]/.test(q) ? 'ru' : 'en';
+    SAY.forEach(function (x) { q = q.replace(x[0], '$1' + (x[1][L] || x[1])); });
+    return q;
+  }
   function embed(q) {
-    q = clean(q);
+    q = clean(say(q));
     if (memo[q]) return memo[q];
     if (Date.now() < down) return Promise.reject(new Error('down'));
     var p = new Promise(function (ok, no) {
@@ -87,5 +136,5 @@
     out.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
     return out.map(function (x) { return x[2]; });
   }
-  window.caseSem = { api: API, phrases: phrases, vectors: vectors, scores: scores, blend: blend, clean: clean };
+  window.caseSem = { api: API, phrases: phrases, vectors: vectors, scores: scores, blend: blend, clean: clean, say: say };
 })();
