@@ -598,10 +598,8 @@ def strip(lang, d, c, ind='  '):
 
 
 def case_page(lang, d, c, sc=None):
-    if sc and c[0] in STORY:
+    if sc:   # все 1000 — в новом виде (FR-SITE353); прежний, scrolly_page, убирает следующий коммит вместе с движком
         return story_page(lang, d, c, sc)
-    if sc:
-        return scrolly_page(lang, d, c, sc)
     ui, cid = UI[lang], c[0]
     graph = case_graph(lang, d, c)
     body = [
