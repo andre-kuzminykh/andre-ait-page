@@ -48,7 +48,7 @@ def show(cid, f, c, texts=True):
         big = iter(SY.run('ru', ts, f['unit'], lane.total))
         print('  БЫЛО' if k == 'a' else '  СТАЛО')
         for i, s in enumerate(f[part]):
-            x = None if s.get('alt') else next(big)
+            x = next(big) if P['scale'] and not s.get('alt') else None      # равные клетки — без времени на полосе
             n = '«%s»' % s['alt'][0] if s.get('alt') else 'прошло %s %s' % (x['n'], x['w']) if P['scale'] and not s.get('ns') else 'без времени' if s.get('ns') else 'по порядку'
             own = SY.clock('ru', s[k][0] * (SY.DAY['day'] if f['unit'] == 'day' else 60), f['unit'], 0) if s.get(k) else None
             print('   %s%d %s%s%s | %s | %s%s' % ('OT'[k == 'b'], i, n, ', сам шаг %s %s, людей %s ч' % (own['n'], own['w'], s[k][1]) if own else '',

@@ -1335,7 +1335,8 @@
         "t": [
           "Делал одну на всех, раз в неделю. Кто что любит смотреть, в расчёт не брали.",
           "Made one weekly list for everybody. Nobody’s tastes were taken into account."
-        ]
+        ],
+        "par": 1
       },
       {
         "s": 1,
@@ -1350,7 +1351,7 @@
         "x": "ai",
         "r": 900,
         "a": [
-          1,
+          0.125,
           50
         ],
         "t": [
@@ -1382,27 +1383,6 @@
       {
         "s": 2,
         "n": [
-          "Отправить скидку вдогонку",
-          "Send a late discount"
-        ],
-        "w": [
-          "CRM-маркетолог",
-          "CRM marketer"
-        ],
-        "x": "ai",
-        "r": 900,
-        "a": [
-          3,
-          45
-        ],
-        "t": [
-          "С первых признаков ухода проходило две недели. Отток держался на 9% в месяц.",
-          "By then, two weeks had passed since the first warning signs. Churn held at 9% a month."
-        ]
-      },
-      {
-        "s": 2,
-        "n": [
           "Утвердить скидки",
           "Approve discounts"
         ],
@@ -1413,12 +1393,33 @@
         "x": "human",
         "r": 2000,
         "a": [
-          7,
+          2.0,
           20
         ],
         "t": [
           "Согласовывал размер под каждую рассылку отдельно, общих правил не было.",
           "Settled the amount for each mailing separately. There were no general rules."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Отправить скидку вдогонку",
+          "Send a late discount"
+        ],
+        "w": [
+          "CRM-маркетолог",
+          "CRM marketer"
+        ],
+        "x": "ai",
+        "r": 900,
+        "a": [
+          1.0,
+          45
+        ],
+        "t": [
+          "С первых признаков ухода проходило две недели. Отток держался на 9% в месяц.",
+          "By then, two weeks had passed since the first warning signs. Churn held at 9% a month."
         ]
       }
     ],
@@ -1448,6 +1449,31 @@
         ]
       },
       {
+        "from": [
+          4
+        ],
+        "s": 0,
+        "n": [
+          "Задать правила скидок",
+          "Set the discount rules"
+        ],
+        "w": [
+          "Менеджер продукта",
+          "Product manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Определяет, кому и сколько можно дать, дальше агент справляется сам. Отток упал с 9% до 7% в месяц.",
+          "Decides who can get what, and the agent takes it from there. Churn fell from 9% to 7% a month."
+        ],
+        "par": 1
+      },
+      {
         "s": 1,
         "n": [
           "Выбрать премьеры",
@@ -1466,7 +1492,8 @@
         "t": [
           "Решает, что продвигать в первую очередь. Подборки вручную больше не собирает.",
           "Decides what to push first. No more putting together lists by hand."
-        ]
+        ],
+        "par": 1
       },
       {
         "from": [
@@ -1519,7 +1546,7 @@
       {
         "from": [
           3,
-          4
+          5
         ],
         "s": 2,
         "n": [
@@ -1539,30 +1566,6 @@
         "t": [
           "Как только человек отключает автопродление, показывает варианты: пауза, тариф дешевле или скидка.",
           "Shows the options the moment someone turns off auto-renewal: a pause, a cheaper plan or a discount."
-        ]
-      },
-      {
-        "from": [
-          5
-        ],
-        "s": 2,
-        "n": [
-          "Задать правила скидок",
-          "Set the discount rules"
-        ],
-        "w": [
-          "Менеджер продукта",
-          "Product manager"
-        ],
-        "x": "human",
-        "r": 2000,
-        "b": [
-          1,
-          20
-        ],
-        "t": [
-          "Определяет, кому и сколько можно дать, дальше агент справляется сам. Отток упал с 9% до 7% в месяц.",
-          "Decides who can get what, and the agent takes it from there. Churn fell from 9% to 7% a month."
         ]
       }
     ],
@@ -2022,6 +2025,27 @@
     ],
     "tobe": [
       {
+        "s": 0,
+        "n": [
+          "Задать цены и лимиты",
+          "Set prices and limits"
+        ],
+        "w": [
+          "Директор по продажам",
+          "Sales director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          24,
+          40
+        ],
+        "t": [
+          "Следит, чтобы из-за быстрых проходов не росли очереди у остальных гостей.",
+          "Makes sure fast passes don’t make the line longer for everyone else."
+        ]
+      },
+      {
         "from": [
           0
         ],
@@ -2067,27 +2091,6 @@
         "t": [
           "Предлагает его, когда впереди длинная очередь. Оплата в один шаг.",
           "Offers one when there’s a long line ahead. Guests pay in one step."
-        ]
-      },
-      {
-        "s": 1,
-        "n": [
-          "Задать цены и лимиты",
-          "Set prices and limits"
-        ],
-        "w": [
-          "Директор по продажам",
-          "Sales director"
-        ],
-        "x": "human",
-        "r": 3000,
-        "b": [
-          24,
-          40
-        ],
-        "t": [
-          "Следит, чтобы из-за быстрых проходов не росли очереди у остальных гостей.",
-          "Makes sure fast passes don’t make the line longer for everyone else."
         ]
       },
       {

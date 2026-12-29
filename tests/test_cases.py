@@ -507,7 +507,7 @@ def test_case_scenario_fixes():
     assert "декабре–феврале" in ru("m18-05", "to_be") and not re.search("октябр|ноябре|летом", text("m18-05"), re.I)
     assert "уполномоченн" not in text("lg07-07").lower() and "authorized" not in text("lg07-07", "en").lower()
     # роли и шаги
-    assert step("lg08-02", "T4")["w"][0] == "Координатор" and "до врача" in step("lg08-02", "T4")["t"][0], "критический результат врачу передаёт человек"
+    assert step("lg08-02", "T4")["w"][0] == "Координатор" and "до врача" in step("lg08-02", "T4")["t"][0].lower(), "критический результат врачу передаёт человек"
     assert step("lg16-03", "T3")["w"][0] == "Начальник смены"
     assert re.search("зовёт администратора.* врача", step("sm05-05", "T2")["t"][0]), "врача зовёт администратор, а не агент"
     assert (step("m16-02", "T6")["x"], step("sm18-01", "T0")["x"]) == ("ai", "ai")
