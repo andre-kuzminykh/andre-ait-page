@@ -740,14 +740,15 @@ def story_page(lang, d, c, f):
     def clock(steps, lane, b, end):
         """Что стоит крупно у каждого шага: сколько прошло; «Спорный случай?» — если шаг только для таких случаев. В кейсе с равными клетками
         время шагов не складывается в срок — там счётчик ведёт часы людей в месяц и приходит к цифре под точками; у шага, который в
-        часы не входит, — значок исполнителя (FR-SITE355)."""
+        часы не входит, — значок исполнителя (FR-SITE355). Он же — у шага, на котором часы ещё не пошли: «0 минут» ничего не говорили."""
         out, h = [], 0
         big = iter(SY.run(lang, [t for s, t in zip(steps, lane.end) if not s.get('alt')], u, lane.total, end) if P['scale'] else ())
         for s in steps:
             if s.get('alt'):
                 out.append({'q': s['alt'][li]})
             elif P['scale']:
-                out.append(next(big))
+                x = next(big)       # часы ещё не пошли: вместо «0 минут» — значок того, кто решает заранее
+                out.append(x if x['v'] else {'i': ic(kind(s, b)), 'c': kind(s, b)})
             else:
                 h += 0 if s.get('ns') else s['b' if b else 'a'][1]
                 out.append({'i': ic(kind(s, b)), 'c': kind(s, b)} if s.get('ns') else SY.work(lang, h))

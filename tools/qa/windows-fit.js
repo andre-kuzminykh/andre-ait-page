@@ -1,7 +1,7 @@
 // все окна и контур на всех размерах: без прокрутки, без наездов, без выхода за лист. node tools/qa/windows-fit.js [размеры…]
 const { chromium } = require('playwright');
 const Z = process.argv.slice(2).length ? process.argv.slice(2) : ['1440x900','1366x768','1366x650','1280x720','1024x768','1024x600','820x1180','1920x1080','2560x1440','390x844','390x664','360x640','320x568','430x932','844x390'];
-const W = ['hero','maturity','mapping','playbook','deploy'];
+const W = (process.env.WIN || 'hero,maturity,mapping,playbook,deploy').split(',');   // WIN=hero — только это окно
 // страница книги: слова не выходят за бумагу (у сгиба и у края — от 8 px), не наезжают друг на друга, дело и система — в одну строку
 const book = () => {
   const o = [], k = window.__cv ? window.__cv.k : 1; document.querySelectorAll('#lm .bk > .bk-l > .bk-p, #lm .bk > .bk-r > .bk-p').forEach(P => {

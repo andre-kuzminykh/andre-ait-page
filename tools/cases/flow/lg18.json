@@ -80,7 +80,7 @@
         "x": "ai",
         "r": 450,
         "a": [
-          0.2,
+          0.1,
           4500
         ],
         "t": [
@@ -206,28 +206,8 @@
         "t": [
           "Знает, как принято именно в этом отеле. Администраторы выборочно проверяют ответы.",
           "Knows how things work at that particular hotel. The front desk spot-checks the answers."
-        ]
-      },
-      {
-        "s": 1,
-        "n": [
-          "Решить сложную ситуацию",
-          "Handle a tricky situation"
         ],
-        "w": [
-          "Дежурный администратор",
-          "Manager on duty"
-        ],
-        "x": "human",
-        "r": 600,
-        "b": [
-          0.5,
-          900
-        ],
-        "t": [
-          "Получает от агента всю переписку, поэтому гостю не нужно рассказывать всё заново.",
-          "Gets the whole conversation from the agent, so the guest doesn’t have to start over."
-        ]
+        "par": 1
       },
       {
         "from": [
@@ -245,12 +225,30 @@
         "x": "ai",
         "r": 450,
         "b": [
-          0.02,
+          0.01,
           0
         ],
         "t": [
           "Уборка, ремонт, поздний выезд, столик в ресторане. Всё уходит в систему задач, звонить никому не нужно.",
           "Cleaning, repairs, late checkout, a restaurant table. It all goes into the task system, and nobody has to make a call."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выполнить просьбу гостя",
+          "Fulfill the request"
+        ],
+        "w": [
+          "Горничная или техник",
+          "Housekeeping or maintenance"
+        ],
+        "x": "human",
+        "r": 400,
+        "ns": 1,
+        "t": [
+          "Убирают и чинят по-прежнему люди, но теперь у каждого есть понятная задача и срок.",
+          "People still do the cleaning and repairs, but now with a clear task and a deadline."
         ]
       },
       {
@@ -280,19 +278,22 @@
       {
         "s": 2,
         "n": [
-          "Выполнить просьбу гостя",
-          "Fulfill the request"
+          "Решить сложную ситуацию",
+          "Handle a tricky situation"
         ],
         "w": [
-          "Горничная или техник",
-          "Housekeeping or maintenance"
+          "Дежурный администратор",
+          "Manager on duty"
         ],
         "x": "human",
-        "r": 400,
-        "ns": 1,
+        "r": 600,
+        "b": [
+          0.5,
+          900
+        ],
         "t": [
-          "Убирают и чинят по-прежнему люди, но теперь у каждого есть понятная задача и срок.",
-          "People still do the cleaning and repairs, but now with a clear task and a deadline."
+          "Получает от агента всю переписку, поэтому гостю не нужно рассказывать всё заново.",
+          "Gets the whole conversation from the agent, so the guest doesn’t have to start over."
         ]
       }
     ],

@@ -11,7 +11,8 @@
   m16-08 T3 time 40 мин                 — сколько длится сам шаг: «40 мин», «3 ч», «1,5 дн» (рабочий день — 8 часов)
   lg17-02 T4 alt Спорный рейс? | Is the flight disputed?   — шаг бывает не всегда: вместо времени — вопрос, часы людей не считаются; - — снять
   s04-02 T5 move 3                      — переставить шаг на место 3 (номера — до перестановки; нюанс переезжает сам)
-  m03-06 O0 ns 1                        — у шага нет своего времени: крупно — значок исполнителя; 0 — снять (тогда нужны time и hours)
+  m03-06 O0 ns 1                        — у шага нет ни своего времени, ни часов людей (сама поездка, спектакль); 0 — снять (тогда нужны time и hours)
+  m16-06 T0 time 0 мин                  — решают заранее: к сроку не прибавляется, часы людей считаются; у первого шага крупно — значок исполнителя
   s05-05 T3 hours 12                    — часы людей в месяц на шаге: из них точки и «N часов вместо M». Трогать, только если ошибка — в них
 Тексты и заголовки здесь не меняются — для них langkit.py apply. Правки идут сверху вниз; не прошла хоть одна — в кейс не попадёт ни одна.
 """
@@ -60,9 +61,14 @@ def show(cid, f, c, texts=True):
 def change(cid, f, nu, ref, what, val):
     part, k, i = ('ops', 'a', int(ref[1:])) if ref[0] == 'O' else ('tobe', 'b', int(ref[1:]))
     s = f[part][i]
+    # рядом с предыдущим шагом стоят только шаги его же этапа, и «если случай спорный» — не одновременный (test_all_cases_have_flows)
+    beside = val == '1' if what == 'par' else val != '-' if what == 'alt' else False
+    if beside:
+        assert i and not s.get('alt' if what == 'par' else 'par'), 'первый шаг рядом ни с кем не стоит; par и alt вместе не бывают'
+        s['s'] = f[part][i - 1]['s']
     if what == 'par':
         s.pop('par', None)
-        if val == '1':
+        if beside:
             s['par'] = 1
     elif what == 'time':
         m = re.fullmatch(r'(\d+(?:[.,]\d+)?)\s*(мин|ч|дн)', val)
@@ -76,10 +82,12 @@ def change(cid, f, nu, ref, what, val):
     elif what == 'ns':
         s.pop('ns', None)
         if val == '1':
+            assert not (s.get(k) or [0, 0])[1], 'на шаге есть часы людей — они пропали бы из итога: вместо ns — time 0 мин'
+            s.pop(k, None)
             s['ns'] = 1
     elif what == 'alt':
         s.pop('alt', None)
-        if val != '-':
+        if beside:
             pair = [x.strip() for x in val.split('|')]
             assert len(pair) == 2 and all(x.endswith('?') for x in pair), 'вопрос по-русски | вопрос по-английски, оба с «?»'
             s['alt'] = pair

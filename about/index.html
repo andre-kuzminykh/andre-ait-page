@@ -3769,7 +3769,7 @@
     if (Math.abs(dx) + Math.abs(dy) > 1) b.animate([{ transform: 'translate(' + fx(dx) + 'px, ' + fx(dy) + 'px)' }, { transform: 'none' }], o);
     if (bg !== from.b) b.animate([{ backgroundColor: from.b }, { backgroundColor: bg }], { duration: 560, easing: 'ease-in-out' });
     if (bg !== from.b || ($('[data-i18n]', b) || b).getAttribute('data-i18n') !== from.k) Array.prototype.forEach.call(b.children, function (c) { c.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], { duration: 620 }); });
-    if (b.parentNode.classList.contains('hero-b')) $$('.btn', b.parentNode).forEach(function (e) { if (e !== b) e.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: 900 }); });
+    if (b.parentNode.classList.contains('hero-b')) $$('.link', b.parentNode).forEach(function (e) { if (e !== b) e.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: 900 }); });
   }
   /* рисунок экрана: сцена, ленты, рамка цен, список вопросов */
   function fxVis(s) { return $('.vis', s) || $('.pr-r', s) || $('.qa', s); }

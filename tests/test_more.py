@@ -63,7 +63,7 @@ def _pages():
 def test_one_window_with_a_page_for_each_block():
     """Одно окно, страница на блок. Минимализм (FR-SITE344): на странице ровно три части — заголовок в две строки и не больше одной фразы,
     одна вещь, одна кнопка действия с короткой припиской; разделов, подзаголовков и списков под вещью нет. Стрелка ведёт к соседнему окну;
-    у первого экрана четыре слова — четыре окна. Контур открывает своё окно (#tkx), кнопка цен ведёт сразу в продукт (FR-SITE347); кейсы,
+    у первого экрана — методология (FR-SITE356): четыре шага — четыре окна. Контур открывает своё окно (#tkx), кнопка цен ведёт сразу в продукт (FR-SITE347); кейсы,
     вопросы и финал — без окна: поиск кейсов и так открывается окном, в вопросах — ответы, финал — сама кнопка."""
     w = _win()
     assert w.count('id="lm"') == 1 and 'role="dialog" aria-modal="true" aria-labelledby="lm-h-hero"' in w
@@ -79,7 +79,7 @@ def test_one_window_with_a_page_for_each_block():
     thing = {"hero": "path", "maturity": "dial", "mapping": "xray", "playbook": "book", "deploy": "notes"}
     for k, s in pages.items():
         assert re.findall(r'<div class="(lm-[tob])"', s) == ["lm-t", "lm-o", "lm-b"], (k, "заголовок, вещь, кнопка — и всё")
-        assert s.count('class="lm-lead"') == (0 if k in ("hero", "playbook") else 1), (k, "фраза — одна; где вещь говорит сама — ни одной")
+        assert s.count('class="lm-lead"') == (0 if k == "playbook" else 1), (k, "фраза — одна; где вещь говорит сама — ни одной")
         assert not re.search(r"<(?:section|h3|h4|ul|table|details)\b", s), (k, "разделов под вещью нет")
         bar = s[s.index('<div class="lm-b">'):]
         assert s.count('class="btn"') == 1 and s.count('class="btn') == 1 and go[k][0] in bar, (k, "кнопка действия — одна, внизу окна")
@@ -204,6 +204,26 @@ def test_window_does_not_let_the_deck_scroll_and_closes_every_way():
     assert not re.search(r"\.x[cel]\b|text-shadow|backdrop-filter|drop-shadow", css), "коробок и свечений нет"
 
 
+def test_first_window_is_the_methodology():
+    """FR-SITE356. Владелец 29.12: «а что там learn more - там мож обо мне там типа методология моя», «ну типа узнать больше да ок типа
+    методология», «там без кнопки будет отдельно лен мор а снизу типа так». На первом экране кнопка одна, «Узнать больше» — строкой под
+    ней; в окне — портрет, «Моя методология», одна фраза и четыре шага, у каждого своя вещь, слово и фраза. О себе больше ничего: «Кто
+    такой Андрей — они узнают из соцсетей»."""
+    h, p = S._html(), _pages()["hero"]
+    hero = h[h.index('id="hero"'):h.index('id="maturity"')]
+    assert hero.count('class="btn') == 1 and '</a><button type="button" class="link" data-more="hero"' in hero, "кнопка одна, под ней — строка"
+    assert "#cv .hero-b { display: grid; justify-items: center; }" in h, "строка — под кнопкой, а не рядом"
+    assert "min-height: max(44px, calc(36px / var(--sk, 1)))" in h, "по строке легко попасть пальцем"
+    assert '<span class="rg-a mt-me" role="img" aria-label="Andre AI"></span>' in p and "url(/andre_ai.jpg)" in h, "портрет — тот же, что постер ролика"
+    assert '<span class="l">Моя методология</span><span class="l pv">ИИ-трансформации</span>' in p
+    assert "'lm.a.h': '<span class=\"l\">My AI transformation</span><span class=\"l pv\">methodology</span>'," in h
+    steps = re.findall(r'<li><button type="button" data-more="(\w+)"><span class="mt-d"></span><b data-i18n="lm\.k(\d)">[^<]+</b><small data-i18n="lm\.a\.(\d)">', p)
+    assert steps == [(k, str(i + 1), str(i + 1)) for i, k in enumerate(PAGES[1:])], steps
+    assert not re.search(r"\d+\s*(?:\+|лет|years)|резюме|основатель|founder", re.sub(r"<[^>]+>", " ", p), re.I), "о себе — только портрет"
+    js = _part("/* page:more-js:start */", "/* page:more-js:end */")
+    assert "function lmMini(k)" in js and all("k === %d" % k in js for k in range(4)), "у каждого шага своя вещь"
+
+
 # ---------------------------------------------------------------- в браузере
 _OPEN = """id => { const b = document.createElement('button'); b.setAttribute('data-more', id); document.querySelector('#cv').appendChild(b);
     b.click(); b.remove(); }"""
@@ -302,7 +322,7 @@ _FIT = r"""async lang => { const Q = (q, r) => [...(r || document).querySelector
   const look = (tag, root, sc, xx) => { const S = Q(sc)[0], s = B(S), P = Q(root)[0], x = B(Q(xx)[0]), T = [], say = t => bad.push(tag + ': ' + t), D = S.scrollHeight - S.clientHeight;
     if (D > 1) say('прокрутка ' + D); if (S.scrollWidth > S.clientWidth + 1) say('вширь ' + (S.scrollWidth - S.clientWidth)); if (s.left < -0.5 || s.right > innerWidth + 0.5) say('лист за экраном');
     words(P).forEach(([v, q, e]) => { if (lang === 'en' && /[А-Яа-яЁё]/.test(v)) say('кириллица ' + v);
-      if (getComputedStyle(e).visibility === 'hidden' || e.closest('.gh, [hidden], .xr-t, .lm-nx') || (e.closest('.pt small') && !e.closest('.on')) || (e.closest('.nc') && e.closest('.nc').dataset.k !== '0')) return;
+      if (getComputedStyle(e).visibility === 'hidden' || e.closest('.gh, [hidden], .xr-t, .lm-nx') || (e.closest('.nc') && e.closest('.nc').dataset.k !== '0')) return;
       q.forEach(r => T.push([v, r])); });
     T.forEach(([t, q]) => { if (q.right > s.right - 6 || q.left < s.left + 6 || q.bottom > s.bottom - 6) say('край «' + t + '»');
       if (Math.min(q.right, x.right) - Math.max(q.left, x.left) > 1 && Math.min(q.bottom, x.bottom) - Math.max(q.top, x.top) > 1) say('под крестиком «' + t + '»'); });
@@ -375,7 +395,7 @@ def test_render_windows_are_ready_at_once_without_motion():
     решения; ничего не крутится и само не меняется, страница книги сменяется без листа в воздухе."""
     ctx, pg = _go((1440, 900), reduced=True)
     try:
-        want = {"hero": "() => document.querySelectorAll('.pt .on').length === 1", "maturity": "() => document.querySelectorAll('.dq-a button').length === 3 && !document.querySelector('.dl line.on')",
+        want = {"hero": "() => document.querySelectorAll('.mt .on .mt-d > *').length === 4", "maturity": "() => document.querySelectorAll('.dq-a button').length === 3 && !document.querySelector('.dl line.on')",
                 "mapping": "() => document.querySelector('.xr').style.getPropertyValue('--x') === '100.00%'", "playbook": "() => !document.querySelector('.bk.shut') && !!document.querySelector('.bk-l > .bk-p.a') && !!document.querySelector('.bk-r > .bk-p.t')",
                 "deploy": "() => document.querySelectorAll('.nc:not(.gh)').length === 4"}
         for k in PAGES:
@@ -391,6 +411,35 @@ def test_render_windows_are_ready_at_once_without_motion():
         assert not pg.errors, pg.errors[:3]
     finally:
         ctx.close()
+
+
+def test_render_methodology_lights_up_and_leads_to_the_steps():
+    """FR-SITE356. Свет идёт по линии: сразу после открытия горит не всё, через три с лишним секунды — все четыре вещи, слова и линии между
+    ними. Нажал на шаг — его окно. Строка под кнопкой первого экрана нажимается вся, на компьютере и на телефоне."""
+    for size, touch in (((1440, 900), False), ((390, 844), True)):
+        ctx, pg = _go(size, lang="en", touch=touch)
+        try:
+            r = pg.evaluate("""() => { const L = document.querySelector('#hero .hero-b .link'), a = L.getBoundingClientRect(), b = document.querySelector('#hero .hero-b .btn').getBoundingClientRect();
+                return { under: a.top >= b.bottom, mid: Math.abs(a.left + a.width / 2 - b.left - b.width / 2), h: a.height,
+                         hit: [[.5, .5], [.04, .1], [.96, .9]].every(([x, y]) => document.elementFromPoint(a.left + a.width * x, a.top + a.height * y).closest('.link') === L) }; }""")
+            assert r["under"] and r["mid"] < 1.5 and r["h"] >= 40 and r["hit"], (size, r)
+            link = pg.locator("#hero .hero-b .link"); link.tap() if touch else link.click()
+            pg.wait_for_timeout(350)
+            on = "() => document.querySelectorAll('.mt .on').length"
+            assert pg.evaluate(on) < 4, "сначала горит не всё"
+            pg.wait_for_function("() => document.querySelectorAll('.mt .on').length === 4", timeout=6000); pg.wait_for_timeout(1000)
+            r = pg.evaluate("""() => { const G = getComputedStyle, L = [...document.querySelectorAll('.mt li')], B = e => e.getBoundingClientRect();
+                return { op: L.every(l => G(l.querySelector('.mt-d')).opacity === '1' && G(l.querySelector('small')).opacity === '1'), line: L.slice(1).every(l => G(l, '::after').transform === 'none'),
+                         row: L.map(l => [Math.round(B(l).left), Math.round(B(l).top)]) }; }""")
+            assert r["op"] and r["line"], (size, r)
+            x, y = {a for a, _ in r["row"]}, {b for _, b in r["row"]}
+            assert (len(x), len(y)) == ((1, 4) if touch else (4, 1)), ("телефон — одна под другой, компьютер — в ряд", r["row"])
+            step = pg.locator('.mt [data-more="playbook"]'); step.tap() if touch else step.click()
+            pg.wait_for_timeout(300)
+            assert pg.evaluate(_ST)["id"] == "playbook"
+            assert not pg.errors, pg.errors[:3]
+        finally:
+            ctx.close()
 
 
 def test_render_things_in_the_windows_work():

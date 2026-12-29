@@ -211,10 +211,12 @@
     #cv #faq .cta-b.cta-gl .btn-s { transition: width 0.3s ease, font-size 0.3s ease, letter-spacing 0.3s ease, gap 0.3s ease,
       background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
   }
-  /* первый экран (FR-SITE338): главная кнопка и «Узнать больше» — в ряд, на телефоне — друг под другом */
+  /* первый экран (FR-SITE356): кнопка одна, «Узнать больше» — строкой под ней: «там без кнопки будет отдельно лен мор а снизу типа так»
+     (владелец 29.12). Поля строки — место для пальца (44 px), снизу они в раскладку не входят: иначе группа уезжала бы вверх */
   /* строка поиска кейсов — той же величины и на том же месте, что кнопка других блоков (FR-SITE346) */
   @container stage (min-width:1024px) { #cv .cases-split .cs-q { width: var(--btw); } }
-  #cv .hero-b { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.7rem; }
+  #cv .hero-b { display: grid; justify-items: center; }
+  #cv .hero-b .link { min-height: max(44px, calc(36px / var(--sk, 1))); margin: 0.35rem 0 -0.8rem; padding: 0 1.2rem; color: #c6cad6; }
   /* page:css:end */
   *, *::before, *::after { box-sizing: border-box; }
   /* жёсткий холст: компьютер 1280 по ширине, телефон 390; размер окна меняет только масштаб */
@@ -1503,14 +1505,26 @@
   .rg-a::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 90deg, #8854F3 25deg, #F97316 155deg, #F97316 205deg, #8854F3 335deg);
     -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.1px), #000 calc(100% - 2.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3.1px), #000 calc(100% - 2.5px)); }
 
-  /* --- первый экран: пять слов --- */
-  .pt { list-style: none; position: relative; margin: 0; padding: 0 0 calc(2.6cqh + 26px); }
-  .pt button { position: relative; padding: 0.13em 0.7em; border: 0; background: none; color: #757b8c; font: 600 clamp(26px, 6.75cqh, 55px)/1.16 var(--fd); letter-spacing: -0.04em; cursor: pointer; transition: color 0.6s ease; }
-  .pt button::after { content: '\f061'; position: absolute; left: 100%; top: 50%; font: 900 0.42em/1 'Font Awesome 6 Free'; letter-spacing: 0; transform: translate(-0.5em, -45%); opacity: 0; transition: opacity 0.4s ease, transform 0.6s var(--ease); }
-  .pt .on button { color: #fff; } .pt .on button::after { opacity: 1; transform: translate(0, -45%); }
-  .pt small { position: absolute; left: 50%; bottom: 0; width: max-content; max-width: calc(100cqw - 40px); font-size: 16.5px; line-height: 1.5; color: var(--tx2); opacity: 0; transform: translate(-50%, 8px); transition: opacity 0.3s ease, transform 0.6s var(--ease); pointer-events: none; }
-  .pt .on small { opacity: 1; transform: translate(-50%, 0); transition-delay: 0.12s; }
-  .pt button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 16px; }
+  /* --- методология: четыре вещи на одной линии (FR-SITE356) ---
+     Свет идёт по линии слева направо, и вещь, до которой он дошёл, оживает: шкала набирает индекс, карта строится, в книге появляются
+     строки, ИИ-сотрудник просыпается. Цвета те же, что у больших вещей: оранжевое — люди, фиолетовое — ИИ */
+  .mt-me { width: min(66px, 8.4cqh); height: min(66px, 8.4cqh); margin: 0 auto 1.9cqh; } .mt-me::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: url(/andre_ai.jpg) 50% 30% / 118% no-repeat; }
+  .mt { --m: min(166px, 20.5cqh); list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: calc(100cqw - var(--pd) * 2); margin: 0; padding: 0; }
+  .mt li { position: relative; } .mt button { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; width: 100%; height: 100%; padding: 0 6px; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+  .mt-d { display: grid; place-items: center; width: var(--m); height: var(--m); opacity: 0.3; transform: scale(0.94); transition: opacity 0.5s ease, transform 0.6s var(--ease); } .mt .on .mt-d { opacity: 1; transform: none; }
+  .mt-d svg { display: block; width: 100%; height: 100%; overflow: visible; } .mt-d .rg-a { width: 66%; height: 66%; font-size: calc(var(--m) * 0.25); } .mt-d .rg-a::before { transform: rotate(-150deg); transition: transform 1.1s var(--ease); } .mt .on .rg-a::before { transform: none; }
+  .mt b { margin-top: 1.4cqh; font: 700 21px/1.25 var(--fd); letter-spacing: -0.035em; white-space: nowrap; color: #757b8c; transition: color 0.5s ease; } .mt .on b { color: #fff; }
+  .mt b::after { content: '\f054'; margin-left: 0.55em; font: 900 0.52em/1 'Font Awesome 6 Free'; letter-spacing: 0; vertical-align: 0.14em; color: #757b8c; transition: color 0.3s ease; }
+  .mt small { margin-top: 0.9cqh; font-size: 15px; line-height: 1.5; color: var(--tx2); text-wrap: balance; opacity: 0; transition: opacity 0.6s ease 0.1s; } .mt .on small { opacity: 1; }
+  /* линия между вещами: серая — путь, цветная — уже пройдено */
+  .mt li + li::before, .mt li + li::after { content: ''; position: absolute; top: calc(var(--m) / 2 - 1px); right: calc(50% + var(--m) / 2 + 2px); width: calc(100% - var(--m) - 4px); height: 2px; border-radius: 2px; background: #34323e; }
+  .mt li + li::after { background: linear-gradient(90deg, #ff8a33, var(--p)); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.55s linear; } .mt li.on + li.go::after, .mt li + li.on::after { transform: none; }
+  @media (hover:hover) { .mt button:hover .mt-d { transform: translateY(-5px); } .mt button:hover b::after { color: #fff; } }
+  .mt button:focus-visible { outline: 2px solid #fff; outline-offset: 6px; border-radius: 18px; }
+  /* шкала */
+  .mt line.q { stroke: #34323e; stroke-linecap: round; transition: stroke 0.15s linear calc(var(--i) * 34ms); } .mt .on line.q { stroke: var(--c); } .mt .nd { transform-origin: 60px 84px; transform: rotate(-90deg); transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.3, 1.25); } .mt .on .nd { transform: rotate(28deg); }
+  /* карта и книга: детали появляются по очереди */
+  .mt .z { transform-box: fill-box; transform-origin: 50% 50%; transform: scale(0); transition: transform 0.45s cubic-bezier(0.3, 0.8, 0.3, 1.3) calc(var(--i) * 85ms); } .mt .x { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform 0.4s var(--ease) calc(var(--i) * 85ms); } .mt .on .z, .mt .on .x { transform: none; }
 
   /* --- диагностика: шкала и вопрос --- */
   .dl { position: relative; width: min(540px, 88cqw, 118cqh - 398px); margin: 0 auto; } .dl svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -1611,6 +1625,7 @@
   /* невысокое окно шире телефона (800×600, FR-SITE345): поля и заголовок плотнее — всё по-прежнему без прокрутки */
   @container lm (min-width: 640px) and (max-height: 580px) { .lm-p { padding: 24px var(--pd) 14px; } .lm-h { font-size: 28px; } .lm-lead { margin-top: 9px; font-size: 15px; } .lm-o { padding: 10px 0; } .lm-b { gap: 8px; } }
   /* планшет стоя */
+  @container lm (max-width: 919px) { .mt { --m: min(112px, 19cqh); } .mt button { padding: 0; } .mt b { font-size: 17px; } .mt small { font-size: 13.5px; } }
   @container lm (max-width: 859px) { .lm-p { --pd: 36px; } .dl { width: min(500px, 88cqw, 118cqh - 468px); } .ln { --d: min(92px, 15.5cqh); } .ln b { font-size: 16px; } }
   /* телефон */
   @container lm (max-width: 639px) {
@@ -1620,7 +1635,11 @@
        (владелец 29.12: «подпись над кнопкой»). Без стрелки вторая колонка пуста, и кнопка — по центру листа */
     .lm-b { grid-template-columns: auto auto; justify-content: center; gap: 11px 0; } .lm-n { font-size: min(13px, 3.75cqw); white-space: nowrap; } .lm-n, .lm-b .btn { grid-column: 1; }
     .lm-nx { position: static; width: 52px; height: 52px; margin-left: 10px; }
-    .pt { padding-bottom: calc(2.6cqh + 46px); } .pt button { font-size: min(36px, 5.6cqh); padding: 0.17em 0.8em; } .pt button::after { left: calc(100% - 16px); } .pt small { height: 46px; font-size: 15px; text-wrap: balance; }
+    /* методология: вещи одна под другой, слова — справа от каждой */
+    .mt { --m: clamp(58px, 10.4cqh, 86px); --rg: clamp(3px, 8.5cqh - 48px, 20px); grid-template-columns: none; gap: var(--rg) 0; width: 100%; } .mt button { grid-template-columns: var(--m) minmax(0, 1fr); column-gap: 18px; justify-items: start; align-content: center; padding: 0; text-align: left; } .mt-d { grid-row: 1 / 3; }
+    .mt b { align-self: end; margin: 0; font-size: 20px; } .mt small { align-self: start; margin-top: 3px; font-size: 14.5px; line-height: 1.42; }
+    .mt li + li::before, .mt li + li::after { top: calc(var(--rg) * -1 - 4px); right: auto; left: calc(var(--m) / 2 - 1px); width: 2px; height: calc(var(--rg) + 8px); } .mt li + li::after { background: linear-gradient(#ff8a33, var(--p)); transform: scaleY(0); transform-origin: 50% 0; }
+    .mt-me { width: clamp(44px, 12cqh - 32px, 66px); height: clamp(44px, 12cqh - 32px, 66px); margin: -28px auto min(14px, 1.7cqh); } [data-lm="hero"] .lm-o { padding: 1.4cqh 0; }
     .dl { width: min(88cqw, 44cqh); } .dq { margin-top: 3.4cqh; } .dq p { font-size: 19px; min-height: 2.7em; align-content: center; } .dq-a { gap: 8px; margin-top: 2cqh; } .dq-a button { min-width: 0; height: 50px; padding: 0 22px; font-size: 15px; }
     .xr { --xh: min(420px, 100cqh - 308px); width: calc(100cqw - 54px); height: var(--xh); } .xr-t { padding: 0 10px; font-size: clamp(15px, 2.5cqh, 20px); } .xr-m { padding: 0 0 0 46px; }
     /* линия — сверху вниз; дуга «нет» — слева от кружков */
@@ -1634,6 +1653,8 @@
     [data-v="book"] { padding: 1.4cqh 0 !important; } [data-v="book"] .nt-i { margin-top: 1.8cqh; }
     [data-v="notes"] { padding: 1.4cqh 0 !important; } .nc { gap: 2.1cqh; padding: min(20px, 3cqh); border-radius: 26px; } .nc-h { gap: 11px; font-size: 15.5px; } .nc-h .rg-a { width: min(42px, 6cqh); height: min(42px, 6cqh); font-size: 15px; } .nc-t { font-size: 15.5px; } .nc-t b { font-size: min(23.5px, 6.4cqw); } .nc-a { font-size: 16px; } .nt-i { gap: 0; } .nt-i button { width: calc((100cqw - 40px) / 10); height: clamp(40px, 6.6cqh, 44px); font-size: 15px; border-radius: 14px; } .nt-i button[aria-pressed="true"] { background: radial-gradient(circle closest-side, #fff 97%, transparent); }
   }
+  /* самый низкий телефон (iPhone SE с панелями Safari): остаются четыре шага — без портрета и фразы, зато без прокрутки */
+  @container lm (max-width: 639px) and (max-height: 580px) { .mt-me, [data-lm="hero"] .lm-lead { display: none; } .mt b { font-size: 18px; } .mt small { font-size: 13.5px; } }
   @container lm (max-width: 384px) { .lm-h { font-size: 26px; } .dq-a button { padding: 0 17px; } }
   /* телефон: лист снизу, сверху — ручка; потянул вниз — закрыл (sheetDrag) */
   @container stage (max-width:767px) {
@@ -1757,7 +1778,7 @@
       <!-- печать «$100M+» (владелец 01.12, вариант 4): штамп на фото, в правом верхнем углу рядом с головой — и на телефоне, и на
            компьютере; рисует buildSeal(), переносит к плашке «Andre AI» placeSeal(), ставит stampSeal() -->
       <span class="seal" id="seal" role="img" aria-label="$100+ миллионов сэкономлено" data-i18n-aria="seal"></span>
-      <div class="hero-b st d2"><a class="btn cta-s" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span><i class="fa-solid fa-arrow-right"></i></a><button type="button" class="btn btn-ghost" data-more="hero" aria-haspopup="dialog"><span data-i18n="more">Узнать больше</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
+      <div class="hero-b st d2"><a class="btn cta-s" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span><i class="fa-solid fa-arrow-right"></i></a><button type="button" class="link" data-more="hero" aria-haspopup="dialog"><span data-i18n="more">Узнать больше</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>
     </div>
     <div class="hint" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i><span data-i18n="hero.scroll">Листайте</span></div>
   </section>
@@ -2197,16 +2218,20 @@
     <span class="lm-gr" aria-hidden="true"></span>
     <div class="lm-s" id="lm-s" tabindex="-1">
 
-      <!-- Первый экран: четыре слова — весь путь; светится то, о чём фраза под ними. Нажал — окно шага -->
+      <!-- Первый экран: методология (FR-SITE356; владелец 29.12: «там мож обо мне там типа методология моя», «ну типа узнать больше да ок
+           типа методология»). Четыре шага — четыре вещи, которые остаются у компании: индекс, карта, план, ИИ-сотрудники; каждая нужна
+           следующей, поэтому между ними линия. Нажал — окно шага -->
       <article class="lm-p" data-lm="hero" hidden>
         <div class="lm-t">
-          <h2 class="lm-h" id="lm-h-hero" data-i18n="lm.a.h"><span class="l pv">ИИ-трансформация</span><span class="l">шаг за шагом</span></h2>
+          <span class="rg-a mt-me" role="img" aria-label="Andre AI"></span>
+          <h2 class="lm-h" id="lm-h-hero" data-i18n="lm.a.h"><span class="l">Моя методология</span><span class="l pv">ИИ-трансформации</span></h2>
+          <p class="lm-lead" data-i18n="lm.a.p"><span class="nw">Сначала разбираемся в бизнесе,</span> <span class="nw">потом подключаем ИИ</span></p>
         </div>
-        <div class="lm-o"><ol class="pt" data-v="path">
-          <li><button type="button" data-more="maturity" data-i18n="lm.k1">Диагностика</button><small data-i18n="lm.a.1">35 вопросов — и видно, с чего начать</small></li>
-          <li><button type="button" data-more="mapping" data-i18n="lm.k2">Систематизация</button><small data-i18n="lm.a.2">Рассказы команды становятся картой процессов</small></li>
-          <li><button type="button" data-more="playbook" data-i18n="lm.k3">Плейбук</button><small data-i18n="lm.a.3">План: что делает ИИ, а что решает человек</small></li>
-          <li><button type="button" data-more="deploy" data-i18n="lm.k4">Внедрение</button><small data-i18n="lm.a.4"><span class="nw">ИИ-сотрудники</span> выходят на работу</small></li>
+        <div class="lm-o"><ol class="mt" data-v="path">
+          <li><button type="button" data-more="maturity"><span class="mt-d"></span><b data-i18n="lm.k1">Диагностика</b><small data-i18n="lm.a.1">35&nbsp;вопросов&nbsp;— и&nbsp;видно, с&nbsp;чего начать</small></button></li>
+          <li><button type="button" data-more="mapping"><span class="mt-d"></span><b data-i18n="lm.k2">Систематизация</b><small data-i18n="lm.a.2">Рассказы команды становятся картой процессов</small></button></li>
+          <li><button type="button" data-more="playbook"><span class="mt-d"></span><b data-i18n="lm.k3">Плейбук</b><small data-i18n="lm.a.3">План: что делает&nbsp;ИИ, а&nbsp;что решает человек</small></button></li>
+          <li><button type="button" data-more="deploy"><span class="mt-d"></span><b data-i18n="lm.k4">Внедрение</b><small data-i18n="lm.a.4"><span class="nw">ИИ-сотрудники</span> выходят на работу</small></button></li>
         </ol></div>
         <div class="lm-b"><p class="lm-n" data-i18n="lm.free2">Диагностика и первый процесс — <b class="fr">бесплатно</b></p><a class="btn" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
       </article>
@@ -2405,7 +2430,8 @@
     /* page:more-en:start */
     'more': 'Learn more',
     'lm.k1': 'Assessment', 'lm.k2': 'Mapping', 'lm.k3': 'Playbook', 'lm.k4': 'Deployment',
-    'lm.a.h': '<span class="l pv">AI transformation,</span><span class="l">step by step</span>',
+    'lm.a.h': '<span class="l">My AI transformation</span><span class="l pv">methodology</span>',
+    'lm.a.p': '<span class="nw">First we understand your business,</span> <span class="nw">then we bring in AI</span>',
     'lm.a.1': '35 questions show you where to start',
     'lm.a.2': 'Your team’s stories become a process map',
     'lm.a.3': 'The plan: what AI does and what people decide',
@@ -4383,7 +4409,7 @@
     if (Math.abs(dx) + Math.abs(dy) > 1) b.animate([{ transform: 'translate(' + fx(dx) + 'px, ' + fx(dy) + 'px)' }, { transform: 'none' }], o);
     if (bg !== from.b) b.animate([{ backgroundColor: from.b }, { backgroundColor: bg }], { duration: 560, easing: 'ease-in-out' });
     if (bg !== from.b || ($('[data-i18n]', b) || b).getAttribute('data-i18n') !== from.k) Array.prototype.forEach.call(b.children, function (c) { c.animate([{ opacity: 0 }, { opacity: 0, offset: 0.4 }, { opacity: 1 }], { duration: 620 }); });
-    if (b.parentNode.classList.contains('hero-b')) $$('.btn', b.parentNode).forEach(function (e) { if (e !== b) e.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: 900 }); });
+    if (b.parentNode.classList.contains('hero-b')) $$('.link', b.parentNode).forEach(function (e) { if (e !== b) e.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], { duration: 900 }); });
   }
   /* рисунок экрана: сцена, ленты, рамка цен, список вопросов */
   function fxVis(s) { return $('.vis', s) || $('.pr-r', s) || $('.qa', s); }
@@ -5604,6 +5630,24 @@
     }
     return '<svg viewBox="28 8 544 278" aria-hidden="true">' + g + '</svg>';
   }
+  /* четыре вещи методологии — маленькие двойники больших: шкала, карта (люди — оранжевые), книга («как есть» → «как будет»), ИИ-сотрудник */
+  function lmMini(k) {
+    var g = '', i, a, r;
+    if (k === 3) return '<span class="rg-a"><i class="fa-solid fa-robot"></i></span>';
+    if (k === 0) {
+      for (i = 0; i <= 20; i++) { a = Math.PI * (1 - i / 20); r = i % 4 ? 42 : 38; g += '<line' + (i <= 13 ? ' class="q"' : ' stroke="#34323e" stroke-linecap="round"') + ' style="--i:' + i + ';--c:' + LVC[Math.min(4, Math.floor(i / 4))] + '" stroke-width="3" x1="' + (60 + r * Math.cos(a)).toFixed(1) + '" y1="' + (84 - r * Math.sin(a)).toFixed(1) + '" x2="' + (60 + 53 * Math.cos(a)).toFixed(1) + '" y2="' + (84 - 53 * Math.sin(a)).toFixed(1) + '"/>'; }
+      g += '<path class="nd" d="M57.4 84 60 50l2.6 34z" fill="#fff"/><circle cx="60" cy="84" r="5.5" fill="#fff"/>';
+    }
+    if (k === 1) {
+      [[11, 60, 45, 60], [45, 60, 77, 30], [45, 60, 77, 90], [77, 30, 109, 60], [77, 90, 109, 60]].forEach(function (l, i) { g += '<line x1="' + l[0] + '" y1="' + l[1] + '" x2="' + l[2] + '" y2="' + l[3] + '" stroke="#6b6878" stroke-width="2.5"/>'; });
+      [[11, 60, 1], [45, 60], [77, 30, 1], [77, 90], [109, 60, 1]].forEach(function (c, i) { g += '<circle class="z" style="--i:' + i + '" cx="' + c[0] + '" cy="' + c[1] + '" r="12" fill="' + (c[2] ? '#ff8a33' : '#fff') + '" stroke="#08080b" stroke-width="5"/>'; });
+    }
+    if (k === 2) [9, 62].forEach(function (x, p) {
+      var c = p ? '#8854F3' : '#ea6a12'; g += '<path d="' + (p ? 'M62 26h45a4 4 0 0 1 4 4v60a4 4 0 0 1-4 4H62z' : 'M58 26H13a4 4 0 0 0-4 4v60a4 4 0 0 0 4 4h45z') + '" fill="#fbfafc"/><path class="x" style="--i:' + p * 3 + '" d="M' + (x + 8) + ' 38h26" stroke="' + c + '" stroke-width="4.5"/>';
+      [0, 1, 2].forEach(function (r) { var y = 54 + r * 13, i = p * 3 + r + 1; g += '<circle class="z" style="--i:' + i + '" cx="' + (x + 11) + '" cy="' + y + '" r="4" fill="' + c + '"/><path class="x" style="--i:' + i + '" d="M' + (x + 20) + ' ' + y + 'h' + [20, 15, 18][r] + '" stroke="#b9b3c6" stroke-width="3"/>'; });
+    });
+    return '<svg viewBox="0 0 120 120" aria-hidden="true">' + g + '</svg>';
+  }
   function lmMark(el, v) { $$('line', el).forEach(function (l, i) { l.classList.toggle('on', i <= v); }); }
   function lmLev(v) { return Math.min(4, Math.floor(v / 20)); }
   function lmGo(e) { if (RM) { e.classList.add('lmr'); return; } void e.offsetWidth; requestAnimationFrame(function () { e.classList.add('lmr'); }); }
@@ -5631,13 +5675,11 @@
   function lmTouch(el, f) { ['pointerdown', 'keydown'].forEach(function (n) { el.addEventListener(n, f); }); }
 
   var LV = {
-    /* пять слов по очереди светлеют, под ними — фраза о том, что светится; навели или выбрали с клавиатуры — светится это */
+    /* свет идёт по линии: сначала линия (.go), потом вещь шага (.on); дошёл до конца — горит всё. Окно лишь поменяло размер — горит сразу */
     path: function (el) {
-      var N = $$('li', el), at = -1, hold = false;
-      function on(k) { at = k; N.forEach(function (n, i) { n.classList.toggle('on', i === k); }); }
-      function next() { if (!hold) on((at + 1) % N.length); if (!RM) lmLater(next, 2600); }
-      N.forEach(function (n, k) { var b = $('button', n); b.onmouseenter = b.onfocus = function () { hold = true; on(k); }; b.onmouseleave = b.onblur = function () { hold = false; }; });
-      on(-1); lmLater(next, 900);
+      var N = $$('li', el), now = RM || LM.rs;
+      N.forEach(function (n, i) { $('.mt-d', n).innerHTML = lmMini(i); n.className = now ? 'on' : ''; if (now) return;
+        if (i) lmLater(function () { n.classList.add('go'); }, 160 + i * 700); lmLater(function () { n.classList.add('on'); }, 600 + i * 700); });
     },
 
     /* шкала: при открытии — самопроверка, как у приборной панели; дальше её двигают ответы. Семь вопросов, у каждого три ответа */

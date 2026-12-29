@@ -11,7 +11,7 @@ const IDS = ['hero', 'maturity', 'mapping', 'playbook', 'deploy', 'private', 'ca
     await pg.addInitScript(() => { const r = window.requestAnimationFrame; window.__t = []; window.requestAnimationFrame = f => r.call(window, t => { const fx = !!document.querySelector('canvas.fx'), s = performance.now(); f(t); if (fx) window.__t.push(performance.now() - s); }); });
     while (q.length) {
       const [a, c] = q.shift(); err = [];
-      await pg.goto('about:blank'); await pg.goto('http://127.0.0.1:8765/?lang=' + lang + '#' + a); await pg.waitForTimeout(PATH.test(a) ? 2600 : 900);
+      await pg.goto('about:blank'); await pg.goto('http://127.0.0.1:8765/?lang=' + lang + '#' + a); await pg.waitForTimeout(PATH.test(a) ? 2600 : a === 'hero' ? 3000 : 900);
       const r = await pg.evaluate(async ([a, c, D]) => {
         const S = document.querySelectorAll('section.slide'), W = ms => new Promise(r => setTimeout(r, ms)); window.__t = [];
         const go = document.querySelector('[data-go="' + c + '"]');
