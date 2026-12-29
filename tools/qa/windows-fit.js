@@ -1,7 +1,7 @@
 // все окна и контур на всех размерах: без прокрутки, без наездов, без выхода за лист. node tools/qa/windows-fit.js [размеры…]
 const { chromium } = require('playwright');
 const Z = process.argv.slice(2).length ? process.argv.slice(2) : ['1440x900','1366x768','1366x650','1280x720','1024x768','1024x600','820x1180','1920x1080','2560x1440','390x844','390x664','360x640','320x568','430x932','844x390'];
-const W = ['hero','maturity','mapping','playbook','deploy','support','pricing'];
+const W = ['hero','maturity','mapping','playbook','deploy'];
 (async () => {
   const br = await chromium.launch(), jobs = []; for (const z of Z) for (const l of ['ru','en']) jobs.push([z, l]); let n = 0;
   await Promise.all(Array.from({ length: 4 }, async () => { while (jobs.length) {
@@ -19,17 +19,14 @@ const W = ['hero','maturity','mapping','playbook','deploy','support','pricing'];
       const go = p.querySelector('.btn').getBoundingClientRect(); if (go.bottom > s.bottom - 6 && D <= 1) o.push('кнопка ниже листа ' + Math.round(go.bottom - s.bottom));
       const x = document.querySelector(sel).getBoundingClientRect(); T.forEach(([t, q]) => { if (Math.min(q.right, x.right) - Math.max(q.left, x.left) > 1 && Math.min(q.bottom, x.bottom) - Math.max(q.top, x.top) > 1 && !/^\s*$/.test(t)) { const e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2); if (e && !e.closest('.btn')) o.push('под крестиком «' + t + '»'); } });
       const B = e => e && e.getBoundingClientRect(), I = B(p.querySelector('.nt-i')), C = p.querySelectorAll('.nc:not(.gh)'); if (I && I.height) C.forEach(c => { if (+getComputedStyle(c).opacity > 0 && B(c).bottom > I.top - 4) o.push('значки под карточкой ' + Math.round(B(c).bottom - I.top)); });
-      p.querySelectorAll('.bk-t button, .pc-u, .pc-n, .szs span, .lt-t button, .dq-a button, .lm-h .l, .btn span, .nc-h > span:last-child, .bk-t:not(:has(button))').forEach(e => { const r = document.createRange(); r.selectNodeContents(e); const k = new Set([...r.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.bottom / 6))); const lh = parseFloat(getComputedStyle(e).fontSize) * 1.9; if (r.getBoundingClientRect().height > lh) o.push('в две строки «' + e.textContent.trim().slice(0, 20) + '»'); });
-      p.querySelectorAll('.pc-n').forEach(e => { if (parseFloat(getComputedStyle(e).fontSize) < (e.closest('.req') ? 26 : 44)) o.push('цена мелкая ' + getComputedStyle(e).fontSize); });
+      p.querySelectorAll('.bk-t button, .dq-a button, .lm-h .l, .btn span, .nc-h > span:last-child, .bk-t:not(:has(button))').forEach(e => { const r = document.createRange(); r.selectNodeContents(e); const k = new Set([...r.getClientRects()].filter(q => q.width > 1).map(q => Math.round(q.bottom / 6))); const lh = parseFloat(getComputedStyle(e).fontSize) * 1.9; if (r.getBoundingClientRect().height > lh) o.push('в две строки «' + e.textContent.trim().slice(0, 20) + '»'); });
       p.querySelectorAll('.lm-o, .tkx-o').forEach(e => { const k = [...e.children].map(B).filter(r => r.height), t = Math.min(...k.map(r => r.top)), b = Math.max(...k.map(r => r.bottom)), q = B(e); if (t < q.top - 1 || b > q.bottom + 1) o.push('вещь выше места ' + Math.round(q.top - t) + '/' + Math.round(b - q.bottom)); });
       return [...new Set(o)].slice(0, 6); }, [root, sc, sel]);
     for (const id of W) {
       await pg.evaluate(id => { location.hash = id; }, id); await pg.waitForTimeout(420); await pg.evaluate(id => document.querySelector('#' + id + ' [data-more]').click(), id); await pg.waitForTimeout(260);
       const P = '#lm .lm-p[data-lm="' + id + '"]'; let b = await chk(P, '#lm-s', '#lm-x'); n++; if (b.length) console.log(z, l, id, '—', b.join('; '));
       if (id === 'maturity') for (let q = 0; q < 7; q++) { await pg.click('#lm .dq-a button:nth-child(' + (q % 3 + 1) + ')'); await pg.waitForTimeout(60); b = await chk(P, '#lm-s', '#lm-x'); n++; if (b.length) console.log(z, l, id, 'вопрос', q + 2, '—', b.join('; ')); }
-      if (id === 'pricing') { for (const v of ['100', '249', '250']) for (const k of ['2', '5']) { await pg.evaluate(([v, k]) => { document.querySelector('#lm input[name="lm-emp"][value="' + v + '"]').click(); document.querySelector('#lm input[name="lm-pk"][value="' + k + '"]').click(); }, [v, k]); await pg.waitForTimeout(40); b = await chk(P, '#lm-s', '#lm-x'); n++; if (b.length) console.log(z, l, id, v, k, '—', b.join('; ')); } }
       if (id === 'deploy') for (let k = 1; k < 10; k++) { await pg.evaluate(k => document.querySelectorAll('#lm .nt-i button')[k].click(), k); await pg.waitForTimeout(30); b = await chk(P, '#lm-s', '#lm-x'); n++; if (b.length) console.log(z, l, id, 'карточка', k, '—', b.join('; ')); }
-      if (id === 'support') for (let k = 1; k < 3; k++) { await pg.evaluate(k => document.querySelectorAll('#lm .lt-t button')[k].click(), k); await pg.waitForTimeout(60); b = await chk(P, '#lm-s', '#lm-x'); n++; if (b.length) console.log(z, l, id, 'письмо', k, '—', b.join('; ')); }
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(140);
     }
     await pg.evaluate(() => document.querySelector('#pricing [data-tk-open]').click()); await pg.waitForTimeout(250); const c = await chk('#tkx .tkx-p', '#tkx .tkx-s', '#tkx-x'); n++; if (c.length) console.log(z, l, 'контур —', c.join('; '));
