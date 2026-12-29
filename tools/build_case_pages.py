@@ -593,9 +593,9 @@ def strip(lang, d, c, ind='  '):
     ui = UI[lang]
     return [
         ind + '<section class="strip">',
-        ind + '<div class="strip-h"><h2>%s</h2><span class="arr"><button type="button" data-d="-1" aria-label="%s"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>'
-        '<button type="button" data-d="1" aria-label="%s"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></span></div>'
-        % (ui['rel'], ui['prev'], ui['next']),
+        ind + '<div class="strip-h"><h2>%s</h2><span class="arr"><button type="button" data-d="-1" aria-label="%s">%s</button>'
+        '<button type="button" data-d="1" aria-label="%s">%s</button></span></div>'
+        % (ui['rel'], ui['prev'], ARROW, ui['next'], ARROW),   # рисунок, а не шрифт: стрелка — ровно в середине кружка (FR-SITE365)
         ind + '<ul class="row" tabindex="0" aria-label="%s">\n%s\n%s</ul>' % (e(ui['rel']), '\n'.join(card(lang, d, x) for x in similar(d, c)), ind),
         ind + '</section>',
     ]

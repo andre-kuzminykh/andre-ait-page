@@ -331,6 +331,9 @@ _FIT = r"""async lang => { const Q = (q, r) => [...(r || document).querySelector
     Q('.lm-h .l, .tkx-h .l, .btn [data-i18n], .bk-t, .dq-a button, .nc-h > span:last-child', P).forEach(e => { if (!B(e).width) return; const g = document.createRange(); g.selectNodeContents(e);
       if (g.getBoundingClientRect().height > parseFloat(getComputedStyle(e).fontSize) * 1.9 * B(S).width / S.offsetWidth) say('в две строки «' + e.textContent.trim().slice(0, 20) + '»'); });
     const I = Q('.nt-i', P)[0]; if (I && B(I).height) Q('.nc:not(.gh), .bk', P).forEach(c => { if (+getComputedStyle(c).opacity > 0 && B(c).bottom > B(I).top - 3) say('значки под карточкой'); });
+    /* кружки шагов не слипаются, стопка карточек не касается строки под ней (FR-SITE367) */
+    const R = Q('.xr .ln > li:not(.ln-b) > i', P).map(B), n = Q('.lm-n', P)[0], c2 = Q('.nc[data-k="2"]', P)[0]; R.slice(1).forEach((r, i) => { if (Math.max(r.top - R[i].bottom, r.left - R[i].right) < 3) say('кружки слиплись'); });
+    if (n && c2 && B(c2).bottom > B(n).top - 6) say('стопка на строке');
     const b = B(Q('.btn', P)[0]); if (b.bottom > s.bottom - 6 || b.top < s.top) say('кнопка не на виду'); if (B(Q(xx)[0]).width < 34) say('крестик мелкий');
     /* строка — ровно над кнопкой, а не по центру листа: справа от кнопки на телефоне стрелка (владелец 29.12: «подпись над кнопкой»); там же — не шире кнопки; у
        первого окна строка длиннее («Диагностика и первый процесс — бесплатно»), а кнопка у всех одна (FR-SITE346): не ближе 20 px к краю листа */
@@ -378,6 +381,12 @@ def test_render_windows_fit_phones():
     """Телефоны от самого узкого до большого, RU и EN: окно целиком на одном экране во всех состояниях — десять функций карты, все страницы
     книги, семь вопросов, десять карточек, закрытый контур; английское окно — без русских слов."""
     _fits((((320, 568), True), ((360, 640), True), ((390, 844), True)))
+
+
+def test_render_windows_fit_low_phones():
+    """FR-SITE367: телефон вместе с панелями браузера. На 360 × 560 кнопка «Индекса ИИ-зрелости» уходила под край листа, кружки «Рентгена»
+    слипались, а стопка карточек лежала на строке «Нужен человек?» — проверка знала только полные экраны телефонов."""
+    _fits((((360, 560), True), ((375, 548), True), ((390, 620), True)))
 
 
 def test_render_windows_fit_tablets_and_laptops():

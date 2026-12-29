@@ -232,7 +232,7 @@ def test_phone_titles_and_animations_are_centred():
     assert "sp.style.marginTop = ''" in html, "сдвиг сбрасывается при каждом пересчёте"
     # .vis-top (диагностика, четыре сцены пути, кейсы): группа «текст + рисунок + кнопка» — по тому же правилу
     # диагностика (FR-SITE264; владелец 06.12: «пофиг на кружок — сделай нормально») — по середине между шапкой и низом экрана
-    assert "b0 = bot(), bt0 = sl && sl.id === 'maturity' ? null : bubTop(sl), sh0 = bt0 != null ? Math.floor(Math.max(0, bt0 - b0) / 2) : Math.floor((lim0 - b0) / 2);" in html
+    assert "b0 = bot(), bt0 = sl && sl.id === 'maturity' && !low ? null : bubTop(sl), sh0 = bt0 != null ? Math.floor(Math.max(0, bt0 - b0) / 2) : Math.floor((lim0 - b0) / 2);" in html
     assert "bubNo" not in html, "кружок на главной не прячется (FR-SITE217)"
     # кружок справа внизу — только у главной (у её экранов кнопка под контентом); у других страниц середина — до низа рамки
     assert "var pr = $('#bubble-probe'); if (!pr || !CTAV || !sl || sl.getAttribute('data-head') !== 'bubble') return null;" in html
@@ -936,7 +936,7 @@ def test_ai_os_tiers():
     # цена в FAQ — та же сетка, слово в слово
     flat = html.replace("\xa0", " ")
     assert "соло — $19, до 10 человек — $99, до 50 — $490, до 100 — $890, до 250 — $1 990, больше — по договору" in flat
-    assert "$19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, custom pricing above that" in flat
+    assert "$19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, custom above that" in flat
 
 
 def test_monthly_part_is_the_same_everywhere():
@@ -1117,7 +1117,7 @@ def test_price_fit_has_no_transitions_to_wait_for():
     js = _calc_js()
     assert "$$('#pkgs .pr-row').forEach(function (r) { shrink(r, $('.num', r), 0.55); });" in js
     fp = js[js.index("  function fitPricing() {"):]
-    assert "prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = ''; if (cv) ctaClear(sl, cv, true);" in fp, "с нуля"
+    assert "prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = ''; if (cv) { ctaOff(cv); ctaClear(sl, cv, true); }" in fp, "с нуля"
     assert fp.index("prRoom(card, fr)") < fp.index("    fitPrices();\n") < fp.index("n0 = over();"), "сначала ширина рамки, потом кегль цены, потом высота"
     assert "var f = function () { placeLang(); mobLayout(); buildPath(); fitPricing(); fitOne(); pinFaq(); };" in html
     assert "document.fonts.ready.then(fontLay);" in html
@@ -1127,19 +1127,19 @@ def test_phone_pricing_fits_above_the_bubble():
     """FR-SITE276, FR-SITE278 (владелец 07.12: «тут можно чуть ниже поставить элементы все», «финально проверь что на всех любых размерах
     все ок отображается»), ред. FR-SITE346 (29.12: «почему кнопки разного размера каждый блок???? БРЕД»). Кнопка цен — той же величины и
     на том же месте, что у других блоков: под рамкой, над кружком. Группа не помещается — плотнее отступы рамки (--pq, ровно на
-    нужное), не хватило — первые два пункта в одну строку (.tw) и мельче сама рамка, но не мельче 0,85 (владелец 02.12: «всё мелко, ничего не видно»); кнопка не ужимается. Не
+    нужное), не хватило — первые два пункта в одну строку (.tw) и мельче сама рамка, но не мельче 0,83 (владелец 02.12: «всё мелко, ничего не видно»); кнопка не ужимается. Не
     хватило и так — кнопка левее кружка (ctaClear). Дальше — по середине места над кружком и на общую высоту кнопок (ctaRow). Значки
     и шрифт приходят позже — наблюдатель размера рамки пересчитывает в следующем кадре."""
     html = _html()
     fp = html[html.index("  function fitPricing() {"):]
     fp = fp[:fp.index("\n  }\n") + 4]
     steps = ["prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = '';",   # с нуля, кнопка на своём месте
-             "sl.style.setProperty('--pq', '1'); n1 = over();", "else if (m) card.classList.add('tw');", "z > (m ? 0.85 : 0.5)", "card.style.zoom = z.toFixed(4);",
+             "sl.style.setProperty('--pq', '1'); n1 = over();", "else if (m) card.classList.add('tw');", "z > (m ? 0.83 : 0.5)", "card.style.zoom = z.toFixed(4);",
              # плотнее → пункты в строку → мельче рамка → но не мельче, чем надо; компьютер — выше кружка и по середине места (deskSide)
              "if (z < 1) for (i = 0; i < 14 && over() <= 0; i++) {", "deskSide(side.parentNode, $('#pricing .pr-h'), side, false, side._g);", "sh = Math.floor((lim - y) / 2);", "ctaRow(sl, inn, card.parentNode, cv, off);", "if (cv) ctaClear(sl, cv);\n  }"]
     at = [fp.find(x) for x in steps]
     assert -1 not in at and at == sorted(at), list(zip(steps, at))
-    assert "Math.max(0, fr.scrollHeight - fr.clientHeight, m && cv ? ctaNeed(sl, cv) : 0, bot != null ? side.offsetHeight - (bot - top) : 0)" in fp, \
+    assert "Math.max(0, fr.scrollHeight - fr.clientHeight, low ? frOff(side, fr).y + side.offsetHeight - bubTop(sl) : m && cv ? ctaNeed(sl, cv) : 0, bot != null ? side.offsetHeight - (bot - top) : 0)" in fp, \
         "и прокрутка, и кружок у кнопки, и кружок у рамки на компьютере"
     # компьютер, 1024…1340 px: между колонкой и кружком рамке тесно — у́же (не у́же 26,5rem), а не хватает и на это — вся выше кружка
     pr = html[html.index("  function prRoom(card, fr) {"):html.index("  /* цены без прокрутки (FR-SITE95, ред. FR-SITE346):")]
@@ -1610,6 +1610,7 @@ def test_case_pages_for_search_engines():
     assert "Sitemap: %s/sitemap.xml" % site in robots and "User-agent: *" in robots
     for need in ("/assets/", "/cases/", "/about/", "/ai-strategy/"):
         assert "Disallow: %s" % need not in robots, need
+    near = json.loads(_read("tools/case-search/near.json"))["near"]
     locs = re.findall(r"<loc>([^<]+)</loc>", _read("sitemap.xml"))
     assert len(locs) == len(set(locs)) and locs[0] == site + "/", "карта без повторов, первой — главная"
     for u in locs:
@@ -1651,18 +1652,13 @@ def test_case_pages_for_search_engines():
             assert 'class="crumbs"' not in p and "<footer" not in p, c[0]
             assert p.index('id="cq-b"') < p.index("</header>") < p.index("<h1") and 'id="lang-m"' in p, "поиск — в шапке"
             assert p.index('id="cso"') < p.index('id="cq"') < p.index("<h1"), "строка поиска — в окне поиска"
-            # в конце, перед кнопками, — лента похожих вбок: сначала весь этот бизнес, дальше та же функция у бизнеса близкого размера
+            # в конце, перед кнопками, — лента похожих вбок; порядок — по смыслу, посчитан заранее (FR-SITE364; до 29.12 — сначала весь этот бизнес)
             at = main.index('<section class="strip">')
             strip = main[at:main.index("</section>", at)]
             assert at < main.index('<section class="fin in" id="offer">'), "лента — до предложения"
             rel = re.findall(r'<a href="%s([a-z]{1,2}\d\d-\d\d)/">' % re.escape(base), strip)
-            sub = c[0].split("-")[0]
-            seg = re.sub(r"\d", "", sub)
-            by = {x[0]: x for x in d["cases"]}
             assert len(rel) == 24 and len(set(rel)) == 24 and c[0] not in rel, c[0]
-            assert [r.split("-")[0] for r in rel[:9]] == [sub] * 9, "сначала — этот же бизнес"
-            assert all(by[r][1] == c[1] for r in rel[9:]), "дальше — та же функция"
-            assert re.sub(r"\d", "", rel[9].split("-")[0]) == seg, "сначала того же размера"
+            assert rel == near[c[0]].split()[:24], (c[0], "порядок — ближайшие по смыслу", rel[:4])
     # главная: ленты и карточки поиска — ссылки на страницы кейсов; с FR-SITE293 и нажатие ведёт на страницу кейса со схемой
     # (короткого кейса в окне и его ленты похожих больше нет — лента похожих только на странице кейса)
     html = _html()
@@ -1899,7 +1895,7 @@ def test_scene_tabs_are_shared_by_four_screens():
     # без многоточий: подпись — целиком
     assert ".pbx-pick button > span { min-width: 0; }" in css and "ellipsis" not in css
     # телефон — значок над словом; кегль может ужаться (--pkf); до 11 px, без разрядки (FR-SITE327)
-    assert ".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0 0.1rem; font-size: var(--pkf, 11px); letter-spacing: 0; }" in css
+    assert ".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0.6px 0.1rem 0; font-size: var(--pkf, 11px); letter-spacing: 0; }" in css
     # невыбранная — 62 % белого и на телефоне, и на компьютере (FR-SITE337): один цвет в общем правиле
     assert "background: none; color: rgba(255,255,255,0.62); font: 600 var(--pkf, 10.5px)/1 var(--fm); letter-spacing: 0.06em;" in css
     # компьютер, узкое окно — значок над словом у всех четырёх сцен
@@ -2911,7 +2907,7 @@ def test_cta_clears_the_bubble_on_short_phones():
     # подпись над сценой и вкладки под ней (FR-SITE242, ред. FR-SITE245) на невысоком телефоне — без лишних полей: группа почти не выше прежней
     assert "@container stage (max-width:1023px) and (max-height:760px) { .pbx { --cpm: 0.4rem; --pkm: 0.55rem; } }" in html
     fit = html[html.index("  function pathFit(phone) {"):html.index("  function pathLift(it, o) {")]
-    assert "o.sp._vm = null; liftOff(o.sp); });" in fit and "    if (o.cv) pathLift(it, o);\n  }" in fit
+    assert "o.sp._vm = null; liftOff(o.sp); });" in fit and "    if (o.cv && !low) pathLift(it, o);\n  }" in fit
     assert "cut = Math.min(Math.ceil(ex), Math.max(0, ph - pathPm(o.pbx)));" in fit, "сцена ниже, но не ниже pathPm"
     # группа над кружком поместилась, а кольцо кнопку по центру задевает (оно шире запаса bubTop) — поджатие тоже: раньше при ex ≤ 0 его
     # не было, и кнопка уходила влево (320×568, 360×640)
@@ -2920,9 +2916,9 @@ def test_cta_clears_the_bubble_on_short_phones():
             "if (rd) rd.style.maxHeight = ''; }") in html
     # раскладка: сброс → поджатие → по середине, но не ниже, чем пускает кружок → запасной ход
     mob = html[html.index("  function mobLayout() {"):html.index("  function pkFit(phone) {")]
-    assert ("var cv0 = $('.cta-v', sp) || $('.cs-v', sp); if (cv0) cv0.style.marginTop = ''; ctaClear(sl, cv0, true); "
+    assert ("var cv0 = $('.cta-v', sp) || $('.cs-v', sp), low = !!cv0 && cv0.classList.contains('cta-v') && lowPh(); if (cv0) { cv0.style.marginTop = ''; ctaOff(cv0); } ctaClear(sl, cv0, true); "
             "if (!sl || !sl.classList.contains('sc-s')) liftOff(sp);") in mob, "у четырёх экранов пути поджатие ставит pathFit"
-    i1 = mob.index("if (CTAV && sl && !sl.classList.contains('sc-s')) ctaLift(sl, sp, txt, vis, cv0);")
+    i1 = mob.index("if (CTAV && sl && !sl.classList.contains('sc-s') && !low) ctaLift(sl, sp, txt, vis, cv0);")
     i2 = mob.index("if (sh0 > 0) { var nd1 = ctaNeed(sl, cv0); if (nd1 > 0) sp.style.marginTop = Math.max(0, (parseFloat(sp.style.marginTop) || 0) - nd1) + 'px'; }")
     i3 = mob.index("        ctaClear(sl, cv0);\n        return;")
     assert i1 < mob.index("var lim0 = fr.clientHeight") < i2 < i3
@@ -3032,7 +3028,7 @@ def test_cases_search_takes_the_button_place_on_the_phone():
         assert ".vis-top > .cs-v { display: flex" not in _read(rel), rel
     mob = html[html.index("  function mobLayout() {"):]
     assert mob.index("csPlace();") < mob.index("pathFit(phone);")
-    assert "var cv0 = $('.cta-v', sp) || $('.cs-v', sp); if (cv0) cv0.style.marginTop = '';" in html, "отступ над строкой — как над кнопкой"
+    assert "var cv0 = $('.cta-v', sp) || $('.cs-v', sp)" in html and "if (cv0) { cv0.style.marginTop = ''; ctaOff(cv0); }" in html, "отступ над строкой — как над кнопкой"
     assert "#cv .cta-b .cs-q" not in html and "srch" not in html, "в ряд кружка строку поиска не ставим — она под лентами"
 
 
@@ -3097,14 +3093,16 @@ def test_phone_faq_has_air_and_the_button_in_the_bubble_row():
     assert i0 < i1 < i2 < i3 < i4 and bot.rstrip().endswith("cv.style.removeProperty('--ck');\n    return null;\n  }")
     assert "cv._ct = Math.round(y); cv._g = g; cv._y = low ? Math.floor(b.top - 10) : Math.round(y) - g; return cv._y;" in html
     assert "var op = cv.offsetParent, o2 = op && op !== fr && fr.contains(op) ? frOff(op, fr) : { x: 0, y: 0 };" in html, "у FAQ — от колонки"
-    # экраны с рисунком — как было (владелец: «мне так норм»): ctaBot их не трогает, сцены не растягиваются
-    assert html.count("ctaBot(") == 6, "два комментария в стилях, объявление и три вызова у FAQ (по центру, ниже под ответом, запасной) — других нет"
+    # экраны с рисунком — как было (владелец: «мне так норм»): ctaBot их не трогает, сцены не растягиваются; только на низком телефоне
+    # (FR-SITE367) кнопка и у них — в ряду кружка
+    assert html.count("ctaBot(") == 11, ("два комментария в стилях, объявление, три вызова у FAQ (по центру, ниже под ответом, запасной) и пять у низкого "
+                                         "телефона (FR-SITE367): экраны пути, рисунок и цены — кнопку из потока и обратно в ряд кружка")
     mob = html[html.index("  function mobLayout() {"):html.index("  function pkFit(phone) {")]
     assert len(mob) > 2000 and "pathFit(phone);" in mob
-    assert "ctaBot(" not in mob and "ctaOff(" not in mob and "ctaBot(sl, cv0" not in html
+    assert len(re.findall(r"if \(low\) (?:\{ |low = )ctaBot\(sl, cv0, true\)", mob)) == mob.count("ctaBot(") == 2, "только на низком телефоне"
     assert "p0 * 1.3" not in html and "cv0._y" not in html and "o.cv._y" not in html
     assert ("var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot = function () {\n"
-            "              var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },") in html
+            "              var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight && !(low && c === cv0)) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },") in html
     # FAQ: строки свободнее, раскрытый ответ — плотнее до 4 px и плавно; пересчёт не посреди перехода; после шрифта — тоже
     fl = html[html.index("  function faqLoose(f, fr, qa, hd, cv, strict) {"):html.index("  function pinFaq() {")]
     # кнопка по центру над кружком (strict): раскрытый ответ над ней не помещается и при строках в 4 px — кнопка по центру ниже, сразу
@@ -3121,7 +3119,7 @@ def test_phone_faq_has_air_and_the_button_in_the_bubble_row():
     pf = html[html.index("  function pinFaq() {"):]
     j1 = pf.index("var qp0 = f.style.getPropertyValue('--qp'), cp = cv1 && cv1.classList.contains('cta-b') ? "
                   "[cv1.style.left, cv1.style.top, cv1.style.getPropertyValue('--ck')] : null;")
-    j2 = pf.index("var lo = ctaBot($('#faq'), cv1) != null && faqLoose(f, fr, qa, hd, cv1, true);")
+    j2 = pf.index("var lo = !lowPh() && ctaBot($('#faq'), cv1) != null && faqLoose(f, fr, qa, hd, cv1, true);")
     assert pf.index("if (lo) { if (lo.y != null) ctaBot($('#faq'), cv1, false, lo.y); ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); "
                     "return; }") > j2, "раскрыт ответ — кнопка по центру под ним, переезд плавно"
     j3 = pf.index("if (qp0) f.style.setProperty('--qp', qp0);")
@@ -3906,7 +3904,7 @@ def test_owner_revision_06_12_evening():
     # кружка на невысоком окне убирает radClear (FR-SITE280), на 1024×768…1920×1080 он ничего не трогает; на телефоне — середина без кружка
     assert "list.forEach(function (a) { if (path.indexOf(a) < 0) radClear(a[2]); });" in html
     assert "deskBub(a[2], a[2].querySelector('.radar') || a[2])" not in html
-    assert "bt0 = sl && sl.id === 'maturity' ? null : bubTop(sl)" in html
+    assert "bt0 = sl && sl.id === 'maturity' && !low ? null : bubTop(sl)" in html
     assert "if (sh0 > 0) { var nd1 = ctaNeed(sl, cv0); if (nd1 > 0) sp.style.marginTop = Math.max(0, (parseFloat(sp.style.marginTop) || 0) - nd1) + 'px'; }" in html, \
         "ниже, чем пускает кнопку кольцо кружка, группа не встаёт"
     # «Маппинг»: волна и рассказ — по центру сцены
@@ -4384,7 +4382,7 @@ def test_render_icons_without_outside_hosts():
     равно на месте: шрифт Font Awesome загружен, у значка в шапке есть ширина, логотип нарисован."""
     e = _env()
     for path, size, icon in (("/", (1440, 900), "#hdr-q i"), ("/", (390, 844), "#burger i"), ("/about/", (1440, 900), "#hdr-q i"),
-                             ("/cases/m09-01/", (1440, 900), "i.fa-arrow-right"), ("/404.html", (1024, 768), "i")):
+                             ("/cases/m09-01/", (1440, 900), "main i.fa-user"), ("/404.html", (1024, 768), "i")):
         ctx, pg = e["C"].new_page(e["browser"], size)
         try:
             pg.goto(e["base"] + path, wait_until="load")
@@ -4422,7 +4420,9 @@ def test_render_sound_is_one_keyboard_stop():
             pg.wait_for_function("() => document.documentElement.classList.contains('has-bubble')", timeout=8000)
             assert pg.evaluate("() => document.querySelector('#head').tabIndex") == 0, (size, "до звука у кружка с клавиатуры не дойти")
             assert pg.evaluate("() => getComputedStyle(document.querySelector('.speaker')).visibility") == "hidden", size
-            assert not pg.bad, (size, pg.bad[:3])
+            # ролик, брошенный на полпути (экран сменили раньше, чем он докачался), — не ошибка страницы
+            bad = [x for x in pg.bad if ".mp4" not in x]
+            assert not bad, (size, bad[:3])
         finally:
             ctx.close()
 
@@ -4583,6 +4583,51 @@ def test_render_one_button_on_every_screen():
             for g in row:
                 left = 80 if g[0] == "faq" and 1024 <= size[0] < 1180 else 1.6
                 assert abs(g[3] - y) <= 1.6 and x - left <= g[2] <= x + 1.6, (lang, size, g[0], "место", g[2:4], (x, y))
+
+
+def test_low_phone_button_stands_beside_the_face():
+    """FR-SITE367: порог один и тот же в CSS (кружок меньше, фото ниже) и в JS (кнопка в ряду кружка) — иначе на границе кружок уже маленький,
+    а кнопка ещё ищет место над ним. Рамка экрана не прокручивается, кнопка считается после того, как группа встала на место."""
+    html = _html()
+    lim = int(re.search(r"function lowPh\(\) \{ return CTAV && CV\(\)\.m && SW\(\) <= 600 && SH\(\) < (\d+); \}", html).group(1))
+    q = "@container stage (max-width:600px) and (max-height:%dpx)" % (lim - 1)
+    assert q + " { #cv { --bs: 108px; } }" in html and q + " { #cv { --heroH: 50cqh; } }" in html
+    home = html[html.index("/* page:css:start */"):html.index("/* page:css:end */")]
+    assert "#cv { --bs: 108px; } }" in home and "#cv .vis-top > .cta-b, #cv .pr-split > .cta-b { margin: 0 !important; }" in home
+    mob, fp, pf = (html[html.index("  function %s() {" % n):] for n in ("mobLayout", "fitPricing", "pinFaq"))
+    assert mob.index("if (low) low = ctaBot(sl, cv0, true) != null;") < mob.index("sp.style.marginTop = sh0 + 'px'") < mob.index("if (low) { ctaBot(sl, cv0, true); return; }")
+    assert fp.index("low = !!cv && lowPh() && ctaBot(sl, cv, true) != null") < fp.index("if (low) { ctaBot(sl, cv, true); return; }")
+    assert "var lo = !lowPh() && ctaBot(" in pf[:2500]
+
+
+def test_render_low_phone_nothing_under_the_face():
+    """FR-SITE367. Владелец 29.12 про кейс на телефоне: «все друг на друга находит не хочу так». На главной то же было на низком телефоне
+    (360 × 560 — браузер с панелями): кружок закрывал «Узнать больше» на пяти экранах, а на последнем кнопка касалась значков соцсетей."""
+    js = r"""const W = ms => new Promise(r => setTimeout(r, ms)), bad = [], at = [], B = e => e.getBoundingClientRect();
+      for (const id of ['maturity', 'mapping', 'playbook', 'deploy', 'private', 'cases', 'pricing', 'faq', 'start']) {
+        const a = document.querySelector('[data-go="' + id + '"]'); if (a) a.click(); else window.dispatchEvent(new KeyboardEvent('keydown', { key: 'End' }));
+        await W(420); for (let i = 0; id !== 'start' && i < 40 && !document.querySelector('#head.bubble'); i++) await W(100);
+        const s = document.getElementById(id), seen = e => { const r = B(e), c = getComputedStyle(e); return r.width > 0 && c.visibility !== 'hidden' && !e.closest('[hidden]'); };
+        const b = [...s.querySelectorAll('.btn, .cs-q')].filter(e => seen(e) && !e.closest('.pb-card') && !e.closest('.qa'))[0], q = b && B(b);
+        if (!s.classList.contains('on') || !b) { bad.push([id, 'экран не открылся']); continue; }
+        if (id === 'start') { const n = [...s.querySelectorAll('a i')].filter(e => seen(e) && !b.contains(e)).map(e => B(e).top); if (Math.min(...n) - q.bottom < 9) bad.push([id, 'кнопка у значков', Math.min(...n) - q.bottom]); continue; }
+        const h = B(document.querySelector('#head')), R = h.width / 2, cx = h.left + R, cy = h.top + R, gap = r => Math.hypot(Math.max(r.left, Math.min(cx, r.right)) - cx, Math.max(r.top, Math.min(cy, r.bottom)) - cy) - R;
+        /* кнопка — капсула: ближе всего к кружку её скруглённый край */
+        const rc = q.height / 2, g = Math.hypot(Math.max(q.left + rc, Math.min(cx, q.right - rc)) - cx, q.top + rc - cy) - rc - R;
+        if (g < 7) bad.push([id, 'кнопка у кружка', g]);
+        if (id !== 'cases') at.push([id, Math.round(q.left), Math.round(q.top), Math.round(q.width), Math.round(q.height)]);
+        const t = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); while (t.nextNode()) { const e = t.currentNode.parentElement;
+          if (!t.currentNode.textContent.trim() || !e.closest('.inner') || !seen(e) || e.closest('details:not([open]) > :not(summary)')) continue;
+          const r = document.createRange(); r.selectNodeContents(t.currentNode); if ([...r.getClientRects()].some(c => c.width && gap(c) < -1)) bad.push([id, 'под кружком', t.currentNode.textContent.trim().slice(0, 30)]); }
+        const f = s.querySelector('.frame'); if (f.scrollHeight - f.clientHeight > 1) bad.push([id, 'прокрутка']); }
+      return { bad, at };"""
+    sizes = [(360, 560), (375, 548), (360, 612), (390, 620), (320, 545), (375, 632), (375, 635)]
+    for lang in ("ru", "en"):
+        for size, got in _at_once([(s, s, lang, True, False, "/", js) for s in sizes]):
+            assert isinstance(got, dict) and not got["bad"], (lang, size, got if not isinstance(got, dict) else got["bad"][:4])
+            for i, name in enumerate(("слева", "сверху", "ширина", "высота")):
+                v = [g[i + 1] for g in got["at"]]
+                assert max(v) - min(v) <= 1, (lang, size, name, got["at"])
 
 
 def test_everything_is_centred():

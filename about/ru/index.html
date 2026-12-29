@@ -119,6 +119,9 @@
     --cw: 1120px; --safeB: 1.6rem;
   }
   @container stage (max-width:1023px) and (orientation: portrait) and (max-height:700px) { #cv { --heroH: 55cqh; } }
+  /* низкий телефон (FR-SITE367): фото ещё чуть ниже — на последнем экране кнопка стояла вплотную к значкам соцсетей, а заголовок — к имени */
+  @container stage (max-width:600px) and (max-height:631px) { #cv { --heroH: 50cqh; } }
+  @container stage (max-width:600px) and (max-height:540px) { #cv { --heroH: 45cqh; } }
   @container stage (max-width:768px) { #cv { --bs: 134px; --hdr: 66px; } }
   @container stage (max-width:359px) { #cv { --bs: 124px; } }
   @container stage (min-width:1024px) { #cv { --cw: 1180px; --safeB: 2.2rem; } }
@@ -2227,6 +2230,10 @@
   var CTAV = !!document.querySelector('.cta-v');
   /* кольцо прогресса вокруг кружка — на RINGP px шире кружка с каждой стороны (placeAux); кнопка в ряду кружка держит от кольца 8 px */
   var RINGP = 5;
+  /* низкий телефон (FR-SITE367): кнопка над кружком помещается не на всех экранах — тогда на всех она стоит в его ряду слева, на одном
+     месте, как у вопросов (ctaBot, side), а «заголовок + рисунок» — по середине места над кружком. Высота — в px холста; с 632 кнопка над
+     кружком помещается везде. То же число — у кружка в CSS */
+  function lowPh() { return CTAV && CV().m && SW() <= 600 && SH() < 632; }
   /* верх кружка справа внизу на экране sl (главная) с запасом 10 px; на главной кружок на всех экранах одного размера (FR-SITE217).
      Нет такого кружка (другие страницы — там кружок на плотных экранах вверху; экран без кружка) — null: группа встаёт по середине до
      низа рамки */
@@ -2377,12 +2384,13 @@
     it.forEach(function (o) { o.pbx.style.removeProperty('--ph'); o.txt.style.minHeight = ''; o.sp._vm = null; liftOff(o.sp); });
     if (!it.length || !phone) return;
     pkFit(true);
-    var th = 0, o = it[0], fr = o.sp.closest('.frame'), bt = bubTop(o.sl);
+    var th = 0, o = it[0], fr = o.sp.closest('.frame'), bt = bubTop(o.sl), low = lowPh();
+    if (low) it.forEach(function (q) { ctaBot(q.sl, q.cv, true); });
     it.forEach(function (q) { th = Math.max(th, q.txt.offsetHeight); });
     it.forEach(function (q) { q.txt.style.minHeight = th + 'px'; });
     if (!fr || bt == null) return;
     o.sp.style.marginTop = '0px'; o.vis.style.marginTop = ''; if (o.cv) o.cv.style.marginTop = '';
-    var last = o.cv && o.cv.offsetHeight ? o.cv : o.vis, ex = frOff(last, fr).y + last.offsetHeight - bt;
+    var last = o.cv && o.cv.offsetHeight && !low ? o.cv : o.vis, ex = frOff(last, fr).y + last.offsetHeight - bt;
     if (ex > 0) {
       var m1 = parseFloat(getComputedStyle(o.vis).marginTop) || 0, m2 = o.cv ? parseFloat(getComputedStyle(o.cv).marginTop) || 0 : 8,
           room = Math.max(0, m1 - 8) + Math.max(0, m2 - 8);
@@ -2400,7 +2408,7 @@
     /* группа над кружком поместилась (низ — у верха кружка с запасом 10 px), а кнопку по центру его кольцо всё равно задевает: кольцо
        шире кружка на RINGP, и до него нужно 8 px — тоже поджатие (pathLift сам ничего не делает, если кнопка свободна). Раньше при
        ex ≤ 0 его не было — и кнопка уходила влево (320×568, 360×640) */
-    if (o.cv) pathLift(it, o);
+    if (o.cv && !low) pathLift(it, o);
   }
   /* четыре экрана пути, телефон (FR-SITE232; владелец 06.12: «сделай кнопку "Начать ИИ-трансформацию" по середине кнопку на мобиле а не
      слева»): кнопка — по центру под сценой; кружок её задевает — группа плотнее, одинаково на четырёх экранах и ровно на нужное: зазоры
@@ -2442,7 +2450,7 @@
       var txt = vis && vis.previousElementSibling, sl = sp.closest('.slide'); if (!vis || !txt) return;
       var road = vis.querySelector('.road'); sp.style.marginTop = ''; sp.style.left = ''; sp.style.top = ''; vis.style.marginTop = ''; vis.style.marginBottom = ''; vis.style.left = ''; vis.style.top = ''; vis.style.width = ''; if (road) road.style.height = '';
       /* под рисунком — кнопка (.cta-v) или, у кейсов, строка поиска на её месте (.cs-v, FR-SITE219) */
-      var cv0 = $('.cta-v', sp) || $('.cs-v', sp); if (cv0) cv0.style.marginTop = ''; ctaClear(sl, cv0, true); if (!sl || !sl.classList.contains('sc-s')) liftOff(sp);
+      var cv0 = $('.cta-v', sp) || $('.cs-v', sp), low = !!cv0 && cv0.classList.contains('cta-v') && lowPh(); if (cv0) { cv0.style.marginTop = ''; ctaOff(cv0); } ctaClear(sl, cv0, true); if (!sl || !sl.classList.contains('sc-s')) liftOff(sp);
       if (phone && sp._vm) { vis.style.marginTop = sp._vm[0] + 'px'; if (cv0) cv0.style.marginTop = sp._vm[1] + 'px'; }
       if (!G || (vis.classList.contains('cases-vis') && !phone)) return;
       /* рисунок-карточки (.vis-fill: CV, интервью, процессы, ТЗ агентов) — коробки, а не линии: по видимому краю их не двигаем */
@@ -2469,10 +2477,11 @@
          низом экрана, кружок не в счёт; ниже, чем пускает кнопку кольцо кружка, группа не встаёт (ниже, nd1) */
       if (sp.classList.contains('vis-top')) {
         /* кнопка по центру под рисунком, кружок её задевает — группа плотнее (FR-SITE232; у четырёх экранов пути — pathFit) */
-        if (CTAV && sl && !sl.classList.contains('sc-s')) ctaLift(sl, sp, txt, vis, cv0);
+        if (low) low = ctaBot(sl, cv0, true) != null;
+        if (CTAV && sl && !sl.classList.contains('sc-s') && !low) ctaLift(sl, sp, txt, vis, cv0);
         var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot = function () {
-              var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },
-            b0 = bot(), bt0 = sl && sl.id === 'maturity' ? null : bubTop(sl), sh0 = bt0 != null ? Math.floor(Math.max(0, bt0 - b0) / 2) : Math.floor((lim0 - b0) / 2);
+              var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight && !(low && c === cv0)) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },
+            b0 = bot(), bt0 = sl && sl.id === 'maturity' && !low ? null : bubTop(sl), sh0 = bt0 != null ? Math.floor(Math.max(0, bt0 - b0) / 2) : Math.floor((lim0 - b0) / 2);
         /* лендинг ИИ-стратегии (нижней кнопки нет): на плотном экране телефона кружок — вверху справа под шапкой (html.bub-s, 72 px),
            шаги встают ниже него, если хватает места — как было */
         if (!CTAV && phone && sl && DENSE.test(sl.id) && SH() >= 700)
@@ -2489,6 +2498,8 @@
           var m1 = parseFloat(getComputedStyle(e).marginTop) || 0, d = Math.min(n ? ov1 : Math.ceil(ov1 / 2), Math.max(0, m1 - 8));
           if (d > 0) { e.style.marginTop = (m1 - d).toFixed(1) + 'px'; ov1 = fr.scrollHeight - fr.clientHeight; }
         });
+        /* низкий телефон: группа встала — кнопка снова в ряд кружка (её место отсчитывается от группы) */
+        if (low) { ctaBot(sl, cv0, true); return; }
         ctaRow(sl, sp, vis, cv0, off);
         /* поджатием кнопку не поднять (375×548) — запасной ход: она левее кружка (FR-SITE232) */
         ctaClear(sl, cv0);
@@ -4279,15 +4290,15 @@
     r._g = Math.min(g, W + g - min); r.style.width = Math.max(W, min) + 'px'; card.classList.add('pb-sl'); return null;
   }
   /* цены без прокрутки (FR-SITE95, ред. FR-SITE346): не помещается по высоте или кнопка под рамкой задевает кружок — рамка плотнее (--pq,
-     ровно на нужное), не хватило — на телефоне первые два пункта в одну строку (.tw) и мельче сама рамка (телефон — не мельче 0,85:
+     ровно на нужное), не хватило — на телефоне первые два пункта в одну строку (.tw) и мельче сама рамка (телефон — не мельче 0,83:
      владелец 02.12 «всё мелко, ничего не видно»), но не мельче, чем надо: строки от этого сходятся и место остаётся. Кнопка не
      ужимается: она на всех экранах одной величины. Не хватило и так (iPhone SE в Safari с панелями) — кнопка левее кружка (ctaClear), как
      под рисунками. На телефоне группа встаёт по середине места над кружком, как у других экранов (mobLayout) */
   function fitPricing() {
     var sl = $('#pricing'), fr = $('#pricing .frame'), inn = fr && fr.firstElementChild, card = $('#pricing .pb-card'), cv = $('#pricing .cta-v'); if (!inn || !card) return;
-    prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = ''; if (cv) ctaClear(sl, cv, true);
-    var m = CV().m, side = card.parentNode, bot = prRoom(card, fr), top = (parseFloat(getComputedStyle($('#cv')).getPropertyValue('--hdr')) || 66) + 14, q, z, h, n0, n1, i,
-        over = function () { return Math.max(0, fr.scrollHeight - fr.clientHeight, m && cv ? ctaNeed(sl, cv) : 0, bot != null ? side.offsetHeight - (bot - top) : 0); };
+    prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = ''; if (cv) { ctaOff(cv); ctaClear(sl, cv, true); }
+    var m = CV().m, low = !!cv && lowPh() && ctaBot(sl, cv, true) != null, side = card.parentNode, bot = prRoom(card, fr), top = (parseFloat(getComputedStyle($('#cv')).getPropertyValue('--hdr')) || 66) + 14, q, z, h, n0, n1, i,
+        over = function () { return Math.max(0, fr.scrollHeight - fr.clientHeight, low ? frOff(side, fr).y + side.offsetHeight - bubTop(sl) : m && cv ? ctaNeed(sl, cv) : 0, bot != null ? side.offsetHeight - (bot - top) : 0); };
     fitPrices();
     n0 = over();
     if (n0 > 0) {
@@ -4297,7 +4308,7 @@
         for (; q < 1; q += 0.05) { sl.style.setProperty('--pq', q.toFixed(2)); if (over() <= 0) break; }
         if (q >= 1) sl.style.setProperty('--pq', '1');
       } else if (m) card.classList.add('tw');
-      for (z = 1, i = 0; i < 5 && (n1 = over()) > 0 && z > (m ? 0.85 : 0.5); i++) { h = card.offsetHeight * z; z = Math.max(m ? 0.85 : 0.5, z * (h - n1 - 0.5) / h); card.style.zoom = z.toFixed(4); }
+      for (z = 1, i = 0; i < 5 && (n1 = over()) > 0 && z > (m ? 0.83 : 0.5); i++) { h = card.offsetHeight * z; z = Math.max(m ? 0.83 : 0.5, z * (h - n1 - 0.5) / h); card.style.zoom = z.toFixed(4); }
       if (z < 1) for (i = 0; i < 14 && over() <= 0; i++) { h = z; z = Math.min(1, z + 0.01); card.style.zoom = z.toFixed(4); if (over() > 0) { z = h; card.style.zoom = z.toFixed(4); break; } if (z >= 1) break; }
     }
     if (!m) {
@@ -4305,10 +4316,11 @@
       if (G && SW() >= 1024) deskSide(side.parentNode, $('#pricing .pr-h'), side, false, side._g);
       return;
     }
-    var off = function (e) { return frOff(e, fr).y; }, last = cv && cv.offsetHeight ? cv : card, bt = bubTop(sl), y = off(last) + last.offsetHeight,
+    var off = function (e) { return frOff(e, fr).y; }, last = low ? side : cv && cv.offsetHeight ? cv : card, bt = bubTop(sl), y = off(last) + last.offsetHeight,
         lim = bt != null ? bt : fr.clientHeight - (parseFloat(getComputedStyle(fr).paddingBottom) || 0), sh = Math.floor((lim - y) / 2);
     if (cv) cv.style.marginTop = '';
     if (sh > 0) { inn.style.marginTop = sh + 'px'; n1 = over(); if (n1 > 0) inn.style.marginTop = Math.max(0, sh - Math.ceil(n1)) + 'px'; }
+    if (low) { ctaBot(sl, cv, true); return; }
     if (cv) ctaRow(sl, inn, card.parentNode, cv, off);
     if (cv) ctaClear(sl, cv);
   }
@@ -4428,7 +4440,7 @@
     var cv1 = $('.cta-v', f);
     if (getComputedStyle(f).gridTemplateColumns.split(' ').length < 2) { f.style.marginTop = '0px'; hd.style.marginTop = ''; }
     var qp0 = f.style.getPropertyValue('--qp'), cp = cv1 && cv1.classList.contains('cta-b') ? [cv1.style.left, cv1.style.top, cv1.style.getPropertyValue('--ck')] : null;
-    var lo = ctaBot($('#faq'), cv1) != null && faqLoose(f, fr, qa, hd, cv1, true);
+    var lo = !lowPh() && ctaBot($('#faq'), cv1) != null && faqLoose(f, fr, qa, hd, cv1, true);
     /* раскрытый ответ над кнопкой не помещается — она по центру ниже, под ответом (FR-SITE252); закрыли — плавно обратно */
     if (lo) { if (lo.y != null) ctaBot($('#faq'), cv1, false, lo.y); ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); return; }
     /* над кнопкой по центру не помещается и закрытый список (375×548) — запасной ход: кнопка в ряду кружка левее него, как раньше

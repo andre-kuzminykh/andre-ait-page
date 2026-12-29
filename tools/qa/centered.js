@@ -49,7 +49,9 @@ const FIND = () => { const W = innerWidth, H = innerHeight, out = [];
 (async () => {
   const b = await chromium.launch(), seen = new Map(); let n = 0;
   async function look(p, where) {
-    const list = await p.evaluate(FIND); if (!list.length) return; const im = png(await p.screenshot()), rows = {};
+    const l0 = await p.evaluate(FIND); if (!l0.length) return; const im = png(await p.screenshot()), l1 = await p.evaluate(FIND), rows = {};
+    /* что едет, пока делается снимок (карточка в окне уезжает после «Отправил»), не меряем: рамка и рисунок — из разных кадров */
+    const near = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y) + Math.abs(a.w - b.w) < 0.3, list = l0.filter(c => l1.some(o => o.n === c.n && near(o, c) && o.parts.length === c.parts.length && o.parts.every((q, i) => near(q, c.parts[i]))));
     for (const c of list) for (const q of c.parts) { const m = Math.min(5, c.h * 0.12), i = ink(im, (q.x - (q.k === 'значок' ? 1 : 0)) * S, (c.y + m) * S, (q.x + q.w + (q.k === 'значок' ? 1 : 0)) * S, (c.y + c.h - m) * S); if (!i || i.top <= i.y0 + 1 || i.bot >= i.y1 - 1) continue; n++;
       const dy = i.y / S - c.y - c.h / 2, dx = c.solo ? i.x / S - c.x - c.w / 2 : 0;
       if (q.k === 'стопка') { const r = rows[c.w.toFixed() + '×' + c.h.toFixed()] = rows[c.w.toFixed() + '×' + c.h.toFixed()] || []; r.push(dy); continue; }
