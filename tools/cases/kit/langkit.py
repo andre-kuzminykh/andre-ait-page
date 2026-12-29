@@ -21,9 +21,11 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..')))
+sys.path.insert(1, os.path.dirname(HERE))
 import build_case_flows as BF  # noqa: E402
 import build_case_pages as P  # noqa: E402
 import case_layers  # noqa: E402
+import check_en  # noqa: E402
 import neukit as NE  # noqa: E402
 
 LONG = {'ru': 150, 'en': 165}     # знаков: больше пяти строк на телефоне
@@ -49,14 +51,15 @@ CALQUE = re.compile(r'^(?:(?:Methodologist|Technologist|Logistician|Economist|Se
 
 
 def clocks(lang, cid):
-    """Что стоит крупно у каждого шага — из собранной страницы: {'O1': '3 минуты', 'T0': 'прошло 2 дня'} (правки слов времени не меняют)."""
+    """Что стоит крупно у каждого шага — из собранной страницы: {'O1': 'прошло 2 дня'} (правки слов времени не меняют). В кейсе с равными
+    клетками — часы людей в месяц нарастающим итогом (FR-SITE355): срока самого шага на странице нет, он — в тексте."""
     p = os.path.join(P.ROOT, 'cases', *(['ru'] if lang == 'ru' else []), cid, 'index.html')
     d = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', open(p, encoding='utf-8').read(), re.S).group(1))
     st, out, k = d['st'], {}, RESULT[cid]
     for i, x in enumerate(st):
         if i != k and 'n' in x:
             a = '%s %s' % (x['n'], x['w'])
-            out['O%d' % i if i < k else 'T%d' % (i - k - 1)] = a if d.get('each') else '%s %s' % ('прошло' if lang == 'ru' else 'elapsed', a)
+            out['O%d' % i if i < k else 'T%d' % (i - k - 1)] = ('всего ' if lang == 'ru' else 'total ') + a if x.get('h') else '%s %s' % ('прошло' if lang == 'ru' else 'elapsed', a)
     return out
 
 
@@ -179,6 +182,8 @@ def check(ed, was, known):
         out.append('текст шага — с точкой в конце')
     if addr.endswith('.n') and (t.endswith('.') or len(t) > NAME_MAX):
         out.append('имя шага — без точки и не длиннее %d знаков (сейчас %d)' % (NAME_MAX, len(t)))
+    if addr == 'end':
+        out += BF.end_trouble(0 if lang == 'ru' else 1, t)
     if addr == 'kpi' and '→' in t:
         out.append('kpi — только название показателя: числа правятся в before и after')
     if addr in ('agents', 'role') and len(t.split(' => ')) != 2:
@@ -299,6 +304,11 @@ def apply(paths):
                 out.append([cid, addr, lang, '*', t])
         json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False)
         ok = (not out or NE.apply(sub, p)) and ok
+    subs, _, data, _ = NE.load()
+    for sub in sorted(edits):    # перевод против сценария: число из русского заголовка есть и в английском, хук не длиннее строки
+        errs = check_en.check(sub, subs, data)[0]
+        print('\n'.join('✗ ' + x for x in errs) or 'перевод %s сверен' % sub)
+        ok = ok and not errs
     return NE.lint(sorted(edits)) and ok
 
 

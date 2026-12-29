@@ -112,15 +112,19 @@ def problems_of(cid, f, idx):
             bad.append('%s: строка не парой [ru, en]: %r' % (cid, pair))
         elif CYR.search(pair[1]):
             bad.append('%s: кириллица в английском: %s' % (cid, pair[1][:40]))
-    # вывод — финал страницы в две строки (владелец 09.12): верхняя — что берёт агент, нижняя — что остаётся человеку
-    for li, agent in ((0, AGENT_RU), (1, AGENT_EN)):
-        ss = [x.rstrip('.').split(' — ') for x in re.split(r'(?<=[.!?…])\s+', f['end'][li].strip())]
-        if (len(ss) != 2 or any(len(x) != 2 or not all(x) for x in ss)
-                or not agent.match(ss[0][1]) or agent.match(ss[1][1])):
-            bad.append('%s: end[%d] — две фразы: «… — агенту. … — врачу.» / «… — to the agent. … — to the doctor.»' % (cid, li))
-        elif max(len(x[0]) + 3 + len(x[1]) for x in ss) > END_MAX:
-            bad.append('%s: end[%d] — строка вывода длиннее %d знаков: на телефоне 320 px вывод станет совсем мелким (40 знаков — уже 12 px)' % (cid, li, END_MAX))
-    return bad
+    return bad + ['%s: end[%d] — %s' % (cid, li, x) for li in (0, 1) for x in end_trouble(li, f['end'][li])]
+
+
+def end_trouble(li, t):
+    """Вывод — финал страницы в две строки (владелец 09.12): верхняя — что берёт агент, нижняя — что остаётся человеку."""
+    agent = (AGENT_RU, AGENT_EN)[li]
+    ss = [x.rstrip('.').split(' — ') for x in re.split(r'(?<=[.!?…])\s+', t.strip())]
+    if len(ss) != 2 or any(len(x) != 2 or not all(x) for x in ss) or not agent.match(ss[0][1]) or agent.match(ss[1][1]):
+        return ['две фразы: «… — агенту. … — врачу.» / «… — to the agent. … — to the doctor.»']
+    n = max(len(x[0]) + 3 + len(x[1]) for x in ss)
+    if n > END_MAX:
+        return ['строка вывода длиннее %d знаков (сейчас %d): на телефоне 320 px вывод станет совсем мелким (40 знаков — уже 12 px)' % (END_MAX, n)]
+    return []
 
 
 def totals(f):

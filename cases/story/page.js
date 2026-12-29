@@ -8,20 +8,22 @@
   const box = num.parentNode, LEN = Math.max(...S.st.map((s) => s.u ? s.n.length : 1));
   let k = -1, v = 0, raf = 0, tick = 0;
 
-  /* счётчик: досчитывает от прошлого шага; единица своя у каждого шага (минуты → часы → день). Не время — вопрос («Спорный случай?»),
-     значок исполнителя или цифра результата — встаёт сразу */
+  const thou = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, S.sep);
+  /* счётчик: досчитывает от прошлого шага; единица своя у каждого шага (минуты → часы → день), в кейсе с равными клетками — часы людей
+     в месяц. Не время — вопрос («Спорный случай?»), значок исполнителя или цифра результата — встаёт сразу */
   function count(st) {
-    const kind = st.q ? "q" : st.i ? "i" : st.k ? "k" : "n";
+    const kind = st.q ? "q" : st.i ? "i" : st.k ? "k" : st.h ? "h" : "n";
     cancelAnimationFrame(tick); word.textContent = st.w || "";
     box.dataset.k = kind; box.classList.toggle("ai", st.c === "ai"); box.style.setProperty("--len", st.q ? Math.max(...st.q.split(" ").map((x) => x.length)) : st.k ? Math.max(3, st.n.length) : LEN);
     if (kind === "i") { num.innerHTML = '<i class="fa-solid ' + st.i + '"></i>'; return; }
-    if (kind !== "n") { num.textContent = st.q || st.n; if (st.k) v = 0; return; }
-    const from = S.each ? 0 : v / st.u, to = st.v / st.u, t0 = performance.now(), dec = /[.,]\d$/.test(st.n) ? 1 : 0;
+    if (kind === "q" || kind === "k") { num.textContent = st.q || st.n; if (st.k) v = 0; return; }
+    const from = v / st.u, to = st.v / st.u, t0 = performance.now(), dec = /[.,]\d$/.test(st.n) ? 1 : 0;
     v = st.v;
     if (calm) { num.textContent = st.n; return; }
     (function go(now) {
       const p = Math.min(1, Math.max(0, (now - t0) / 650)), x = from + (to - from) * (1 - Math.pow(1 - p, 3));
-      num.textContent = p < 1 ? x.toFixed(dec).replace(".", S.dot) : st.n;
+      const [a, b] = x.toFixed(dec).split(".");
+      num.textContent = p < 1 ? thou(a) + (b ? S.dot + b : "") : st.n;
       if (p < 1) tick = requestAnimationFrame(go);
     })(t0);
   }
@@ -91,7 +93,6 @@
       }
       o.textContent = q < 1 ? thou(Math.round(S.h[0] - (S.h[0] - S.h[1]) * q)) : S.hn;
     }
-    const thou = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, S.sep);
     function fit() { W = c.clientWidth; d = Math.min(2, devicePixelRatio || 1); c.width = W * d; c.height = c.clientHeight * d; draw(); }
     function play() {
       if (calm) return; const t0 = performance.now() + 500;

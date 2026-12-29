@@ -262,6 +262,16 @@ def hours(lang, h):
     return num(lang, math.floor(h * 10 + .5) / 10 if 0 < h < 1 else a + .5 if abs(h - a - .5) < .15 else math.floor(h + .5))
 
 
+WORK = {'ru': '%s работы людей в месяц', 'en': '%s of people’s work a month'}
+
+
+def work(lang, h):
+    """Счётчик кейса с равными клетками: сколько часов людей в месяц ушло к этому шагу (FR-SITE355)."""
+    n = hours(lang, h)
+    v = value(n)
+    return {'n': n, 'w': WORK[lang] % word(lang, v, TXT[lang]['hour']), 'v': v, 'u': 1, 'h': 1}
+
+
 def money(lang, v):
     """Деньги целиком: «$62 125», “$62,125”."""
     return '$' + num(lang, math.floor(v + .5))

@@ -667,9 +667,9 @@ def nuances():
 
 ST_SRC = os.path.join(ROOT, 'tools', 'cases', 'story')
 ST_TXT = {
-    'ru': {'turn': '%d из %d шагов делают ИИ-агенты', 'was': '%s работы людей в месяц вместо\u00a0%s', 'mon': 'труд в месяц вместо\u00a0%s',
+    'ru': {'turn': '%d из %d шагов делают ИИ-агенты', 'was': SY.WORK['ru'] + ' вместо\u00a0%s', 'mon': 'труд в месяц вместо\u00a0%s',
            'dot1': '1 точка — %s часов', 'faster': re.compile(r'^(?:за|в|через|с) (?:\d|час\b|полчаса|сутки|минуту|день\b|один|полтора).*(?:быстрее|вместо|\bдо\b)|^за \S+ \S+$')},
-    'en': {'turn': 'AI agents do %d of %d steps', 'was': '%s of people’s work a month instead of\u00a0%s', 'mon': 'labor a month instead of\u00a0%s',
+    'en': {'turn': 'AI agents do %d of %d steps', 'was': SY.WORK['en'] + ' instead of\u00a0%s', 'mon': 'labor a month instead of\u00a0%s',
            'dot1': '1 dot = %s hours', 'faster': re.compile(r'^(?:in|within|from) (?:\d|an? |half|one|under).*(?:instead|\bto\b)|^\d[\d.]*(?:x| times) faster$')},
 }
 ST_IC = {'ai': 'fa-robot', 'system': 'fa-gears'}
@@ -734,22 +734,26 @@ def story_page(lang, d, c, f):
                 % (cl(k), ic(k), e(s['w'][li]), tx(s['n'][li]), tx(SY.drop_who(lang, s['w'][li], s['t'][li], k == 'ai'))))
 
     def clock(steps, lane, b, end):
-        """Что стоит крупно у каждого шага: сколько прошло; «Спорный случай?» — если шаг только для таких случаев. В кейсе с равными
-        клетками — сколько занял сам шаг, а у шага без времени — кто его делает."""
-        out, zero = [], next((SY.clock(lang, t, u, lane.total) for t in (lane.end if P['scale'] else ()) if t), None)
+        """Что стоит крупно у каждого шага: сколько прошло; «Спорный случай?» — если шаг только для таких случаев. В кейсе с равными клетками
+        время шагов не складывается в срок — там счётчик ведёт часы людей в месяц и приходит к цифре под точками; у шага, который в
+        часы не входит, — значок исполнителя (FR-SITE355)."""
+        out, zero, h = [], next((SY.clock(lang, t, u, lane.total) for t in (lane.end if P['scale'] else ()) if t), None), 0
         for i, s in enumerate(steps):
-            t = lane.end[i] if P['scale'] else lane.t[i]
             if s.get('alt'):
                 out.append({'q': s['alt'][li]})
-            elif t is None:
-                out.append({'i': ic(kind(s, b)), 'c': kind(s, b)})
-            elif end and t >= lane.total * .999:
+                continue
+            if not P['scale']:
+                h += 0 if s.get('ns') else s['b' if b else 'a'][1]
+                out.append({'i': ic(kind(s, b)), 'c': kind(s, b)} if s.get('ns') else SY.work(lang, h))
+                continue
+            t = lane.end[i]
+            if end and t >= lane.total * .999:
                 out.append(dict(SY.clock(lang, t, u, lane.total), **end))
             elif not t and zero:        # часы ещё не пошли: «0 дней», а не «0 минут» перед днями
                 out.append({'n': '0', 'w': SY.word(lang, 0, next(k for k in SY.TXT[lang].values() if zero['w'] in k and isinstance(k, list))), 'v': 0, 'u': zero['u']})
             else:
                 x = SY.clock(lang, t, u, lane.total or 1e9)
-                if P['scale'] and out and x['n'] == out[-1].get('n') and t > lane.end[i - 1]:
+                if out and x['n'] == out[-1].get('n') and t > lane.end[i - 1]:
                     x = SY.clock(lang, t, u, lane.total, True)      # шаг прошёл, а «30 дней» стоит — показать десятые: «30,5 дня»
                 out.append(x)
         return out
@@ -771,8 +775,6 @@ def story_page(lang, d, c, f):
     vo, vn = SY.value(ho), SY.value(hn)
     dt = SY.dots(vo, vn)
     D = {'st': st, 'h': [vo, vn], 'hn': hn, 'n': dt['n'], 'left': dt['left'], 'cols': dt['cols'], 'dot': Y['dot'], 'sep': Y['sep']}
-    if not P['scale']:
-        D['each'] = 1   # равные клетки: число — сколько занял сам шаг, а не сколько прошло
     punch, pn = punch_html(lang, f['end'][li])
     nu = nuances().get(cid)
     ss = sentences(ui['offer'])

@@ -105,6 +105,8 @@ def check(code, subs, data):
                 muls = {1e3 if t.startswith('тыс') else 1e6 if t.startswith('млн') else 1e9 if t.startswith('млрд') else 1 for t in (tail, span)}
                 if round(n, 3) not in en and all(round(n * mul, 3) not in en for mul in muls):
                     lost.append(m.group(0))
+            if k == 'title' and re.search(r'\bв \d+(?:[.,]\d+)? раза?\b', ru) and nums(t['before'], True) | nums(t['after'], True) <= en:
+                lost = []   # «в 4 раза» по-английски живее назвать самими числами: “from $620 to $150 a month” (FR-SITE354)
             if lost:
                 (errs if k in ('before', 'after', 'title') else warns).append('%s %s: number(s) %s not found in EN: %s' % (i, k, lost, t[k]))
     return errs, warns

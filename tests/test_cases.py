@@ -239,6 +239,31 @@ def test_case_story_pages():
     assert kinds["cells"] <= 120 and kinds["same"] >= 130, kinds   # равными клетками — только где сравнивать полосы по длине было бы неправдой
 
 
+def test_cells_count_the_hours():
+    """FR-SITE355: время шагов не складывается в срок — крупно стоят часы людей в месяц нарастающим итогом. Число не убывает и на последнем
+    шаге равно тому, что стоит под точками («64,5 … вместо 296»); в кейсах в масштабе времени таких чисел нет."""
+    import build_case_flows as BF
+    SY, idx, n = _story(), _index(), 0
+    for cid, f in BF.load_flows().items():
+        cells = not SY.plan(f, *idx["ru"][cid][11:14])["scale"]
+        n += cells
+        for lang in ("ru", "en"):
+            p = _page(lang, cid)
+            d = _json(p, "data")
+            st, k = d["st"], len(f["ops"])
+            assert [bool(x.get("h")) for x in st] == [cells and not (s or {"ns": 1}).get("alt") and not (s or {"ns": 1}).get("ns") for s in f["ops"] + [None] + f["tobe"]], (lang, cid)
+            if not cells:
+                continue
+            for part, end in ((st[:k], d["h"][0]), (st[k + 1:], d["h"][1])):
+                v = [x["v"] for x in part if x.get("h")]
+                assert v == sorted(v) and v[-1] == end, (lang, cid, v, end)
+                assert all(x["n"] == SY.hours(lang, x["v"]) and x["w"] == SY.work(lang, x["v"])["w"] for x in part if x.get("h")), (lang, cid)
+    assert 60 <= n <= 120, n
+    x, y = SY.work("ru", 296), SY.work("en", 1)
+    assert (x["n"], x["w"], y["n"], y["w"]) == ("296", "часов работы людей в месяц", "1", "hour of people’s work a month")
+    assert SY.work("ru", 1304.6)["n"] == "1\u00a0304,5" or SY.work("ru", 1304.6)["n"] == "1\u00a0305"
+
+
 def test_case_conclusion_is_agent_then_human():
     """FR-SITE288: вывод кейса — две фразы «… — агенту. … — человеку.» на обоих языках, строка не длиннее END_MAX; иначе данные не
     принимаются. На странице агент — фиолетовым, человек — оранжевым, как везде на сайте (FR-SITE351)."""
