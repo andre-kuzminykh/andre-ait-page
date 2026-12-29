@@ -381,6 +381,9 @@ def test_case_nuance_on_page():
         s = flows[cid]["tobe"][x["tobe"]]
         for lang in ("ru", "en"):
             li, p = (0 if lang == "ru" else 1), _page(lang, cid)
+            if cid in P.STORY:   # новый вид (FR-SITE351): нюанс — при выводе, крупнее
+                assert p.count('class="nu ') == 1 and P.e(x[lang]) in p.replace("\u00a0", " "), (lang, cid)
+                continue
             art = p[p.index('<article class="txt" id="story">'):p.index("</article>")]
             want = ('<p>%s</p><aside class="nu" aria-label="%s"><p>%s</p></aside>'
                     % (P.e(s["t"][li]), P.UI[lang]["nu"], P.e(x[lang])))
@@ -641,6 +644,7 @@ def test_case_images():
     """FR-SITE289: у каждого из 1000 сценариев — картинка 1600 × 900 (не тяжелее 220 КБ); она на титуле каждой страницы кейса,
     в превью ссылки (og:image с размером, twitter:image, image в JSON-LD) и в окне кейса на главной."""
     import build_case_images as BI
+    import build_case_pages as P
     idx = _index()
     problems, _, _ = BI.run(BI.SRC, check=True)
     assert not problems, problems[:5]
@@ -654,6 +658,9 @@ def test_case_images():
             p, where = _page(lang, cid), (lang, cid)
             assert '<meta property="og:image" content="%s">' % url in p and '<meta name="twitter:image" content="%s">' % url in p, where
             assert '<meta property="og:image:width" content="1600">' in p and '"image":"%s"' % url in p, where
+            if cid in P.STORY:   # новый вид (FR-SITE351): снимок рядом с заголовком, на нём ничего не лежит
+                assert p.count('<figure class="hero-i r"><img src="/assets/cases/img/%s.jpg" alt="" width="1600" height="900"' % cid) == 1, where
+                continue
             # на титуле: у страницы-скроллителлинга — фоном титула, у прежней — баннером над заголовком
             cov = '<div class="cov" aria-hidden="true"><img src="/assets/cases/img/%s.jpg" alt="" width="1600" height="900"' % cid
             assert p.count(cov) == 1 and p.index(cov) < p.index("<h1"), where
@@ -787,6 +794,44 @@ def test_case_search_build_is_fresh():
     home, js = _read("index.html"), _read("cases/cases.js")
     for where, t in (("главная", home), ("страницы кейсов", js)):
         assert "/assets/cases/sem.js" in t and ".phrases(" in t and ".scores(" in t and ".blend(" in t, where
+
+
+def test_case_story_sample():
+    """FR-SITE351 (владелец 29.12: «сделай чтобы шикарно было пример 1 страницы… без затемнений лишних и все четко работало»; «если мне
+    понравится, то остальное переведем, но пока еще не дал добро»): новый вид — только у md18-02, остальные кейсы прежние. Тексты и числа —
+    те же данные, что у прежней страницы; место шага на полосе — его время; люди — оранжевые, ИИ — фиолетовый; снимок не затемнён."""
+    import build_case_flows as BF
+    import build_case_pages as P
+    assert P.STORY == ("md18-02",), "остальные кейсы — только после «да» владельца"
+    css, js = _read("cases/story/page.css"), _read("cases/story/page.js")
+    assert css == P.story_css() and js == _read("tools/cases/story/page.js"), "cases/story — сборка, руками не правится"
+    own = _read("tools/cases/story/page.css")
+    assert "blur(" not in own and ".hero-i::" not in own and ".row a::before,.row a::after{display:none}" in own, "снимки — без вуали"
+    assert ":root:not(.js) .run{height:auto}" in own and "prefers-reduced-motion:reduce" in own, "без скрипта и без движения страница читается"
+    for cid in P.STORY:
+        f, c = BF.load_flows()[cid], {l: _index()[l][cid] for l in ("ru", "en")}
+        for lang in ("ru", "en"):
+            li, p, where = (0 if lang == "ru" else 1), _page(lang, cid), (lang, cid)
+            t = _text(p)
+            assert p.count("<h1") == 1 and "/cases/scrolly/" not in p and 'class="cov"' not in p, where
+            assert p.count('href="/cases/story/page.css"') == 1 and p.count('src="/cases/story/page.js"') == 1, where
+            for s in f["ops"] + f["tobe"]:
+                assert s["n"][li] in t and s["w"][li] in t and s["t"][li] in t, (where, s["n"][li])
+            assert c[lang][3] in t and c[lang][15] in t, (where, "вопрос и лид — из индекса")
+            # полоса: доли шагов — по времени, в сумме — вся полоса; роботы — ровно у шагов ИИ
+            for cls, steps, k in (("wk-a", f["ops"], "a"), ("wk-b", f["tobe"], "b")):
+                bar = re.search(r'<ol class="%s">(.*?)</ol>' % cls, p, re.S).group(1)
+                w = [float(x) for x in re.findall(r"--w:([\d.]+)", bar)]
+                tot = sum(s[k][0] for s in steps)
+                assert len(w) == len(steps) and abs(sum(w) - 100) < 0.05, (where, cls, w)
+                assert all(abs(x - s[k][0] / tot * 100) < 0.01 for x, s in zip(w, steps)), (where, cls, w)
+                assert bar.count("fa-robot") == (sum(s["x"] == "ai" for s in steps) if k == "b" else 0), (where, cls)
+            d = _json(p, "data")
+            assert len(d["st"]) == len(f["ops"]) + 1 + len(f["tobe"]) == p.count('<h3>'), (where, len(d["st"]))
+            assert d["st"][len(f["ops"]) - 1]["v"] == sum(s["a"][0] for s in f["ops"]) and d["st"][-1]["v"] == d["st"][len(f["ops"])]["v"], where
+            assert d["h"][0] > d["h"][1] > 0 and P.thou(str(d["h"][1]), lang) in t and str(d["h"][0]) in t, (where, d["h"])
+            if lang == "en":
+                assert not CYR.search(re.sub(r"<(script|style)\b.*?</\1>|<!--.*?-->", "", p, flags=re.S)), where
 
 
 def _env():
@@ -1466,6 +1511,40 @@ def test_render_nuance():
             assert r["op"] == 1 and r["line"] == "2px" and r["kids"] == 1, (lang, cid, size, r)
             assert r["l"] >= r["pl"] - 0.5 and r["r"] <= r["w"], (lang, cid, size, r)
             _clean(pg, (lang, cid, size))
+        finally:
+            ctx.close()
+
+
+def test_render_case_story():
+    """FR-SITE351: образец в Chromium — прокрутка ведёт процесс по шагам туда и обратно, число и шаг совпадают с данными, кнопка — на первом
+    экране, поиск и язык в шапке открываются, ничего не вылезает. Все размеры — tools/qa/case-fit.js."""
+    import build_case_pages as P
+    for lang, size in (("ru", (1440, 900)), ("en", (390, 844)), ("ru", (375, 667))):
+        cid, where = P.STORY[0], (lang, size)
+        ctx, pg = _open(lang, cid, size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            assert pg.evaluate("() => document.querySelector('.hero .btn').getBoundingClientRect().bottom") <= size[1], (where, "кнопка титула")
+            d, go = _json(_page(lang, cid), "data"), """([i, n]) => { const r = document.getElementById('run').getBoundingClientRect();
+                scrollTo(0, r.top + scrollY + (r.height - innerHeight) * (i + 0.5) / n); }"""
+            n = len(d["st"])
+            for i in (0, 1, 4, 5, 6, n - 1, 2):   # вперёд и назад
+                pg.evaluate(go, [i, n])
+                pg.wait_for_function("([i, t]) => document.querySelectorAll('.sx li')[i].classList.contains('on') && document.querySelector('.ct b').textContent === t",
+                                     arg=[i, d["st"][i]["n"]], timeout=4000)
+                pg.wait_for_timeout(500)
+                r = pg.evaluate("""() => { const l = document.querySelector('.sx li.on'), b = l.getBoundingClientRect(), t = l.querySelector('h3').getBoundingClientRect();
+                    return [b.bottom, innerHeight, +getComputedStyle(l).opacity, document.querySelectorAll('.sx li.on').length, b.top,
+                            document.querySelector('.wk').getBoundingClientRect().bottom, t.right, innerWidth]; }""")
+                assert r[0] <= r[1] and r[2] == 1 and r[3] == 1 and r[4] > r[5] and r[6] <= r[7], (where, i, r)
+            pg.evaluate("() => { scrollTo(0, 0); }")
+            pg.click("#lang-b")
+            assert pg.is_visible("#lang-m a") and pg.get_attribute("#lang-m a", "href") == ("/cases/%s/" if lang == "ru" else "/cases/ru/%s/") % cid, where
+            pg.keyboard.press("Escape")
+            pg.click("#cq-b")
+            pg.wait_for_selector("#cso.on, #cso.open, #cso:not([hidden])", timeout=4000)
+            pg.keyboard.press("Escape")
+            _clean(pg, where)
         finally:
             ctx.close()
 

@@ -592,6 +592,8 @@ def strip(lang, d, c, ind='  '):
 
 
 def case_page(lang, d, c, sc=None):
+    if sc and c[0] in STORY:
+        return story_page(lang, d, c, sc)
     if sc:
         return scrolly_page(lang, d, c, sc)
     ui, cid = UI[lang], c[0]
@@ -881,6 +883,174 @@ def scrolly_page(lang, d, c, x):
             + '\n'.join(x for x in body if x.strip()) + '\n' + TAIL.format(lang=lang))
 
 
+# FR-SITE351: новый вид страницы кейса — пока один образец (владелец 29.12: «пример 1 страницы (может мы остальные также переведем)»,
+# потом: «если мне понравится, то остальное переведем, но пока еще не дал добро»). Скажет «да» — сюда попадут все кейсы со схемой
+STORY = ('md18-02',)
+ST_SRC = os.path.join(ROOT, 'tools', 'cases', 'story')
+ST_TXT = {
+    'ru': {'day': ('День', ['день', 'дня', 'дней']), 'hour': ('', ['час', 'часа', 'часов']), 'min': ('', ['минута', 'минуты', 'минут']),
+           'h': 'ч', 'dot': ',', 'sep': '\u00a0', 'turn': '%s шагов делают ИИ-агенты', 'was': '%s работы людей в месяц вместо %s', 'off': 'вместо'},
+    'en': {'day': ('Day', ['day', 'days', 'days']), 'hour': ('', ['hour', 'hours', 'hours']), 'min': ('', ['minute', 'minutes', 'minutes']),
+           'h': 'h', 'dot': '.', 'sep': ',', 'turn': 'AI agents do %s steps', 'was': '%s of people’s work a month instead of %s', 'off': 'instead of'},
+}
+
+
+def st_word(lang, x, forms):
+    """Слово при числе: «1 день», «2,5 дня», «5 дней»; “1 day”, “2.5 days”."""
+    if lang == 'en':
+        return forms[0] if x == 1 else forms[1]
+    if x != int(x):
+        return forms[1]
+    x = int(x)
+    return forms[0] if x % 10 == 1 and x % 100 != 11 else forms[1] if 2 <= x % 10 <= 4 and not 12 <= x % 100 <= 14 else forms[2]
+
+
+def st_time(lang, v):
+    """Сколько прошло с начала, в рабочих днях → число, слово и единица счётчика: до часа — минуты, до дня — часы (в дне 8 часов)."""
+    T, m = ST_TXT[lang], round(v * 480)
+    k, x, u = ('min', m, 1 / 480) if m < 60 else ('hour', round(m / 60, 1), 1 / 8) if m < 480 else ('day', round(m / 480, 1), 1)
+    n = str(int(x)) if x == int(x) else ('%.1f' % x).replace('.', T['dot'])
+    return {'n': n, 'w': st_word(lang, x, T[k][1]), 'v': round(v, 4), 'u': u}
+
+
+def story_page(lang, d, c, x):
+    """Страница кейса, новый вид (FR-SITE351): снимок, вопрос, процесс в масштабе времени, часы людей точками, вывод, похожие, предложение.
+    Тексты и цифры — те же данные, что у прежней страницы: сценарий и tools/cases/flow. Пока — для процессов в рабочих днях."""
+    ui, cid, li, f = UI[lang], c[0], 0 if lang == 'ru' else 1, x['flow']
+    T, m = ST_TXT[lang], fmt_mets(x['mets'], lang)
+    ops, tobe = f['ops'], f['tobe']
+    ta, tb = sum(s['a'][0] for s in ops), sum(s['b'][0] for s in tobe)
+    if f['unit'] != 'day':
+        raise SystemExit('%s: story_page пока умеет только рабочие дни, а не %s' % (cid, f['unit']))
+    # число не отрывается от своего слова («за 1 / день»), строка не начинается с тире, «BI-системе» не рвётся по дефису
+    tx = lambda t: re.sub(r'\b([A-ZА-ЯЁ/]{2,}-\w+)', r'<span class="nw">\1</span>',  # noqa: E731
+                          re.sub(r'(\d) (?=[^\W\d])', '\\1\u00a0', e(t)).replace(' — ', '\u00a0— '))
+    nm = lambda t: re.sub(r'([\w/]+-\w+)', r'<span class="nw">\1</span>', e(t))  # noqa: E731  «A/B-теста» не рвётся
+
+    def bars(steps, key, total):
+        out, at = [], 0.0
+        for s in steps:
+            ai = key == 'b' and s['x'] == 'ai'
+            out.append('<li class="b%s" style="--x:%.3f;--w:%.3f"><span><i class="fa-solid %s"></i><em>%s</em></span></li>'
+                       % (' ai' if ai else '', at / total * 100, s[key][0] / total * 100, 'fa-robot' if ai else 'fa-user', e(s['n'][li])))
+            at += s[key][0]
+        return ''.join(out)
+
+    def step(s, ai):
+        return ('<li%s><p class="who"><i class="fa-solid %s" aria-hidden="true"></i>%s</p><h3>%s</h3><p class="t">%s</p></li>'
+                % (' class="ai"' if ai else '', 'fa-robot' if ai else 'fa-user', e(s['w'][li]), nm(s['n'][li]), tx(s['t'][li])))
+
+    st, at = [], 0.0
+    for s in ops:
+        at += s['a'][0]
+        st.append(st_time(lang, at))
+    st.append(st_time(lang, tb))
+    at = 0.0
+    for s in tobe:
+        at += s['b'][0]
+        st.append(st_time(lang, at))
+    t1, _, t2 = f['title'][li].partition(' / ')
+    hook = sentences(c[15])
+    turn = '<li class="ai"><p class="who"><i class="fa-solid fa-robot" aria-hidden="true"></i>%s</p><h3>%s</h3><p class="t">%s</p></li>' % (
+        nm(T['turn'] % m[3]['now']), nm(t2[0].upper() + t2[1:]), tx(' '.join(hook[1:]) or c[7]))
+    lp, at = '', 0.0
+    for i, s in enumerate(ops):
+        if s.get('loop'):
+            lp += '<div class="lp" data-s="%d" style="--x:%.3f;--w:%.3f"><span>%s</span></div>' % (i, at / ta * 100, s['a'][0] / ta * 100, e(s['loop'][li]))
+        at += s['a'][0]
+    days = ''.join('<span><b>%s %d</b></span>' % (T['day'][0], i + 1) for i in range(int(ta)))
+    # каждый второй час подписан и на телефоне, остальные — только на компьютере
+    hours = ''.join('<span><b%s>%d %s</b></span>' % (' class="ev"' if i % 2 else '', i + 1, T['h']) for i in range(8))
+    hrs = [int(re.sub(r'\D', '', m[1][k])) for k in ('old', 'now')]
+    cols = 35
+    D = {'st': st, 'h': hrs, 'cols': cols, 'dot': T['dot'], 'sep': T['sep']}
+    punch, pn = punch_html(f['end'][li])
+    # цвет людей и ИИ — как на главной: агентам — фиолетовым, человеку — оранжевым (у прежней страницы наоборот)
+    punch = punch.replace('class="go"', 'class="@"').replace('class="pv"', 'class="go"').replace('class="@"', 'class="pv"')
+    nu = nuances().get(cid)
+    ss = sentences(ui['offer'])
+    other = path('ru' if lang == 'en' else 'en', cid)
+    img = case_img(cid)
+    body = [
+        '<main class="st">',
+        '<section class="hero" id="top" aria-labelledby="h1"><div class="in">',
+        '  <div class="hero-t">',
+        '    <h1 class="h1 r" id="h1"><span class="l">%s</span> <span class="l pv">%s</span></h1>' % (nm(t1), nm(t2)),
+        '    <p class="lead r" style="--d:1">%s</p>' % tx(c[15]),
+        '    <p class="r" style="--d:2;margin:0"><a class="btn big" href="%s">%s%s</a></p>' % (e(ENTRY[lang]), ui['go'], ARROW),
+        '  </div>',
+        '  <figure class="hero-i r"><img src="%s" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></figure>' % img,
+        '</div></section>',
+        '<section class="ask"><div class="in"><p class="ask-q r">%s</p><p class="ask-c r" style="--d:1">%s <span class="v">%s</span></p></div></section>' % (tx(c[3]), tx(c[4]), tx(c[5])),
+        '<section class="run is-a" id="run" style="--n:%d"><div class="pin"><div class="in">' % len(st),
+        '  <div class="ph"><h2 class="pa">%s</h2><h2 class="pb">%s</h2></div>' % (ui['was2'], ui['now']),
+        '  <div class="wk" style="--r:%.4f" aria-hidden="true">' % (tb / ta),
+        '    <div class="wk-g ga">%s</div><div class="wk-g gb">%s</div>' % (days, hours),
+        '    <ol class="wk-a">%s</ol><ol class="wk-b">%s</ol>%s' % (bars(ops, 'a', ta), bars(tobe, 'b', tb), lp),
+        '  </div>',
+        '  <div class="tx">',
+        '    <p class="ct" aria-hidden="true" style="--len:%d"><b>%s</b><span>%s</span></p>' % (max(len(s['n']) for s in st), st[0]['n'], st[0]['w']),
+        '    <ol class="sx">%s</ol>' % ''.join([step(s, False) for s in ops] + [turn] + [step(s, s['x'] == 'ai') for s in tobe]),
+        '  </div>',
+        '</div></div></section>',
+        '<section class="in num">',
+        '  <div><p class="n1" style="--len:%d">%s</p><p class="nl">%s</p></div>' % (
+            len(str(hrs[0])), thou(str(hrs[1]), lang), tx(T['was'] % (st_word(lang, hrs[1], T['hour'][1]), thou(str(hrs[0]), lang)))),
+        '  <canvas class="dots" style="--ar2:%d/%d" aria-hidden="true"></canvas>' % (cols, -(-hrs[0] // cols)),
+        '  <div class="mo"><p class="n2">%s</p><p class="nl">%s %s %s</p></div>' % (e(m[2]['now']), e(m[2]['caps'][1]), T['off'], e(m[2]['old']).replace(' ', '\u00a0')),
+        '</section>',
+        '<section class="end"><div class="in"><h2 class="r" style="--n:%d">%s</h2>' % (pn, punch),
+        ('  <p class="nu r" style="--d:1">%s</p>' % tx(nu[lang])) if nu else '',
+        '</div></section>',
+        '<div class="rel">',
+    ] + strip(lang, d, c) + [
+        '</div>',
+        '<section class="fin in" id="offer"><h2 class="r">%s</h2><p class="r" style="--d:1">%s</p>' % (e(ss[0].rstrip('.')), tx(' '.join(ss[1:]))),
+        '  <a class="btn big r" style="--d:2" href="%s">%s%s</a>' % (e(ENTRY[lang]), ui['go'], ARROW),
+        '  <p class="by">%s</p>' % ui['by'],
+        '</section>',
+        '</main>',
+        '<button class="up" id="up" type="button" aria-label="%s">%s<span>%s</span></button>' % (ui['up'], UP, ui['up']),
+        '<div class="progress" aria-hidden="true"><i></i><b></b></div>',
+        '<script id="data" type="application/json">%s</script>' % ld(D),
+        '<script src="/cases/story/page.js"></script>',
+    ]
+    hdr = ['<div class="grain" aria-hidden="true"></div>'] + story_hdr(lang, other) + [search_overlay(lang).rstrip('\n')]
+    pre = '\n<link rel="preload" as="image" href="%s" fetchpriority="high">' % img
+    css = '<script>document.documentElement.className += " js";</script>\n<link rel="stylesheet" href="/cases/story/page.css">' + pre
+    return (head(lang, ui['title'].format(t=c[2]), c[15], path('en', cid), path('ru', cid), 'article', case_graph(lang, d, c),
+                 og_title=c[2], css=css, hdr=False, img=img)
+            + '\n'.join(x for x in hdr + body if x.strip()) + '\n' + TAIL.format(lang=lang))
+
+
+def story_hdr(lang, other):
+    """Шапка — та же, что у страницы-скроллителлинга."""
+    ui = UI[lang]
+    cur = '<button type="button" class="on" aria-current="true">%s</button>' % lang.upper()
+    langs = '<a href="%s" hreflang="ru" lang="ru">RU</a>%s' % (other, cur) if lang == 'en' else '<a href="%s" hreflang="en" lang="en">EN</a>%s' % (other, cur)
+    return ['<header class="hdr" id="hdr"><div class="hdr-in">',
+            '  <a class="logo" href="%s" aria-label="Andre AI Technologies"><img src="%s" alt="AIT" width="44" height="44"></a>' % (home(lang), LOGO),
+            '  <div class="hdr-r">' + search_btn(lang),
+            '    <div class="lang" id="lang"><button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="%s"><span>%s</span>%s</button>'
+            % (ui['lang'], lang.upper(), CARET),
+            '      <div class="lang-m" id="lang-m" hidden>%s</div></div>' % langs,
+            '    <a class="btn cta" href="%s">%s%s</a></div>' % (e(ENTRY[lang]), ui['diag'], ARROW),
+            '</div></header>']
+
+
+def story_css():
+    """Стили нового вида: общее начало прежних (цвета, кнопки, шапка, поиск) и лента со стрелкой «наверх» — из tools/cases/scrolly/page.css,
+    чтобы шапка и карточки не разошлись, — и свои из tools/cases/story/page.css."""
+    b = open(os.path.join(SC_SRC, 'page.css'), encoding='utf-8').read()
+
+    def cut(a, z):
+        i = b.index(a)
+        return b[i:b.index(z, i)]
+    return ('/* собрано tools/build_case_pages.py (story_css) — правьте tools/cases/story/page.css и tools/cases/scrolly/page.css */\n'
+            + cut(':root{', '/* ── титул кейса') + cut('/* лента «Похожие кейсы»', '/* ── телефон и планшет стоя')
+            + open(os.path.join(ST_SRC, 'page.css'), encoding='utf-8').read())
+
+
 def hub_page(lang, d):
     ui = UI[lang]
     graph = {'@context': 'https://schema.org', '@graph': [
@@ -938,6 +1108,8 @@ def outputs():
     ready, _ = BF.scrolly_cases({lang: {c[0]: c for c in d['cases']} for lang, d in data.items()})
     for name in ('page.css', 'page.js'):
         out['cases/scrolly/' + name] = open(os.path.join(SC_SRC, name), encoding='utf-8').read()
+    out['cases/story/page.css'] = story_css()
+    out['cases/story/page.js'] = open(os.path.join(ST_SRC, 'page.js'), encoding='utf-8').read()
     for lang, d in data.items():
         out[hub(lang).strip('/') + '/index.html'] = hub_page(lang, d)
         out[hub(lang).strip('/') + '/search.json'] = search_index(d)

@@ -30,6 +30,8 @@
   с оффером, FR-SITE288. Движок `cases/scrolly/reel.html` (один на все кейсы, место `/*CASE-DATA*/`), веб-схема `cases/scrolly/diagram.*`
   и тайминг кейсов `tools/cases/flow/out/` собирает `python3 tools/build_case_flows.py` (Chromium + Node Playwright; пересобирает и
   страницы); стили и скрипт страницы правятся в `tools/cases/scrolly/page.{css,js}`. Кейсы без данных схемы — прежняя страница.
+  Новый вид страницы — пока один образец, `md18-02` (`STORY`, `story_page` в `build_case_pages.py`; стили и скрипт — `tools/cases/story/page.{css,js}`), FR-SITE351:
+  остальные кейсы — только после «да» владельца, что для этого нужно — `HANDOFF-SITE.md`, 0.6.
   Картинка каждого сценария `assets/cases/img/<id>.jpg` (1600 × 900) — на титуле страницы кейса, в превью ссылки (`og:image`) и в окне
   кейса на главной, FR-SITE289; миниатюра для карточек `assets/cases/thumb/<id>.jpg` (640 × 360) — карточки кейсов везде картинка + заголовок
   со стрелкой, FR-SITE290; сжимает обе из andre-ai-cases (`reels/covers/scenarios/out/<id>.jpg`, та же ветка) `python3 tools/build_case_images.py`
