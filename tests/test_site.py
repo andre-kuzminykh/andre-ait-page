@@ -1016,7 +1016,7 @@ def test_pricing_controls_and_cards():
             assert gone not in page, (rel, gone)
     assert "Готовые ИИ" not in re.sub(r"<!--.*?-->", " ", html, flags=re.S), "«готовые» — только «готовые к работе»"
     for k, v in (("pb.free", "free"), ("pb.s1", "Assessment and first process"), ("pb.d1", "Try it on your own work"), ("pb.per", "one-time"),
-                 ("pb.s2", "Analysis and plan"), ("pb.d2", 'Process map, playbook and ready-to-work <span class="nw">AI employees</span>'),
+                 ("pb.s2", "Analysis and plan"), ("pb.d2", 'Process map, playbook and <span class="nw">ready-to-work</span> <span class="nw">AI employees</span>'),
                  ("pb.pm", "a month and up"), ("pb.s3", "AI employees at work"), ("pb.d3", "Credits based on workload"),
                  ("s8.c.strategy", "Start AI transformation"), ("s8.step1", "Employees now")):
         assert "'%s': '%s'" % (k, v) in html, k
@@ -3535,12 +3535,16 @@ def test_case_cards_show_results_not_problems():
     sec = html[html.index('<section class="slide" id="cases"'):html.index('<section class="slide" id="pricing"')]
     assert "cs-card" not in html and "cs-tag" not in html and "Реальная история" not in sec and "cs.real" not in html
     assert sec.count('<div class="mq-row') == 2 and sec.count('<div class="mq-row rev">') == 1 and sec.count('<div class="mq-track">') == 2
-    cards = re.findall(r'<a class="mc" href="/cases/ru/[^"]+" data-href-ru="[^"]+" data-href-en="[^"]+" data-case="([^"]+)"><i class="fa-solid (fa-[a-z-]+)" aria-hidden="true"></i><span data-i18n="mq\.(\d+)">([^<]+)</span></a>', sec)
+    cards = re.findall(r'<a class="mc" href="/cases/ru/[^"]+" data-href-ru="[^"]+" data-href-en="[^"]+" data-case="([^"]+)"><i class="fa-solid (fa-[a-z-]+)" aria-hidden="true"></i><span data-i18n="mq\.(\d+)">(.+?)</span></a>', sec)
     assert 20 <= len(cards) <= 30 and len(cards) == sec.count('class="mc"'), len(cards)
+    # ред. 29.12: слово через дефис в карточке целое — «пилот ИИ-» / «автоматизации» рвалось на всех размерах
+    whole = lambda t: re.sub(r'<span class="nw">([^<]+)</span>', r"\1", t)
+    for t in [c[3] for c in cards] + re.findall(r"""'mq\.\d+': "((?:[^"\\]|\\.)*)\"""", html):
+        assert not re.search(r"\w-\w", re.sub(r'<span class=\\?"nw\\?">[^<]+</span>', "", t)), t
     d = json.loads(_read("assets/cases/ru.json"))
     by = {c[0]: c for c in d["cases"]}
     for cid, _, n, text in cards:
-        assert text == by[cid][2], "в карточке — задача (заголовок кейса)"
+        assert whole(text) == by[cid][2], "в карточке — задача (заголовок кейса)"
         assert "'mq.%s': " % n in html, n
     assert ".mc > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }" in html, "значок белый, без подложки"
     assert "-webkit-line-clamp: 2" in html[html.index(".mc > span {"):html.index(".mc > span {") + 300], "две строки"

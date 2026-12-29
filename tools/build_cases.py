@@ -293,6 +293,12 @@ def index(subs, funcs, data, en, lang):
     return out
 
 
+def whole(t):
+    """Слово через дефис в карточке ленты не рвётся по дефису («пилот ИИ-» / «автоматизации»). Предел тот же, что у заголовка страницы
+    кейса: слово длиннее строки карточки переносится, иначе вылезло бы за край."""
+    return re.sub(r'[\w/]+(?:-\w+)+', lambda m: m.group(0) if len(m.group(0)) > build_case_pages.NW_MAX else '<span class="nw">%s</span>' % m.group(0), t)
+
+
 def marquee(data, en):
     """Ленты задач на слайде «Кейсы» (FR-SITE169, FR-SITE286): две бегущие строки, 13 и 12 карточек — заголовок сценария
     («Как … на N»; до 58 знаков по-русски и 60 по-английски, не влезает — шрифт карточки чуть меньше, fitOne), значок функции.
@@ -321,8 +327,8 @@ def marquee(data, en):
             # ссылка — на страницу кейса (FR-SITE287): поисковик идёт по ней с главной; нажатие на главной открывает кейс в оверлее
             cards.append('          <a class="mc" href="/cases/ru/%s/" data-href-ru="/cases/ru/%s/" data-href-en="/cases/%s/" data-case="%s">'
                          '<i class="fa-solid %s" aria-hidden="true"></i><span data-i18n="mq.%d">%s</span></a>'
-                         % (s['id'], s['id'], s['id'], s['id'], FUNC_ICON[s['func']], k, html.escape(s['title'], quote=False)))
-            mq_en.append("'mq.%d': %s" % (k, json.dumps(tr[s['id']]['title'], ensure_ascii=False)))
+                         % (s['id'], s['id'], s['id'], s['id'], FUNC_ICON[s['func']], k, whole(html.escape(s['title'], quote=False))))
+            mq_en.append("'mq.%d': %s" % (k, json.dumps(whole(tr[s['id']]['title']), ensure_ascii=False)))
         rows.append('        <div class="mq-row%s"><div class="mq-track">\n%s\n        </div></div>' % (' rev' if r else '', '\n'.join(cards)))
     return '\n' + '\n'.join(rows) + '\n', '\n  var MQ_EN = { ' + ', '.join(mq_en) + ' };\n  '
 

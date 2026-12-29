@@ -4,7 +4,7 @@
     python3 tools/qa/onefile.py /tmp/andre-technology.html
 
 Это та же index.html, а внутри — всё, что она берёт со своего домена: шрифт, значки, логотип, портрет, ролики на обоих языках, список
-кейсов, картинки окон «Узнать больше», «Условия» и «Политика». Открывается двойным щелчком и без интернета. Отличия от сайта:
+кейсов, «Условия» и «Политика». Открывается двойным щелчком и без интернета. Отличия от сайта:
 - ролики пережаты (оригиналы — 31 МБ, файл вышел бы за 40);
 - картинки и страницы кейсов — с действующего сайта, без сети карточки остаются с одними заголовками;
 - форма «Написать» не отправляет: ретранслятор принимает заявки только со страниц сайта (tools/contact-relay, ALLOWED_ORIGINS);
@@ -152,7 +152,7 @@ def build():
     # портрет в файле один раз — фоном лица; роликам его передаёт строка скрипта ниже
     s = swap(s, 'url("/andre_ai.jpg")', 'url("%s")' % uri("andre_ai.jpg", "image/jpeg"))
     s = swap(s, 'poster="/andre_ai.jpg"', "data-one-poster", 2)
-    s = swap(s, 'src="/assets/ait-logo.png"', 'src="%s"' % uri("assets/ait-logo.png", "image/png"))
+    s = swap(s, 'src="/assets/ait-logo.png"', 'src="%s"' % uri("assets/ait-logo.png", "image/png"), 2)   # шапка и обложка книги в окне плейбука
 
     # ролики и список кейсов — из файла; картинки и страницы кейсов, полная база — с действующего сайта
     for p in clips:
@@ -160,10 +160,6 @@ def build():
     s = swap(s, "fetch('/cases/' + (L === 'ru' ? 'ru/' : '') + 'search.json')", "ONE.list(L)")
     s = swap(s, "fetch('/assets/cases/' + L + '.json')", "fetch('%s/assets/cases/' + L + '.json')" % SITE)
     s = swap(s, "if (window.caseSem) return ok(window.caseSem);\n", "return no(new Error('one'));   /* в одном файле ищем по словам */\n")
-    ids = re.findall(r"[\w-]+", re.search(r"LM_CASES = \[([^\]]+)\]", s).group(1))   # три кейса в окне диагностики — внутри файла
-    assert len(ids) == 3, ids
-    s = swap(s, "'<img src=\"/assets/cases/thumb/' + id + '.jpg\"", "'<img src=\"' + ({%s})[id] + '\""
-             % ", ".join("'%s': '%s'" % (i, uri("assets/cases/thumb/%s.jpg" % i, "image/jpeg")) for i in ids))
     s = swap(s, "'<img src=\"/assets/cases/thumb/'", "'<img onerror=\"this.style.visibility=\\'hidden\\'\" src=\"%s/assets/cases/thumb/'" % SITE)
     s = swap(s, "return '/cases/' + ", "return '%s/cases/' + " % SITE)
     s = re.sub(r'((?:href|data-href-ru|data-href-en)=")/cases/', r"\1%s/cases/" % SITE, s)

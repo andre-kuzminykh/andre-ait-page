@@ -395,7 +395,7 @@ def test_render_things_in_the_windows_work():
         steps = pg.evaluate("() => [...document.querySelectorAll('.xr .ln b')].map(b => b.textContent.replace(/\\s+/g, ' '))")
         # книга и карточка — той же функции
         pg.evaluate(_OPEN, "playbook"); pg.wait_for_timeout(80)
-        r = pg.evaluate("() => ({ c: document.querySelector('.bk-c span:not(.l)').textContent, a: [...document.querySelectorAll('.bk-m[data-m=\"a\"] .ln b')].map(b => b.textContent.replace(/\\s+/g, ' ')), t: document.querySelectorAll('.bk-m[data-m=\"t\"] .ln li:not(.ln-b)').length, me: document.querySelector('.pbx-pick button[data-i=\"3\"]').textContent.trim() })")
+        r = pg.evaluate("() => ({ c: document.querySelector('.bk-c').textContent, a: [...document.querySelectorAll('.bk-m[data-m=\"a\"] .ln b')].map(b => b.textContent.replace(/\\s+/g, ' ')), t: document.querySelectorAll('.bk-m[data-m=\"t\"] .ln li:not(.ln-b)').length, me: document.querySelector('.pbx-pick button[data-i=\"3\"]').textContent.trim() })")
         assert r["a"] == steps and len(steps) >= 4 and r["t"] >= 3 and r["c"].lower() == r["me"].lower(), (steps, r)
         pg.evaluate(_OPEN, "deploy"); pg.wait_for_timeout(80)
         at = lambda: pg.evaluate("() => [[...document.querySelectorAll('.nt-i button')].findIndex(b => b.getAttribute('aria-pressed') === 'true'), document.querySelector('.nc[data-k=\"0\"]')._i, document.querySelectorAll('.nc:not(.gh)').length]")
