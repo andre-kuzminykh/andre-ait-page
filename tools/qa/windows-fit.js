@@ -2,6 +2,17 @@
 const { chromium } = require('playwright');
 const Z = process.argv.slice(2).length ? process.argv.slice(2) : ['1440x900','1366x768','1366x650','1280x720','1024x768','1024x600','820x1180','1920x1080','2560x1440','390x844','390x664','360x640','320x568','430x932','844x390'];
 const W = ['hero','maturity','mapping','playbook','deploy'];
+// страница книги: слова не выходят за бумагу (у сгиба и у края — от 8 px), не наезжают друг на друга, дело и система — в одну строку
+const book = () => {
+  const o = [], k = window.__cv ? window.__cv.k : 1; document.querySelectorAll('#lm .bk > .bk-l > .bk-p, #lm .bk > .bk-r > .bk-p').forEach(P => {
+    const c = P.classList, B = P.getBoundingClientRect(), T = [], w = document.createTreeWalker(P, NodeFilter.SHOW_TEXT), wide = c.contains('cl') || c.contains('cr');
+    while (w.nextNode()) { const t = w.currentNode; if (!t.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(t); const q = [...r.getClientRects()].filter(x => x.width > 1); q.forEach(x => T.push([t.data.trim().slice(0, 24), x]));
+      if (t.parentElement.closest('.bk-t, .bk-g b, .bk-g small, .bk-h') && new Set(q.map(x => Math.round(x.top / 6))).size > 1) o.push('в две строки «' + t.data.trim().slice(0, 24) + '»'); }
+    if (!wide) T.forEach(([t, q]) => { const d = Math.min(q.left - B.left, B.right - q.right, B.bottom - q.bottom, q.top - B.top) / k; if (d < 8) o.push('край «' + t + '» ' + Math.round(d)); });
+    for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const a = T[i][1], b = T[j][1]; if (T[i][0] !== T[j][0] && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > Math.min(a.height, b.height) * 0.4) o.push('наезд «' + T[i][0] + '» / «' + T[j][0] + '»'); }
+    P.querySelectorAll('li').forEach(e => { const r = e.getBoundingClientRect(), s = e.querySelector('span'); if (s && s.getBoundingClientRect().height > r.height + 1) o.push('строка выше места «' + s.textContent.slice(0, 20) + '»'); });
+    P.querySelectorAll('.bk-g b, .ln b').forEach(e => { if (parseFloat(getComputedStyle(e).fontSize) < 14) o.push('мелко ' + getComputedStyle(e).fontSize); });
+  }); return [...new Set(o)].slice(0, 6); };
 (async () => {
   const br = await chromium.launch(), jobs = []; for (const z of Z) for (const l of ['ru','en']) jobs.push([z, l]); let n = 0;
   await Promise.all(Array.from({ length: 4 }, async () => { while (jobs.length) {
@@ -26,6 +37,11 @@ const W = ['hero','maturity','mapping','playbook','deploy'];
       await pg.evaluate(id => { location.hash = id; }, id); await pg.waitForTimeout(420); await pg.evaluate(id => document.querySelector('#' + id + ' [data-more]').click(), id); await pg.waitForTimeout(260);
       const P = '#lm .lm-p[data-lm="' + id + '"]'; let b = await chk(P, '#lm-s', '#lm-x'); n++; if (b.length) console.log(z, l, id, '—', b.join('; '));
       if (id === 'maturity') for (let q = 0; q < 7; q++) { await pg.click('#lm .dq-a button:nth-child(' + (q % 3 + 1) + ')'); await pg.waitForTimeout(60); b = await chk(P, '#lm-s', '#lm-x'); n++; if (b.length) console.log(z, l, id, 'вопрос', q + 2, '—', b.join('; ')); }
+      // книга плейбука (FR-SITE350): все десять функций, все развороты; при уменьшении движения страница сменяется сразу
+      if (id === 'playbook') for (let k = 0; k < 10; k++) {
+        await pg.evaluate(k => document.querySelectorAll('#lm [data-v="book"] .nt-i button')[k].click(), k); await pg.waitForTimeout(20);
+        for (let q = 0; q < 5; q++) { b = await pg.evaluate(book); n++; if (b.length) console.log(z, l, id, k, 'стр.', q, '—', b.join('; ')); await pg.evaluate(() => document.querySelector('#lm .bk-b.n').click()); await pg.waitForTimeout(15); if (await pg.evaluate(k => document.querySelectorAll('#lm [data-v="book"] .nt-i button')[k].getAttribute('aria-pressed') !== 'true', k)) break; }
+      }
       if (id === 'deploy') for (let k = 1; k < 10; k++) { await pg.evaluate(k => document.querySelectorAll('#lm .nt-i button')[k].click(), k); await pg.waitForTimeout(30); b = await chk(P, '#lm-s', '#lm-x'); n++; if (b.length) console.log(z, l, id, 'карточка', k, '—', b.join('; ')); }
       await pg.keyboard.press('Escape'); await pg.waitForTimeout(140);
     }

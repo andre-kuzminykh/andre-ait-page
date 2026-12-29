@@ -1528,23 +1528,54 @@
   .xr-k { position: absolute; left: 50%; bottom: -24px; width: 48px; height: 48px; margin: 0 0 0 -24px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #0b0a10; font-size: 16px; cursor: ew-resize; transition: transform 0.3s var(--ease); }
   .xr:active .xr-k { transform: scale(0.9); } .xr-k:focus-visible { outline: 2px solid var(--p2); outline-offset: 4px; border-radius: 50%; }
 
-  /* --- плейбук: книга --- */
-  .bk { --bh: min(440px, 68cqh - 114px); --bw: max(calc(var(--bh) * 0.77), min(300px, 40cqw)); position: relative; width: calc(var(--bw) * 2); height: var(--bh); perspective: 2400px; transition: transform 1.5s cubic-bezier(0.6,0,0.2,1); }
+  /* --- плейбук: книга (FR-SITE350) ---
+     Владелец 29.12: «в плейбук слева вверху лого а по центу название, потом ASIS -> TOBE да и потом отдельно архитектуры агентов и что
+     должны делать люди - их должностная инструкция… иконки тоже должны в плейбки быть как на след блоке по функциям и друг за другом
+     показываться все». Две лежащие страницы (.bk-l, .bk-r), над ними на время переворота — лист с двумя сторонами (.bk-f). Ширина
+     страницы от высоты не зависит: в низком окне книга — альбомная, и строки не мельчают */
+  .bk { --bh: min(420px, 64cqh - 112px); --bw: min(424px, 50cqw - var(--pd)); --f: clamp(14px, min(var(--bh) * 0.045 + 2px, var(--bw) * 0.045), 19px); --fs: clamp(11.5px, min(var(--bh) * 0.03 + 3px, var(--bw) * 0.0365), 15px); --ph: min(32px, var(--bw) * 0.076);
+    position: relative; width: calc(var(--bw) * 2); height: var(--bh); perspective: 2600px; perspective-origin: 50% 30%; user-select: none; -webkit-user-select: none; transition: transform 1.15s cubic-bezier(0.5,0.05,0.3,1); }
   .bk.shut { transform: translateX(calc(var(--bw) * -0.5)); }
-  .bk-p { position: absolute; top: 0; width: var(--bw); height: 100%; border-radius: 3px 14px 14px 3px; background: var(--pp); color: var(--pi); text-align: left; } .bk-r { left: 50%; box-shadow: 4px 3px 0 -1px #cfcbd8, 8px 6px 0 -2px #8f8b9b; }
-  .bk-f { position: absolute; z-index: 2; left: 50%; top: 0; width: var(--bw); height: 100%; transform-style: preserve-3d; transform-origin: 0 50%; transform: rotateY(-180deg); transition: transform 1.5s cubic-bezier(0.6,0,0.2,1); } .bk.shut .bk-f { transform: none; }
-  .bk-c, .bk-l { left: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; } .bk-l { transform: rotateY(180deg); border-radius: 14px 3px 3px 14px; box-shadow: -4px 3px 0 -1px #cfcbd8, -8px 6px 0 -2px #8f8b9b; }
-  /* корешок: у сгиба бумага уходит в тень */
-  .bk-r::before, .bk-l::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(90deg, rgba(30,20,60,0.17), rgba(30,20,60,0.04) 5%, transparent 12%); } .bk-l::before { background: linear-gradient(-90deg, rgba(30,20,60,0.17), rgba(30,20,60,0.04) 5%, transparent 12%); }
-  .bk::before { content: ''; position: absolute; left: calc(50% - 12px); bottom: -4px; width: 24px; height: 9px; border-radius: 0 0 4px 4px; background: #8f8b9b; transition: opacity 0.5s linear 0.7s; } .bk.shut::before { opacity: 0; transition: none; }
-  /* отдел — во всю ширину обложки: буква занимает 0,56 кегля, --n — сколько букв в названии */
-  .bk-c { padding: 28px 28px; background: var(--p); color: #fff; } .bk-c b { display: block; white-space: nowrap; font-size: min(calc(var(--bh) * 0.13), calc((var(--bw) - 58px) / (var(--n) * 0.56))); line-height: 1.05; font-weight: 800; letter-spacing: -0.045em; text-transform: uppercase; } .bk-c img { position: absolute; left: 28px; bottom: 28px; width: 46px; height: auto; filter: brightness(0) invert(1); }
-  .bk-t { margin: 0; padding: calc(var(--bh) * 0.062) 30px 0; font-size: calc(var(--bh) * 0.056); line-height: 1.2; font-weight: 800; letter-spacing: -0.025em; }
-  .bk-m { position: absolute; left: 30px; right: 14px; top: calc(var(--bh) * 0.19); bottom: calc(var(--bh) * 0.075); }
+  /* стопка листов под страницами: слева она растёт, справа тает (--k — какая часть книги прочитана) */
+  .bk::before, .bk::after { content: ''; position: absolute; top: 0; width: var(--bw); height: 100%; background: var(--pp); }
+  .bk::before { left: 0; border-radius: 14px 3px 3px 14px; box-shadow: calc(-2px - 2px * var(--k, 0)) 3px 0 -1px #cfcbd8, calc(-4px - 5px * var(--k, 0)) 6px 0 -2px #8f8b9b; } .bk.shut::before, .bk.op::before { opacity: 0; }
+  .bk::after { left: 50%; border-radius: 3px 14px 14px 3px; box-shadow: calc(4px - 2px * var(--k, 0)) 3px 0 -1px #cfcbd8, calc(9px - 5px * var(--k, 0)) 6px 0 -2px #8f8b9b; }
+  .bk-l, .bk-r, .bk-f { position: absolute; z-index: 1; top: 0; width: var(--bw); height: 100%; } .bk-l { left: 0; transform-origin: 100% 50%; } .bk-r, .bk-f { left: 50%; transform-origin: 0 50%; }
+  .bk-f { transform-style: preserve-3d; -webkit-transform-style: preserve-3d; pointer-events: none; } .bk-f > .bk-p { backface-visibility: hidden; -webkit-backface-visibility: hidden; } .bk-f > .sl { transform: rotateY(180deg); }
+  .bk-p { position: absolute; inset: 0; overflow: hidden; background: var(--pp); color: var(--pi); text-align: left; } .bk-p.sl { border-radius: 14px 3px 3px 14px; } .bk-p.sr { border-radius: 3px 14px 14px 3px; }
+  /* корешок: у сгиба бумага уходит в тень; .bk-d — тень на листе, пока он в воздухе */
+  .bk-p::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(30,20,60,0.17), rgba(30,20,60,0.04) 5%, transparent 12%); } .bk-p.sl::before { transform: scaleX(-1); }
+  .bk-d { position: absolute; inset: 0; background: #140b2c; opacity: 0; pointer-events: none; }
+  /* навели на страницу — она приподнимается: видно, что её можно перевернуть */
+  .bk-b { position: absolute; z-index: 60; top: 0; bottom: 0; padding: 0; border: 0; background: none; cursor: pointer; touch-action: pan-y; } .bk-b.p { left: 0; right: 50%; } .bk-b.n { left: 50%; right: 0; } .bk.shut .bk-b.p { display: none; }
+  .bk-b:focus-visible { outline: 2px solid #fff; outline-offset: 5px; border-radius: 14px; }
+  .bk-l, .bk-r { transition: transform 0.45s var(--ease); } .bk.go .bk-l, .bk.go .bk-r { transform: none !important; transition: none; }
+  @media (hover:hover) { .bk-b.n:hover ~ .bk-r { transform: rotateY(-7deg); } .bk-b.p:hover ~ .bk-l { transform: rotateY(7deg); } }
+  /* обложка и титул функции: логотип слева вверху, название — по центру. Раскрытый титул — один рисунок на обе страницы (половины .cl и .cr) */
+  .bk .c, .bk .cl, .bk .cr { background: var(--p); color: #fff; } .bk-p img { position: absolute; left: 28px; top: 28px; width: 46px; height: auto; filter: brightness(0) invert(1); }
+  .bk-h { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: grid; place-content: center; justify-items: center; gap: calc(var(--bh) * 0.03); text-align: center; } .cl .bk-h, .cr .bk-h { width: calc(var(--bw) * 2); } .cr .bk-h { left: calc(var(--bw) * -1); }
+  /* кегль названия — под его длину (--n — сколько букв, буква занимает 0,56 кегля) */
+  .bk-h b { white-space: nowrap; font-size: min(calc(var(--bh) * 0.13), calc((var(--bw) - 58px) / (var(--n) * 0.56))); line-height: 1.05; font-weight: 800; letter-spacing: -0.045em; text-transform: uppercase; } .cl .bk-h b, .cr .bk-h b { font-size: min(calc(var(--bh) * 0.2), calc((var(--bw) * 2 - 130px) / (var(--n) * 0.56))); }
+  .bk-h span { font-size: calc(var(--f) * 1.06); line-height: 1.35; font-weight: 500; letter-spacing: -0.02em; color: rgba(255,255,255,0.84); }
+  /* «Как есть → Как будет»: стрелка идёт через сгиб, от людей (оранжевое) к ИИ (фиолетовое) */
+  .bk-t { display: flex; align-items: center; gap: 16px; margin: 0; padding: calc(var(--bh) * 0.062) 14px 0 var(--ph); font-size: max(17px, min(var(--bh) * 0.056, var(--bw) * 0.06)); line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+  .bk-t u { flex: 1; height: 3px; background: linear-gradient(90deg, #ea6a12, var(--p)); text-decoration: none; } .bk-t.is { padding-right: 0; } .bk-t.is u { border-radius: 3px 0 0 3px; }
+  .bk-t.to { padding-left: 0; gap: 0; } .bk-t.to u { position: relative; flex: none; width: calc(var(--ph) - 15px); margin-right: 15px; background: var(--p); } .bk-t.to u::after { content: ''; position: absolute; right: -8px; top: -5px; border: 6.5px solid transparent; border-right: 0; border-left: 9px solid var(--p); }
+  .bk-m { position: absolute; left: var(--ph); right: 14px; top: calc(var(--bh) * 0.19); bottom: calc(var(--bh) * 0.075); }
   /* на странице линия идёт сверху вниз и занимает всю её высоту — и пять шагов, и четыре */
-  .bk .ln { --d: calc(var(--bh) * 0.092); --g: 5px; --lc: #d3cedd; height: 100%; grid-template-columns: none; align-content: space-between; } .bk .ln li { --c: #17151f; display: flex; align-items: center; gap: 14px; text-align: left; } .bk .ln .h { --c: #ea6a12 !important; } .bk .ln .a { --c: var(--p); }
-  .bk .ln li > i { flex: none; color: #fff; font-size: calc(var(--d) * 0.4); } .bk .ln b { max-width: none; font-size: max(calc(var(--bw) * 0.05), calc(var(--bh) * 0.0405)); line-height: 1.22; letter-spacing: -0.035em; color: var(--pi); text-wrap: wrap; }
+  .bk .ln { --d: calc(var(--bh) * 0.1); --g: 5px; --lc: #d3cedd; height: 100%; grid-template-columns: none; align-content: space-between; } .bk .ln li { --c: #17151f; display: flex; align-items: center; gap: 14px; text-align: left; } .bk .ln .h { --c: #ea6a12 !important; } .bk .ln .a { --c: var(--p); }
+  .bk .ln li > i { flex: none; color: #fff; font-size: calc(var(--d) * 0.4); } .bk .ln b { max-width: none; font-size: var(--f); line-height: 1.22; letter-spacing: -0.035em; color: var(--pi); text-wrap: wrap; }
   .bk .ln li + li::before { top: auto; right: auto; left: calc(var(--d) / 2 - 1px); bottom: calc(100% + var(--g)); width: 2px; height: calc((var(--bh) * 0.735 - var(--d) * var(--n)) / (var(--n) - 1) - var(--g) * 2); }
+  /* «Архитектура агента» и «Должностная инструкция» — одна сетка на двух страницах: кто, под ним три дела; строки стоят вровень */
+  .bk-g { --a: clamp(34px, min(var(--bh) * 0.125, var(--bw) * 0.135), 54px); --d: clamp(28px, min(var(--bh) * 0.096, var(--bw) * 0.1), 40px); display: grid; grid-template-rows: var(--a) minmax(0, 1fr); }
+  .bk-w { display: flex; align-items: center; gap: 13px; margin: 0; } .bk-w > span { flex: none; display: grid; place-items: center; width: var(--a); height: var(--a); border-radius: 50%; font-size: calc(var(--a) * 0.36); } .bk-w.h > span { background: #ea6a12; color: #fff; } .bk-w b { font-size: calc(var(--f) * 1.04); line-height: 1.25; font-weight: 800; letter-spacing: -0.035em; }
+  .bk-g ol { list-style: none; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); margin: 0; padding: calc(var(--bh) * 0.012) 0 0; }
+  .bk-g li { position: relative; display: flex; align-items: center; gap: 13px; } .bk-g li > i { flex: none; display: grid; place-items: center; width: var(--d); height: var(--d); border-radius: 50%; background: #ea6a12; color: #fff; font-size: calc(var(--d) * 0.4); font-style: normal; font-weight: 800; }
+  .bk-g li b { display: block; font-size: var(--f); line-height: 1.25; font-weight: 700; letter-spacing: -0.035em; } .bk-g small { display: block; margin-top: 0.22em; font-size: var(--fs); line-height: 1.35; font-weight: 500; letter-spacing: -0.03em; color: #5d5870; }
+  /* схема агента: от ИИ-сотрудника вниз идёт ствол, от него — ветка к каждой задаче, под задачей — системы, в которых она делается */
+  .bk-g .ag li { padding-left: calc(var(--a) / 2 + min(22px, var(--bw) * 0.052)); } .ag li > i { background: var(--p); } .ag li::before { content: ''; position: absolute; left: calc(var(--a) / 2 - 1px); top: -50%; height: 100%; border: solid #c9bdf3; border-width: 0 0 2px 2px; border-radius: 0 0 0 13px; } .ag li::before { width: min(17px, var(--bw) * 0.04); } .ag li:first-child::before { top: calc(var(--bh) * -0.006); height: calc(50% + var(--bh) * 0.006); }
+  .ag small { display: flex; gap: 13px; white-space: nowrap; } .ag small i { margin-right: 6px; font-size: 0.88em; color: #8a84a0; }
+  [data-v="book"] .nt-i { margin-top: calc(3cqh + 6px); }
 
   /* --- внедрение: ИИ-сотрудник ждёт решения --- */
   [data-v="notes"] { --st: min(16px, 2.1cqh); } .nt { position: relative; isolation: isolate; display: grid; width: min(560px, calc(100cqw - var(--pd) * 2)); }
@@ -1564,7 +1595,7 @@
   /* невысокое окно шире телефона (800×600, FR-SITE345): поля и заголовок плотнее — всё по-прежнему без прокрутки */
   @container lm (min-width: 640px) and (max-height: 580px) { .lm-p { padding: 24px var(--pd) 14px; } .lm-h { font-size: 28px; } .lm-lead { margin-top: 9px; font-size: 15px; } .lm-o { padding: 10px 0; } .lm-b { gap: 8px; } }
   /* планшет стоя */
-  @container lm (max-width: 859px) { .lm-p { --pd: 36px; } .dl { width: min(500px, 88cqw, 118cqh - 468px); } .bk { --bh: min(440px, 68cqh - 114px, 59cqw); } .ln { --d: min(92px, 15.5cqh); } .ln b { font-size: 16px; } }
+  @container lm (max-width: 859px) { .lm-p { --pd: 36px; } .dl { width: min(500px, 88cqw, 118cqh - 468px); } .ln { --d: min(92px, 15.5cqh); } .ln b { font-size: 16px; } }
   /* телефон */
   @container lm (max-width: 639px) {
     .lm-p { --pd: 20px; padding: 62px var(--pd) calc(16px + var(--safe-b, env(safe-area-inset-bottom, 0px))); }
@@ -1581,9 +1612,10 @@
     .xr .ln li + li:not(.ln-b)::before { top: auto; right: auto; left: calc(var(--d) / 2 - 1.5px); bottom: calc(100% + var(--g)); width: 3px; height: calc((var(--lh) - var(--d) * var(--n)) / (var(--n) - 1) - var(--g) * 2); }
     .xr .ln-b { --s: calc((var(--lh) - var(--d)) / (var(--n) - 1)); left: -28px; bottom: auto; top: calc(var(--d) / 2 + var(--s) * var(--a) - 1.5px); width: 22px; height: calc(var(--s) * var(--l) + 3px); border: 3px solid #ff8a33; border-right: 0; border-radius: 16px 0 0 16px; }
     .xr .ln-b::after { left: auto; right: -4px; bottom: auto; top: -9.5px; border: 8px solid transparent; border-right: 0; border-left: 10px solid #ff8a33; } .xr .ln-b span { left: -1.5px; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); }
-    .bk { --bh: min(440px, 100cqh - 308px); --bw: min(342px, 100cqw - 48px); width: var(--bw); } .bk.shut { transform: none; } .bk-r, .bk-f { left: 0; } .bk:not(.shut) .bk-f { opacity: 0; pointer-events: none; transition: transform 1.3s cubic-bezier(0.6,0,0.2,1), opacity 0.2s linear 0.7s; }
-    .bk-r { border-radius: 14px; } .bk-c { border-radius: 14px; } .bk-r::before, .bk::before { display: none; } .bk-t { display: flex; gap: 20px; padding: calc(var(--bh) * 0.03) 28px 0; font-size: 19px; } .bk-t button { padding: 10px 0; border: 0; background: none; color: #8b8599; font: inherit; letter-spacing: inherit; cursor: pointer; transition: color 0.3s ease; } .bk-t button[aria-pressed="true"] { color: var(--pi); } .bk-t button:focus-visible { outline: 2px solid var(--pv); outline-offset: 2px; border-radius: 4px; }
-    .bk-m { left: 28px; transition: opacity 0.4s ease; } .bk-m[data-m="t"], .bk.to .bk-m[data-m="a"] { opacity: 0; } .bk.to .bk-m[data-m="t"] { opacity: 1; } .bk .ln b { font-size: max(15px, calc(var(--bh) * 0.0375)); }
+    /* книга: на телефоне — по одной странице; перевёрнутый лист уходит влево и на ребре пропадает */
+    .bk { --bh: min(484px, 100cqh - 322px); --bw: min(342px, 100cqw - 48px); --ph: 24px; --f: clamp(14px, min(var(--bh) * 0.036, var(--bw) * 0.045), 17px); --fs: clamp(11.5px, min(var(--bh) * 0.03, var(--bw) * 0.036), 14px); width: var(--bw); } .bk.shut { transform: none; } .bk::before { display: none; } .bk::after, .bk-r, .bk-f { left: 0; } .bk::after, .bk-p.sr { border-radius: 14px; } .bk-p::before { opacity: 0.5; }
+    .bk-b.p { right: 68%; } .bk-b.n { left: 32%; } .bk-t { font-size: 19px; } .bk-m { right: 10px; } .bk-w, .bk-g li { gap: 11px; } .bk-g .ag li { padding-left: calc(var(--a) / 2 + 17px); } .ag li::before { width: 13px; } .ag small { gap: 11px; } .bk-p img { left: 24px; top: 24px; }
+    [data-v="book"] { padding: 1.4cqh 0 !important; } [data-v="book"] .nt-i { margin-top: 1.8cqh; }
     [data-v="notes"] { padding: 1.4cqh 0 !important; } .nc { gap: 2.1cqh; padding: min(20px, 3cqh); border-radius: 26px; } .nc-h { gap: 11px; font-size: 15.5px; } .nc-h .rg-a { width: min(42px, 6cqh); height: min(42px, 6cqh); font-size: 15px; } .nc-t { font-size: 15.5px; } .nc-t b { font-size: min(23.5px, 6.4cqw); } .nc-a { font-size: 16px; } .nt-i { gap: 0; } .nt-i button { width: calc((100cqw - 40px) / 10); height: clamp(40px, 6.6cqh, 44px); font-size: 15px; border-radius: 14px; } .nt-i button[aria-pressed="true"] { background: radial-gradient(circle closest-side, #fff 97%, transparent); }
   }
   @container lm (max-width: 384px) { .lm-h { font-size: 26px; } .dq-a button { padding: 0 17px; } }
@@ -2185,11 +2217,10 @@
           <button type="button" class="lm-nx" data-more="playbook"><span data-i18n="lm.k3">Плейбук</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
       </article>
 
-      <!-- Плейбук: книга открывается — слева «как есть», справа «как будет» -->
+      <!-- Плейбук: книга на десять функций (FR-SITE350); строки под заголовком нет — место отдано книге -->
       <article class="lm-p" data-lm="playbook" hidden>
         <div class="lm-t">
           <h2 class="lm-h" id="lm-h-playbook" data-i18n="lm.p.h"><span class="l">Плейбук</span><span class="l pv">ИИ-трансформации</span></h2>
-          <p class="lm-lead" data-i18n="lm.p.p">Что отдать ИИ, а что оставить людям</p>
         </div>
         <div class="lm-o" data-v="book"></div>
         <div class="lm-b"><p class="lm-n" data-i18n="lm.free1">Первый процесс — <b class="fr">бесплатно</b></p><a class="btn" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"><span data-i18n="lm.p.go">Получить плейбук</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -2371,7 +2402,6 @@
     'lm.s.p': 'You describe how you work, and your words become a map',
     'lm.s.go': 'Map your first process',
     'lm.p.h': '<span class="l pv">AI transformation</span><span class="l">playbook</span>',
-    'lm.p.p': 'What to hand to AI and what to leave to people',
     'lm.p.go': 'Get your playbook',
     'lm.d.h': '<span class="l">Ready-to-work</span><span class="l pv">AI employees</span>',
     'lm.d.p': 'They work in Neuronium and message you in Telegram, Slack or email',
@@ -5466,7 +5496,7 @@
       out: 'из 100', ans: ['Нет', 'Частично', 'Да'],
       q: ['Есть ли у вас ИИ-стратегия?', 'Команда каждый день работает с ИИ?', 'Есть облако или сервер для своего ИИ?', 'Можно ли доверять вашим данным?', 'ИИ-решения работают, а не застряли в пилотах?', 'ИИ уже ведёт ваши процессы?', 'Вы регулярно проверяете новые идеи?'],
       acc: ['стратегии', 'людей', 'инфраструктуры', 'данных', 'моделей', 'внедрения', 'R&amp;D'], low: function (a) { return 'Начните с ' + a; }, top: 'Дальше — свои ИИ-продукты', again: 'Ещё раз',
-      beam: 'Двигайте луч: слева карта, справа рассказ', as: 'Как есть', to: 'Как будет', bk: 'Плейбук ИИ-трансформации: как есть и как будет',
+      beam: 'Двигайте луч: слева карта, справа рассказ', as: 'Как есть', to: 'Как будет', bk: 'Плейбук ИИ-трансформации', ar: 'Архитектура агента', jd: 'Должностная инструкция', nx: 'Следующая страница', pv: 'Предыдущая страница', fn: 'Выберите функцию',
       ok: 'Утвердить', who: 'Выберите ИИ-сотрудника',
       ms: [['Протокол встречи готов. Отправить участникам?', 'Отправил'], ['Отобрал трёх бухгалтеров. Позвать на интервью?', 'Пригласил'], ['Собрал КП по новой заявке. Отправить клиенту?', 'Отправил'], ['Случай редкий, ответ подготовил. Отправить клиенту?', 'Отправил'], ['Посты на неделю готовы. Поставить в расписание?', 'Поставил'],
            ['Одна кампания не окупается. Перенести бюджет?', 'Перенёс'], ['Отчёт за месяц собран, цифры сошлись. Разослать?', 'Разослал'], ['Сделал три варианта баннера. Берём первый?', 'Готовлю'], ['Задача из трекера готова, тесты прошли. Выкатить?', 'Выкатил'], ['Сайт тормозит: кончилось место. Расширить диск?', 'Расширил']],
@@ -5475,10 +5505,39 @@
       out: 'out of 100', ans: ['No', 'Partly', 'Yes'],
       q: ['Do you have an AI strategy?', 'Does your team work with AI every day?', 'Do you have a cloud or server for your own AI?', 'Can you trust your data?', 'Are your AI solutions live, not stuck in pilots?', 'Does AI already run your processes?', 'Do you test new ideas regularly?'],
       acc: ['strategy', 'people', 'infrastructure', 'data', 'models', 'deployment', 'R&amp;D'], low: function (a) { return 'Start with ' + a; }, top: 'Next: your own AI products', again: 'Again',
-      beam: 'Move the beam: the map is on the left, the story on the right', as: 'As is', to: 'To be', bk: 'AI transformation playbook: as is and to be',
+      beam: 'Move the beam: the map is on the left, the story on the right', as: 'As is', to: 'To be', bk: 'AI transformation playbook', ar: 'Agent architecture', jd: 'Job description', nx: 'Next page', pv: 'Previous page', fn: 'Choose a function',
       ok: 'Approve', who: 'Choose an AI employee',
       ms: [['The meeting minutes are ready. Shall I send them out?', 'Sent'], ['I shortlisted three accountants. Shall I invite them?', 'Invited'], ['The proposal for the new lead is ready. Shall I send it?', 'Sent'], ['A rare case, I drafted a reply. Shall I send it?', 'Sent'], ['Posts for the week are ready. Shall I schedule them?', 'Scheduled'],
            ['One campaign doesn’t pay off. Shall I move the budget?', 'Moved'], ['The monthly report is done, the numbers match. Send it?', 'Sent'], ['I made three banner options. Do we take the first?', 'On it'], ['The ticket is done, tests pass. Shall I release it?', 'Released'], ['The site is slow: no disk space. Shall I extend it?', 'Extended']],
+    }
+  };
+  /* второй разворот книги (FR-SITE350). LMY — в каких системах функции (PBX.y) делается каждая из трёх задач ИИ; LMW — эти задачи, кто
+     этот человек в компании и три его дела: первое — то самое решение, которое в «Как будет» осталось за ним */
+  var LMY = { mgmt: [[0], [3], [1, 2]], hr: [[3], [0, 1], [2]], sales: [[0, 2], [1], [3, 4]], support: [[0, 1], [3], [2]], smm: [[0], [3], [1, 2]], marketing: [[0], [1], [2, 3]], analytics: [[0, 2], [3], [1]], design: [[0], [1], [2, 3]], dev: [[0], [4, 1], [2, 3]], eng: [[0, 1], [2], [3]] };
+  var LMW = {
+    ru: {
+      mgmt: [['Составляет протокол', 'Выделяет задачи', 'Рассылает и напоминает'], 'Руководитель', ['Утверждает итоги', 'перед рассылкой участникам'], ['Решает споры', 'когда участники не согласны'], ['Ставит сроки', 'кому, что и к какому дню']],
+      hr: [['Пишет вакансию', 'Отбирает резюме', 'Назначает интервью'], 'Рекрутер', ['Утверждает кандидатов', 'из отобранных резюме'], ['Проводит интервью', 'и оценивает людей вживую'], ['Задаёт критерии', 'кого ищем, а кого нет']],
+      sales: [['Оценивает лид', 'Составляет КП', 'Отправляет и дожимает'], 'Менеджер по продажам', ['Утверждает цену', 'и скидку в каждом КП'], ['Ведёт переговоры', 'с крупными клиентами'], ['Закрывает сделку', 'встреча и договор']],
+      support: [['Собирает обращения', 'Готовит ответ', 'Отвечает клиенту'], 'Специалист поддержки', ['Проверяет ответы', 'до отправки клиенту'], ['Берёт сложные случаи', 'где нужен человек'], ['Обновляет базу знаний', 'по ней отвечает ИИ']],
+      smm: [['Предлагает темы', 'Пишет посты', 'Публикует и отвечает'], 'SMM-менеджер', ['Утверждает посты', 'до публикации'], ['Выбирает темы', 'о чём говорит бренд'], ['Задаёт тон бренда', 'примеры и запреты']],
+      marketing: [['Собирает аудитории', 'Запускает кампании', 'Усиливает и отчитывается'], 'Маркетолог', ['Утверждает бюджет', 'перед усилением кампаний'], ['Придумывает оффер', 'что и кому обещаем'], ['Ставит цели', 'заявки, цена, срок']],
+      analytics: [['Собирает данные', 'Строит отчёт', 'Рассылает отчёт'], 'Аналитик', ['Проверяет выводы', 'до рассылки отчёта'], ['Ставит вопросы', 'что важно руководителю'], ['Объясняет цифры', 'и предлагает решение']],
+      design: [['Разбирает ТЗ', 'Делает варианты', 'Готовит форматы'], 'Арт-директор', ['Выбирает вариант', 'из готовых макетов'], ['Придумывает идею', 'и общий стиль'], ['Следит за брендом', 'шрифты, цвета, тон']],
+      dev: [['Разбирает задачу', 'Пишет код', 'Выкатывает релиз'], 'Разработчик', ['Проверяет код', 'до релиза'], ['Выбирает архитектуру', 'как устроена система'], ['Ставит приоритеты', 'что делать первым']],
+      eng: [['Собирает алерты', 'Находит причину', 'Пишет разбор'], 'Инженер', ['Утверждает исправление', 'до выкладки на сервер'], ['Берёт редкие аварии', 'где нужен опыт'], ['Решает, что менять', 'после разбора']],
+    },
+    en: {
+      mgmt: [['Writes the minutes', 'Extracts the tasks', 'Sends and reminds'], 'Manager', ['Approves the summary', 'before it goes out'], ['Settles disputes', 'when attendees disagree'], ['Sets deadlines', 'who, what and by when']],
+      hr: [['Writes the job post', 'Shortlists CVs', 'Books interviews'], 'Recruiter', ['Approves the shortlist', 'from the CVs AI picked'], ['Runs interviews', 'and meets people in person'], ['Sets the criteria', 'who fits and who doesn’t']],
+      sales: [['Qualifies the lead', 'Drafts the proposal', 'Sends and follows up'], 'Sales manager', ['Approves the price', 'and every discount'], ['Negotiates', 'with key clients'], ['Closes the deal', 'the meeting and the contract']],
+      support: [['Collects requests', 'Drafts the answer', 'Replies to the client'], 'Support specialist', ['Checks the answers', 'before clients get them'], ['Takes tough cases', 'when a person is needed'], ['Updates the knowledge base', 'AI answers from it']],
+      smm: [['Suggests topics', 'Writes the posts', 'Publishes and replies'], 'SMM manager', ['Approves the posts', 'before they go live'], ['Picks the topics', 'what the brand talks about'], ['Sets the brand voice', 'dos and don’ts']],
+      marketing: [['Builds audiences', 'Runs campaigns', 'Scales and reports'], 'Marketer', ['Approves the budget', 'before campaigns scale'], ['Shapes the offer', 'what we promise and to whom'], ['Sets the goals', 'leads, cost and timing']],
+      analytics: [['Collects the data', 'Builds the report', 'Sends the report'], 'Analyst', ['Checks the insights', 'before the report goes out'], ['Asks the questions', 'what leadership needs to know'], ['Explains the numbers', 'and suggests what to do']],
+      design: [['Breaks down the brief', 'Drafts variants', 'Prepares formats'], 'Art director', ['Picks a variant', 'from finished mockups'], ['Owns the idea', 'and the overall style'], ['Guards the brand', 'fonts, colors and tone']],
+      dev: [['Breaks down the ticket', 'Writes the code', 'Ships the release'], 'Developer', ['Reviews the code', 'before release'], ['Decides the architecture', 'how the system is built'], ['Sets priorities', 'what to build first']],
+      eng: [['Collects alerts', 'Finds the cause', 'Writes the postmortem'], 'Engineer', ['Approves the fix', 'before it goes live'], ['Handles rare outages', 'where experience matters'], ['Decides what to change', 'after the postmortem']],
     }
   };
   /* «ИИ-что-то» не рвётся на переносе; предлоги не остаются в конце строки, число — без своего слова */
@@ -5572,19 +5631,72 @@
       K.addEventListener('keydown', function (e) { var d = e.key === 'ArrowLeft' ? -6 : e.key === 'ArrowRight' ? 6 : 0; if (!d) return; e.preventDefault(); e.stopPropagation(); cancelAnimationFrame(raf); set(x + d); el._u = x; });
     },
 
-    /* плейбук: обложка открывается, как у книги, — слева «как есть», справа «как будет». На телефоне на две страницы места нет: страница
-       одна, между «как есть» и «как будет» переключает её заголовок. На обложке — только отдел: заголовок окна уже сказал, что это плейбук */
+    /* плейбук — книга (FR-SITE350): обложка → «Как есть → Как будет» → «Архитектура агента | Должностная инструкция» → титул следующей
+       функции; все десять по кругу. Листается сама, пока её не тронули; дальше — рука: нажатие на страницу, на телефоне ещё и смахнуть вбок,
+       значок — сразу к своей функции (далеко — веером, до трёх листов). На телефоне страница одна. Место в книге — at: функция × N + разворот */
     book: function (el, L, F) {
-      var T = LMT[L], one = el.clientWidth < 640, B, H, on = false;
-      function pg(w) { return '<div class="bk-m" data-m="' + w + '">' + lmLine(F, w, L) + '</div>'; }
-      el.innerHTML = '<div class="bk shut' + (one ? ' one-p' : '') + '" role="group" aria-label="' + T.bk + '"><div class="bk-p bk-r">' + (one ? '<p class="bk-t"><button type="button" aria-pressed="true">' + T.as + '</button><button type="button" aria-pressed="false">' + T.to + '</button></p>' + pg('a') + pg('t') : '<p class="bk-t">' + T.to + '</p>' + pg('t')) + '</div>' +
-        '<div class="bk-f"><div class="bk-p bk-c" style="--n:' + F[L].n.length + '"><b>' + F[L].n + '</b><img src="/assets/ait-logo.png" width="46" height="46" alt=""></div>' + (one ? '' : '<div class="bk-p bk-l"><p class="bk-t">' + T.as + '</p>' + pg('a') + '</div>') + '</div></div>';
-      B = el.firstChild; H = $$('.bk-t button', el);
-      function side(k) { B.classList.toggle('to', k === 1); H.forEach(function (b, j) { b.setAttribute('aria-pressed', String(j === k)); }); }
-      H.forEach(function (b, k) { b.addEventListener('click', function () { on = true; el._k = k; side(k); }); });
-      if (RM || LM.rs) { B.classList.remove('shut'); if (one && LM.rs && el._k) side(1); return; }
-      el._k = 0; lmLater(function () { B.classList.remove('shut'); }, 900);
-      if (one) lmLater(function () { if (!on) { side(1); el._k = 1; } }, 4200);
+      var T = LMT[L], one = el.clientWidth < 640, n = PBX.length, K = one ? [['c'], ['a'], ['t'], ['m'], ['j']] : [['cl', 'cr'], ['a', 't'], ['m', 'j']], N = K.length, Z = n * N,
+          HOLD = one ? [1100, 3200, 3000, 4400, 4400] : [1500, 4600, 6200], MS = one ? 820 : 1150, back = LM.rs && el._p, at = PBX.indexOf(F) * N, shut = !one, busy = false, want = null, tok = 0, auto = !RM && !LM.rs, B, S = [], I;
+      if (back) { shut = !one && back.shut; at = back.f * N + K.findIndex(function (k) { return k.indexOf(back.k) >= 0 || back.k.charAt(0) === 'c' && k[0].charAt(0) === 'c'; }); } else if (RM) { shut = false; at += 1; }
+      function hd(t, w) { return '<p class="bk-t ' + (w || '') + '">' + (w === 'to' ? '<u></u>' : '') + t + (w === 'is' ? '<u></u>' : '') + '</p>'; }
+      function who(ic, t, h) { return '<p class="bk-w' + (h ? ' h' : '') + '"><span' + (h ? '' : ' class="rg-a"') + '>' + lmIc(ic) + '</span><b>' + lmTx(t) + '</b></p>'; }
+      /* страница вида k у функции f; '' — чистый лист веера */
+      function page(k, f, side) {
+        var D = f[L], w = LMW[L][f.k], A = D.t.filter(function (o) { return o[1] === 'a'; }), h = '';
+        if (k === 'a') h = hd(T.as, 'is') + '<div class="bk-m">' + lmLine(f, 'a', L) + '</div>';
+        else if (k === 't') h = hd(T.to, 'to') + '<div class="bk-m">' + lmLine(f, 't', L) + '</div>';
+        else if (k === 'm') h = hd(T.ar) + '<div class="bk-m bk-g">' + who(f.ic, D.b) + '<ol class="ag">' + w[0].map(function (t, i) { return '<li>' + lmIc(A[i][2]) + '<span><b>' + lmNb(t) + '</b><small>' + LMY[f.k][i].map(function (y) { return '<span>' + lmIc(f.y[y][0]) + f.y[y][L === 'ru' ? 1 : 2] + '</span>'; }).join('') + '</small></span></li>'; }).join('') + '</ol></div>';
+        else if (k === 'j') h = hd(T.jd) + '<div class="bk-m bk-g">' + who('fa-user', w[1], true) + '<ol>' + w.slice(2).map(function (o, i) { return '<li><i>' + (i + 1) + '</i><span><b>' + lmNb(o[0]) + '</b><small>' + lmNb(o[1]) + '</small></span></li>'; }).join('') + '</ol></div>';
+        else if (k) h = (k === 'cr' ? '' : '<img src="/assets/ait-logo.png" width="46" height="46" alt="">') + '<div class="bk-h"' + (k === 'cl' ? ' aria-hidden="true"' : '') + '><b style="--n:' + D.n.length + '">' + D.n + '</b><span>' + D.p + '</span></div>';
+        return '<div class="bk-p ' + (side ? 'sr' : 'sl') + ' ' + k + '">' + h + '<em class="bk-d"></em></div>';
+      }
+      function html(p, side, sh) { var k = sh ? ['', 'c'] : one ? ['', K[p % N][0]] : K[p % N]; return page(k[side], PBX[Math.floor(p / N)], side); }
+      function set(side) { S[side].innerHTML = side || !one && !shut ? html(at, side, shut) : ''; }
+      function mark() {
+        LM.fn = Math.floor(at / N); el._p = { f: LM.fn, k: K[at % N][0], shut: shut }; B.classList.toggle('shut', shut); B.style.setProperty('--k', (at / Z).toFixed(3));
+        I.forEach(function (b, k) { b.setAttribute('aria-pressed', String(k === LM.fn)); });
+      }
+      /* m листов подряд: у первого лицо — то, что сейчас лежит, у последнего оборот — новая страница, между ними чистые. До ребра выше лежит тот,
+         что поднялся раньше, после — тот, что лёг позже */
+      function go(p, dir, m, then) {
+        if (busy) { want = [p, dir, m, then]; return; }
+        var p0 = at, s0 = shut, i, f, fr, bk, lift, a, z, O = { duration: MS, easing: 'cubic-bezier(0.45,0.05,0.4,0.98)', fill: 'both' }; p = (p + Z) % Z;
+        if (RM || !B.animate) { at = p; shut = false; mark(); set(0); set(1); if (then) then(); return; }
+        lift = matchMedia('(hover:hover)').matches && B.querySelector(dir > 0 ? '.bk-b.n:hover' : '.bk-b.p:hover') ? 7 : 0;
+        busy = true; at = p; shut = false; mark(); B.classList.add('go'); B.classList.toggle('op', s0); m = m || 1;
+        for (i = 0; i < m; i++) {
+          f = document.createElement('div'); f.className = 'bk-f'; z = 20 + m - i;
+          fr = dir > 0 ? (i ? page('', F, 1) : html(p0, 1, s0)) : (i < m - 1 ? page('', F, 1) : html(p, 1));
+          bk = one ? '' : dir > 0 ? (i < m - 1 ? page('', F, 0) : html(p, 0)) : (i ? page('', F, 0) : html(p0, 0));
+          f.innerHTML = fr + bk; B.appendChild(f); O.delay = i * 120;
+          a = f.animate([{ transform: 'rotateY(' + (dir > 0 ? i ? 0 : -lift : -180 + (i ? 0 : lift)) + 'deg)', zIndex: z }, { zIndex: z, offset: 0.5 }, { zIndex: 20 + i, offset: 0.5 }, { transform: 'rotateY(' + (dir > 0 ? -180 : 0) + 'deg)', zIndex: 20 + i }], O);
+          $$('.bk-d', f).forEach(function (d) { d.animate([{ opacity: 0 }, { opacity: 0.3 }, { opacity: 0 }], O); });
+        }
+        /* под листом уже лежит страница, которую он откроет; вторая сменится, когда он её накроет */
+        z = dir > 0 ? 1 : 0; if (!(one && !z)) set(z);
+        z = $('.bk-d', S[z]); if (z) z.animate([{ opacity: 0.32 }, { opacity: 0 }], { duration: MS * 0.7, easing: 'ease-out' });
+        a.onfinish = function () {
+          if (B !== el.firstChild) return;
+          set(0); set(1); $$('.bk-f', B).forEach(function (x) { x.remove(); }); B.classList.remove('go', 'op'); busy = false;
+          var w = want; want = null; if (w) go(w[0], w[1], w[2], w[3]); else if (then) then(); else plan();
+        };
+      }
+      function plan() { if (auto) lmLater(function () { if (auto && B === el.firstChild) go(at + 1, 1, 1); }, HOLD[at % N]); }
+      function step(d) { auto = false; tok++; if (d > 0 || !shut) go((want ? want[0] : at) + d, d, 1); }
+      el.innerHTML = '<div class="bk' + (one ? ' one-p' : '') + '" role="group" aria-label="' + T.bk + '"><button type="button" class="bk-b p" aria-label="' + T.pv + '"></button><button type="button" class="bk-b n" aria-label="' + T.nx + '"></button><div class="bk-l"></div><div class="bk-r"></div></div>' +
+        '<div class="nt-i" role="group" aria-label="' + T.fn + '">' + PBX.map(function (f) { return '<button type="button" aria-label="' + f[L].n + '">' + lmIc(f.ic) + '</button>'; }).join('') + '</div>';
+      B = el.firstChild; S = [$('.bk-l', B), $('.bk-r', B)]; I = $$('.nt-i button', el); mark(); set(0); set(1);
+      $('.bk-b.n', B).addEventListener('click', function () { step(1); }); $('.bk-b.p', B).addEventListener('click', function () { step(-1); });
+      B.addEventListener('keydown', function (e) { var d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0; if (d) { e.preventDefault(); step(d); } });
+      /* значок: титул функции — и сразу её «как есть → как будет» */
+      I.forEach(function (b, i) { b.addEventListener('click', function () {
+        var d = i - Math.floor(at / N), t; auto = false; t = ++tok; if (!d) { if (at % N !== 1) go(i * N + 1, at % N ? -1 : 1, 1); return; }
+        go(i * N, d > 0 ? 1 : -1, Math.min(3, Math.abs(d)), function () { lmLater(function () { if (t === tok) go(i * N + 1, 1, 1); }, 800); });
+      }); });
+      var X = null;
+      B.addEventListener('touchstart', function (e) { auto = false; X = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+      B.addEventListener('touchend', function (e) { if (!X) return; var c = e.changedTouches[0], x = c.clientX - X[0], y = c.clientY - X[1]; X = null; if (Math.abs(x) > 36 && Math.abs(x) > 1.5 * Math.abs(y)) step(x < 0 ? 1 : -1); }, { passive: true });
+      plan();
     },
 
     /* ИИ-сотрудник сделал работу и ждёт решения. Утвердили — карточка улетает, под ней уже следующий; значки — все десять. Первые три
@@ -5659,7 +5771,7 @@
     document.addEventListener('keydown', function (e) {
       if (!state.lmOpen || state.leadOpen) return;
       if (e.key === 'Escape') { e.preventDefault(); lmClose(); return; }
-      if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !(e.target.closest && e.target.closest('input, [role="slider"]'))) { e.preventDefault(); lmStep(e.key === 'ArrowRight' ? 1 : -1); return; }
+      if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !(e.target.closest && e.target.closest('input, [role="slider"], .bk'))) { e.preventDefault(); lmStep(e.key === 'ArrowRight' ? 1 : -1); return; }
       if (e.key === 'Tab') tabIn(e, lmW, lmS);
     }, true);
     /* окно браузера поменяло размер — вещь в пикселях собирается заново, ответы и выбор остаются */
@@ -5667,7 +5779,7 @@
     /* телефон: лист закрывают, смахнув вниз; вбок — соседнее окно; луч тянут сам по себе — лист не двигает */
     sheetDrag(lm, lmW, lmS, '.xr', lmClose);
     var lmT = null;
-    lmS.addEventListener('touchstart', function (e) { lmT = e.touches.length === 1 && !e.target.closest('.xr, input') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    lmS.addEventListener('touchstart', function (e) { lmT = e.touches.length === 1 && !e.target.closest('.xr, .bk, input') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
     lmS.addEventListener('touchend', function (e) { if (!lmT) return; var c = e.changedTouches[0], x = c.clientX - lmT[0], y = c.clientY - lmT[1]; lmT = null; if (Math.abs(x) > 56 && Math.abs(x) > 2 * Math.abs(y)) lmStep(x < 0 ? 1 : -1); }, { passive: true });
   }
   /* page:more-js:end */
