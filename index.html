@@ -1554,8 +1554,8 @@
   .bk.shut { transform: translateX(calc(var(--bw) * -0.5)); }
   /* стопка листов под страницами: слева она растёт, справа тает (--k — какая часть книги прочитана) */
   .bk::before, .bk::after { content: ''; position: absolute; top: 0; width: var(--bw); height: 100%; background: var(--pp); }
-  .bk::before { left: 0; border-radius: 14px 3px 3px 14px; box-shadow: calc(-2px - 2px * var(--k, 0)) 3px 0 -1px #cfcbd8, calc(-4px - 5px * var(--k, 0)) 6px 0 -2px #8f8b9b; } .bk.shut::before, .bk.op::before { opacity: 0; }
-  .bk::after { left: 50%; border-radius: 3px 14px 14px 3px; box-shadow: calc(4px - 2px * var(--k, 0)) 3px 0 -1px #cfcbd8, calc(9px - 5px * var(--k, 0)) 6px 0 -2px #8f8b9b; }
+  .bk::before { left: 0; border-radius: 14px 3px 3px 14px; box-shadow: calc(-2px - 2px * var(--k, 0)) 3px 0 -1px #cfcbd8, 0 3px 0 -1px #cfcbd8, calc(-4px - 5px * var(--k, 0)) 6px 0 -2px #8f8b9b, 0 6px 0 -2px #8f8b9b; } .bk.shut::before, .bk.op::before { opacity: 0; }
+  .bk::after { left: 50%; border-radius: 3px 14px 14px 3px; box-shadow: calc(4px - 2px * var(--k, 0)) 3px 0 -1px #cfcbd8, 0 3px 0 -1px #cfcbd8, calc(9px - 5px * var(--k, 0)) 6px 0 -2px #8f8b9b, 0 6px 0 -2px #8f8b9b; }
   .bk-l, .bk-r, .bk-f { position: absolute; z-index: 1; top: 0; width: var(--bw); height: 100%; } .bk-l { left: 0; transform-origin: 100% 50%; } .bk-r, .bk-f { left: 50%; transform-origin: 0 50%; }
   .bk-f { transform-style: preserve-3d; -webkit-transform-style: preserve-3d; pointer-events: none; } .bk-f > .bk-p { backface-visibility: hidden; -webkit-backface-visibility: hidden; } .bk-f > .sl { transform: rotateY(180deg); }
   .bk-p { position: absolute; inset: 0; overflow: hidden; background: var(--pp); color: var(--pi); text-align: left; } .bk-p.sl { border-radius: 14px 3px 3px 14px; } .bk-p.sr { border-radius: 3px 14px 14px 3px; }
