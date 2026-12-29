@@ -276,6 +276,33 @@ def dots(old, now):
     return {'k': k, 'n': n, 'left': min(left, n), 'cols': cols, 'rows': math.ceil(n / cols)}
 
 
+# ── вывод: «Жалобы — оператору» и “Complaints stay with the operator” ───────────────────────────────────────────────────────
+EN_PRE = re.compile(r' (?:of|for|with|on|in|to|from|by|at|about|over|under|after|before|per|without|between|against|behind|until|beyond|than|when|if|as) ')
+EN_SG = set('access analysis analytics class diagnosis fitness mass news status process progress business'.split())
+EN_PL = set('hesitant undecided people staff children'.split())
+EN_NOUN = set('pricing booking shipping billing training closing meeting landing staffing marketing engineering parking mailing cleaning '
+              'grooming testing landing hiring scoring'.split())
+
+
+def many(a):
+    """“Reminders and replies” go, “Treatment plan” goes, “Finding cover” goes."""
+    h = EN_PRE.split(a)[0]
+    if re.search(r' and |, | & ', h):
+        return True
+    w, one = h.lower().split(), re.match(r'(?:What|Whether|How|When|Who|Which|Where|If)\b', a)
+    if one or ' or ' in h or (w[0].endswith('ing') and w[0] not in EN_NOUN):
+        return False
+    return w[-1] in EN_PL or (w[-1].endswith('s') and w[-1] not in EN_SG)
+
+
+def ending(lang, k, a, b):
+    """Строка вывода: (начало, кому). По-русски — «Напоминания — агенту», тире ставит страница; по-английски такое тире — калька, там глагол:
+    “Reminders go to the agent”, “The treatment plan stays with the doctor”."""
+    if lang == 'ru' or not b.startswith('to '):
+        return a, b
+    return a + ((' go' if many(a) else ' goes') if k == 0 else (' stay' if many(a) else ' stays')), b if k == 0 else 'with' + b[2:]
+
+
 # ── «Агент качества событий: Агент качества событий сверяет…» → «Сверяет…» ─────────────────────────────────────────────────
 RU_V = re.compile(r'(?:[лт]|ла|ло|ли|лся|лась|лось|лись|ет|ёт|ит|ют|ут|ат|ят|ется|ётся|ится|ются|утся|атся|ятся)$')
 RU_OK = set('вручную сам сама сами не ещё сразу каждый каждую каждое раз теперь уже просто заново только тоже по-прежнему ежедневно лишь снова '
@@ -291,23 +318,47 @@ EN_OK = set('still now also then only just always manually personally never no u
 EN_NO = set('is was has errors items teams'.split())
 
 
-def drop_who(lang, who, text):
-    """Имя исполнителя уже стоит строкой выше: в начале текста шага оно лишнее. Убираем, только если дальше идёт действие: «Аналитик
-    вручную проверял…» → «Вручную проверял…», но «Менеджер и юрист…», «Агент, который…», «Отдел продаж…» остаются как есть."""
+def acts(lang, w, whole=True):
+    """Слово после имени — действие («проверял», «вручную», checks)? Тогда имя перед ним можно убрать."""
+    w = w.rstrip(',:')
+    if lang == 'ru':
+        return bool(w in RU_OK or (whole and w in RU_PRE) or (RU_V.search(w) and w not in RU_NO))
+    return bool(w not in EN_NO and (w in EN_OK or re.search(r'(?:[^s]s|ed|ly)$', w)))
+
+
+# «Он собирает…», «Тот же агент сверяет…»: строкой выше уже стоит, кто это. По-английски — только у агентов: “It was too late” — не о человеке
+PRON = {'ru': re.compile(r'^(?:Он|Она)(?: же)? (?=\S)'), 'ru-ai': re.compile(r'^Он(?: же)? (?=\S)'),
+        'en': re.compile(r'^They (?=\S)'), 'en-ai': re.compile(r'^It (?=\S)')}
+SUB = {'ru': re.compile(r'^(?:Если|Когда|Как только|Пока|После того как|Перед тем как|Прежде чем|Чтобы)\b[^,:;—.]*, $'),
+       'en': re.compile(r'^(?:If|When|As soon as|Once|While|After|Before|Until|In|On|At|From|Through|By|For|Over|During|Within|With|Based|Following|'
+                        r'The day|A day|A week|A month|One|Two|Three|Four|Five|Six|Seven|Ten|\d+|Every|Each|To)\b[^,:;—.]*, $')}
+JOIN = set('и а но что чтобы как когда пока если где который которую которые то либо или and but that if when while where which so as or'.split())
+
+
+def drop_who(lang, who, text, ai=False):
+    """Имя исполнителя уже стоит строкой выше: в тексте шага оно лишнее. Убираем, только если дальше идёт действие: «Аналитик вручную
+    проверял…» → «Вручную проверял…», но «Менеджер и юрист…», «Агент, который…», «Отдел продаж…» остаются как есть. У ИИ-агента — ещё «Он
+    собирает…» и имя в середине: «Каждую неделю агент сверки сверяет…» → «Каждую неделю сверяет…», “Every week it checks…”."""
     ws = text.split(' ')
     i = 1 if lang == 'en' and ws[0] in ('The', 'A', 'An') else 0
+    if ai and (ws[:2] in (['Тот', 'же'], ['Этот', 'же']) or ws[:2] == ['The', 'same']):
+        i = 2
     own = re.findall(r"[\w'’/-]+", who.lower())
     mine = lambda w: w in own or (lang == 'en' and own and w == own[-1] + 's')  # noqa: E731  who — analyst, в тексте — analysts
     j = i
     while j < len(ws) and mine(ws[j].lower()):
         j += 1
-    if j == i or j >= len(ws):
-        return text
-    nx = ws[j].rstrip(',:')
-    if lang == 'ru':
-        ok = nx in RU_OK or (j - i == len(own) and nx in RU_PRE) or (RU_V.search(nx) and nx not in RU_NO)
-    else:
-        ok = nx not in EN_NO and (nx in EN_OK or re.search(r'(?:[^s]s|ed|ly)$', nx))
-    if not ok:
-        return text
-    return ws[j][0].upper() + ws[j][1:] + ''.join(' ' + w for w in ws[j + 1:])
+    if i < j < len(ws) and acts(lang, ws[j], j - i == len(own)):
+        return ws[j][0].upper() + ws[j][1:] + ''.join(' ' + w for w in ws[j + 1:])
+    m = PRON[lang + '-ai' if ai else lang].match(text)
+    if m and acts(lang, text[m.end():].split(' ')[0]):
+        return text[m.end()].upper() + text[m.end() + 1:]
+    if ai:
+        # имя агента в середине: перед ним — «когда» или «что» без своего глагола либо «Если клиент молчит,»
+        one = r'(?:%s)' % '|'.join(re.escape(x) for x in own)
+        m = re.search(r' ((?:тот же |этот же )?агент(?: %s)*) (?=(\S+))' % one if lang == 'ru' else r' (the (?:same )?(?:%s )*agent) (?=(\S+))' % one, text)
+        if m and acts(lang, m.group(2), len(m.group(1).split()) >= len(own)):
+            pre = text[:m.start() + 1]
+            if (SUB[lang].match(pre) or (not re.search(r'[,:;—.]', pre) and len(pre.split()) <= 8)) and pre.split()[-1].lower() not in JOIN:
+                return pre + ('it ' if lang == 'en' else '') + text[m.end():]
+    return text

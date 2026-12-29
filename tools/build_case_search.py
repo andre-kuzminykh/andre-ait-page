@@ -17,6 +17,8 @@
   python3 tools/build_case_search.py            фразы и sem.js; векторы — только проверить, что не устарели
   python3 tools/build_case_search.py --embed    пересчитать векторы изменившихся кейсов (нужны sentence-transformers и модель
                                                 BAAI/bge-m3 ≈ 2,3 ГБ: pip install sentence-transformers; CPU — ≈ 10 мин на всё)
+  python3 tools/build_case_search.py --keep     в текстах поменяли только слова, смысл тот же, а модели под рукой нет: оставить прежние
+                                                векторы и записать эти кейсы в tools/case-search/kept.json — --embed их пересчитает
   python3 tools/build_case_search.py --check    всё собрано и векторы свежие (для тестов, без модели)
   python3 tools/build_case_search.py --probe https://case-search.<аккаунт>.workers.dev
                                                 воркер отвечает той же моделью: косинус с контрольными векторами ≥ 0,98
@@ -33,6 +35,7 @@ Q_DIR = os.path.join(ROOT, 'tools', 'cases', 'q')
 OUT = os.path.join(ROOT, 'assets', 'cases')
 SEM_SRC = os.path.join(ROOT, 'tools', 'case-search', 'sem.js')
 PROBE = os.path.join(ROOT, 'tools', 'case-search', 'probe.json')
+KEPT = os.path.join(ROOT, 'tools', 'case-search', 'kept.json')   # {язык: {кейс: [отпечаток, с которого вектор, отпечаток нынешнего текста]}}
 MODEL = '@cf/baai/bge-m3'
 HF_MODEL = 'BAAI/bge-m3'
 DIM = 1024
@@ -122,14 +125,39 @@ def quant(v):
     return s, bytes((int(round(float(x) / s)) & 0xFF) for x in v)
 
 
+def kept():
+    return json.load(open(KEPT, encoding='utf-8')) if os.path.exists(KEPT) else {}
+
+
+def keep():
+    """Вычитка 29.12 (FR-SITE354) поменяла слова в заголовках и вопросах, а модель из облачной сессии не скачать. Вектор от прежних слов
+    того же текста почти тот же — оставляем его, но честно: кейс — в списке, отпечаток в sem-*.json прежний."""
+    out = {}
+    for lang in LANGS:
+        d, (have, _) = index(lang), read_vec(lang)
+        for c in d['cases']:
+            f = fp(doc_text(lang, d, c))
+            if c[0] in have and have[c[0]][0] != f:
+                out.setdefault(lang, {})[c[0]] = [have[c[0]][0], f]
+    if out:
+        open(KEPT, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
+    elif os.path.exists(KEPT):
+        os.remove(KEPT)
+    print('векторы от прежних слов: %s' % (', '.join('%s %d' % (k, len(v)) for k, v in out.items()) or 'нет'))
+
+
 def vectors(lang, d, ph, embed):
     have, _ = read_vec(lang)
+    old = {} if embed else kept().get(lang, {})
     ids, texts = [], []
     for c in d['cases']:
         ids.append(c[0])
         texts.append(doc_text(lang, d, c))
     fps = [fp(t) for t in texts]
-    stale = [i for i, cid in enumerate(ids) if cid not in have or have[cid][0] != fps[i]]
+    stale = [i for i, cid in enumerate(ids) if cid not in have or (have[cid][0] != fps[i] and old.get(cid) != [have[cid][0], fps[i]])]
+    for i, cid in enumerate(ids):
+        if cid in old and i not in stale:
+            fps[i] = have[cid][0]
     if stale and not embed:
         return None, len(stale)
     rows = {}
@@ -202,13 +230,16 @@ def main():
     if a[:1] == ['--probe']:
         sys.exit(0 if probe(a[1]) else 1)
     check, embed = '--check' in a, '--embed' in a
+    if '--keep' in a:
+        keep()
     out, stale = outputs(embed)
     bad = [p for p, b in out.items() if not same(p, b)]
     if check:
         msg = ['устарел %s' % p for p in bad] + ['векторы %s устарели у %d кейсов' % (k, n) for k, n in stale.items()]
         if msg:
             sys.exit('\n'.join(msg) + '\n→ python3 tools/build_case_search.py --embed')
-        print('build_case_search: OK — фразы, векторы и sem.js свежие')
+        n = sum(map(len, kept().values()))
+        print('build_case_search: OK — фразы, векторы и sem.js свежие' + (' (у %d векторов слова текста с тех пор поправлены, kept.json)' % n if n else ''))
         return
     for p in bad:
         fp_ = os.path.join(ROOT, p)
@@ -217,6 +248,8 @@ def main():
             open(fp_, 'wb').write(out[p])
         else:
             open(fp_, 'w', encoding='utf-8').write(out[p])
+    if embed and os.path.exists(KEPT):
+        os.remove(KEPT)
     print('build_case_search: записано %d файлов' % len(bad))
     if stale:
         sys.exit('векторы устарели: %s → python3 tools/build_case_search.py --embed' % ', '.join('%s %d' % kv for kv in stale.items()))

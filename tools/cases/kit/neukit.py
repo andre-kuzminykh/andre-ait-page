@@ -119,6 +119,9 @@ MaxPatrol KUMA Kaspersky Grafana Kubernetes Popsters Poizon Telega.in Swagger Pl
 Renga mos.ru Land Cruiser Hollihop Acrobat Console Mindbox Lamoda CloudPayments Wazzup Instagram Facebook TikTok WhatsApp Viber Slack
 Notion Zoom Skype Trello Miro Salesforce HubSpot Shopify Microsoft Outlook Gmail Mail.ru Windows Apple iPhone ChatGPT OpenAI YandexGPT
 Play Analytics Ads Project PowerPoint Teams Dropbox Canva Photoshop AutoCAD Revit Bitrix24 Kontur.Diadoc Kontur.Focus Kontur.Extern'''.split())
+# куски двойных названий — обычные слова: из-за «After Effects» проверка до 29.12 не пускала ни одной фразы, начатой с “After…”, и тексты её обходили
+EN_BRANDS -= set('After Effects Office Quick Play Console Project Screaming Frog Land App Store Animate Insights Analytics Ads Poster Spider Shelter Teams Resolve Mango'.split())
+EN_BRAND2 = re.compile(r'After Effects|App Store|Google Play|Play Console|Land Cruiser|Screaming Frog|Quick Resto|Adobe Animate|(?:Microsoft|MS) (?:Project|Office|Teams)|DaVinci')
 SOFT = _rx([r'самозанят', _W + r'ИП' + _E, _W + r'ООО' + _E, _W + r'ПАО' + _E, _W + r'КПП' + _E, _W + r'АПК' + _E, _W + r'ГПК' + _E, _W + r'ТСЖ' + _E,
             r'майск\w* праздник', r'1 сентября', r'федеральн', r'self-employed', r'sole proprietor', _W + r'LLC' + _E, r'May holidays',
             r'September 1|1 September', r'[Ff]ederal', r'санкци', r'sanction', r'domestic'])
@@ -139,6 +142,7 @@ def hits(t, lang):
         for m in LAT.finditer(t):
             if m.group(0) in EN_BRANDS or m.group(0).split('.')[0] in ('Kontur', 'Yandex', 'Bitrix24'):
                 out.append(m.group(0))
+        out += EN_BRAND2.findall(t)
     return sorted(set(out))
 
 
@@ -362,7 +366,9 @@ def apply(sub, path):
     for kind, d in (('num', num), ('flow', F), ('nuance', N)):
         p = os.path.join(LAYER, kind, sub + '.json')
         if d or os.path.exists(p):
-            open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+            with open(p + '.new', 'w', encoding='utf-8') as fh:   # подменой: рядом тот же слой читает другой помощник
+                fh.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+            os.replace(p + '.new', p)
     B.write_en(os.path.join(LAYER, 'en', sub + '.json'), ent)
     for x in log:
         print('·', x)

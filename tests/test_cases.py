@@ -209,7 +209,7 @@ def test_case_story_pages():
             assert h1 and " / ".join(map(_text, h1.groups())) == f["title"][li].replace("\u00a0", " "), where
             assert c[3] in t and c[15] in t and c[4] in t and c[5] in t, (where, "вопрос, лид, компания — из индекса")
             for k, s in [("a", s) for s in f["ops"]] + [("b", s) for s in f["tobe"]]:
-                assert all(x.replace("\u00a0", " ") in t for x in (s["n"][li], s["w"][li], SY.drop_who(lang, s["w"][li], s["t"][li]))), (where, s["n"][li])
+                assert all(x.replace("\u00a0", " ") in t for x in (s["n"][li], s["w"][li], SY.drop_who(lang, s["w"][li], s["t"][li], k == "b" and s["x"] == "ai"))), (where, s["n"][li])
             # полоса: в масштабе — доли по времени, равные клетки — поровну; в сумме — вся полоса; роботы — ровно у шагов ИИ
             for cls, steps, k in (("wk-a", f["ops"], "a"), ("wk-b", f["tobe"], "b")):
                 bar = re.search(r'<ol class="%s"[^>]*>(.*?)</ol>' % cls, p, re.S).group(1)
@@ -252,9 +252,17 @@ def test_case_conclusion_is_agent_then_human():
         g = copy.deepcopy(f)
         g["end"][li] = end
         assert any("end[%d]" % li in b for b in BF.problems_of("m09-03", g, idx)), end
+    # на странице — по-русски с тире, по-английски — глагол: такое тире там калька
+    want = {"ru": ["Напоминания и ответы — агенту", "План лечения — врачу"], "en": ["Reminders and answers go to the agent", "The treatment plan stays with the doctor"]}
     for lang in ("ru", "en"):
-        ln = re.findall(r'<span class="ln">(.*?)</span></span>|<span class="ln">(.*?)</em></span>', _page(lang, "m09-03"))
-        assert len(ln) == 2 and '<em class="pv">' in ln[0][1] and '<em class="go">' in ln[1][1], (lang, ln)
+        p = _page(lang, "m09-03")
+        h = p[p.index('<section class="end">'):p.index("</h2>", p.index('<section class="end">'))]
+        ln = h.split('<span class="ln">')[1:]
+        assert [_text("<p>" + x) for x in ln] == want[lang] and '<em class="pv">' in ln[0] and '<em class="go">' in ln[1], (lang, ln)
+    SY = _story()
+    for a, n in (("Reminders and replies", True), ("Treatment plan", False), ("Finding cover", False), ("Pricing decisions", True), ("Calls to directors", True),
+                 ("Diagnosis", False), ("Check of dates and sums", False), ("What to offer", False), ("Access", False)):
+        assert SY.many(a) == n, a
 
 
 # ── нюанс у шага «Стало» (FR-SITE297) ──────────────────────────────────────
@@ -654,6 +662,18 @@ def test_story_text_does_not_repeat_the_name():
     assert d("en", "Analyst", "The analyst checked every request by hand.") == "Checked every request by hand."
     for lang, who, t in (("ru", "Менеджер", "Менеджер и юрист спорили неделю."), ("ru", "Агент заявок", "Агент, который видит всё."), ("en", "Analyst", "Analysts were short of time.")):
         assert d(lang, who, t) == t, t
+    # у ИИ-агента — ещё «он», «тот же агент» и имя в середине; по-английски там — “it”
+    for lang, who, t, want in (
+            ("ru", "Агент сбора сигналов", "Он собирает активность из хранилища.", "Собирает активность из хранилища."),
+            ("ru", "Агент сверки остатков", "Раз в неделю агент сверки сравнивает остатки.", "Раз в неделю сравнивает остатки."),
+            ("ru", "Агент сводок", "Раз в день тот же агент присылает сводку.", "Раз в день присылает сводку."),
+            ("ru", "Агент напоминаний", "Если клиент молчит, агент напоминаний через сутки пишет снова.", "Если клиент молчит, через сутки пишет снова."),
+            ("ru", "Агент оценки", "Клиент присылает фото, и агент оценки считает смету.", "Клиент присылает фото, и агент оценки считает смету."),
+            ("en", "Slot filling agent", "Every evening the slot filling agent finds empty slots.", "Every evening it finds empty slots."),
+            ("en", "Findings agent", "The same agent ranks the findings.", "Ranks the findings."),
+            ("en", "Reply agent", "It is a draft, not the final reply.", "It is a draft, not the final reply.")):
+        assert d(lang, who, t, True) == want, (t, d(lang, who, t, True))
+    assert d("en", "Studio manager", "It was too late to talk to the client.") == "It was too late to talk to the client."
 
 
 def test_story_strip():

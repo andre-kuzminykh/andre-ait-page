@@ -353,7 +353,9 @@ def write_en(p, t):
     lines = ['{"code": %s, "sub": %s, "items": [' % (json.dumps(t['code']), json.dumps(t['sub'], ensure_ascii=False))]
     lines.append(',\n'.join(' ' + json.dumps(x, ensure_ascii=False) for x in t['items']))
     lines.append(']}\n')
-    open(p, 'w', encoding='utf-8').write('\n'.join(lines))
+    with open(p + '.new', 'w', encoding='utf-8') as fh:   # подменой: переводы читают и правят сразу несколько помощников
+        fh.write('\n'.join(lines))
+    os.replace(p + '.new', p)
 
 
 def main():

@@ -629,18 +629,21 @@ def sentences(t):
 NW_MAX = 21   # знаков: слово через дефис длиннее строки карточки ленты на главной переносится (build_cases.whole)
 
 
-def punch_html(t):
+def punch_html(lang, t):
     """Вывод кейса — всегда две строки, без точек: верхняя — что берёт агент, нижняя — что остаётся человеку (владелец 09.12: «это две строчки
     всегда и всегда верхняя что-то кому-то и нижняя человеку»). Агентам — фиолетовым, человеку — оранжевым, как везде на сайте. Строка не
     переносится: кегль считает CSS по самой длинной (--n знаков моноширинного шрифта); на телефоне вторая половина — своей строкой, без
-    тире на конце (.da). Форму вывода проверяет build_case_flows."""
+    тире на конце (.da). Форму вывода проверяет build_case_flows, по-английски вместо тире — глагол (SY.ending)."""
     out, n = [], 0
     for k, x in enumerate(sentences(t)):
         x = x[:-1] if x.endswith('.') and not x.endswith('..') else x
         a, dash, b = x.partition(' — ')
-        n = max(n, len(x))
         cl = 'pv' if k == 0 else 'go'
-        out.append('<span class="ln">%s<span class="da">\u00a0— </span><em class="%s">%s</em></span>' % (e(a), cl, e(b)) if dash
+        if dash:
+            a, b = SY.ending(lang, k, a, b)
+            x = a + (' — ' if lang == 'ru' else ' ') + b
+        n = max(n, len(x))
+        out.append('<span class="ln">%s%s<em class="%s">%s</em></span>' % (e(a), '<span class="da">\u00a0— </span>' if lang == 'ru' else ' ', cl, e(b)) if dash
                    else '<span class="ln"><em class="%s">%s</em></span>' % (cl, e(x)))
     return ''.join(out), n
 
@@ -728,7 +731,7 @@ def story_page(lang, d, c, f):
     def step(s, b):
         k = kind(s, b)
         return ('<li%s><p class="who"><i class="fa-solid %s" aria-hidden="true"></i>%s</p><h3>%s</h3><p class="t">%s</p></li>'
-                % (cl(k), ic(k), e(s['w'][li]), tx(s['n'][li]), tx(SY.drop_who(lang, s['w'][li], s['t'][li]))))
+                % (cl(k), ic(k), e(s['w'][li]), tx(s['n'][li]), tx(SY.drop_who(lang, s['w'][li], s['t'][li], k == 'ai'))))
 
     def clock(steps, lane, b, end):
         """Что стоит крупно у каждого шага: сколько прошло; «Спорный случай?» — если шаг только для таких случаев. В кейсе с равными
@@ -770,7 +773,7 @@ def story_page(lang, d, c, f):
     D = {'st': st, 'h': [vo, vn], 'hn': hn, 'n': dt['n'], 'left': dt['left'], 'cols': dt['cols'], 'dot': Y['dot'], 'sep': Y['sep']}
     if not P['scale']:
         D['each'] = 1   # равные клетки: число — сколько занял сам шаг, а не сколько прошло
-    punch, pn = punch_html(f['end'][li])
+    punch, pn = punch_html(lang, f['end'][li])
     nu = nuances().get(cid)
     ss = sentences(ui['offer'])
     other = path('ru' if lang == 'en' else 'en', cid)
