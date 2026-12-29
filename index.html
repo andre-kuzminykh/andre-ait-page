@@ -1574,7 +1574,7 @@
   .bk-g li b { display: block; font-size: var(--f); line-height: 1.25; font-weight: 700; letter-spacing: -0.035em; } .bk-g small { display: block; margin-top: 0.22em; font-size: var(--fs); line-height: 1.35; font-weight: 500; letter-spacing: -0.03em; color: #5d5870; }
   /* схема агента: от ИИ-сотрудника вниз идёт ствол, от него — ветка к каждой задаче, под задачей — системы, в которых она делается */
   .bk-g .ag li { padding-left: calc(var(--a) / 2 + min(22px, var(--bw) * 0.052)); } .ag li > i { background: var(--p); } .ag li::before { content: ''; position: absolute; left: calc(var(--a) / 2 - 1px); top: -50%; height: 100%; border: solid #c9bdf3; border-width: 0 0 2px 2px; border-radius: 0 0 0 13px; } .ag li::before { width: min(17px, var(--bw) * 0.04); } .ag li:first-child::before { top: calc(var(--bh) * -0.006); height: calc(50% + var(--bh) * 0.006); }
-  .ag small { display: flex; gap: 13px; white-space: nowrap; } .ag small i { margin-right: 6px; font-size: 0.88em; color: #8a84a0; }
+  .ag small { display: flex; gap: min(13px, var(--bw) * 0.034); white-space: nowrap; } .ag small i { margin-right: 6px; font-size: 0.88em; color: #8a84a0; }
   [data-v="book"] .nt-i { margin-top: calc(3cqh + 6px); }
 
   /* --- внедрение: ИИ-сотрудник ждёт решения --- */
@@ -4842,10 +4842,9 @@
     fitPricing();
   }
   /* кнопка цен (FR-SITE346): она одна — её адрес и надпись меняет размер компании, — а стоит там же, где у других блоков: на компьютере —
-     под заголовком, на телефоне — под рамкой. Переносится, как поиск кейсов (csPlace). У лендинга ИИ-стратегии места под рамкой нет —
-     там она под заголовком */
+     под заголовком, на телефоне — под рамкой. Переносится, как поиск кейсов (csPlace). У лендинга ИИ-стратегии место под рамкой — .cta-u */
   function prPlace() {
-    var a = $('#pb-go'), v = $('#pricing .cta-v'), h = $('#pricing .cta-s'); if (!a || !v || !h) return;
+    var a = $('#pb-go'), v = $('#pricing .cta-v, #pricing .cta-u'), h = $('#pricing .cta-s'); if (!a || !v || !h) return;
     var to = CV().m ? v : h; if (a.parentNode !== to) to.appendChild(a);
   }
   /* цены без прокрутки (FR-SITE95, ред. FR-SITE346): не помещается по высоте или кнопка под рамкой задевает кружок — рамка плотнее (--pq,

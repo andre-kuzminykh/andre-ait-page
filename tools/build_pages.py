@@ -123,12 +123,14 @@ def section(s, sid):
     return m.group(0)
 
 
-def no_home_cta(sec):
+def no_home_cta(sec, keep=False):
     """Кнопка «Начать ИИ-трансформацию» у каждого экрана — только у главной (FR-SITE205: «и эта кнопка везде до последнего!»;
-    в тексте блока — .cta-s, на телефоне под контентом — .cta-v): экран кейсов лендинга ИИ-стратегии остаётся, как был, без неё"""
-    sec = re.sub(r'\n *<div class="actions[^"]*\bcta-[sv]\b[^"]*">[^\n]*?</div>(?=\n)', '', sec)
-    # «Узнать больше» у цены (телефон) — тоже только у главной: окон на других страницах нет
-    return re.sub(r'<button type="button" class="pb-mo"[^>]*>[^<]*</button>', '', sec)
+    в тексте блока — .cta-s, на телефоне под контентом — .cta-v): экран кейсов лендинга ИИ-стратегии остаётся, как был, без неё.
+    keep — цены: у них с FR-SITE346 своя кнопка (#pb-go) стоит на том же месте, в .cta-s, и на лендинге остаётся. Место под рамкой для
+    телефона здесь .cta-u, а не .cta-v: по .cta-v движок узнаёт главную, где в этом углу кружок (CTAV)"""
+    if keep:
+        return sec.replace('<div class="actions st d3 cta-v"></div>', '<div class="actions st d3 cta-u"></div>')
+    return re.sub(r'\n *<div class="actions[^"]*\bcta-[sv]\b[^"]*">[^\n]*?</div>(?=\n)', '', sec)
 
 
 # окна «Узнать больше» (FR-SITE338) — только у главной: в страницы, собранные из неё, не попадают ни стили, ни разметка, ни тексты, ни скрипт
@@ -297,10 +299,12 @@ def pb_deck(home):
     </div>
   </section>
 '''
-    return hero + steps + no_home_cta(section(home, 'cases')) + no_home_cta(section(home, 'pricing')) + start
+    return hero + steps + no_home_cta(section(home, 'cases')) + no_home_cta(section(home, 'pricing'), keep=True) + start
 
 
 PB_CSS = r'''  /* ===== лендинг ИИ-стратегии: номер шага, интервью голосом, карта процессов, ТЗ на агентов ===== */
+  /* кнопка цены на телефоне — под рамкой, как на главной (FR-SITE346); на компьютере это место пусто */
+  .cta-u:empty { display: none; } #cv .pr-split > .cta-u { margin-top: 0; }
   .hero-sub.pb-sub, #hero .hero-sub.pb-sub { white-space: normal; text-wrap: balance; max-width: 30rem; font-size: 15px; }
   .stepn { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.3rem; padding: 0 0.35rem; border-radius: 6px; background: linear-gradient(140deg, #8854F3, #F97316); color: #fff; font-weight: 700; letter-spacing: 0.04em; }
   .vc { position: relative; width: min(100%, 34rem); margin: 0 auto; padding: 1.5rem 1.4rem 1.3rem; border-radius: 26px; border: 1px solid var(--line); background: linear-gradient(170deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01)); }
@@ -488,7 +492,7 @@ def cv_deck(home):
   <section class="slide scene" id="hero" data-head="big" aria-label="Andre Kuzminykh" data-i18n-aria="cvhero">
     <div class="hero-txt">
       <h1 class="h1 glow st"><span class="l">Andre</span><span class="l"><span class="go">Kuzminykh</span></span></h1>
-      <p class="hero-sub cv-sub st d1" data-i18n="cv.sub">Основатель Andre AI Technologies · 10+ лет в данных и ИИ</p>
+      <p class="hero-sub cv-sub st d1" data-i18n="cv.sub">Основатель Andre AI Technologies · 10+ лет в данных и ИИ</p>
       <ul class="cv-facts st d1"><li><b data-i18n="cv.f1n">₽3 млрд</b><span data-i18n="cv.f1">эффект в Сбере</span></li><li><b>$20M+</b><span data-i18n="cv.f2">эффект решений</span></li><li><b>200K+</b><span data-i18n="cv.f3">пользователей продукта</span></li></ul>
       <a class="btn st d2" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="hero.cta">Бесплатная <span class="pv">ИИ-диагностика</span></span><i class="fa-solid fa-arrow-right"></i></a>
       <a class="link st d3" href="#cv-now" data-go="cv-now" data-i18n="cv.cv">Резюме</a>
@@ -530,7 +534,7 @@ CV_CSS = r'''  /* ===== «Обо мне»: цифры в шапке, больш�
 
 CV_EN = {
     'cv.n1': 'Now', 'cv.n2': 'Consulting', 'cv.n3': 'Startups', 'cv.n4': 'Sber', 'cv.n5': 'Education', 'cv.home': 'Andre AI Technologies',
-    'cv.sub': 'Founder of Andre AI Technologies · 10+ years in data and AI', 'cv.f1n': '₽3B', 'cv.f1': 'impact at Sber', 'cv.f2': 'solutions impact',
+    'cv.sub': 'Founder of Andre AI Technologies · 10+ years in data and AI', 'cv.f1n': '₽3B', 'cv.f1': 'impact at Sber', 'cv.f2': 'solutions impact',
     'cv.f3': 'product users', 'cv.cv': 'Résumé', 'cv.e1': 'An <span class="pv">AI-native</span> ecosystem', 'cv.e2': 'for human <span class="go">good</span>',
     'cv.ep': 'The new economy — people and AI agents working together',
 }
