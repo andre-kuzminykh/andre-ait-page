@@ -1,6 +1,6 @@
 {
   "lg08-01": {
-    "ru": "17b62aec29",
+    "ru": "84d1d23956",
     "unit": "hour",
     "title": [
       "Как выдавать заключение МРТ и КТ / за 4 часа вместо суток",
@@ -12,8 +12,8 @@
     ],
     "stages": [
       [
-        "Снимки в PACS",
-        "Images in PACS"
+        "Снимки в архиве",
+        "Images in the archive"
       ],
       [
         "Распределение",
@@ -114,25 +114,7 @@
         ]
       },
       {
-        "s": 2,
-        "n": [
-          "Описать и подписать",
-          "Read and sign"
-        ],
-        "w": [
-          "Рентгенолог",
-          "Radiologist"
-        ],
-        "x": "human",
-        "r": 2000,
-        "ns": 1,
-        "t": [
-          "Заключение выходило в среднем только через сутки после исследования.",
-          "On average, the report didn’t come out until a full day after the scan."
-        ]
-      },
-      {
-        "s": 2,
+        "s": 1,
         "n": [
           "Назначить второе чтение",
           "Assign a second read"
@@ -150,6 +132,24 @@
         "t": [
           "Отдавал сложный случай второму врачу, если вообще о нём узнавал.",
           "Sent a complex case to a second radiologist, if word of it ever got through."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Описать и подписать",
+          "Read and sign"
+        ],
+        "w": [
+          "Рентгенолог",
+          "Radiologist"
+        ],
+        "x": "human",
+        "r": 2000,
+        "ns": 1,
+        "t": [
+          "Заключение выходило в среднем только через сутки после исследования.",
+          "On average, the report didn’t come out until a full day after the scan."
         ]
       }
     ],
@@ -171,11 +171,11 @@
         "r": 2000,
         "b": [
           0.1,
-          40
+          90
         ],
         "t": [
-          "Сразу видит в PACS, каких серий не хватает и есть ли направление. Недостающее сам запрашивает у клиники.",
-          "Sees in PACS right away if a series or the order is missing and asks the clinic for it."
+          "Сразу видит, каких серий не хватает и есть ли направление. Недостающее сам запрашивает у клиники.",
+          "Sees right away if a series or the order is missing and asks the clinic for it."
         ]
       },
       {
@@ -195,11 +195,11 @@
         "r": 2000,
         "b": [
           0.2,
-          150
+          400
         ],
         "t": [
-          "Берёт их из PACS, РИС и государственной медицинской базы. Звонить в клинику теперь приходится изредка.",
-          "Gets them from PACS, the RIS and the national health database. Calls to the clinic are rare now."
+          "Берёт их из архивов всех клиник сети и общей медицинской базы. Звонить в клинику теперь приходится изредка.",
+          "Gets them from every clinic’s archive and the health information exchange. Calls to the clinic are rare now."
         ]
       },
       {
@@ -243,7 +243,7 @@
         "r": 3000,
         "b": [
           2.5,
-          20
+          40
         ],
         "t": [
           "Если исследование зависло, передаёт его другому врачу, а сложное — на второе чтение.",
@@ -253,6 +253,30 @@
       {
         "from": [
           4
+        ],
+        "s": 1,
+        "n": [
+          "Назначить второе чтение",
+          "Assign a second read"
+        ],
+        "w": [
+          "Заведующий центром",
+          "Reading center director"
+        ],
+        "x": "human",
+        "r": 3000,
+        "b": [
+          1,
+          250
+        ],
+        "t": [
+          "Получает от агента готовый список сложных и спорных случаев. Искать их самому больше не нужно.",
+          "Gets a ready list of complex and disputed cases from the agent. No more hunting for them."
+        ]
+      },
+      {
+        "from": [
+          5
         ],
         "s": 2,
         "n": [
@@ -291,30 +315,6 @@
           "Рассказывает, что увидел, и не ждёт, пока прочитают заключение.",
           "Tells them what’s on the scan without waiting for someone to open the report."
         ]
-      },
-      {
-        "from": [
-          5
-        ],
-        "s": 2,
-        "n": [
-          "Назначить второе чтение",
-          "Assign a second read"
-        ],
-        "w": [
-          "Заведующий центром",
-          "Reading center director"
-        ],
-        "x": "human",
-        "r": 3000,
-        "b": [
-          1,
-          250
-        ],
-        "t": [
-          "Получает от агента готовый список сложных и спорных случаев. Искать их самому больше не нужно.",
-          "Gets a ready list of complex and disputed cases from the agent. No more hunting for them."
-        ]
       }
     ],
     "end": [
@@ -323,7 +323,7 @@
     ]
   },
   "lg08-02": {
-    "ru": "63e0c48b7d",
+    "ru": "4f7a4f44e9",
     "unit": "day",
     "title": [
       "Как довести до конца обследования / 85% пациентов вместо 55%",
@@ -336,7 +336,7 @@
     "stages": [
       [
         "Назначения",
-        "Prescriptions"
+        "Test orders"
       ],
       [
         "Запись и подготовка",
@@ -473,8 +473,8 @@
         "r": 1800,
         "ns": 1,
         "t": [
-          "Вносит их в МИС, а не выдаёт списком на руки. Что назначить и когда менять план, по-прежнему решает сам.",
-          "Enters them in the EHR instead of handing over a list. Still decides what’s needed and when to change the plan."
+          "Вносит их в карту пациента, а не выдаёт списком на руки. Что назначить и когда менять план, по-прежнему решает сам.",
+          "Enters them in the patient’s chart instead of handing over a list. Still decides what’s needed and when to change the plan."
         ]
       },
       {
@@ -620,7 +620,7 @@
     ]
   },
   "lg08-03": {
-    "ru": "6ac15080e7",
+    "ru": "2d242fa7d6",
     "unit": "day",
     "title": [
       "Как возвращать по снятиям страховых / $1,9 млн в год вместо $750 тыс.",
@@ -632,7 +632,7 @@
     ],
     "stages": [
       [
-        "Акт снятий",
+        "Отчёт о снятиях",
         "Insurer report"
       ],
       [
@@ -648,11 +648,11 @@
       {
         "s": 0,
         "n": [
-          "Разобрать акт страховой",
+          "Разобрать отчёт страховой",
           "Read the insurer’s report"
         ],
         "w": [
-          "Экономист по страхованию",
+          "Специалист по страховым счетам",
           "Denials specialist"
         ],
         "x": "ai",
@@ -673,7 +673,7 @@
           "Find the denial reason"
         ],
         "w": [
-          "Экономист по страхованию",
+          "Специалист по страховым счетам",
           "Denials specialist"
         ],
         "x": "ai",
@@ -683,7 +683,7 @@
           700
         ],
         "t": [
-          "Поднимал акт, договор и гарантийное письмо. Времени хватало только на крупные суммы.",
+          "Поднимал отчёт, договор и гарантийное письмо. Времени хватало только на крупные суммы.",
           "Pulled up the report, the contract and the prior authorization. There was only time for the big amounts."
         ]
       },
@@ -715,7 +715,7 @@
           "Write the appeal"
         ],
         "w": [
-          "Экономист по страхованию",
+          "Специалист по страховым счетам",
           "Denials specialist"
         ],
         "x": "ai",
@@ -736,7 +736,7 @@
           "File it and negotiate"
         ],
         "w": [
-          "Экономист по страхованию",
+          "Специалист по страховым счетам",
           "Denials specialist"
         ],
         "x": "human",
@@ -761,7 +761,7 @@
           "Track denial reasons"
         ],
         "w": [
-          "Экономист по страхованию",
+          "Специалист по страховым счетам",
           "Denials specialist"
         ],
         "x": "ai",
@@ -783,11 +783,11 @@
         ],
         "s": 0,
         "n": [
-          "Разобрать акт страховой",
+          "Разобрать отчёт страховой",
           "Read the insurer’s report"
         ],
         "w": [
-          "Агент разбора актов снятий",
+          "Агент разбора снятий",
           "Denial review agent"
         ],
         "x": "ai",
@@ -811,7 +811,7 @@
           "Find the denial reason"
         ],
         "w": [
-          "Агент разбора актов снятий",
+          "Агент разбора снятий",
           "Denial review agent"
         ],
         "x": "ai",
@@ -821,8 +821,8 @@
           60
         ],
         "t": [
-          "По каждой услуге сверяет запись врача в МИС, гарантийное письмо, программу страховки и договор.",
-          "Checks every service against the doctor’s notes in the EHR, the prior authorization, the plan and the contract."
+          "По каждой услуге сверяет запись врача в карте, гарантийное письмо, программу страховки и договор.",
+          "Checks every service against the doctor’s notes in the chart, the prior authorization, the plan and the contract."
         ]
       },
       {
@@ -869,8 +869,8 @@
           50
         ],
         "t": [
-          "Если сняли зря, прикладывает документы, готовит в ЭДО повторный счёт и следит за сроком ответа.",
-          "If the denial doesn’t hold up, attaches the documents, prepares a corrected claim for EDI and tracks the reply deadline."
+          "Если сняли зря, прикладывает документы, готовит повторный счёт и следит за сроком ответа.",
+          "If the denial doesn’t hold up, attaches the documents, prepares a corrected claim and tracks the reply deadline."
         ]
       },
       {
@@ -883,13 +883,13 @@
           "File it and negotiate"
         ],
         "w": [
-          "Экономист по страхованию",
+          "Специалист по страховым счетам",
           "Denials specialist"
         ],
         "x": "human",
         "r": 900,
         "b": [
-          2,
+          3.0,
           400
         ],
         "t": [
@@ -923,12 +923,12 @@
       }
     ],
     "end": [
-      "Разбор снятий — агентам. Переговоры — экономисту.",
+      "Разбор снятий — агентам. Переговоры — специалисту.",
       "Denial review — to the agents. Negotiations — to the specialist."
     ]
   },
   "lg08-04": {
-    "ru": "cc8f0e095c",
+    "ru": "880ee913c6",
     "unit": "hour",
     "title": [
       "Как готовить выписной эпикриз / за 8 минут вместо 40",
@@ -970,8 +970,8 @@
           1000
         ],
         "t": [
-          "Открывал десятки записей в МИС и копировал оттуда результаты анализов и исследований.",
-          "Opened dozens of entries in the EHR and copied out the labs and imaging."
+          "Открывал десятки записей в карте пациента и копировал оттуда результаты анализов и исследований.",
+          "Opened dozens of entries in the chart and copied out the labs and imaging."
         ]
       },
       {
@@ -1033,8 +1033,8 @@
           330
         ],
         "t": [
-          "Ставил электронную подпись, и эпикриз уходил в государственную медицинскую базу.",
-          "Signed it electronically, and it went to the national health database."
+          "Ставил электронную подпись, и эпикриз уходил пациенту и его семейному врачу.",
+          "Signed it electronically, and it went to the patient and their family doctor."
         ]
       },
       {
@@ -1084,8 +1084,8 @@
           10
         ],
         "t": [
-          "Берёт дневники из МИС, результаты из лабораторной системы, а исследования из PACS.",
-          "Takes progress notes from the EHR, labs from the lab system and imaging from PACS."
+          "Берёт дневники из карты пациента, анализы из лабораторной системы, а исследования из архива снимков.",
+          "Takes progress notes from the chart, labs from the lab system and imaging from the image archive."
         ]
       },
       {
@@ -1192,8 +1192,8 @@
           "Send the summary"
         ],
         "w": [
-          "МИС",
-          "EHR"
+          "Программа клиники",
+          "Clinic software"
         ],
         "x": "system",
         "r": 1800,
@@ -1202,8 +1202,8 @@
           0
         ],
         "t": [
-          "Передаёт его в государственную медицинскую базу, как только врач подписал.",
-          "Sends it to the national health database as soon as the doctor signs."
+          "Передаёт его пациенту и семейному врачу, как только лечащий подписал.",
+          "Sends it to the patient and their family doctor as soon as the attending signs."
         ]
       },
       {
@@ -1234,7 +1234,7 @@
     ]
   },
   "lg08-05": {
-    "ru": "d1a5def540",
+    "ru": "d0bd8fa9b9",
     "unit": "day",
     "title": [
       "Как разбирать нежелательные события в стационарах / за 5 дней вместо 30",
@@ -1304,8 +1304,8 @@
       {
         "s": 1,
         "n": [
-          "Собрать данные из МИС",
-          "Gather the EHR data"
+          "Собрать данные из карты",
+          "Gather the chart data"
         ],
         "w": [
           "Специалист службы качества",
@@ -1441,8 +1441,8 @@
         ],
         "s": 1,
         "n": [
-          "Собрать данные из МИС",
-          "Gather the EHR data"
+          "Собрать данные из карты",
+          "Gather the chart data"
         ],
         "w": [
           "Агент подготовки разбора",
@@ -1524,8 +1524,8 @@
           200
         ],
         "t": [
-          "Получает список со сроками в СЭД и отвечает за каждый пункт.",
-          "Gets a list with deadlines in the document system and is responsible for every item on it."
+          "Получает список со сроками и отвечает за каждый пункт.",
+          "Gets a list with deadlines and is responsible for every item on it."
         ]
       },
       {
@@ -1559,15 +1559,15 @@
     ]
   },
   "lg08-06": {
-    "ru": "9d1a65c9c5",
+    "ru": "3fd6e3e0e1",
     "unit": "day",
     "title": [
-      "Как сократить отказы реестра медицинских документов / в 6 раз",
-      "How to cut rejections from the medical records registry / 6x"
+      "Как сократить возвраты медицинских документов с ошибками / в 6 раз",
+      "How to cut medical document rejections / 6x"
     ],
     "kc": [
-      "отказы реестра",
-      "registry rejections"
+      "возвраты с ошибкой",
+      "document rejections"
     ],
     "stages": [
       [
@@ -1575,8 +1575,8 @@
         "Document"
       ],
       [
-        "Отправка в реестр",
-        "Sending to registry"
+        "Отправка в базу",
+        "Submission"
       ],
       [
         "Отказы",
@@ -1601,8 +1601,8 @@
           300
         ],
         "t": [
-          "Менял их в МИС вручную и с опозданием, поэтому документы уходили со старыми кодами.",
-          "Loaded them into the EHR by hand and always behind schedule, so documents went out with outdated codes."
+          "Менял их в программе клиники вручную и с опозданием, поэтому документы уходили со старыми кодами.",
+          "Loaded them into the clinic software by hand and always behind schedule, so documents went out with outdated codes."
         ]
       },
       {
@@ -1622,8 +1622,8 @@
           700
         ],
         "t": [
-          "Раз в неделю забирал сразу всю пачку. С ошибками из реестра возвращались 12% документов.",
-          "Pulled the whole batch from the registry once a week. 12% of documents came back with errors."
+          "Раз в неделю забирал сразу всю пачку. С ошибками из общей базы возвращались 12% документов.",
+          "Pulled the whole batch once a week. 12% of documents came back with errors."
         ]
       },
       {
@@ -1643,15 +1643,15 @@
           2800
         ],
         "t": [
-          "Искал причину у каждого документа: устаревший справочник, нет личного номера, неверный код должности.",
-          "Went document by document: an outdated code set, a missing staff ID, a wrong job code."
+          "Искал причину у каждого документа: устаревший справочник, нет номера лицензии, неверный код специальности.",
+          "Went document by document: an outdated code set, a missing license number, a wrong specialty code."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Дописать номер и должность",
-          "Add staff ID and job code"
+          "Дописать данные врача",
+          "Fill in the doctor’s details"
         ],
         "w": [
           "Администратор филиала",
@@ -1664,8 +1664,8 @@
           4200
         ],
         "t": [
-          "Около трёх минут на документ, а таких документов было 84 тысячи в месяц.",
-          "About three minutes per document, and there were 84,000 of them a month."
+          "Номер лицензии и код специальности искал сам. Около трёх минут на документ, а таких было 84 тысячи в месяц.",
+          "Looked up the license number and specialty code. About three minutes per document, and there were 84,000 of them a month."
         ]
       },
       {
@@ -1700,8 +1700,8 @@
           "Check what got through"
         ],
         "w": [
-          "Ответственный за реестр",
-          "Registry lead"
+          "Ответственный за передачу данных",
+          "Data exchange lead"
         ],
         "x": "human",
         "r": 1500,
@@ -1710,8 +1710,8 @@
           360
         ],
         "t": [
-          "Сводил вручную цифры по 45 юрлицам, а риск претензий при проверках рос.",
-          "Added up the numbers for 45 legal entities by hand, while the risk of trouble at inspections grew."
+          "Сводил вручную цифры по 45 филиалам, а риск претензий при проверках рос.",
+          "Added up the numbers for 45 branches by hand, while the risk of trouble at inspections grew."
         ]
       }
     ],
@@ -1736,8 +1736,8 @@
           40
         ],
         "t": [
-          "Сверяет каждый документ со схемами и государственными справочниками, пока он ещё не ушёл.",
-          "Compares each document with the schemas and the national code sets while it can still be fixed."
+          "Сверяет каждый документ с правилами базы и свежими справочниками, пока он ещё не ушёл.",
+          "Compares each document with the exchange’s rules and the current code sets while it can still be fixed."
         ]
       },
       {
@@ -1746,8 +1746,8 @@
         ],
         "s": 0,
         "n": [
-          "Дописать номер и должность",
-          "Add staff ID and job code"
+          "Дописать данные врача",
+          "Fill in the doctor’s details"
         ],
         "w": [
           "Агент проверки документов перед отправкой",
@@ -1760,8 +1760,8 @@
           20
         ],
         "t": [
-          "Сам берёт их из МИС, реестра медработников и кадровой системы.",
-          "Gets them from the EHR, the medical staff registry and the HR system on its own."
+          "Номер лицензии и специальность сам берёт из программы клиники, кадровой системы и реестра врачей.",
+          "Gets the license number and specialty from the clinic software, the HR system and the physician registry on its own."
         ]
       },
       {
@@ -1781,32 +1781,8 @@
           20
         ],
         "t": [
-          "Видит, какие документы не попали в реестр, и считает их по каждому юрлицу.",
-          "Sees which documents didn’t reach the registry and counts them for each legal entity."
-        ]
-      },
-      {
-        "from": [
-          5
-        ],
-        "s": 1,
-        "n": [
-          "Проверить, всё ли дошло",
-          "Check what got through"
-        ],
-        "w": [
-          "Ответственный за реестр",
-          "Registry lead"
-        ],
-        "x": "human",
-        "r": 1500,
-        "b": [
-          2,
-          150
-        ],
-        "t": [
-          "Открывает готовую сводку по 45 юрлицам и разбирается с отстающими.",
-          "Opens a ready summary for all 45 legal entities and deals with the ones falling behind."
+          "Видит, какие документы не дошли до общей базы, и считает их по каждому филиалу.",
+          "Sees which documents didn’t get through and counts them for each branch."
         ]
       },
       {
@@ -1874,8 +1850,32 @@
           500
         ],
         "t": [
-          "Агент уже объяснил, в чём дело. Остаётся исправить ошибку и настроить МИС.",
-          "The agent has already explained what’s wrong. What’s left is to fix the error and adjust the EHR."
+          "Агент уже объяснил, в чём дело. Остаётся исправить ошибку и настроить программу клиники.",
+          "The agent has already explained what’s wrong. What’s left is to fix the error and adjust the clinic software."
+        ]
+      },
+      {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Проверить, всё ли дошло",
+          "Check what got through"
+        ],
+        "w": [
+          "Ответственный за передачу данных",
+          "Data exchange lead"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          2,
+          150
+        ],
+        "t": [
+          "Открывает готовую сводку по 45 филиалам и разбирается с отстающими.",
+          "Opens a ready summary for all 45 branches and deals with the ones falling behind."
         ]
       }
     ],
@@ -1885,7 +1885,7 @@
     ]
   },
   "lg08-07": {
-    "ru": "f6b753332b",
+    "ru": "21c7ed5563",
     "unit": "day",
     "title": [
       "Как сократить жалобы пациентов в надзор и суд / в 4 раза",
@@ -2086,8 +2086,8 @@
           300
         ],
         "t": [
-          "Отправляет запрос филиалу через СЭД и сам напоминает о сроке.",
-          "Sends the request through the document system and follows up on the deadline itself."
+          "Отправляет запрос филиалу и сам напоминает о сроке.",
+          "Sends the request and follows up on the deadline itself."
         ]
       },
       {
@@ -2111,8 +2111,8 @@
         ],
         "par": 1,
         "t": [
-          "Берёт её прямо из МИС, не дожидаясь ответа филиала.",
-          "Takes the extract straight from the EHR without waiting for the branch."
+          "Берёт её прямо из программы клиники, не дожидаясь ответа филиала.",
+          "Takes the extract straight from the clinic software without waiting for the branch."
         ]
       },
       {
@@ -2159,8 +2159,8 @@
           50
         ],
         "t": [
-          "Составляет черновик с учётом закона о защите прав потребителей и следит за сроками.",
-          "Drafts it with consumer protection law in mind and keeps track of the deadlines."
+          "Составляет черновик с учётом прав пациента и следит за сроками.",
+          "Drafts it with patient rights in mind and keeps track of the deadlines."
         ]
       },
       {
@@ -2215,15 +2215,15 @@
     ]
   },
   "lg08-08": {
-    "ru": "132e26051a",
+    "ru": "42c4b3ab3a",
     "unit": "day",
     "title": [
-      "Как сократить долю медработников с просроченной аккредитацией / в 5 раз",
+      "Как сократить долю медработников с просроченным допуском / в 5 раз",
       "How to cut expired medical staff credentials / 5x"
     ],
     "kc": [
-      "без аккредитации",
-      "lapsed accreditation"
+      "просрочен допуск",
+      "expired credentials"
     ],
     "stages": [
       [
@@ -2231,8 +2231,8 @@
         "Deadlines"
       ],
       [
-        "Баллы и портфолио",
-        "CME, portfolio"
+        "Баллы и документы",
+        "CME and paperwork"
       ],
       [
         "Допуск",
@@ -2257,8 +2257,8 @@
           450
         ],
         "t": [
-          "В каждом филиале была своя таблица с аккредитацией, баллами за обучение и медосмотрами.",
-          "Every branch had its own spreadsheet with credentials, CME credits and health checkups."
+          "В каждом филиале была своя таблица с лицензиями, баллами за обучение и медосмотрами.",
+          "Every branch had its own spreadsheet with licenses, CME credits and health checkups."
         ]
       },
       {
@@ -2306,8 +2306,8 @@
       {
         "s": 1,
         "n": [
-          "Собрать портфолио",
-          "Put the portfolio together"
+          "Собрать документы",
+          "Put the paperwork together"
         ],
         "w": [
           "Медработник",
@@ -2320,15 +2320,15 @@
           1800
         ],
         "t": [
-          "Документы и отчёт о работе готовил вручную, около 12 часов.",
-          "Prepared the documents and the work report by hand. It took about 12 hours."
+          "Сертификаты и отчёт о работе собирал вручную, около 12 часов.",
+          "Gathered certificates and wrote the work report by hand. It took about 12 hours."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Пройти аккредитацию",
-          "Get recertified"
+          "Продлить лицензию",
+          "Renew the license"
         ],
         "w": [
           "Медработник",
@@ -2342,7 +2342,7 @@
         ],
         "t": [
           "Сам подавал документы в комиссию и ждал решения.",
-          "Submitted the documents to the certification board and waited for a decision."
+          "Submitted everything to the licensing board and waited for a decision."
         ]
       },
       {
@@ -2362,8 +2362,8 @@
           375
         ],
         "t": [
-          "Смотрел в те же таблицы, поэтому 3,5% медработников работали с истёкшей аккредитацией.",
-          "Looked at the same spreadsheets, so 3.5% of medical staff worked with expired credentials."
+          "Смотрел в те же таблицы, поэтому 3,5% медработников работали с просроченной лицензией.",
+          "Looked at the same spreadsheets, so 3.5% of medical staff worked with an expired license."
         ]
       }
     ],
@@ -2378,8 +2378,8 @@
           "Track the deadlines"
         ],
         "w": [
-          "Агент сроков аккредитации",
-          "Credential tracking agent"
+          "Агент сроков лицензий",
+          "License tracking agent"
         ],
         "x": "ai",
         "r": 600,
@@ -2402,8 +2402,8 @@
           "Send a reminder"
         ],
         "w": [
-          "Агент сроков аккредитации",
-          "Credential tracking agent"
+          "Агент сроков лицензий",
+          "License tracking agent"
         ],
         "x": "ai",
         "r": 600,
@@ -2446,12 +2446,12 @@
         ],
         "s": 1,
         "n": [
-          "Собрать портфолио",
-          "Put the portfolio together"
+          "Собрать документы",
+          "Put the paperwork together"
         ],
         "w": [
-          "Агент портфолио медработника",
-          "Portfolio agent"
+          "Агент документов на продление",
+          "Renewal paperwork agent"
         ],
         "x": "ai",
         "r": 1200,
@@ -2460,7 +2460,7 @@
           300
         ],
         "t": [
-          "Готовит его вместе с отчётом о работе. Медработник только проверяет, около двух часов.",
+          "Готовит их вместе с отчётом о работе. Медработник только проверяет, около двух часов.",
           "Prepares it along with the work report. The clinician only checks it, about two hours."
         ]
       },
@@ -2470,8 +2470,8 @@
         ],
         "s": 2,
         "n": [
-          "Пройти аккредитацию",
-          "Get recertified"
+          "Продлить лицензию",
+          "Renew the license"
         ],
         "w": [
           "Медработник",
@@ -2484,7 +2484,7 @@
           150
         ],
         "t": [
-          "Тут агент не поможет: учиться и сдавать приходится самому.",
+          "Тут агент не поможет: учиться и подтверждать квалификацию приходится самому.",
           "No agent can do this for you: you still have to take the training and pass."
         ]
       },
@@ -2508,15 +2508,15 @@
           150
         ],
         "t": [
-          "Подтверждает по готовому списку. С истёкшей аккредитацией осталось 0,7% вместо 3,5%.",
-          "Signs off from a ready list. Only 0.7% of medical staff have expired credentials now instead of 3.5%."
+          "Подтверждает по готовому списку. С просроченной лицензией осталось 0,7% вместо 3,5%.",
+          "Signs off from a ready list. Only 0.7% of medical staff have an expired license now instead of 3.5%."
         ]
       },
       {
         "s": 2,
         "alt": [
           "Срок истёк?",
-          "Credentials expired?"
+          "License expired?"
         ],
         "n": [
           "Найти замену",
@@ -2529,22 +2529,22 @@
         "x": "human",
         "r": 2500,
         "t": [
-          "Получает от агента список тех, кого нельзя ставить в расписание МИС, и решает, кем закрыть приём.",
-          "Gets a list from the agent of who can’t be scheduled in the EHR and decides who covers."
+          "Получает от агента список тех, кого нельзя ставить в расписание, и решает, кем закрыть приём.",
+          "Gets a list from the agent of who can’t be scheduled and decides who covers."
         ]
       }
     ],
     "end": [
-      "Сроки и портфолио — агентам. Аккредитация — медработнику.",
-      "Deadlines and portfolios — to the agents. Recertification — to the clinician."
+      "Сроки и документы — агентам. Продление лицензии — медработнику.",
+      "Deadlines and paperwork — to the agents. License renewal — to the clinician."
     ]
   },
   "lg08-09": {
-    "ru": "8188ec7e72",
+    "ru": "9043df96a4",
     "unit": "hour",
     "title": [
       "Как переносить документы пациента в электронную карту / в 5 раз быстрее",
-      "How to get patient paperwork into the EHR / 5x faster"
+      "How to get patient paperwork into the chart / 5x faster"
     ],
     "kc": [
       "время разбора",
@@ -2737,8 +2737,8 @@
           10
         ],
         "t": [
-          "Диагнозы по МКБ-10, гистология, схемы лечения, препараты и анализы. У каждого — дата и ссылка на страницу.",
-          "ICD-10 diagnoses, pathology, treatment regimens, drugs and lab results. Each has a date and a link to the page."
+          "Диагнозы, гистология, схемы лечения, препараты и анализы. У каждого — дата и ссылка на страницу.",
+          "Diagnoses, pathology, treatment regimens, drugs and lab results. Each has a date and a link to the page."
         ]
       },
       {
@@ -3011,12 +3011,12 @@
         "x": "ai",
         "r": 500,
         "b": [
-          0.5,
+          6.0,
           30
         ],
         "t": [
-          "Принимает их фото или файлом и сразу видит, чего не хватает и что просрочено.",
-          "Takes them as photos or files and sees right away what’s missing or out of date."
+          "Пациент сдаёт их к датам из списка и присылает фото или файл. Агент сразу видит, чего не хватает и что просрочено.",
+          "The patient gets tested by the dates on the list and sends a photo or a file. The agent sees right away what’s missing or out of date."
         ]
       },
       {

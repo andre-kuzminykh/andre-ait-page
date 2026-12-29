@@ -355,6 +355,30 @@ def test_case_country_neutral():
     assert BF.USD_RUB == 80 and _story().money("ru", 4970000 / BF.USD_RUB) == "$62\u00a0125" and _story().money("en", 4970000 / BF.USD_RUB) == "$62,125"
 
 
+def test_cases_are_realistic():
+    """FR-SITE357 (владелец 29.12: «проверь что все кейсы реалистично»): объём сходится с часами людей, один процесс не съедает время всей
+    компании, людям остаётся работа, показатель — в пределах жизни. Число, которое выглядит ошибкой, но верно, — в real-ok.json с причиной."""
+    import build_case_flows as BF
+    sys.path.insert(0, os.path.join(_ROOT, "tools", "cases", "kit"))
+    import realkit as RK
+    ok = json.loads(_read("tools/cases/kit/real-ok.json"))
+    idx, flows = {c[0]: c for c in json.loads(_read("assets/cases/ru.json"))["cases"]}, BF.load_flows()
+    bad, used = [], set()
+    for cid, f in flows.items():
+        for b in RK.numbers(idx[cid], f)[1]:
+            used.add(cid)
+            if len(ok.get(cid, "")) < 20:
+                bad.append("%s %s" % (cid, b))
+    assert not bad, (len(bad), bad[:20])
+    assert not set(ok) - used, ("причина есть, а находки уже нет", sorted(set(ok) - used))
+    # сама проверка ловит то, ради чего написана: восемь человек не могут отдать одному процессу больше, чем работают
+    c = list(idx["m06-03"])
+    c[4], c[5] = "Таможенный представитель, 8 декларантов", "≈350 деклараций в месяц"
+    f = json.loads(json.dumps(flows["m06-03"]))
+    f["ops"][0]["a"][1] = 1500
+    assert any("времени всех" in b for b in RK.numbers(c, f)[1])
+
+
 def test_case_nuance_on_page():
     """FR-SITE297, ред. 29.12: нюанс — одна-две фразы под выводом кейса, один на страницу, на обоих языках, без подписи «Нюанс»."""
     nu = _nuances()

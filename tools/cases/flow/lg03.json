@@ -1,6 +1,6 @@
 {
   "lg03-01": {
-    "ru": "53f459ab27",
+    "ru": "a503f08f9c",
     "unit": "day",
     "title": [
       "Как подключать интернет-магазин к приёму оплаты / за 4 часа вместо 3 дней",
@@ -42,7 +42,7 @@
           1500
         ],
         "t": [
-          "Открывал каждый сайт и смотрел, нет ли запрещённых товаров, есть ли оферта, условия возврата и контакты.",
+          "Открывал каждый сайт и смотрел, нет ли запрещённых товаров, есть ли контакты, условия продажи и возврата.",
           "Opened every site to look for prohibited goods and check the terms of sale, return policy and contact details."
         ]
       },
@@ -173,7 +173,7 @@
           3
         ],
         "t": [
-          "Смотрит товары и цены, оферту, возвраты и контакты. Замечает, если это казино или перепродажа чужих услуг.",
+          "Смотрит товары и цены, условия продажи и возврата, контакты. Замечает, если это казино или перепродажа чужих услуг.",
           "Goes through the products, prices, terms of sale, return policy and contacts. Catches signs of a casino or of reselling someone else’s services."
         ]
       },
@@ -282,8 +282,8 @@
           "Decline the application"
         ],
         "w": [
-          "Сотрудник по ПОД/ФТ",
-          "AML officer"
+          "Сотрудник комплаенса",
+          "Compliance officer"
         ],
         "x": "human",
         "r": 1200,
@@ -312,8 +312,8 @@
           2
         ],
         "t": [
-          "Отправляет его мерчанту по ЭДО сразу после решения, и магазин может принимать оплату.",
-          "Sends it for e-signature right after the decision, and the store can start taking payments."
+          "Сразу после решения отправляет его на электронную подпись. Мерчант подписал — и магазин принимает оплату.",
+          "Sends it for e-signature right after the decision. Once the merchant signs, the store can take payments."
         ]
       }
     ],
@@ -323,7 +323,7 @@
     ]
   },
   "lg03-02": {
-    "ru": "1cfeeb9b84",
+    "ru": "5daf44e95b",
     "unit": "day",
     "title": [
       "Как выигрывать / на 60% больше споров по чарджбэкам",
@@ -453,8 +453,8 @@
           340
         ],
         "t": [
-          "В половине случаев опаздывал, и деньги списывали с мерчанта. Выигрывали 35% споров.",
-          "Missed the deadline half the time, and the merchant lost the money. 35% of disputes were won."
+          "В каждом третьем споре опаздывал, и деньги списывали с мерчанта. Выигрывали 35% споров.",
+          "Missed the deadline on one dispute in three, and the merchant lost the money. 35% of disputes were won."
         ]
       }
     ],
@@ -1121,11 +1121,11 @@
         "r": 1500,
         "b": [
           0.1,
-          20
+          40
         ],
         "t": [
-          "Причина и новый маршрут уже перед глазами, остаётся переключить.",
-          "The cause and the new route are already on screen. All that’s left is to make the switch."
+          "Причина и новый маршрут уже перед глазами. Остаётся переключить платежи, а после сбоя вернуть их обратно.",
+          "The cause and the new route are already on screen. All that’s left is to make the switch and move payments back after the outage."
         ]
       },
       {
@@ -1321,6 +1321,30 @@
     "tobe": [
       {
         "from": [
+          1
+        ],
+        "s": 0,
+        "n": [
+          "Найти платёж и выплату",
+          "Find the payment or payout"
+        ],
+        "w": [
+          "Агент поиска платежей и выплат",
+          "Payment lookup agent"
+        ],
+        "x": "ai",
+        "r": 450,
+        "b": [
+          0.0167,
+          5
+        ],
+        "t": [
+          "Находит операцию в процессинге по номеру, а код отказа объясняет простыми словами.",
+          "Looks up the transaction by its number and explains the decline code in plain words."
+        ]
+      },
+      {
+        "from": [
           0
         ],
         "s": 0,
@@ -1335,36 +1359,12 @@
         "x": "ai",
         "r": 450,
         "b": [
-          0.08,
+          0.0667,
           5
         ],
         "t": [
           "Работает круглосуточно, в Telegram тоже. Ждать до утра больше не нужно.",
           "Works around the clock, on Telegram too. No more waiting until morning."
-        ]
-      },
-      {
-        "from": [
-          1
-        ],
-        "s": 1,
-        "n": [
-          "Найти платёж и выплату",
-          "Find the payment or payout"
-        ],
-        "w": [
-          "Агент поиска платежей и выплат",
-          "Payment lookup agent"
-        ],
-        "x": "ai",
-        "r": 450,
-        "b": [
-          0.02,
-          5
-        ],
-        "t": [
-          "Находит операцию в процессинге по номеру, а код отказа объясняет простыми словами.",
-          "Looks up the transaction by its number and explains the decline code in plain words."
         ]
       },
       {
@@ -1464,7 +1464,7 @@
     ]
   },
   "lg03-06": {
-    "ru": "c86c3f952c",
+    "ru": "b859729dfd",
     "unit": "day",
     "title": [
       "Как в 4 раза сократить потери / на расхождениях сверки с банками",
@@ -1675,6 +1675,27 @@
       {
         "s": 2,
         "n": [
+          "Разобрать сложные случаи",
+          "Work out the hard ones"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 1800,
+        "t": [
+          "Крупные суммы и то, что не подошло ни под один тип. Выясняет с банком сам.",
+          "Takes the large amounts and whatever didn’t fit any type and sorts them out with the bank directly."
+        ],
+        "b": [
+          0.5,
+          90
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
           "Собрать сводку",
           "Compile the summary"
         ],
@@ -1718,27 +1739,6 @@
         ]
       },
       {
-        "s": 2,
-        "alt": [
-          "Крупное расхождение?",
-          "Large discrepancy?"
-        ],
-        "n": [
-          "Разобрать с банком",
-          "Settle it with the bank"
-        ],
-        "w": [
-          "Финансовый контролёр",
-          "Financial controller"
-        ],
-        "x": "human",
-        "r": 1800,
-        "t": [
-          "Берёт его на себя и говорит с банком сам.",
-          "Works this one out directly with the bank."
-        ]
-      },
-      {
         "from": [
           4
         ],
@@ -1769,7 +1769,7 @@
     ]
   },
   "lg03-07": {
-    "ru": "cc207b2538",
+    "ru": "520e7f8827",
     "unit": "day",
     "title": [
       "Как в 4 раза сократить уход клиентов / после неудачного перевода",
@@ -1924,6 +1924,30 @@
     "tobe": [
       {
         "from": [
+          4
+        ],
+        "s": 0,
+        "n": [
+          "Утвердить предложения",
+          "Approve the offers"
+        ],
+        "w": [
+          "Маркетолог",
+          "Marketing manager"
+        ],
+        "x": "human",
+        "r": 900,
+        "b": [
+          0.0,
+          6
+        ],
+        "t": [
+          "Заранее задаёт шаблоны и бюджет скидок. Тариф под каждого клиента агент подбирает сам.",
+          "Sets the templates and the discount budget in advance. The agent then picks the right rate for each customer."
+        ]
+      },
+      {
+        "from": [
           0
         ],
         "s": 0,
@@ -2017,6 +2041,30 @@
       },
       {
         "from": [
+          5
+        ],
+        "s": 1,
+        "n": [
+          "Написать на родном языке",
+          "Write in their language"
+        ],
+        "w": [
+          "Агент предложений на родном языке",
+          "Native-language offers agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Говорит, что случилось и что поддержка уже занимается, или предлагает курс получше. В приложении и Telegram.",
+          "Says what happened and that support is already on it, or offers a better rate. In the app and on Telegram."
+        ]
+      },
+      {
+        "from": [
           3
         ],
         "s": 1,
@@ -2035,56 +2083,8 @@
           400
         ],
         "t": [
-          "Успевает, пока клиент ещё не ушёл к конкуренту.",
-          "Gets to it before the customer goes to a competitor."
-        ]
-      },
-      {
-        "from": [
-          4
-        ],
-        "s": 2,
-        "n": [
-          "Утвердить предложения",
-          "Approve the offers"
-        ],
-        "w": [
-          "Маркетолог",
-          "Marketing manager"
-        ],
-        "x": "human",
-        "r": 900,
-        "b": [
-          1,
-          6
-        ],
-        "t": [
-          "Задаёт шаблоны и бюджет скидок, а тариф под каждого клиента агент подбирает сам.",
-          "Sets the templates and the discount budget, and the agent picks the right rate for each customer."
-        ]
-      },
-      {
-        "from": [
-          5
-        ],
-        "s": 2,
-        "n": [
-          "Написать на родном языке",
-          "Write in their language"
-        ],
-        "w": [
-          "Агент предложений на родном языке",
-          "Native-language offers agent"
-        ],
-        "x": "ai",
-        "r": 900,
-        "b": [
-          0.1,
-          1
-        ],
-        "t": [
-          "По-узбекски, по-таджикски или по-киргизски, в приложении и Telegram. После сбоя уходят 8% клиентов вместо 33%.",
-          "In Uzbek, Tajik or Kyrgyz, in the app and on Telegram. 8% of customers leave after a failure instead of 33%."
+          "Успевает, пока клиент не ушёл к конкуренту. После неудачного перевода уходят 8% клиентов вместо 33%.",
+          "Gets to it before the customer goes to a competitor. After a failed transfer, 8% of customers leave instead of 33%."
         ]
       }
     ],
@@ -2389,10 +2389,10 @@
     ]
   },
   "lg03-09": {
-    "ru": "24e205ff16",
+    "ru": "b988419304",
     "unit": "day",
     "title": [
-      "Как в 4 раза сократить отклонения / портфелей ДУ от модели стратегии",
+      "Как в 4 раза сократить отклонения / портфелей клиентов от модели стратегии",
       "How to cut portfolio drift / from the strategy model 4x"
     ],
     "kc": [
@@ -2593,7 +2593,7 @@
           2
         ],
         "t": [
-          "Оформляет их прямо в учётной системе УК и поясняет каждое исключение.",
+          "Оформляет их прямо в учётной системе компании и поясняет каждое исключение.",
           "Sets them up right in the firm’s accounting system and explains every exception."
         ]
       },
@@ -2673,7 +2673,7 @@
     ]
   },
   "lg03-10": {
-    "ru": "15d5eb7576",
+    "ru": "7045065fbc",
     "unit": "day",
     "title": [
       "Как в 4 раза сократить штрафы / за нарушения мерчантов",
@@ -2895,8 +2895,8 @@
           1
         ],
         "t": [
-          "Складывает доказательства в таск-трекер и ищет мерчанта в перечнях финмониторинга.",
-          "Puts the evidence in the task tracker and checks the merchant against AML watchlists."
+          "Складывает доказательства в таск-трекер и проверяет мерчанта по санкционным и стоп-спискам.",
+          "Puts the evidence in the task tracker and checks the merchant against sanctions lists and blocklists."
         ]
       },
       {

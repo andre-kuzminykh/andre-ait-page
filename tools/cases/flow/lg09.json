@@ -1,10 +1,10 @@
 {
   "lg09-01": {
-    "ru": "2441421092",
+    "ru": "57d6e309af",
     "unit": "day",
     "title": [
-      "Как подбирать замену импортным комплектующим / за 3 недели вместо 12",
-      "How to find substitutes for imported parts / in 3 weeks instead of 12"
+      "Как подбирать замену дефицитным комплектующим / за 3 недели вместо 12",
+      "How to find substitutes for hard-to-get parts / in 3 weeks instead of 12"
     ],
     "kc": [
       "срок подбора",
@@ -28,7 +28,7 @@
       {
         "s": 0,
         "n": [
-          "Выписать параметры из КД",
+          "Выписать параметры детали",
           "Pull specs from drawings"
         ],
         "w": [
@@ -137,7 +137,7 @@
       {
         "s": 2,
         "n": [
-          "Утвердить изменение КД",
+          "Утвердить замену",
           "Approve the design change"
         ],
         "w": [
@@ -163,7 +163,7 @@
         ],
         "s": 0,
         "n": [
-          "Выписать параметры из КД",
+          "Выписать параметры детали",
           "Pull specs from drawings"
         ],
         "w": [
@@ -177,7 +177,7 @@
           20
         ],
         "t": [
-          "Берёт их из PLM и спецификации в ERP и тут же сверяет позицию со справочником НСИ.",
+          "Берёт их из PLM и спецификации в ERP и тут же сверяет позицию со справочником материалов.",
           "Takes them from PLM and the bill of materials in the ERP and checks the part against master data."
         ]
       },
@@ -283,7 +283,7 @@
         ],
         "s": 2,
         "n": [
-          "Утвердить изменение КД",
+          "Утвердить замену",
           "Approve the design change"
         ],
         "w": [
@@ -329,7 +329,7 @@
     ]
   },
   "lg09-02": {
-    "ru": "1347e61c2d",
+    "ru": "58a038db25",
     "unit": "day",
     "title": [
       "Как сократить потери от срывов поставок сырья / в 4 раза",
@@ -481,8 +481,8 @@
           20
         ],
         "t": [
-          "Каждый день следит за критичными: отчётность, суды, взыскания, новости. Данные берёт в налоговой, судах и сервисе проверки контрагентов.",
-          "Goes over the critical ones every day: financials, lawsuits, judgments, news. Pulls data from tax and court records and a vendor screening service."
+          "Каждый день следит за критичными: отчётность, суды, взыскания, новости. Данные — из реестра компаний, судов и сервиса проверки контрагентов.",
+          "Goes over the critical ones every day: financials, lawsuits, judgments, news. Pulls data from company and court records and a vendor screening service."
         ]
       },
       {
@@ -609,7 +609,7 @@
     ]
   },
   "lg09-03": {
-    "ru": "a7394e83e9",
+    "ru": "333784a0dc",
     "unit": "day",
     "title": [
       "Как закрывать внутригрупповые сверки / за 2 дня вместо 12",
@@ -651,8 +651,8 @@
           300
         ],
         "t": [
-          "Брал документы из ERP своего завода и рассылал коллегам в другие юрлица.",
-          "Pulled documents from the plant’s own ERP and emailed them to colleagues at the other entities."
+          "Брал документы из ERP своего завода и рассылал коллегам на остальные.",
+          "Pulled documents from the plant’s own ERP and emailed them to colleagues at the other plants."
         ]
       },
       {
@@ -708,8 +708,8 @@
           "Post adjustments"
         ],
         "w": [
-          "Главный бухгалтер юрлица",
-          "Entity controller"
+          "Главный бухгалтер завода",
+          "Plant controller"
         ],
         "x": "human",
         "r": 1800,
@@ -765,7 +765,7 @@
           40
         ],
         "t": [
-          "Делает это каждый день: берёт из ERP, ЭДО и банк-клиента отгрузки, отчёты о переработке, продажи и платежи.",
+          "Делает это каждый день: берёт из ERP, электронных накладных и онлайн-банка отгрузки, отчёты о переработке, продажи и платежи.",
           "Does it every day, using shipments, processing reports, sales and payments from the ERPs, EDI and online banking."
         ]
       },
@@ -824,8 +824,8 @@
           "Post adjustments"
         ],
         "w": [
-          "Главный бухгалтер юрлица",
-          "Entity controller"
+          "Главный бухгалтер завода",
+          "Plant controller"
         ],
         "x": "human",
         "r": 1800,
@@ -1069,8 +1069,32 @@
           10
         ],
         "t": [
-          "Технологи, снабжение и склад получают в СЭД список того, что именно поменять.",
+          "Технологи, снабжение и склад получают в системе документооборота список: что именно поменять.",
           "Process engineers, purchasing and the warehouse get a list in the document system of exactly what to change."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Не пускать старую версию",
+          "Block old-version batches"
+        ],
+        "w": [
+          "Агент контроля внедрения",
+          "Rollout tracking agent"
+        ],
+        "x": "ai",
+        "r": 900,
+        "b": [
+          0.1,
+          10
+        ],
+        "t": [
+          "Пока изменение не внедрено, запустить партию по старому чертежу нельзя.",
+          "Until the change is in place, nobody can start a batch from the old drawing."
         ]
       },
       {
@@ -1092,6 +1116,27 @@
         "t": [
           "Объясняет технологу, что имел в виду.",
           "Explains to the process engineer what was meant."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Решить судьбу запасов",
+          "Decide on old stock"
+        ],
+        "w": [
+          "Главный технолог",
+          "Chief process engineer"
+        ],
+        "x": "human",
+        "r": 2500,
+        "b": [
+          1.5,
+          200
+        ],
+        "t": [
+          "Выбирает: использовать то, что осталось от старой версии, или доработать.",
+          "Chooses whether to use up what’s left of the old version or rework it."
         ]
       },
       {
@@ -1117,51 +1162,6 @@
           "По-прежнему делает это сам, но уже не ищет, что затронуто: список в задании.",
           "Still does this, but no longer hunts for what’s affected: the list is in the task."
         ]
-      },
-      {
-        "s": 2,
-        "n": [
-          "Решить судьбу запасов",
-          "Decide on old stock"
-        ],
-        "w": [
-          "Главный технолог",
-          "Chief process engineer"
-        ],
-        "x": "human",
-        "r": 2500,
-        "b": [
-          1.5,
-          200
-        ],
-        "t": [
-          "Выбирает: использовать то, что осталось от старой версии, или доработать.",
-          "Chooses whether to use up what’s left of the old version or rework it."
-        ]
-      },
-      {
-        "from": [
-          4
-        ],
-        "s": 2,
-        "n": [
-          "Не пускать старую версию",
-          "Block old-version batches"
-        ],
-        "w": [
-          "Агент контроля внедрения",
-          "Rollout tracking agent"
-        ],
-        "x": "ai",
-        "r": 900,
-        "b": [
-          0.1,
-          10
-        ],
-        "t": [
-          "Пока изменение не внедрено, запустить партию по старому чертежу нельзя.",
-          "Until the change is in place, nobody can start a batch from the old drawing."
-        ]
       }
     ],
     "end": [
@@ -1170,7 +1170,7 @@
     ]
   },
   "lg09-05": {
-    "ru": "4a97064e78",
+    "ru": "63112f31ca",
     "unit": "day",
     "title": [
       "Как сократить повторный брак комплектующих от поставщиков / в 5 раз",
@@ -1202,7 +1202,7 @@
           "Write up the defect"
         ],
         "w": [
-          "Контролёр ОТК",
+          "Контролёр качества",
           "QC inspector"
         ],
         "x": "human",
@@ -1316,7 +1316,7 @@
           "Write up the defect"
         ],
         "w": [
-          "Контролёр ОТК",
+          "Контролёр качества",
           "QC inspector"
         ],
         "x": "human",
@@ -1326,7 +1326,7 @@
           90
         ],
         "t": [
-          "Фотографирует в мобильном приложении ОТК и наговаривает, что не так. Пять минут вместо получаса.",
+          "Фотографирует в мобильном приложении и наговаривает, что не так. Пять минут вместо получаса.",
           "Takes photos and dictates the description into the QC app. Five minutes instead of half an hour."
         ]
       },
@@ -1415,12 +1415,12 @@
         "x": "ai",
         "r": 1000,
         "b": [
-          0.2,
+          3.0,
           10
         ],
         "t": [
-          "Смотрит, названа ли коренная причина и есть ли меры. Отписку возвращает поставщику.",
-          "Looks for a root cause and corrective actions. Boilerplate goes back to the supplier."
+          "Как только поставщик его прислал, смотрит, названа ли коренная причина и есть ли меры. Отписку возвращает.",
+          "As soon as the supplier sends it, looks for a root cause and corrective actions. Boilerplate goes back."
         ]
       },
       {
@@ -1804,14 +1804,14 @@
     ]
   },
   "lg09-07": {
-    "ru": "31f0358551",
+    "ru": "a62be87d33",
     "unit": "hour",
     "title": [
-      "Как сократить нарушения в нарядах-допусках на опасные работы / в 4 раза",
+      "Как сократить нарушения в разрешениях на опасные работы / в 4 раза",
       "How to cut violations in hazardous-work permits / 4x"
     ],
     "kc": [
-      "нарушения в нарядах",
+      "доля нарушений",
       "permit violations"
     ],
     "stages": [
@@ -1832,11 +1832,11 @@
       {
         "s": 0,
         "n": [
-          "Набрать наряд по образцу",
+          "Заполнить разрешение",
           "Type up the permit"
         ],
         "w": [
-          "Производитель работ",
+          "Бригадир",
           "Work supervisor"
         ],
         "x": "ai",
@@ -1846,7 +1846,7 @@
           7700
         ],
         "t": [
-          "Брал старый и правил под новое задание, по часу на каждый. Идут ли рядом другие работы, никто не проверял.",
+          "Брал старое и правил под новое задание, по часу на каждое. Идут ли рядом другие работы, никто не проверял.",
           "Took an old one and edited it for the new job, an hour each time. Nobody checked for other work nearby."
         ]
       },
@@ -1857,7 +1857,7 @@
           "Check crew certifications"
         ],
         "w": [
-          "Выдающий наряд",
+          "Ответственный за выдачу",
           "Permit issuer"
         ],
         "x": "ai",
@@ -1878,7 +1878,7 @@
           "Collect sign-offs"
         ],
         "w": [
-          "Производитель работ",
+          "Бригадир",
           "Work supervisor"
         ],
         "x": "ai",
@@ -1903,7 +1903,7 @@
           "Inspect and sign"
         ],
         "w": [
-          "Выдающий и допускающий",
+          "Ответственный и мастер цеха",
           "Issuer and area supervisor"
         ],
         "x": "human",
@@ -1920,11 +1920,11 @@
       {
         "s": 2,
         "n": [
-          "Закрыть наряд",
+          "Закрыть разрешение",
           "Close the permit"
         ],
         "w": [
-          "Производитель работ",
+          "Бригадир",
           "Work supervisor"
         ],
         "x": "ai",
@@ -1934,7 +1934,7 @@
           1155
         ],
         "t": [
-          "За сроками следил по журналу. На проверках нарушения находили в 12% нарядов.",
+          "За сроками следил по журналу. На проверках нарушения находили в 12% разрешений.",
           "Tracked deadlines in a logbook. Inspections turned up violations in 12% of permits."
         ]
       }
@@ -1947,7 +1947,7 @@
           "Request a permit"
         ],
         "w": [
-          "Производитель работ",
+          "Бригадир",
           "Work supervisor"
         ],
         "x": "human",
@@ -1957,7 +1957,7 @@
           770
         ],
         "t": [
-          "Делает это прямо в цехе. Раньше на один наряд уходил час.",
+          "Делает это прямо в цехе. Раньше на одно разрешение уходил час.",
           "Does it at a terminal right on the shop floor. It used to take an hour each time."
         ]
       },
@@ -2017,7 +2017,7 @@
           "Collect sign-offs"
         ],
         "w": [
-          "Агент согласования и закрытия нарядов",
+          "Агент согласования и закрытия разрешений",
           "Permit routing agent"
         ],
         "x": "ai",
@@ -2027,8 +2027,8 @@
           20
         ],
         "t": [
-          "Отправляет наряд энергетику и пожарной охране через СЭД. Ходить с бумагой не нужно.",
-          "Sends the permit to the electrical supervisor and the fire safety team through the document system. No more walking it around."
+          "Отправляет разрешение энергетику и пожарной охране на электронную подпись. Ходить с бумагой не нужно.",
+          "Sends the permit to the electrical supervisor and the fire safety team for e-signature. No more walking it around."
         ]
       },
       {
@@ -2041,7 +2041,7 @@
           "Inspect and sign"
         ],
         "w": [
-          "Выдающий и допускающий",
+          "Ответственный и мастер цеха",
           "Issuer and area supervisor"
         ],
         "x": "human",
@@ -2061,11 +2061,11 @@
         ],
         "s": 2,
         "n": [
-          "Закрыть наряд",
+          "Закрыть разрешение",
           "Close the permit"
         ],
         "w": [
-          "Агент согласования и закрытия нарядов",
+          "Агент согласования и закрытия разрешений",
           "Permit routing agent"
         ],
         "x": "ai",
@@ -2075,8 +2075,8 @@
           10
         ],
         "t": [
-          "Следит за сроком и напоминает. Незакрытых больше не остаётся.",
-          "Keeps an eye on the deadline and sends a reminder, so none are left open."
+          "Следит за сроком и напоминает бригадиру. Незакрытые теперь редкость.",
+          "Keeps an eye on the deadline and reminds the work supervisor. Permits rarely stay open now."
         ]
       },
       {
@@ -2097,13 +2097,13 @@
         ],
         "par": 1,
         "t": [
-          "Нарушения находит в 3% нарядов вместо 12%.",
+          "Нарушения находит в 3% разрешений вместо 12%.",
           "Finds violations in 3% of permits instead of 12%."
         ]
       }
     ],
     "end": [
-      "Проверка нарядов — агентам. Осмотр места — выдающему наряд.",
+      "Проверка разрешений — агентам. Осмотр места — ответственному.",
       "Permit checks — to the agents. Site inspection — to the permit issuer."
     ]
   },
@@ -2412,7 +2412,7 @@
     ]
   },
   "lg09-09": {
-    "ru": "efd6bc7cb3",
+    "ru": "2ddfda85ff",
     "unit": "day",
     "title": [
       "Как готовить экологическую отчётность площадки / за 4 дня вместо 20",
@@ -2451,7 +2451,7 @@
         "r": 1100,
         "a": [
           6,
-          400
+          100
         ],
         "t": [
           "Выписывал цифры из лабораторных журналов вручную.",
@@ -2472,7 +2472,7 @@
         "r": 1100,
         "a": [
           3,
-          200
+          50
         ],
         "t": [
           "Собирал отдельно от лабораторных данных, вместе с объёмами производства. Друг с другом их никто не сверял.",
@@ -2493,7 +2493,7 @@
         "r": 1100,
         "a": [
           5,
-          280
+          70
         ],
         "t": [
           "Считал в таблице вместе со сбросами. Формулы у каждой площадки были свои.",
@@ -2514,7 +2514,7 @@
         "r": 1100,
         "a": [
           2,
-          80
+          20
         ],
         "t": [
           "Плату за загрязнение считал в той же таблице и тоже вручную.",
@@ -2535,7 +2535,7 @@
         "r": 1100,
         "a": [
           3,
-          200
+          50
         ],
         "t": [
           "Цифры для каждого документа собирал по разным таблицам.",
@@ -2556,7 +2556,7 @@
         "r": 1100,
         "a": [
           1,
-          40
+          10
         ],
         "t": [
           "Отправлял через личный кабинет экологической инспекции. Расхождения с производством всплывали уже на проверках.",
@@ -2583,11 +2583,11 @@
         "r": 1100,
         "b": [
           0.5,
-          20
+          5
         ],
         "t": [
-          "Лабораторные цифры берёт из ЛИМС, учёт отходов и объёмы производства — из ERP.",
-          "Takes lab numbers from the LIMS, and waste records and production volumes from the ERP."
+          "Лабораторные цифры берёт из системы лаборатории, учёт отходов и объёмы производства — из ERP.",
+          "Takes lab numbers from the lab system, and waste records and production volumes from the ERP."
         ]
       },
       {
@@ -2604,7 +2604,7 @@
         "r": 1100,
         "b": [
           0.2,
-          5
+          1
         ],
         "t": [
           "Заодно проверяет разрешения. Расхождения видны до подачи, а не на проверке.",
@@ -2629,7 +2629,7 @@
         "r": 1100,
         "b": [
           0.2,
-          10
+          3
         ],
         "t": [
           "Сбросы тоже считает. Правила теперь одни для всех площадок.",
@@ -2650,7 +2650,7 @@
         "r": 1100,
         "b": [
           2,
-          120
+          30
         ],
         "t": [
           "Выясняет, откуда взялись расхождения и превышения, которые нашёл агент.",
@@ -2695,10 +2695,10 @@
         "r": 1100,
         "b": [
           0.3,
-          10
+          3
         ],
         "t": [
-          "Пишет сразу три черновика: статистику по выбросам, экоконтроль и декларацию.",
+          "Пишет сразу три черновика: отчёт о выбросах, отчёт о замерах и декларацию.",
           "Does all of them at once: the emissions report, the monitoring report and the declaration."
         ]
       },
@@ -2719,7 +2719,7 @@
         "r": 1100,
         "b": [
           1,
-          40
+          10
         ],
         "t": [
           "Цифры уже сошлись, остаётся перечитать отчёты и отправить в инспекцию.",

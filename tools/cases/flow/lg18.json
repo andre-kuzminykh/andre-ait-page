@@ -289,7 +289,7 @@
         "r": 600,
         "b": [
           0.5,
-          900
+          1800
         ],
         "t": [
           "Получает от агента всю переписку, поэтому гостю не нужно рассказывать всё заново.",
@@ -303,7 +303,7 @@
     ]
   },
   "lg18-02": {
-    "ru": "f90a93f36e",
+    "ru": "62a3fe8786",
     "unit": "day",
     "title": [
       "Как в 3 раза сократить долю / негативных отзывов о сети отелей",
@@ -541,12 +541,12 @@
         "x": "ai",
         "r": 700,
         "b": [
-          0.02,
+          1.0,
           0
         ],
         "t": [
-          "Довольных гостей агент просьб об отзыве просит написать пару слов на сайте бронирования или на картах.",
-          "Nudges happy guests to write a few words on a booking site or on maps."
+          "После выезда просит каждого гостя написать пару слов на сайте бронирования или на картах.",
+          "After checkout, asks every guest to write a few words on a booking site or on maps."
         ]
       },
       {
@@ -643,7 +643,7 @@
         "r": 1000,
         "a": [
           2,
-          300
+          120
         ],
         "t": [
           "Раз в месяц обходил счётчики и вбивал цифры в таблицу.",
@@ -874,8 +874,8 @@
           10
         ],
         "t": [
-          "Раз в месяц выкладывает его в BI вместе с экономией. На занятый номер уходит $5,5 в сутки вместо $6,2.",
-          "Posts it in BI once a month along with the savings: $5.5 per occupied room a day instead of $6.2."
+          "Раз в месяц выкладывает его в BI вместе с экономией. На занятый номер уходит $5,5 в сутки вместо $6,25.",
+          "Posts it in BI once a month along with the savings: $5.50 per occupied room a day instead of $6.25."
         ]
       }
     ],
@@ -1032,8 +1032,8 @@
           350
         ],
         "t": [
-          "Делал это от случая к случаю, и бывало, что там дешевле, чем на сайте отеля. Номер приносил $62 в сутки.",
-          "Only did it now and then, and sometimes they were lower than on the hotel’s own website. A room brought in $62 a day."
+          "Делал это от случая к случаю, и бывало, что там дешевле, чем на сайте отеля. Номер приносил $67 в сутки.",
+          "Only did it now and then, and sometimes they were lower than on the hotel’s own website. A room brought in $67 a day."
         ]
       }
     ],
@@ -1148,13 +1148,14 @@
         "x": "human",
         "r": 2800,
         "b": [
-          3,
+          1.0,
           30
         ],
         "t": [
           "Группы и компании по-прежнему на нём, но теперь перед глазами есть прогноз спроса.",
           "Still handles groups and corporate clients, but now with the demand forecast at hand."
-        ]
+        ],
+        "par": 1
       },
       {
         "from": [
@@ -1200,8 +1201,8 @@
           20
         ],
         "t": [
-          "Следит, чтобы нигде не было дешевле, чем на сайте отеля. Номер приносит $68 в сутки вместо $62.",
-          "Makes sure nobody is cheaper than the hotel’s own website. A room brings in $68 a day instead of $62."
+          "Следит, чтобы нигде не было дешевле, чем на сайте отеля. Номер приносит $73 в сутки вместо $67.",
+          "Makes sure nobody is cheaper than the hotel’s own website. A room brings in $73 a day instead of $67."
         ]
       }
     ],
@@ -1211,14 +1212,14 @@
     ]
   },
   "lg18-05": {
-    "ru": "1974b0aa6b",
+    "ru": "eec0e94ecc",
     "unit": "day",
     "title": [
-      "Как готовить КП на мероприятие / за 3 часа вместо 2 дней",
+      "Как готовить смету мероприятия / за 3 часа вместо 2 дней",
       "How to quote an event / in 3 hours instead of 2 days"
     ],
     "kc": [
-      "время до КП",
+      "время до сметы",
       "time to quote"
     ],
     "stages": [
@@ -1227,7 +1228,7 @@
         "Inquiry"
       ],
       [
-        "Расчёт и КП",
+        "Смета",
         "Quote"
       ],
       [
@@ -1323,7 +1324,7 @@
       {
         "s": 1,
         "n": [
-          "Собрать КП",
+          "Собрать смету",
           "Put together the quote"
         ],
         "w": [
@@ -1385,8 +1386,8 @@
           20
         ],
         "t": [
-          "Понимает и письмо, и форму. Чего не хватает, сам спрашивает у заказчика.",
-          "Handles both emails and web forms. If something’s missing, asks the client."
+          "Понимает и письмо, и форму. Чего не хватает, спрашивает сразу, пока заказчик на связи.",
+          "Handles both emails and web forms. If something’s missing, asks right away, while the client is still around."
         ]
       },
       {
@@ -1420,11 +1421,11 @@
         ],
         "s": 1,
         "n": [
-          "Собрать КП",
+          "Собрать смету",
           "Put together the quote"
         ],
         "w": [
-          "Агент расчёта и КП",
+          "Агент сметы",
           "Quote agent"
         ],
         "x": "ai",
@@ -1436,27 +1437,6 @@
         "t": [
           "Считает номера по групповым тарифам, питание по банкетному меню и складывает всё в шаблон сети.",
           "Prices rooms at group rates and catering from the banquet menu, then fills in the chain’s template."
-        ]
-      },
-      {
-        "s": 1,
-        "n": [
-          "Проверить и отправить КП",
-          "Check and send the quote"
-        ],
-        "w": [
-          "Менеджер по мероприятиям",
-          "Event manager"
-        ],
-        "x": "human",
-        "r": 800,
-        "b": [
-          0.1,
-          250
-        ],
-        "t": [
-          "Всё уже посчитано. Остаётся просмотреть и нажать «Отправить».",
-          "Everything’s already worked out. All that’s left is to look it over and hit Send."
         ]
       },
       {
@@ -1478,6 +1458,27 @@
         "t": [
           "По таким заказам и по нестандартным условиям последнее слово за ним.",
           "Has the final say on these and on anything out of the ordinary."
+        ]
+      },
+      {
+        "s": 1,
+        "n": [
+          "Проверить и отправить смету",
+          "Check and send the quote"
+        ],
+        "w": [
+          "Менеджер по мероприятиям",
+          "Event manager"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          0.1,
+          250
+        ],
+        "t": [
+          "Всё уже посчитано. Остаётся просмотреть и нажать «Отправить».",
+          "Everything’s already worked out. All that’s left is to look it over and hit Send."
         ]
       },
       {
@@ -1511,7 +1512,7 @@
           "Send a hold reminder"
         ],
         "w": [
-          "Агент расчёта и КП",
+          "Агент сметы",
           "Quote agent"
         ],
         "x": "ai",
@@ -2119,7 +2120,7 @@
     ]
   },
   "lg18-08": {
-    "ru": "ed82f4c4d5",
+    "ru": "47a28c648d",
     "unit": "day",
     "title": [
       "Как в 3 раза сократить критические нарушения / на кухнях ресторанов сети",
@@ -2158,8 +2159,8 @@
         "r": 350,
         "ns": 1,
         "t": [
-          "Вёл журнал ХАССП на бумаге или в планшете, часто задним числом.",
-          "Kept the HACCP log on paper or a tablet, often after the fact."
+          "Отмечал температуру и сроки годности на бумаге или в планшете, часто задним числом.",
+          "Logged temperatures and use-by dates on paper or a tablet, often after the fact."
         ]
       },
       {
@@ -2218,7 +2219,7 @@
         "r": 900,
         "a": [
           90,
-          5200
+          2600
         ],
         "t": [
           "Приезжал раз в квартал. Нарушения всплывали только тут, а то и на проверке санитарной инспекции.",
@@ -2380,7 +2381,7 @@
         "r": 900,
         "b": [
           30,
-          2200
+          1300
         ],
         "t": [
           "Едет прежде всего туда, где риск выше. Критические нарушения теперь у 5% ресторанов вместо 16%.",
@@ -2415,7 +2416,7 @@
     ]
   },
   "lg18-09": {
-    "ru": "e2287ccdb2",
+    "ru": "7fd12ee164",
     "unit": "day",
     "title": [
       "Как сократить потери от ошибок агрегаторов / с $380 тыс. до $100 тыс.",
@@ -2660,8 +2661,8 @@
           250
         ],
         "t": [
-          "Смотрит, хватает ли доказательств, и отправляет по ЭДО или почте.",
-          "Makes sure the evidence is strong enough and sends it by EDI or email."
+          "Смотрит, хватает ли доказательств, и отправляет через личный кабинет агрегатора.",
+          "Makes sure the evidence is strong enough and submits it through the app’s portal."
         ]
       },
       {
@@ -2716,7 +2717,7 @@
     ]
   },
   "lg18-10": {
-    "ru": "0451fe5ba3",
+    "ru": "f7a0c1baa2",
     "unit": "day",
     "title": [
       "Как заказывать заготовки на фабрике-кухне / за 5 минут вместо 30",
