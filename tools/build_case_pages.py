@@ -84,11 +84,11 @@ UI = {
                     'one-person to large companies, 10 scenarios each.',
         'ph': 'Describe your task', 'search': 'Search cases', 'close': 'Close search',
         'none': 'No such case yet — message Andre and we’ll work through your task.', 'write': 'Message Andre',
-        'how': 'How AI agents do it', 'hum': 'What stays with people', 'was': 'How it was', 'sys': 'Systems',
+        'how': 'How AI agents do it', 'hum': 'What stays with people', 'was': 'Before', 'sys': 'Systems',
         'cta': 'Start with the free assessment', 'talk': 'Discuss this process',
         'rel': 'Similar cases', 'prev': 'Back', 'next': 'Next',
         'go': 'Start AI transformation', 'diag': 'AI Transformation', 'up': 'Top', 'lang': 'Language',
-        'now': 'How it works now',
+        'now': 'After',
         'offer': 'Scale your business, not your headcount. The assessment and your first process are free\u00a0— then an AI transformation plan built around your company.',
         'by': '2026 &copy; Andre AI Technologies',
     },
@@ -684,7 +684,7 @@ ST_SRC = os.path.join(ROOT, 'tools', 'cases', 'story')
 ST_TXT = {
     'ru': {'turn': '%d из %d шагов делают ИИ-агенты', 'was': SY.WORK['ru'] + ' вместо\u00a0%s', 'mon': 'труд в месяц вместо\u00a0%s',
            'dot1': '1 точка — %s часов', 'faster': re.compile(r'^(?:за|в|через|с) (?:\d|час\b|полчаса|сутки|минуту|день\b|один|полтора).*(?:быстрее|вместо|\bдо\b)|^за \S+ \S+$')},
-    'en': {'turn': 'AI agents do %d of %d steps', 'was': SY.WORK['en'] + ' instead of\u00a0%s', 'mon': 'labor a month instead of\u00a0%s',
+    'en': {'turn': 'AI agents do %d of %d steps', 'was': SY.WORK['en'] + ', down from\u00a0%s', 'mon': 'in\u00a0labor a month, down from\u00a0%s',
            'dot1': '1 dot = %s hours', 'faster': re.compile(r'^(?:in|within|from) (?:\d|an? |half|one|under).*(?:instead|\bto\b)|^\d[\d.]*(?:x| times) faster$')},
 }
 ST_IC = {'ai': 'fa-robot', 'system': 'fa-gears'}

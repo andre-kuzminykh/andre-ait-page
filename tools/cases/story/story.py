@@ -322,7 +322,7 @@ def hours(lang, h):
 # длительность шага и как ошибку в расчётах (персоны 29.12, FR-SITE360)
 SINCE = {'ru': '%s с\u00a0начала', 'en': '%s\u00a0in'}
 EFFORT = {'ru': '%s работы людей с\u00a0начала', 'en': '%s of\u00a0human work so\u00a0far'}    # то же, но счётчик ведёт часы людей (FR-SITE362)
-WORK = {'ru': '%s работы людей в месяц', 'en': '%s of people’s work a month'}
+WORK = {'ru': '%s работы людей в месяц', 'en': '%s of\u00a0human work a month'}
 
 
 def work(lang, h):

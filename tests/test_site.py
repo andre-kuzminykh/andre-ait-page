@@ -718,7 +718,7 @@ const env = { TG_BOT_TOKEN: 'T', TG_CHAT_ID: '42', RESEND_API_KEY: 'R' };
 const post = (b, e = env, origin = 'https://andre.technology') => W.fetch(new Request('https://relay.test/message', { method: 'POST',
   headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }), e);
 const out = {}; let r;
-r = await post({ name: 'Тест', email: 'test@example.com', interested_in: 'Pricing: 250+ / strategy', page: 'https://andre.technology/',
+r = await post({ name: 'Тест', email: 'test@example.com', interested_in: 'Pricing: 250+ employees, analysis and plan', page: 'https://andre.technology/',
   submitted_at: '2026-12-07T20:00:00Z', _subject: 'New lead — andre.technology', _template: 'table', _captcha: 'false' });
 out.lead = { s: r.status, b: await r.json(), tg: calls.find((c) => c.u.includes('telegram')), mail: calls.find((c) => c.u.includes('resend')) };
 calls.length = 0; r = await post({ site: 'andre.technology', kind: 'message', contact: 'tester_name', message: 'Нужен ассистент', lang: 'ru' });
@@ -741,7 +741,7 @@ out.logs = logs; print(JSON.stringify(out));
     assert lead["tg"]["u"] == "https://api.telegram.org/botT/sendMessage" and lead["tg"]["b"]["chat_id"] == "42"
     text = lead["tg"]["b"]["text"]
     for part in ("<b>andre.technology</b> · request", "<b>От:</b> test@example.com", "<b>Тема:</b> New lead — andre.technology",
-                 "name: Тест", "interested_in: Pricing: 250+ / strategy", "<i>https://andre.technology/</i>"):
+                 "name: Тест", "interested_in: Pricing: 250+ employees, analysis and plan", "<i>https://andre.technology/</i>"):
         assert part in text, (part, text)
     assert "_template" not in text and "submitted_at" not in text and "_captcha" not in text, text
     mail = lead["mail"]["b"]
@@ -912,7 +912,7 @@ def test_ai_os_tiers():
            re.findall(r'<label><input type="radio" name="emp" value="(\d+)" autocomplete="off"( checked)?>(.*?)</label>', _pricing())]
     assert seg == [(1, "Соло", False), (10, "2–10", True), (50, "11–50", False), (100, "51–100", False), (250, "101–250", False), (251, "250+", False)], seg
     assert [v for v, _, _ in seg[:-1]] == [t for t, _ in tiers] and seg[-1][0] == 251, "у каждой ступени цены — своя кнопка"
-    assert "emp: 10, pkg: 'strategy'," in html and '<b id="emp-v" aria-hidden="true">2–10</b>' in _pricing() and "'pb.solo': 'Solo'" in html
+    assert "emp: 10, mwOpen" in html and '<b id="emp-v" aria-hidden="true">2–10</b>' in _pricing() and "'pb.solo': 'Solo'" in html
     # прежнего нет: месяца на сайте, навыков, ползунка с полем, бесплатной ступени
     for gone in ("в месяц',", "per month", "pbSkills", "pb-sk", "RNG_MAX", "posToN", "nToPos", 'id="emp-n"', 'id="emp-in"', "state.period",
                  "RNG_FREE", "state.free", "Начать бесплатно", "Start free", "s8.first", "pb-tier", "tier: function"):
@@ -928,13 +928,13 @@ def test_ai_os_tiers():
     assert "function money(d, L) { return '$' + grp(Math.round(d), L); }" in js
     assert "function grp(d, L) { return String(d).replace(/\\B(?=(\\d{3})+(?!\\d))/g, L === 'en' ? ',' : '\xa0'); }" in js
     assert "gs.innerHTML = S ? t(gs.getAttribute('data-i18n')) : P.contact;" in js
-    assert "ru: { req: 'По договору', contact: 'Связаться'," in js and "en: { req: 'By agreement', contact: 'Contact us'," in js
+    assert "ru: { req: 'По договору', contact: 'Связаться'," in js and "en: { req: 'Custom', contact: 'Contact us'," in js
     # «Связаться» больше 250 открывает заявку — порог тот же, что у цены
-    assert "if (curN() < MAXN) return;\n      e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); });" in js
+    assert "if (curN() < MAXN) return;\n      e.preventDefault(); openLead(leadSource(), 'quote'); });" in js
     # цена в FAQ — та же сетка, слово в слово
     flat = html.replace("\xa0", " ")
     assert "соло — $19, до 10 человек — $99, до 50 — $490, до 100 — $890, до 250 — $1 990, больше — по договору" in flat
-    assert "$19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, then by agreement" in flat
+    assert "$19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, custom pricing above that" in flat
 
 
 def test_monthly_part_is_the_same_everywhere():
@@ -972,15 +972,17 @@ def test_price_code_runs_like_the_table():
     pick += [re.search(r"^  function %s\(.*\}$" % f, js, re.M).group(0) for f in ("pbPrice", "grp", "money", "curN", "entryUrl", "leadSource")]
     code = ("var PRODUCT = 'https://strategy.andre.technology/', REF = '&promo=NIKA10&partner=nika', state = { emp: 10, lang: 'ru' };\n" + "\n".join(pick) + """
     var out = { p: [1, 2, 10, 11, 50, 51, 100, 101, 250, 251, 5000].map(pbPrice), ru: money(1990, 'ru'), en: money(1990, 'en'),
-      free: entryUrl('interview'), pay: entryUrl('strategy', 250) };
-    state.lang = 'en'; out.en2 = entryUrl('strategy', 100); state.emp = 251; out.src = leadSource('strategy'); console.log(JSON.stringify(out));""")
+      free: entryUrl('interview'), pay: entryUrl('strategy', 250), src: [] };
+    state.lang = 'en'; out.en2 = entryUrl('strategy', 100); state.emp = 251; out.src.push(leadSource()); state.lang = 'ru'; out.src.push(leadSource()); console.log(JSON.stringify(out));""")
     r = subprocess.run([node, "-e", code], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     o = json.loads(r.stdout)
     assert o["p"] == [19, 99, 99, 490, 490, 890, 890, 1990, 1990, None, None] and o["ru"] == "$1\xa0990" and o["en"] == "$1,990", o
     assert o["free"] == "https://strategy.andre.technology/?pkg=interview&lang=ru&promo=NIKA10&partner=nika", o
     assert o["pay"] == "https://strategy.andre.technology/?pkg=strategy&emp=250&lang=ru&promo=NIKA10&partner=nika", o
-    assert o["en2"] == "https://strategy.andre.technology/?pkg=strategy&emp=100&lang=en&promo=NIKA10&partner=nika" and o["src"] == "Pricing: 250+ / strategy", o
+    assert o["en2"] == "https://strategy.andre.technology/?pkg=strategy&emp=100&lang=en&promo=NIKA10&partner=nika", o
+    # тема письма и заявки — на языке страницы: посетитель видит её у себя в почте (FR-SITE361)
+    assert o["src"] == ["Pricing: 250+ employees, analysis and plan", "Цены: 250+ сотрудников, анализ и план"], o
 
 
 def test_pricing_controls_and_cards():
@@ -998,7 +1000,7 @@ def test_pricing_controls_and_cards():
     assert sec.index('class="pr-h"') < sec.index('id="pkgs"'), "слева — заголовок и кнопка, справа — рамка цен"
     assert ('<h2 class="h2 st" data-i18n="s8.h"><span class="l"><span class="go">Один раз</span> — за план<span class="hc">,</span></span><span class="l">'
             '<span class="pv">дальше</span> — за работу</span></h2>') in sec.replace("\xa0", " ")
-    assert ("""'s8.h': '<span class="l"><span class="go">Once</span> for the plan<span class="hc">,</span></span><span class="l"><span class="pv">then"""
+    assert ("""'s8.h': '<span class="l"><span class="go">Pay once</span> for the plan<span class="hc">,</span></span><span class="l"><span class="pv">then"""
             """</span> for the work</span>'""") in html
     assert "s8.sub" not in html and "Помесячно, по числу сотрудников" not in html and "Monthly, priced by headcount" not in html
     head = sec[sec.index('class="pr-h"'):sec.index('id="pkgs"')]
@@ -1034,7 +1036,7 @@ def test_pricing_controls_and_cards():
     for k, v in (("pb.free", "free"), ("pb.s1", "Assessment and\u00a0first process"), ("pb.d1", "Try it on your own work"), ("pb.per", "one-time"),
                  ("pb.s2", "Analysis and plan"), ("pb.i1", "Process map"), ("pb.i2", "Playbook"), ("pb.i4", "in Neuronium"), ("pb.solo", "Solo"),
                  ("pb.pm", "a month and up"), ("pb.s3", "AI employees at work"), ("pb.d3", "In Neuronium, credits based on workload"),
-                 ("s8.step1", "Employees now")):
+                 ("s8.step1", "Team size")):
         assert "'%s': '%s'" % (k, v) in html, k
     assert re.search(r"""'pb\.i3': '(?:<span class="nw">)?Ready-to-work(?:</span>)? <span class="nw">AI employees</span>'""", html), "третий пункт"
     # убрано: «в одной подписке», «Открывается и в Нейронии», «закрытая модель», «программа установки»
@@ -1086,7 +1088,7 @@ def test_every_card_has_its_own_button_and_team_box():
     «один раз» (23.12: подписка в месяц — только в Нейронии)."""
     js = _calc_js()
     html = _html()
-    assert "go.setAttribute('href', S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource('strategy')));" in js
+    assert "go.setAttribute('href', S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource()));" in js
     assert "if (S) go.removeAttribute('aria-haspopup'); else go.setAttribute('aria-haspopup', 'dialog');" in js
     assert 'id="pb-tier"' not in html and 'id="pb-skills"' not in html and "tier: function" not in html
 
@@ -1095,13 +1097,13 @@ def test_250_plus_is_by_agreement_and_opens_the_lead_form():
     """FR-SITE158 → FR-SITE265 → FR-SITE329 → FR-SITE347. Больше 250 сотрудников — «По договору» и «Связаться»: заявка; до 250 — ссылка в продукт с пакетом,
     размером, языком и промокодом партнёра (FR-SITE140/141)."""
     js = _calc_js()
-    assert "if (curN() < MAXN) return;\n      e.preventDefault(); openLead(leadSource(state.pkg), 'quote'); });" in js
+    assert "if (curN() < MAXN) return;\n      e.preventDefault(); openLead(leadSource(), 'quote'); });" in js
     assert "return PRODUCT + '?pkg=' + pkg + (n ? '&emp=' + Math.min(n, MAXN) : '') + '&lang=' + state.lang + REF; }" in js
     html = _html()
     assert html.index("var REF = (function () {") < html.index("go(start, true);"), "промокод читается до перезаписи адреса"
     # окно заявки называет дело без слова «пакет»: пакетов на сайте нет
     assert "quote: ['Цена по договору', 'Оставьте контакт — пришлю расчёт для вашей компании.']" in html
-    assert "quote: ['Price by agreement', 'Leave your contact and I’ll send a quote for your company.']" in html
+    assert "quote: ['Custom pricing', 'Leave your contact details and I’ll send a quote for your company.']" in html
 
 
 def test_price_fit_has_no_transitions_to_wait_for():
@@ -1259,7 +1261,7 @@ def test_faq_is_one_list_of_questions():
     # ред. FR-SITE317: дообучение — на экране «Сопровождение» («ИИ-сотрудники учатся на ваших данных»), в ответе — срок и каналы
     assert "С бесплатной диагностики ИИ-зрелости" in faq and "карта процессов «как есть»" in faq
     assert "Запускаете их в Нейронии одной кнопкой и подключаете к своим системам — они уже готовы к работе." in faq.replace("\xa0", " ")
-    assert "You launch them in Neuronium with one button and connect your systems: they come ready to work." in html
+    assert "You launch them in Neuronium in one click and connect your systems: they come ready to work." in html
     assert "ChatGPT" not in faq and "Claude" not in faq and "n8n" not in faq and "Pick a platform" not in html and "With the free AI maturity assessment" in html
     # цена — разовая часть по числу сотрудников, та же сетка, что в ценах (FR-SITE329), и месячная — от первой ступени (FR-SITE343)
     # цена и её размер — одной связкой из неразрывных пробелов: строка рвётся только по запятым, а не «до 10 — / $99»
@@ -2054,7 +2056,7 @@ def test_playbook_turns_the_map_into_an_ai_employee():
             '<span class="go">человек</span></span></h2>') in sec
     assert """'pl.h': '<span class="l">What <span class="pv">AI</span> does,</span><span class="l">what <span class="go">humans</span> decide</span>'""" in html
     assert "решает <span class=\"go\">команда" not in html and "your team</span> decides" not in html
-    assert html.count("три задачи ИИ и решение человека рождают ИИ-сотрудника") == 2 and "one human decision give birth" in html
+    assert html.count("три задачи ИИ и решение человека рождают ИИ-сотрудника") == 2 and "one human decision add up to an AI employee" in html
     assert "решение команды рождают" not in html and "team decision give birth" not in html
     bare = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
     assert "вы управляете" not in bare and "you stay in charge" not in bare
@@ -3947,7 +3949,7 @@ def test_positioning_ai_transformation():
 
 FAQ_RU = ["Что такое ИИ-трансформация?", "Кто такие ИИ-сотрудники?", "Кто ими управляет?", "С чего начать?", "Как они выходят на работу?",
           "Сколько это стоит?", "Можно ли всё сделать самим?", "Это безопасно?"]
-FAQ_EN = ["What is AI transformation?", "Who are AI employees?", "Who manages them?", "Where do I start?", "How do they start working?",
+FAQ_EN = ["What is AI transformation?", "What are AI employees?", "Who manages them?", "Where do I start?", "How do they start working?",
           "How much does it cost?", "Can we do it all ourselves?", "Is it secure?"]
 
 
@@ -3975,19 +3977,19 @@ def test_faq_about_ai_transformation_and_headcount_now():
     assert ra1.startswith("Рутину берут ИИ-сотрудники, решения остаются за людьми. Вы один раз платите за анализ и план:")
     assert all(w in ra1 for w in ("карту процессов", "плейбук", "ИИ-сотрудников под каждый процесс", "Всё это остаётся у вас."))
     assert ra1.endswith("Всё это остаётся у вас.") and "подпис" not in ra1 and "Дальше платите" not in ra1
-    assert ea["q1"].startswith("AI employees take the routine; people make the decisions. You pay once for the analysis and the plan:")
+    assert ea["q1"].startswith("AI employees handle the routine; your people make the decisions. You pay once for the analysis and the plan:")
     assert ea["q1"].endswith("All of it stays yours.")
     # кто такие ИИ-сотрудники: роль, задачи, навыки, доступы, менеджер из команды; навык — одна работа с результатом, как в продукте
     assert ra["q2"].startswith("ИИ-агенты с ролью, как у человека в штате:") and "менеджер из вашей команды" in ra["q2"]
     assert "Навык — одна работа с понятным результатом:" in ra["q2"] and "A skill is one piece of work with a clear result:" in ea["q2"]
     # кто управляет: люди; ролевая модель в плейбуке — от числа сотрудников сейчас; роли расставляет клиент
     assert ra["q3"].startswith("Ваши люди. В плейбуке — новая ролевая модель: сколько сотрудников у вас сейчас") and ra["q3"].endswith("Роли расставляете вы.")
-    assert ea["q3"].startswith("Your people. The playbook sets out a new role model") and ea["q3"].endswith("You assign the roles.")
+    assert ea["q3"].startswith("Your people do. The playbook includes a new org chart") and ea["q3"].endswith("You assign the roles.")
     # как выходят на работу: в Нейронии, одной кнопкой, уже готовые к работе (FR-SITE339; владелец 14.12: «сотрдуники работают сразу же»,
     # 26.12: «только для нейрония типа Готовые к работе ИИ-сотрудники»); пишут там, где команда уже работает, — без WhatsApp: в продукте его нет
     ra5 = ra["q5"].replace("\xa0", " ")
-    assert ra5.startswith("Запускаете их в Нейронии одной кнопкой") and ea["q5"].startswith("You launch them in Neuronium with one button")
-    assert "Пишут вам в Telegram, Slack или на почту." in ra5 and "They message you in Telegram, Slack or email." in ea["q5"]
+    assert ra5.startswith("Запускаете их в Нейронии одной кнопкой") and ea["q5"].startswith("You launch them in Neuronium in one click")
+    assert "Пишут вам в Telegram, Slack или на почту." in ra5 and "They message you on Telegram, Slack or email." in ea["q5"]
     # и «если нужен человек» (владелец 29.12 — вместо окна «Поддержки»)
     assert ra5.endswith("Нужен человек — подключат мои коллеги.") and ea["q5"].endswith("Need a human? My colleagues will connect them.")
     assert "WhatsApp" not in ra5 + ea["q5"]
@@ -4000,12 +4002,12 @@ def test_faq_about_ai_transformation_and_headcount_now():
     for n_, p in tiers[1:]:
         assert ("до\xa0%d%s\xa0—\xa0$%s" % (n_, "\xa0человек" if n_ == 10 else "", num(p, "\xa0"))) in q6, (n_, p, q6)
         assert ("$%s\xa0up\xa0to\xa0%d" % (num(p, ","), n_)) in e6, (n_, p, e6)
-    assert "больше\xa0— по\xa0договору." in q6 and "then by agreement." in e6
+    assert "больше\xa0— по\xa0договору." in q6 and "custom pricing above that." in e6
     assert "ИИ-сотрудники в Нейронии — от $59 в месяц." in q6.replace("\xa0", " ") and "AI employees in Neuronium start at $59 a month." in e6.replace("\xa0", " ")
     assert q6.endswith('<a href="/terms/ru/#refund">Возврат</a>\xa0—\xa014\xa0дней.'), q6
-    assert e6.endswith('<a href=\\"/terms/#refund\\">14-day refunds</a>.'), e6
+    assert e6.replace("\xa0", " ").endswith('Changed your mind? <a href=\\"/terms/#refund\\">We refund</a> within 14 days of payment.'), e6
     # сами: специалисты и весь путь с нами — как в ролике FAQ
-    assert ra["q7"].startswith("Можно, но понадобятся специалисты:") and "Мы ведём весь путь" in ra["q7"] and "We lead the whole way" in ea["q7"]
+    assert ra["q7"].startswith("Можно, но понадобятся специалисты:") and "Мы ведём весь путь" in ra["q7"] and "We guide you the whole way" in ea["q7"]
     # безопасность — только то, что правда (FR-SITE317): данные идут в модели OpenAI и Anthropic через API, поэтому не «не уходят в
     # публичные модели», а «модели на них не обучаются»; не должны покидать компанию — закрытый контур; подробно — в политике (FR-SITE318)
     # серверы — в ЕС, в Бельгии (FR-SITE321; владелец 14.12: «это там в Бельгии сервера»)
@@ -4022,9 +4024,9 @@ def test_faq_about_ai_transformation_and_headcount_now():
     assert max(len(re.sub(r"<[^>]+>", "", x)) for x in ra.values()) <= 225, {k: len(re.sub(r"<[^>]+>", "", x)) for k, x in ra.items()}
     # размер в ценах — число людей в штате сейчас
     assert ('<span class="sz-l"><span data-i18n="s8.step1">Сотрудников сейчас</span><b id="emp-v" aria-hidden="true">2–10</b></span>' in html
-            and "'s8.step1': 'Employees now'," in html)
+            and "'s8.step1': 'Team size'," in html)
     assert 'aria-label="Сотрудников сейчас" data-i18n-aria="emp"' in html and "data-i18n-aria=\"empn\"" not in html
-    assert "emp: 'Сотрудников сейчас', pkgs" in html and "emp: 'Employees now', pkgs" in html and "empn:" not in html
+    assert "emp: 'Сотрудников сейчас', pkgs" in html and "emp: 'Team size', pkgs" in html and "empn:" not in html
 
 
 def test_closed_contour_line_in_pricing_opens_window():
@@ -4068,7 +4070,7 @@ def test_closed_contour_line_in_pricing_opens_window():
     # минимализм: одна фраза, одна цена — один раз, срок и кнопка; разделов и списков нет
     price = re.findall(r'<b>(\$\d+)</b><span data-i18n="(tkx\.\w+)">(.*?)</span>', win)
     assert price == [("$990", "tkx.per", "один раз: устанавливаем<br>и передаём вам")], price
-    assert win.count('class="tkx-lead"') == 1 and 'data-i18n="tkx.lead">Когда данные не должны уходить наружу</p>' in win and "'tkx.lead': 'When data must not leave your company'," in html
+    assert win.count('class="tkx-lead"') == 1 and 'data-i18n="tkx.lead">Когда данные не должны уходить наружу</p>' in win and "'tkx.lead': 'When your data can’t leave the company'," in html
     plain = re.sub(r"<!--.*?-->", " ", win, flags=re.S)
     assert len(re.sub(r"<[^>]+>", " ", plain).split()) <= 40 and not re.search(r"<(?:section|ul|ol|h4)\b", plain), "коротко: один экран"
     for w in ("подписк", "в месяц", "поддержк", "RAG", "RunPod", "дообуч", "Chief AI Officer", "AI Engineer", "Готов", "eady AI", "ащищ", "ecure", "сутки", "1 день", "SLA<"):
@@ -4234,7 +4236,7 @@ def test_company_size_does_not_restore_a_stale_choice():
 def test_render_company_size_switch():
     """FR-SITE329 в Chromium (телефон и компьютер, RU и EN): каждая ступень ставит свою цену, адрес кнопки и плашку, рамка при этом не
     прыгает; после нажатия ↓ листает экраны, а не ступени; с клавиатуры — Tab и стрелки меняют размер; больше 250 кнопка открывает заявку
-    «Pricing: 250+ / strategy»; после страницы кейса и «Назад» (FR-SITE308) отметка и цена — одного состояния."""
+    «Pricing: 250+ employees, analysis and plan»; после страницы кейса и «Назад» (FR-SITE308) отметка и цена — одного состояния."""
     try:
         import playwright.sync_api  # noqa: F401
     except ImportError:
@@ -4261,7 +4263,7 @@ def test_render_company_size_switch():
             first = pg.evaluate(st)
             assert first["v"] == "10" and first["p"] == "99" and first["i"] == 1, (size, first)
             # шесть размеров (FR-SITE347): соло, 2–10, 11–50, 51–100, 101–250, больше — по договору
-            want = [("50", "490"), ("100", "890"), ("250", "1990" if lang == "ru" else "1,990"), ("251", "Подоговору" if lang == "ru" else "Byagreement"), ("1", "19"), ("10", "99")]
+            want = [("50", "490"), ("100", "890"), ("250", "1990" if lang == "ru" else "1,990"), ("251", "Подоговору" if lang == "ru" else "Custom"), ("1", "19"), ("10", "99")]
             for k, (v, p) in enumerate(want):
                 pg.click('#emp-s label:has(input[value="%s"])' % v)
                 pg.wait_for_timeout(380)
@@ -4569,7 +4571,8 @@ def test_render_one_button_on_every_screen():
     sizes = [((1440, 900), False), ((1024, 768), False), ((1280, 720), False), ((390, 844), True), ((390, 664), True), ((360, 640), True), ((360, 800), True), ((320, 568), True)]
     for lang in ("ru", "en"):
         for (size, touch), got in _at_once([((s, t), s, lang, t, False, "/", js) for s, t in sizes]):
-            assert isinstance(got, list) and len(got) == 11 and all(g[6] for g in got), (lang, size, got)   # у первого экрана кнопок две
+            # по одной на экран: у первого «Узнать больше» — строкой под кнопкой, а не второй кнопкой (FR-SITE356)
+            assert isinstance(got, list) and len(got) == 10 and all(g[6] for g in got), (lang, size, got)
             w, h = {(round(g[4]), round(g[5])) for g in got if g[0] == "mapping"}.pop()
             assert all(abs(g[4] - w) <= 1 and abs(g[5] - h) <= 1 for g in got), (lang, size, "размер", [(g[0], g[4], g[5]) for g in got])
             row = [g for g in got if g[0] not in ("hero", "start")]

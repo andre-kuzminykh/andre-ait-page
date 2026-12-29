@@ -99,7 +99,7 @@ LEGAL = {
                     "- <b>AI models.</b> For interviews and AI employees to work, the parts of the data they need are sent to AI model providers — "
                     "OpenAI and Anthropic — through their APIs. We do not train models on your data, and under these providers’ terms data "
                     "sent through the API is not used to train their models either.",
-                    "- <b>Private deployment.</b> If data must not leave your company, AI employees work in a private deployment: open models run "
+                    "- <b>Private deployment.</b> If your data can’t leave your company, AI employees work in a private deployment: open models run "
                     "in your infrastructure or in a dedicated environment of an agreed cloud, and company data is not sent to external "
                     "model providers.",
                     "- <b>Who sees the data.</b> Our team’s access to client data is limited to what is needed for the work and support. "

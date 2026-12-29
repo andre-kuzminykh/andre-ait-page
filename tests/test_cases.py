@@ -263,7 +263,7 @@ def test_cells_count_the_hours():
                 assert all(x["n"] == SY.hours(lang, x["v"]) and x["w"] == SY.work(lang, x["v"])["w"] for x in part if x.get("h")), (lang, cid)
     assert 60 <= n <= 120, n
     x, y = SY.work("ru", 296), SY.work("en", 1)
-    assert (x["n"], x["w"], y["n"], y["w"]) == ("296", "часов работы людей в месяц", "1", "hour of people’s work a month")
+    assert (x["n"], x["w"], y["n"], y["w"]) == ("296", "часов работы людей в месяц", "1", "hour of\u00a0human work a month")
     assert SY.work("ru", 1304.6)["n"] == "1\u00a0304,5" or SY.work("ru", 1304.6)["n"] == "1\u00a0305"
 
 

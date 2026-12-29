@@ -153,6 +153,9 @@ async function run(arg) {
     const w = await page.evaluate(async () => { const p = document.querySelector('.lm-p:not([hidden])'), s = document.querySelector('#lm-s'), a = p.querySelector('.lm-b a');
       s.scrollTop = 1e6; await new Promise(r => setTimeout(r, 900));
       return { h: p.querySelector('.lm-h').innerText.replace(/\s+/g, ' '), text: p.innerText.replace(/\n+/g, ' | ').slice(0, 1600), go: a.innerText.trim() + ' -> ' + a.href, wide: s.scrollWidth > s.clientWidth }; });
+    // книга сама переворачивается на «Как будет»: на компьютере — к шестой секунде, на телефоне — чуть раньше. Снимали на четвёртой, и четверо
+    // читателей из семи 29.12 решили, что в плейбуке есть только «Как есть»
+    if (id === 'playbook') await sleep(P.mobile ? 3600 : 5700);
     await page.screenshot({ path: path.join(dir, `22-win-${id}-end.png`) });
     await page.keyboard.press('Escape'); await sleep(450);
     w.closed = await page.evaluate(() => document.querySelector('#lm').hidden); log.windows.push({ id, ...w });
