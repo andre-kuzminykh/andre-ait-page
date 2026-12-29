@@ -252,14 +252,18 @@ def test_case_conclusion_is_agent_then_human():
         g = copy.deepcopy(f)
         g["end"][li] = end
         assert any("end[%d]" % li in b for b in BF.problems_of("m09-03", g, idx)), end
-    # на странице — по-русски с тире, по-английски — глагол: такое тире там калька
-    want = {"ru": ["Напоминания и ответы — агенту", "План лечения — врачу"], "en": ["Reminders and answers go to the agent", "The treatment plan stays with the doctor"]}
-    for lang in ("ru", "en"):
+    # на странице — по-русски с тире, по-английски — глагол: такое тире там калька (FR-SITE354)
+    SY = _story()
+    assert SY.ending("en", 0, "Reminders and answers", "to the agent") == ("Reminders and answers go", "to the agent")
+    assert SY.ending("en", 1, "The treatment plan", "to the doctor") == ("The treatment plan stays", "with the doctor")
+    assert SY.ending("ru", 0, "Напоминания", "агенту") == ("Напоминания", "агенту")
+    ru = f["end"][0].rstrip(".").split(". ")
+    en = [" ".join(SY.ending("en", k, *x.split(" — "))) for k, x in enumerate(f["end"][1].rstrip(".").split(". "))]
+    for lang, want in (("ru", ru), ("en", en)):
         p = _page(lang, "m09-03")
         h = p[p.index('<section class="end">'):p.index("</h2>", p.index('<section class="end">'))]
         ln = h.split('<span class="ln">')[1:]
-        assert [_text("<p>" + x) for x in ln] == want[lang] and '<em class="pv">' in ln[0] and '<em class="go">' in ln[1], (lang, ln)
-    SY = _story()
+        assert [_text("<p>" + x) for x in ln] == want and '<em class="pv">' in ln[0] and '<em class="go">' in ln[1], (lang, ln, want)
     for a, n in (("Reminders and replies", True), ("Treatment plan", False), ("Finding cover", False), ("Pricing decisions", True), ("Calls to directors", True),
                  ("Diagnosis", False), ("Check of dates and sums", False), ("What to offer", False), ("Access", False)):
         assert SY.many(a) == n, a
@@ -674,6 +678,77 @@ def test_story_text_does_not_repeat_the_name():
             ("en", "Reply agent", "It is a draft, not the final reply.", "It is a draft, not the final reply.")):
         assert d(lang, who, t, True) == want, (t, d(lang, who, t, True))
     assert d("en", "Studio manager", "It was too late to talk to the client.") == "It was too late to talk to the client."
+
+
+def _kit():
+    """Инструменты правки текстов (tools/cases/kit) — без базы andre-ai-cases: ей в проверках делать нечего."""
+    sys.path.insert(0, os.path.join(_ROOT, "tools", "cases", "kit"))
+    import langkit
+    return langkit
+
+
+def test_case_texts_read_naturally():
+    """FR-SITE354 (владелец 29.12: «1000 из них все проверил на естественность языка»). Текст шага говорит то, чего на экране ещё нет: не
+    пересказывает заголовок, исполнителя и срок, которые стоят рядом крупно, и не тянется через тире; должности по-английски — как в США,
+    а не кальки. Проверяем подсегменты, отмеченные в журнале вычитки: зацепка — подсказка, а не ошибка, поэтому допускаем один шаг из 12."""
+    LK, idx = _kit(), _index()
+    done = set(re.findall(r"^([a-z]+\d+): OK", _read("tools/cases/kit/lang-review.md"), re.M))
+    assert {"md17", "md18"} <= done, "журнал вычитки"
+    flows, nu, bad = LK.BF.load_flows(), _nuances(), []
+    for sub in sorted(done):
+        ids = [c for c in flows if c.split("-")[0] == sub]
+        assert len(ids) == 10, sub
+        for lang in ("ru", "en"):
+            n, hit = 0, []
+            for cid in ids:
+                who = name = ""
+                big = LK.clocks(lang, cid)
+                for addr, t in LK.lines(lang, idx[lang][cid], flows[cid], nu.get(cid)):
+                    who, name = t if addr.endswith(".w") else who, t if addr.endswith(".n") else name
+                    if addr.endswith(".t"):
+                        n += 1
+                        fl = LK.flags(lang, addr, t, who, name, big.get(addr[:-2]))
+                        hit += ["%s %s%s" % (cid, addr, fl)] if fl else []
+            if len(hit) > n / 12:
+                bad.append("%s %s: %d из %d — %s" % (sub, lang, len(hit), n, "; ".join(hit[:4])))
+        for cid in ids:
+            for o in flows[cid]["ops"] + flows[cid]["tobe"]:
+                if o["x"] != "ai" and LK.CALQUE.search(o["w"][1]):
+                    bad.append("%s: по-английски так не называют — %s" % (cid, o["w"][1]))
+    assert not bad, (len(bad), bad[:12])
+
+
+def test_case_rename_and_single_writer():
+    """FR-SITE354: имя агента меняется и посреди фразы, со строчной; слой пишется подменой и под замком — сборка, которая ставит отпечатки,
+    не вернёт на место текст, прочитанный до чужой правки."""
+    import tempfile
+    import time
+    LK = _kit()
+    import case_layers as CL
+    ra = LK.NE.rename_agent
+    assert ra("The non-renewal risk agent rates clients.", "Non-renewal risk agent", "Churn risk agent") == ("The churn risk agent rates clients.", 1)
+    assert ra("Агент сверки пишет, и агент сверки звонит.", "Агент сверки", "Агент сверки счетов") == ("Агент сверки счетов пишет, и агент сверки счетов звонит.", 2)
+    assert LK.rename("Methodologists meet a methodologist.", "Methodologist", "Instructional designer") == "Instructional designers meet an instructional designer."
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "x.json")
+        CL.write(p, "1")
+        os.utime(p, (1, 1))
+        CL.write(p, "1")
+        assert os.path.getmtime(p) == 1, "текст тот же — файл не трогаем"
+        CL.write(p, "2")
+        assert _read(p) == "2" and os.listdir(d) == ["x.json"], "подмена не оставляет времянок"
+    if CL.fcntl is None or os.environ.get("LAYERS_LOCKED"):
+        return
+    # замок берёт другой процесс — наш ждёт, пока тот не отпустит
+    code = "import sys, time; sys.path.insert(0, %r); import case_layers as C\nwith C.locked():\n print('взял', flush=True); time.sleep(.6); print(time.time(), flush=True)" % os.path.join(_ROOT, "tools")
+    r = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True)
+    assert r.stdout.readline().strip() == "взял"
+    with CL.locked():
+        mine = time.time()
+        with CL.locked():   # свой замок второй раз не запирает
+            pass
+    assert float(r.stdout.readline()) <= mine, "вошли, пока замок был чужим"
+    r.wait()
 
 
 def test_story_strip():

@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..')))
 import build_case_flows as BF  # noqa: E402
 import build_case_pages as P  # noqa: E402
+import case_layers  # noqa: E402
 import neukit as NE  # noqa: E402
 
 LONG = {'ru': 150, 'en': 165}     # знаков: больше пяти строк на телефоне
@@ -40,6 +41,11 @@ def stems(t):
 
 
 FEM = re.compile(r'(?:ая|ица|сестра|няня)(?: |$)|^(?:Служба|Бригада|Команда|Группа|Комиссия|Няня|Хостес|Уборщица|Смена)')
+
+
+# кальки должностей: в США так не говорят (таблица — BRIEF-lang.md); «System administrator», «Machine operator» и «Head of sales» — говорят
+CALQUE = re.compile(r'^(?:(?:Methodologist|Technologist|Logistician|Economist|Setter|Measurer|Zootechnician|Storekeeper|Salesperson|Shop manager|Curator'
+                    r'|Blogger|Targeting specialist|Chief doctor|Chief physician)\b|(?:Head|Administrator|Operator|Support operator)$)')
 
 
 def clocks(lang, cid):
@@ -217,11 +223,8 @@ def role(sub, cid, old, new):
         print('✗ %s role: «%s» в кейсе нет' % (cid, old))
         return False
     for kind, d in (('flow', F), ('nuance', N)):
-        p = os.path.join(NE.LAYER, kind, sub + '.json')
         if d:
-            with open(p + '.new', 'w', encoding='utf-8') as fh:
-                fh.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
-            os.replace(p + '.new', p)
+            case_layers.write(os.path.join(NE.LAYER, kind, sub + '.json'), json.dumps(d, ensure_ascii=False, indent=2) + '\n')
     NE.B.write_en(os.path.join(NE.LAYER, 'en', sub + '.json'), ent)
     print('· %s: %s → %s, строк %d' % (cid, old, new, n))
     return True
@@ -303,7 +306,9 @@ def main(argv):
     if not argv:
         return print(__doc__)
     if argv[0] == 'apply':
-        return sys.exit(0 if apply(argv[1:]) else 1)
+        with case_layers.locked():
+            ok = apply(argv[1:])
+        return sys.exit(0 if ok else 1)
     idx, flows, nu = fresh()
     if argv[0] in ('show', 'left'):
         for sub in argv[1:]:

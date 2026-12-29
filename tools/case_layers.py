@@ -14,15 +14,23 @@ except ImportError:   # Windows: параллельных помощников �
 LOCK = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases', 'kit', 'work', '.lock')   # папка — в .gitignore
 
 
+_held = False
+
+
 @contextlib.contextmanager
 def locked():
-    if fcntl is None or os.environ.get('LAYERS_LOCKED'):   # замок уже держит rebuild.sh — второй раз взять нельзя
+    global _held
+    if fcntl is None or _held or os.environ.get('LAYERS_LOCKED'):   # замок уже наш: его держит вызвавший код или rebuild.sh
         yield
         return
     os.makedirs(os.path.dirname(LOCK), exist_ok=True)
     with open(LOCK, 'a') as fh:
         fcntl.flock(fh, fcntl.LOCK_EX)
-        yield
+        _held = True
+        try:
+            yield
+        finally:
+            _held = False
 
 
 def write(path, text):

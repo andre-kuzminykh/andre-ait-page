@@ -246,6 +246,13 @@ SCEN = set(B.TEXT + ['hook']) - {'agents'}
 STEP = re.compile(r'^([OT])(\d+)\.(n|w|t|alt|loop|at|bt)$')
 
 
+def rename_agent(text, old, new):
+    """Имя агента в тексте — с заглавной или посреди фразы со строчной; возвращает текст и сколько раз сменили."""
+    def low(t):
+        return t[0].lower() + t[1:] if t[1:2].islower() else t   # «HR agent» и «CRM-агент» остаются с заглавной
+    return re.subn(r'(?<!\w)(?:%s|%s)(?!\w)' % (re.escape(old), re.escape(low(old))), lambda m: new if m.group(0) == old else low(new), text)
+
+
 def apply(sub, path):
     with case_layers.locked():   # читаем слой, правим и пишем, пока никто другой его не держит (FR-SITE354)
         return _apply(sub, path)
@@ -321,18 +328,17 @@ def _apply(sub, path):
                     num.setdefault(cid, {})['agents'] = lst
                 else:
                     ei[cid]['agents'] = lst
-                n = 0   # то же имя в схеме и в текстах сценария
+                n = 0   # то же имя в схеме и в текстах сценария — и посреди фразы: «The risk agent rates…», «Когда агент сверки…»
                 for pair in pairs_of(cid):
-                    if old in pair[li]:
-                        n += pair[li].count(old)
-                        pair[li] = pair[li].replace(old, new)
+                    pair[li], k = rename_agent(pair[li], old, new)
+                    n += k
                 for k in SCEN:
                     tgt = sc[cid] if lang == 'ru' else ei[cid]
-                    if old in tgt[k]:
-                        n += tgt[k].count(old)
-                        tgt[k] = tgt[k].replace(old, new)
+                    t, j = rename_agent(tgt[k], old, new)
+                    if j:
+                        n, tgt[k] = n + j, t
                         if lang == 'ru':
-                            num.setdefault(cid, {})[k] = tgt[k]
+                            num.setdefault(cid, {})[k] = t
                 log.append('%s: агент переименован, ещё замен в текстах: %d' % (where, n))
             elif addr in ('ftitle', 'kc', 'end') or re.match(r'^stage\d+$', addr):
                 if not f:
