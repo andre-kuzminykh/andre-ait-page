@@ -72,11 +72,11 @@ UI = {
         'people': 'Что остаётся людям', 'total': 'Итог', 'agents': 'ИИ-агенты', 'nu': 'Нюанс',
         'overview': 'Итого в месяц — {h} работы людей и {m} стоимости труда. {k} — {v}.',
         'totals': '{k}: {a} → {b}. Людям нужно {h1} в месяц вместо {h0}, стоимость труда — {m1} вместо {m0}. ИИ-агенты делают {n} шагов.',
-        # финал кейса — как главная (FR-SITE316; ред. 23.12 — FR-SITE328): «без роста штата», бесплатное начало и ИИ-трансформация за один платёж
+        # финал кейса — как главная (FR-SITE316; ред. 23.12 — FR-SITE328): «без роста штата», бесплатное начало и план ИИ-трансформации (ред. FR-SITE343)
         # бесплатны диагностика и первый процесс — как в ценах и на последнем экране главной (FR-SITE322; владелец 14.12: «бесплатный
         # первый процесс… должен быть написан, да, везде, где можно»)
         # перед тире — неразрывный пробел: на компьютере строка начиналась с «— ИИ-сотрудники…» (снимки 15.12)
-        'offer': 'Масштабируйте бизнес без роста штата. Диагностика и первый процесс\u00a0— бесплатно, дальше\u00a0— ИИ-трансформация за один платёж.',
+        'offer': 'Масштабируйте бизнес без роста штата. Диагностика и первый процесс\u00a0— бесплатно, дальше\u00a0— план ИИ-трансформации под вашу компанию.',
         'by': '2026 &copy; Andre AI Technologies',
     },
     'en': {
@@ -95,7 +95,7 @@ UI = {
         'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents', 'nu': 'The catch',
         'overview': 'In total — {h} of people’s work and {m} of labour a month. {k}: {v}.',
         'totals': '{k}: {a} → {b}. People need {h1} a month instead of {h0}, labour costs {m1} instead of {m0}. AI agents do {n} steps.',
-        'offer': 'Scale your business, not your headcount. The assessment and your first process are free\u00a0— then AI transformation for one payment.',
+        'offer': 'Scale your business, not your headcount. The assessment and your first process are free\u00a0— then an AI transformation plan built around your company.',
         'by': '2026 &copy; Andre AI Technologies',
     },
 }

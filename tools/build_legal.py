@@ -29,9 +29,10 @@ UPDATED = {"en": "November 2, 2026", "ru": "2 ноября 2026"}
 # 15.12: значки — со своего домена, cdnjs больше не получает запросы посетителей (FR-SITE326) — дата политики 15.12.
 # 23.12: ИИ-трансформация — один платёж, ежемесячная подписка — только на Нейроний (FR-SITE333; владелец: «мы именно
 # ИИ-трансформацию продаём… и месячная подписка уже на Нейроний будет только»). Условия покрывают и то и другое: сайт Нейрония
-# ссылается на эту же страницу. Возврат за 14 дней — одинаковый для обеих оплат. Дата условий — 23.12.
+# ссылается на эту же страницу. Возврат за 14 дней — одинаковый для обеих оплат. 29.12 (FR-SITE343): цена подписки — по объёму
+# работы ИИ-сотрудников, как в ценах; дата условий — 29.12.
 UPDATED_BY_KIND = {"privacy": {"en": "December 15, 2026", "ru": "15 декабря 2026"},
-                   "terms": {"en": "December 23, 2026", "ru": "23 декабря 2026"}}
+                   "terms": {"en": "December 29, 2026", "ru": "29 декабря 2026"}}
 EMAIL = "admin@andre.technology"
 LOGO = "/assets/ait-logo.png"  # свой файл, не сторонний хостинг (FR-SITE11, ред. 13.12)
 
@@ -235,7 +236,7 @@ LEGAL = {
                 ]),
                 ("Payment", [
                     "- <b>AI transformation</b> is a one-time payment; its price depends on your company’s headcount. Nothing renews.",
-                    "- <b>Neuronium</b> (neuronium.ai), where your AI employees can work, is a separate monthly subscription. You can turn off "
+                    "- <b>Neuronium</b> (neuronium.ai), where your AI employees work, is a separate monthly subscription; its price depends on how much they work. You can turn off "
                     "auto-renewal at any time: the subscription runs to the end of the paid month, and no further charges are made.",
                     "- Payment is by card through Stripe, in US dollars or euros; an invoice is available on request.",
                 ]),
@@ -306,7 +307,7 @@ LEGAL = {
                 ]),
                 ("Оплата", [
                     "- <b>ИИ-трансформация</b> — один платёж, цена зависит от числа сотрудников компании. Автопродления нет.",
-                    "- <b>Нейроний</b> (neuronium.ai), где могут работать ваши ИИ-сотрудники, — отдельная ежемесячная подписка. Автопродление "
+                    "- <b>Нейроний</b> (neuronium.ai), где работают ваши ИИ-сотрудники, — отдельная ежемесячная подписка, её цена зависит от объёма их работы. Автопродление "
                     "можно отключить в любой момент: подписка работает до конца оплаченного месяца, дальше списаний нет.",
                     "- Оплата — картой через Stripe, в долларах или евро; по запросу — по счёту.",
                 ]),

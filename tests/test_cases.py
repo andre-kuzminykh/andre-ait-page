@@ -466,18 +466,18 @@ def test_case_header_cta():
 
 
 def test_case_offer_matches_home():
-    """FR-SITE316 → FR-SITE328: финал кейса говорит то же, что главная, — рост без роста штата и ИИ-трансформация за один платёж;
+    """FR-SITE316 → FR-SITE328: финал кейса говорит то же, что главная, — рост без роста штата и план ИИ-трансформации под компанию;
     «ИИ-стратегии» и «AI-First» в нём нет. FR-SITE322: бесплатны диагностика и первый процесс, как в ценах и на последнем экране
-    главной."""
-    want = {"ru": ("Масштабируйте бизнес без роста штата", "Диагностика и первый процесс — бесплатно, дальше — ИИ-трансформация за один платёж."),
-            "en": ("Scale your business, not your headcount", "The assessment and your first process are free — then AI transformation for one payment.")}
+    главной. «За один платёж» — тоже нет: за план платят один раз, за работу ИИ-сотрудников — в месяц (ред. FR-SITE343)."""
+    want = {"ru": ("Масштабируйте бизнес без роста штата", "Диагностика и первый процесс — бесплатно, дальше — план ИИ-трансформации под вашу компанию."),
+            "en": ("Scale your business, not your headcount", "The assessment and your first process are free — then an AI transformation plan built around your company.")}
     for lang in ("ru", "en"):
         off = _page(lang, PILOT[0])
         off = off[off.index('<section class="offer"'):]
         of = re.sub(r"<[^>]+>", "", " ".join(re.findall(r'<p class="of-[ts]">(.*?)</p>', off)))
         assert all(w in of.replace("\u00a0", " ") for w in want[lang]), (lang, of)
         assert " — " not in of and "\u00a0— " in of, (lang, "перед тире — неразрывный пробел: строка не начинается с тире")
-        assert not re.search("ИИ-стратеги|AI strategy|AI-First", of), (lang, of)
+        assert not re.search("ИИ-стратеги|AI strategy|AI-First|один платёж|one payment", of), (lang, of)
 
 
 def test_case_numbers_formatted():
