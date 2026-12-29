@@ -802,7 +802,7 @@ def test_case_story_sample():
     те же данные, что у прежней страницы; место шага на полосе — его время; люди — оранжевые, ИИ — фиолетовый; снимок не затемнён."""
     import build_case_flows as BF
     import build_case_pages as P
-    assert P.STORY == ("md18-02",), "остальные кейсы — только после «да» владельца"
+    assert P.STORY == ("md18-02",), "остальные кейсы — после телефона и десяти разных (HANDOFF-SITE.md, 0.6)"
     css, js = _read("cases/story/page.css"), _read("cases/story/page.js")
     assert css == P.story_css() and js == _read("tools/cases/story/page.js"), "cases/story — сборка, руками не правится"
     own = _read("tools/cases/story/page.css")
