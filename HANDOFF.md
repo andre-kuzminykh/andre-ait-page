@@ -14,9 +14,10 @@
 
 ## Открыто после FR-SITE302 (13.12)
 
-- ~~Векторы поиска по смыслу не пересчитаны~~ — пересчитаны 16.12 (`4d0e378f3`), `build_case_search.py --check` — OK. После правки
-  текстов кейсов пересчитать снова там, где открыт huggingface.co: `pip install sentence-transformers`,
-  `python3 tools/build_case_search.py --embed`, коммит `assets/cases/{sem,vec}-*`.
+- **Векторы поиска по смыслу — пересчитать** там, где открыт huggingface.co (в облачной сессии 29.12 он закрыт): `pip install
+  sentence-transformers`, `python3 tools/build_case_search.py --embed`, коммит `assets/cases/{sem,vec}-*`. 29.12 вычитаны тексты всех кейсов
+  (FR-SITE354), а векторы остались от прежних слов того же содержания; какие — `tools/case-search/kept.json`, `--embed` его очистит. Поиск и
+  так находит нужное: слова и фразы — уже новые, свой бизнес — первым (FR-SITE295).
 - `check_en.py all` даёт 5 «ERROR» вида «number(s) ['60'] not found in EN» (lg08-03, m10-05, md17-10, s08-06, sm07-05): это суммы
   в рублях без «₽» в заголовке, в английском они в долларах. Ложные, правило проверки не доучено.
 - `neukit.py` считает брендами английские слова After, Project, Resolve, Store, Ads, Analytics, Play (из EN_BRANDS). Агенты обходили
@@ -45,8 +46,8 @@
 - Сценарии кейсов лежат в репозитории andre-ai-cases (ветка `claude/gracious-ptolemy-n6q6gj`, клон рядом:
   `../andre-ai-cases`). В andre-ai-cases ничего не писать и PR туда не открывать: все правки делаются слоями в этом
   репозитории, `tools/cases/…`.
-- **С 29.12 у страниц кейсов другой вид** (FR-SITE351…353, `HANDOFF-SITE.md`, 0.6): схемы и движка рилсов на сайте нет, `tools/build_case_flows.py`
-  только проверяет пошаговые данные. Записи ниже о схеме, `ENGINE_PATCH`, `TOGGLE` и `cases/scrolly` — история.
+- **С 29.12 у страниц кейсов другой вид** (FR-SITE351…355, `HANDOFF-SITE.md`, 0.6): схемы и движка рилсов на сайте нет, `tools/build_case_flows.py`
+  только проверяет пошаговые данные. Тексты всех кейсов вычитаны на естественность (`tools/cases/kit/lang-review.md`). Записи ниже о схеме, `ENGINE_PATCH`, `TOGGLE` и `cases/scrolly` — история.
 - Индекс кейсов собирается с `--src` на сценарии ветки `claude/gracious-ptolemy-n6q6gj` (`facts`).
 
 ## Сделано
