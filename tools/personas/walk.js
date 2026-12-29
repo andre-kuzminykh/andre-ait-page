@@ -138,7 +138,7 @@ async function run(arg) {
     log.afterTkEsc = await page.evaluate(() => document.querySelector('.slide.on') && document.querySelector('.slide.on').id); }
   // FAQ: все ответы
   await page.goto(BASE + '/?v=' + Date.now() + '#faq', { waitUntil: 'load' }); await sleep(2800);
-  log.faq = await page.evaluate(() => Array.from(document.querySelectorAll('#faq-qa details')).map(d => d.querySelector('summary').innerText.trim() + ' — ' + d.querySelector('p').innerText.trim()));
+  log.faq = await page.evaluate(() => Array.from(document.querySelectorAll('#faq-qa details')).map(d => d.querySelector('summary').innerText.trim() + ' — ' + d.querySelector('p').textContent.trim()));
   await page.evaluate(() => { document.querySelectorAll('#faq-qa details')[5].open = true; }); await sleep(500);
   await page.screenshot({ path: path.join(dir, '17-faq-price.png') });
   // первый экран: печать и подзаголовок

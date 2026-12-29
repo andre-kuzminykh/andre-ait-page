@@ -767,9 +767,9 @@ def story_page(lang, d, c, f):
     st = clock(ops, A, False, was) + [big] + clock(tobe, B, True, now)
     turn = '<li class="ai"><p class="who"><i class="fa-solid fa-robot" aria-hidden="true"></i>%s</p><h3>%s</h3><p class="t">%s</p></li>' % (
         tx(T['turn'] % (sum(s['x'] == 'ai' for s in tobe), len(tobe))), tx(h3), tx(' '.join(hook[1:]) or c[7]))
-    # часы людей и стоимость труда в месяц — из шагов: ставки в рублях, на странице — доллары (FR-SITE304)
+    # часы людей и стоимость труда в месяц — из шагов; ставки в данных — рубли, на странице — доллары по мировым ставкам (FR-SITE304, FR-SITE358)
     (h0, m0), (h1, m1) = BF.totals(f)
-    ho, hn, mo, mn = SY.hours(lang, h0), SY.hours(lang, h1), SY.money(lang, m0 / BF.USD_RUB), SY.money(lang, m1 / BF.USD_RUB)
+    ho, hn, mo, mn = SY.hours(lang, h0), SY.hours(lang, h1), SY.money(lang, m0 / BF.RATE_RUB), SY.money(lang, m1 / BF.RATE_RUB)
     vo, vn = SY.value(ho), SY.value(hn)
     dt = SY.dots(vo, vn)
     D = {'st': st, 'h': [vo, vn], 'hn': hn, 'n': dt['n'], 'left': dt['left'], 'cols': dt['cols'], 'dot': Y['dot'], 'sep': Y['sep']}

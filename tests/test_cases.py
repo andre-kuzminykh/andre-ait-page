@@ -233,7 +233,7 @@ def test_case_story_pages():
             assert all(sum(k in x for k in ("n", "q", "i")) == 1 for x in d["st"]), where
             # часы людей и труд — сумма шагов; число точек — по часам, оставшихся меньше
             (h0, m0), (h1_, m1) = BF.totals(f)
-            assert SY.hours(lang, h1_).replace("\u00a0", " ") in t and SY.money(lang, m0 / BF.USD_RUB).replace("\u00a0", " ") in t and SY.money(lang, m1 / BF.USD_RUB).replace("\u00a0", " ") in t, where
+            assert SY.hours(lang, h1_).replace("\u00a0", " ") in t and SY.money(lang, m0 / BF.RATE_RUB).replace("\u00a0", " ") in t and SY.money(lang, m1 / BF.RATE_RUB).replace("\u00a0", " ") in t, where
             assert d["h"][0] > d["h"][1] > 0 and 1 <= d["left"] < d["n"] <= 1200 and d["cols"] <= d["n"], (where, d["h"], d["n"])
             # похожие кейсы — до предложения; кнопок «Начать» две: на титуле и в конце
             assert 0 < p.index('class="rel"') < p.index('<section class="fin in"') and p.count('class="btn big') == 2, where
@@ -357,11 +357,11 @@ def test_case_country_neutral():
     # апостроф в английском — один на весь сайт, типографский
     for n in sorted(os.listdir(os.path.join(_ROOT, "tools", "cases", "en"))):
         bad += ["en %s: прямой апостроф — %s" % (n, x) for x in re.findall(r"[^\"]{0,16}[a-z]'[^\"]{0,8}", _read("tools/cases/en/" + n))]
-    # и собранные страницы: труд в месяц — в долларах на обоих языках (ставки шагов в данных — рубли, страница делит на курс)
+    # и собранные страницы: труд в месяц — в долларах на обоих языках (ставки шагов в данных — рубли, страница переводит, FR-SITE358)
     for cid in flows:
         bad += ["%s %s: ₽ на странице" % (lang, cid) for lang in ("ru", "en") if "₽" in _page(lang, cid)]
     assert not bad, (len(bad), bad[:20])
-    assert BF.USD_RUB == 80 and _story().money("ru", 4970000 / BF.USD_RUB) == "$62\u00a0125" and _story().money("en", 4970000 / BF.USD_RUB) == "$62,125"
+    assert BF.USD_RUB == 80 and _story().money("ru", 62125.4) == "$62\u00a0125" and _story().money("en", 62125.4) == "$62,125"
 
 
 def test_cases_are_realistic():
@@ -386,6 +386,31 @@ def test_cases_are_realistic():
     f = json.loads(json.dumps(flows["m06-03"]))
     f["ops"][0]["a"][1] = 1500
     assert any("времени всех" in b for b in RK.numbers(c, f)[1])
+
+
+def test_labor_is_priced_like_the_market():
+    """FR-SITE358 (владелец 29.12: «реалистично… и ничего про русское»): час работы — от $12 до $160, администратор — не $5, юрист — не $19;
+    где показатель — сам труд, он не меньше труда по шагам."""
+    import build_case_flows as BF
+    sys.path.insert(0, os.path.join(_ROOT, "tools", "cases", "kit"))
+    import realkit as RK
+    flows, idx = BF.load_flows(), {c[0]: c for c in json.loads(_read("assets/cases/ru.json"))["cases"]}
+    pay = {}
+    for cid, f in flows.items():
+        for s in f["ops"] + f["tobe"]:
+            if s["x"] == "human" and s.get("r"):
+                assert RK.HOUR[0] <= s["r"] / BF.RATE_RUB <= RK.HOUR[1], (cid, s["w"][0], s["r"] / BF.RATE_RUB)
+                pay.setdefault(s["w"][0], []).append(s["r"] / BF.RATE_RUB)
+    for who, lo, hi in (("Администратор", 14, 20), ("Бухгалтер", 24, 40), ("Юрист", 48, 80), ("Врач", 48, 80), ("Разработчик", 45, 70)):
+        assert lo <= sorted(pay[who])[len(pay[who]) // 2] <= hi, (who, pay[who])
+    # стоматология: 102 часа администратора — $1 632, а не $510
+    (h0, m0), (h1, m1) = BF.totals(flows["m09-01"])
+    assert (h0, m0 / BF.RATE_RUB, m1 / BF.RATE_RUB) == (102, 1632, 208), (h0, m0 / BF.RATE_RUB, m1 / BF.RATE_RUB)
+    # проверка ловит то, ради чего написана: поддержка на 50 400 часов в месяц не может стоить $6,5 млн в год
+    assert not RK.numbers(idx["lg06-02"], flows["lg06-02"])[1]
+    c = list(idx["lg06-02"])
+    c[12], c[13] = "$6,5 млн", "$2,1 млн"
+    assert sum("меньше самого труда" in b for b in RK.numbers(c, flows["lg06-02"])[1]) == 2
 
 
 def test_case_nuance_on_page():
