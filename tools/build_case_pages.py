@@ -803,6 +803,7 @@ def story_page(lang, d, c, f):
     ss = sentences(ui['offer'])
     other = path('ru' if lang == 'en' else 'en', cid)
     img = case_img(cid)
+    back = loops(ops, A, False, 0) + loops(tobe, B, True, len(ops) + 1)
     first = '<b>%s</b><span>%s</span>' % (st[0]['n'], st[0]['w']) if 'n' in st[0] else '<b><i class="fa-solid %s"></i></b><span></span>' % st[0]['i']
     body = [
         '<main class="st">',
@@ -817,9 +818,9 @@ def story_page(lang, d, c, f):
         '<section class="ask"><div class="in"><p class="ask-q r">%s</p><p class="ask-c r" style="--d:1">%s <span class="v">%s</span></p></div></section>' % (tx(c[3]), tx(c[4]), tx(c[5])),
         '<section class="run is-a" id="run" style="--n:%d"><div class="pin"><div class="in">' % len(st),
         '  <div class="ph"><h2 class="pa">%s</h2><h2 class="pb">%s</h2></div>' % (ui['was'], ui['now']),
-        '  <div class="wk" style="--r:%.4f" aria-hidden="true">' % (B.total / A.total if P['scale'] else 1),
+        '  <div class="wk%s" style="--r:%.4f" aria-hidden="true">' % (' lo' if back else '', B.total / A.total if P['scale'] else 1),   # lo — над полосой есть подпись возврата
         '    ' + grid(A, False) + grid(B, True),
-        '    ' + bars(ops, A, False) + bars(tobe, B, True) + loops(ops, A, False, 0) + loops(tobe, B, True, len(ops) + 1),
+        '    ' + bars(ops, A, False) + bars(tobe, B, True) + back,
         '  </div>',
         '  <div class="tx">',
         '    <p class="ct" aria-hidden="true">%s</p>' % first,

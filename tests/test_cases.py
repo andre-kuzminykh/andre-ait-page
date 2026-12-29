@@ -186,6 +186,27 @@ def test_case_story_assets():
     assert "setInterval" not in js and "setTimeout" not in js, "шаг — по месту на странице, без таймеров: назад — так же, как вперёд"
 
 
+def test_lines_of_a_step_never_touch():
+    """FR-SITE366 (владелец 29.12: «все друг на друга находит не хочу так»): место под крупное число — по самому высокому шагу, а не по первому;
+    место над полосой — только там, где есть подпись возврата; просветы между строками меряет case-fit.js — и на экранах с панелями браузера."""
+    js, css, fit = _read("tools/cases/story/page.js"), _read("tools/cases/story/page.css"), _read("tools/qa/case-fit.js")
+    assert 'Math.max(...kinds.map(' in js and 'setProperty("--ch"' in js and "min-height:var(--ch," in css, "место — по самому высокому шагу"
+    assert "--wl" in js and "var(--wl,28)" in css, "подпись под числом — в одну строку"
+    for what in ("полоса → число", "число → подпись", "полоса → исполнитель", "число → исполнитель", "исполнитель → имя", "имя → текст", "заголовок → подпись возврата"):
+        assert "'%s'" % what in fit, what
+    for size in ("375x548", "390x664", "360x560", "1366x650"):
+        assert "'%s'" % size in fit, size
+    loops = 0
+    for lang in ("ru", "en"):
+        for cid in _index()[lang]:
+            p = _page(lang, cid)
+            assert ('class="wk lo"' in p) == ('class="lp' in p), (lang, cid)
+            loops += 'class="wk lo"' in p
+            # число и вопрос ставит innerHTML (у «%» свой просвет) — разметки в данных быть не должно
+            assert not any(re.search("[<>&]", x.get("q") or x.get("n") or "") for x in _json(p, "data")["st"]), (lang, cid)
+    assert 600 <= loops <= 1400, loops
+
+
 # ── страница кейса ──────────────────────────────────────────────────────────
 
 def test_case_story_pages():
@@ -1582,6 +1603,21 @@ def test_render_extreme_cases_fit():
                     lambda x: max(len(w) for s in st(x) for w in s["n"][li].split())):
             ids.add(max(flows, key=lambda x: (key(x), x)))
     r = subprocess.run([node, os.path.join(_ROOT, "tools", "qa", "case-fit.js")] + sorted(ids), env=env, capture_output=True, text=True)
+    assert r.returncode == 0 and "замечаний 0" in r.stdout, (r.stdout + r.stderr)[-1500:]
+
+
+def test_render_lines_of_a_step_have_air():
+    """FR-SITE366: два снимка владельца 29.12 — узкий телефон 320 × 568 и телефон лёжа: между часами под полосой, числом, подписью, исполнителем,
+    именем шага и текстом везде просвет; то же — у кейсов с возвратом, длинным вопросом и подписью и на экранах с панелями браузера."""
+    e, node = _env(), shutil.which("node")
+    if not node:
+        _skip("нет node")
+    env = dict(os.environ, BASE=e["base"], ROOT=_ROOT)
+    env["NODE_PATH"] = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    if subprocess.run([node, "-e", "require('playwright')"], env=env, capture_output=True).returncode:
+        _skip("нет Playwright для Node")
+    r = subprocess.run([node, os.path.join(_ROOT, "tools", "qa", "case-fit.js"), "m17-03", "m09-01", "m12-04", "lg04-06", "s15-06"]
+                       + ["320x568", "360x560", "375x548", "390x664", "844x390", "750x342", "1366x650"], env=env, capture_output=True, text=True)
     assert r.returncode == 0 and "замечаний 0" in r.stdout, (r.stdout + r.stderr)[-1500:]
 
 

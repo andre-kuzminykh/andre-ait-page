@@ -5,18 +5,26 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, root = document.documentElement;
   const S = JSON.parse($("#data").textContent), run = $("#run"), lis = $$(".sx li"), A = $$(".wk-a .b"), B = $$(".wk-b .b"), lp = $$(".lp");
   const num = $(".ct b"), word = $(".ct span"), up = $("#up"), rel = $(".rel"), bar = $(".progress"), glow = $("b", bar);
-  const box = num.parentNode, LEN = Math.max(...S.st.map((s) => s.u ? s.n.length : 1));
+  const box = num.parentNode, LEN = Math.max(...S.st.map((s) => s.u ? s.n.length : 1)), WLEN = Math.max(20, ...S.st.map((s) => s.u ? s.w.length : 0));
   let k = -1, v = 0, raf = 0, tick = 0;
 
   const thou = (x) => String(x).replace(/\B(?=(\d{3})+$)/g, S.sep);
+  /* вид и размер того, что стоит крупно: --len — знаков в числе, --wl — в подписи (одна строка на любом телефоне) */
+  function dress(el, st) {
+    const kind = el.dataset.k = st.q ? "q" : st.i ? "i" : st.k ? "k" : st.h ? "h" : "n";
+    el.classList.toggle("ai", st.c === "ai"); el.style.setProperty("--wl", st.k ? st.w.length : WLEN);
+    el.style.setProperty("--len", st.q ? Math.max(...st.q.split(" ").map((x) => x.length)) : st.k ? Math.max(3, st.n.length) : LEN);
+    return kind;
+  }
+  /* «4%»: у шрифта знак процента шире цифр и касался их — ему свой просвет */
+  const big = (st) => (st.q || st.n).replace("%", "<em>%</em>");
   /* счётчик: досчитывает от прошлого шага; единица своя у каждого шага (минуты → часы → день), в кейсе с равными клетками — часы людей
      в месяц. Не время — вопрос («Спорный случай?»), значок исполнителя или цифра результата — встаёт сразу */
   function count(st) {
-    const kind = st.q ? "q" : st.i ? "i" : st.k ? "k" : st.h ? "h" : "n";
+    const kind = dress(box, st);
     cancelAnimationFrame(tick); word.textContent = st.w || "";
-    box.dataset.k = kind; box.classList.toggle("ai", st.c === "ai"); box.style.setProperty("--len", st.q ? Math.max(...st.q.split(" ").map((x) => x.length)) : st.k ? Math.max(3, st.n.length) : LEN);
     if (kind === "i") { num.innerHTML = '<i class="fa-solid ' + st.i + '"></i>'; return; }
-    if (kind === "q" || kind === "k") { num.textContent = st.q || st.n; if (st.k) v = 0; return; }
+    if (kind === "q" || kind === "k") { num.innerHTML = big(st); if (st.k) v = 0; return; }
     const from = v / st.u, to = st.v / st.u, t0 = performance.now(), dec = /[.,]\d$/.test(st.n) ? 1 : 0;
     v = st.v;
     if (calm) { num.textContent = st.n; return; }
@@ -58,14 +66,24 @@
       on(m).forEach((o, i) => L[i].firstElementChild.classList.toggle("no", !o || !fits(i, m)));
     });
   }
-  /* шаг помещается целиком на любом экране: самый длинный не влез — число, имя и текст чуть мельче у всех шагов сразу, чтобы размер не прыгал */
+  /* шаг помещается целиком на любом экране. Крупно у шагов стоит разное: число с подписью, вопрос в две-три строки, значок; место берём по самому
+     высокому — иначе на таком шаге число поднималось на подписи времени, а подпись ложилась на исполнителя (владелец 29.12: «все друг на друга
+     находит»). Самый длинный не влез — число, имя и текст чуть мельче у всех шагов сразу, чтобы размер не прыгал */
+  const kinds = [...new Map(S.st.map((s) => [[s.q, s.k && s.n + s.w, s.i && "i", !s.q && !s.k && !s.i && "n"].join("|"), s])).values()];
   function fit() {
-    const tx = $(".tx"), sx = $(".sx"), px = (n) => parseFloat(getComputedStyle(tx)[n]) || 0;
-    for (const f of [1, 0.95, 0.9, 0.85, 0.8, 0.76]) {
+    const tx = $(".tx"), sx = $(".sx"), px = (n) => parseFloat(getComputedStyle(tx)[n]) || 0, one = getComputedStyle(tx).gridTemplateColumns.split(" ").length < 2;
+    const try1 = box.cloneNode(true); try1.style.cssText += ";position:absolute;visibility:hidden;min-height:0;width:" + box.offsetWidth + "px"; tx.append(try1);
+    for (const f of [1, 0.96, 0.92, 0.88, 0.84, 0.8, 0.76, 0.72]) {
       tx.style.setProperty("--fs", f);
-      const one = sx.offsetTop > box.offsetTop + box.offsetHeight - 1, need = one ? box.offsetHeight + px("rowGap") + sx.offsetHeight : Math.max(sx.offsetHeight, box.offsetHeight);
-      if (need <= tx.clientHeight - px("paddingTop") - px("paddingBottom")) break;
+      const ch = Math.max(...kinds.map((s) => {
+        const kind = dress(try1, s), b = try1.firstElementChild;
+        b.innerHTML = kind === "i" ? '<i class="fa-solid ' + s.i + '"></i>' : big(s);
+        try1.lastElementChild.textContent = s.w || ""; return try1.offsetHeight;
+      }));
+      tx.style.setProperty("--ch", ch + "px");
+      if ((one ? ch + px("rowGap") + sx.offsetHeight : Math.max(sx.offsetHeight, ch)) <= tx.clientHeight - px("paddingTop") - px("paddingBottom")) break;
     }
+    try1.remove();
   }
   function frame() {
     raf = 0;
