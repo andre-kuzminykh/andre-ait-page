@@ -10,6 +10,9 @@
 не должны находить кейсы, их место — «Такого кейса пока нет — напишите Андрею»; «мусор» — доля таких запросов, у которых лучший
 кейс выше FLOOR, «пусто» — доля настоящих запросов, у которых по смыслу не нашлось ничего.
 
+Запросы «вид бизнеса + задача» («стоматология запись пациентов») — слово из описания компании и отложенная фраза: ими 29.12 подобраны
+веса компании в словах и OWN — прибавка своему бизнесу (sem.js).
+
   python3 tools/case-search/eval.py [ru|en] [--var B] [--vars ABCD] [--cache <папка>]   (нужны numpy и sentence-transformers, BAAI/bge-m3; ~15 мин на CPU)
 """
 import argparse, glob, json, math, os, random, re, sys, time
@@ -140,9 +143,10 @@ IDX = []
 for c in cases:
     sb = d['subs'].get(c[0].split('-')[0], ['', ''])
     f = fn.get(c[1], ['', '', ''])
-    o = dict(t=ws(c[2]), g=ws(' '.join([sb[0], sb[1], f[1], f[2], ' '.join(c[9]), c[11]])), p=ws(' '.join([c[3], c[4], c[15]])),
+    o = dict(t=ws(c[2]), c=ws(c[4]), n=ws(sb[0]), x=ws(sb[1]), g=ws(' '.join([f[1], f[2], ' '.join(c[9]), c[11]])), p=ws(' '.join([c[3], c[15]])),
              w=ws(c[6] + ' ' + c[7]), r=ws(' '.join([c[8], c[10], c[5]])), q=ws(' · '.join((phr.get(c[0]) or [])[0::2])))
     o['a'] = ''.join(o.values())
+    o['h'] = ws(re.split(r'[,:;(]| [—–] ', c[4])[0])          # кто компания — для прибавки «свой бизнес» (OWN в sem.js)
     IDX.append(o)
 N = len(IDX)
 
@@ -158,8 +162,8 @@ def lex(q, wq):
         for w in qw:
             p, k = ' ' + w, W[w]
             al += k
-            h = (4 if p in o['t'] else 0) + (4 if p in o['g'] else 0) + (2 if p in o['p'] else 0) + (1.5 if p in o['w'] else 0) + \
-                (0.7 if p in o['r'] else 0) + (wq if p in o['q'] else 0)
+            h = (4 if p in o['t'] else 0) + (5 if p in o['c'] else 0) + (1.5 if p in o['n'] else 0) + (0.7 if p in o['x'] else 0) + \
+                (2 if p in o['g'] else 0) + (2 if p in o['p'] else 0) + (1.5 if p in o['w'] else 0) + (0.7 if p in o['r'] else 0) + (wq if p in o['q'] else 0)
             if h:
                 hit += k
             s += h * k
@@ -169,6 +173,14 @@ def lex(q, wq):
     if out.max() > 0:
         out[out < out.max() * 0.34] = 0
     return out
+
+
+def own(q):
+    """Доля запроса — слова о том, кто компания кейса (cxOwn на главной): свой бизнес выше чужого с тем же делом."""
+    qw = words(q)
+    W = {w: math.log(1 + N / (1 + sum(1 for o in IDX if ' ' + w in o['a']))) for w in set(qw)}
+    al = sum(W[w] for w in qw) or 1
+    return np.array([sum(W[w] for w in qw if ' ' + w in o['h']) / al for o in IDX])
 
 
 print('\nсловарный поиск и смесь, вариант', a.var)
@@ -205,14 +217,15 @@ for delta in (0.08, 0.12, 0.16):
             lens.append(len(order))
         report('смысл DELTA %.2f FLOOR %.2f' % (delta, floor), ranks, lens)
         print('   пусто %.3f мусор %.2f' % ((Sv.max(1) < floor).mean(), (S['off' + a.var].max(1) >= floor).mean()))
-for wq, A, delta, floor in [(w, x, 0.1, f) for w in (0, 1, 3) for x in (0.1, 0.2, 0.3, 0.5, 1.0) for f in (0.48, 0.50)]:
+OW = [own(q) for q, _ in qs]
+for wq, A, B, delta, floor in [(w, x, b, 0.1, f) for w in (0, 1, 3) for x in (0.1, 0.2, 0.3, 0.5, 1.0) for b in (0, 0.05, 0.1) for f in (0.48, 0.50)]:
     ranks, lens = [], []
     for k, (_, i) in enumerate(qs):
         s, l = Sv[k], LX[wq][k]
         inc = (s >= max(floor, s.max() - delta)) | (l > 0)
-        f = s + A * l / (l.max() or 1)
+        f = s + A * l / (l.max() or 1) + B * OW[k]
         idx = np.where(inc)[0]
         order = idx[np.argsort(-f[idx])]
         ranks.append(rank_of(order, i))
         lens.append(len(order))
-    report('смесь фразы %d LEX %.2f DELTA %.2f FLOOR %.2f' % (wq, A, delta, floor), ranks, lens)
+    report('смесь фразы %d LEX %.2f OWN %.2f DELTA %.2f FLOOR %.2f' % (wq, A, B, delta, floor), ranks, lens)

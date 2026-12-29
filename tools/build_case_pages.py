@@ -244,12 +244,12 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
     return sem().then(function (S) { return S.phrases(L); }).then(function (p) { ph = p; return p; }, function () { return ph || {}; });
   };
   /* по смыслу — через четверть секунды тишины; done(порядок id) — только если запрос всё тот же */
-  var deep = function (q, ids, lex, done) {
+  var deep = function (q, ids, lex, own, done) {
     clearTimeout(deep.t);
     if (q.length < 3) return;
     deep.t = setTimeout(function () {
       sem().then(function (S) {
-        return S.scores(L, q).then(function (sc) { if (inp.value.trim() === q) done(S.blend(ids, lex, sc)); });
+        return S.scores(L, q).then(function (sc) { if (inp.value.trim() === q) done(S.blend(ids, lex, sc, own)); });
       }).catch(function () {});
     }, 250);
   };
@@ -258,7 +258,7 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
   var load = function () {
     if (!wait) wait = Promise.all([fetch(base + 'search.json').then(function (r) { return r.json(); }), phrases()]).then(function (r) {
       var d = r[0], p = r[1] || {};
-      idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]), q: ' ' + norm(p[x[0]] || '') }; });
+      idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]), h: ' ' + norm(x[3].split(/[,:;(]| [—–] /)[0]), q: ' ' + norm(p[x[0]] || '') }; });
     }, function (e) { wait = null; throw e; });
     return wait;
   };
@@ -295,16 +295,20 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
     if (!ws.length) return hide();
     load().then(function () {
       if (inp.value.trim() !== q) return;
-      var hits = [], lex = {}, byId = {};
+      var hits = [], lex = {}, own = {}, byId = {}, all = 0;
+      /* редкое слово решает больше: «стоматология» важнее, чем «запись» и «пациенты» (как на главной, weights) */
+      var W = ws.map(function (w) { var n = 0; idx.forEach(function (o) { if ((o.t + o.k + o.q).indexOf(w) >= 0) n++; }); n = Math.log(1 + idx.length / (1 + n)); all += n; return n; });
       idx.forEach(function (o, i) {
         var s = 0;
         byId[o.x[0]] = o.x;
+        /* доля слов запроса, которые называют бизнес кейса, — свой бизнес выше (blend в sem.js, FR-SITE295) */
+        own[o.x[0]] = ws.reduce(function (a, w, j) { return o.h.indexOf(w) >= 0 ? a + W[j] : a; }, 0) / all;
         for (var j = 0; j < ws.length; j++) { if (o.t.indexOf(ws[j]) >= 0) s += 2; else if (o.k.indexOf(ws[j]) >= 0 || o.q.indexOf(ws[j]) >= 0) s += 1; else return; }
         hits.push([s, i, o.x]); lex[o.x[0]] = s;
       });
       hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
       put(hits);
-      deep(q, idx.map(function (o) { return o.x[0]; }), lex, function (order) {
+      deep(q, idx.map(function (o) { return o.x[0]; }), lex, own, function (order) {
         put(order.map(function (id, i) { return [0, i, byId[id]]; }));
       });
     }, function () { inp.form.submit(); });
@@ -737,25 +741,16 @@ def story_page(lang, d, c, f):
         """Что стоит крупно у каждого шага: сколько прошло; «Спорный случай?» — если шаг только для таких случаев. В кейсе с равными клетками
         время шагов не складывается в срок — там счётчик ведёт часы людей в месяц и приходит к цифре под точками; у шага, который в
         часы не входит, — значок исполнителя (FR-SITE355)."""
-        out, zero, h = [], next((SY.clock(lang, t, u, lane.total) for t in (lane.end if P['scale'] else ()) if t), None), 0
-        for i, s in enumerate(steps):
+        out, h = [], 0
+        big = iter(SY.run(lang, [t for s, t in zip(steps, lane.end) if not s.get('alt')], u, lane.total, end) if P['scale'] else ())
+        for s in steps:
             if s.get('alt'):
                 out.append({'q': s['alt'][li]})
-                continue
-            if not P['scale']:
+            elif P['scale']:
+                out.append(next(big))
+            else:
                 h += 0 if s.get('ns') else s['b' if b else 'a'][1]
                 out.append({'i': ic(kind(s, b)), 'c': kind(s, b)} if s.get('ns') else SY.work(lang, h))
-                continue
-            t = lane.end[i]
-            if end and t >= lane.total * .999:
-                out.append(dict(SY.clock(lang, t, u, lane.total), **end))
-            elif not t and zero:        # часы ещё не пошли: «0 дней», а не «0 минут» перед днями
-                out.append({'n': '0', 'w': SY.word(lang, 0, next(k for k in SY.TXT[lang].values() if zero['w'] in k and isinstance(k, list))), 'v': 0, 'u': zero['u']})
-            else:
-                x = SY.clock(lang, t, u, lane.total or 1e9)
-                if out and x['n'] == out[-1].get('n') and t > lane.end[i - 1]:
-                    x = SY.clock(lang, t, u, lane.total, True)      # шаг прошёл, а «30 дней» стоит — показать десятые: «30,5 дня»
-                out.append(x)
         return out
 
     was, now = (SY.nominal(lang, c[k]) if P['same'] else None for k in (12, 13))

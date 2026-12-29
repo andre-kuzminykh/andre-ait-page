@@ -47,12 +47,12 @@
     return sem().then(function (S) { return S.phrases(L); }).then(function (p) { ph = p; return p; }, function () { return ph || {}; });
   };
   /* по смыслу — через четверть секунды тишины; done(порядок id) — только если запрос всё тот же */
-  var deep = function (q, ids, lex, done) {
+  var deep = function (q, ids, lex, own, done) {
     clearTimeout(deep.t);
     if (q.length < 3) return;
     deep.t = setTimeout(function () {
       sem().then(function (S) {
-        return S.scores(L, q).then(function (sc) { if (inp.value.trim() === q) done(S.blend(ids, lex, sc)); });
+        return S.scores(L, q).then(function (sc) { if (inp.value.trim() === q) done(S.blend(ids, lex, sc, own)); });
       }).catch(function () {});
     }, 250);
   };
@@ -61,7 +61,7 @@
   var load = function () {
     if (!wait) wait = Promise.all([fetch(base + 'search.json').then(function (r) { return r.json(); }), phrases()]).then(function (r) {
       var d = r[0], p = r[1] || {};
-      idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]), q: ' ' + norm(p[x[0]] || '') }; });
+      idx = d.c.map(function (x) { return { x: x, t: ' ' + norm(x[2]), k: ' ' + norm(x[3] + ' ' + d.subs[x[0].split('-')[0]]), h: ' ' + norm(x[3].split(/[,:;(]| [—–] /)[0]), q: ' ' + norm(p[x[0]] || '') }; });
     }, function (e) { wait = null; throw e; });
     return wait;
   };
@@ -98,16 +98,20 @@
     if (!ws.length) return hide();
     load().then(function () {
       if (inp.value.trim() !== q) return;
-      var hits = [], lex = {}, byId = {};
+      var hits = [], lex = {}, own = {}, byId = {}, all = 0;
+      /* редкое слово решает больше: «стоматология» важнее, чем «запись» и «пациенты» (как на главной, weights) */
+      var W = ws.map(function (w) { var n = 0; idx.forEach(function (o) { if ((o.t + o.k + o.q).indexOf(w) >= 0) n++; }); n = Math.log(1 + idx.length / (1 + n)); all += n; return n; });
       idx.forEach(function (o, i) {
         var s = 0;
         byId[o.x[0]] = o.x;
+        /* доля слов запроса, которые называют бизнес кейса, — свой бизнес выше (blend в sem.js, FR-SITE295) */
+        own[o.x[0]] = ws.reduce(function (a, w, j) { return o.h.indexOf(w) >= 0 ? a + W[j] : a; }, 0) / all;
         for (var j = 0; j < ws.length; j++) { if (o.t.indexOf(ws[j]) >= 0) s += 2; else if (o.k.indexOf(ws[j]) >= 0 || o.q.indexOf(ws[j]) >= 0) s += 1; else return; }
         hits.push([s, i, o.x]); lex[o.x[0]] = s;
       });
       hits.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
       put(hits);
-      deep(q, idx.map(function (o) { return o.x[0]; }), lex, function (order) {
+      deep(q, idx.map(function (o) { return o.x[0]; }), lex, own, function (order) {
         put(order.map(function (id, i) { return [0, i, byId[id]]; }));
       });
     }, function () { inp.form.submit(); });

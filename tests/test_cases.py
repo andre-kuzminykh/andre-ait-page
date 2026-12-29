@@ -507,9 +507,9 @@ def test_case_scenario_fixes():
     assert "декабре–феврале" in ru("m18-05", "to_be") and not re.search("октябр|ноябре|летом", text("m18-05"), re.I)
     assert "уполномоченн" not in text("lg07-07").lower() and "authorized" not in text("lg07-07", "en").lower()
     # роли и шаги
-    assert step("lg08-02", "T4")["t"][0].endswith("а координатор дозванивается до врача.")
+    assert re.search("координатор\\w* .*(врач|дозван)", step("lg08-02", "T4")["t"][0]) and step("lg08-02", "T4")["x"] == "human"
     assert step("lg16-03", "T3")["w"][0] == "Начальник смены"
-    assert "а тот сразу вызывает дежурного врача" in step("sm05-05", "T2")["t"][0]
+    assert re.search("зовёт администратора.* врача", step("sm05-05", "T2")["t"][0]), "врача зовёт администратор, а не агент"
     assert (step("m16-02", "T6")["x"], step("sm18-01", "T0")["x"]) == ("ai", "ai")
     assert "Простоять без клиента" not in [s["n"][0] for s in flow("m12-05")["tobe"]]
     # цифры и текст
@@ -674,6 +674,33 @@ def test_story_clock():
     assert [SY.word("ru", x, ["день", "дня", "дней"]) for x in (1, 2, 5, 11, 21, 22, 112, 2.5)] == ["день", "дня", "дней", "дней", "день", "дня", "дней", "дня"]
 
 
+def test_counter_never_goes_back():
+    """FR-SITE352 (ред. 29.12): крупное число шага не меньше предыдущего — «14,1 часа», а потом «14 часов» читается как ошибка. Соседи,
+    округлившиеся одинаково, — с десятыми оба; перед сроком из цифры результата число не больше него. Все кейсы, оба языка."""
+    import build_case_flows as BF
+    SY, idx, n = _story(), _index(), 0
+    big = lambda ts, unit, end=None: ["%s %s" % (x["n"], x["w"]) for x in SY.run("ru", ts, unit, ts[-1], end)]  # noqa: E731
+    assert big([0, 13.6 * 60, 13.9 * 60, 14.2 * 60], "hour") == ["0 часов", "13,6 часа", "13,9 часа", "14 часов"]
+    assert big([30.12 * 480, 30.22 * 480, 30.23 * 480], "day", {"n": "30", "w": "дней"}) == ["30 дней"] * 3
+    assert big([0, 5 * 480, 5 * 480, 8 * 480], "day") == ["0 дней", "5 дней", "5 дней", "8 дней"], "шаги одновременно — число то же"
+    units = ["sec", "min", "hour", "day_"]
+    form = {(lang, w): k for lang in ("ru", "en") for k in units for w in SY.TXT[lang][k]}
+    for cid, f in BF.load_flows().items():
+        if not SY.plan(f, *idx["ru"][cid][11:14])["scale"]:
+            continue
+        for lang in ("ru", "en"):
+            st, k = _json(_page(lang, cid), "data")["st"], len(f["ops"])
+            for part in (st[:k], st[k + 1:]):
+                xs = [(form.get((lang, x["w"])), SY.value(x["n"]), x["n"] + " " + x["w"]) for x in part if x.get("n")]
+                for a, b in zip(xs, xs[1:]):
+                    n += 1
+                    if a[0] == b[0]:
+                        assert a[1] <= b[1] + 1e-9, (lang, cid, a[2], b[2])
+                    elif a[0] and b[0]:
+                        assert units.index(a[0]) < units.index(b[0]), (lang, cid, a[2], b[2])
+    assert n > 10000, n
+
+
 def test_story_result_words():
     """FR-SITE352: цифра результата — крупно, под ней — «вместо чего»: слово в своей форме, единица повторяется, только если она другая."""
     k = _story().kpi
@@ -691,9 +718,12 @@ def test_story_text_does_not_repeat_the_name():
     assert d("en", "Analyst", "The analyst checked every request by hand.") == "Checked every request by hand."
     for lang, who, t in (("ru", "Менеджер", "Менеджер и юрист спорили неделю."), ("ru", "Агент заявок", "Агент, который видит всё."), ("en", "Analyst", "Analysts were short of time.")):
         assert d(lang, who, t) == t, t
-    # у ИИ-агента — ещё «он», «тот же агент» и имя в середине; по-английски там — “it”
+    # местоимение — это заявка, отзывы, заказ, а не тот, кто стоит строкой выше: без него выходило, что пришёл менеджер (FR-SITE354)
+    for lang, who, t in (("en", "Franchise manager", "They came by messenger and by email, from 360 restaurants."),
+                         ("ru", "Дежурный врач", "Она попадала в общую очередь поддержки."), ("ru", "Партнёр", "Она приходит в Telegram.")):
+        assert d(lang, who, t) == d(lang, who, t, True) == t, t
+    # у ИИ-агента — ещё «тот же агент» и имя в середине; по-английски там — “it”
     for lang, who, t, want in (
-            ("ru", "Агент сбора сигналов", "Он собирает активность из хранилища.", "Собирает активность из хранилища."),
             ("ru", "Агент сверки остатков", "Раз в неделю агент сверки сравнивает остатки.", "Раз в неделю сравнивает остатки."),
             ("ru", "Агент сводок", "Раз в день тот же агент присылает сводку.", "Раз в день присылает сводку."),
             ("ru", "Агент напоминаний", "Если клиент молчит, агент напоминаний через сутки пишет снова.", "Если клиент молчит, через сутки пишет снова."),

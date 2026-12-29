@@ -18,7 +18,10 @@
      отсечка мусора: у настоящих запросов лучший кейс выше 0,5 в 88 %, у «погода в москве», «котики», «asdf» — в 17 %; ниже — только
      найденное по словам или «Такого кейса пока нет — напишите Андрею» (владелец 11.12: «кейс мы всегда какой-нибудь да найдём
      по семантике?») */
-  var FLOOR = 0.5, DELTA = 0.1, LEX = 0.1;
+  /* свой бизнес (ред. 29.12, персона Ольга: «стоматология запись пациентов» — первой шла гинекология): слова запроса о том, кто компания
+     кейса, прибавляют до OWN. На 280 отложенных запросах «вид бизнеса + задача» с живым воркером свой кейс первым: по-русски 84 % против
+     78 %, по-английски 75 % против 65 %; на 360 просто фразах — почти как было (48 % и 45 % против 48 % и 48 %). Больше — хуже фразам */
+  var FLOOR = 0.5, DELTA = 0.1, LEX = 0.1, OWN = 0.05;
   var qs = {}, vs = {}, memo = {}, down = 0;
   function get(u, buf) {
     return fetch(u).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return buf ? r.arrayBuffer() : r.json(); });
@@ -70,15 +73,16 @@
       return out;
     });
   }
-  /* порядок выдачи: ids — все кейсы, lex — {id: счёт по словам} (только прошедшие порог страницы), sem — {id: косинус} */
-  function blend(ids, lex, sem) {
+  /* порядок выдачи: ids — все кейсы, lex — {id: счёт по словам} (только прошедшие порог страницы), sem — {id: косинус},
+     own — {id: доля слов запроса, которые называют бизнес кейса} */
+  function blend(ids, lex, sem, own) {
     var top = -1, lt = 0, k;
     for (k in sem) if (sem[k] > top) top = sem[k];
     for (k in lex) if (lex[k] > lt) lt = lex[k];
     var th = Math.max(FLOOR, top - DELTA), out = [];
     ids.forEach(function (id, i) {
       var s = sem[id] || 0, l = lex[id] || 0;
-      if (s >= th || l > 0) out.push([s + (lt ? LEX * l / lt : 0), i, id]);
+      if (s >= th || l > 0) out.push([s + (lt ? LEX * l / lt : 0) + OWN * (own && own[id] || 0), i, id]);
     });
     out.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
     return out.map(function (x) { return x[2]; });

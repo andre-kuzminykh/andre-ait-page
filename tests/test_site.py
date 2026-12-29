@@ -1574,6 +1574,9 @@ def test_cases_are_1000_scenarios_in_ru_and_en():
       return d.cases.map(function (c) { return [score(c, qs, W), c[0]]; }).filter(function (x) { return x[0] > 0; })
         .sort(function (a, b) { return b[0] - a[0]; }).slice(0, 5).map(function (x) { return x[1]; }); }
     out.ru1 = find('ru', 'стоматология неявки'); out.ru2 = find('ru', 'кофейня'); out.en1 = find('en', 'dental no-shows'); out.en2 = find('en', 'coffee shop');
+    out.ru3 = find('ru', 'стоматология запись пациентов');
+    var S = {}; new Function('window', fs.readFileSync('assets/cases/sem.js', 'utf8'))(S); S = S.caseSem;
+    out.blend = [S.blend(['a', 'b'], {}, { a: 0.7, b: 0.68 }), S.blend(['a', 'b'], {}, { a: 0.7, b: 0.68 }, { b: 0.8 }), S.blend(['a', 'b'], {}, { a: 0.7, b: 0.6 }, { b: 1 })];
     console.log(JSON.stringify(out));"""
     r = subprocess.run([node, "-e", probe], capture_output=True, text=True, timeout=60, cwd=_ROOT)
     assert r.returncode == 0, r.stderr
@@ -1583,6 +1586,11 @@ def test_cases_are_1000_scenarios_in_ru_and_en():
         assert got[k] and got[k][0].split("-")[0] in ("m09", "sm05", "md01", "lg08"), (k, got[k])
     for k in ("ru2", "en2"):
         assert got[k] and got[k][0].split("-")[0] in ("m14", "md02"), (k, got[k])  # кофейня; сеть кафе и кофеен
+    # ред. 29.12 (персона Ольга): назвал свой бизнес — первым кейс из него, а не из соседнего (гинекология в том же подсегменте)
+    co = {c[0]: c[4].lower() for c in ru["cases"]}
+    assert "стоматолог" in co[got["ru3"][0]], [(x, co[x]) for x in got["ru3"]]
+    # по смыслу — так же: при близком косинусе свой бизнес выше, при далёком — нет
+    assert got["blend"] == [["a", "b"], ["b", "a"], ["a", "b"]], got["blend"]
 
 
 def test_case_pages_for_search_engines():

@@ -54,6 +54,33 @@ def clock(lang, m, unit, total=1e9, fine=False):
     return {'n': num(lang, x), 'w': word(lang, x, T[k]), 'v': round(m, 3), 'u': u}
 
 
+def run(lang, ts, unit, total, end=None):
+    """Крупные числа одной полосы, по порядку шагов. Назад они не идут: после «14 часов» «13,9 часа» читается как ошибка. Соседи, которые
+    округлились одинаково, хотя время прошло, показаны с десятыми оба («13,6» и «13,9»), а перед сроком из цифры результата (end) число не
+    больше него: «30 дней» и «30 дней», а не «30,2 дня» и «30 дней». Часы ещё не пошли — «0 дней», а не «0 минут» перед днями (FR-SITE352)."""
+    form = lambda x: next((k for k in TXT[lang].values() if isinstance(k, list) and x['w'] in k), x['w'])  # noqa: E731
+    first = next((clock(lang, t, unit, total) for t in ts if t), None)
+
+    def put(t, fine=False):
+        if end and t >= total * .999:
+            return dict(clock(lang, t, unit, total), **end)
+        if not t and first:
+            return {'n': '0', 'w': word(lang, 0, form(first)), 'v': 0, 'u': first['u']}
+        return clock(lang, t, unit, total or 1e9, fine)
+
+    xs = [put(t) for t in ts]
+    more = lambda a, b, eq=0: form(a) == form(b) and value(a['n']) - value(b['n']) > -1e-9 * eq  # noqa: E731
+    for i in range(1, len(xs)):
+        if ts[i] > ts[i - 1] and more(xs[i - 1], xs[i], 1):
+            xs[i - 1], xs[i] = put(ts[i - 1], True), put(ts[i], True)
+    for i in range(len(xs) - 2, -1, -1):
+        if ts[i] <= ts[i + 1] and more(xs[i], xs[i + 1]):
+            xs[i] = put(ts[i])
+            if more(xs[i], xs[i + 1]):
+                xs[i] = dict(xs[i], n=xs[i + 1]['n'], w=xs[i + 1]['w'])
+    return xs
+
+
 # ── цифра результата: «5 раб. дн.» → «1 раб. дн.», «$1 100» → «$250», «20 заявок» → «34 заявки» ──────────────────────────
 # слово: формы при числе и после «вместо» («вместо 1 часа», «вместо 2 часов»)
 KP = {
@@ -291,7 +318,7 @@ EN_PRE = re.compile(r' (?:of|for|with|on|in|to|from|by|at|about|over|under|after
 EN_SG = set('access analysis analytics class diagnosis fitness mass news status process progress business'.split())
 EN_PL = set('hesitant undecided people staff children'.split())
 EN_NOUN = set('pricing booking shipping billing training closing meeting landing staffing marketing engineering parking mailing cleaning '
-              'grooming testing landing hiring scoring'.split())
+              'grooming testing landing hiring scoring listing milking hauling pre-filing'.split())
 
 
 def many(a):
@@ -336,9 +363,6 @@ def acts(lang, w, whole=True):
     return bool(w not in EN_NO and (w in EN_OK or re.search(r'(?:[^s]s|ed|ly)$', w)))
 
 
-# «Он собирает…», «Тот же агент сверяет…»: строкой выше уже стоит, кто это. По-английски — только у агентов: “It was too late” — не о человеке
-PRON = {'ru': re.compile(r'^(?:Он|Она)(?: же)? (?=\S)'), 'ru-ai': re.compile(r'^Он(?: же)? (?=\S)'),
-        'en': re.compile(r'^They (?=\S)'), 'en-ai': re.compile(r'^It (?=\S)')}
 SUB = {'ru': re.compile(r'^(?:Если|Когда|Как только|Пока|После того как|Перед тем как|Прежде чем|Чтобы)\b[^,:;—.]*, $'),
        'en': re.compile(r'^(?:If|When|As soon as|Once|While|After|Before|Until|In|On|At|From|Through|By|For|Over|During|Within|With|Based|Following|'
                         r'The day|A day|A week|A month|One|Two|Three|Four|Five|Six|Seven|Ten|\d+|Every|Each|To)\b[^,:;—.]*, $')}
@@ -347,8 +371,10 @@ JOIN = set('и а но что чтобы как когда пока если г�
 
 def drop_who(lang, who, text, ai=False):
     """Имя исполнителя уже стоит строкой выше: в тексте шага оно лишнее. Убираем, только если дальше идёт действие: «Аналитик вручную
-    проверял…» → «Вручную проверял…», но «Менеджер и юрист…», «Агент, который…», «Отдел продаж…» остаются как есть. У ИИ-агента — ещё «Он
-    собирает…» и имя в середине: «Каждую неделю агент сверки сверяет…» → «Каждую неделю сверяет…», “Every week it checks…”."""
+    проверял…» → «Вручную проверял…», но «Менеджер и юрист…», «Агент, который…», «Отдел продаж…» остаются как есть. У ИИ-агента — ещё имя
+    в середине: «Каждую неделю агент сверки сверяет…» → «Каждую неделю сверяет…», “Every week it checks…”. Местоимение в начале не
+    трогаем: в вычитанных текстах «она», “they” — это заявка или отзывы, а не исполнитель (“They came by messenger” становилось
+    “Came by messenger” — будто пришёл менеджер), FR-SITE354."""
     ws = text.split(' ')
     i = 1 if lang == 'en' and ws[0] in ('The', 'A', 'An') else 0
     if ai and (ws[:2] in (['Тот', 'же'], ['Этот', 'же']) or ws[:2] == ['The', 'same']):
@@ -360,9 +386,6 @@ def drop_who(lang, who, text, ai=False):
         j += 1
     if i < j < len(ws) and acts(lang, ws[j], j - i == len(own)):
         return ws[j][0].upper() + ws[j][1:] + ''.join(' ' + w for w in ws[j + 1:])
-    m = PRON[lang + '-ai' if ai else lang].match(text)
-    if m and acts(lang, text[m.end():].split(' ')[0]):
-        return text[m.end()].upper() + text[m.end() + 1:]
     if ai:
         # имя агента в середине: перед ним — «когда» или «что» без своего глагола либо «Если клиент молчит,»
         one = r'(?:%s)' % '|'.join(re.escape(x) for x in own)

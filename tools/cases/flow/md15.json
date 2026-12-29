@@ -1,6 +1,6 @@
 {
   "md15-01": {
-    "ru": "8adada5598",
+    "ru": "76d91d3658",
     "unit": "day",
     "title": [
       "Как сдавать интеграцию CRM с учётной системой / за 2 дня вместо 10",
@@ -29,7 +29,7 @@
         "s": 0,
         "n": [
           "Описать поля и справочники",
-          "Describe fields and lists"
+          "Document both systems"
         ],
         "w": [
           "Аналитик",
@@ -42,8 +42,8 @@
           288
         ],
         "t": [
-          "Аналитик вручную описывал объекты, поля и справочники CRM и учётной системы клиента — по три дня на каждую из 12 интеграций в месяц.",
-          "The analyst described the objects, fields and reference lists of the client’s CRM and accounting system by hand — three days for each of 12 integrations a month."
+          "Разбирался, что и где хранится в CRM и в учётной системе клиента, и всё записывал вручную.",
+          "Went through the client’s CRM and accounting system and wrote down every object, field and lookup list by hand."
         ]
       },
       {
@@ -63,15 +63,15 @@
           192
         ],
         "t": [
-          "Затем сопоставлял поля, справочники, контрагентов и статусы между системами — ещё два дня в таблице.",
-          "Then they mapped fields, reference lists, counterparties and statuses between the systems — two more days in a spreadsheet."
+          "Ещё два дня в таблице: что в одной системе соответствует полям, контрагентам и статусам в другой.",
+          "Two more days in a spreadsheet, working out which fields, customers and statuses in one system matched the other."
         ]
       },
       {
         "s": 1,
         "n": [
           "Написать код обмена",
-          "Write the exchange code"
+          "Write the sync code"
         ],
         "w": [
           "Программист",
@@ -84,8 +84,8 @@
           288
         ],
         "t": [
-          "По этому описанию программист писал обмен заказами между CRM и учётной системой или ERP.",
-          "From that description the developer wrote the order exchange between the CRM and the accounting system or ERP."
+          "Писал обмен заказами по таблице аналитика, вместе с её ошибками.",
+          "Built the order sync from the analyst’s spreadsheet, mistakes and all."
         ]
       },
       {
@@ -96,7 +96,7 @@
         ],
         "w": [
           "Тестировщик",
-          "Tester"
+          "QA engineer"
         ],
         "x": "ai",
         "r": 900,
@@ -106,18 +106,18 @@
         ],
         "loop": [
           "ошибка — на доработку",
-          "error — back to rework"
+          "error — back for rework"
         ],
         "t": [
-          "Тестировщик гонял заказы в копиях баз. Ошибки сопоставления всплывали только здесь, и обмен уходил на доработку.",
-          "The tester ran orders through copies of the databases. Mapping errors surfaced only here, and the exchange went back for rework."
+          "Гонял их в копиях баз. Ошибки сопоставления всплывали только здесь, и обмен уходил на доработку.",
+          "Ran them on copies of the databases. Mapping errors only came to light here, and the sync went back for rework."
         ]
       },
       {
         "s": 2,
         "n": [
           "Запустить у клиента",
-          "Launch with the client"
+          "Go live with the client"
         ],
         "w": [
           "Инженер",
@@ -130,8 +130,8 @@
           72
         ],
         "t": [
-          "Запуск с клиентом вёл инженер. Типовая интеграция занимала 2 рабочие недели.",
-          "The engineer ran the launch with the client. A standard integration took 2 work weeks."
+          "Включал обмен вместе с клиентом. Раньше конца второй недели до этого не доходило.",
+          "Switched the sync on together with the client. It never got this far before the end of week two."
         ]
       }
     ],
@@ -153,8 +153,8 @@
           36
         ],
         "t": [
-          "Инженер выбирает архитектуру обмена и права доступа агентов к тестовым копиям баз клиента.",
-          "The engineer chooses the exchange architecture and the agents’ access rights to test copies of the client’s databases."
+          "Решает, как пойдёт обмен, и открывает агентам доступ к тестовым копиям баз клиента.",
+          "Decides how the sync will work and gives the agents access to test copies of the client’s databases."
         ]
       },
       {
@@ -163,12 +163,12 @@
         ],
         "s": 0,
         "n": [
-          "Описать объекты и поля",
-          "Describe the objects"
+          "Описать поля и справочники",
+          "Document both systems"
         ],
         "w": [
           "Агент обследования систем",
-          "System survey agent"
+          "System discovery agent"
         ],
         "x": "ai",
         "r": 1000,
@@ -177,8 +177,8 @@
           2
         ],
         "t": [
-          "Получив доступ, агент обследования систем сам описывает объекты, поля и справочники CRM и учётной системы — за пару часов.",
-          "With that access the system survey agent describes the objects, fields and reference lists of the CRM and the accounting system itself — in a couple of hours."
+          "Сам разбирается, что хранится в CRM и в учётной системе. У аналитика на это уходило три дня.",
+          "Works out on its own what’s stored in the CRM and the accounting system. It used to take the analyst three days."
         ]
       },
       {
@@ -187,8 +187,8 @@
         ],
         "s": 1,
         "n": [
-          "Предложить сопоставление",
-          "Propose the mapping"
+          "Сопоставить поля",
+          "Map the fields"
         ],
         "w": [
           "Агент сопоставления данных",
@@ -201,8 +201,8 @@
           2
         ],
         "t": [
-          "Агент сопоставления данных предлагает соответствие справочников, контрагентов и статусов и отмечает спорные поля.",
-          "The data mapping agent proposes how reference lists, counterparties and statuses match up and flags doubtful fields."
+          "Предлагает пары для справочников, контрагентов и статусов, а спорные поля помечает для инженера.",
+          "Suggests matches for lists, customers and statuses and flags the doubtful ones for the engineer."
         ]
       },
       {
@@ -212,7 +212,7 @@
         "s": 1,
         "n": [
           "Написать код обмена",
-          "Write the exchange code"
+          "Write the sync code"
         ],
         "w": [
           "Агент интеграций",
@@ -225,8 +225,8 @@
           2
         ],
         "t": [
-          "Агент интеграций пишет код обмена заказами и кладёт его в репозиторий, задача видна в таск-трекере.",
-          "The integration agent writes the order exchange code and pushes it to the repository, with the task visible in the task tracker."
+          "Сразу кладёт его в репозиторий, а ход работы видно в таск-трекере.",
+          "Pushes it to the repository right away, and progress shows up in the task tracker."
         ]
       },
       {
@@ -249,8 +249,8 @@
           2
         ],
         "t": [
-          "Агент тестирования прогоняет тестовые заказы в копиях баз и сразу возвращает ошибку агенту интеграций — не в конце недели.",
-          "The testing agent runs test orders in the database copies and returns any error to the integration agent at once — not at the end of the week."
+          "Проверяет обмен в копиях баз. Нашёл ошибку — тут же возвращает агенту интеграций.",
+          "Tries out the sync on copies of the databases. Any error goes straight back to the integration agent."
         ]
       },
       {
@@ -270,8 +270,8 @@
           96
         ],
         "t": [
-          "Инженер проверяет сопоставление, код и отчёт о тестах, критичные интеграции — особенно внимательно, и утверждает запуск.",
-          "The engineer reviews the mapping, the code and the test report, critical integrations especially closely, and approves the launch."
+          "Смотрит сопоставление, код и отчёт о тестах, критичные интеграции — особенно придирчиво. Если всё в порядке, даёт добро.",
+          "Checks the mapping, the code and the test report before giving the go-ahead. Critical integrations get an extra close look."
         ]
       },
       {
@@ -281,7 +281,7 @@
         "s": 2,
         "n": [
           "Запустить у клиента",
-          "Launch with the client"
+          "Go live with the client"
         ],
         "w": [
           "Инженер",
@@ -294,18 +294,18 @@
           72
         ],
         "t": [
-          "Безопасный запуск с клиентом по-прежнему организует инженер. Интеграция сдаётся за 2 рабочих дня.",
-          "The engineer still organizes a safe launch with the client. The integration is delivered in 2 working days."
+          "Как и раньше, включает обмен вместе с клиентом. Только ждать этого две недели больше не нужно.",
+          "Still switches the sync on together with the client, except nobody has to wait two weeks for it anymore."
         ]
       }
     ],
     "end": [
       "Обмен и тесты — агентам. Архитектура и запуск — инженеру.",
-      "Exchange and tests — to the agents. Design and launch — to the engineer."
+      "Sync code and tests — to the agents. Design and launch — to the engineer."
     ]
   },
   "md15-02": {
-    "ru": "6e2249a013",
+    "ru": "7434d9282d",
     "unit": "hour",
     "title": [
       "Как разбирать предупреждение безопасности / за 5 минут вместо часа",
@@ -333,8 +333,8 @@
       {
         "s": 0,
         "n": [
-          "Открыть события в SIEM",
-          "Open events in the SIEM"
+          "Открыть предупреждение",
+          "Open the alert"
         ],
         "w": [
           "Аналитик 1-й линии",
@@ -347,15 +347,15 @@
           1200
         ],
         "t": [
-          "Аналитик первой линии вручную открывал каждое предупреждение в SIEM — около 1 200 в сутки по 40 клиентам.",
-          "The tier-1 analyst opened every alert in the SIEM by hand — about 1,200 a day across 40 clients."
+          "Брал из SIEM одно за другим, а новые приходили почти каждую минуту.",
+          "Worked through the SIEM one alert at a time, with a new one coming in almost every minute."
         ]
       },
       {
         "s": 0,
         "n": [
-          "Найти связанные входы",
-          "Find related logons"
+          "Найти связанные события",
+          "Find related events"
         ],
         "w": [
           "Аналитик 1-й линии",
@@ -368,8 +368,8 @@
           1800
         ],
         "t": [
-          "Связанные входы и процессы он искал запросами по журналам — по нескольку минут на каждое предупреждение.",
-          "They searched the logs for related logons and processes — several minutes per alert."
+          "Писал запросы к журналам: кто заходил на машину и какие процессы там запускались.",
+          "Queried the logs to see who had logged on to the machine and what processes had run there."
         ]
       },
       {
@@ -389,15 +389,15 @@
           1200
         ],
         "t": [
-          "Потом отдельно смотрел, какие уязвимости есть на хосте и насколько он важен для клиента.",
-          "Then they separately checked which vulnerabilities the host had and how important it was to the client."
+          "Смотрел их отдельно и заодно выяснял, насколько эта машина важна клиенту.",
+          "Looked them up separately, along with how important the machine was to the client."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Проверить адреса",
-          "Check the addresses"
+          "Проверить внешние адреса",
+          "Check external addresses"
         ],
         "w": [
           "Аналитик 1-й линии",
@@ -410,8 +410,8 @@
           600
         ],
         "t": [
-          "Репутацию внешних адресов проверял по открытым источникам, вкладка за вкладкой.",
-          "They checked the reputation of external addresses in open sources, tab after tab."
+          "Искал их репутацию в открытых источниках, вкладка за вкладкой.",
+          "Looked up their reputation in open sources, one tab after another."
         ]
       },
       {
@@ -431,15 +431,15 @@
           900
         ],
         "t": [
-          "Вывод, атака это или ложное срабатывание, появлялся через час. Очередь копилась, и реальная атака могла ждать до утра.",
-          "A verdict on whether it was an attack or a false positive came an hour later. The queue grew, and a real attack could wait until morning."
+          "Только теперь решал, атака это или ложная тревога. Очередь копилась, и настоящая атака могла ждать до утра.",
+          "Only now did it become clear whether this was an attack or a false alarm. The queue kept growing, and a real attack could wait until morning."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Изолировать хост вручную",
-          "Isolate the host by hand"
+          "Изолировать хост",
+          "Isolate the host"
         ],
         "w": [
           "Специалист ИБ",
@@ -452,8 +452,8 @@
           300
         ],
         "t": [
-          "Даже разрешённые регламентом шаги — изолировать хост, заблокировать адрес — специалист делал вручную по задаче из таск-трекера.",
-          "The specialist did even runbook-approved steps — isolating a host, blocking an address — by hand, from a ticket in the task tracker."
+          "Всё делал руками по задаче из таск-трекера, даже то, что регламент и так разрешает: отключить машину, заблокировать адрес.",
+          "Did everything by hand from a ticket, even what the runbook already allows: cut off the machine, block the address."
         ]
       }
     ],
@@ -464,8 +464,8 @@
         ],
         "s": 0,
         "n": [
-          "Собрать события",
-          "Gather the events"
+          "Открыть предупреждение",
+          "Open the alert"
         ],
         "w": [
           "Агент анализа событий",
@@ -478,8 +478,8 @@
           2
         ],
         "t": [
-          "Агент анализа событий сам забирает предупреждение из SIEM клиента, как только оно появилось.",
-          "The event analysis agent picks up the alert from the client’s SIEM as soon as it appears."
+          "Берёт его из SIEM клиента, как только оно появилось.",
+          "Picks it up from the client’s SIEM the moment it appears."
         ]
       },
       {
@@ -488,8 +488,8 @@
         ],
         "s": 0,
         "n": [
-          "Связать с EDR и экранами",
-          "Link EDR and firewall data"
+          "Найти связанные события",
+          "Find related events"
         ],
         "w": [
           "Агент анализа событий",
@@ -502,8 +502,8 @@
           2
         ],
         "t": [
-          "Он же связывает его с событиями EDR и межсетевых экранов: входы, процессы, соединения.",
-          "It also links the alert to EDR and firewall events: logons, processes, connections."
+          "Поднимает входы, процессы и соединения из EDR и межсетевых экранов.",
+          "Pulls logons, processes and connections from the EDR and the firewalls."
         ]
       },
       {
@@ -527,7 +527,7 @@
         ],
         "t": [
           "Агент проверки уязвимостей за секунды сверяет хост с известными уязвимостями.",
-          "The vulnerability check agent matches the host against known vulnerabilities in seconds."
+          "Compares the machine against known vulnerabilities in seconds."
         ]
       },
       {
@@ -550,8 +550,8 @@
           2
         ],
         "t": [
-          "Агент расследования проверяет репутацию адресов, собирает доказательства в карточку и предлагает действия.",
-          "The investigation agent checks address reputation, gathers evidence into a case card and proposes actions."
+          "Проверяет репутацию адресов, складывает всё найденное в одну карточку и предлагает, что делать.",
+          "Looks up address reputation, puts everything on one case card and suggests what to do."
         ]
       },
       {
@@ -560,8 +560,8 @@
         ],
         "s": 2,
         "n": [
-          "Подтвердить инцидент",
-          "Confirm the incident"
+          "Оценить угрозу",
+          "Assess the threat"
         ],
         "w": [
           "Специалист ИБ",
@@ -574,19 +574,19 @@
           900
         ],
         "t": [
-          "Специалист читает готовую карточку и подтверждает угрозу или закрывает ложное срабатывание — первичный разбор занимает 5 минут.",
-          "The specialist reads the ready case card and confirms the threat or closes a false positive — first triage takes 5 minutes."
+          "Открывает готовую карточку и решает: настоящая атака или ложная тревога. Копаться в журналах больше не нужно.",
+          "Opens the finished case card and makes the call: real attack or false alarm. No more digging through logs."
         ]
       },
       {
         "s": 2,
         "alt": [
           "Рискованное изменение?",
-          "A risky change?"
+          "Risky change?"
         ],
         "n": [
           "Утвердить меры защиты",
-          "Approve protection"
+          "Approve the response"
         ],
         "w": [
           "Специалист ИБ",
@@ -595,8 +595,8 @@
         "x": "human",
         "r": 1300,
         "t": [
-          "Рискованные изменения агент сам не делает: меры защиты выбирает специалист, и сложное расследование ведёт тоже он.",
-          "The agent makes no risky changes on its own: the specialist chooses protective measures and also leads complex investigations."
+          "Сам выбирает, чем ответить, и сам ведёт сложное расследование. Агент такого без него не делает.",
+          "Decides how to respond and leads any complex investigation. The agent won’t do either on its own."
         ]
       },
       {
@@ -605,8 +605,8 @@
         ],
         "s": 2,
         "n": [
-          "Изолировать по регламенту",
-          "Isolate per runbook"
+          "Изолировать хост",
+          "Isolate the host"
         ],
         "w": [
           "Агент реагирования по регламенту",
@@ -619,18 +619,18 @@
           1
         ],
         "t": [
-          "Разрешённые шаги — изоляцию хоста, блокировку адреса — агент реагирования выполняет по регламенту и сообщает дежурному в Telegram.",
-          "The runbook response agent carries out permitted steps — isolating a host, blocking an address — and reports to the duty team in Telegram."
+          "Делает только то, что разрешает регламент: отключает машину, блокирует адрес. И сразу пишет дежурному в Telegram.",
+          "Does only what the runbook allows: cuts off the machine, blocks the address. Then messages whoever is on call on Telegram."
         ]
       }
     ],
     "end": [
       "Разбор и шаги по регламенту — агентам. Подтверждение угрозы — специалисту.",
-      "Triage and runbook steps — to the agents. Threat confirmation — to the specialist."
+      "Triage and runbook steps — to the agents. The final call — to the specialist."
     ]
   },
   "md15-03": {
-    "ru": "00b751828b",
+    "ru": "50c071d388",
     "unit": "hour",
     "title": [
       "Как разбирать облачный сбой / за 10 минут вместо часа",
@@ -658,8 +658,8 @@
       {
         "s": 0,
         "n": [
-          "Посмотреть логи и метрики",
-          "Check logs and metrics"
+          "Собрать логи и метрики",
+          "Gather logs and metrics"
         ],
         "w": [
           "Дежурный инженер",
@@ -672,8 +672,8 @@
           1000
         ],
         "t": [
-          "Дежурный инженер вручную смотрел логи и метрики в системе мониторинга и на дашбордах — около 150 предупреждений в сутки по 300 проектам.",
-          "The on-call engineer went through logs and metrics in the monitoring system and dashboards by hand — about 150 alerts a day across 300 projects."
+          "Переключался между системой мониторинга и дашбордами и искал, где что-то пошло не так.",
+          "Switched back and forth between the monitoring system and dashboards, looking for what had gone wrong."
         ]
       },
       {
@@ -693,8 +693,8 @@
           600
         ],
         "t": [
-          "Отдельно искал, что недавно выкатывали и какие настройки меняли в кластере.",
-          "They separately looked for recent deployments and configuration changes in the cluster."
+          "Выяснял, что выкатывали и какие настройки трогали в кластере.",
+          "Worked out what had been deployed and which cluster settings someone had touched."
         ]
       },
       {
@@ -715,18 +715,18 @@
         ],
         "loop": [
           "не подтвердилось — снова",
-          "not confirmed — again"
+          "wrong guess — start over"
         ],
         "t": [
-          "Причину угадывали по совпадению во времени; если версия не подтверждалась, начинали сначала.",
-          "The cause was guessed from timing; if a theory did not hold up, they started over."
+          "Угадывал по времени: что меняли прямо перед сбоем, то и виновато. Если версия не подтверждалась, начинал сначала.",
+          "Went by timing: whatever changed just before the outage got the blame. If the theory didn’t hold up, it was back to square one."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Прикинуть цену ресурсов",
-          "Estimate resource costs"
+          "Посчитать цену ресурсов",
+          "Estimate the cost"
         ],
         "w": [
           "Дежурный инженер",
@@ -739,8 +739,8 @@
           350
         ],
         "t": [
-          "Потом отдельно прикидывали, сколько клиенту будет стоить добавить ресурсов. На первичный разбор уходил час, клиент ждал.",
-          "Then they separately estimated what adding resources would cost the client. First triage took an hour while the client waited."
+          "Отдельно прикидывал, во сколько клиенту обойдутся дополнительные мощности. Тот всё это время ждал.",
+          "Worked out separately what extra capacity would cost. Meanwhile, the client was waiting."
         ]
       },
       {
@@ -760,8 +760,8 @@
           500
         ],
         "t": [
-          "Перезапуск, откат или масштабирование инженер делал руками, даже когда это была типовая операция.",
-          "The engineer did restarts, rollbacks and scaling by hand, even when it was a routine operation."
+          "Даже типовые операции делал руками, масштабирование тоже.",
+          "Did even routine operations by hand, scaling included."
         ]
       }
     ],
@@ -786,8 +786,8 @@
           2
         ],
         "t": [
-          "По предупреждению агент наблюдения сразу собирает логи и метрики затронутого сервиса из системы мониторинга.",
-          "On an alert, the monitoring agent immediately gathers logs and metrics of the affected service from the monitoring system."
+          "Берёт из мониторинга только то, что касается упавшего сервиса, сразу после предупреждения.",
+          "Pulls only what relates to the affected service, the moment the alert comes in."
         ]
       },
       {
@@ -796,8 +796,8 @@
         ],
         "s": 0,
         "n": [
-          "Найти выкладки и настройки",
-          "Find deploys and changes"
+          "Найти недавние изменения",
+          "Find recent changes"
         ],
         "w": [
           "Агент расследования сбоев",
@@ -810,8 +810,8 @@
           2
         ],
         "t": [
-          "Агент расследования сбоев поднимает последние выкладки и изменения настроек в кластере.",
-          "The outage investigation agent pulls up the latest deployments and configuration changes in the cluster."
+          "Поднимает последние выкладки и новые настройки кластера.",
+          "Pulls up the latest deployments and new cluster settings."
         ]
       },
       {
@@ -820,8 +820,8 @@
         ],
         "s": 1,
         "n": [
-          "Предложить причину",
-          "Suggest the cause"
+          "Понять причину сбоя",
+          "Find the cause"
         ],
         "w": [
           "Агент расследования сбоев",
@@ -834,8 +834,8 @@
           2
         ],
         "t": [
-          "Он сопоставляет их со сбоем и предлагает вероятную причину и исправление.",
-          "It matches them against the outage and suggests a likely cause and fix."
+          "Сопоставляет изменения со сбоем, называет вероятную причину и предлагает, как исправить.",
+          "Matches the changes against the outage and suggests a likely cause and a fix."
         ]
       },
       {
@@ -855,8 +855,8 @@
           450
         ],
         "t": [
-          "Инженер проверяет версию агента — первичный разбор занимает 10 минут; сложные сбои он разбирает сам и утверждает рискованные изменения.",
-          "The engineer checks the agent’s theory — first triage takes 10 minutes; they handle complex outages personally and approve risky changes."
+          "Смотрит, прав ли агент. Сложные сбои разбирает сам, рискованные изменения утверждает тоже он.",
+          "Sees whether the agent got it right. Still handles complex outages and signs off on risky changes."
         ]
       },
       {
@@ -865,8 +865,8 @@
         ],
         "s": 2,
         "n": [
-          "Посчитать затраты",
-          "Calculate the costs"
+          "Посчитать цену ресурсов",
+          "Estimate the cost"
         ],
         "w": [
           "Агент анализа облачных затрат",
@@ -879,8 +879,8 @@
           1
         ],
         "t": [
-          "Агент анализа облачных затрат по данным облака считает, во что клиенту обойдётся каждый вариант.",
-          "The cloud cost analysis agent uses cloud data to calculate what each option will cost the client."
+          "Берёт данные облака и показывает, во что клиенту обойдётся каждый вариант.",
+          "Uses the cloud’s own data to show what each option will cost the client."
         ]
       },
       {
@@ -891,17 +891,17 @@
         ],
         "n": [
           "Согласовать бюджет",
-          "Agree the budget"
+          "Agree on the budget"
         ],
         "w": [
           "Руководитель",
-          "Manager"
+          "Service delivery manager"
         ],
         "x": "human",
         "r": 2500,
         "t": [
-          "Если масштабирование выходит за лимит, решает не агент: бюджет и уровень сервиса с клиентом согласует руководитель.",
-          "If scaling goes beyond the limit, the agent does not decide: the manager agrees the budget and service level with the client."
+          "Обсуждает с клиентом деньги и уровень сервиса. Сам агент сверх лимита ничего не добавляет.",
+          "Talks money and service levels with the client. The agent never goes over the limit on its own."
         ]
       },
       {
@@ -910,8 +910,8 @@
         ],
         "s": 2,
         "n": [
-          "Выполнить разрешённое",
-          "Run the allowed fix"
+          "Перезапустить или откатить",
+          "Restart or roll back"
         ],
         "w": [
           "Агент операций",
@@ -924,18 +924,18 @@
           2
         ],
         "t": [
-          "Разрешённые операции — перезапуск, откат, масштабирование в лимите — агент операций выполняет сам и пишет в Telegram.",
-          "The operations agent carries out permitted operations itself — restart, rollback, scaling within the limit — and reports in Telegram."
+          "Разрешённое делает сам и отчитывается в Telegram. Мощности добавляет только в пределах лимита.",
+          "Does what it’s allowed to and reports on Telegram. Adds capacity only within the limit."
         ]
       }
     ],
     "end": [
-      "Контекст и операции — агентам. Рискованные изменения — инженеру.",
-      "Context and fixes — to the agents. Risky changes — to the engineer."
+      "Логи и типовые операции — агентам. Рискованные изменения — инженеру.",
+      "Logs and routine fixes — to the agents. Risky changes — to the engineer."
     ]
   },
   "md15-04": {
-    "ru": "4b743db3af",
+    "ru": "9323857cbd",
     "unit": "day",
     "title": [
       "Как закрывать критичные уязвимости у клиентов / за 4 дня вместо 21",
@@ -977,15 +977,15 @@
           90
         ],
         "t": [
-          "Инженеры читали рассылки и каналы об уязвимостях, когда было время, — а новых выходит около 150 в день.",
-          "Engineers read vulnerability newsletters and channels when they had time — and about 150 new ones come out every day."
+          "Заглядывал в них и в каналы об уязвимостях, когда находилось время.",
+          "Skimmed the newsletters and channels whenever there was time."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Вспомнить, у кого стоит",
-          "Recall who runs it"
+          "Найти, кого это касается",
+          "Find who’s affected"
         ],
         "w": [
           "Инженер",
@@ -998,15 +998,15 @@
           160
         ],
         "t": [
-          "У кого из 70 клиентов стоит уязвимое ПО, вспоминали вручную — по памяти и старым заявкам.",
-          "Which of the 70 clients ran the vulnerable software was worked out by hand — from memory and old tickets."
+          "Вспоминал, у кого из клиентов такое ПО, и листал старые заявки.",
+          "Tried to remember which clients ran that software and dug through old tickets."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Завести задачи в сервис-деске",
-          "Create service desk tasks"
+          "Завести задачу",
+          "Create a task"
         ],
         "w": [
           "Инженер",
@@ -1019,15 +1019,15 @@
           50
         ],
         "t": [
-          "Задачи на обновление заводили в сервис-деске без срока по критичности — вперемешку с обычными заявками.",
-          "Update tasks went into the service desk with no deadline by severity — mixed in with ordinary tickets."
+          "Ставил её в сервис-деск без срока, вперемешку с обычными заявками.",
+          "Put it in the service desk with no deadline, mixed in with ordinary tickets."
         ]
       },
       {
         "s": 2,
         "n": [
           "Согласовать окно",
-          "Agree the window"
+          "Schedule the update"
         ],
         "w": [
           "Инженер",
@@ -1040,15 +1040,15 @@
           60
         ],
         "t": [
-          "Окно обновления согласовывали с клиентом, когда доходили руки.",
-          "The update window was agreed with the client whenever someone got round to it."
+          "Спрашивал клиента, когда можно обновиться, только если доходили руки.",
+          "Asked the client for a maintenance window only when there was a spare moment."
         ]
       },
       {
         "s": 2,
         "n": [
           "Поставить патч",
-          "Apply the patch"
+          "Install the patch"
         ],
         "w": [
           "Инженер",
@@ -1058,15 +1058,15 @@
         "r": 1000,
         "ns": 1,
         "t": [
-          "Критичные обновления ставили в среднем через 3 недели после публикации, и некоторые клиенты узнавали о проблеме от злоумышленников.",
-          "Critical updates went in on average 3 weeks after publication, and some clients learned of the problem from attackers."
+          "Успевал не всегда: некоторые клиенты узнавали о проблеме раньше, от самих злоумышленников.",
+          "Not always in time: some clients heard about the problem from the attackers first."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Проверить, что закрыто",
-          "Check it is closed"
+          "Проверить установку",
+          "Verify the install"
         ],
         "w": [
           "Инженер",
@@ -1079,8 +1079,8 @@
           40
         ],
         "t": [
-          "Установлено ли обновление на всех машинах клиента, проверяли выборочно.",
-          "Whether the update was installed on all of a client’s machines was checked only selectively."
+          "Смотрел выборочно, а не на каждой машине клиента.",
+          "Spot-checked a few machines, not all of them."
         ]
       }
     ],
@@ -1091,8 +1091,8 @@
         ],
         "s": 0,
         "n": [
-          "Забрать из баз уязвимостей",
-          "Pull from vulnerability DBs"
+          "Собрать новые уязвимости",
+          "Collect new vulnerabilities"
         ],
         "w": [
           "Агент мониторинга уязвимостей",
@@ -1105,8 +1105,8 @@
           1
         ],
         "t": [
-          "Каждое утро агент мониторинга уязвимостей забирает новые записи из открытых баз уязвимостей и отмечает те, что уже используют в атаках.",
-          "Every morning the vulnerability monitoring agent pulls new entries from public vulnerability databases and flags those already used in attacks."
+          "Каждое утро берёт их из открытых баз и отмечает те, что уже используют в атаках.",
+          "Pulls them from public databases every morning and flags the ones already used in attacks."
         ]
       },
       {
@@ -1115,8 +1115,8 @@
         ],
         "s": 1,
         "n": [
-          "Сверить с ПО клиентов",
-          "Match client software"
+          "Найти, кого это касается",
+          "Find who’s affected"
         ],
         "w": [
           "Агент сверки с ПО клиентов",
@@ -1129,8 +1129,8 @@
           8
         ],
         "t": [
-          "Агент сверки с ПО клиентов сверяет их с учётом ИТ-активов: какая версия стоит у каждого из 70 клиентов.",
-          "The client software matching agent checks them against the IT asset inventory: which version each of the 70 clients runs."
+          "Сверяет их с учётом ИТ-активов: у каких клиентов установлена уязвимая версия.",
+          "Checks them against the IT asset inventory to see which clients run the vulnerable version."
         ]
       },
       {
@@ -1139,8 +1139,8 @@
         ],
         "s": 2,
         "n": [
-          "Поставить задачи со сроком",
-          "Set tasks with deadlines"
+          "Завести задачу",
+          "Create a task"
         ],
         "w": [
           "Агент задач на обновление",
@@ -1153,29 +1153,29 @@
           1
         ],
         "t": [
-          "Агент задач на обновление ставит задачи в сервис-деске со сроком по критичности и присылает дайджест в Telegram.",
-          "The update task agent creates tasks in the service desk with a deadline by severity and sends a digest to Telegram."
+          "Срок ставит сразу: чем опаснее уязвимость, тем он короче. Сводку присылает в Telegram.",
+          "Sets the deadline right away: the more dangerous the vulnerability, the shorter it is. Sends a digest on Telegram."
         ]
       },
       {
         "s": 2,
         "alt": [
           "Обновления ещё нет?",
-          "No update yet?"
+          "No patch yet?"
         ],
         "n": [
           "Решить, как защититься",
-          "Decide on protection"
+          "Choose a stopgap"
         ],
         "w": [
           "Руководитель",
-          "Manager"
+          "Service manager"
         ],
         "x": "human",
         "r": 2500,
         "t": [
-          "Если производитель ещё не выпустил обновление, руководитель решает, как защитить клиента до его выхода.",
-          "If the vendor has not released an update yet, the manager decides how to protect the client until it comes out."
+          "Выбирает, чем прикрыть клиента, пока производитель не выпустит патч.",
+          "Picks a way to protect the client until the vendor releases a patch."
         ]
       },
       {
@@ -1185,7 +1185,7 @@
         "s": 2,
         "n": [
           "Согласовать окно",
-          "Agree the window"
+          "Schedule the update"
         ],
         "w": [
           "Инженер",
@@ -1198,8 +1198,8 @@
           40
         ],
         "t": [
-          "Инженер согласует с клиентом ближайшее окно обновления — в тот же день, когда пришла задача.",
-          "The engineer agrees the earliest update window with the client — on the day the task arrives."
+          "Спрашивает клиента в тот же день, когда пришла задача, и берёт ближайшее время.",
+          "Asks the client the day the task comes in and takes the first open window."
         ]
       },
       {
@@ -1209,7 +1209,7 @@
         "s": 2,
         "n": [
           "Поставить патч",
-          "Apply the patch"
+          "Install the patch"
         ],
         "w": [
           "Инженер",
@@ -1219,8 +1219,8 @@
         "r": 1000,
         "ns": 1,
         "t": [
-          "Патч ставит инженер, как и раньше, — но критичные уязвимости закрываются за 4 дня вместо 21.",
-          "The engineer applies the patch as before — but critical vulnerabilities are now closed in 4 days instead of 21."
+          "Как и раньше, делает это сам. Но критичные дыры теперь закрывает за 4 дня вместо 21.",
+          "Same as before, except critical holes are now closed in 4 days instead of 21."
         ]
       },
       {
@@ -1243,8 +1243,8 @@
           2
         ],
         "t": [
-          "Тот же агент проверяет, что обновление установлено на всех машинах, и закрывает задачу.",
-          "The same agent checks that the update is installed on every machine and closes the task."
+          "Смотрит каждую машину клиента, а не выборочно, и только потом закрывает задачу.",
+          "Looks at every machine, not just a few, and only then closes the task."
         ]
       }
     ],
@@ -1254,7 +1254,7 @@
     ]
   },
   "md15-05": {
-    "ru": "4621d3bc92",
+    "ru": "375a298866",
     "unit": "hour",
     "title": [
       "Как сократить нарушения SLA по заявкам клиентов / с 12% до 3%",
@@ -1282,8 +1282,8 @@
       {
         "s": 0,
         "n": [
-          "Разобрать заявку вручную",
-          "Sort tickets by hand"
+          "Разобрать заявку",
+          "Triage the ticket"
         ],
         "w": [
           "Диспетчер",
@@ -1296,8 +1296,8 @@
           500
         ],
         "t": [
-          "Диспетчер вручную читал заявки из почты, Telegram и портала — около 450 в день — и определял клиента и приоритет по договору.",
-          "The dispatcher read tickets from email, Telegram and the portal by hand — about 450 a day — and worked out the client and contract priority."
+          "Читал всё подряд из почты, Telegram и с портала и смотрел в договоре, насколько это срочно.",
+          "Read everything that came in by email, Telegram and the portal and checked the contract for how urgent it was."
         ]
       },
       {
@@ -1317,15 +1317,15 @@
           250
         ],
         "t": [
-          "Инженера назначали по памяти, и часть заявок подолгу лежала без исполнителя.",
-          "Engineers were assigned from memory, and some tickets sat without an assignee for a long time."
+          "Выбирал по памяти, кто справится, и часть заявок подолгу лежала ничьей.",
+          "Picked one from memory, and some tickets sat there with no owner for a long time."
         ]
       },
       {
         "s": 1,
         "n": [
           "Решить типовую заявку",
-          "Solve a routine ticket"
+          "Resolve a routine ticket"
         ],
         "w": [
           "Инженер",
@@ -1338,15 +1338,15 @@
           1000
         ],
         "t": [
-          "Принтеры, VPN-клиенты, почту и рабочие места инженеры настраивали сами — это до трети всех заявок.",
-          "Engineers dealt with printers, VPN clients, email and workstation setup themselves — up to a third of all tickets."
+          "Принтер, VPN, почта, новое рабочее место: до трети всех заявок, и всё это делал сам.",
+          "Printers, VPN, email, workstation setup: up to a third of all tickets, every one done by hand."
         ]
       },
       {
         "s": 1,
         "n": [
           "Решить сложную заявку",
-          "Solve a complex ticket"
+          "Resolve a complex ticket"
         ],
         "w": [
           "Инженер",
@@ -1356,15 +1356,15 @@
         "r": 900,
         "ns": 1,
         "t": [
-          "Сложные заявки решали те же 35 инженеров, то и дело отвлекаясь на типовые.",
-          "Complex tickets were solved by the same 35 engineers, who kept getting pulled away to routine ones."
+          "То и дело отвлекался на принтеры и почту: типовые заявки решали те же 35 инженеров.",
+          "Kept getting pulled away to printers and email, because the same 35 engineers handled routine tickets too."
         ]
       },
       {
         "s": 2,
         "n": [
           "Разобрать жалобу на срыв",
-          "Handle a breach complaint"
+          "Handle an SLA complaint"
         ],
         "w": [
           "Руководитель смены",
@@ -1377,8 +1377,8 @@
           120
         ],
         "t": [
-          "О срыве срока узнавали от клиента, и руководитель смены разбирался задним числом. С нарушением SLA закрывали 12% заявок — это штрафы по договору.",
-          "Missed deadlines came to light only when the client complained, and the shift lead sorted them out after the fact. 12% of tickets closed in breach of the SLA — meaning contract penalties."
+          "О сорванном сроке узнавал от самого клиента. Так закрывали 12% заявок, и за них платили штрафы по договору.",
+          "Heard about the missed deadline from the client. 12% of tickets ran late, and that meant contract penalties."
         ]
       }
     ],
@@ -1403,8 +1403,8 @@
           40
         ],
         "t": [
-          "Агент разбора заявок читает каждую заявку и определяет клиента, сервис, категорию и приоритет по договору.",
-          "The ticket triage agent reads each ticket and works out the client, service, category and contract priority."
+          "Определяет клиента, сервис, категорию и приоритет по договору, откуда бы она ни пришла.",
+          "Works out the client, service, category and contract priority, whichever channel it came through."
         ]
       },
       {
@@ -1414,8 +1414,8 @@
           "Disputed priority?"
         ],
         "n": [
-          "Обсудить приоритеты",
-          "Discuss priorities"
+          "Обсудить приоритет",
+          "Settle the priority"
         ],
         "w": [
           "Сервис-менеджер",
@@ -1424,8 +1424,8 @@
         "x": "human",
         "r": 1200,
         "t": [
-          "Если клиент не согласен с приоритетом, его обсуждает сервис-менеджер.",
-          "If the client disagrees with a priority, the service manager discusses it with them."
+          "Договаривается с клиентом, который считает свою заявку срочнее.",
+          "Works it out with a client who thinks their ticket is more urgent."
         ]
       },
       {
@@ -1435,7 +1435,7 @@
         "s": 1,
         "n": [
           "Решить типовую заявку",
-          "Solve a routine ticket"
+          "Resolve a routine ticket"
         ],
         "w": [
           "Агент первой линии",
@@ -1448,8 +1448,8 @@
           250
         ],
         "t": [
-          "Типовые заявки — принтер, VPN-клиент, почта, рабочее место — агент первой линии решает сам по базе решений, а что не вышло — передаёт инженеру.",
-          "The first-line agent solves routine tickets — printers, VPN clients, email, workstations — itself from the solutions base and hands what it can’t fix to an engineer."
+          "Принтер, VPN, почту, рабочее место настраивает сам по базе решений. Не вышло — передаёт инженеру.",
+          "Fixes printers, VPN, email and workstations from the knowledge base. What it can’t fix goes to an engineer."
         ]
       },
       {
@@ -1458,8 +1458,8 @@
         ],
         "s": 1,
         "n": [
-          "Назначить по навыкам",
-          "Assign by skills"
+          "Назначить инженера",
+          "Assign an engineer"
         ],
         "w": [
           "Агент разбора заявок",
@@ -1472,8 +1472,8 @@
           10
         ],
         "t": [
-          "Остальные агент разбора заявок сразу назначает в сервис-деске инженеру по навыкам и загрузке.",
-          "The ticket triage agent immediately assigns the rest in the service desk to an engineer by skills and workload."
+          "Смотрит, кто в этом разбирается и кто сейчас свободнее, и сразу отдаёт заявку ему.",
+          "Sees who has the right skills and who’s free and assigns the ticket in the service desk right away."
         ]
       },
       {
@@ -1483,7 +1483,7 @@
         "s": 1,
         "n": [
           "Решить сложную заявку",
-          "Solve a complex ticket"
+          "Resolve a complex ticket"
         ],
         "w": [
           "Инженер",
@@ -1493,8 +1493,8 @@
         "r": 900,
         "ns": 1,
         "t": [
-          "Инженеры решают сложные заявки, а права доступа меняют только по согласованию с клиентом.",
-          "Engineers solve complex tickets and change access rights only with the client’s approval."
+          "На принтеры больше не отвлекается. Права доступа меняет только с согласия клиента.",
+          "No more breaking off to fix printers. Changes access rights only with the client’s okay."
         ]
       },
       {
@@ -1503,8 +1503,8 @@
         ],
         "s": 2,
         "n": [
-          "Следить за таймерами SLA",
-          "Watch SLA timers"
+          "Следить за сроками",
+          "Watch the deadlines"
         ],
         "w": [
           "Агент контроля SLA",
@@ -1517,8 +1517,8 @@
           5
         ],
         "t": [
-          "Агент контроля SLA следит за таймерами, заранее эскалирует руководителю смены и сообщает клиенту статус.",
-          "The SLA control agent watches the timers, escalates to the shift lead ahead of time and keeps the client posted on status."
+          "Если срок вот-вот выйдет, заранее предупреждает руководителя смены. Клиенту пишет, что с его заявкой.",
+          "When time is running out, warns the shift lead early. Keeps the client posted on the ticket."
         ]
       },
       {
@@ -1538,14 +1538,14 @@
           60
         ],
         "t": [
-          "Руководитель смены получает эскалацию до срыва срока и перебрасывает людей при всплесках. С нарушением SLA — 3% заявок.",
-          "The shift lead gets the escalation before a deadline is missed and moves people around during spikes. 3% of tickets breach the SLA."
+          "Узнаёт о риске заранее, а не от клиента, и при наплыве перекидывает людей. С опозданием закрывают 3% заявок вместо 12%.",
+          "Hears about a risk before the client does and shifts people around when it gets busy. 3% of tickets run late instead of 12%."
         ]
       }
     ],
     "end": [
-      "Разбор и таймеры SLA — агентам. Сложные заявки — инженерам.",
-      "Triage and SLA timers — to the agents. Complex tickets — to the engineers."
+      "Разбор и сроки — агентам. Сложные заявки — инженерам.",
+      "Triage and deadlines — to the agents. Complex tickets — to the engineers."
     ]
   },
   "md15-06": {
@@ -1553,7 +1553,7 @@
     "unit": "hour",
     "title": [
       "Как в 6 раз сократить / лишние выезды монтажников к абонентам",
-      "How to cut unnecessary technician visits / to subscribers 6x"
+      "How to cut wasted technician visits / 6x"
     ],
     "kc": [
       "лишние выезды",
@@ -1578,11 +1578,11 @@
         "s": 0,
         "n": [
           "Принять заявку",
-          "Take the ticket"
+          "Take the request"
         ],
         "w": [
           "Оператор",
-          "Operator"
+          "Support rep"
         ],
         "x": "ai",
         "r": 400,
@@ -1591,19 +1591,19 @@
           300
         ],
         "t": [
-          "Оператор принимал заявки «нет интернета» по телефону — около 120 в день.",
-          "The operator took “no internet” tickets by phone — about 120 a day."
+          "Записывал по телефону одно и то же: «нет интернета».",
+          "Wrote down the same thing over the phone all day: “no internet.”"
         ]
       },
       {
         "s": 1,
         "n": [
-          "Попросить перезагрузить",
-          "Ask for a router restart"
+          "Дать совет по скрипту",
+          "Read from the script"
         ],
         "w": [
           "Оператор",
-          "Operator"
+          "Support rep"
         ],
         "x": "ai",
         "r": 400,
@@ -1612,19 +1612,19 @@
           180
         ],
         "t": [
-          "Баланс, сессию и порт не проверяли: оператор по скрипту просил перезагрузить роутер.",
-          "Nobody checked the balance, session or port: the operator followed the script and asked for a router restart."
+          "Просил перезагрузить роутер. Баланс, сессию и порт никто не смотрел.",
+          "Asked the customer to restart the router. Nobody looked at the balance, the session or the port."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Отправить на выезд",
+          "Отправить монтажника",
           "Send out a technician"
         ],
         "w": [
           "Оператор",
-          "Operator"
+          "Support rep"
         ],
         "x": "ai",
         "r": 400,
@@ -1633,15 +1633,15 @@
           210
         ],
         "t": [
-          "Большую часть заявок оператор отправлял на выезд — около 2,5 тыс. в месяц на 25 монтажников.",
-          "The operator sent most tickets out for a visit — about 2,500 a month for 25 technicians."
+          "Перезагрузка не помогла — значит, выезд. Около 2,5 тыс. в месяц на 25 монтажников.",
+          "If a restart didn’t help, it meant a visit. About 2,500 a month for 25 technicians."
         ]
       },
       {
         "s": 2,
         "n": [
           "Съездить к абоненту",
-          "Visit the subscriber"
+          "Visit the customer"
         ],
         "w": [
           "Монтажник",
@@ -1651,8 +1651,8 @@
         "r": 600,
         "ns": 1,
         "t": [
-          "Монтажник ехал к должнику, к абоненту со сбитой настройкой роутера или в дом с аварией на узле: лишними были около 1 000 поездок в месяц.",
-          "The technician drove to a debtor, to a subscriber with a misconfigured router or to a building with a node outage: about 1,000 trips a month were unnecessary."
+          "Приезжал, а там долг за интернет, сбитая настройка роутера или авария на узле. Около 1 000 поездок в месяц были лишними.",
+          "Showed up to find an unpaid bill, bad router settings or a node outage. About 1,000 trips a month were for nothing."
         ]
       }
     ],
@@ -1664,7 +1664,7 @@
         "s": 0,
         "n": [
           "Принять заявку",
-          "Take the ticket"
+          "Take the request"
         ],
         "w": [
           "Агент диагностики абонента",
@@ -1677,8 +1677,8 @@
           2
         ],
         "t": [
-          "Заявку в чате или по IP-телефонии сразу принимает агент диагностики абонента — без очереди к оператору.",
-          "The subscriber diagnostics agent takes the ticket in chat or over IP telephony right away — no queue for an operator."
+          "Отвечает в чате и по телефону сразу, ждать оператора не нужно.",
+          "Answers in chat and by phone right away. No waiting for a rep."
         ]
       },
       {
@@ -1701,15 +1701,15 @@
           2
         ],
         "t": [
-          "Он проверяет баланс, сессию и порт в биллинге и мониторинге, перезагружает роутер удалённо и проводит абонента по настройке.",
-          "It checks the balance, session and port in billing and monitoring, restarts the router remotely and walks the subscriber through the setup."
+          "Смотрит баланс, сессию и порт, сам перезагружает роутер и подсказывает абоненту, что поправить в настройках.",
+          "Looks at the balance, session and port, restarts the router itself and tells the customer what to fix in the settings."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Назвать срок аварии",
-          "Give the outage ETA"
+          "Предупредить об аварии",
+          "Warn about an outage"
         ],
         "w": [
           "Агент массовых аварий",
@@ -1723,8 +1723,8 @@
         ],
         "par": 1,
         "t": [
-          "Агент массовых аварий видит аварию на узле и называет абонентам срок восстановления — монтажника туда не шлют.",
-          "The mass outage agent sees a node outage and tells subscribers when service will be back — no technician is sent there."
+          "Видит, что упал узел, и говорит абонентам, когда всё заработает. Монтажник к ним не едет.",
+          "Sees that a node is down and tells customers when service will be back. No technician goes out."
         ]
       },
       {
@@ -1733,8 +1733,8 @@
         ],
         "s": 2,
         "n": [
-          "Поставить выезд с окном",
-          "Book a visit with a window"
+          "Отправить монтажника",
+          "Send out a technician"
         ],
         "w": [
           "Агент назначения выездов",
@@ -1747,8 +1747,8 @@
           2
         ],
         "t": [
-          "Агент назначения выездов ставит на выезд только нерешённое — с окном для абонента и данными диагностики в приложении монтажника.",
-          "The visit assignment agent books visits only for what remains unsolved — with a time window and diagnostic data in the technician’s app."
+          "Только если удалённо не вышло. Абоненту называет время, а монтажнику кладёт в приложение результаты проверки.",
+          "Only if it can’t be fixed remotely. The customer gets a time slot, and the technician gets the test results in the app."
         ]
       },
       {
@@ -1768,8 +1768,8 @@
           80
         ],
         "t": [
-          "Диспетчер просматривает план выездов и при авариях решает, какие заявки идут первыми; узлы чинит инженер сети.",
-          "The dispatcher reviews the visit plan and decides which tickets go first during outages; the network engineer fixes the nodes."
+          "Просматривает план выездов и при аварии решает, к кому ехать первым. Сами узлы чинит инженер сети.",
+          "Goes over the visit plan and decides who comes first during an outage. The nodes themselves are the network engineer’s job."
         ]
       },
       {
@@ -1789,8 +1789,8 @@
         "r": 600,
         "ns": 1,
         "t": [
-          "Монтажник едет только туда, где без него не обойтись, и заранее знает, что с линией: лишних выездов 150 вместо 1 000.",
-          "The technician goes only where they are really needed and knows in advance what is wrong with the line: 150 unnecessary visits instead of 1,000."
+          "Едет только туда, где без него не обойтись, и уже знает, что с линией. Лишних поездок теперь 150 в месяц вместо 1 000.",
+          "Goes only where there’s no other way and already knows what’s wrong with the line. 150 wasted trips a month instead of 1,000."
         ]
       }
     ],
@@ -1800,11 +1800,11 @@
     ]
   },
   "md15-07": {
-    "ru": "91795d00f6",
+    "ru": "c26512a7ff",
     "unit": "hour",
     "title": [
       "Как удерживать / в 2 раза больше абонентов, решивших отключиться",
-      "How to retain / twice as many subscribers who decided to disconnect"
+      "How to keep twice as many / customers who ask to cancel"
     ],
     "kc": [
       "удержанные",
@@ -1828,12 +1828,12 @@
       {
         "s": 0,
         "n": [
-          "Оформить заявление",
-          "Process the request"
+          "Принять заявление",
+          "Take the request"
         ],
         "w": [
           "Оператор",
-          "Operator"
+          "Customer service rep"
         ],
         "x": "ai",
         "r": 400,
@@ -1842,19 +1842,19 @@
           250
         ],
         "t": [
-          "Абонент приходил с заявлением на отключение, и оператор оформлял его без вопросов — около 1 500 заявлений в месяц.",
-          "A subscriber came in with a disconnection request, and the operator processed it without questions — about 1,500 requests a month."
+          "Оформлял его сразу, отговаривать не пробовал.",
+          "Processed it right away and didn’t try to talk anyone out of it."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Спросить причину вскользь",
-          "Ask the reason in passing"
+          "Спросить о причине",
+          "Ask for the reason"
         ],
         "w": [
           "Оператор",
-          "Operator"
+          "Customer service rep"
         ],
         "x": "ai",
         "r": 400,
@@ -1863,19 +1863,19 @@
           60
         ],
         "t": [
-          "Причину почти не выясняли, историю аварий и жалоб по адресу не смотрели.",
-          "The reason was hardly ever asked, and nobody looked at the outage and complaint history for the address."
+          "Спрашивал вскользь, а в историю аварий и жалоб по адресу не заглядывал.",
+          "Asked in passing, if at all, and never looked at outages and complaints at the address."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Предложить одно и то же",
-          "Offer the same to all"
+          "Предложить условия",
+          "Make an offer"
         ],
         "w": [
           "Оператор",
-          "Operator"
+          "Customer service rep"
         ],
         "x": "ai",
         "r": 400,
@@ -1884,8 +1884,8 @@
           100
         ],
         "t": [
-          "Предложения давали всем одинаковые или никаких, хотя многих удержала бы смена тарифа или новый роутер.",
-          "Everyone got the same offer or none at all, although many would have stayed for a different tariff or a new router."
+          "Всем одно и то же или совсем ничего, хотя многих удержал бы другой тариф или новый роутер.",
+          "The same for everyone or nothing at all, though a different plan or a new router would have kept many."
         ]
       },
       {
@@ -1896,7 +1896,7 @@
         ],
         "w": [
           "Оператор",
-          "Operator"
+          "Customer service rep"
         ],
         "x": "ai",
         "r": 400,
@@ -1905,8 +1905,8 @@
           125
         ],
         "t": [
-          "Договор закрывали в биллинге — оставался лишь каждый пятый из подавших заявку.",
-          "The contract was closed in billing — only one in five of those who applied stayed."
+          "Закрывал договор. Из тех, кто подал заявление, оставался лишь каждый пятый.",
+          "Closed the contract. Only one in five who asked to cancel ended up staying."
         ]
       }
     ],
@@ -1917,7 +1917,7 @@
         ],
         "s": 0,
         "n": [
-          "Принять заявку",
+          "Принять заявление",
           "Take the request"
         ],
         "w": [
@@ -1931,8 +1931,8 @@
           1
         ],
         "t": [
-          "Заявку на расторжение в личном кабинете, Telegram или по телефону принимает агент причин отказа.",
-          "The cancellation reason agent takes the request in the customer account, Telegram or by phone."
+          "Где удобно абоненту: в личном кабинете, Telegram или по телефону.",
+          "Wherever it’s easiest for the customer: the online account, Telegram or the phone."
         ]
       },
       {
@@ -1941,8 +1941,8 @@
         ],
         "s": 1,
         "n": [
-          "Выяснить причину",
-          "Find out the reason"
+          "Спросить о причине",
+          "Ask for the reason"
         ],
         "w": [
           "Агент причин отказа",
@@ -1955,8 +1955,8 @@
           1
         ],
         "t": [
-          "Он бережно выясняет, почему абонент уходит: скорость, аварии, цена или конкурент в доме.",
-          "It tactfully finds out why the subscriber is leaving: speed, outages, price or a competitor in the building."
+          "Спокойно выясняет, в чём дело: скорость, аварии, цена или конкурент в доме.",
+          "Gently finds out what’s behind it: speed, outages, price or a competitor in the building."
         ]
       },
       {
@@ -1977,8 +1977,8 @@
         ],
         "par": 1,
         "t": [
-          "Агент истории абонента параллельно поднимает аварии в доме, жалобы на скорость, платежи и тариф конкурента по адресу.",
-          "Meanwhile the subscriber history agent pulls up outages in the building, speed complaints, payments and the competitor’s tariff at the address."
+          "Пока идёт разговор, находит аварии в доме, жалобы на скорость, платежи и тариф конкурента по этому адресу.",
+          "While they talk, looks up outages in the building, speed complaints, payments and the competitor’s price at that address."
         ]
       },
       {
@@ -2001,15 +2001,15 @@
           1
         ],
         "t": [
-          "По правилам руководителя для дома и тарифа агент удерживающих предложений предлагает смену тарифа, скидку, новый роутер или ТВ-приставку.",
-          "Following the manager’s rules for the building and tariff, the retention offer agent offers a tariff change, a discount, a new router or a TV box."
+          "Подбирает под причину другой тариф, скидку, новый роутер или ТВ-приставку. Пределы задал руководитель.",
+          "Picks something that fits the reason: a different plan, a discount, a new router or a TV box. The manager set the limits."
         ]
       },
       {
         "s": 2,
         "n": [
           "Провести сложный разговор",
-          "Handle a hard conversation"
+          "Handle a tough call"
         ],
         "w": [
           "Сотрудник отдела удержания",
@@ -2022,8 +2022,8 @@
           125
         ],
         "t": [
-          "Сложные случаи агент передаёт в отдел удержания: сотрудник говорит с абонентом сам и решает о нестандартной скидке.",
-          "The agent passes difficult cases to the retention team: a team member talks to the subscriber and decides on a non-standard discount."
+          "Говорит с теми, кого агент не убедил, и сам решает, дать ли скидку больше обычной.",
+          "Talks to those the agent couldn’t win over and decides whether to go beyond the standard discount."
         ]
       },
       {
@@ -2046,8 +2046,8 @@
           1
         ],
         "t": [
-          "Итог агент записывает в биллинг: остаются 40% подавших заявку вместо 20%.",
-          "The agent records the outcome in billing: 40% of those who applied stay instead of 20%."
+          "Отмечает, кто остался и на каких условиях. Остаются теперь 40% вместо 20%.",
+          "Notes in billing who stayed and on what terms. That’s now 40% instead of 20%."
         ]
       }
     ],
@@ -2057,7 +2057,7 @@
     ]
   },
   "md15-08": {
-    "ru": "ebad3341a7",
+    "ru": "116f5cba87",
     "unit": "day",
     "title": [
       "Как в 4 раза реже отключать услуги клиентов / за неоплату продления",
@@ -2085,12 +2085,12 @@
       {
         "s": 0,
         "n": [
-          "Отправить одно письмо",
-          "Send a single email"
+          "Напомнить о продлении",
+          "Remind about renewal"
         ],
         "w": [
           "Биллинг",
-          "Billing"
+          "Billing system"
         ],
         "x": "ai",
         "r": 500,
@@ -2099,8 +2099,8 @@
           0
         ],
         "t": [
-          "Биллинг отправлял одно письмо за неделю до продления, и оно уходило в спам. Других напоминаний на 6 000 продлений в месяц не было.",
-          "Billing sent one email a week before renewal, and it landed in spam. With 6,000 renewals a month, there were no other reminders."
+          "Слал одно письмо за неделю до срока, и то попадало в спам. Других напоминаний не было.",
+          "Sent one email a week before the due date, and it landed in spam. There were no other reminders."
         ]
       },
       {
@@ -2111,7 +2111,7 @@
         ],
         "w": [
           "Специалист поддержки",
-          "Support specialist"
+          "Support rep"
         ],
         "x": "ai",
         "r": 500,
@@ -2120,8 +2120,8 @@
           180
         ],
         "t": [
-          "Карта оказывалась просроченной, списание не проходило, а поддержка разбиралась, только если клиент писал сам.",
-          "The card turned out to be expired, the charge failed, and support looked into it only if the client wrote in."
+          "Карта просрочена, деньги не списались. Узнавал об этом, только если клиент писал сам.",
+          "The card had expired and the charge didn’t go through. Only found out if the client wrote in."
         ]
       },
       {
@@ -2141,19 +2141,19 @@
           130
         ],
         "t": [
-          "Оплаты юрлиц по счёту бухгалтер разносил вручную, и услуга иногда отключалась раньше, чем доходили деньги.",
-          "The accountant matched invoice payments from companies by hand, and a service was sometimes shut off before the money arrived."
+          "Разбирал платежи по счетам вручную, и услугу иногда отключали раньше, чем доходили деньги.",
+          "Went through invoice payments by hand, and a service was sometimes shut off before the money came in."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Ответить «сайт лёг»",
-          "Answer “site is down”"
+          "Ответить на «сайт лёг»",
+          "Answer “my site is down”"
         ],
         "w": [
           "Специалист поддержки",
-          "Support specialist"
+          "Support rep"
         ],
         "x": "human",
         "r": 500,
@@ -2162,8 +2162,8 @@
           280
         ],
         "t": [
-          "За неоплату отключали 8% услуг. Клиент узнавал об этом, когда сайт уже лёг, писал в поддержку — и часто уходил к другому хостингу.",
-          "8% of services were shut off for non-payment. The client found out when the site was already down, wrote to support — and often moved to another host."
+          "Клиент узнавал об отключении, когда сайт уже не работал. Часто после этого уходил к другому хостингу.",
+          "The client found out about the shutoff when the site was already offline, and often moved to another host."
         ]
       }
     ],
@@ -2174,8 +2174,8 @@
         ],
         "s": 0,
         "n": [
-          "Напомнить за месяц",
-          "Remind a month ahead"
+          "Напомнить о продлении",
+          "Remind about renewal"
         ],
         "w": [
           "Агент напоминаний о продлении",
@@ -2188,8 +2188,8 @@
           1
         ],
         "t": [
-          "Агент напоминаний о продлении за месяц проверяет срок карты и баланс и пишет в почту, Telegram и личный кабинет, что и когда продлится.",
-          "A month ahead the renewal reminder agent checks the card expiry and balance and tells the client by email, Telegram and the client portal what renews and when."
+          "За месяц смотрит срок карты и баланс и пишет на почту, в Telegram и личный кабинет, что и когда продлится.",
+          "Checks the card’s expiry date and balance a month ahead, then tells the client by email, on Telegram and in the portal what renews and when."
         ]
       },
       {
@@ -2212,8 +2212,8 @@
           5
         ],
         "t": [
-          "Неудачное списание агент повторных списаний повторяет по расписанию через платёжный сервис и присылает клиенту ссылку на оплату.",
-          "The charge retry agent retries a failed charge on schedule through the payment service and sends the client a payment link."
+          "Не прошло — пробует ещё раз по расписанию и присылает клиенту ссылку на оплату.",
+          "If it fails, tries again on a schedule and sends the client a payment link."
         ]
       },
       {
@@ -2236,8 +2236,8 @@
           90
         ],
         "t": [
-          "Оплаты юрлиц по счёту по-прежнему разбирает бухгалтер — теперь до отключения, а не после.",
-          "The accountant still handles invoice payments from companies — now before any shutoff rather than after."
+          "По-прежнему делает это сам, но теперь до отключения, а не после.",
+          "Still does it, but now before a shutoff, not after."
         ]
       },
       {
@@ -2257,15 +2257,15 @@
           0
         ],
         "t": [
-          "Если продление ценного клиента под угрозой, агент ценных клиентов заранее ставит задачу менеджеру.",
-          "If a valuable client’s renewal is at risk, the valuable client agent sets a task for the account manager in advance."
+          "Видит, что продление у него под угрозой, и заранее ставит задачу менеджеру.",
+          "Sees that a renewal is at risk and gives the account manager a task ahead of time."
         ]
       },
       {
         "s": 2,
         "n": [
           "Позвонить крупному клиенту",
-          "Call a large client"
+          "Call a major client"
         ],
         "w": [
           "Менеджер",
@@ -2278,15 +2278,15 @@
           30
         ],
         "t": [
-          "Менеджер звонит крупным клиентам до отключения и помогает оплатить.",
-          "The account manager calls large clients before any shutoff and helps them pay."
+          "Успевает до отключения и помогает с оплатой.",
+          "Does it before the shutoff and helps with the payment."
         ]
       },
       {
         "s": 2,
         "alt": [
           "Просит отсрочку?",
-          "Asks for a grace period?"
+          "Client asks for more time?"
         ],
         "n": [
           "Решить об отсрочке",
@@ -2294,13 +2294,13 @@
         ],
         "w": [
           "Руководитель",
-          "Head of department"
+          "Billing manager"
         ],
         "x": "human",
         "r": 2000,
         "t": [
-          "Об отсрочке решает не агент, а руководитель.",
-          "The head of department, not the agent, decides on a grace period."
+          "Даёт её или отказывает. Агент сам отсрочку не обещает.",
+          "Says yes or no. The agent never promises one on its own."
         ]
       },
       {
@@ -2309,12 +2309,12 @@
         ],
         "s": 2,
         "n": [
-          "Ответить «сайт лёг»",
-          "Answer “site is down”"
+          "Ответить на «сайт лёг»",
+          "Answer “my site is down”"
         ],
         "w": [
           "Специалист поддержки",
-          "Support specialist"
+          "Support rep"
         ],
         "x": "human",
         "r": 500,
@@ -2323,22 +2323,22 @@
           70
         ],
         "t": [
-          "Биллинг приостанавливает услугу только после всех попыток: отключают 2% услуг, и таких обращений в поддержку вчетверо меньше.",
-          "Billing suspends a service only after every attempt: 2% of services are shut off, and support gets four times fewer such requests."
+          "Приходится вчетверо реже: услугу отключают только после всех попыток, таких теперь 2%.",
+          "Happens a quarter as often: services are shut off only after every attempt, and that’s 2% now."
         ]
       }
     ],
     "end": [
       "Напоминания и списания — агентам. Звонки крупным клиентам — менеджеру.",
-      "Reminders and retries — to the agents. Calls to large clients — to the manager."
+      "Reminders and retries — to the agents. Calls to big clients — to the manager."
     ]
   },
   "md15-09": {
-    "ru": "aecfaf456b",
+    "ru": "9e7eb03eb3",
     "unit": "day",
     "title": [
       "Как на 60% чаще доводить запрос на проект / до договора",
-      "How to take 60% more project requests / through to a contract"
+      "How to turn 60% more project requests / into contracts"
     ],
     "kc": [
       "дошли до договора",
@@ -2376,15 +2376,15 @@
           120
         ],
         "t": [
-          "Пресейл-инженер вручную разбирал запрос и опросный лист — около 40 расчётов в месяц, и на все инженеров не хватало.",
-          "The presales engineer reviewed the request and questionnaire by hand — about 40 calculations a month, more than the engineers could cover."
+          "Вчитывался в него и в опросный лист. На все запросы инженеров не хватало.",
+          "Went through it and the questionnaire by hand. There weren’t enough engineers for every request."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Подобрать по каталогам",
-          "Pick from catalogs"
+          "Подобрать конфигурацию",
+          "Choose the configuration"
         ],
         "w": [
           "Пресейл-инженер",
@@ -2397,8 +2397,8 @@
           320
         ],
         "t": [
-          "Серверы, СХД, сеть и ПО подбирал вручную по каталогам производителей.",
-          "They picked servers, storage, network gear and software by hand from vendor catalogs."
+          "Два дня листал каталоги производителей: серверы, СХД, сеть, ПО.",
+          "Two days of paging through vendor catalogs for servers, storage, network gear and software."
         ]
       },
       {
@@ -2418,15 +2418,15 @@
           160
         ],
         "t": [
-          "Совместимость и лицензии проверял по документации производителей.",
-          "Compatibility and licenses were checked against vendor documentation."
+          "Сверялся с документацией производителей, заодно смотрел лицензии.",
+          "Looked everything up in vendor documentation, licenses too."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Запросить цены",
-          "Request prices"
+          "Запросить цены и сроки",
+          "Get prices and lead times"
         ],
         "w": [
           "Пресейл-инженер",
@@ -2443,8 +2443,8 @@
           "no reply — ask again"
         ],
         "t": [
-          "Цены и сроки запрашивал у дистрибьюторов по почте и ждал ответа, а кто молчал — тем писал повторно.",
-          "They requested prices and lead times from distributors by email and waited, writing again to those who stayed silent."
+          "Писал дистрибьюторам на почту и ждал. Тем, кто молчал, писал ещё раз.",
+          "Emailed the distributors and waited. Wrote again to anyone who went quiet."
         ]
       },
       {
@@ -2464,8 +2464,8 @@
           160
         ],
         "t": [
-          "Спецификацию и КП собирал вручную. КП уходило через 6 рабочих дней, и часть заказчиков уже выбирала других.",
-          "They put the specification and quote together by hand. The quote went out after 6 working days, and some clients had already chosen others."
+          "Сводил всё вручную. Часть заказчиков за это время уже выбирала других.",
+          "Put it all together by hand. By then, some clients had already picked someone else."
         ]
       },
       {
@@ -2476,7 +2476,7 @@
         ],
         "w": [
           "Коммерческий директор",
-          "Commercial director"
+          "Sales director"
         ],
         "x": "human",
         "r": 3000,
@@ -2485,8 +2485,8 @@
           20
         ],
         "t": [
-          "Маржу утверждал коммерческий директор, бюджет с заказчиком согласовывал менеджер. Договором заканчивалось 20% запросов.",
-          "The commercial director approved the margin and the account manager agreed the budget with the client. 20% of requests ended in a contract."
+          "Смотрел расчёт последним. Бюджет с заказчиком обсуждал менеджер, и до договора доходили 20% запросов.",
+          "Had the last look at the numbers. The account manager agreed on a budget with the client, and 20% of requests made it to a contract."
         ]
       }
     ],
@@ -2497,8 +2497,8 @@
         ],
         "s": 0,
         "n": [
-          "Разобрать опросный лист",
-          "Parse the questionnaire"
+          "Разобрать запрос",
+          "Review the request"
         ],
         "w": [
           "Агент опросного листа",
@@ -2511,8 +2511,8 @@
           2
         ],
         "t": [
-          "Агент опросного листа разбирает запрос и опросный лист и сам задаёт заказчику недостающие вопросы.",
-          "The questionnaire agent parses the request and questionnaire and follows up with the client on anything missing."
+          "Если в опросном листе чего-то не хватает, сам спрашивает заказчика.",
+          "If the questionnaire is missing something, asks the client about it."
         ]
       },
       {
@@ -2522,7 +2522,7 @@
         "s": 1,
         "n": [
           "Подобрать конфигурацию",
-          "Select the configuration"
+          "Choose the configuration"
         ],
         "w": [
           "Агент подбора конфигурации",
@@ -2535,8 +2535,8 @@
           2
         ],
         "t": [
-          "Агент подбора конфигурации подбирает оборудование и ПО по каталогам производителей.",
-          "The configuration selection agent selects hardware and software from vendor catalogs."
+          "Сам находит оборудование и ПО в каталогах производителей.",
+          "Finds the hardware and software in vendor catalogs on its own."
         ]
       },
       {
@@ -2559,8 +2559,8 @@
           1
         ],
         "t": [
-          "Он же проверяет совместимость оборудования и ПО и лицензии.",
-          "It also checks hardware and software compatibility and licenses."
+          "Смотрит, подходят ли друг другу железо и ПО и какие нужны лицензии.",
+          "Makes sure the hardware and software work together and shows which licenses are needed."
         ]
       },
       {
@@ -2580,8 +2580,8 @@
           80
         ],
         "t": [
-          "Пресейл-инженер выбирает архитектуру и проверяет расчёт агента — пару часов вместо двух дней подбора.",
-          "The presales engineer chooses the architecture and checks the agent’s calculation — a couple of hours instead of two days of selection."
+          "Решает, как всё будет устроено, и проверяет расчёт агента. Пара часов вместо двух дней над каталогами.",
+          "Decides how it will all fit together and checks the agent’s work. A couple of hours instead of two days with catalogs."
         ]
       },
       {
@@ -2604,8 +2604,8 @@
           1
         ],
         "t": [
-          "Агент цен дистрибьюторов запрашивает цены и сроки на порталах дистрибьюторов и по почте.",
-          "The distributor pricing agent requests prices and lead times through distributor portals and by email."
+          "Берёт их с порталов дистрибьюторов, остальным пишет на почту.",
+          "Takes them from distributor portals and emails the rest."
         ]
       },
       {
@@ -2628,8 +2628,8 @@
           1
         ],
         "t": [
-          "Агент спецификаций и КП собирает спецификацию и коммерческое предложение в CRM.",
-          "The specification and quote agent assembles the specification and commercial proposal in the CRM."
+          "Готовит их прямо в CRM из подобранной конфигурации и свежих цен.",
+          "Puts them together right in the CRM from the chosen configuration and fresh prices."
         ]
       },
       {
@@ -2643,7 +2643,7 @@
         ],
         "w": [
           "Коммерческий директор",
-          "Commercial director"
+          "Sales director"
         ],
         "x": "human",
         "r": 3000,
@@ -2652,8 +2652,8 @@
           20
         ],
         "t": [
-          "Бюджет с заказчиком согласует менеджер, маржу утверждает коммерческий директор. КП уходит за 2 дня, договором заканчивается 32% запросов.",
-          "The account manager agrees the budget with the client and the commercial director approves the margin. The quote goes out in 2 days; 32% of requests end in a contract."
+          "Смотрит расчёт, а бюджет с заказчиком по-прежнему обсуждает менеджер. До договора доходят 32% запросов вместо 20%.",
+          "Looks at the numbers while the account manager settles the budget with the client. 32% of requests now end in a contract instead of 20%."
         ]
       }
     ],
@@ -2663,11 +2663,11 @@
     ]
   },
   "md15-10": {
-    "ru": "7575f536e1",
+    "ru": "6a7bab252b",
     "unit": "day",
     "title": [
       "Как готовить документы клиента по персональным данным / за 2 дня вместо 10",
-      "How to prepare a client’s personal-data documents / in 2 days instead of 10"
+      "How to put together a client’s data privacy package / in 2 days instead of 10"
     ],
     "kc": [
       "срок пакета",
@@ -2692,7 +2692,7 @@
         "s": 0,
         "n": [
           "Разобрать анкеты",
-          "Review the forms"
+          "Review the questionnaires"
         ],
         "w": [
           "Специалист ИБ",
@@ -2705,15 +2705,15 @@
           100
         ],
         "t": [
-          "Специалист по защите информации вручную разбирал анкеты и записи интервью — около 25 проектов по персональным данным в квартал.",
-          "The information security specialist went through questionnaires and interview recordings by hand — about 25 personal-data projects a quarter."
+          "Перечитывал ответы клиента и записи интервью и сам выписывал главное.",
+          "Went through every answer and interview recording and picked out what mattered."
         ]
       },
       {
         "s": 0,
         "n": [
           "Описать системы и данные",
-          "Describe systems and data"
+          "Map systems and data"
         ],
         "w": [
           "Специалист ИБ",
@@ -2726,8 +2726,8 @@
           130
         ],
         "t": [
-          "Потом описывал информационные системы и потоки персональных данных клиента.",
-          "Then they described the client’s information systems and personal data flows."
+          "Выписывал, где у клиента лежат персональные данные и кому они уходят.",
+          "Listed where the client keeps personal data and who it goes to."
         ]
       },
       {
@@ -2747,15 +2747,15 @@
           160
         ],
         "t": [
-          "Модель угроз писал по официальной методике, вручную сверяясь с банком данных угроз.",
-          "They wrote the threat model following the official methodology, checking the threat database by hand."
+          "Два с половиной дня сидел над официальной методикой и сверялся с банком данных угроз.",
+          "Two and a half days with the official methodology and the threat database."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Написать 20 документов",
-          "Write 20 documents"
+          "Подготовить документы",
+          "Draft the documents"
         ],
         "w": [
           "Специалист ИБ",
@@ -2768,15 +2768,15 @@
           190
         ],
         "t": [
-          "Около 20 приказов и политик, согласия и уведомление регулятору писали почти с нуля под каждого клиента.",
-          "About 20 directives and policies, consent forms and the notification to the regulator were written almost from scratch for each client."
+          "Около 20 приказов и политик, согласия, уведомление регулятору. Под каждого клиента почти с нуля.",
+          "About 20 policies and procedures, consent forms and a notice to the regulator, almost from scratch for each client."
         ]
       },
       {
         "s": 2,
         "n": [
           "Проверить документы",
-          "Check the documents"
+          "Review the documents"
         ],
         "w": [
           "Юрист",
@@ -2789,19 +2789,19 @@
           32
         ],
         "t": [
-          "Юрист проверял готовые документы перед сдачей клиенту.",
-          "The lawyer checked the finished documents before they went to the client."
+          "Видел пакет только в самом конце, перед сдачей клиенту.",
+          "Only saw the package at the very end, right before it went to the client."
         ]
       },
       {
         "s": 2,
         "n": [
           "Согласовать с клиентом",
-          "Agree with the client"
+          "Get the client’s approval"
         ],
         "w": [
           "Руководитель проекта",
-          "Delivery manager"
+          "Project manager"
         ],
         "x": "human",
         "r": 1500,
@@ -2811,11 +2811,11 @@
         ],
         "loop": [
           "замечания — на доработку",
-          "comments — back to rework"
+          "comments — back for rework"
         ],
         "t": [
-          "Руководитель проекта согласовывал пакет с клиентом, замечания уходили на доработку. Пакет был готов через 10 рабочих дней.",
-          "The delivery manager agreed the package with the client, and comments sent it back for rework. The package was ready in 10 working days."
+          "Отправлял пакет и собирал замечания. С ними всё возвращалось на доработку.",
+          "Sent the package over, got comments back and returned everything for rework."
         ]
       }
     ],
@@ -2826,12 +2826,12 @@
         ],
         "s": 0,
         "n": [
-          "Разобрать анкету",
-          "Parse the forms"
+          "Разобрать анкеты",
+          "Review the questionnaires"
         ],
         "w": [
           "Агент обследования клиента",
-          "Client survey agent"
+          "Client intake agent"
         ],
         "x": "ai",
         "r": 1200,
@@ -2840,8 +2840,8 @@
           1
         ],
         "t": [
-          "Агент обследования клиента разбирает анкету и записи интервью и отмечает, что уточнить у клиента.",
-          "The client survey agent goes through the questionnaire and interview recordings and notes what to clarify with the client."
+          "Читает ответы и записи интервью и выписывает, что ещё уточнить у клиента.",
+          "Goes through the answers and interview recordings and notes what else to ask the client."
         ]
       },
       {
@@ -2850,12 +2850,12 @@
         ],
         "s": 0,
         "n": [
-          "Составить перечень систем",
-          "List systems and data"
+          "Описать системы и данные",
+          "Map systems and data"
         ],
         "w": [
           "Агент обследования клиента",
-          "Client survey agent"
+          "Client intake agent"
         ],
         "x": "ai",
         "r": 1200,
@@ -2864,8 +2864,8 @@
           1
         ],
         "t": [
-          "Он же составляет перечень систем и персональных данных — с потоками и местами хранения.",
-          "It also lists the systems and personal data — with data flows and storage locations."
+          "Составляет перечень: какие данные есть у клиента, где лежат и куда уходят.",
+          "Makes a list: what data the client has, where it’s stored and where it goes."
         ]
       },
       {
@@ -2874,8 +2874,8 @@
         ],
         "s": 1,
         "n": [
-          "Предложить модель угроз",
-          "Draft the threat model"
+          "Написать модель угроз",
+          "Write the threat model"
         ],
         "w": [
           "Агент модели угроз",
@@ -2888,15 +2888,15 @@
           1
         ],
         "t": [
-          "Агент модели угроз предлагает уровень защищённости и модель угроз по официальной методике и банку данных угроз.",
-          "The threat model agent proposes the protection level and threat model using the official methodology and threat database."
+          "Делает черновик по той же методике и банку угроз и предлагает уровень защищённости.",
+          "Drafts it from the same methodology and threat database and suggests a protection level."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Проверить модель и меры",
-          "Check model and measures"
+          "Проверить модель угроз",
+          "Check the threat model"
         ],
         "w": [
           "Специалист ИБ",
@@ -2909,8 +2909,8 @@
           50
         ],
         "t": [
-          "Специалист проверяет модель угроз и меры защиты — полдня вместо двух с половиной дней на написание.",
-          "The specialist checks the threat model and protection measures — half a day instead of two and a half spent writing."
+          "Правит черновик и меры защиты. Уходит полдня вместо двух с половиной.",
+          "Edits the draft and the protection measures. Half a day instead of two and a half."
         ]
       },
       {
@@ -2933,8 +2933,8 @@
           1
         ],
         "t": [
-          "Агент документов по защите данных готовит приказы, политику, согласия и уведомление регулятору по актуальным шаблонам в облачном редакторе.",
-          "The data protection document agent prepares directives, the policy, consent forms and the notice to the regulator from current templates in the cloud editor."
+          "Приказы, политику, согласия и уведомление регулятору собирает по свежим шаблонам в облачном редакторе.",
+          "Puts together the policies, consent forms and notice to the regulator from up-to-date templates in the cloud editor."
         ]
       },
       {
@@ -2944,7 +2944,7 @@
         "s": 2,
         "n": [
           "Проверить документы",
-          "Check the documents"
+          "Review the documents"
         ],
         "w": [
           "Юрист",
@@ -2957,8 +2957,8 @@
           32
         ],
         "t": [
-          "Юрист по-прежнему проверяет каждый документ перед сдачей.",
-          "The lawyer still checks every document before it goes out."
+          "Как и раньше, читает каждый, прежде чем пакет уйдёт клиенту.",
+          "Still reads every one of them before the package goes out."
         ]
       },
       {
@@ -2968,11 +2968,11 @@
         "s": 2,
         "n": [
           "Согласовать с клиентом",
-          "Agree with the client"
+          "Get the client’s approval"
         ],
         "w": [
           "Руководитель проекта",
-          "Delivery manager"
+          "Project manager"
         ],
         "x": "human",
         "r": 1500,
@@ -2981,14 +2981,14 @@
           24
         ],
         "t": [
-          "Руководитель проекта согласует пакет с клиентом — вопросы для уточнения агент собрал заранее. Пакет готов за 2 рабочих дня.",
-          "The delivery manager agrees the package with the client — the agent gathered the open questions in advance. The package is ready in 2 working days."
+          "Показывает готовый пакет. Всё, что надо было уточнить, агент выписал ещё в начале.",
+          "Presents the finished package. The agent listed all the open questions at the very start."
         ]
       }
     ],
     "end": [
-      "Черновики пакета — агентам. Проверка модели угроз — специалисту.",
-      "Package drafts — to the agents. Threat model review — to the specialist."
+      "Черновики документов — агентам. Проверка модели угроз — специалисту.",
+      "Document drafts — to the agents. Threat model review — to the specialist."
     ]
   }
 }
