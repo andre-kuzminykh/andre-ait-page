@@ -41,7 +41,7 @@
 - Сценарии кейсов лежат в репозитории andre-ai-cases (ветка `claude/gracious-ptolemy-n6q6gj`, клон рядом:
   `../andre-ai-cases`). В andre-ai-cases ничего не писать и PR туда не открывать: все правки делаются слоями в этом
   репозитории, `tools/cases/…`.
-- **С 29.12 у страниц кейсов другой вид** (FR-SITE351…358, `HANDOFF-SITE.md`, 0.6): схемы и движка рилсов на сайте нет, `tools/build_case_flows.py`
+- **С 29.12 у страниц кейсов другой вид** (FR-SITE351…362, `HANDOFF-SITE.md`, 0.6): схемы и движка рилсов на сайте нет, `tools/build_case_flows.py`
   только проверяет пошаговые данные. Тексты всех кейсов вычитаны на естественность (`tools/cases/kit/lang-review.md`). Записи ниже о схеме, `ENGINE_PATCH`, `TOGGLE` и `cases/scrolly` — история.
 - Индекс кейсов собирается с `--src` на сценарии ветки `claude/gracious-ptolemy-n6q6gj` (`facts`).
 
