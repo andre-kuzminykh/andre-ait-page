@@ -302,6 +302,9 @@ _FIT = r"""async lang => { const Q = (q, r) => [...(r || document).querySelector
       if (g.getBoundingClientRect().height > parseFloat(getComputedStyle(e).fontSize) * 1.9 * B(S).width / S.offsetWidth) say('в две строки «' + e.textContent.trim().slice(0, 20) + '»'); });
     const I = Q('.nt-i', P)[0]; if (I && B(I).height) Q('.nc:not(.gh)', P).forEach(c => { if (+getComputedStyle(c).opacity > 0 && B(c).bottom > B(I).top - 3) say('значки под карточкой'); });
     const b = B(Q('.btn', P)[0]); if (b.bottom > s.bottom - 6 || b.top < s.top) say('кнопка не на виду'); if (B(Q(xx)[0]).width < 34) say('крестик мелкий');
+    /* строка — ровно над кнопкой, а не по центру листа: справа от кнопки на телефоне стрелка (владелец 29.12: «подпись над кнопкой»); там же — не шире кнопки */
+    Q('.lm-n, .tkx-m', P).forEach(e => { const g = document.createRange(); g.selectNodeContents(e); const q = g.getBoundingClientRect(), d = (q.left + q.right - b.left - b.right) / 2;
+      if (Math.abs(d) > 1.5) say('строка не над кнопкой: ' + Math.round(d)); if (S.clientWidth < 640 && q.width > b.width + 1) say('строка шире кнопки'); });
     /* полупустых карточек нет: содержимое занимает не меньше половины высоты белого листа (остальное — поля) и двух третей ширины */
     Q('.nc[data-k="0"], .lt-p:not(.gh):not(.off), .bk-r, .bk:not(.one-p) .bk-l', P).forEach(c => { const q = B(c); let l = 1e9, r = -1e9, t = 1e9, d = -1e9; const w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
       const add = z => { l = Math.min(l, z.left); r = Math.max(r, z.right); t = Math.min(t, z.top); d = Math.max(d, z.bottom); };
@@ -345,8 +348,8 @@ def test_render_windows_fit_tablets_and_laptops():
 
 
 def test_render_windows_fit_computers():
-    """То же — обычный компьютер и большой экран."""
-    _fits((((1440, 900), False), ((2560, 1440), False)))
+    """То же — обычный компьютер, большой экран и небольшое окно браузера (FR-SITE345: в окне 800×600 листы прокручивались на 6–28 px)."""
+    _fits((((1440, 900), False), ((2560, 1440), False), ((800, 600), False)))
 
 
 def test_render_windows_are_ready_at_once_without_motion():

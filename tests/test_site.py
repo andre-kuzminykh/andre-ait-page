@@ -501,7 +501,9 @@ def test_canvas_matches_neuronium_sizes():
     assert "k = Math.min(1.35, Math.max(1, 1 + (w - 1440) / 3200)); W = Math.round(w / k); H = Math.round(h / k);" in html
     assert "if (H < 640) { H = 640; k = h / 640; W = Math.round(w / k); }" in html, "уменьшается только невысокое окно"
     assert "if (W < 1024) { W = 1024; k = w / W; H = Math.round(h / k); }" in html, "телефон лёжа — компьютерный холст не уже 1024"
-    assert "m = h >= 500 && (w < 1024 || w / h < 0.9)" in html, "окно уже 1024 или портретное — мобильная версия"
+    # владелец 29.12 (снимок окна 980×669, лицо по нос: «проверь чтобы такого не было») — окно 922…1023, вытянутое вширь, тоже
+    # компьютерная версия: она ужимается там не больше чем на 10 % (FR-SITE176 ред. 5, FR-SITE345)
+    assert "m = h >= 500 && (w < 922 || w / h < (w < 1024 ? 1.2 : 0.9))" in html, "окно уже 922, почти квадратное или портретное — мобильная версия"
     assert "k < 0.8" not in html and "Math.max(1440, w / s)" not in html
     assert "transform: translate(-50%, -50%); height: 40px;" in html and ".nav a { font-size: 14px;" in html
     assert ".cta { height: clamp(2.2rem, 9cqw, 40px);" in html
@@ -511,7 +513,7 @@ def test_canvas_matches_neuronium_sizes():
 
     def fit(w, h):
         """Тот же расчёт, что fit() на странице: (мобильная?, ширина холста, масштаб)."""
-        if h >= 500 and (w < 1024 or w / h < 0.9):
+        if h >= 500 and (w < 922 or w / h < (1.2 if w < 1024 else 0.9)):
             W = max(360, min(1023, w))
             return True, W, w / W
         k = min(1.35, max(1, 1 + (w - 1440) / 3200))
@@ -530,6 +532,9 @@ def test_canvas_matches_neuronium_sizes():
     for w, h in ((1024, 768), (1100, 800), (1280, 800), (1440, 900)):
         m, W, k = fit(w, h)
         assert not m and k == 1 and W == w, (w, h, m, W, k)
+    for w, h in ((980, 669), (922, 640), (1000, 800), (1023, 700)):
+        m, W, k = fit(w, h)
+        assert not m and W == 1024 and k >= 0.9, (w, h, m, W, k)
     assert not fit(1280, 600)[0] and 0.93 < fit(1280, 600)[2] < 0.94, "невысокое окно — холст 640 по высоте"
     m, W, k = fit(844, 390)
     assert not m and W >= 1024 and abs(k - 390 / 640) < 0.001, "телефон лёжа — компьютерная версия целиком"
@@ -4676,6 +4681,68 @@ def test_render_phone_tabs_are_readable():
             assert not pg.bad, (lang, size, pg.bad[:3])
         finally:
             ctx.close()
+
+
+# Окна между телефоном и компьютером и сами телефон с компьютером — для FR-SITE345
+_WINDOWS = ((980, 669), (922, 768), (900, 660), (841, 701), (800, 600), (700, 560), (920, 827), (950, 827), (900, 900), (768, 1024), (820, 1180),
+            (1024, 768), (1100, 800), (1440, 900), (390, 844), (360, 640))
+
+
+def _windows(lang, slide, js, wait=260):
+    """Один и тот же экран во всех окнах _WINDOWS: страница одна, меняется только размер окна — как когда его тянут за край."""
+    e = _env()
+    ctx, pg = e["C"].new_page(e["browser"], (1440, 900), lang=lang, reduced=True)
+    out = []
+    try:
+        pg.goto(e["base"] + "/#" + slide, wait_until="load")
+        pg.wait_for_function("() => document.fonts.status === 'loaded'", timeout=8000)
+        pg.wait_for_timeout(500)
+        for w, h in _WINDOWS:
+            pg.set_viewport_size({"width": w, "height": h})
+            pg.wait_for_timeout(wait)
+            out += [((w, h), lang, slide, b) for b in pg.evaluate(js)]
+        assert not pg.bad, (lang, slide, pg.bad[:3])
+    finally:
+        ctx.close()
+    return out
+
+
+def test_render_whole_face_in_any_window():
+    """FR-SITE345. Владелец 29.12, к снимку окна 980×669 — лицо во всю ширину, обрезано по нос, кнопки плеера на лбу, плашка на носу:
+    «проверь чтобы такого не было». На первом экране и в финале в любом окне: голова в кадре целиком (волосы, глаза, рот, борода), кнопки
+    плеера — ниже рта и выше плашки, текст — под лицом или рядом, весь на экране, и ни одна строка не сжата."""
+    js = r"""() => { const B = e => e.getBoundingClientRect(), Q = q => [...document.querySelectorAll(q)], bad = [], H = B(document.querySelector('#head')), v = B(document.querySelector('#head-video'));
+      document.querySelector('#head').classList.add('ended');
+      /* кадр квадратный, object-fit: cover, object-position: 50% 18% — где в нём голова: волосы с 8 % высоты, рот на 58 %, борода до 79 % */
+      const s = Math.max(v.width, v.height), y = p => v.top - (s - v.height) * 0.18 + s * p, pill = B(document.querySelector('.speaker'));
+      if (y(0.08) < 0) bad.push('волосы за краем ' + Math.round(y(0.08))); if (y(0.79) > H.bottom + 1) bad.push('борода обрезана');
+      if (pill.top < y(0.62)) bad.push('плашка на лице'); if (Math.abs((v.left + v.right) / 2 - (H.left + H.right) / 2) > 1.5) bad.push('лицо не по середине');
+      Q('.hctl button').forEach(b => { const q = B(b); if (!q.width) return; if (q.top < y(0.585)) bad.push('кнопка плеера на рту или выше'); if (q.bottom > pill.top) bad.push('кнопка плеера на плашке'); });
+      Q('.slide.on .hero-txt .h1, .slide.on .hero-txt .hero-sub, .slide.on .hero-txt .btn, .slide.on .st-legal').forEach(e => { const q = B(e); if (!q.width) return;
+        if (q.height < 14) bad.push('строка сжата: ' + e.className); if (q.bottom > innerHeight + 1 || q.right > innerWidth + 1 || q.left < -1) bad.push('за экраном: ' + e.className);
+        if (q.top < pill.bottom && q.bottom > H.top && q.right > H.left + 1 && q.left < H.right - 1) bad.push('на лице: ' + e.className); });
+      return bad; }"""
+    bad = []
+    for lang in ("ru", "en"):
+        for slide in ("hero", "start"):
+            bad += _windows(lang, slide, js)
+    assert not bad, (len(bad), bad[:8])
+
+
+def test_render_bubble_hides_nothing_in_small_windows():
+    """FR-SITE345: в окне шире телефона кружок не закрывает ни вопроса, ни его плюса, экраны не прокручиваются, а имя в круге ИИ-сотрудника не
+    обрезано (в окне 900×660 два последних плюса были под кружком, а «ИИ-ассистент руководителя» — без последней строки)."""
+    faq = r"""() => { const B = e => e.getBoundingClientRect(), h = B(document.querySelector('#head')), cx = h.left + h.width / 2, cy = h.top + h.height / 2, bad = [];
+      if (innerWidth > 600) document.querySelectorAll('#faq-qa summary').forEach(s => { const q = B(s), x = Math.max(q.left, Math.min(cx, q.right)), y = Math.max(q.top + q.height / 2 - 7, Math.min(cy, q.top + q.height / 2 + 7));
+        if (Math.hypot(x - cx, y - cy) < h.width / 2) bad.push('под кружком: ' + s.textContent.trim().slice(0, 24)); });
+      const f = document.querySelector('#faq .frame'); if (f.scrollHeight - f.clientHeight > 1) bad.push('прокрутка ' + (f.scrollHeight - f.clientHeight)); return bad; }"""
+    ring = r"""() => { const n = document.querySelector('#support .pbx-ag .nm'), f = document.querySelector('#support .frame'), bad = [];
+      if (!n) return ['круга нет']; if (n.scrollHeight - n.clientHeight > 1) bad.push('имя обрезано'); if (f.scrollHeight - f.clientHeight > 1) bad.push('прокрутка'); return bad; }"""
+    bad = []
+    for lang in ("ru", "en"):
+        bad += _windows(lang, "faq", faq) + _windows(lang, "support", ring, 420)
+    assert not bad, (len(bad), bad[:8])
+
 
 if __name__ == "__main__":
     n = skipped = 0

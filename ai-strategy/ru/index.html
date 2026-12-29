@@ -83,10 +83,12 @@
          · мобильная — холст = ширина окна (360…1023), масштаб 1, без растяжения; текст и карточки — колонкой по центру (до 600 px), фото и
            ленты — во всю ширину; уже 360 — чуть уменьшается целиком. Включается в любом окне уже 1024 и в портретном окне (кроме
            невысокого, ниже 500, — телефона лёжа): всегда как на телефоне — фото сверху, под ним текст и кнопки;
+         · окно 922…1023, вытянутое вширь (от 1,2 : 1), — уже компьютерная (FR-SITE345; владелец 29.12, снимок окна 980×669 с лицом по
+           нос: «проверь чтобы такого не было»): она ужимается там не больше чем на 10 %, а телефонная оставляла полэкрана пустым;
          · компьютерная — окно 1024…1440: холст = окно, масштаб 1 (было — макет 1440, уменьшенный до 0,8); шире 1440 — растёт плавно,
            k = 1 + (ширина − 1440) / 3200, не больше 1,35. Уменьшается только невысокое окно — холст не ниже 640 (и телефон лёжа:
            холст не уже 1024) */
-      var w = window.innerWidth || dE.clientWidth, h = window.innerHeight || dE.clientHeight, m = h >= 500 && (w < 1024 || w / h < 0.9), W, H, k;
+      var w = window.innerWidth || dE.clientWidth, h = window.innerHeight || dE.clientHeight, m = h >= 500 && (w < 922 || w / h < (w < 1024 ? 1.2 : 0.9)), W, H, k;
       if (m) {
         W = Math.max(360, Math.min(1023, w)); k = w / W; H = Math.round(h / k);
       } else {
@@ -122,6 +124,9 @@
   @container stage (min-width:1024px) { #cv { --cw: 1180px; --safeB: 2.2rem; } }
   /* мобильная версия шире телефона (окно 600…1023): текст и карточки — колонкой по центру, фон и фото — во всю ширину */
   @container stage (min-width:601px) and (max-width:1023px) { #cv { --cw: 600px; } }
+  /* там же в невысоком окне лицо уступает место тексту: финалу под лицом нужно 286 px — заголовок, строка, кнопка, соцсети и подвал. Иначе
+     заголовок заходил на лицо, а строка сжималась до нуля (окно 800×600, FR-SITE345) */
+  @container stage (min-width:601px) and (max-width:1023px) { #cv { --heroH: min(62cqh, 100cqh - 286px); } }
 
   /* page:css:start */
   /* ===== лендинг ИИ-стратегии: номер шага, интервью голосом, карта процессов, ТЗ на агентов ===== */
@@ -294,8 +299,16 @@
   .head { position: fixed; left: 0; top: 0; z-index: 45; overflow: hidden; width: 100cqw; height: var(--heroH); will-change: transform, width, height;
     background: #0b0712 url("/andre_ai.jpg") center / cover no-repeat; cursor: pointer; }
   @container stage (min-width:1024px) { .head { width: 50cqw; height: 100cqh; } }
+  /* телефонная раскладка в окне шире телефона (FR-SITE345): квадратный кадр во всю ширину окна обрезался по высоте до лба и глаз. Кадр
+     стоит по середине целиком (--fw — его ширина, --ff — растушёвка боков, обе ставит paint()), а по бокам продолжается фон ролика: цвета
+     сняты с его краёв. До скрипта — то же одним CSS, чтобы увеличенное лицо не мелькало */
+  .head.wide { background: linear-gradient(90deg, rgba(5,5,5,0.62), rgba(5,5,5,0) calc(50% - var(--fw) / 2), rgba(5,5,5,0) calc(50% + var(--fw) / 2), rgba(5,5,5,0.62)),
+    linear-gradient(180deg, #1b1248, #26175d 10%, #311b6b 20%, #3f2272 30%, #4e2872 40%, #62306a 50%, #783a5c 60%, #93434b 70%, #a04a44 80%); }
+  .head.wide video { left: calc(50% - var(--fw) / 2); width: var(--fw); -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--ff), #000 calc(100% - var(--ff)), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--ff), #000 calc(100% - var(--ff)), transparent); }
+  @container stage (max-width:1023px) and (min-aspect-ratio: 4/5) { .head:not([style]) { background-size: auto 100%; } .head:not([style]) video { object-fit: contain; } }
   /* два слоя ролика друг на друге (FR-SITE192): новый проявляется поверх старого */
-  .head video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: opacity 0.3s ease, filter 0.25s ease, transform 0.25s ease, left 0.6s var(--ease), width 0.6s var(--ease); }
+  .head video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transition: opacity 0.3s ease, filter 0.25s ease, transform 0.25s ease; }
   /* большое лицо на компьютере — левее, чтобы целиком было до затухания; в финале — зеркально, правее */
   /* лицо — по центру своей половины: ролик без сдвига и без расширения, кадр по центру */
   /* ролик квадратный (FR-SITE164): на широком экране половина шире высоты — кадр обрезается снизу (плечи), голова целиком */
@@ -329,9 +342,14 @@
   .hctl button:disabled { opacity: 0.28; cursor: default; }
   @media (hover:hover) { .hctl button:not(:disabled):hover { background: #fff; border-color: #fff; color: #050505; } }
   .hctl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-  .head:not(.bubble) .hctl { align-items: flex-end; padding-bottom: 24%; background: none; }
-  /* компьютер: лицо во всю высоту — кнопки над плашкой «Andre AI | ИИ-консультант» (она на 8 % от низа) */
-  @container stage (min-width:1024px) { .head:not(.bubble) .hctl { padding-bottom: 16%; } }
+  /* отступ в процентах считался от ШИРИНЫ лица: в окне шире телефона кнопки поднимались на глаза и лоб, а на ноутбуке 1024…1200 съезжали на
+     плашку (FR-SITE345) — теперь они на одном и том же месте над плашкой «Andre AI | ИИ-консультант»; лицо невысокое — ближе к плашке,
+     чтобы не закрыть рот */
+  .head:not(.bubble) .hctl { align-items: flex-end; padding-bottom: clamp(62px, calc(var(--heroH) * 0.18), 94px); background: none; }
+  /* лицо в невысоком окне меньше — и кнопки по нему: 56 px закрывали рот (окно 700×560) */
+  .head.wide .hctl button { --d: clamp(28px, calc(var(--hb, 200px) * 0.12), 44px); } .head.wide .hctl button[data-a="again"] { --d: clamp(32px, calc(var(--hb, 200px) * 0.15), 56px); }
+  /* компьютер: лицо во всю высоту, плашка — на 8 % от низа, высотой 40 px */
+  @container stage (min-width:1024px) { .head:not(.bubble) .hctl { padding-bottom: calc(8cqh + 54px); } }
   .ring { position: fixed; z-index: 46; pointer-events: none; opacity: 0; transition: opacity 0.3s ease; }
   .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
   .ring .trk { stroke: rgba(255,255,255,0.08); }
@@ -524,7 +542,7 @@
   @keyframes slInk { 0% { opacity: 0.55; transform: scale(0.98); } 100% { opacity: 0; transform: scale(1.1); } }
   @keyframes slOut { from { opacity: 0.94; transform: rotate(-12deg); } to { opacity: 0; transform: scale(0.96) rotate(-12deg); } }
   @media (prefers-reduced-motion: reduce) { .seal.in, .seal.in::before, .seal.in::after { animation: none !important; } .seal.in { opacity: 0.94; } }
-  .hero-sub { margin: 0; max-width: 30rem; color: var(--tx2); font-size: clamp(14px, 3.8cqw, 16px); line-height: 1.55; }
+  .hero-sub { margin: 0; flex: none; max-width: 30rem; color: var(--tx2); font-size: clamp(14px, 3.8cqw, 16px); line-height: 1.55; }
   @container stage (min-width:1024px) { .hero-sub { font-size: 16px; max-width: none; white-space: nowrap; } }
   /* подзаголовков на главной нет (FR-SITE233; владелец 06.12: «никаких подтайтлов давай не делать») — правила ниже держат подзаголовки
      собранных страниц /ai-strategy/ и /about/, у которых свой текст (tools/build_pages.py). Телефон: в одну строку, размер по ширине */
@@ -726,6 +744,8 @@
   .tkx-pr { display: flex; justify-content: center; gap: 72px; } .tkx-pr p { display: flex; align-items: center; gap: 16px; margin: 0; text-align: left; } .tkx-pr b { font-size: min(72px, 9.4cqh); line-height: 1; font-weight: 800; letter-spacing: -0.07em; color: #fff; } .tkx-pr span { font-size: 15.5px; line-height: 1.4; color: var(--tx2); }
   .tkx-b { display: grid; justify-items: center; gap: 13px; } .tkx-m { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--tx2); } .tkx-go { height: 56px; padding: 0 2rem; font-size: 13px; letter-spacing: 0.08em; }
   @container tkx (max-width: 859px) { .tkx-p { padding-left: 36px; padding-right: 36px; } .tkx-pr { gap: 40px; } .tkx-pr b { font-size: min(58px, 9.4cqh); } }
+  /* невысокое окно шире телефона (800×600, FR-SITE345) — плотнее, без прокрутки */
+  @container tkx (min-width: 640px) and (max-height: 580px) { .tkx-p { padding-top: 24px; padding-bottom: 14px; } .tkx-h { font-size: 28px; } .tkx-lead { margin-top: 9px; font-size: 15px; } .tkx-o { gap: 3cqh; padding: 14px 0 8px; } .tkx-b { gap: 8px; } .tkx-go { height: 46px; } }
   @container tkx (max-width: 639px) {
     .tkx-p { padding: 62px 20px calc(16px + var(--safe-b, env(safe-area-inset-bottom, 0px))); } .tkx-h { font-size: 28px; line-height: 1.12; } .tkx-lead { margin-top: 12px; font-size: 15px; } .tkx-o { gap: 3.4cqh; padding: 3.4cqh 0 1.6cqh; }
     .tkx-v { height: min(280px, 100cqh - 426px); } .tkx-e { border-radius: 30px; } .tkx-w { font-size: 15.5px; padding: 0 12px; } .tkx-n { --s: min(46px, 5.8cqh); box-shadow: 0 0 0 5px #08080b; } .tkx-n.m { --s: min(88px, 11cqh); } .tkx-c { font-size: 12px; letter-spacing: -0.02em; }
@@ -862,12 +882,18 @@
   }
   /* невысокий телефон (до 700 px): рамка влезает целиком, переключатель размера ниже */
   @container stage (max-width:767px) and (max-height:700px) { #pricing .szs { height: calc(38px - 4px * var(--pq, 0)); } }
+  /* маленькое окно шире телефона (640×520): без надзаголовка — рамка над кружком и без прокрутки (FR-SITE345) */
+  @container stage (min-width:601px) and (max-width:767px) and (max-height:560px) { #pricing .kicker { display: none; } }
   /* ===== 9. вопросы ===== */
   /* FAQ — как кейсы и цены (владелец 03.12: «FAQ тоже слева и справа как везде»): на компьютере заголовок слева у середины, вопросы
      справа; на телефоне и в мобильной версии — заголовок по центру, вопросы под ним */
   .faq-split > .fq-r { width: 100%; }
   @container stage (min-width:1024px) { .faq-split > .fq-r { justify-self: start; width: min(100%, 36rem); } }
   @container stage (max-width:1023px) { .frame > .inner.faq-split { max-width: 40rem; } }
+  /* невысокое окно шире телефона (FR-SITE345): восемь вопросов над кружком не помещаются — колонка у́же, до его левого края, и плюсы не
+     прячутся под ним; заголовок остаётся своей ширины. Совсем низкое (до 600) — без надзаголовка, как на невысоком телефоне */
+  @container stage (min-width:601px) and (max-width:1023px) and (max-height:680px) { #faq .frame > .inner.faq-split { max-width: max(290px, 100cqw - 2 * var(--bs) - 82px); } #faq .faq-split > .fq-l { margin: 0 -4rem; } }
+  @container stage (min-width:601px) and (max-width:1023px) and (max-height:600px) { #faq .fq-l .kicker { display: none; } #faq .qa summary { padding: var(--qp, 0.6rem) 0; font-size: 14.5px; } }
   /* невысокий телефон: вопросы плотнее — последний не уходит под письмо справа внизу (#faq — сильнее общего правила ниже) */
   @container stage (max-width:767px) and (max-height:700px) { #faq .qa summary { padding: var(--qp, 0.72rem) 0; } }
   @container stage (max-width:767px) and (max-height:650px) { #faq .qa summary { padding: var(--qp, 0.6rem) 0; } }
@@ -1338,6 +1364,10 @@
   @container stage (max-width:1023px) and (max-height:760px) { .pbx { --ph: 172px; --st: 52px; --rh: 36px; } .pbx-pick button { height: 40px; } }
   @container stage (max-width:1023px) and (max-height:680px) { .pbx { --ph: 160px; --st: 46px; --rh: 34px; --tw: 92px; } .pbx-pick button { height: 36px; gap: 0.22rem; }
     .pbx-ag > i { font-size: 15px; } .spx-r { row-gap: 0.3rem; } }
+  /* то же невысокое окно, но шире телефона (FR-SITE345): круг ИИ-сотрудника там уже маленький, а поля оставались большими — и имя
+     «ИИ-ассистент руководителя» обрезалось. Совсем низкое (900×500) — без надзаголовка: экраны пути помещаются без прокрутки */
+  @container stage (min-width:601px) and (max-width:1023px) and (max-height:680px) { .pbx-ag { gap: 0.28rem; padding: 0.45rem; } .pbx-ag .pc { font-size: 10px; } }
+  @container stage (min-width:601px) and (max-width:1023px) and (max-height:530px) { .sc-s .kicker { display: none; } }
   /* невысокий телефон (FR-SITE242, ред. FR-SITE259): вкладки над сценой и подпись под ней — плотнее */
   @container stage (max-width:1023px) and (max-height:760px) { .pbx { --cpm: 0.4rem; --pkm: 0.55rem; } }
   /* ===== компьютер, экраны .vt — диагностика и четыре сцены пути (FR-SITE205, ред. FR-SITE211): строк над рисунком и подзаголовков
@@ -3643,6 +3673,10 @@
     head.style.borderRadius = R.r.toFixed(1) + 'px';
     /* кнопки плеера (FR-SITE206) — от размера лица */
     head.style.setProperty('--hb', Math.min(R.w, R.h).toFixed(0) + 'px');
+    /* лицо над текстом в окне шире телефона (FR-SITE345): кадр не шире 1,2 своей высоты, а чем шире окно, тем ближе к 1 — голова целиком */
+    var a = R.w / R.h, fw = G.dir === 'bottom' && a > 1.2 ? R.h * Math.max(1, 1.2 - (a - 1.2) * 0.35) : R.w;
+    head.classList.toggle('wide', fw < R.w);
+    head.style.setProperty('--fw', fw.toFixed(1) + 'px'); head.style.setProperty('--ff', Math.min(fw * 0.18, R.w - fw).toFixed(1) + 'px');
     /* компьютер (лицо сбоку) — без растушёвки, чёткая граница с тёмной частью (владелец 02.12: «переход убери плавный между левым и правым»);
        телефон (лицо сверху) — прежняя растушёвка вниз */
     var m = G.dir === 'right' ? 'none' : maskFor(G.dir, R.m); head.style.webkitMaskImage = m; head.style.maskImage = m;
