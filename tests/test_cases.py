@@ -1549,6 +1549,31 @@ def test_render_case_story():
             ctx.close()
 
 
+def test_render_case_story_phone():
+    """FR-SITE351, ред. 29.12 (владелец: «на мобилке сейчас как-то вообще не очень оно такое сверху… карточки какие-то здоровые… [кнопку] можно
+    посередине»): снимок — от края до края под шапкой и не выше 40 % экрана, заголовок, лид и кнопка — по центру под ним, на первом экране;
+    бруски недели — 64 px, число шага — по центру; похожих кейсов видно больше одного."""
+    import build_case_pages as P
+    for lang, size in (("ru", (390, 844)), ("en", (390, 664)), ("en", (360, 640))):
+        ctx, pg = _open(lang, P.STORY[0], size)
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            r = pg.evaluate("""() => { const q = (s) => document.querySelector(s).getBoundingClientRect(), i = q('.hero-i'), b = q('.hero .btn'), c = q('.row li');
+                return {i: [i.left, i.right, i.top, i.height], h: q('#hdr').bottom, b: [b.width, b.height, b.bottom], w: innerWidth, H: innerHeight,
+                        mid: ['.hero .btn', '.h1', '.lead', '.ct'].map((s) => { const x = document.createRange(); x.selectNodeContents(document.querySelector(s));
+                              const y = s === '.hero .btn' ? b : x.getBoundingClientRect(); return (y.left + y.right) / 2 - innerWidth / 2; }),
+                        rad: getComputedStyle(document.querySelector('.hero-i')).borderTopLeftRadius, wk: q('.wk').height, card: c.width}; }""")
+            where = (lang, size, r)
+            assert r["i"][0] <= 0 and r["i"][1] >= r["w"] and abs(r["i"][2] - r["h"]) <= 1 and r["rad"] == "0px", where
+            assert 0.17 * r["H"] <= r["i"][3] <= 0.4 * r["H"], where
+            assert r["b"][0] == 288 and r["b"][1] == 52 and r["b"][2] <= r["H"], where
+            assert all(abs(x) <= 8 for x in r["mid"]), where
+            assert 56 <= r["wk"] <= 72 and r["card"] <= 0.68 * r["w"], where
+            _clean(pg, where)
+        finally:
+            ctx.close()
+
+
 def test_home_cases_open_from_light_index():
     """FR-SITE303 (владелец 13.12: «"загружаем кейсы" очень долго ща было на сайте — надо сразу открывать»): окно кейсов на
     главной рисует список из лёгкого индекса страниц кейсов (search.json), берёт его заранее, когда страница простаивает,

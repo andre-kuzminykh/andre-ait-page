@@ -967,6 +967,7 @@ def story_page(lang, d, c, x):
     punch, pn = punch_html(f['end'][li])
     # цвет людей и ИИ — как на главной: агентам — фиолетовым, человеку — оранжевым (у прежней страницы наоборот)
     punch = punch.replace('class="go"', 'class="@"').replace('class="pv"', 'class="go"').replace('class="@"', 'class="pv"')
+    punch = punch.replace('\u00a0— <em', '<span class="da">\u00a0— </span><em')   # на телефоне вторая половина — своей строкой, без тире на конце
     nu = nuances().get(cid)
     ss = sentences(ui['offer'])
     other = path('ru' if lang == 'en' else 'en', cid)

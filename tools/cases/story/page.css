@@ -115,22 +115,27 @@ s{text-decoration:none}
   .hdr{padding:env(safe-area-inset-top,0px) 14px 0}.logo img{width:2.4rem;height:2.4rem}.hdr-r{gap:.3rem}.lang-b{height:2.25rem;padding:0 .6rem}
   .cta{height:clamp(2.2rem,9vw,40px);padding:0 clamp(.8rem,3vw,1.15rem);font-size:clamp(9.5px,2.6vw,11.5px)}
   .btn.big{width:min(288px,100%);height:52px}
-  /* снимок сверху, под ним — заголовок: и то и другое на первом экране */
-  .hero{min-height:0;padding:calc(var(--hdt) + 2px) 0 0}.hero>.in{display:flex;flex-direction:column;gap:0}
-  .hero-i{order:-1;height:clamp(9rem,100svh - 29.8rem,min(40svh,96vw));border-radius:22px}.hero-t{align-self:auto;padding-top:1.5rem}
-  .h1{font-size:min(7.9vw,2.5rem);line-height:1.12}.lead{margin:1rem 0 1.5rem;font-size:1rem;line-height:1.6}
-  .ask{padding:6.5rem 0 5rem}.ask-q{font-size:min(6.2vw,2rem);line-height:1.34}.ask-c{font-size:1rem}.ask-c .v{display:block}.ask-c .v::before{content:none}
-  .run{height:calc(100svh + (var(--n) - 1)*56svh)}.pin{padding:calc(var(--hdt) + 1.6svh) 0 2svh}
-  .ph h2{font-size:1.6rem}.wk{height:clamp(3.7rem,12.5svh,7rem);margin:3.6rem 0 1.9rem}
-  .strip-h h2{font-size:1.6rem}
+  /* владелец 29.12: «на мобилке… сверху не очень… карточки какие-то здоровые… [кнопку] посередине»: снимок — от края до края под шапкой, без
+     рамки, около трети экрана; под ним по центру, как на главной, — заголовок, лид и кнопка */
+  .hero{display:block;min-height:0;padding:var(--hdt) 0 0}
+  /* первый экран — ровно экран: сначала место тексту и кнопке, остальное — снимку, но не больше трети */
+  .hero>.in{display:flex;flex-direction:column;gap:0;height:calc(100svh - var(--hdt));min-height:max-content}
+  .hero-i{order:-1;flex:999 1 7rem;max-height:clamp(31svh,56.25vw,40svh);margin-inline:calc(-1*var(--pad));border-radius:0}.hero-i img{object-position:var(--op,72%) 22%}
+  .hero-t{flex:1 0 auto;align-self:stretch;display:grid;align-content:center;justify-items:center;padding:1.3rem 0 1.5rem;text-align:center}.hero-t p{width:100%}
+  .js .hero-i.r,.js .hero-i.r.on{clip-path:none;transition:opacity .5s ease}
+  .h1{font-size:min(7.6vw,2.5rem);line-height:1.14}.lead{margin:1.1rem 0 1.7rem;font-size:1rem;line-height:1.6;text-wrap:balance}
+  .ask{padding:5rem 0 5.5rem;text-align:center}.ask-q{font-size:min(6vw,2rem);line-height:1.34}.ask-c{font-size:1rem}.ask-c,.ask-c .v{text-wrap:balance}.ask-c .v{display:block;margin-top:.6rem}.ask-c .v::before{content:none}
+  .run{height:calc(100svh + (var(--n) - 1)*56svh)}.pin{padding:calc(var(--hdt) + 2.4svh) 0 2svh}
+  .ph{text-align:center}.ph h2{font-size:1.6rem}.wk{height:4rem;margin:calc(2.7rem + 2.6svh) 0 1.9rem}
+  .strip-h{justify-content:center;text-align:center}.strip-h h2{font-size:1.6rem}.row li{flex-basis:min(60vw,16.5rem)}
   .b{padding:0 1.5px}.b>span,.run.is-m .b>span{border-radius:.55rem}.wk-a .b>span{clip-path:inset(0 100% 0 0 round .55rem)}.wk-a .b.on>span{clip-path:inset(0 0 0 0 round .55rem)}
   .wk-g b{left:.4rem;font-size:.86rem}.gb b:not(.ev){display:none}.lp span{font-size:.92rem}
-  .tx{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:min(4.4svh,2.4rem);padding-top:min(5svh,2.8rem)}
-  .ct{display:flex;align-items:baseline;gap:.9rem}.ct b{font-size:min(15svh,34vw)}.ct span{margin:0;font-size:1.5rem}
-  .sx li{align-self:start}.who{margin-bottom:.55rem;font-size:1rem}.sx h3{font-size:min(6.7vw,1.9rem)}.sx .t{margin-top:.7rem;font-size:1.02rem;line-height:1.56}
-  .num{grid-template-columns:minmax(0,1fr);gap:2.2rem;min-height:0;padding-block:7rem 4rem}.dots{grid-area:auto}.n1{font-size:min(27vw,8rem)}.nl,.mo .nl{margin-top:.6rem!important}.n2{font-size:min(15.5vw,4.6rem)}
-  .end{padding:3.5rem 0 5rem}.end h2{font-size:min(8.2vw,2.5rem);line-height:1.16}.end .ln+.ln{margin-top:1.1rem}.end em{display:block}
-  .nu{padding-left:1.2rem}.fin{min-height:80svh}.fin h2{font-size:min(8.6vw,2.6rem)}.rel{padding:2.4rem 20px 1rem}
+  .tx{grid-template-columns:minmax(0,1fr);align-content:center;gap:min(4svh,2.2rem);padding:0 0 3svh;text-align:center}
+  .ct{display:flex;align-items:baseline;justify-content:center;gap:.8rem}.ct b{font-size:min(14svh,30vw)}.ct span{margin:0;font-size:1.5rem}
+  .sx li{align-self:start}.who{display:block;margin-bottom:.55rem;font-size:1rem;text-wrap:balance}.who i{margin-right:.6rem}.sx h3{font-size:min(6.7vw,1.9rem)}.sx .t{margin:.7rem auto 0;font-size:1.02rem;line-height:1.56;text-wrap:balance}
+  .num{grid-template-columns:minmax(0,1fr);gap:2.2rem;min-height:0;padding-block:7rem 4rem;text-align:center}.dots{grid-area:auto}.n1{font-size:min(27vw,8rem)}.nl,.mo .nl{margin-top:.6rem!important}.n2{font-size:min(15.5vw,4.6rem)}
+  .end{padding:3.5rem 0 5rem;text-align:center}.end h2{font-size:min(8.2vw,2.5rem);line-height:1.16}.end .ln+.ln{margin-top:1.1rem}.end em{display:block}.end .da{display:none}
+  .nu{padding-left:1.2rem;text-align:left}.fin{min-height:80svh}.fin h2{font-size:min(8.6vw,2.6rem)}.rel{padding:2.4rem 20px 1rem}
   .by{bottom:calc(14px + env(safe-area-inset-bottom,0px));height:42px;font-size:11px;letter-spacing:.08em}
 }
 /* невысокое окно: число и текст плотнее, шаг виден целиком */
