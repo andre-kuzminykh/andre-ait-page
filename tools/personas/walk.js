@@ -133,7 +133,7 @@ async function run(arg) {
   await page.goto(BASE + '/?v=' + Date.now() + '#pricing', { waitUntil: 'load' }); await sleep(3000);
   const tkb = await page.$('.slide.on [data-tk-open]');
   log.tkLine = tkb ? await tkb.evaluate(e => e.innerText.trim()) : null;
-  if (tkb) { await tkb.click(); await sleep(900); log.turnkeyWin = await page.evaluate(() => document.querySelector('#tkx').innerText.replace(/\n+/g, ' | ').slice(0, 1500));
+  if (tkb) { await tkb.click(); await sleep(2000); /* рамка контура дорисовывается за 1,1 с: на снимке раньше она «обрезана» */ log.turnkeyWin = await page.evaluate(() => document.querySelector('#tkx').innerText.replace(/\n+/g, ' | ').slice(0, 1500));
     await page.screenshot({ path: path.join(dir, '16-contour-window.png') }); await page.keyboard.press('Escape'); await sleep(600);
     log.afterTkEsc = await page.evaluate(() => document.querySelector('.slide.on') && document.querySelector('.slide.on').id); }
   // FAQ: все ответы

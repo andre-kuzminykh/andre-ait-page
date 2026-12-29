@@ -68,7 +68,7 @@ s{text-decoration:none}
 /* под неделей: сколько уже прошло — и что в это время делают */
 .tx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;min-height:0;padding-top:1rem}
 .ct{margin:0;--len:3;--ns:min(32svh,16rem,calc(35vw/(var(--len)*.55)))}
-.ct b{display:block;font-size:calc(var(--ns)*var(--fs,1));line-height:.9;font-weight:800;letter-spacing:-.075em;color:#fff;white-space:nowrap}
+.ct b{display:block;padding-bottom:.05em;font-size:calc(var(--ns)*var(--fs,1));line-height:.9;font-weight:800;letter-spacing:-.075em;color:#fff;white-space:nowrap}
 .ct span{display:block;margin-top:.9rem;font-size:clamp(1.3rem,2.1vw,2.2rem);line-height:1.2;font-weight:700;letter-spacing:-.03em;color:var(--o2);transition:color .4s ease}.run:not(.is-a) .ct span{color:var(--p2)}
 /* в кейсе с равными клетками — часы людей в месяц: слов под числом больше (FR-SITE355) */
 .ct[data-k=h] span{font-size:clamp(1.15rem,1.75vw,1.8rem);text-wrap:balance}
@@ -137,7 +137,7 @@ s{text-decoration:none}
   .wk-g b{left:.4rem;font-size:.86rem}.wk-g .e b{right:.4rem}.lp span{font-size:.92rem;letter-spacing:-.04em}
   .tx{grid-template-columns:minmax(0,1fr);align-content:center;gap:min(4svh,2.2rem);padding:0 0 3svh;text-align:center}
   /* высота числа одна на всех шагах — имя шага под ним не прыгает */
-  .ct{--nb:min(14svh,30vw);--ns:min(13svh,27vw,calc(84vw/(var(--len)*.56)));display:flex;flex-flow:column;align-items:center;justify-content:center;gap:.5rem;min-height:calc(var(--nb)*var(--fs,1)*.9 + 1.9rem)}.ct span{margin:0;font-size:1.3rem}
+  .ct{--nb:min(14svh,30vw);--ns:min(13svh,27vw,calc(84vw/(var(--len)*.56)));display:flex;flex-flow:column;align-items:center;justify-content:center;gap:.5rem;min-height:calc(var(--nb)*var(--fs,1)*.95 + 1.9rem)}.ct span{margin:0;font-size:min(1.3rem,5.7vw)}
   .ct[data-k=h] span{font-size:1.12rem}.ct[data-k=q]{--ns:min(9vw,2.7rem,calc(86vw/(var(--len)*.56)))}.ct[data-k=i]{--ns:min(11svh,5rem)}
   .sx{--hs:min(6.7vw,1.9rem);--ts:1.02rem}.sx li{align-self:start}.who{display:block;margin-bottom:.55rem;font-size:1rem;text-wrap:balance}.who i{margin-right:.6rem}.sx .t{margin:.7rem auto 0;line-height:1.56;text-wrap:balance}
   .num{grid-template-columns:minmax(0,1fr);gap:2.2rem;min-height:0;padding-block:7rem 4rem;text-align:center}.df{grid-area:auto;justify-self:center}.n1{font-size:min(27vw,8rem)}.nl,.mo .nl{margin-top:.6rem!important}.n2{font-size:min(15.5vw,4.6rem)}
@@ -145,6 +145,8 @@ s{text-decoration:none}
   .nu{padding-left:1.2rem;text-align:left}.fin{min-height:80svh}.fin h2{font-size:min(8.6vw,2.6rem)}.rel{padding:2.4rem 20px 1rem}
   .by{bottom:calc(14px + env(safe-area-inset-bottom,0px));height:42px;font-size:min(11px,3.1vw);letter-spacing:.04em}
 }
+/* на узком телефоне у кнопки в шапке стрелки нет, как и на главной: на 320 px она ложилась на последнюю букву */
+@media (max-width:380px){.cta svg{display:none}}
 /* невысокое окно: число и текст плотнее, шаг виден целиком */
 @media (max-height:760px){.wk{margin:3.2rem 0 1.9rem}.lp{height:.7rem;bottom:calc(100% + .6rem)}.lp span{bottom:calc(100% + .15rem);font-size:.9rem}.sx{--ts:1.05rem}.sx .t{line-height:1.55;margin-top:.8rem}.tx{padding-top:.4rem}}
 @media (max-height:620px){.ph h2{font-size:1.35rem}.wk{margin:2.8rem 0 1.7rem;height:3.6rem}.ct{--ns:min(16svh,30vw)}.sx{--ts:1rem}}
