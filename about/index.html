@@ -179,7 +179,7 @@
      строка равна высоте самих букв и округлять почти нечего (у 12 px остаётся треть пикселя — её и добавляет top). Значок точен при кегле,
      кратном 4: у шрифта значков верх — 7/8, низ — 1/8. Проверка — tools/qa/centered.js */
   .fa-solid, .fa-regular, .fa-brands { line-height: normal; }
-  .btn > span { position: relative; top: 0.03em; } @container stage (max-width:460px) { .cta > span { top: 0; } }
+  .btn > span { position: relative; top: 0.03em; } @container stage (max-width:460px) { .cta > span { top: 0; } .hdr .cta { gap: 0.3rem; } }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; white-space: nowrap; cursor: pointer; background: #fff; color: #050505;
     border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; font-weight: 700; line-height: normal; text-transform: uppercase; letter-spacing: 0.14em;
     font-size: 12px; padding: 0.82rem 1.55rem; box-shadow: 0 4px 15px rgba(0,0,0,0.18);
@@ -230,8 +230,9 @@
   .lang-m button { background: none; border: 0; padding: 0.55rem 0.8rem; border-radius: 10px; cursor: pointer; text-align: center; font: 600 12px/1 var(--fm); letter-spacing: 0.1em; color: var(--tx3); }
   .lang-m button.on { color: #fff; background: rgba(255,255,255,0.08); }
   @media (hover:hover) { .lang-m button:hover { color: #fff; } }
-  /* справа всё одной высоты — лупа, язык, меню и кнопка (FR-SITE365): кружок меню был 40 px, а кнопка рядом — 37 */
-  .hdr { --hbt: 40px; } @container stage (max-width:359px) { .hdr { --hbt: 36px; } }
+  /* справа всё одной высоты — лупа, язык, меню и кнопка (FR-SITE365): кружок меню был 40 px, а кнопка рядом — 37. На узком телефоне ниже все вместе:
+     иначе английская кнопка заходит на поле справа. Высота чётная — середина попадает в целый пиксель */
+  .hdr { --hbt: 40px; } @container stage (max-width:399px) { .hdr { --hbt: 38px; } } @container stage (max-width:389px) { .hdr { --hbt: 36px; } }
   .cta { height: var(--hbt); padding: 0 clamp(0.8rem, 3cqw, 1.15rem); font-size: clamp(9.5px, 2.6cqw, 12px); letter-spacing: 0.1em; gap: 0.45rem; } .cta > i { font-size: 12px; transform: translateY(-0.5px); }
   .burger { display: flex; align-items: center; justify-content: center; width: var(--hbt); height: var(--hbt); border-radius: 999px; font-size: 16px;
     background: rgba(10,10,16,0.55); border: 1px solid var(--line2); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); cursor: pointer; padding: 0; color: #fff; }

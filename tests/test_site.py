@@ -4590,7 +4590,7 @@ def test_everything_is_centred():
     надпись стояли на 1 px выше середины. Высота у шапки одна (--hbt), и у страниц кейсов та же; line-height: normal — браузер ставит базовую
     линию сам, без округления вверх; кегль значков кратен четырём — рисунок попадает в целые пиксели."""
     html = _html()
-    assert ".hdr { --hbt: 40px; } @container stage (max-width:359px) { .hdr { --hbt: 36px; } }" in html
+    assert ".hdr { --hbt: 40px; } @container stage (max-width:399px) { .hdr { --hbt: 38px; } } @container stage (max-width:389px) { .hdr { --hbt: 36px; } }" in html
     for sel in (".cta { height: var(--hbt);", ".lang-b { display: inline-flex; align-items: center; gap: 0.4rem; height: var(--hbt);"):
         assert html.count(sel) == 1, sel
     assert len(re.findall(r"\.(?:burger|hdr-q) \{[^}]*width: var\(--hbt\); height: var\(--hbt\);", html)) == 2, "меню и лупа — кружки той же высоты"
