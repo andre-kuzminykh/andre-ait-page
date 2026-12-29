@@ -1,6 +1,6 @@
 {
   "s18-01": {
-    "ru": "ed9d843276",
+    "ru": "ab16439a62",
     "unit": "hour",
     "title": [
       "Как превращать в заказ / 75% вызовов эвакуатора вместо 50%",
@@ -180,14 +180,14 @@
           0
         ],
         "t": [
-          "Берёт километры с карты и сразу пишет клиенту, сколько это стоит и через сколько приедет эвакуатор.",
-          "Takes the distance from the map and tells the customer right away what it costs and when the truck will be there."
+          "Берёт километры с карты и сразу пишет клиенту, сколько это стоит и когда примерно ждать эвакуатор.",
+          "Takes the distance from the map and tells the customer right away what it costs and roughly when to expect the truck."
         ]
       },
       {
         "s": 1,
         "alt": [
-          "Кювет, грузовик или ДТП?",
+          "Кювет, грузовик или авария?",
           "Ditch, truck or crash?"
         ],
         "n": [
@@ -246,8 +246,8 @@
           2
         ],
         "t": [
-          "Хватает одного сообщения. Заказом теперь становятся 75% вызовов вместо 50%.",
-          "One message is enough. 75% of calls now turn into jobs instead of 50%."
+          "Хватает одного сообщения, и клиент знает: машина едет. Заказом теперь становятся 75% вызовов вместо 50%.",
+          "One message is enough, and the customer knows the truck is on its way. 75% of calls now turn into jobs instead of 50%."
         ]
       }
     ],
@@ -358,7 +358,7 @@
         "x": "human",
         "r": 700,
         "a": [
-          1,
+          72.0,
           10
         ],
         "t": [
@@ -379,7 +379,7 @@
         "x": "human",
         "r": 700,
         "a": [
-          1,
+          24.0,
           3
         ],
         "t": [
@@ -498,7 +498,7 @@
         "x": "human",
         "r": 700,
         "b": [
-          0.5,
+          72.0,
           1
         ],
         "t": [
@@ -522,7 +522,7 @@
         "x": "human",
         "r": 700,
         "b": [
-          0.5,
+          24.0,
           1
         ],
         "t": [
@@ -951,6 +951,30 @@
         ]
       },
       {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Предложить перенос",
+          "Suggest what to move"
+        ],
+        "w": [
+          "Агент маршрута дня",
+          "Daily route agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.05,
+          0
+        ],
+        "t": [
+          "Если все заказы в день не помещаются, заранее подсказывает, какой лучше сдвинуть.",
+          "If there’s too much for one day, says early on which job is best to push back."
+        ]
+      },
+      {
         "s": 1,
         "n": [
           "Утвердить маршрут",
@@ -973,27 +997,6 @@
       },
       {
         "from": [
-          2
-        ],
-        "s": 1,
-        "n": [
-          "Объехать адреса",
-          "Make the rounds"
-        ],
-        "w": [
-          "Водитель",
-          "Driver"
-        ],
-        "x": "human",
-        "r": 700,
-        "ns": 1,
-        "t": [
-          "Порожняком теперь 45 км в день вместо 70. За рулём почти на час меньше.",
-          "45 km a day empty instead of 70, and almost an hour less behind the wheel."
-        ]
-      },
-      {
-        "from": [
           3
         ],
         "s": 2,
@@ -1012,32 +1015,29 @@
           0
         ],
         "t": [
-          "Пишет клиентам в Telegram. Звонков «вы где?» почти нет, а опозданий стало 7% вместо 35%.",
-          "Messages customers on Telegram. Hardly anyone calls to ask “where are you?” now, and only 7% of jobs run late instead of 35%."
+          "Пишет клиентам в Telegram, и звонков «вы где?» почти нет.",
+          "Messages customers on Telegram, so hardly anyone calls to ask “where are you?” now."
         ]
       },
       {
         "from": [
-          4
+          2
         ],
         "s": 2,
         "n": [
-          "Предложить перенос",
-          "Suggest what to move"
+          "Объехать адреса",
+          "Make the rounds"
         ],
         "w": [
-          "Агент маршрута дня",
-          "Daily route agent"
+          "Водитель",
+          "Driver"
         ],
-        "x": "ai",
+        "x": "human",
         "r": 700,
-        "b": [
-          0.05,
-          0
-        ],
+        "ns": 1,
         "t": [
-          "Если все заказы в день не помещаются, заранее подсказывает, какой лучше сдвинуть.",
-          "If there’s too much for one day, says early on which job is best to push back."
+          "Порожняком теперь 45 км в день вместо 70, за рулём почти на час меньше. Опаздывает на 7% заказов вместо 35%.",
+          "45 km a day empty instead of 70, and almost an hour less behind the wheel. Only 7% of jobs run late instead of 35%."
         ]
       },
       {
@@ -1110,8 +1110,8 @@
           9
         ],
         "t": [
-          "Заявки приходили в Telegram. В сезон набиралось около 280 туристов в месяц.",
-          "Requests came in on Telegram, from about 280 tourists a month in season."
+          "Заявки приходили в Telegram. В сезон набиралось около 250 туристов в месяц.",
+          "Requests came in on Telegram, from about 250 tourists a month in season."
         ]
       },
       {
@@ -1367,7 +1367,7 @@
     ]
   },
   "s18-06": {
-    "ru": "a267c48e40",
+    "ru": "65ecb82c5c",
     "unit": "hour",
     "title": [
       "Как сократить штрафы и удержания по договорам-заявкам / в 4 раза",
@@ -1468,7 +1468,7 @@
         "x": "ai",
         "r": 900,
         "a": [
-          1,
+          72.0,
           3
         ],
         "t": [
@@ -1489,12 +1489,12 @@
         "x": "human",
         "r": 900,
         "a": [
-          8,
+          168.0,
           8
         ],
         "t": [
-          "Тут и выяснялось: $62 за час опоздания, оплата через 45 банковских дней, простой за свой счёт. За год удерживали до $1 100.",
-          "That’s when it all came out: $62 for every hour late, payment in 45 business days, no detention pay. Deductions ran up to $1,100 a year."
+          "Тут и выяснялось: $60 за час опоздания, оплата через 45 банковских дней, простой за свой счёт. За год удерживали до $1 100.",
+          "That’s when it all came out: $60 for every hour late, payment in 45 business days, no detention pay. Deductions ran up to $1,100 a year."
         ]
       }
     ],
@@ -1654,7 +1654,7 @@
         "x": "human",
         "r": 900,
         "b": [
-          4,
+          240.0,
           1.5
         ],
         "t": [
@@ -1669,7 +1669,7 @@
     ]
   },
   "s18-07": {
-    "ru": "103b74df69",
+    "ru": "61a2b249c2",
     "unit": "day",
     "title": [
       "Как получать оплату за рейс / через 12 дней вместо 30",
@@ -1685,8 +1685,8 @@
         "Documents"
       ],
       [
-        "Счёт и акт",
-        "Invoice and certificate"
+        "Счёт",
+        "Invoice"
       ],
       [
         "Оплата",
@@ -1718,7 +1718,7 @@
       {
         "s": 1,
         "n": [
-          "Сделать счёт и акт",
+          "Сделать счёт",
           "Make the invoice"
         ],
         "w": [
@@ -1733,7 +1733,7 @@
         ],
         "t": [
           "Садился за бухгалтерскую программу по выходным. Минут 20 на каждый рейс.",
-          "Did it on weekends in the accounting software, along with the delivery receipt. About 20 minutes per load."
+          "Did it on weekends in the accounting software. About 20 minutes per load."
         ]
       },
       {
@@ -1774,12 +1774,12 @@
           3
         ],
         "loop": [
-          "нет печати — заново",
-          "no stamp — redo"
+          "нет подписи — заново",
+          "no signature — redo"
         ],
         "t": [
-          "Без печати грузополучателя заказчик её возвращал. Снова печать, отправка, ожидание.",
-          "Without the receiver’s stamp, the customer sent it back. Then it was stamp, mail and wait all over again."
+          "Без подписи грузополучателя заказчик её возвращал. Снова подпись, почта, ожидание.",
+          "Without the receiver’s signature, the customer sent it back. Then it was sign, mail and wait all over again."
         ]
       },
       {
@@ -1835,8 +1835,8 @@
         ],
         "s": 0,
         "n": [
-          "Проверить подписи и печати",
-          "Check signatures and stamps"
+          "Проверить подписи и даты",
+          "Check signatures and dates"
         ],
         "w": [
           "Агент проверки накладных",
@@ -1849,8 +1849,8 @@
           0
         ],
         "t": [
-          "Сверяет накладную с заявкой. Если печати нет, водитель узнаёт об этом, пока не уехал от грузополучателя.",
-          "Compares the paperwork with the order. If a stamp is missing, the driver finds out before leaving the receiver."
+          "Сверяет накладную с заявкой. Если подписи нет, водитель узнаёт об этом, пока не уехал от грузополучателя.",
+          "Compares the paperwork with the order. If a signature is missing, the driver finds out before leaving the receiver."
         ]
       },
       {
@@ -1859,11 +1859,11 @@
         ],
         "s": 1,
         "n": [
-          "Сделать счёт и акт",
+          "Сделать счёт",
           "Make the invoice"
         ],
         "w": [
-          "Агент счетов и актов",
+          "Агент счетов",
           "Invoicing agent"
         ],
         "x": "ai",
@@ -1873,8 +1873,8 @@
           0.5
         ],
         "t": [
-          "Готовит их в бухгалтерской программе в день выгрузки и сразу шлёт заказчику сканы на почту.",
-          "Does it the day of unloading in the accounting software and emails the customer scans, delivery receipt included."
+          "Готовит его в бухгалтерской программе в день выгрузки. Водитель подтверждает, и счёт со сканами уходит заказчику.",
+          "Does it the day of unloading in the accounting software. The driver OKs it, and it goes to the customer with the scans."
         ]
       },
       {
@@ -1953,7 +1953,7 @@
     ]
   },
   "s18-08": {
-    "ru": "ae69e4fba9",
+    "ru": "131caf05dc",
     "unit": "day",
     "title": [
       "Как сократить заказы в убыток / в 4 раза",
@@ -2154,8 +2154,8 @@
           0
         ],
         "t": [
-          "Делает это сразу после рейса. Раз в неделю присылает убыточные типы заказов и минимальную цену для каждого.",
-          "Does it right after every run. Once a week, lists the job types that lose money and the lowest price worth taking for each."
+          "Сразу после рейса, по цене, километрам и часам из таблицы. Раз в неделю присылает убыточные типы заказов и минимальную цену для каждого.",
+          "Right after every run, from the price, distance and hours in the spreadsheet. Once a week, lists job types that lose money and the lowest price worth taking."
         ]
       },
       {
@@ -2665,8 +2665,8 @@
         "x": "human",
         "r": 1000,
         "t": [
-          "Пианино, сейф, хрупкая мебель. Такое доверяет только проверенным.",
-          "A piano, a safe, fragile furniture. Jobs like that go only to proven people."
+          "Пианино, сейф, хрупкая мебель. Из тех, кто откликнулся, берёт только проверенных.",
+          "A piano, a safe, fragile furniture. From those who replied, picks only proven people."
         ]
       },
       {

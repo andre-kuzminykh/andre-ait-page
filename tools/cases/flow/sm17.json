@@ -177,7 +177,7 @@
           1
         ],
         "t": [
-          "Один на всю сеть, с разбивкой по магазинам. Обычные заказы отправляет сам, через ЭДО или по почте.",
+          "Один на всю сеть, с разбивкой по магазинам. Обычные заказы отправляет сам, электронным документом или письмом.",
           "One per supplier for the whole chain, split by store. Sends routine orders on its own, by EDI or email."
         ]
       },
@@ -195,7 +195,7 @@
         "r": 900,
         "b": [
           0.5,
-          24
+          40
         ],
         "t": [
           "Обычные уходят и без него. Об условиях с поставщиками договаривается сам, новинки и акции тоже на нём.",
@@ -218,7 +218,7 @@
         "x": "ai",
         "r": 700,
         "b": [
-          0.1,
+          0.5,
           1
         ],
         "t": [
@@ -278,7 +278,7 @@
     ]
   },
   "sm17-02": {
-    "ru": "2d73c2f4ba",
+    "ru": "ae2048fe6b",
     "unit": "day",
     "title": [
       "Как в 5 раз сократить невыясненные / расхождения в выручке магазинов",
@@ -430,8 +430,8 @@
           1
         ],
         "t": [
-          "Каждое утро берёт продажи из кабинета онлайн-касс и учётной системы. Фотографировать Z-отчёты больше не нужно.",
-          "Gets them every morning from the online register dashboard and the retail system. No more photos of Z-reports."
+          "Каждое утро берёт продажи из кассовой программы и учётной системы. Фотографировать Z-отчёты больше не нужно.",
+          "Gets them every morning from the register software and the retail system. No more photos of Z-reports."
         ]
       },
       {
@@ -459,6 +459,54 @@
         ]
       },
       {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Выяснить расхождение",
+          "Track down a discrepancy"
+        ],
+        "w": [
+          "Агент разбора расхождений",
+          "Discrepancy analysis agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "В то же утро пишет директору магазина в Telegram и просит объяснить, пока все ещё помнят смену.",
+          "Messages the store manager on Telegram that same morning and asks for an explanation while everyone still remembers the shift."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Подготовить проводки",
+          "Prepare the entries"
+        ],
+        "w": [
+          "Агент сверки с банком",
+          "Bank reconciliation agent"
+        ],
+        "x": "ai",
+        "r": 800,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Делает их сразу для бухгалтерской программы, вместе со сводкой. Бухгалтеру остаётся проверить.",
+          "Has them ready for the accounting software, along with a summary. The accountant just checks."
+        ]
+      },
+      {
         "s": 1,
         "n": [
           "Проверить сверку",
@@ -475,53 +523,8 @@
           12
         ],
         "t": [
-          "Смотрит уже готовые цифры. Это часа три в неделю вместо двух рабочих дней.",
-          "Looks over finished numbers. That’s about three hours a week instead of two full days."
-        ]
-      },
-      {
-        "s": 1,
-        "n": [
-          "Оспорить комиссию банка",
-          "Dispute bank fees"
-        ],
-        "w": [
-          "Бухгалтер",
-          "Accountant"
-        ],
-        "x": "human",
-        "r": 800,
-        "b": [
-          5,
-          4
-        ],
-        "t": [
-          "Лишнее уже нашёл агент, остаётся только спорить с банком.",
-          "The agent has already found the overcharges, so all that’s left is to argue with the bank."
-        ]
-      },
-      {
-        "from": [
-          3
-        ],
-        "s": 2,
-        "n": [
-          "Выяснить расхождение",
-          "Track down a discrepancy"
-        ],
-        "w": [
-          "Агент разбора расхождений",
-          "Discrepancy analysis agent"
-        ],
-        "x": "ai",
-        "r": 800,
-        "b": [
-          0.1,
-          1
-        ],
-        "t": [
-          "Пишет директору магазина в Telegram и просит объяснить, пока все ещё помнят смену.",
-          "Messages the store manager on Telegram and asks for an explanation while everyone still remembers the shift."
+          "Смотрит уже готовые цифры. Это часа три в неделю вместо трёх рабочих дней.",
+          "Looks over finished numbers. That’s about three hours a week instead of three full days."
         ]
       },
       {
@@ -546,27 +549,24 @@
         ]
       },
       {
-        "from": [
-          4
-        ],
         "s": 2,
         "n": [
-          "Подготовить проводки",
-          "Prepare the entries"
+          "Оспорить комиссию банка",
+          "Dispute bank fees"
         ],
         "w": [
-          "Агент сверки с банком",
-          "Bank reconciliation agent"
+          "Бухгалтер",
+          "Accountant"
         ],
-        "x": "ai",
+        "x": "human",
         "r": 800,
         "b": [
-          0.1,
-          1
+          5,
+          4
         ],
         "t": [
-          "Делает их сразу для бухгалтерской программы, вместе со сводкой. Бухгалтеру остаётся проверить.",
-          "Has them ready for the accounting software, along with a summary. The accountant just checks."
+          "Лишнее уже нашёл агент, остаётся только спорить с банком.",
+          "The agent has already found the overcharges, so all that’s left is to argue with the bank."
         ]
       }
     ],
@@ -1452,7 +1452,7 @@
     ]
   },
   "sm17-06": {
-    "ru": "e499362547",
+    "ru": "0bdee4baef",
     "unit": "day",
     "title": [
       "Как закрывать вакансию продавца / в 5 раз быстрее",
@@ -1654,7 +1654,7 @@
           1
         ],
         "t": [
-          "Пишет через считаные минуты, на сайтах вакансий и в Telegram. Сразу спрашивает про график, район и медкнижку.",
+          "Пишет через считаные минуты, на сайтах вакансий и в Telegram. Сразу спрашивает про график, район и допуск к работе с продуктами.",
           "Answers on job sites and Telegram within minutes and asks about hours, location and a food handler card."
         ]
       },
@@ -2027,7 +2027,7 @@
     ]
   },
   "sm17-08": {
-    "ru": "037dbbe897",
+    "ru": "a87545d5f5",
     "unit": "day",
     "title": [
       "Как в 5 раз сократить / нарушения стандартов в зоомагазинах",
@@ -2291,14 +2291,14 @@
           8
         ],
         "t": [
-          "Обсуждает их с директорами, решает о премиях и штрафах. Нарушения теперь в 8% проверок вместо 40%.",
-          "Talks them over with store managers and decides on bonuses and fines. Violations now show up in 8% of inspections instead of 40%."
+          "Обсуждает их с директорами и решает, кому какая премия. Нарушения теперь в 8% проверок вместо 40%.",
+          "Talks them over with store managers and decides on their bonuses. Violations now show up in 8% of inspections instead of 40%."
         ]
       }
     ],
     "end": [
-      "Проверка фото — агентам. Премии и штрафы — управляющему.",
-      "Photo checks — to the agents. Bonuses and fines — to the area manager."
+      "Проверка фото — агентам. Премии — управляющему.",
+      "Photo checks — to the agents. Bonuses — to the area manager."
     ]
   },
   "sm17-09": {

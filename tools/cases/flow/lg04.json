@@ -1,6 +1,6 @@
 {
   "lg04-01": {
-    "ru": "04aace756f",
+    "ru": "43baf66303",
     "unit": "day",
     "title": [
       "Как в 3 раза сократить пустые полки / с учётом погоды и праздников",
@@ -17,7 +17,7 @@
       ],
       [
         "Заказ магазина",
-        "Shop order"
+        "Store order"
       ],
       [
         "Исключения",
@@ -197,8 +197,8 @@
           20
         ],
         "t": [
-          "Делает это по каждому товару отдельно. Готовый заказ уходит на РЦ или поставщику по EDI.",
-          "Works it out item by item. The finished order goes to the distribution center or to the supplier via EDI."
+          "Считает по каждому товару отдельно. Обычные строки сразу уходят на склад сети или поставщику, необычные ждут директора.",
+          "Works it out item by item. Routine lines go straight to the distribution center or the supplier, and unusual ones wait for the store manager."
         ]
       },
       {
@@ -218,7 +218,7 @@
         "r": 700,
         "b": [
           0.02,
-          3000
+          9000
         ],
         "t": [
           "Таких всего несколько, и у каждой объяснение, почему агент заказал больше или меньше обычного.",
@@ -457,7 +457,7 @@
           1
         ],
         "t": [
-          "Сам забирает его из EDI и системы промо-планирования.",
+          "Забирает всё, что прислал поставщик, и сам вносит в систему промо-планирования.",
           "Picks it up from EDI and the promo planning system on its own."
         ]
       },
@@ -572,8 +572,8 @@
           320
         ],
         "t": [
-          "Опирается на прогноз агента. Календарь промо утверждает коммерческий директор.",
-          "Goes by the agent’s forecast. The head of merchandising signs off on the promo calendar."
+          "Опирается на прогноз агента. Календарь промо к этому моменту уже утвердил коммерческий директор.",
+          "Goes by the agent’s forecast. The head of merchandising has already signed off on the promo calendar."
         ]
       },
       {
@@ -592,12 +592,12 @@
         "x": "ai",
         "r": 900,
         "b": [
-          1,
+          11.0,
           2
         ],
         "t": [
-          "Делает это после каждой акции и пишет разбор. Убыточных теперь 7% вместо 30%.",
-          "Writes up every promo once it’s over. Only 7% lose money now, down from 30%."
+          "Делает это на следующий день после акции, а не через месяц, и пишет разбор. Убыточных теперь 7% вместо 30%.",
+          "Does it the day after the promo ends, not a month later, and writes it up. Only 7% lose money now, down from 30%."
         ]
       }
     ],
@@ -857,8 +857,8 @@
           3
         ],
         "t": [
-          "Ставит магазину задачу и смотрит новый снимок в тот же день, а не через месяц.",
-          "Assigns the task and looks at a new photo the same day, not a month later."
+          "Смотрит новый снимок в тот же день, а не через месяц. Если ошибка осталась, снова ставит задачу магазину.",
+          "Looks at a new photo the same day, not a month later. If the mistake is still there, the store gets the task again."
         ]
       },
       {
@@ -923,7 +923,7 @@
     "stages": [
       [
         "Сроки годности",
-        "Expiry dates"
+        "Expiration dates"
       ],
       [
         "Уценка",
@@ -1062,8 +1062,8 @@
           10
         ],
         "t": [
-          "Видит остатки по партиям и срокам в учётной системе и системе маркировки. Обходить стеллажи не нужно.",
-          "Sees stock by batch and expiration date in the ERP and the product labeling system. No need to walk the aisles."
+          "Видит остатки по партиям и срокам: код на упаковке читают на приёмке и на кассе. Обходить стеллажи не нужно.",
+          "Sees stock by batch and expiration date from codes scanned at receiving and at the register. No need to walk the aisles."
         ]
       },
       {
@@ -1173,11 +1173,11 @@
         "r": 400,
         "b": [
           0.5,
-          10
+          1200
         ],
         "t": [
-          "Отправляет его в соседний магазин, где он продастся, или готовит к передаче в благотворительный фонд.",
-          "Sends it to a nearby store that can sell it or gets it ready to donate to charity."
+          "Находит соседний магазин, где остаток продастся, или благотворительный фонд. Сотруднику зала остаётся собрать коробки.",
+          "Finds a nearby store that can sell it or a charity that will take it. A store associate only has to box it up."
         ]
       },
       {
@@ -1211,7 +1211,7 @@
     ]
   },
   "lg04-05": {
-    "ru": "fc2f8a4195",
+    "ru": "e8905e39dc",
     "unit": "day",
     "title": [
       "Как закрывать расхождения по поставкам / за 3 дня вместо 14",
@@ -1367,7 +1367,7 @@
           5
         ],
         "t": [
-          "Данные с ТСД сравнивает с накладной из ЭДО, пока приёмка ещё идёт.",
+          "Сравнивает то, что прочитал сканер, с электронной накладной, пока приёмка ещё идёт.",
           "Compares the scans with the e-invoice while receiving is still under way."
         ]
       },
@@ -1402,8 +1402,8 @@
           "Sign off on the report"
         ],
         "w": [
-          "Начальник смены РЦ",
-          "DC shift supervisor"
+          "Начальник смены склада",
+          "Warehouse shift supervisor"
         ],
         "x": "human",
         "r": 800,
@@ -1414,6 +1414,30 @@
         "t": [
           "Подписывает в тот же день, когда пришла машина.",
           "It’s done the same day the truck comes in."
+        ]
+      },
+      {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Удержать из оплаты",
+          "Hold back the payment"
+        ],
+        "w": [
+          "Агент удержаний из оплаты",
+          "Payment hold agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          5
+        ],
+        "t": [
+          "Придерживает сумму недостачи в учётной системе до корректировки. За непривезённое больше не платят.",
+          "Puts the shortage amount on hold in the ERP until the credit memo arrives. No more paying for missing goods."
         ]
       },
       {
@@ -1437,32 +1461,8 @@
           5
         ],
         "t": [
-          "Пишет поставщику через ЭДО, следит за ответом и сам напоминает.",
+          "Сразу отправляет запрос поставщику, следит за ответом и сам напоминает.",
           "Writes to the supplier through the e-invoicing system, watches for a reply and sends the reminders."
-        ]
-      },
-      {
-        "from": [
-          4
-        ],
-        "s": 2,
-        "n": [
-          "Удержать из оплаты",
-          "Hold back the payment"
-        ],
-        "w": [
-          "Агент удержаний из оплаты",
-          "Payment hold agent"
-        ],
-        "x": "ai",
-        "r": 700,
-        "b": [
-          0.1,
-          5
-        ],
-        "t": [
-          "Придерживает сумму недостачи в учётной системе до корректировки. За непривезённое больше не платят.",
-          "Puts the shortage amount on hold in the ERP until the credit memo arrives. No more paying for missing goods."
         ]
       },
       {
@@ -1514,7 +1514,7 @@
     ]
   },
   "lg04-06": {
-    "ru": "4f74b2b950",
+    "ru": "5b772e3cf9",
     "unit": "day",
     "title": [
       "Как в 2,5 раза сократить недопоставки / от поставщиков сети",
@@ -1526,8 +1526,8 @@
     ],
     "stages": [
       [
-        "Расчёт OTIF",
-        "OTIF calculation"
+        "Уровень сервиса",
+        "Supplier scores"
       ],
       [
         "Причины срывов",
@@ -1639,8 +1639,8 @@
           "Score the suppliers"
         ],
         "w": [
-          "Агент расчёта OTIF",
-          "OTIF calculation agent"
+          "Агент уровня сервиса",
+          "Supplier score agent"
         ],
         "x": "ai",
         "r": 900,
@@ -1649,8 +1649,8 @@
           1
         ],
         "t": [
-          "Каждую неделю смотрит по каждому поставщику и РЦ, что приехало вовремя и в полном объёме. Заказы берёт из EDI, приёмки — из WMS.",
-          "Checks every week what each supplier delivered on time and in full to each DC, using EDI orders and WMS receipts."
+          "Каждую неделю смотрит по каждому поставщику и складу, что приехало вовремя и в полном объёме. Сверяет заказы с приёмками.",
+          "Compares orders with deliveries every week: what each supplier brought to each warehouse on time and in full."
         ]
       },
       {
@@ -1790,7 +1790,7 @@
       }
     ],
     "end": [
-      "OTIF и разбор срывов — агентам. Штрафы — менеджеру по закупкам.",
+      "Оценка и разбор срывов — агентам. Штрафы — менеджеру по закупкам.",
       "Scores and causes — to the agents. Fines — to the purchasing manager."
     ]
   },
@@ -1972,8 +1972,8 @@
           40
         ],
         "t": [
-          "Кладёт в один рейс соседние адреса с близким временем сборки по WMS даркстора.",
-          "Puts nearby addresses with similar picking times on one trip, using the dark store WMS."
+          "Кладёт в один рейс соседние адреса, заказы для которых соберут почти в одно время.",
+          "Puts nearby addresses on one trip when their orders will be picked at about the same time."
         ]
       },
       {
@@ -2295,7 +2295,7 @@
         "r": 800,
         "b": [
           3,
-          1800
+          3600
         ],
         "t": [
           "Убирает просрочку, меняет ценник или открывает кассу и присылает фото.",
@@ -2351,7 +2351,7 @@
     ]
   },
   "lg04-09": {
-    "ru": "d44214a364",
+    "ru": "7dfe4fbb1b",
     "unit": "day",
     "title": [
       "Как в 4 раза сократить потери / от мошенничества на кассах",
@@ -2364,7 +2364,7 @@
     "stages": [
       [
         "Кассовые операции",
-        "Till operations"
+        "Register transactions"
       ],
       [
         "Проверка",
@@ -2383,7 +2383,7 @@
           "Look through refunds"
         ],
         "w": [
-          "Сотрудник СБ",
+          "Сотрудник безопасности",
           "Loss prevention officer"
         ],
         "x": "ai",
@@ -2404,7 +2404,7 @@
           "Find the moment on video"
         ],
         "w": [
-          "Сотрудник СБ",
+          "Сотрудник безопасности",
           "Loss prevention officer"
         ],
         "x": "ai",
@@ -2425,7 +2425,7 @@
           "Gather the evidence"
         ],
         "w": [
-          "Сотрудник СБ",
+          "Сотрудник безопасности",
           "Loss prevention officer"
         ],
         "x": "ai",
@@ -2446,7 +2446,7 @@
           "Open an investigation"
         ],
         "w": [
-          "Сотрудник СБ",
+          "Сотрудник безопасности",
           "Loss prevention officer"
         ],
         "x": "human",
@@ -2542,7 +2542,7 @@
           "Build the case"
         ],
         "w": [
-          "Агент дел для СБ",
+          "Агент сбора материалов",
           "Case file agent"
         ],
         "x": "ai",
@@ -2566,7 +2566,7 @@
           "Review the case"
         ],
         "w": [
-          "Сотрудник СБ",
+          "Сотрудник безопасности",
           "Loss prevention officer"
         ],
         "x": "human",
@@ -2603,41 +2603,41 @@
       }
     ],
     "end": [
-      "Чеки и видео — агентам. Служебная проверка — сотруднику СБ.",
+      "Чеки и видео — агентам. Служебная проверка — службе безопасности.",
       "Receipts and video — to the agents. Investigations — to loss prevention."
     ]
   },
   "lg04-10": {
-    "ru": "f2acd85b7c",
+    "ru": "b6074c5199",
     "unit": "hour",
     "title": [
-      "Как в 6 раз реже опаздывать с гашением ветсертификатов / на молочку и мясо",
-      "How to cut late vet paperwork 6x / on dairy and meat deliveries"
+      "Как в 6 раз реже опаздывать / с документами на партии мяса и молочки",
+      "How to cut late lot paperwork 6x / on meat and dairy deliveries"
     ],
     "kc": [
-      "поздние гашения",
-      "late clearing"
+      "опоздания по партиям",
+      "late lot paperwork"
     ],
     "stages": [
       [
-        "Поставка и ветсертификат",
-        "Delivery and vet certificate"
+        "Поставка и документы",
+        "Delivery and paperwork"
       ],
       [
         "Сверка",
         "Check"
       ],
       [
-        "Гашение",
-        "Clearing"
+        "Приёмка партии",
+        "Confirmation"
       ]
     ],
     "ops": [
       {
         "s": 0,
         "n": [
-          "Найти ветсертификат",
-          "Find the vet certificate"
+          "Найти документы на партию",
+          "Find the lot paperwork"
         ],
         "w": [
           "Директор магазина",
@@ -2650,8 +2650,8 @@
           8000
         ],
         "t": [
-          "Искал вручную в ветеринарной системе после каждой приёмки молочки, мяса и рыбы.",
-          "Looked it up in the vet system by hand after every delivery of dairy, meat or fish."
+          "Искал их в системе прослеживания вручную после каждой приёмки молочки, мяса и рыбы.",
+          "Looked it up in the traceability system by hand after every delivery of dairy, meat or fish."
         ]
       },
       {
@@ -2672,14 +2672,14 @@
         ],
         "t": [
           "Вес, партию, дату выработки и срок годности смотрел глазами. Часто что-то не сходилось.",
-          "Went over the weight, batch, production date and expiration date by eye. Something was often off."
+          "Went over the weight, lot number, production date and expiration date by eye. Something was often off."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Погасить сертификаты",
-          "Clear the certificates"
+          "Подтвердить приёмку партий",
+          "Confirm the lots"
         ],
         "w": [
           "Директор магазина",
@@ -2692,7 +2692,7 @@
           8000
         ],
         "t": [
-          "Делал это по одному и откладывал до конца смены, а то и до завтра.",
+          "Делал это по одной и откладывал до конца смены, а то и до завтра.",
           "Did it one at a time and put it off until the end of the shift or even the next day."
         ]
       },
@@ -2714,7 +2714,7 @@
         ],
         "t": [
           "Заполнял всё вручную по каждой партии, которая не сошлась.",
-          "Filled everything out by hand for each batch that didn’t match."
+          "Filled everything out by hand for each lot that didn’t match."
         ]
       },
       {
@@ -2734,8 +2734,8 @@
           300
         ],
         "t": [
-          "О том, кто из поставщиков подводит, узнавал задним числом, по штрафам ветнадзора.",
-          "Learned which suppliers were slipping only after the fact, from vet inspection fines."
+          "О том, кто из поставщиков подводит, узнавал задним числом, по штрафам после проверок.",
+          "Learned which suppliers were slipping only after the fact, from inspection fines."
         ]
       }
     ],
@@ -2746,12 +2746,12 @@
         ],
         "s": 0,
         "n": [
-          "Найти ветсертификат",
-          "Find the vet certificate"
+          "Найти документы на партию",
+          "Find the lot paperwork"
         ],
         "w": [
-          "Агент сверки ветсертификатов",
-          "Vet certificate check agent"
+          "Агент сверки документов",
+          "Lot paperwork agent"
         ],
         "x": "ai",
         "r": 800,
@@ -2760,7 +2760,7 @@
           5
         ],
         "t": [
-          "К приезду машины он уже найден и сверен с накладной из ЭДО и с заказом.",
+          "К приезду машины они уже найдены и сверены с электронной накладной и с заказом.",
           "By the time the truck arrives, it’s found and checked against the e-invoice and the order."
         ]
       },
@@ -2775,7 +2775,7 @@
         ],
         "w": [
           "Агент сроков и партий",
-          "Dates and batches agent"
+          "Dates and lots agent"
         ],
         "x": "ai",
         "r": 800,
@@ -2784,15 +2784,15 @@
           5
         ],
         "t": [
-          "Вес, партию, дату выработки и срок годности сравнивает с данными ТСД.",
-          "Compares weight, batch, production date and expiration date with what was scanned in."
+          "Вес, партию, дату выработки и срок годности сравнивает с тем, что прочитал сканер.",
+          "Compares weight, lot number, production date and expiration date with what was scanned in."
         ]
       },
       {
         "s": 1,
         "alt": [
           "Партия не совпала?",
-          "Batch doesn’t match?"
+          "Lot doesn’t match?"
         ],
         "n": [
           "Решить о приёмке",
@@ -2806,7 +2806,7 @@
         "r": 800,
         "t": [
           "Принять такую партию или отправить назад, решает сам.",
-          "Takes the batch or sends it back. It’s their call."
+          "Takes the lot or sends it back. It’s their call."
         ]
       },
       {
@@ -2815,12 +2815,12 @@
         ],
         "s": 2,
         "n": [
-          "Предложить гашение",
-          "Suggest what to clear"
+          "Собрать совпавшие партии",
+          "Line up the matches"
         ],
         "w": [
-          "Агент гашения ветсертификатов",
-          "Certificate clearing agent"
+          "Агент приёмки партий",
+          "Lot receiving agent"
         ],
         "x": "ai",
         "r": 800,
@@ -2829,15 +2829,15 @@
           5
         ],
         "t": [
-          "Собирает всё, что совпало, чтобы погасить одним действием сразу после приёмки.",
-          "Gathers everything that matched so it can be cleared in one go, right after receiving."
+          "Готовит их списком, чтобы директор подтвердил всё одним действием сразу после приёмки.",
+          "Lists every lot that checked out so the store manager can confirm them all in one go, right after receiving."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Подтвердить гашение",
-          "Confirm the clearing"
+          "Подтвердить приёмку партий",
+          "Confirm the lots"
         ],
         "w": [
           "Директор магазина",
@@ -2850,8 +2850,8 @@
           4200
         ],
         "t": [
-          "Одно нажатие вместо поиска каждого сертификата.",
-          "One tap instead of hunting down each certificate."
+          "Одно нажатие на весь список вместо поиска по каждой партии.",
+          "One tap for the whole list instead of hunting down each document."
         ]
       },
       {
@@ -2864,8 +2864,8 @@
           "Write up the return"
         ],
         "w": [
-          "Агент гашения ветсертификатов",
-          "Certificate clearing agent"
+          "Агент приёмки партий",
+          "Lot receiving agent"
         ],
         "x": "ai",
         "r": 800,
@@ -2874,8 +2874,8 @@
           3
         ],
         "t": [
-          "Берёт на себя все партии, которые не сошлись.",
-          "Takes care of every batch that didn’t match."
+          "Берёт на себя все партии, которые директор решил вернуть.",
+          "Takes care of every lot the store manager decided to send back."
         ]
       },
       {
@@ -2904,8 +2904,8 @@
       }
     ],
     "end": [
-      "Сверка и гашение сертификатов — агентам. Спорные партии — директору.",
-      "Checks and clearing — to the agents. Disputed batches — to the store manager."
+      "Сверка документов — агентам. Спорные партии — директору.",
+      "Lot paperwork — to the agents. Disputed lots — to the store manager."
     ]
   }
 }

@@ -139,7 +139,7 @@ def test_case_numbers_are_bright_and_consistent():
 
 def test_all_cases_have_flows():
     """FR-SITE292: пошаговые данные — у всех 1000 кейсов (по файлу на подсегмент), целы на обоих языках; форма — как у принятого пилота: три этапа, 4–6 шагов «Было» и 4–7 «Стало», агенты и в «Было», и в «Стало», людям «Стало» — меньше часов, развилки —
-    в этапе шага над ними, цикл — не у развилки (иначе дуга ляжет на её линии), не больше одной развилки-исключения и одного цикла."""
+    в этапе шага над ними, цикл начинает шаг основного ряда (иначе дуга ляжет на соседей), не больше одной развилки-исключения и одного цикла."""
     import build_case_flows as BF
     idx, flows = _index(), BF.load_flows()
     assert set(flows) == set(idx["ru"]), sorted(set(idx["ru"]) - set(flows))[:20]
@@ -159,8 +159,9 @@ def test_all_cases_have_flows():
                 if s.get("par") or s.get("alt"):
                     assert j and steps[j - 1]["s"] == s["s"] and not (s.get("par") and s.get("alt")), (cid, s["n"][0])
                 if s.get("loop"):
-                    # дуга стоит над своим отрезком полосы (FR-SITE352): мешает только второй шаг в том же ряду, а не развилка перед ним
-                    assert j and not (fork(j) or fork(j + 1)), (cid, "цикл у развилки", s["n"][0])
+                    # дуга стоит над своим отрезком полосы (FR-SITE352): шаги, что идут рядом, — рядом ниже и ей не мешают (снимки m01-01 и
+                    # lg12-08); сам такой шаг цикла не начинает — его дуга легла бы на верхний ряд
+                    assert j and not fork(j), (cid, "цикл у развилки", s["n"][0])
                 if s.get("ns"):
                     assert not (s.get("a") or s.get("b")), (cid, s["n"][0])
                 alts += bool(s.get("alt"))
@@ -519,7 +520,7 @@ def test_case_scenario_fixes():
 
     ru = lambda cid, k: case[("ru", cid)][k]  # noqa: E731
     # по существу
-    assert "ставит диагноз" not in text("md18-08") and "может поправить лечение" in ru("md18-08", "human")
+    assert "ставит диагноз" not in text("md18-08") and "назначает лечение" in ru("md18-08", "human")
     assert "зарегистрированный инвестсоветник" in ru("s03-08", "company")
     assert "формулировка проблемы" not in text("s05-03") and "позиция автора по заданной проблеме" in ru("s05-03", "to_be")
     assert "выписку просят у него самого" in ru("m07-05", "to_be") and "выписку просит у него самого" in step("m07-05", "T2")["t"][0]

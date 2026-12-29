@@ -1,6 +1,6 @@
 {
   "sm11-01": {
-    "ru": "80259557c8",
+    "ru": "0c380dd39b",
     "unit": "day",
     "title": [
       "Как передавать заявки жителей мастеру / за 15 минут вместо суток",
@@ -127,8 +127,8 @@
           "not done — they call again"
         ],
         "t": [
-          "Искал запись в журнале и набирал мастера. Около ста часов в месяц, а часть жалоб всё равно уходила в жилищную инспекцию.",
-          "Dug through the log and phoned the tech. It took about a hundred hours a month, and some complaints still went to the housing inspector."
+          "Искал запись в журнале и набирал мастера. Около ста часов в месяц, а часть жителей всё равно жаловалась городским властям.",
+          "Dug through the log and phoned the tech. It took about a hundred hours a month, and some residents still complained to the city."
         ]
       }
     ],
@@ -298,7 +298,7 @@
     ]
   },
   "sm11-02": {
-    "ru": "bf81077ce5",
+    "ru": "eb9b87c24a",
     "unit": "day",
     "title": [
       "Как в 4 раза сократить / просрочку арендной платы",
@@ -455,7 +455,7 @@
           1
         ],
         "t": [
-          "Каждое утро сравнивает выписку из банк-клиента с начислениями. Должники видны в тот же день.",
+          "Каждое утро сравнивает выписку из онлайн-банка с начислениями. Должники видны в тот же день.",
           "Checks the bank statement against charges every morning. Late payers show up the same day."
         ]
       },
@@ -557,7 +557,7 @@
     ]
   },
   "sm11-03": {
-    "ru": "3b05ea863c",
+    "ru": "e02b300531",
     "unit": "day",
     "title": [
       "Как оформлять акт осмотра дома / за 4 часа вместо 3 дней",
@@ -573,8 +573,8 @@
         "Walk-through"
       ],
       [
-        "Акт и ведомость",
-        "Report and list"
+        "Акт и дефекты",
+        "Report and defects"
       ],
       [
         "План ремонта",
@@ -666,8 +666,8 @@
       {
         "s": 2,
         "n": [
-          "Подписать паспорт к зиме",
-          "Sign the winter certificate"
+          "Проверить готовность к зиме",
+          "Sign off on winter readiness"
         ],
         "w": [
           "Инженер",
@@ -735,11 +735,11 @@
       {
         "s": 1,
         "n": [
-          "Собрать ведомость дефектов",
+          "Собрать список дефектов",
           "Build the defect list"
         ],
         "w": [
-          "Агент дефектных ведомостей",
+          "Агент списка дефектов",
           "Defect list agent"
         ],
         "x": "ai",
@@ -750,7 +750,7 @@
           1
         ],
         "t": [
-          "Сравнивает её с прошлым осмотром: что починили, а что осталось.",
+          "Сравнивает его с прошлым осмотром: что починили, а что осталось.",
           "Compares it with the last inspection: what got fixed and what’s still open."
         ]
       },
@@ -785,7 +785,7 @@
           "Build the repair plan"
         ],
         "w": [
-          "Агент плана текущего ремонта",
+          "Агент плана ремонта",
           "Repair plan agent"
         ],
         "x": "ai",
@@ -805,8 +805,8 @@
         ],
         "s": 2,
         "n": [
-          "Подписать паспорт к зиме",
-          "Sign the winter certificate"
+          "Проверить готовность к зиме",
+          "Sign off on winter readiness"
         ],
         "w": [
           "Инженер",
@@ -825,12 +825,12 @@
       }
     ],
     "end": [
-      "Акты и ведомости — агентам. Ремонт — инженеру.",
+      "Акты и списки — агентам. Ремонт — инженеру.",
       "Reports and lists — to the agents. Repairs — to the building engineer."
     ]
   },
   "sm11-04": {
-    "ru": "75fa9c58da",
+    "ru": "fb56ed461b",
     "unit": "day",
     "title": [
       "Как в 5 раз сократить потери / от пропущенной индексации аренды",
@@ -1035,27 +1035,6 @@
       },
       {
         "s": 1,
-        "n": [
-          "Проверить документы",
-          "Check the documents"
-        ],
-        "w": [
-          "Юрист",
-          "Lawyer"
-        ],
-        "x": "human",
-        "r": 1500,
-        "b": [
-          1,
-          5
-        ],
-        "t": [
-          "Тратит по четверти часа на каждый, а не составляет их с нуля.",
-          "Spends a quarter of an hour on each instead of writing them from scratch."
-        ]
-      },
-      {
-        "s": 1,
         "alt": [
           "Рискуем арендатором?",
           "Could we lose the tenant?"
@@ -1076,6 +1055,27 @@
         ]
       },
       {
+        "s": 1,
+        "n": [
+          "Проверить документы",
+          "Check the documents"
+        ],
+        "w": [
+          "Юрист",
+          "Lawyer"
+        ],
+        "x": "human",
+        "r": 1500,
+        "b": [
+          1,
+          5
+        ],
+        "t": [
+          "Тратит по четверти часа на каждый, а не составляет их с нуля.",
+          "Spends a quarter of an hour on each instead of writing them from scratch."
+        ]
+      },
+      {
         "from": [
           4
         ],
@@ -1091,12 +1091,12 @@
         "x": "ai",
         "r": 700,
         "b": [
-          0.05,
+          2.0,
           0
         ],
         "t": [
-          "Делает это сам, как только допсоглашение подписано в сервисе ЭДО. Новая ставка действует с первого месяца.",
-          "Does it as soon as the amendment is signed in the e-document service. The new rate applies from the first month."
+          "Делает это сам, как только арендатор подписал допсоглашение. Новая ставка действует с первого месяца.",
+          "Does it as soon as the tenant e-signs the amendment. The new rate applies from the first month."
         ]
       },
       {
@@ -1457,7 +1457,7 @@
     ]
   },
   "sm11-06": {
-    "ru": "b2af4d3af5",
+    "ru": "81ce9cd0d8",
     "unit": "day",
     "title": [
       "Как продлевать абонементы коворкинга / на 40% чаще",
@@ -1738,7 +1738,7 @@
     ]
   },
   "sm11-07": {
-    "ru": "52cae7d06b",
+    "ru": "e285ea3011",
     "unit": "day",
     "title": [
       "Как выставлять арендаторам счета за коммуналку / за 1 день вместо 5",
@@ -1758,8 +1758,8 @@
         "Calculation"
       ],
       [
-        "Счета и ЭДО",
-        "Invoices and EDI"
+        "Счета",
+        "Invoices"
       ]
     ],
     "ops": [
@@ -1829,7 +1829,7 @@
       {
         "s": 2,
         "n": [
-          "Подготовить счета и акты",
+          "Подготовить счета",
           "Prepare the bills"
         ],
         "w": [
@@ -1971,11 +1971,11 @@
         ],
         "s": 2,
         "n": [
-          "Подготовить счета и акты",
+          "Подготовить счета",
           "Prepare the bills"
         ],
         "w": [
-          "Агент счетов и актов",
+          "Агент счетов",
           "Billing agent"
         ],
         "x": "ai",
@@ -2006,8 +2006,8 @@
           3
         ],
         "t": [
-          "Дальше агент сам отправляет их через сервис ЭДО.",
-          "The agent then sends them through the e-document service."
+          "Дальше агент сам отправляет их арендаторам.",
+          "The agent then sends them out to tenants."
         ]
       },
       {
@@ -2041,7 +2041,7 @@
     ]
   },
   "sm11-08": {
-    "ru": "5f96e2e0cd",
+    "ru": "d14d4f8a6f",
     "unit": "day",
     "title": [
       "Как набирать кворум на собраниях собственников / на 60% чаще",
@@ -2241,7 +2241,7 @@
         "x": "ai",
         "r": 450,
         "b": [
-          0.1,
+          10.0,
           1
         ],
         "t": [
@@ -2252,7 +2252,7 @@
       {
         "s": 1,
         "n": [
-          "Выступить на очной части",
+          "Выступить на собрании",
           "Speak at the meeting"
         ],
         "w": [
@@ -2314,8 +2314,8 @@
           0.5
         ],
         "t": [
-          "Сразу собирает и документы для жилищной инспекции.",
-          "Puts together the paperwork for the housing inspector, too."
+          "Сразу готовит и письмо собственникам: что решили и как проголосовали.",
+          "Also drafts a letter to owners: what was decided and how the vote went."
         ]
       },
       {
@@ -2346,7 +2346,7 @@
     ]
   },
   "sm11-09": {
-    "ru": "02676625a7",
+    "ru": "b53e3f1395",
     "unit": "day",
     "title": [
       "Как сдавать отчёт собственнику объекта / за 2 дня вместо 10",
@@ -2502,7 +2502,7 @@
           1
         ],
         "t": [
-          "Берёт начисления, оплаты, расходы и заявки прямо из учётной системы и банк-клиента.",
+          "Берёт начисления, оплаты, расходы и заявки прямо из учётной системы и онлайн-банка.",
           "Pulls charges, payments, expenses and requests from the accounting system and online banking."
         ]
       },
@@ -2630,7 +2630,7 @@
     ]
   },
   "sm11-10": {
-    "ru": "3be9d52e7d",
+    "ru": "bd32dbadd7",
     "unit": "day",
     "title": [
       "Как в 4 раза реже опаздывать / с ответами на обращения жителей",
@@ -2760,8 +2760,8 @@
           12
         ],
         "t": [
-          "За сроками никто не следил. Каждый четвёртый ответ опаздывал, и жители шли в жилищную инспекцию.",
-          "Nobody tracked deadlines. One reply in four was late, and residents went to the housing inspector."
+          "За сроками никто не следил. Каждый четвёртый ответ опаздывал, и жители шли жаловаться в мэрию.",
+          "Nobody tracked deadlines. One reply in four was late, and residents went to city hall."
         ]
       }
     ],

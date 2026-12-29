@@ -1,6 +1,6 @@
 {
   "lg10-01": {
-    "ru": "63c54cdaa3",
+    "ru": "0747c4f3e0",
     "unit": "hour",
     "title": [
       "Как проверять чеки участников промоакции / за 1 час вместо 2 дней",
@@ -49,8 +49,8 @@
       {
         "s": 1,
         "n": [
-          "Сверить с налоговой",
-          "Check with the tax office"
+          "Сверить с данными сети",
+          "Check with the retailer"
         ],
         "w": [
           "Модератор агентства",
@@ -63,8 +63,8 @@
           3500
         ],
         "t": [
-          "Вводил каждый чек в сервис проверки отдельно, чтобы понять, была ли такая покупка.",
-          "Entered each receipt separately into the checking service to see if the purchase was real."
+          "Вводил номер каждого чека на портале сети, чтобы понять, была ли такая покупка.",
+          "Entered each receipt number on the retailer’s portal to see if the purchase was real."
         ]
       },
       {
@@ -162,8 +162,8 @@
         ],
         "s": 1,
         "n": [
-          "Сверить с налоговой",
-          "Check with the tax office"
+          "Сверить с данными сети",
+          "Check with the retailer"
         ],
         "w": [
           "Агент проверки покупки",
@@ -217,12 +217,12 @@
         "x": "human",
         "r": 350,
         "b": [
-          3,
-          625
+          0.5,
+          1000
         ],
         "t": [
-          "Таких около 5%. На каждый уходит полторы минуты.",
-          "About 5% end up here. Each one takes a minute and a half."
+          "Таких около 8%. На каждый уходит полторы минуты.",
+          "About 8% end up here. Each one takes a minute and a half."
         ]
       },
       {
@@ -241,7 +241,7 @@
         "x": "ai",
         "r": 350,
         "b": [
-          0.5,
+          0.2,
           5
         ],
         "t": [
@@ -286,13 +286,14 @@
         "x": "human",
         "r": 350,
         "b": [
-          1,
+          0.0833,
           300
         ],
         "t": [
           "Пишут в разы реже: про обычный чек участнику уже ответил агент.",
           "Far fewer people write in now, because the agent has already answered about ordinary receipts."
-        ]
+        ],
+        "par": 1
       }
     ],
     "end": [
@@ -301,7 +302,7 @@
     ]
   },
   "lg10-02": {
-    "ru": "77a23a4f4c",
+    "ru": "951832abd8",
     "unit": "day",
     "title": [
       "Как сократить переплаты сетям по бонусам и услугам / в 4 раза",
@@ -313,8 +314,8 @@
     ],
     "stages": [
       [
-        "Акт сети",
-        "Chain statement"
+        "Счёт сети",
+        "Retailer claim"
       ],
       [
         "Сверка",
@@ -343,7 +344,7 @@
           600
         ],
         "t": [
-          "Акт присылали не всегда: часть сумм сети просто вычитали из оплаты. Искал их в банковских выписках.",
+          "Счёт присылали не всегда: часть сумм сети просто вычитали из оплаты. Искал их в банковских выписках.",
           "Retailers didn’t always send a claim. Some just paid less, and the missing amounts had to be tracked down in bank statements."
         ]
       },
@@ -364,7 +365,7 @@
           1800
         ],
         "t": [
-          "Вместе с бухгалтерией сидел над таблицами: договор, оборот, суммы. По три часа на каждый акт.",
+          "Вместе с бухгалтерией сидел над таблицами: договор, оборот, суммы. По три часа на каждый счёт.",
           "Pored over spreadsheets with accounting: contract terms, sales, amounts. Three hours per claim."
         ]
       },
@@ -439,11 +440,11 @@
         ],
         "s": 0,
         "n": [
-          "Разобрать акты и удержания",
-          "Sort claims and deductions"
+          "Найти счета и удержания",
+          "Find claims and deductions"
         ],
         "w": [
-          "Агент разбора актов сетей",
+          "Агент разбора счетов сетей",
           "Retailer claims agent"
         ],
         "x": "ai",
@@ -453,8 +454,8 @@
           10
         ],
         "t": [
-          "Берёт акты из ЭДО и с порталов сетей, а вычеты находит в реестрах банк-клиента.",
-          "Takes claims from the EDI system and retailer portals and spots deductions in the payment files from online banking."
+          "Счета берёт по EDI и с порталов сетей, а вычеты из оплаты находит в выписках онлайн-банка.",
+          "Some come in through EDI and retailer portals. The rest show up as short payments in the online banking statements."
         ]
       },
       {
@@ -477,8 +478,8 @@
           10
         ],
         "t": [
-          "По договору и обороту из ERP, за вычетом возвратов. Заодно смотрит, не превышен ли лимит вознаграждения.",
-          "Uses the contract and sales from the ERP, minus returns. Also checks that the total is under the fee cap."
+          "По договору и обороту из ERP, за вычетом возвратов. Заодно смотрит, не больше ли бонус, чем разрешает договор.",
+          "Uses the contract and sales from the ERP, minus returns. Also checks that the total is under the cap in the contract."
         ]
       },
       {
@@ -491,7 +492,7 @@
           "Check the display photos"
         ],
         "w": [
-          "Агент разбора актов сетей",
+          "Агент разбора счетов сетей",
           "Retailer claims agent"
         ],
         "x": "ai",
@@ -1437,7 +1438,7 @@
     ]
   },
   "lg10-06": {
-    "ru": "227ebb8df7",
+    "ru": "676a95fd2b",
     "unit": "day",
     "title": [
       "Как готовить заявки на новинки для сетей / за 5 дней вместо 6 недель",
@@ -1479,7 +1480,7 @@
           1000
         ],
         "t": [
-          "Презентация, спецификация, цены, логистика, декларации: каждой сети своё. И так по 125 раз в месяц.",
+          "Презентация, спецификация, цены, логистика, сертификаты: каждой сети своё. И так по 125 раз в месяц.",
           "Deck, specs, prices, logistics, certificates: every retailer wanted its own set. That happened 125 times a month."
         ]
       },
@@ -1590,8 +1591,8 @@
           40
         ],
         "t": [
-          "Решает сам, куда её выводить. Пакет, данные и заявку берут на себя агенты.",
-          "Decides where the product goes. The package, the data and the submission are up to the agents."
+          "Решает сам, куда её выводить и по какой цене. Пакет, данные и заявку берут на себя агенты.",
+          "Decides where the product goes and at what price. The package, the data and the submission are up to the agents."
         ]
       },
       {
@@ -1923,8 +1924,8 @@
           5
         ],
         "t": [
-          "Журналы производства берёт из ERP, анализы — из ЛИМС. Заодно находит похожие жалобы.",
-          "Takes production logs from the ERP and test results from the LIMS, and finds similar complaints along the way."
+          "Журналы производства берёт из ERP, анализы — из системы лаборатории. Заодно находит похожие жалобы.",
+          "Takes production logs from the ERP and test results from the lab system, and finds similar complaints along the way."
         ]
       },
       {
@@ -2025,7 +2026,7 @@
     ]
   },
   "lg10-08": {
-    "ru": "caa9250c37",
+    "ru": "34c28430e7",
     "unit": "day",
     "title": [
       "Как сократить долю тиражей упаковки с ошибками / с 2% до 0,4%",
@@ -2181,7 +2182,7 @@
           5
         ],
         "t": [
-          "Состав, аллергены, пищевую ценность, условия хранения и штрихкод проверяет по PLM и правилам маркировки.",
+          "Состав, аллергены, пищевую ценность, условия хранения и штрихкод проверяет по PLM и правилам для этикеток.",
           "Goes over ingredients, allergens, nutrition facts, storage and the barcode using the PLM and labeling rules."
         ]
       },
@@ -2226,7 +2227,7 @@
           2
         ],
         "t": [
-          "Ведёт его через СЭД. Версия у всех одна, и видно, у кого она сейчас.",
+          "Ведёт его через систему документооборота. Версия у всех одна, и видно, у кого она сейчас.",
           "Routes it through the document system. There’s one version, and everyone can see who has it now."
         ]
       },
@@ -2349,8 +2350,8 @@
           40
         ],
         "t": [
-          "Смотрел их перед отправкой в сети.",
-          "Looked it over before anything went to the retailers."
+          "Смотрел их вместе с коммерческим директором, и только потом цены уходили в сети.",
+          "Went over it with the VP of sales before anything went to the retailers."
         ]
       },
       {
@@ -2423,7 +2424,7 @@
       {
         "s": 2,
         "n": [
-          "Утвердить цены и уступки",
+          "Утвердить уступки",
           "Approve the final deal"
         ],
         "w": [
@@ -2487,8 +2488,8 @@
           40
         ],
         "t": [
-          "По-прежнему смотрит сам: без этого цены в сети не уходят.",
-          "Still looks it over: no price goes to a retailer without it."
+          "Вместе с коммерческим директором решает, насколько поднимать: без этого цены в сети не уходят.",
+          "Settles the increase with the VP of sales. No price goes to a retailer until they both sign off."
         ]
       },
       {
@@ -2569,7 +2570,7 @@
         ],
         "s": 2,
         "n": [
-          "Утвердить цены и уступки",
+          "Утвердить уступки",
           "Approve the final deal"
         ],
         "w": [
@@ -2594,7 +2595,7 @@
     ]
   },
   "lg10-10": {
-    "ru": "f51b0394d3",
+    "ru": "c4181d774a",
     "unit": "day",
     "title": [
       "Как проверять договоры сетей / за 1 день вместо 8",
@@ -2614,8 +2615,8 @@
         "Terms check"
       ],
       [
-        "Разногласия",
-        "Disagreements"
+        "Спорные пункты",
+        "Negotiation"
       ]
     ],
     "ops": [
@@ -2685,7 +2686,7 @@
       {
         "s": 2,
         "n": [
-          "Написать протокол",
+          "Написать правки",
           "Write the redline"
         ],
         "w": [
@@ -2771,8 +2772,8 @@
           5
         ],
         "t": [
-          "Берёт его из СЭД или ЭДО и раскладывает на отдельные условия.",
-          "Takes it from the document system or EDI and breaks it down into separate terms."
+          "Берёт его из почты или системы документооборота и раскладывает на отдельные условия.",
+          "Takes it from email or the document system and breaks it down into separate terms."
         ]
       },
       {
@@ -2795,8 +2796,8 @@
           5
         ],
         "t": [
-          "Заодно проверяет по закону о торговле размер вознаграждения и сроки оплаты.",
-          "Also checks the fee size and payment terms against trade law."
+          "Заодно проверяет, не противоречат ли закону сроки оплаты и размер бонуса.",
+          "Also checks that the payment deadlines and fees don’t break the law."
         ]
       },
       {
@@ -2829,11 +2830,11 @@
         ],
         "s": 2,
         "n": [
-          "Написать протокол",
+          "Написать правки",
           "Write the redline"
         ],
         "w": [
-          "Агент протоколов разногласий",
+          "Агент правок к договорам",
           "Redline agent"
         ],
         "x": "ai",
@@ -2850,7 +2851,7 @@
       {
         "s": 2,
         "n": [
-          "Проверить протокол",
+          "Проверить правки",
           "Check the redline"
         ],
         "w": [
@@ -2864,8 +2865,8 @@
           60
         ],
         "t": [
-          "Читает готовый текст за час-полтора. Раньше на протокол уходил целый день.",
-          "Reads a finished draft in an hour or so instead of spending a day on it."
+          "Читает готовый текст за час-полтора. Раньше на правки уходило полдня.",
+          "Reads a finished draft in an hour or so instead of spending half a day writing one."
         ]
       },
       {

@@ -1,6 +1,6 @@
 {
   "sm12-01": {
-    "ru": "71d23bed2a",
+    "ru": "deae12fbd5",
     "unit": "day",
     "title": [
       "Как подтверждать уборку офиса / за 15 минут вместо полутора дней",
@@ -247,6 +247,30 @@
         ]
       },
       {
+        "from": [
+          5
+        ],
+        "s": 2,
+        "n": [
+          "Собрать фото и замечания",
+          "Collect photos and feedback"
+        ],
+        "w": [
+          "Агент сбора замечаний",
+          "Feedback agent"
+        ],
+        "x": "ai",
+        "r": 500,
+        "b": [
+          1.0,
+          1
+        ],
+        "t": [
+          "Берёт фото у клинера, а клиента сам спрашивает, всё ли в порядке.",
+          "Gets photos from the cleaner and checks in with the client to see if everything’s fine."
+        ]
+      },
+      {
         "s": 2,
         "n": [
           "Проверить объект",
@@ -263,32 +287,8 @@
           15
         ],
         "t": [
-          "Смотрит не всё подряд, а выборочно: по фото и на месте.",
-          "Spot-checks the quality from photos and in person."
-        ]
-      },
-      {
-        "from": [
-          5
-        ],
-        "s": 2,
-        "n": [
-          "Собрать фото и замечания",
-          "Collect photos and feedback"
-        ],
-        "w": [
-          "Агент сбора замечаний",
-          "Feedback agent"
-        ],
-        "x": "ai",
-        "r": 500,
-        "b": [
-          0.1,
-          1
-        ],
-        "t": [
-          "Сам спрашивает клиента, как прошла уборка. От заявки до чистого офиса теперь 1 рабочий день вместо двух.",
-          "Checks in with the client after the cleaning. A request now turns into a clean office in 1 business day, not two."
+          "Смотрит выборочно: по фото и на месте. От заявки до чистого офиса теперь 1 рабочий день вместо двух.",
+          "Spot-checks from photos and in person. A request now turns into a clean office in 1 business day, not two."
         ]
       }
     ],
@@ -565,7 +565,7 @@
         "x": "ai",
         "r": 600,
         "b": [
-          0.1,
+          10.0,
           0.5
         ],
         "t": [
@@ -601,7 +601,7 @@
     ]
   },
   "sm12-03": {
-    "ru": "53b09ea6be",
+    "ru": "de93237d69",
     "unit": "hour",
     "title": [
       "Как в 4 раза сократить / ложные выезды механиков к лифтам",
@@ -710,7 +710,7 @@
       {
         "s": 2,
         "n": [
-          "Отчитаться перед УК",
+          "Отчитаться о ремонте",
           "Update the property manager"
         ],
         "w": [
@@ -724,7 +724,7 @@
           30
         ],
         "t": [
-          "Пересказывал по телефону со слов механика, что починили и какие запчасти поставили. Иногда УК не узнавала ничего.",
+          "Пересказывал по телефону со слов механика, что починили и какие запчасти поставили. Иногда управляющая компания не узнавала ничего.",
           "Passed on by phone what the mechanic said about the repair and parts. Sometimes there was no report at all."
         ]
       }
@@ -806,7 +806,7 @@
           "Issue a work order"
         ],
         "w": [
-          "Агент нарядов и отчётов для УК",
+          "Агент нарядов и отчётов",
           "Work order and report agent"
         ],
         "x": "ai",
@@ -871,11 +871,11 @@
         ],
         "s": 2,
         "n": [
-          "Отчитаться перед УК",
+          "Отчитаться о ремонте",
           "Update the property manager"
         ],
         "w": [
-          "Агент нарядов и отчётов для УК",
+          "Агент нарядов и отчётов",
           "Work order and report agent"
         ],
         "x": "ai",
@@ -885,7 +885,7 @@
           0.5
         ],
         "t": [
-          "После выезда присылает, что починили и какие запчасти поставили. Диспетчеру звонить не нужно.",
+          "Управляющая компания сразу видит, что починили и какие запчасти поставили. Диспетчеру звонить не нужно.",
           "Sends a report on the repair and parts right after the visit. No need to call the dispatcher."
         ]
       }
@@ -1062,7 +1062,7 @@
         "x": "ai",
         "r": 500,
         "b": [
-          0.1,
+          12.0,
           1
         ],
         "t": [
@@ -1191,7 +1191,7 @@
     ]
   },
   "sm12-05": {
-    "ru": "6ad4f12640",
+    "ru": "7884b3b308",
     "unit": "day",
     "title": [
       "Как в 6 раз реже пропускать / регламентные работы по зданиям",
@@ -1203,8 +1203,8 @@
     ],
     "stages": [
       [
-        "График ППР",
-        "PPM schedule"
+        "График работ",
+        "Schedule"
       ],
       [
         "Выполнение",
@@ -1233,7 +1233,7 @@
           16
         ],
         "t": [
-          "Годовой график ППР держал у себя и сам раздавал наряды на неделю. Уходило около 16 часов в месяц.",
+          "Годовой график держал у себя и сам раздавал наряды на неделю. Уходило около 16 часов в месяц.",
           "Kept the yearly maintenance plan there and handed out each week’s jobs. That took about 16 hours a month."
         ]
       },
@@ -1331,7 +1331,7 @@
           "Issue weekly work orders"
         ],
         "w": [
-          "Агент нарядов ППР",
+          "Агент плановых нарядов",
           "Work order agent"
         ],
         "x": "ai",
@@ -1397,7 +1397,7 @@
           "Reschedule missed work"
         ],
         "w": [
-          "Агент нарядов ППР",
+          "Агент плановых нарядов",
           "Work order agent"
         ],
         "x": "ai",
@@ -1488,7 +1488,7 @@
     ]
   },
   "sm12-06": {
-    "ru": "b822607726",
+    "ru": "c41249ddfa",
     "unit": "hour",
     "title": [
       "Как строить маршруты мусоровозов / за 20 минут вместо 2 часов",
@@ -1530,7 +1530,7 @@
           40
         ],
         "t": [
-          "Звонили магазины и УК: нужен ещё один вывоз или площадку перенесли. Около двадцати звонков в день.",
+          "Звонили магазины и управляющие компании: нужен ещё один вывоз или площадку перенесли. Около двадцати звонков в день.",
           "Stores and property managers called about an extra pickup or a site that had moved. About twenty calls a day."
         ]
       },
@@ -1783,7 +1783,7 @@
     ]
   },
   "sm12-07": {
-    "ru": "5ec13b7026",
+    "ru": "f95e652d55",
     "unit": "hour",
     "title": [
       "Как в 4 раза сократить штрафы / за плохую уборку",
@@ -1892,8 +1892,8 @@
       {
         "s": 2,
         "n": [
-          "Разобрать претензию ТЦ",
-          "Handle the mall’s complaint"
+          "Разобрать претензию",
+          "Handle a complaint"
         ],
         "w": [
           "Супервайзер",
@@ -1906,7 +1906,7 @@
           12
         ],
         "t": [
-          "Из неё и узнавал о грязных санузлах и пропущенных зонах. Штраф вычитали из акта.",
+          "Из писем клиента и узнавал о грязных санузлах и пропущенных зонах. Штраф вычитали из счёта.",
           "That’s how dirty restrooms and missed zones came to light. The fine came out of the invoice."
         ]
       }
@@ -2082,7 +2082,7 @@
     ]
   },
   "sm12-08": {
-    "ru": "ef1c8c9682",
+    "ru": "aa80b77230",
     "unit": "day",
     "title": [
       "Как закрывать вакансии уборщиц / за 1,5 дня вместо 7",
@@ -2281,8 +2281,8 @@
           1
         ],
         "t": [
-          "Пишет каждому в Telegram и спрашивает район, график, гражданство, право на работу и медицинские документы.",
-          "Messages everyone on Telegram and asks about area, schedule, citizenship, work authorization and health certificate."
+          "Пишет каждому в Telegram и спрашивает район, график, опыт и право на работу.",
+          "Messages everyone on Telegram and asks about area, schedule, experience and work authorization."
         ]
       },
       {
@@ -2326,8 +2326,8 @@
           0.5
         ],
         "t": [
-          "Пишет накануне и ещё раз утром. До собеседования теперь доходят.",
-          "Messages the day before and again in the morning. Candidates now show up."
+          "Пишет накануне и ещё раз утром. До собеседования теперь доходит большинство.",
+          "Messages the day before and again in the morning. Most candidates now show up."
         ]
       },
       {
@@ -2382,14 +2382,14 @@
     ]
   },
   "sm12-09": {
-    "ru": "e8dc084360",
+    "ru": "bc2edf7648",
     "unit": "day",
     "title": [
-      "Как в 5 раз реже забывать / допработы в актах клиентам",
+      "Как в 5 раз реже забывать / допработы в счетах клиентам",
       "How to miss 5x fewer extra jobs / when invoicing cleaning clients"
     ],
     "kc": [
-      "допработы вне акта",
+      "допработы вне счёта",
       "extra work missed"
     ],
     "stages": [
@@ -2398,11 +2398,11 @@
         "Data collection"
       ],
       [
-        "Расчёт акта",
+        "Расчёт",
         "Calculation"
       ],
       [
-        "Акт клиенту",
+        "Счёт клиенту",
         "To the client"
       ]
     ],
@@ -2473,7 +2473,7 @@
       {
         "s": 2,
         "n": [
-          "Выставить акты и счета",
+          "Выставить счета",
           "Send the invoices"
         ],
         "w": [
@@ -2494,7 +2494,7 @@
       {
         "s": 2,
         "n": [
-          "Переделать акт по правкам",
+          "Переделать счёт по правкам",
           "Redo a returned invoice"
         ],
         "w": [
@@ -2512,8 +2512,8 @@
           "corrections — redo"
         ],
         "t": [
-          "Клиент возвращал его с правками, и подпись затягивалась ещё на несколько дней.",
-          "The client sent it back with corrections, and sign-off dragged on for several more days."
+          "Клиент возвращал его с правками, и оплата затягивалась ещё на несколько дней.",
+          "The client sent it back with corrections, and payment dragged on for several more days."
         ]
       }
     ],
@@ -2534,7 +2534,7 @@
         "x": "ai",
         "r": 700,
         "b": [
-          0.05,
+          0.0,
           1
         ],
         "t": [
@@ -2559,7 +2559,7 @@
         "x": "human",
         "r": 700,
         "t": [
-          "Подтверждает допработу сразу, чтобы потом не спорить о ней в акте.",
+          "Подтверждает допработу сразу, чтобы потом не спорить о ней из-за счёта.",
           "Clears the extra job right away, so no one argues about it on the invoice."
         ]
       },
@@ -2574,7 +2574,7 @@
           "Work out the monthly total"
         ],
         "w": [
-          "Агент расчёта актов",
+          "Агент расчёта счетов",
           "Invoice calculation agent"
         ],
         "x": "ai",
@@ -2605,8 +2605,8 @@
           5
         ],
         "t": [
-          "Смотрит только то, что отметил агент, и подписывает акты.",
-          "Looks only at what the agent flagged and signs the invoices."
+          "Смотрит только то, что отметил агент, и утверждает суммы.",
+          "Looks only at what the agent flagged and approves the totals."
         ]
       },
       {
@@ -2615,11 +2615,11 @@
         ],
         "s": 2,
         "n": [
-          "Выставить акты и счета",
+          "Выставить счета",
           "Prepare the invoices"
         ],
         "w": [
-          "Агент расчёта актов",
+          "Агент расчёта счетов",
           "Invoice calculation agent"
         ],
         "x": "ai",
@@ -2643,28 +2643,28 @@
           "Send and follow up"
         ],
         "w": [
-          "Агент отправки и подписи актов",
+          "Агент отправки счетов",
           "Invoice sending agent"
         ],
         "x": "ai",
         "r": 700,
         "b": [
-          0.5,
+          0.0833,
           1
         ],
         "t": [
-          "Акты уходят через ЭДО, о неподписанных клиент получает напоминание. Мимо акта проходит 2% допработ вместо 10%.",
-          "Invoices go out electronically, and clients who haven’t signed off get a reminder. Only 2% of extra work is left off instead of 10%."
+          "Счета уходят в тот же день, а о неоплаченных клиент получает напоминание. Мимо счёта проходит 2% допработ вместо 10%.",
+          "Invoices go out the same day, and clients get a reminder about unpaid ones. Only 2% of extra work is left off instead of 10%."
         ]
       }
     ],
     "end": [
-      "Учёт и акты — агентам. Спорные позиции — бухгалтеру.",
+      "Учёт и счета — агентам. Спорные позиции — бухгалтеру.",
       "Tracking and invoices — to the agents. Disputes — to the accountant."
     ]
   },
   "sm12-10": {
-    "ru": "cb049965d6",
+    "ru": "d4926b25f7",
     "unit": "day",
     "title": [
       "Как подавать в 2 раза больше заявок / на тендеры по уборке",
@@ -2931,8 +2931,8 @@
           2
         ],
         "t": [
-          "Сверяет комплект с требованиями закупки и готовит черновик заявки.",
-          "Compares the package with the requirements and drafts the bid."
+          "Сверяет комплект с требованиями закупки и готовит черновик заявки. Подаёт её сам специалист.",
+          "Compares the package with the requirements and drafts the bid. The specialist submits it."
         ]
       },
       {

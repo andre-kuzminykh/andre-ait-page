@@ -149,7 +149,7 @@
         "r": 400,
         "b": [
           0.02,
-          1
+          3
         ],
         "t": [
           "Пишет в Telegram сразу. Про парковку, кухню и животных тоже расскажет сам.",
@@ -287,7 +287,7 @@
         "r": 400,
         "b": [
           0.1,
-          5
+          12
         ],
         "t": [
           "Всё, о чём просил гость, уже записано, переспрашивать не нужно.",
@@ -301,7 +301,7 @@
     ]
   },
   "sm08-02": {
-    "ru": "8ba600a3e5",
+    "ru": "245cfd25a9",
     "unit": "hour",
     "title": [
       "Как оформлять гостя на стойке / за 3 минуты вместо 12",
@@ -392,8 +392,8 @@
       {
         "s": 2,
         "n": [
-          "Собрать данные для учёта",
-          "Prepare registration data"
+          "Подготовить сведения о гостях",
+          "Prepare the guest records"
         ],
         "w": [
           "Администратор",
@@ -406,8 +406,8 @@
           30
         ],
         "t": [
-          "Сведения о регистрации гостей вносил в конце смены, с опечатками и иногда с опозданием.",
-          "Typed it in at the end of the shift, with typos and sometimes late."
+          "Отель обязан сообщать о гостях властям. Вносил всё в конце смены, с опечатками и иногда с опозданием.",
+          "The hotel has to report its guests to the authorities. Typed it all in at the end of the shift, with typos and sometimes late."
         ]
       }
     ],
@@ -454,8 +454,8 @@
           0
         ],
         "t": [
-          "Читает данные со скана, сверяет с бронью и отмечает расхождения. Иностранцев помечает отдельно, для миграционного учёта.",
-          "Reads the scan and checks it against the booking. Flags mismatches, plus foreign guests for immigration records."
+          "Читает данные со скана, сверяет с бронью и отмечает расхождения. Гостей из других стран помечает отдельно.",
+          "Reads the scan and checks it against the booking. Flags mismatches and marks guests from abroad separately."
         ]
       },
       {
@@ -509,12 +509,12 @@
         ],
         "s": 2,
         "n": [
-          "Собрать данные для учёта",
-          "Prepare registration data"
+          "Подготовить сведения о гостях",
+          "Prepare the guest records"
         ],
         "w": [
-          "Агент регистрационного учёта",
-          "Registration records agent"
+          "Агент регистрации гостей",
+          "Guest registration agent"
         ],
         "x": "ai",
         "r": 400,
@@ -523,8 +523,8 @@
           0
         ],
         "t": [
-          "Готовит сведения о регистрации гостей к отправке и следит, чтобы не пропустить срок.",
-          "Gets the guest records ready to file and makes sure no deadline is missed."
+          "Собирает их из карт гостей и следит, чтобы они ушли в срок.",
+          "Pulls them from the guest cards and makes sure no deadline is missed."
         ]
       },
       {
@@ -1076,27 +1076,6 @@
         ]
       },
       {
-        "s": 1,
-        "alt": [
-          "Незаезд или долг?",
-          "No-show or unpaid bill?"
-        ],
-        "n": [
-          "Решить, брать ли плату",
-          "Decide on the charge"
-        ],
-        "w": [
-          "Управляющий",
-          "General manager"
-        ],
-        "x": "human",
-        "r": 2000,
-        "t": [
-          "Выставляет счёт за незаезд или прощает. С долгом гостя тоже разбирается сам.",
-          "Charges the no-show fee or waives it. Handles unpaid bills, too."
-        ]
-      },
-      {
         "from": [
           4
         ],
@@ -1118,6 +1097,27 @@
         "t": [
           "Управляющий видит проблемы утром, а не когда гость уже уехал. Теряется 0,3% выручки вместо 1,5%.",
           "The manager sees problems in the morning, not after the guest is gone. Lost revenue is down to 0.3% from 1.5%."
+        ]
+      },
+      {
+        "s": 2,
+        "alt": [
+          "Незаезд или долг?",
+          "No-show or unpaid bill?"
+        ],
+        "n": [
+          "Решить, брать ли плату",
+          "Decide on the charge"
+        ],
+        "w": [
+          "Управляющий",
+          "General manager"
+        ],
+        "x": "human",
+        "r": 2000,
+        "t": [
+          "Выставляет счёт за незаезд или прощает. С долгом гостя тоже разбирается сам.",
+          "Charges the no-show fee or waives it. Handles unpaid bills, too."
         ]
       }
     ],
@@ -1348,12 +1348,12 @@
         "x": "ai",
         "r": 600,
         "b": [
-          0.1,
+          7.0,
           2
         ],
         "t": [
-          "Новые фамилии сразу попадают в PMS и в счёт.",
-          "New ones go straight into the PMS and onto the bill."
+          "Фамилии всё так же меняются до последних дней, но каждая правка сразу попадает в PMS и в счёт.",
+          "They still change until the last few days, but every change goes straight into the PMS and onto the bill."
         ]
       },
       {
@@ -1417,7 +1417,7 @@
         "x": "ai",
         "r": 600,
         "b": [
-          1,
+          2.0,
           2
         ],
         "t": [
@@ -1456,7 +1456,7 @@
     ]
   },
   "sm08-06": {
-    "ru": "c9a89723ac",
+    "ru": "42bf291810",
     "unit": "day",
     "title": [
       "Как продавать ранний заезд и парковку / в 25% броней вместо 15%",
@@ -1613,6 +1613,27 @@
         ]
       },
       {
+        "s": 1,
+        "n": [
+          "Подтвердить ранний заезд",
+          "Confirm early check-in"
+        ],
+        "w": [
+          "Администратор",
+          "Front desk clerk"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.2,
+          5
+        ],
+        "t": [
+          "Подключается, если накануне апартаменты заняты: решает, можно ли обещать их раньше.",
+          "Steps in if the unit is booked the night before and decides whether to promise it early."
+        ]
+      },
+      {
         "from": [
           1
         ],
@@ -1652,7 +1673,7 @@
         "x": "system",
         "r": 400,
         "b": [
-          0.1,
+          0.25,
           0
         ],
         "t": [
@@ -1682,28 +1703,6 @@
         "t": [
           "Уборке, ресепшену или кухне приходит задача в Telegram, и никто не забывает. Услуги покупают в 25% броней.",
           "Housekeeping, the front desk or the kitchen gets a task on Telegram, so nothing is forgotten. 25% of bookings now include an extra."
-        ]
-      },
-      {
-        "s": 2,
-        "n": [
-          "Подтвердить ранний заезд",
-          "Confirm early check-in"
-        ],
-        "w": [
-          "Администратор",
-          "Front desk clerk"
-        ],
-        "x": "human",
-        "r": 400,
-        "b": [
-          0.2,
-          5
-        ],
-        "par": 1,
-        "t": [
-          "Подключается, только если номер к приезду ещё не готов.",
-          "Steps in only if the room isn’t ready yet."
         ]
       }
     ],
@@ -1907,7 +1906,7 @@
         "r": 600,
         "b": [
           0.1,
-          1
+          4
         ],
         "t": [
           "Ведёт в таблице лампы, смесители и фильтры и заранее напоминает, что пора заказать.",
@@ -1987,15 +1986,15 @@
     ]
   },
   "sm08-08": {
-    "ru": "b461a9bd6c",
+    "ru": "37e957e584",
     "unit": "day",
     "title": [
-      "Как отправлять закрывающие документы / за 24 часа вместо 7 дней",
+      "Как отправлять счета командированным / за 24 часа вместо 7 дней",
       "How to send business guests their invoices / in 24 hours instead of 7 days"
     ],
     "kc": [
-      "срок документов",
-      "time to documents"
+      "срок отправки счёта",
+      "time to invoice"
     ],
     "stages": [
       [
@@ -2071,8 +2070,8 @@
           40
         ],
         "t": [
-          "Счёт, акт и счёт-фактуру каждый раз набирал в бухгалтерской программе заново.",
-          "Typed up the invoice, statement of services and tax invoice in the accounting software, from scratch each time."
+          "Счёт и отчёт о проживании каждый раз набирал в бухгалтерской программе заново.",
+          "Typed up the invoice and stay statement in the accounting software, from scratch each time."
         ]
       },
       {
@@ -2130,7 +2129,7 @@
           "Check the payments"
         ],
         "w": [
-          "Агент закрывающих документов",
+          "Агент счетов",
           "Invoicing agent"
         ],
         "x": "ai",
@@ -2154,18 +2153,18 @@
           "Prepare the paperwork"
         ],
         "w": [
-          "Агент закрывающих документов",
+          "Агент счетов",
           "Invoicing agent"
         ],
         "x": "ai",
         "r": 700,
         "b": [
-          0.1,
+          0.05,
           1
         ],
         "t": [
-          "Счёт, акт и счёт-фактура сразу появляются в бухгалтерской программе.",
-          "The invoice, statement of services and tax invoice show up in the accounting software right away."
+          "Счёт и отчёт о проживании сразу появляются в бухгалтерской программе.",
+          "The invoice and stay statement show up in the accounting software right away."
         ]
       },
       {
@@ -2220,7 +2219,7 @@
           "Send the paperwork"
         ],
         "w": [
-          "Агент закрывающих документов",
+          "Агент счетов",
           "Invoicing agent"
         ],
         "x": "ai",
@@ -2230,8 +2229,8 @@
           0
         ],
         "t": [
-          "Уходят через ЭДО или на почту компании. Клиент ждёт их сутки, а не неделю.",
-          "It goes out through e-invoicing or by email. The client waits a day, not a week."
+          "Уходят на почту компании или через её систему счетов. Клиент ждёт их сутки, а не неделю.",
+          "It goes out by email or through the company’s invoicing portal. The client waits a day, not a week."
         ]
       },
       {
@@ -2250,12 +2249,12 @@
         "x": "ai",
         "r": 700,
         "b": [
-          1,
+          7.0,
           0.5
         ],
         "t": [
-          "Знает отсрочку по каждому договору и сам пишет бухгалтерии клиента.",
-          "Knows the payment terms in every contract and reminds the client’s accounting team on its own."
+          "Знает отсрочку по каждому договору и пишет бухгалтерии клиента заранее, до срока.",
+          "Knows the payment terms in every contract and writes to the client’s accounting team before the due date."
         ]
       }
     ],
@@ -2454,11 +2453,11 @@
         "r": 400,
         "b": [
           0.15,
-          10
+          12
         ],
         "t": [
-          "Пересчитывает его и отмечает в Telegram. Сколько должно быть, подсказывает агент.",
-          "Counts it and logs it on Telegram. The agent has already worked out how much there should be."
+          "Пересчитывает, взвешивает и отмечает в Telegram. Сколько должно быть, подсказывает агент.",
+          "Counts it, weighs it and logs both on Telegram. The agent has already worked out how much there should be."
         ]
       },
       {
@@ -2537,7 +2536,7 @@
     ]
   },
   "sm08-10": {
-    "ru": "3bed981a49",
+    "ru": "b6a208b928",
     "unit": "day",
     "title": [
       "Как в 5 раз сократить / ошибки новых горничных в номерах",
@@ -2690,11 +2689,11 @@
         "r": 400,
         "b": [
           1,
-          2
+          12
         ],
         "t": [
-          "Присылает в Telegram короткие инструкции с фото, отдельно по каждому типу номера.",
-          "Sends short photo guides on Telegram, one for each type of room."
+          "Присылает в Telegram инструкции с фото по каждому типу номера. Опытная горничная показывает вживую один день, а не неделю.",
+          "Sends photo guides on Telegram for each type of room. A senior housekeeper shows the ropes for one day, not a week."
         ]
       },
       {

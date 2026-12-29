@@ -202,6 +202,30 @@
         ]
       },
       {
+        "from": [
+          3
+        ],
+        "s": 1,
+        "n": [
+          "Торговаться с фабрикой",
+          "Haggle with the factory"
+        ],
+        "w": [
+          "Закупщик",
+          "Buyer"
+        ],
+        "x": "human",
+        "r": 800,
+        "b": [
+          5,
+          12
+        ],
+        "t": [
+          "Цену и сроки по-прежнему обсуждает сам, только теперь без спешки.",
+          "Still settles price and lead times, but without the last-minute rush."
+        ]
+      },
+      {
         "s": 1,
         "n": [
           "Утвердить заказ",
@@ -223,30 +247,6 @@
         ]
       },
       {
-        "from": [
-          3
-        ],
-        "s": 2,
-        "n": [
-          "Торговаться с фабрикой",
-          "Haggle with the factory"
-        ],
-        "w": [
-          "Закупщик",
-          "Buyer"
-        ],
-        "x": "human",
-        "r": 800,
-        "b": [
-          5,
-          12
-        ],
-        "t": [
-          "Цену и сроки по-прежнему обсуждает сам, только теперь без спешки.",
-          "Still settles price and lead times, but without the last-minute rush."
-        ]
-      },
-      {
         "s": 2,
         "n": [
           "Найти залежавшиеся товары",
@@ -263,7 +263,7 @@
           0.5
         ],
         "t": [
-          "Раз в неделю присылает в Telegram список того, что лежит без движения.",
+          "Раз в неделю присылает в Telegram список того, что лежит и не продаётся.",
           "Once a week, sends a Telegram list of products that are just sitting there."
         ]
       },
@@ -497,6 +497,30 @@
         ]
       },
       {
+        "from": [
+          4
+        ],
+        "s": 1,
+        "n": [
+          "Разобрать сложный случай",
+          "Handle odd cases"
+        ],
+        "w": [
+          "Менеджер",
+          "Customer service rep"
+        ],
+        "x": "human",
+        "r": 600,
+        "b": [
+          1,
+          20
+        ],
+        "t": [
+          "Решает, посылать ли замерщика, когда размеры на грани. Отказы, которые всё же случаются, тоже разбирает сам.",
+          "Decides whether to send someone to measure when it’s a close call. Also handles the few refusals that still happen."
+        ]
+      },
+      {
         "s": 1,
         "n": [
           "Спланировать доставку",
@@ -563,30 +587,6 @@
         "t": [
           "Теперь это редкость: из-за габаритов отказываются от 1% доставок вместо 4,5%.",
           "Rare now: 1% of deliveries are refused because of size, down from 4.5%."
-        ]
-      },
-      {
-        "from": [
-          4
-        ],
-        "s": 2,
-        "n": [
-          "Разобрать сложный случай",
-          "Handle odd cases"
-        ],
-        "w": [
-          "Менеджер",
-          "Customer service rep"
-        ],
-        "x": "human",
-        "r": 600,
-        "b": [
-          1,
-          20
-        ],
-        "t": [
-          "Решает, посылать ли замерщика и что делать, если покупатель всё-таки отказался.",
-          "Decides whether to send someone to measure and what to do if the buyer still says no."
         ]
       }
     ],
@@ -659,7 +659,7 @@
           13
         ],
         "t": [
-          "Выбирал из учётной системы и банк-клиента всё, что надо оплатить: фабрики, рекламу, логистику, зарплату, налоги.",
+          "Выбирал из учётной системы и онлайн-банка всё, что надо оплатить: фабрики, рекламу, логистику, зарплату, налоги.",
           "Went through the accounting system and online banking for everything due: factories, ads, shipping, payroll, taxes."
         ]
       },
@@ -773,7 +773,7 @@
         ],
         "par": 1,
         "t": [
-          "Берёт остатки из банк-клиента, счета фабрик из учётной системы, бюджет рекламы, зарплату и налоги.",
+          "Берёт остатки из онлайн-банка, счета фабрик из учётной системы, бюджет рекламы, зарплату и налоги.",
           "Pulls bank balances, factory bills from the accounting system, the ad budget, payroll and taxes."
         ]
       },
@@ -1241,7 +1241,7 @@
         "x": "ai",
         "r": 600,
         "a": [
-          14,
+          11.0,
           8
         ],
         "t": [
@@ -1379,8 +1379,8 @@
           1
         ],
         "t": [
-          "Видит, о каком артикуле речь и что не так: брак, комплектация, описание или доставка.",
-          "Sees which SKU it’s about and what’s wrong: a defect, missing parts, the description or delivery."
+          "По дате покупки понимает, из какой партии товар, и видит, что не так: брак, комплектация, описание или доставка.",
+          "Uses the purchase date to tell which batch it came from and sees what’s wrong: a defect, missing parts, the description or delivery."
         ]
       },
       {
@@ -1420,7 +1420,7 @@
         "x": "ai",
         "r": 600,
         "b": [
-          1,
+          0.05,
           0.5
         ],
         "par": 1,
@@ -1445,7 +1445,7 @@
         "x": "human",
         "r": 1000,
         "b": [
-          1,
+          1.3,
           6
         ],
         "t": [
@@ -1508,7 +1508,7 @@
     ]
   },
   "sm16-06": {
-    "ru": "5cf4e7415f",
+    "ru": "b3891e02ee",
     "unit": "day",
     "title": [
       "Как выпускать к старту сезона / 90% моделей коллекции вместо 65%",
@@ -1575,7 +1575,7 @@
           "no reply — ask again"
         ],
         "t": [
-          "Писал в Telegram про каждую модель: ткань, образец, крой, пошив, ОТК, отгрузка. Отвечали не с первого раза.",
+          "Писал в Telegram про каждую модель: ткань, образец, крой, пошив, проверка качества, отгрузка. Отвечали не с первого раза.",
           "Messaged them on Telegram about every style: fabric, sample, cutting, sewing, QC, shipping. Rarely got an answer the first time."
         ]
       },
@@ -1688,7 +1688,7 @@
           2
         ],
         "t": [
-          "Берёт ответы из Telegram и почты по каждому этапу: ткань, образец, крой, пошив, ОТК, отгрузка.",
+          "Берёт ответы из Telegram и почты по каждому этапу: ткань, образец, крой, пошив, проверка качества, отгрузка.",
           "Picks up replies from Telegram and email on every stage: fabric, sample, cutting, sewing, QC, shipping."
         ]
       },
@@ -2079,8 +2079,8 @@
           30
         ],
         "t": [
-          "По-прежнему переписывается сам, но в ремонт уходит вдвое меньше устройств.",
-          "Still does this part, but for half as many devices."
+          "По-прежнему переписывается сам, но устройств вдвое меньше, и к каждому уже приложены фото и видео дефекта.",
+          "Still does this part, but for half as many devices, each with photos and a video of the problem attached."
         ]
       },
       {
@@ -2394,7 +2394,7 @@
     ]
   },
   "sm16-09": {
-    "ru": "7087bf0bf2",
+    "ru": "9747658635",
     "unit": "day",
     "title": [
       "Как поднять маржу заказа с кормом / на 50% за счёт допродаж",
@@ -2525,6 +2525,30 @@
     "tobe": [
       {
         "from": [
+          4
+        ],
+        "s": 0,
+        "n": [
+          "Задать правила допродаж",
+          "Set the rules"
+        ],
+        "w": [
+          "Категорийный менеджер",
+          "Category manager"
+        ],
+        "x": "human",
+        "r": 1000,
+        "b": [
+          0.0,
+          4
+        ],
+        "t": [
+          "Заранее решает, что предлагать к корму и с какой скидкой.",
+          "Decides ahead of time what can be offered with food and at what discount."
+        ]
+      },
+      {
+        "from": [
           0
         ],
         "s": 0,
@@ -2630,32 +2654,8 @@
           0.5
         ],
         "t": [
-          "Если покупатель не взял, в следующий раз предлагает другое. Заказ с кормом приносит $7,1 вместо $4,8.",
-          "If the buyer passes, offers something else next time. An order with food now earns 50% more."
-        ]
-      },
-      {
-        "from": [
-          4
-        ],
-        "s": 2,
-        "n": [
-          "Задать правила допродаж",
-          "Set the rules"
-        ],
-        "w": [
-          "Категорийный менеджер",
-          "Category manager"
-        ],
-        "x": "human",
-        "r": 1000,
-        "b": [
-          1,
-          4
-        ],
-        "t": [
-          "Решает, что предлагать к корму и с какой скидкой.",
-          "Decides what can be offered with food and at what discount."
+          "Если покупатель не взял, в следующий раз предлагает другое. Заказ с кормом приносит $7,20 вместо $4,80.",
+          "If the buyer passes, offers something else next time. An order with food now earns $7.20 instead of $4.80."
         ]
       }
     ],
