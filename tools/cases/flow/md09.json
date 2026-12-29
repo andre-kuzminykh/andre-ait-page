@@ -200,7 +200,7 @@
         "x": "human",
         "r": 1000,
         "b": [
-          1.2,
+          1.6,
           24
         ],
         "t": [
@@ -212,7 +212,7 @@
         "from": [
           3
         ],
-        "s": 2,
+        "s": 1,
         "n": [
           "Собрать спецификации",
           "Put the specs together"
@@ -224,20 +224,17 @@
         "x": "ai",
         "r": 900,
         "b": [
-          0.4,
+          1.5,
           3
         ],
         "t": [
-          "Сводит ткани и фурнитуру с ценами поставщиков. Кто не ответил, тем напоминает сам.",
-          "Lists fabrics and trims with supplier prices. Chases anyone who hasn’t replied."
-        ]
+          "Пока модели доводят, запрашивает цены на ткани и фурнитуру сразу по всем вариантам. Кто не ответил, тем напоминает сам.",
+          "Asks suppliers for fabric and trim prices on every option while the styles are being refined. Chases anyone who hasn’t replied."
+        ],
+        "par": 1
       },
       {
-        "s": 2,
-        "alt": [
-          "Сомнения в посадке?",
-          "Not sure about the fit?"
-        ],
+        "s": 1,
         "n": [
           "Отшить образец",
           "Sew a sample"
@@ -251,6 +248,10 @@
         "t": [
           "Смотрит, как он сидит, пока партию ещё не запустили.",
           "Checks how it fits before the batch goes into production."
+        ],
+        "alt": [
+          "Новый крой?",
+          "Is it a new cut?"
         ]
       },
       {
@@ -460,13 +461,13 @@
         "x": "ai",
         "r": 700,
         "b": [
-          0.3,
+          0.8,
           3
         ],
         "par": 1,
         "t": [
-          "Сам пишет поставщикам и сверяет их спецификации и сертификаты с учётной системой.",
-          "Writes to suppliers itself and checks their specs and certificates against the ERP."
+          "Сразу пишет всем поставщикам и просит только то, чего ещё нет в учётной системе: спецификации и сертификаты.",
+          "Writes to all the suppliers at once and asks only for specs and certificates that aren’t in the ERP yet."
         ]
       },
       {
@@ -506,7 +507,7 @@
         "x": "human",
         "r": 900,
         "b": [
-          0.8,
+          0.5,
           24
         ],
         "t": [
@@ -530,7 +531,7 @@
         "x": "ai",
         "r": 800,
         "b": [
-          0.3,
+          0.2,
           6
         ],
         "t": [
@@ -554,7 +555,7 @@
         "x": "human",
         "r": 2500,
         "b": [
-          0.4,
+          0.3,
           12
         ],
         "t": [
@@ -874,10 +875,10 @@
     ]
   },
   "md09-04": {
-    "ru": "bfa48048c3",
+    "ru": "899609b746",
     "unit": "day",
     "title": [
-      "Как поднять конверсию запросов на СТМ в контракты / с 15 до 27%",
+      "Как поднять конверсию запросов брендов в контракты / с 15 до 27%",
       "How to turn private-label inquiries into contracts / 27% of the time, up from 15%"
     ],
     "kc": [
@@ -894,7 +895,7 @@
         "Costing"
       ],
       [
-        "КП заказчику",
+        "Предложение",
         "Client proposal"
       ]
     ],
@@ -906,7 +907,7 @@
           "Go through the brief"
         ],
         "w": [
-          "Менеджер СТМ",
+          "Менеджер по контрактам",
           "Private-label manager"
         ],
         "x": "ai",
@@ -1045,7 +1046,7 @@
           "Check with the client"
         ],
         "w": [
-          "Менеджер СТМ",
+          "Менеджер по контрактам",
           "Private-label manager"
         ],
         "x": "human",
@@ -1128,7 +1129,7 @@
       {
         "s": 2,
         "n": [
-          "Подготовить КП",
+          "Подготовить предложение",
           "Draft the quote"
         ],
         "w": [
@@ -1166,13 +1167,13 @@
           20
         ],
         "t": [
-          "Расчёт уже готов, и КП уходит сразу после подписи. Контрактом заканчиваются 27% запросов.",
+          "Расчёт уже готов, и предложение уходит сразу после подписи. Контрактом заканчиваются 27% запросов.",
           "The numbers are ready, so the quote goes out as soon as it’s signed. 27% of inquiries become contracts."
         ]
       }
     ],
     "end": [
-      "Расчёт и КП — агентам. Цена и условия — директору.",
+      "Расчёт и предложение — агентам. Цена и условия — директору.",
       "Costing and quotes — to the agents. Price and terms — to the director."
     ]
   },
@@ -1500,15 +1501,15 @@
     ]
   },
   "md09-06": {
-    "ru": "d384904326",
+    "ru": "211fc51c03",
     "unit": "day",
     "title": [
-      "Как сократить долю артикулов без декларации / с 10 до 2%",
-      "How to cut the share of SKUs with no declaration / from 10% to 2%"
+      "Как сократить долю артикулов без сертификата / с 10 до 2%",
+      "How to cut the share of SKUs with no certificate / from 10% to 2%"
     ],
     "kc": [
-      "без декларации",
-      "no valid declaration"
+      "без сертификата",
+      "no valid certificate"
     ],
     "stages": [
       [
@@ -1516,8 +1517,8 @@
         "New SKU"
       ],
       [
-        "Декларация",
-        "Declaration"
+        "Сертификат",
+        "Certificate"
       ],
       [
         "Площадки и сроки",
@@ -1542,8 +1543,8 @@
           20
         ],
         "t": [
-          "Какая декларация что покрывает, знал он один, по своей таблице. Новые расцветки часто выпускали без проверки.",
-          "Only one person knew which declaration covered what, from a personal spreadsheet. New colors often went out unchecked."
+          "Какой сертификат что покрывает, знал он один, по своей таблице. Новые расцветки часто выпускали без проверки.",
+          "Only one person knew which certificate covered what, from a personal spreadsheet. New colors often went out unchecked."
         ]
       },
       {
@@ -1570,8 +1571,8 @@
       {
         "s": 1,
         "n": [
-          "Оформить декларацию",
-          "Register the declaration"
+          "Получить сертификат",
+          "Get the certificate"
         ],
         "w": [
           "Специалист по сертификации",
@@ -1584,8 +1585,8 @@
           12
         ],
         "t": [
-          "Заносил её в реестр по протоколам испытаний.",
-          "Entered it in the official register from the test reports."
+          "Подавал протоколы испытаний в орган по сертификации и ждал решения.",
+          "Sent the test reports to the certification body and waited for a decision."
         ]
       },
       {
@@ -1626,8 +1627,8 @@
           30
         ],
         "t": [
-          "О том, что срок вышел, узнавал от маркетплейса. Без действующей декларации было 10% артикулов.",
-          "Found out from the marketplace that a declaration had expired. 10% of SKUs didn’t have a valid one."
+          "О том, что срок вышел, узнавал от маркетплейса. Без действующего сертификата было 10% артикулов.",
+          "Found out from the marketplace that a certificate had expired. 10% of SKUs didn’t have a valid one."
         ]
       }
     ],
@@ -1652,8 +1653,8 @@
           2
         ],
         "t": [
-          "Смотрит по составу ткани, покрывает ли его действующая декларация.",
-          "Looks at the fabric composition and sees whether a valid declaration already covers it."
+          "Смотрит по составу ткани, покрывает ли его действующий сертификат.",
+          "Looks at the fabric composition and sees whether a valid certificate already covers it."
         ]
       },
       {
@@ -1707,8 +1708,8 @@
         ],
         "s": 1,
         "n": [
-          "Оформить декларацию",
-          "Register the declaration"
+          "Получить сертификат",
+          "Get the certificate"
         ],
         "w": [
           "Специалист по сертификации",
@@ -1717,23 +1718,23 @@
         "x": "human",
         "r": 700,
         "b": [
-          3,
+          9.0,
           10
         ],
         "t": [
-          "Сначала проверяет заявки и протоколы, потом вносит её в реестр.",
-          "Checks the requests and test reports first, then enters it in the register."
+          "Лаборатории по-прежнему нужно время. Когда протоколы готовы, проверяет их и подаёт на сертификат.",
+          "The lab still needs its time. Once the test reports are in, checks them and applies for the certificate."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Вести реестр деклараций",
+          "Вести реестр сертификатов",
           "Keep the register"
         ],
         "w": [
-          "Агент реестра деклараций",
-          "Declaration register agent"
+          "Агент реестра сертификатов",
+          "Certificate register agent"
         ],
         "x": "ai",
         "r": 700,
@@ -1742,8 +1743,8 @@
           1
         ],
         "t": [
-          "Связывает каждую с артикулами и составом ткани. Рыться в папках больше не нужно.",
-          "Links each declaration to its SKUs and fabric composition. No more digging through folders."
+          "Связывает каждый с артикулами и составом ткани. Рыться в папках больше не нужно.",
+          "Links each certificate to its SKUs and fabric composition. No more digging through folders."
         ]
       },
       {
@@ -2104,7 +2105,7 @@
     ]
   },
   "md09-08": {
-    "ru": "245c81da12",
+    "ru": "dfe4c0c74e",
     "unit": "day",
     "title": [
       "Как узнавать маржу по каналам продаж / за 3 дня вместо 15",
@@ -2171,7 +2172,7 @@
           "no statement — ask again"
         ],
         "t": [
-          "Искал акты сетей и дистрибьюторов в ЭДО, а каких не было, просил прислать ещё раз.",
+          "Искал в почте отчёты сетей и дистрибьюторов, а каких не было, просил прислать ещё раз.",
           "Looked for chain and distributor statements in EDI and asked again for the missing ones."
         ]
       },
@@ -2261,8 +2262,8 @@
           1
         ],
         "t": [
-          "Сам берёт их у маркетплейсов, а бонусы и промо сетей и скидки дистрибьюторам находит в ЭДО.",
-          "Gets them from the marketplaces itself. Finds chain bonuses, promos and distributor discounts in EDI."
+          "Собирает их весь месяц, а не после закрытия. Бонусы и промо сетей и скидки дистрибьюторам находит в электронных документах.",
+          "Pulls them in all month instead of waiting for the close. Finds chain bonuses, promos and distributor discounts in EDI."
         ]
       },
       {
@@ -2386,10 +2387,10 @@
     ]
   },
   "md09-09": {
-    "ru": "d926f03a1f",
+    "ru": "daa9d36243",
     "unit": "day",
     "title": [
-      "Как сократить долю поставок с ошибками маркировки / с 5 до 1%",
+      "Как сократить долю поставок с ошибками в этикетках / с 5 до 1%",
       "How to cut shipments with labeling errors / from 5% to 1%"
     ],
     "kc": [
@@ -2402,8 +2403,8 @@
         "Codes"
       ],
       [
-        "Ввод в оборот",
-        "Into circulation"
+        "Этикетки",
+        "Labels"
       ],
       [
         "Поставка",
@@ -2414,12 +2415,12 @@
       {
         "s": 0,
         "n": [
-          "Заказать коды",
-          "Order the codes"
+          "Завести штрихкоды",
+          "Create the barcodes"
         ],
         "w": [
-          "Оператор маркировки",
-          "Labeling operator"
+          "Специалист по этикеткам",
+          "Labeling specialist"
         ],
         "x": "ai",
         "r": 450,
@@ -2428,8 +2429,8 @@
           30
         ],
         "t": [
-          "Набирал заказ вручную по плану выпуска, на 25 тысяч изделий в месяц.",
-          "Typed up the order by hand from the production plan, for 25,000 items a month."
+          "Набирал их вручную по плану выпуска: на каждый артикул и размер — свой.",
+          "Typed them in by hand from the production plan, one for every SKU and size."
         ]
       },
       {
@@ -2439,8 +2440,8 @@
           "Match sizes and codes"
         ],
         "w": [
-          "Оператор маркировки",
-          "Labeling operator"
+          "Специалист по этикеткам",
+          "Labeling specialist"
         ],
         "x": "ai",
         "r": 450,
@@ -2456,7 +2457,7 @@
       {
         "s": 1,
         "n": [
-          "Нанести коды на изделия",
+          "Наклеить этикетки",
           "Label every item"
         ],
         "w": [
@@ -2466,7 +2467,7 @@
         "x": "human",
         "r": 350,
         "t": [
-          "Печатал этикетки и клеил на каждое.",
+          "Печатал их и клеил на каждое изделие.",
           "Printed the stickers and put one on each piece."
         ],
         "ns": 1
@@ -2474,12 +2475,12 @@
       {
         "s": 1,
         "n": [
-          "Ввести товар в оборот",
-          "Activate the codes"
+          "Внести коды в карточки",
+          "Add codes to the listings"
         ],
         "w": [
-          "Оператор маркировки",
-          "Labeling operator"
+          "Специалист по этикеткам",
+          "Labeling specialist"
         ],
         "x": "ai",
         "r": 450,
@@ -2488,8 +2489,8 @@
           30
         ],
         "t": [
-          "Делал это вручную, а статусы кодов перед отгрузкой никто не проверял.",
-          "Did it by hand, and nobody checked their status before shipping."
+          "Набирал их на маркетплейсе вручную, и перед отгрузкой никто уже не перепроверял.",
+          "Typed them in by hand on the marketplace, and nobody checked them again before shipping."
         ]
       },
       {
@@ -2499,8 +2500,8 @@
           "Prepare the shipping papers"
         ],
         "w": [
-          "Оператор маркировки",
-          "Labeling operator"
+          "Специалист по этикеткам",
+          "Labeling specialist"
         ],
         "x": "ai",
         "r": 450,
@@ -2509,7 +2510,7 @@
           20
         ],
         "t": [
-          "Заполнял их в ЭДО по выгрузке из учётной системы. И так 120 поставок в месяц.",
+          "Заполнял их по выгрузке из учётной системы и отправлял электронно. И так 120 поставок в месяц.",
           "Filled them out in EDI from an ERP export. That’s 120 shipments a month."
         ]
       },
@@ -2546,12 +2547,12 @@
         ],
         "s": 0,
         "n": [
-          "Заказать коды",
-          "Order the codes"
+          "Завести штрихкоды",
+          "Create the barcodes"
         ],
         "w": [
-          "Агент заказа кодов",
-          "Code ordering agent"
+          "Агент штрихкодов",
+          "Barcode agent"
         ],
         "x": "ai",
         "r": 450,
@@ -2560,8 +2561,8 @@
           1
         ],
         "t": [
-          "Берёт план выпуска из учётной системы и заказывает их под каждый артикул и размер.",
-          "Takes the production plan from the ERP and orders them for every SKU and size."
+          "Берёт план выпуска из учётной системы и заводит их под каждый артикул и размер.",
+          "Takes the production plan from the ERP and creates them for every SKU and size."
         ]
       },
       {
@@ -2595,8 +2596,8 @@
           "Fix the listings"
         ],
         "w": [
-          "Ответственный за маркировку",
-          "Labeling lead"
+          "Специалист по этикеткам",
+          "Labeling specialist"
         ],
         "x": "human",
         "r": 450,
@@ -2615,7 +2616,7 @@
         ],
         "s": 1,
         "n": [
-          "Нанести коды на изделия",
+          "Наклеить этикетки",
           "Label every item"
         ],
         "w": [
@@ -2625,8 +2626,8 @@
         "x": "human",
         "r": 350,
         "t": [
-          "Здесь всё по-прежнему: печатает этикетки и клеит на каждое.",
-          "Nothing changes here: prints the stickers and puts one on each piece."
+          "Печатает их и клеит на каждое изделие, как раньше. Только теперь ещё и сканирует.",
+          "Prints the stickers and puts one on each piece, same as before. Now also scans every one."
         ],
         "ns": 1
       },
@@ -2636,12 +2637,12 @@
         ],
         "s": 1,
         "n": [
-          "Ввести товар в оборот",
-          "Activate the codes"
+          "Внести коды в карточки",
+          "Add codes to the listings"
         ],
         "w": [
-          "Агент заказа кодов",
-          "Code ordering agent"
+          "Агент штрихкодов",
+          "Barcode agent"
         ],
         "x": "ai",
         "r": 450,
@@ -2650,8 +2651,8 @@
           1
         ],
         "t": [
-          "Следит за статусами и показывает коды, которые застряли.",
-          "Keeps an eye on their status and shows the ones that are stuck."
+          "Сам переносит их на маркетплейс и показывает те, что не прошли.",
+          "Enters them on the marketplace and shows any that didn’t go through."
         ]
       },
       {
@@ -2674,8 +2675,8 @@
           1
         ],
         "t": [
-          "Готовит их в ЭДО и проверяет статус каждого кода. Если где-то ошибка, поставка не уходит.",
-          "Does it in EDI and checks the status of every code. If there’s an error, nothing ships."
+          "Готовит их в электронном виде и сверяет коды со сканами упаковщика. Если где-то ошибка, поставка не уходит.",
+          "Does it in EDI and checks the codes against the packer’s scans. If there’s an error, nothing ships."
         ]
       },
       {

@@ -152,7 +152,7 @@
         "x": "ai",
         "r": 450,
         "b": [
-          0.02,
+          0.0067,
           2
         ],
         "t": [
@@ -197,36 +197,12 @@
         "x": "ai",
         "r": 450,
         "b": [
-          0.02,
+          0.0033,
           1
         ],
         "t": [
           "Договор и правила присылает заранее, а карта к визиту уже есть в клубной программе.",
           "Sends the contract and rules in advance. By the time of the visit, the card is already in the club system."
-        ]
-      },
-      {
-        "from": [
-          2
-        ],
-        "s": 1,
-        "n": [
-          "Принять оплату",
-          "Take payment"
-        ],
-        "w": [
-          "Менеджер",
-          "Membership rep"
-        ],
-        "x": "human",
-        "r": 450,
-        "b": [
-          0.08,
-          75
-        ],
-        "t": [
-          "Встречает новичка и выдаёт браслет. Договор и карта уже готовы.",
-          "Welcomes the new member and hands over the wristband. The contract and card are already done."
         ]
       },
       {
@@ -245,12 +221,12 @@
         "x": "ai",
         "r": 450,
         "b": [
-          0.02,
+          0.0033,
           1
         ],
         "t": [
-          "Сразу видит, кто из тренеров свободен. Без записи никто не уходит.",
-          "Sees right away which trainers are free. Nobody leaves without a booking."
+          "Сразу видит, кто из тренеров свободен, и предлагает время. Без записи никто не остаётся.",
+          "Sees right away which trainers are free and offers a time. Nobody is left without a booking."
         ]
       },
       {
@@ -269,12 +245,36 @@
         "x": "ai",
         "r": 450,
         "b": [
-          0.02,
+          0.0017,
           1
         ],
         "t": [
-          "Присылает памятку, а через неделю спрашивает, как прошли первые тренировки.",
-          "Sends a short guide and checks in a week later to ask how the first workouts went."
+          "Присылает памятку ещё до визита, а через неделю спрашивает, как прошли первые тренировки.",
+          "Sends a short guide before the visit and checks in a week later to ask how the first workouts went."
+        ]
+      },
+      {
+        "from": [
+          2
+        ],
+        "s": 2,
+        "n": [
+          "Принять оплату",
+          "Take payment"
+        ],
+        "w": [
+          "Менеджер",
+          "Membership rep"
+        ],
+        "x": "human",
+        "r": 450,
+        "b": [
+          0.07,
+          75
+        ],
+        "t": [
+          "Встречает новичка и выдаёт браслет. Договор, карта и запись на вводную уже готовы.",
+          "Welcomes the new member and hands over the wristband. The contract, card and intro booking are already done."
         ]
       },
       {
@@ -302,7 +302,7 @@
     ]
   },
   "md16-02": {
-    "ru": "7d1518ddcd",
+    "ru": "1d788ebd6e",
     "unit": "day",
     "title": [
       "Как продлевать клубные карты / на треть чаще",
@@ -418,6 +418,27 @@
     ],
     "tobe": [
       {
+        "s": 0,
+        "n": [
+          "Утвердить матрицу скидок",
+          "Approve the discounts"
+        ],
+        "w": [
+          "Руководитель отдела удержания",
+          "Head of retention"
+        ],
+        "x": "human",
+        "r": 2000,
+        "b": [
+          0.0,
+          8
+        ],
+        "t": [
+          "Заранее решает, кому что предлагать и до какой скидки агент может дойти.",
+          "Decides ahead of time who gets which offer and how far the agent can go on price."
+        ]
+      },
+      {
         "from": [
           0
         ],
@@ -439,27 +460,6 @@
         "t": [
           "Каждое утро просматривает все карты: кто стал ходить реже, кого давно не было, у кого скоро конец срока.",
           "Goes through every membership each morning: who comes less often, who hasn’t been in for a while, whose term is almost up."
-        ]
-      },
-      {
-        "s": 1,
-        "n": [
-          "Утвердить матрицу скидок",
-          "Approve the discounts"
-        ],
-        "w": [
-          "Руководитель отдела удержания",
-          "Head of retention"
-        ],
-        "x": "human",
-        "r": 2000,
-        "b": [
-          0.5,
-          8
-        ],
-        "t": [
-          "Решает, кому что предлагать и до какой скидки агент может дойти.",
-          "Decides who gets which offer and how far the agent can go on price."
         ]
       },
       {
@@ -502,7 +502,7 @@
         "x": "ai",
         "r": 450,
         "b": [
-          0.1,
+          1.0,
           1
         ],
         "t": [
@@ -562,7 +562,7 @@
     ]
   },
   "md16-03": {
-    "ru": "a9ee4e0ef8",
+    "ru": "9541012786",
     "unit": "day",
     "title": [
       "Как в 5 раз сократить / корпоративные визиты, не попавшие в счёт",
@@ -582,7 +582,7 @@
         "Reconciliation"
       ],
       [
-        "Счета и акты",
+        "Счета",
         "Invoices"
       ]
     ],
@@ -643,7 +643,7 @@
         "r": 700,
         "a": [
           7,
-          80
+          50
         ],
         "loop": [
           "не сходится — заново",
@@ -657,7 +657,7 @@
       {
         "s": 2,
         "n": [
-          "Выставить счета и акты",
+          "Выставить счета",
           "Issue invoices"
         ],
         "w": [
@@ -749,54 +749,9 @@
       },
       {
         "from": [
-          3
-        ],
-        "s": 2,
-        "n": [
-          "Подготовить счета и акты",
-          "Prepare invoices"
-        ],
-        "w": [
-          "Агент счетов и актов",
-          "Invoice and statement agent"
-        ],
-        "x": "ai",
-        "r": 700,
-        "b": [
-          0.1,
-          1
-        ],
-        "t": [
-          "Собирает их сразу после сверки, неоплаченные визиты уже внутри.",
-          "Puts them together right after the check, with unpaid visits already included."
-        ]
-      },
-      {
-        "s": 2,
-        "n": [
-          "Выставить счета и акты",
-          "Issue invoices"
-        ],
-        "w": [
-          "Бухгалтер",
-          "Accountant"
-        ],
-        "x": "human",
-        "r": 700,
-        "b": [
-          1,
-          16
-        ],
-        "t": [
-          "Просматривает готовое и отправляет компаниям через ЭДО.",
-          "Looks over what’s ready and sends it to the companies electronically."
-        ]
-      },
-      {
-        "from": [
           4
         ],
-        "s": 2,
+        "s": 1,
         "n": [
           "Разобрать спорные визиты",
           "Settle disputed visits"
@@ -812,8 +767,53 @@
           16
         ],
         "t": [
-          "Получает от агента только крупные расхождения и договаривается с компаниями и агрегаторами. Мимо счёта проходит 1% визитов.",
-          "Gets just the big discrepancies from the agent and sorts them out with the companies and platforms. Only 1% of visits go unbilled now."
+          "Получает от агента только крупные расхождения и договаривается с компаниями и агрегаторами, пока счёт ещё не ушёл.",
+          "Gets just the big discrepancies from the agent and sorts them out with the companies and platforms before any invoice goes out."
+        ]
+      },
+      {
+        "from": [
+          3
+        ],
+        "s": 2,
+        "n": [
+          "Подготовить счета",
+          "Prepare invoices"
+        ],
+        "w": [
+          "Агент счетов и отчётов",
+          "Invoice and statement agent"
+        ],
+        "x": "ai",
+        "r": 700,
+        "b": [
+          0.1,
+          1
+        ],
+        "t": [
+          "Собирает их сразу, как только споры решены. Неоплаченные визиты уже внутри.",
+          "Puts them together as soon as the disputes are settled, with unpaid visits already included."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Выставить счета",
+          "Issue invoices"
+        ],
+        "w": [
+          "Бухгалтер",
+          "Accountant"
+        ],
+        "x": "human",
+        "r": 700,
+        "b": [
+          1,
+          16
+        ],
+        "t": [
+          "Просматривает готовое и отправляет компаниям электронно. Мимо счёта проходит только 1% визитов.",
+          "Looks over what’s ready and sends it to the companies electronically. Only 1% of visits go unbilled now."
         ]
       }
     ],
@@ -1352,8 +1352,8 @@
           4
         ],
         "t": [
-          "Смотрит только то, что не сошлось или спорно, и загружает ведомость в зарплатную программу.",
-          "Looks only at what’s off or in dispute, then uploads the sheet to the payroll system."
+          "Смотрит только то, что не сошлось или спорно. Остальное агент уже сверил с табелем.",
+          "Looks only at what’s off or in dispute. The agent has already checked the rest against the timesheet."
         ]
       },
       {
@@ -1373,8 +1373,8 @@
           1
         ],
         "t": [
-          "Заодно решает, кому положены разовые доплаты.",
-          "Also decides who gets one-off extra pay."
+          "Заодно решает, кому положены разовые доплаты. Только после этого ведомость уходит в зарплатную программу.",
+          "Also decides who gets one-off extra pay. Only then do the numbers go into the payroll system."
         ]
       },
       {
@@ -1408,7 +1408,7 @@
     ]
   },
   "md16-06": {
-    "ru": "89ea803566",
+    "ru": "478a0c2005",
     "unit": "day",
     "title": [
       "Как отвечать на претензии о возврате за карту / за 1 день вместо 8",
@@ -1610,8 +1610,8 @@
           2
         ],
         "t": [
-          "Сам находит договор, оплаты и посещения. Из денег за неиспользованный срок вычитает расходы клуба.",
-          "Finds the contract, payments and visits, then subtracts the club’s costs from what’s owed for the unused period."
+          "Сам находит договор, оплаты и посещения и по условиям договора считает, сколько вернуть за неиспользованный срок.",
+          "Finds the contract, payments and visits and works out the refund for the unused period under the contract terms."
         ]
       },
       {
@@ -2014,7 +2014,7 @@
     ]
   },
   "md16-08": {
-    "ru": "1668021470",
+    "ru": "188c5f68d4",
     "unit": "hour",
     "title": [
       "Как сократить пропуски замеров воды в бассейнах / с 10% до 2%",
@@ -2335,7 +2335,7 @@
     ]
   },
   "md16-09": {
-    "ru": "5545e429da",
+    "ru": "62d865fbe2",
     "unit": "day",
     "title": [
       "Как продавать пакеты персональных тренировок / на 80% чаще",
