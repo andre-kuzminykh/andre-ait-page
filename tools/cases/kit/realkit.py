@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Кейсы: реалистично, без местного, инструменты — общими словами (FR-SITE357, BRIEF-real.md). Владелец 29.12: «проверь что все кейсы реалистично
+там все и ничего про русское, обобщены инструменты».
+  python3 tools/cases/kit/realkit.py show <подсегмент|кейс> …  — кейс целиком по-русски, с расчётом (минуты людей на штуку, сколько людям осталось) и находками
+  python3 tools/cases/kit/realkit.py scan [подсегмент …]       — только находки; без аргументов — весь каталог
+Правки — теми же инструментами: тексты и числа — langkit.py apply (новое число — «!» у адреса), время, часы и порядок шагов — timekit.py apply.
+"""
+import os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..', '..')), os.path.abspath(os.path.join(HERE, '..', 'story'))]
+import build_case_flows as BF  # noqa: E402
+import build_cases as B  # noqa: E402
+import neukit as NE  # noqa: E402
+import story as SY  # noqa: E402
+
+LEFT = (.08, .60)       # людям после ИИ: меньше 8 % часов — чудо, больше 60 % — ИИ ничего не изменил
+PER = {'месяц': 1, 'день': 22, 'сутки': 30, 'неделю': 4.3, 'год': 1 / 12, 'квартал': 1 / 3, 'смену': 26, 'сезон': 1 / 4}
+VOL = re.compile(r'(\d[\d\s\u00a0]*(?:,\d+)?)\s*(тыс\.?|млн)?\s+([а-яё][а-яё-]*).*?\b(?:в|за)\s+(месяц|день|сутки|неделю|год|квартал|смену|сезон)\b')
+STAFF = re.compile(r'(\d[\d\s\u00a0]*(?:,\d+)?)\s*(тыс\.)?\s*(?:сотрудник|человек)')
+
+
+def num(a, k):
+    return float(re.sub(r'[\s\u00a0]', '', a).replace(',', '.')) * {'тыс': 1e3, 'млн': 1e6}.get((k or '').rstrip('.'), 1)
+
+
+def mins(x):
+    return '%d с' % round(x * 60) if x < 1 else '%d мин' % round(x) if x < 90 else '%s ч' % str(round(x / 60, 1)).rstrip('0').rstrip('.').replace('.', ',')
+
+
+def numbers(c, f):
+    """(строка расчёта, находки): объём × минуты = часы людей; сколько им осталось; показатель — в пределах жизни."""
+    (h0, _), (h1, _) = BF.totals(f)
+    line, bad = 'людей %s → %s ч в месяц (осталось %d%%)' % (SY.hours('ru', h0), SY.hours('ru', h1), round(100 * h1 / h0)), []
+    m = VOL.search(c[5])
+    if m:
+        n = num(m.group(1), m.group(2)) * PER[m.group(4)]
+        line += '; на штуку (%s, ≈%d в месяц) — %s → %s' % (m.group(3), n, mins(h0 * 60 / n), mins(h1 * 60 / n))
+        if h0 * 60 / n < .5:
+            bad.append('людей меньше полминуты на штуку: объём и часы расходятся?')
+    if not LEFT[0] <= h1 / h0 <= LEFT[1]:
+        bad.append('людям осталось %d%% часов' % round(100 * h1 / h0))
+    m = STAFF.search(c[4])
+    if m and h0 > .45 * 160 * num(m.group(1), m.group(2)):
+        bad.append('на один процесс уходило %d%% времени всей компании' % round(h0 / (1.6 * num(m.group(1), m.group(2)))))
+    for s in f['tobe']:
+        if s['x'] == 'human' and s.get('b') and not s['b'][1] and not s.get('alt') and s['w'][0] not in ('Клиент', 'Пациент', 'Покупатель', 'Гость'):
+            bad.append('«%s» — человек, а часов 0' % s['n'][0])
+    g, v = B.metric_gain(c[12], c[13], c[14]), c[13].replace('\u00a0', ' ')
+    if re.match(r'0(?:%|$| )', v) or re.match(r'100 ?%', v):
+        bad.append('показатель «%s» — так не бывает' % v)
+    if '%' in v and c[14] == '↓' and g and g > 6.5:
+        bad.append('доля упала в %.1f раза' % g)
+    if '%' in v and c[14] == '↑' and g and g > 2.4:
+        bad.append('доля выросла в %.1f раза' % g)
+    return line, bad
+
+
+def found(s, e, f, nu):
+    """Местное, сокращения, названия: {(язык, что → чем): [адреса]} и английские строки, где они стоят."""
+    out, en = {}, {}
+    for addr, ru, en_ in NE.slots(s, e, f, nu):
+        for lang, t in (('ru', ru), ('en', en_)):
+            for h in NE.hits(t, lang):
+                out.setdefault((lang, h), []).append(addr)
+                if lang == 'en':
+                    en[addr] = t
+    return out, en
+
+
+def show(cid, s, e, f, nu, c):
+    line, bad = numbers(c, f)
+    out, en = found(s, e, f, nu)
+    print('\n═══ %s | %s\nКто: %s | Объём: %s\nПоказатель: %s: %s → %s\nРасчёт: %s' % (cid, f['title'][0], c[4], c[5], c[11], c[12], c[13], line))
+    print('Вопрос: %s\nХук: %s\nas_is: %s\nto_be: %s\nhuman: %s\nagents: %s\nsystems: %s' % (c[3], c[15], c[6], c[7], c[8], ' · '.join(c[9]), c[10]))
+    P = SY.plan(f, *c[11:14])
+    for part, k, L in (('ops', 'a', 'O'), ('tobe', 'b', 'T')):
+        lane = SY.Lane(f[part], k, f['unit'], P['scale'])
+        big = iter(SY.run('ru', [t for x, t in zip(f[part], lane.end) if not x.get('alt')], f['unit'], lane.total) if P['scale'] else ())
+        for i, x in enumerate(f[part]):
+            q = next(big) if P['scale'] and not x.get('alt') else None
+            own = SY.clock('ru', x[k][0] * (SY.DAY['day'] if f['unit'] == 'day' else 60), f['unit'], 0) if x.get(k) else None
+            at = '«%s»' % x['alt'][0] if x.get('alt') else 'прошло %s %s, %s ч' % (q['n'], q['w'], x[k][1]) if q and x.get(k) else '%s %s, %s ч' % (own['n'], own['w'], x[k][1]) if own else 'без времени'
+            print(' %s%d [%s%s] %s — %s: %s' % (L, i, at, ', одновременно' if x.get('par') else '', x['w'][0], x['n'][0], x['t'][0]))
+    print('end: %s%s' % (f['end'][0], '\nnu (T%d): %s' % (nu['tobe'], nu['ru']) if nu else ''))
+    for b in bad:
+        print('⚑ число: ' + b)
+    for (lang, h), at in out.items():
+        print('⚑ %s: %s  (%s)' % (lang, h, ', '.join(at)))
+    for a, t in en.items():
+        print('   en %s: %s' % (a, t))
+
+
+def main(argv):
+    if not argv or argv[0] not in ('show', 'scan') or argv[0] == 'show' and len(argv) < 2:
+        raise SystemExit(__doc__)
+    subs, funcs, data, en = NE.load()
+    idx, flows, n, k = NE.fresh_index(subs, funcs, data, en), BF.load_flows(), 0, 0
+    for a in argv[1:] or sorted(data):
+        sub = a.split('-')[0]
+        ei, N = {x['id']: x for x in en[sub]['items']}, NE.jread('nuance', sub, {})
+        for s in data[sub]:
+            cid = s['id']
+            if a not in (sub, cid):
+                continue
+            if argv[0] == 'show':
+                show(cid, s, ei[cid], flows[cid], N.get(cid), idx['ru'][cid])
+                continue
+            bad, (out, _) = numbers(idx['ru'][cid], flows[cid])[1], found(s, ei[cid], flows[cid], N.get(cid))
+            n, k = n + len(bad), k + sum(map(len, out.values()))
+            for x in bad + ['%s: %s (%s)' % (l, h, ', '.join(at)) for (l, h), at in out.items()]:
+                print(cid, x)
+    if argv[0] == 'scan':
+        print('чисел под вопросом: %d, местного и сокращений: %d' % (n, k))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

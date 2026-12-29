@@ -159,7 +159,8 @@ def test_all_cases_have_flows():
                 if s.get("par") or s.get("alt"):
                     assert j and steps[j - 1]["s"] == s["s"] and not (s.get("par") and s.get("alt")), (cid, s["n"][0])
                 if s.get("loop"):
-                    assert j and not (fork(j) or fork(j - 1) or fork(j + 1)), (cid, "цикл у развилки", s["n"][0])
+                    # дуга стоит над своим отрезком полосы (FR-SITE352): мешает только второй шаг в том же ряду, а не развилка перед ним
+                    assert j and not (fork(j) or fork(j + 1)), (cid, "цикл у развилки", s["n"][0])
                 if s.get("ns"):
                     assert not (s.get("a") or s.get("b")), (cid, s["n"][0])
                 alts += bool(s.get("alt"))
@@ -497,7 +498,7 @@ def test_case_scenario_fixes():
     assert "ставит диагноз" not in text("md18-08") and "может поправить лечение" in ru("md18-08", "human")
     assert "зарегистрированный инвестсоветник" in ru("s03-08", "company")
     assert "формулировка проблемы" not in text("s05-03") and "позиция автора по заданной проблеме" in ru("s05-03", "to_be")
-    assert "выписку просят у него самого" in ru("m07-05", "to_be") and "выписку агент просит у него самого" in step("m07-05", "T2")["t"][0]
+    assert "выписку просят у него самого" in ru("m07-05", "to_be") and "выписку просит у него самого" in step("m07-05", "T2")["t"][0]
     assert "допускающий выдаёт" not in text("lg15-02") and step("lg15-02", "T3")["w"][0] == "Начальник участка"
     assert "Мой налог" not in text("lg16-07") and "My Tax" not in text("lg16-07", "en") and "сайт налоговой" in ru("lg16-07", "systems")
     assert "продлени" not in text("md09-06") and "renewal" not in text("md09-06", "en").lower()

@@ -10,6 +10,8 @@
 Агент — по имени: «md17-02 agents ru Агент внесения в систему => Агент записи в CRM», имя сменится и во всех текстах кейса.
 Должность по-английски — разом во всём кейсе: «md17-07 role en Methodologist => Curriculum lead» (и множественное число, и a/an).
 Правки применяются сверху вниз: сначала role и agents, потом тексты — уже с новым именем.
+Число, которого в кейсе ещё нет, — со знаком «!» у адреса (правка фактов, BRIEF-real.md): «md17-02 volume! ru ≈300 заявок в месяц»; показатель —
+before! и after! на обоих языках, вместе с заголовком, хуком и шагами, где он назван.
 В квадратных скобках у шага — число, которое стоит рядом с текстом крупно: [3 минуты] — сам шаг, [прошло 2 дня] — от начала процесса.
 ⚑ — зацепка: на что посмотреть, а не ошибка. ⚑ и адрес в правку не пишутся.
 """
@@ -154,7 +156,7 @@ def dump(cid, idx, flows, nu):
 
 
 NUM = re.compile(r'\d+(?:[.,\s\u00a0]\d{3})*(?:[.,]\d+)?')
-LINE = re.compile(r'^([a-z]+\d+-\d+)\s+([A-Za-z_]+\d*(?:\.[a-z]+)?)\s+(ru|en)\s+(.+)$')
+LINE = re.compile(r'^([a-z]+\d+-\d+)\s+([A-Za-z_]+\d*(?:\.[a-z]+)?!?)\s+(ru|en)\s+(.+)$')
 
 
 def nums(t):
@@ -167,8 +169,8 @@ def nums(t):
     return out
 
 
-def check(ed, was, known):
-    """Что не так с правкой: язык, новые числа, длина, знаки. Числа — только те, что уже есть в этом кейсе."""
+def check(ed, was, known, free=False):
+    """Что не так с правкой: язык, новые числа, длина, знаки. Числа — только те, что уже есть в этом кейсе; free — новое число вписано нарочно."""
     cid, addr, lang, t = ed
     out = []
     if lang == 'en' and re.search('[А-Яа-яЁё]', t):
@@ -176,7 +178,7 @@ def check(ed, was, known):
     if '⚑' in t or '⟦' in t or '  ' in t or ' - ' in t or '"' in t or "'" in t.replace("’", ''):
         out.append('знаки: тире — «—», кавычки «ёлочки» / “лапки”, апостроф ’, без ⚑ и двойных пробелов')
     new = nums(t) - known
-    if new:
+    if new and not free:
         out.append('чисел %s в кейсе нет' % ', '.join(sorted(new)))
     if addr.endswith('.t') and not re.search(r'[.?!…»”]$', t):
         out.append('текст шага — с точкой в конце')
@@ -270,6 +272,7 @@ def apply(paths):
     for sub, eds in edits.items():
         for ed in eds:
             cid, addr, lang, t = ed
+            free, addr = addr.endswith('!'), addr.rstrip('!')
             if cid not in flows:
                 bad.append('%s: нет такого кейса' % cid)
                 continue
@@ -278,9 +281,10 @@ def apply(paths):
             seen.add((cid, addr, lang))
             now = {a: x for l in ('ru', 'en') for a, x in ((l + ' ' + a, x) for a, x in lines(l, idx[l][cid], flows[cid], nu.get(cid)))}
             known = set().union(*(nums(x) for x in now.values()), *(nums(str(x)) for x in idx['ru'][cid] + idx['en'][cid]))
-            bad += ['%s %s %s: %s — «%s»' % (cid, addr, lang, x, t[:80]) for x in check(ed, now.get(lang + ' ' + addr), known)]
+            bad += ['%s %s %s: %s — «%s»' % (cid, addr, lang, x, t[:80]) for x in check((cid, addr, lang, t), now.get(lang + ' ' + addr), known, free)]
             if addr == 'role' and t.count(' => ') == 1:
                 bad += role_trouble(cid, flows[cid], [str(x) for x in idx['en'][cid]] + [x for a, x in now.items() if a.startswith('en ')], *t.split(' => '), roles)
+    edits = {sub: [(c, a.rstrip('!'), l, t) for c, a, l, t in eds] for sub, eds in edits.items()}
     if bad:
         print('\n'.join('✗ ' + x for x in bad))
         print('НИЧЕГО НЕ ЗАПИСАНО: исправьте и запустите снова')
