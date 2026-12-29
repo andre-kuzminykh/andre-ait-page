@@ -8,10 +8,13 @@
     unit    — единица срока шага: "hour" или "day" (день у "day" — рабочий, 8 часов);
     title   — заголовок титула «строка 1 / строка 2» (вторая — фиолетовым); вместе — заголовок кейса слово в слово;
     kc      — короткая подпись метрики сценария (до 20 знаков);
+    per     — только если цифра результата — часы работы на одну штуку («Часы на отчёт одному клиенту: 16 ч → 3 ч»): сколько таких штук
+              в месяц (клиентов, заявок, недель — 4,33). Тогда полоса и счётчик ведут часы людей, а не сколько прошло (FR-SITE362);
     stages  — этапы процесса;
     ops     — шаги «Было»: s — этап, n — название (до 30 знаков), w — кто делает, x — "ai", если шаг можно отдать ИИ, иначе "human",
               r — ставка, ₽/ч (на странице — RATE_RUB ₽ за $1), a — [срок шага, часы людей в месяц], t — абзац статьи про этот шаг; loop — подпись возврата, par — шаг
-              идёт одновременно с предыдущим, alt — только в спорном случае («Мерчант спорит?»), ns — вне времени;
+              идёт одновременно с предыдущим, alt — только в спорном случае («Мерчант спорит?»), ns — вне времени,
+              off — часы не входят в цифру результата (при per);
     tobe    — шаги «Стало»: from — какие шаги «Было» продолжает (нет — новый шаг, два — слияние), x — "ai" / "human" / "system",
               b — [срок, часы людей в месяц], остальное — как у ops;
     end     — вывод кейса: «… — агенту. … — человеку.».
@@ -25,8 +28,9 @@
 import argparse, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(ROOT, 'tools'))
+sys.path[:0] = [os.path.join(ROOT, 'tools'), os.path.join(ROOT, 'tools', 'cases', 'story')]
 import case_layers  # noqa: E402 — один писатель слоёв за раз (FR-SITE354)
+import story as SY  # noqa: E402 — расчёты страницы кейса
 
 FLOW_DIR = os.path.join(ROOT, 'tools', 'cases', 'flow')
 CYR = re.compile('[А-Яа-яЁё]')
@@ -107,6 +111,12 @@ def problems_of(cid, f, idx):
                     if not 0 <= i < len(ops) or i in seen:
                         bad.append('%s: tobe[%d] — from %d' % (cid, j, i))
                     seen.add(i)
+    if f.get('per'):    # цифра результата — часы работы на одну штуку: часы людей в месяц ÷ число штук обязаны её дать (FR-SITE362)
+        for x, y, was in zip(SY.each(f), SY.worked(f, ru[12], ru[13]), (ru[12], ru[13])):
+            if abs(x - y) > .1 * y:
+                bad.append('%s: на одну штуку выходит %.3g мин работы людей, а в цифре результата — %s' % (cid, x, was))
+    elif any(s.get('off') for s in ops + tobe):
+        bad.append('%s: off — только вместе с per' % cid)
     strings = [f['title'], f['kc'], f['end']] + f['stages']
     for s in ops + tobe:
         strings += [s['n'], s['w'], s['t']] + [s[k] for k in ('alt', 'loop', 'at', 'bt') if s.get(k)]

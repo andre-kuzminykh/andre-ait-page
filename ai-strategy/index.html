@@ -4976,6 +4976,7 @@
       box.appendChild(em); return;
     }
     CX.list = list; CX.shown = 0; cxMore();
+    if (CX.bk) { while (CX.shown < Math.min(list.length, CX.bk.cn)) cxMore(); cxEl.scrollTop = CX.bk.cy; }
   }
   /* листаешь — карточки догружаются сами, по 24, без кнопки «Показать ещё» (владелец 11.12: «не надо "показать еще" при листании —
      просто пагинация листай»): в конце списка — метка; за 600 px до экрана — следующая порция. Окно кейсов прокручивается само (.cx),
@@ -5004,7 +5005,7 @@
     closeMenu(); askClose();
     cxEl.hidden = false; state.cxOpen = true;
     if (q != null) cxIn.value = q;
-    try { cxIn.focus({ preventScroll: true }); } catch (e) {}
+    if (!CX.bk) try { cxIn.focus({ preventScroll: true }); } catch (e) {}
     CX.q = cxIn.value.trim(); CX.drawn = '';
     return cxFill();
   }
@@ -5021,7 +5022,7 @@
       return d;
     }, function () { if (state.lang === L && CX.drawn !== L) $('#cx-n').textContent = TXT[L].cs.fail; });
   }
-  function cxClose() { if (!cxEl || cxEl.hidden) return; cxEl.hidden = true; state.cxOpen = false; lock = Date.now() + 500; }
+  function cxClose() { if (!cxEl || cxEl.hidden) return; cxEl.hidden = true; state.cxOpen = false; lock = Date.now() + 500; CX.bk = null; if (CX.kept) { CX.kept = false; syncUrl(); } }
   /* смена языка: тот же список на новом языке */
   function cxLang() { if (state.cxOpen) { CX.drawn = ''; cxFill(); } }
   if (cxEl) {
@@ -5030,6 +5031,12 @@
     $('#cx-q').addEventListener('submit', function (e) { e.preventDefault(); cxQuery(cxIn.value); });
     $('#cx-x').addEventListener('click', cxClose);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.cxOpen) cxClose(); });
+    /* «назад» из кейса — к найденному, на то же место (FR-SITE359; персоны 29.12: «вернулась из кейса — список поиска закрылся, второй
+       кейс пришлось бы искать заново»). Обычный браузер помнит страницу целиком, а встроенный в Telegram и Instagram грузит её заново:
+       запрос и место держит запись истории — ни хранилища, ни следа в адресе. Читаем до запуска: он переписывает запись */
+    $('#cx-list').addEventListener('click', function (e) { if (e.target.closest('.cx-it')) try { CX.kept = true; history.replaceState({ cq: CX.q, cn: CX.shown, cy: cxEl.scrollTop }, ''); } catch (er) {} });
+    ['wheel', 'touchstart', 'keydown', 'pointerdown', 'input'].forEach(function (ev) { cxEl.addEventListener(ev, function () { CX.bk = null; }, { passive: true }); });
+    try { if (history.state && history.state.cq != null) CX.bk = history.state; } catch (e) {}
   }
   /* лист окна на телефоне тянут вниз от самого верха — закрывается, не дотянули — возвращается (FR-SITE338, FR-SITE344). box — окно, sheet —
      лист, sc — что в нём листается, skip — что тянут само по себе */
@@ -5147,6 +5154,7 @@
   var start = hashIdx(); if (start < 0) start = 0;
   state.i = -1; state.headKind = slides[start].getAttribute('data-head');
   go(start, true);
+  if (CX.bk) { CX.kept = true; try { history.replaceState(CX.bk, ''); } catch (e) {} cxOpen(CX.bk.cq); }
   window.addEventListener('resize', function () {
     rzAt = Date.now(); measure(); cancelAnimationFrame(anim); paint(rectOf(state.headKind)); settle(state.headKind); mobLayout(); buildPath(); askClose(); placeLang(); fitPricing(); fitOne(); if (ORDER[state.i] === 'pricing') $('#pkgs').scrollLeft = 0;
     if ($('#flow') && state.flowVert !== ($('#flow').parentNode.clientWidth < 470)) buildFlow();

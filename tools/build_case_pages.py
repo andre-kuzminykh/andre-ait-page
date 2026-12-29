@@ -288,7 +288,14 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
     if (io) io.disconnect();
     res.innerHTML = ''; list = hits; shown = 0; more();
     res.hidden = !hits.length; none.hidden = !!hits.length;
+    if (bk) { while (shown < Math.min(list.length, bk.cn)) more(); ov.scrollTop = bk.cy; }
   };
+  /* «назад» из кейса, открытого из найденного, — к тому же списку на то же место (FR-SITE359): встроенный браузер Telegram грузит страницу
+     заново, запрос и место держит запись истории */
+  var bk = null, kept = false;
+  try { if (history.state && history.state.cq) bk = history.state; } catch (e) {}
+  res.addEventListener('click', function (ev) { if (ev.target.closest('a')) try { kept = true; history.replaceState({ cq: inp.value.trim(), cn: shown, cy: ov.scrollTop }, ''); } catch (e) {} });
+  ['wheel', 'touchstart', 'keydown', 'pointerdown', 'input'].forEach(function (ev) { ov.addEventListener(ev, function () { bk = null; }, { passive: true }); });
   /* каждое слово запроса — начало слова в заголовке (весит больше), в компании, виде бизнеса или во фразах людей */
   var run = function () {
     var q = inp.value.trim();
@@ -320,12 +327,13 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
     ov.hidden = false; document.documentElement.classList.add('cso-on');
     if (q) inp.value = q;
     load().catch(function () {});
-    try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+    if (!bk) try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
     if (inp.value.trim()) run();
   };
   var closeS = function () {
     ov.hidden = true; document.documentElement.classList.remove('cso-on');
-    clearTimeout(t); clearTimeout(deep.t); inp.value = ''; hide(); inp.blur();
+    clearTimeout(t); clearTimeout(deep.t); inp.value = ''; hide(); inp.blur(); bk = null;
+    if (kept) { kept = false; try { history.replaceState(null, ''); } catch (e) {} }
     if (qb) try { qb.focus({ preventScroll: true }); } catch (e) {}
   };
   if (qb) qb.addEventListener('click', function (ev) { ev.preventDefault(); openS(''); });
@@ -335,7 +343,8 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
   inp.form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); inp.blur(); });
   /* пришли с запросом (?q= — форма без скрипта, ссылки) — сразу окно поиска с найденным */
   var q0 = /[?&]q=([^&#]*)/.exec(location.search);
-  if (q0) { try { q0 = decodeURIComponent(q0[1].replace(/\\+/g, ' ')).trim(); } catch (e) { q0 = ''; } if (q0) openS(q0); }
+  if (bk) { kept = true; openS(bk.cq); }
+  else if (q0) { try { q0 = decodeURIComponent(q0[1].replace(/\\+/g, ' ')).trim(); } catch (e) { q0 = ''; } if (q0) openS(q0); }
 })();
 """
 
@@ -707,6 +716,8 @@ def story_page(lang, d, c, f):
     T, Y = ST_TXT[lang], SY.TXT[lang]
     ops, tobe, u = f['ops'], f['tobe'], f['unit']
     P = SY.plan(f, *ROW_RU[cid][11:14])
+    if P.get('work'):       # цифра результата — часы работы: полоса и счётчик ведут часы людей, а не прошедшее время (FR-SITE362)
+        ops, tobe, u = SY.labor(ops, 'a'), SY.labor(tobe, 'b'), 'work'
     A = SY.Lane(ops, 'a', u, P['scale'], P['same'] and P['same'][0])
     B = SY.Lane(tobe, 'b', u, P['scale'], P['same'] and P['same'][1])
     tx = st_text
@@ -742,15 +753,16 @@ def story_page(lang, d, c, f):
     def clock(steps, lane, b, end):
         """Что стоит крупно у каждого шага: сколько прошло; «Спорный случай?» — если шаг только для таких случаев. В кейсе с равными клетками
         время шагов не складывается в срок — там счётчик ведёт часы людей в месяц и приходит к цифре под точками; у шага, который в
-        часы не входит, — значок исполнителя (FR-SITE355). Он же — у шага, на котором часы ещё не пошли: «0 минут» ничего не говорили."""
-        out, h = [], 0
+        часы не входит, — значок исполнителя (FR-SITE355). Он же — у шага, на котором часы ещё не пошли: «0 минут» ничего не говорили, — а в
+        счёте по работе людей (FR-SITE362) и пока её почти нет: «11 секунд работы людей» — это надзор за агентом, а не шаг."""
+        out, h, low = [], 0, .02 * A.total if P.get('work') else 0
         big = iter(SY.run(lang, [t for s, t in zip(steps, lane.end) if not s.get('alt')], u, lane.total, end) if P['scale'] else ())
         for s in steps:
             if s.get('alt'):
                 out.append({'q': s['alt'][li]})
             elif P['scale']:
                 x = next(big)       # часы ещё не пошли: вместо «0 минут» — значок того, кто решает заранее
-                out.append(x if x['v'] else {'i': ic(kind(s, b)), 'c': kind(s, b)})
+                out.append(dict(x, w=(SY.EFFORT if P.get('work') else SY.SINCE)[lang] % x['w']) if x['v'] > low else {'i': ic(kind(s, b)), 'c': kind(s, b)})
             else:
                 h += 0 if s.get('ns') else s['b' if b else 'a'][1]
                 out.append({'i': ic(kind(s, b)), 'c': kind(s, b)} if s.get('ns') else SY.work(lang, h))

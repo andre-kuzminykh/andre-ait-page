@@ -91,7 +91,14 @@
     if (io) io.disconnect();
     res.innerHTML = ''; list = hits; shown = 0; more();
     res.hidden = !hits.length; none.hidden = !!hits.length;
+    if (bk) { while (shown < Math.min(list.length, bk.cn)) more(); ov.scrollTop = bk.cy; }
   };
+  /* «назад» из кейса, открытого из найденного, — к тому же списку на то же место (FR-SITE359): встроенный браузер Telegram грузит страницу
+     заново, запрос и место держит запись истории */
+  var bk = null, kept = false;
+  try { if (history.state && history.state.cq) bk = history.state; } catch (e) {}
+  res.addEventListener('click', function (ev) { if (ev.target.closest('a')) try { kept = true; history.replaceState({ cq: inp.value.trim(), cn: shown, cy: ov.scrollTop }, ''); } catch (e) {} });
+  ['wheel', 'touchstart', 'keydown', 'pointerdown', 'input'].forEach(function (ev) { ov.addEventListener(ev, function () { bk = null; }, { passive: true }); });
   /* каждое слово запроса — начало слова в заголовке (весит больше), в компании, виде бизнеса или во фразах людей */
   var run = function () {
     var q = inp.value.trim();
@@ -123,12 +130,13 @@
     ov.hidden = false; document.documentElement.classList.add('cso-on');
     if (q) inp.value = q;
     load().catch(function () {});
-    try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
+    if (!bk) try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
     if (inp.value.trim()) run();
   };
   var closeS = function () {
     ov.hidden = true; document.documentElement.classList.remove('cso-on');
-    clearTimeout(t); clearTimeout(deep.t); inp.value = ''; hide(); inp.blur();
+    clearTimeout(t); clearTimeout(deep.t); inp.value = ''; hide(); inp.blur(); bk = null;
+    if (kept) { kept = false; try { history.replaceState(null, ''); } catch (e) {} }
     if (qb) try { qb.focus({ preventScroll: true }); } catch (e) {}
   };
   if (qb) qb.addEventListener('click', function (ev) { ev.preventDefault(); openS(''); });
@@ -138,5 +146,6 @@
   inp.form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); inp.blur(); });
   /* пришли с запросом (?q= — форма без скрипта, ссылки) — сразу окно поиска с найденным */
   var q0 = /[?&]q=([^&#]*)/.exec(location.search);
-  if (q0) { try { q0 = decodeURIComponent(q0[1].replace(/\+/g, ' ')).trim(); } catch (e) { q0 = ''; } if (q0) openS(q0); }
+  if (bk) { kept = true; openS(bk.cq); }
+  else if (q0) { try { q0 = decodeURIComponent(q0[1].replace(/\+/g, ' ')).trim(); } catch (e) { q0 = ''; } if (q0) openS(q0); }
 })();

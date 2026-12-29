@@ -221,7 +221,7 @@ def test_case_story_pages():
                 assert bar.count("fa-robot") == (sum(s["x"] == "ai" for s in steps) if k == "b" else 0), (where, cls)
                 xs, ws = [float(x) for _, x, _w in li_], [float(w) for _, _x, w in li_]
                 assert xs == sorted(xs) and max(x + w for x, w in zip(xs, ws)) <= 100.01, (where, cls)
-                tm = [SY.spent(s, k) for s in steps]
+                tm = [SY.spent(s, k) for s in (SY.labor(steps, k) if plan.get("work") else steps)]     # часы людей вместо срока — FR-SITE362
                 if plan["scale"]:
                     assert [" p" in a or a.endswith("p") for a, *_r in li_] == [x is None for x in tm], (where, cls, "капсула — у шага без времени")
                     big = [(x, w) for x, w in zip(tm, ws) if x and w > SY.PILL + .01]
@@ -744,21 +744,95 @@ def test_counter_never_goes_back():
     assert big([30.12 * 480, 30.22 * 480, 30.23 * 480], "day", {"n": "30", "w": "дней"}) == ["30 дней"] * 3
     assert big([0, 5 * 480, 5 * 480, 8 * 480], "day") == ["0 дней", "5 дней", "5 дней", "8 дней"], "шаги одновременно — число то же"
     units = ["sec", "min", "hour", "day_"]
-    form = {(lang, w): k for lang in ("ru", "en") for k in units for w in SY.TXT[lang][k]}
     for cid, f in BF.load_flows().items():
-        if not SY.plan(f, *idx["ru"][cid][11:14])["scale"]:
+        P = SY.plan(f, *idx["ru"][cid][11:14])
+        if not P["scale"]:
             continue
         for lang in ("ru", "en"):
+            say = (SY.EFFORT if P.get("work") else SY.SINCE)[lang]      # под числом — «2 дня с начала» (FR-SITE360)
+            form = {say % w: k for k in units for w in SY.TXT[lang][k]}
+            # последнее число — словами цифры результата: «3 недели» после «19 дней» — сравниваем в днях
+            long = {say % w for v in SY.KP[lang].values() if v[2] not in (1, 60) for w in v[0]} - set(form)
+            form.update({w: "day_" for w in long})
             st, k = _json(_page(lang, cid), "data")["st"], len(f["ops"])
             for part in (st[:k], st[k + 1:]):
-                xs = [(form.get((lang, x["w"])), SY.value(x["n"]), x["n"] + " " + x["w"]) for x in part if x.get("n")]
+                assert all(x["w"] in form for x in part if x.get("n")), (lang, cid, [x["w"] for x in part if x.get("n")])
+                xs = [(form[x["w"]], x["v"] / SY.DAY[f["unit"]] if x["w"] in long else SY.value(x["n"]), x["n"] + " " + x["w"]) for x in part if x.get("n")]
                 for a, b in zip(xs, xs[1:]):
                     n += 1
                     if a[0] == b[0]:
                         assert a[1] <= b[1] + 1e-9, (lang, cid, a[2], b[2])
-                    elif a[0] and b[0]:
+                    else:
                         assert units.index(a[0]) < units.index(b[0]), (lang, cid, a[2], b[2])
     assert n > 10000, n
+
+
+def test_number_of_a_step_says_what_it_is():
+    """FR-SITE360: под крупным числом шага написано, что это, — «20 дней с начала» / “20 days in”: персоны 29.12 читали его как длительность самого
+    шага («перенести приём — 20,2 часа?») и считали ошибкой. В кейсах, где заголовок — часы работы, — «16 часов работы людей с начала»."""
+    SY = _story()
+    assert (SY.SINCE["ru"] % "дней", SY.SINCE["en"] % "days") == ("дней с\u00a0начала", "days\u00a0in")
+    assert (SY.EFFORT["ru"] % "часов", SY.EFFORT["en"] % "hours") == ("часов работы людей с\u00a0начала", "hours of\u00a0human work so\u00a0far")
+    st = {lang: _json(_page(lang, "m09-01"), "data")["st"] for lang in ("ru", "en")}
+    for lang, tail in (("ru", "с\u00a0начала"), ("en", "\u00a0in")):
+        steps = [x for x in st[lang] if x.get("n") and not x.get("k")]      # k — экран с результатом: там «4% вместо 16%»
+        assert len(steps) > 6 and all(x["w"].endswith(tail) for x in steps), steps
+
+
+def test_headline_hours_are_the_hours_on_the_strip():
+    """FR-SITE362 (персоны 29.12: «“ready in 3” hours, and the clock stops at 4.8»): если цифра результата — часы работы на одну штуку, полоса и счётчик
+    ведут часы людей: последнее число — ровно то, что в заголовке, а часы в месяц, делённые на число штук, дают его же (±10 %)."""
+    import build_case_flows as BF
+    SY, idx, flows, n = _story(), _index(), BF.load_flows(), 0
+    for cid, f in flows.items():
+        c = idx["ru"][cid]
+        if not f.get("per"):
+            continue
+        n += 1
+        P = SY.plan(f, *c[11:14])
+        assert P.get("work") and P["same"], cid
+        for x, y, side in zip(SY.each(f), P["same"], "ab"):
+            assert abs(x - y) <= .1 * y, (cid, side, "на штуку %.1f мин, в заголовке — %.1f" % (x, y))
+        for lang in ("ru", "en"):
+            st, k, w = _json(_page(lang, cid), "data")["st"], len(f["ops"]), idx[lang][cid]
+            for part, was in ((st[:k], w[12]), (st[k + 1:], w[13])):
+                last = [x for x in part if x.get("n")][-1]
+                a, b = SY.nominal(lang, was), SY.EFFORT[lang]
+                assert (last["n"], last["w"]) == (a["n"], b % a["w"]), (lang, cid, last, a)
+    assert n >= 70, n
+    # отчёт одному клиенту: «16 ч → 3 ч», пять клиентов — по 2, 8, 12, 14 и 16 часов с начала, а не «2 дня» и не «4,8 часа»
+    st = _json(_page("ru", "s01-06"), "data")["st"]
+    assert [x.get("n") for x in st[:5]] == ["2", "8", "12", "14", "16"] and st[-1]["n"] == "3", st
+    # проверка сама ловит ошибку: другое число клиентов — часы больше не сходятся с заголовком
+    broken = dict(flows["s01-06"], per=9)
+    assert any("на одну штуку" in x for x in BF.problems_of("s01-06", broken, {k: {"s01-06": idx[k]["s01-06"]} for k in ("ru", "en")})), "лишняя штука — часы не сходятся"
+
+
+def test_headline_time_is_seen_on_the_strip():
+    """FR-SITE362: срок из заголовка — «за 2 дня вместо 12» — читатель находит на счётчике: либо это вся полоса, либо шаг, к концу которого
+    прошло столько же (±15 %), либо расстояние между двумя шагами («после замера»). Не нашлось — цифра в заголовке ничем не подтверждена."""
+    import build_case_flows as BF
+    SY, idx, n, bad = _story(), _index(), 0, []
+    for cid, f in BF.load_flows().items():
+        c = idx["ru"][cid]
+        P = SY.plan(f, *c[11:14])
+        if not P["scale"] or P["same"] or SY.PER["ru"].search(c[11]):
+            continue
+        a, b = SY.minutes("ru", c[12], f["unit"]), SY.minutes("ru", c[13], f["unit"])
+        if not a or not b:
+            continue        # не срок: доля, деньги, штуки
+        n += 1
+        for part, k, xs in (("ops", "a", a), ("tobe", "b", b)):
+            end = [0] + SY.Lane(f[part], k, f["unit"], True).end
+            if not any(abs(y - x - v) <= .15 * v for v in xs for i, x in enumerate(end) for y in end[i + 1:]):
+                bad.append((cid, c[11], c[12] if k == "a" else c[13]))
+    assert n > 60 and not [x for x in bad if x[0] not in SPAN_OK], [x for x in bad if x[0] not in SPAN_OK]
+    assert set(SPAN_OK) == {x[0] for x in bad}, ("исключение без причины", set(SPAN_OK) - {x[0] for x in bad})
+
+
+# работа одного человека внутри длинного процесса: на часах — весь процесс («на план новичок выходит за 4 недели вместо 8»), а часы этого
+# человека названы в текстах шагов («тратил часов по 10 на новичка», «ещё около 2 часов на каждого», «хватает 2 часов»)
+SPAN_OK = {"lg05-10": "время наставника"}
 
 
 def test_story_result_words():
@@ -1208,8 +1282,8 @@ def test_render_search_opens_full_case_and_loads_on_scroll():
             n1 = pg.evaluate("() => document.querySelectorAll('#cx-list .cx-it').length")
             assert n1 > n0 and not pg.query_selector(".cx-more"), (size, "окно кейсов догружается при листании", n0, n1)
             href = pg.evaluate("() => document.querySelector('#cx-list .cx-it').getAttribute('href')")
-            with pg.expect_navigation(wait_until="load"):
-                pg.click("#cx-list .cx-it")
+            pg.click("#cx-list .cx-it")         # адрес меняет ещё и history.replaceState окна (FR-SITE359) — ждём саму страницу кейса
+            pg.wait_for_url("**" + href, wait_until="load")
             r = pg.evaluate("() => ({ path: location.pathname, sc: !!document.querySelector('main.st'), h1: (document.querySelector('h1') || {}).textContent || '' })")
             assert r["path"] == href and r["sc"] and r["h1"].strip(), (size, "карточка — на страницу кейса со схемой", r)
             q = pg.evaluate("() => { const s = getComputedStyle(document.getElementById('cq-b')); return [s.backgroundColor, s.borderTopWidth]; }")
@@ -1287,6 +1361,48 @@ def test_render_search_overlay():
                 return { mid: r.left + r.width / 2 - m, amid: ar.left + ar.width / 2 - m, below: ar.top >= r.top + 10 }; }""")
             assert abs(c["mid"]) <= 8 and abs(c["amid"]) <= 8 and c["below"], (where, "главная: «нет кейса» — по центру", c)
             assert not pg.errors, (where, pg.errors[:3])
+        finally:
+            ctx.close()
+
+
+def test_render_back_from_case_returns_to_the_found_list():
+    """FR-SITE359 (персоны 29.12: «вернулась из кейса — список поиска закрылся, второй кейс пришлось бы искать заново»): открыли кейс из
+    найденного, нажали «назад» — поиск открыт, запрос и место те же, карточка на экране; крестик — и после обновления страницы поиска нет.
+    На главной и на странице кейса. Playwright держит страницы без кэша «назад» — как встроенный браузер Telegram."""
+    e = _env()
+    for size in ((390, 844), (1440, 900)):
+        ctx, pg = e["C"].new_page(e["browser"], size, lang="ru")
+        _semantic_route(ctx, status=503)
+        try:
+            for url, lupa, box, inp, card, x in (("/?lang=ru", "#hdr-q", "#cx", "#cx-in", "#cx-list .cx-it", "#cx-x"),
+                                                 ("/cases/ru/m09-01/", "#cq-b", "#cso", "#cq", "#cres li:not(.tail) a", "#cso-x")):
+                where = (size, url)
+                pg.goto(e["base"] + url, wait_until="load")
+                pg.wait_for_timeout(500)
+                pg.click(lupa)
+                pg.fill(inp, "клиент")
+                pg.wait_for_function("(s) => document.querySelectorAll(s).length >= 24", arg=card, timeout=8000)
+                pg.wait_for_timeout(700)
+                for _ in range(2):
+                    pg.evaluate("(s) => { const c = document.querySelector(s); c.scrollTop = c.scrollHeight; }", box)
+                    pg.wait_for_timeout(350)
+                a = pg.evaluate("""([card, box]) => { const L = [...document.querySelectorAll(card)], k = 32; L[k].scrollIntoView({ block: 'center' });
+                    return { y: document.querySelector(box).scrollTop, href: L[k].getAttribute('href'), n: L.length }; }""", [card, box])
+                assert a["n"] > 40 and a["y"] > 1000, (where, a)
+                pg.click('%s[href="%s"]' % (card.split(" a")[0] + " a" if card.endswith(" a") else card, a["href"]))
+                pg.wait_for_url("**" + a["href"], wait_until="load")
+                pg.go_back(wait_until="load")
+                pg.wait_for_function("(s) => document.querySelectorAll(s).length > 32", arg=card, timeout=8000)
+                pg.wait_for_timeout(700)
+                b = pg.evaluate("""([card, box, inp, href]) => { const o = document.querySelector(box), r = document.querySelector(card + '[href="' + href + '"]').getBoundingClientRect();
+                    return { open: !o.hidden, q: document.querySelector(inp).value, y: o.scrollTop, see: r.top >= 0 && r.bottom <= innerHeight, url: location.href }; }""", [card, box, inp, a["href"]])
+                assert b["open"] and b["q"] == "клиент" and abs(b["y"] - a["y"]) <= 4 and b["see"], (where, a, b)
+                assert "клиент" not in b["url"] and "%D0" not in b["url"], (where, "запрос в адрес не попадает", b["url"])
+                pg.click(x)
+                pg.reload(wait_until="load")
+                pg.wait_for_timeout(500)
+                assert pg.evaluate("(s) => document.querySelector(s).hidden", box), (where, "закрыл — и после обновления закрыто")
+            assert not pg.errors, (size, pg.errors[:3])
         finally:
             ctx.close()
 

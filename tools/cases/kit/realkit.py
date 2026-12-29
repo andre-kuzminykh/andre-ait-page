@@ -104,12 +104,13 @@ def show(cid, s, e, f, nu, c):
     print('Вопрос: %s\nХук: %s\nas_is: %s\nto_be: %s\nhuman: %s\nagents: %s\nsystems: %s' % (c[3], c[15], c[6], c[7], c[8], ' · '.join(c[9]), c[10]))
     P = SY.plan(f, *c[11:14])
     for part, k, L in (('ops', 'a', 'O'), ('tobe', 'b', 'T')):
-        lane = SY.Lane(f[part], k, f['unit'], P['scale'])
-        big = iter(SY.run('ru', [t for x, t in zip(f[part], lane.end) if not x.get('alt')], f['unit'], lane.total) if P['scale'] else ())
+        w = P.get('work')   # цифра результата — часы работы: крупно у шага — часы людей на одну штуку (FR-SITE362)
+        lane = SY.Lane(SY.labor(f[part], k), k, 'work', True, P['same'][k == 'b']) if w else SY.Lane(f[part], k, f['unit'], P['scale'])
+        big = iter(SY.run('ru', [t for x, t in zip(f[part], lane.end) if not x.get('alt')], 'work' if w else f['unit'], lane.total) if P['scale'] else ())
         for i, x in enumerate(f[part]):
             q = next(big) if P['scale'] and not x.get('alt') else None
             own = SY.clock('ru', x[k][0] * (SY.DAY['day'] if f['unit'] == 'day' else 60), f['unit'], 0) if x.get(k) else None
-            at = '«%s»' % x['alt'][0] if x.get('alt') else 'прошло %s %s, %s ч' % (q['n'], q['w'], x[k][1]) if q and x.get(k) else '%s %s, %s ч' % (own['n'], own['w'], x[k][1]) if own else 'без времени'
+            at = '«%s»' % x['alt'][0] if x.get('alt') else '%s %s %s, %s ч' % ('людей' if w else 'прошло', q['n'], q['w'], x[k][1]) if q and x.get(k) and not x.get('off') else '%s %s, %s ч' % (own['n'], own['w'], x[k][1]) if own else 'без времени'
             print(' %s%d [%s%s] %s — %s: %s' % (L, i, at, ', одновременно' if x.get('par') else '', x['w'][0], x['n'][0], x['t'][0]))
     print('end: %s%s' % (f['end'][0], '\nnu (T%d): %s' % (nu['tobe'], nu['ru']) if nu else ''))
     for b in bad:

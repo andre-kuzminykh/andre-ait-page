@@ -12,7 +12,7 @@
 Правки применяются сверху вниз: сначала role и agents, потом тексты — уже с новым именем.
 Число, которого в кейсе ещё нет, — со знаком «!» у адреса (правка фактов, BRIEF-real.md): «md17-02 volume! ru ≈300 заявок в месяц»; показатель —
 before! и after! на обоих языках, вместе с заголовком, хуком и шагами, где он назван.
-В квадратных скобках у шага — число, которое стоит рядом с текстом крупно: [3 минуты] — сам шаг, [прошло 2 дня] — от начала процесса.
+В квадратных скобках у шага — число, которое стоит рядом с текстом крупно: [2 дня с начала], [3 часа работы людей с начала], [всего 30 часов…].
 ⚑ — зацепка: на что посмотреть, а не ошибка. ⚑ и адрес в правку не пишутся.
 """
 import json
@@ -53,7 +53,7 @@ CALQUE = re.compile(r'^(?:(?:Methodologist|Technologist|Logistician|Economist|Se
 
 
 def clocks(lang, cid):
-    """Что стоит крупно у каждого шага — из собранной страницы: {'O1': 'прошло 2 дня'} (правки слов времени не меняют). В кейсе с равными
+    """Что стоит крупно у каждого шага — из собранной страницы: {'O1': '2 дня с начала'} (правки слов времени не меняют). В кейсе с равными
     клетками — часы людей в месяц нарастающим итогом (FR-SITE355): срока самого шага на странице нет, он — в тексте."""
     p = os.path.join(P.ROOT, 'cases', *(['ru'] if lang == 'ru' else []), cid, 'index.html')
     d = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', open(p, encoding='utf-8').read(), re.S).group(1))
@@ -61,7 +61,7 @@ def clocks(lang, cid):
     for i, x in enumerate(st):
         if i != k and 'n' in x:
             a = '%s %s' % (x['n'], x['w'])
-            out['O%d' % i if i < k else 'T%d' % (i - k - 1)] = ('всего ' if lang == 'ru' else 'total ') + a if x.get('h') else '%s %s' % ('прошло' if lang == 'ru' else 'elapsed', a)
+            out['O%d' % i if i < k else 'T%d' % (i - k - 1)] = ('всего ' if lang == 'ru' else 'total ') + a if x.get('h') else a
     return out
 
 
@@ -70,7 +70,7 @@ RESULT = {cid: len(f['ops']) for cid, f in BF.load_flows().items()}     # мес
 
 def again(clock, t):
     """В тексте тот же срок, что стоит рядом крупно: «3 минуты» и «около 3 минут на вопрос»."""
-    m = re.match(r'(?:прошло |elapsed )?([\d.,\u00a0]+) ([a-zа-я]{2,4})', clock or '')
+    m = re.match(r'([\d.,\u00a0]+) ([a-zа-я]{2,4})', clock or '')
     return bool(m and m.group(1) != '0' and re.search(r'(?<![\d.,])%s[ \u00a0-](?:раб\S* |business )?%s' % (re.escape(m.group(1)), m.group(2)[:3]), t))
 
 
