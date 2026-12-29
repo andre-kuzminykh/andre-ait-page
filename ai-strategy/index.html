@@ -848,7 +848,7 @@
   .pb-p .per { display: block; margin-top: 0.35rem; font-size: 13px; line-height: 1.35; color: var(--tx2); }
   .pb-p .req { align-items: flex-end; } .pb-p .req .cur { display: none; } .pb-p .req .num { font-size: calc(var(--nf) * 0.4); line-height: 1.1; letter-spacing: -0.02em; }
   .pb-p .fr, .pb-r .fr { font-weight: 600; color: var(--o2); }
-  .pb-t b { display: block; font-size: 15px; line-height: 1.35; font-weight: 700; color: #fff; }
+  .pb-t b { display: block; font-size: 15px; line-height: 1.35; font-weight: 700; color: #fff; text-wrap: balance; }
   .pb-t > span { display: block; margin-top: 0.3rem; font-size: 13px; line-height: 1.5; color: var(--tx2); text-wrap: pretty; }
   /* что входит — по пунктам (владелец 29.12: «надо по пунктам и сослаться на Нейроний») */
   .pb-i { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
@@ -877,6 +877,8 @@
     #faq .frame { padding-bottom: calc(16px + var(--safe-b, env(safe-area-inset-bottom, 0px))); } }
   /* окно 1024…1179 — компьютер в натуральную величину (владелец 02.12: «так мелко ничего не должно быть»): рамка цен чуть уже */
   @container stage (min-width:1024px) and (max-width:1179px) { .pr-split { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: 3cqw; } .pb-card { --px: 1.1rem; } .pb-r > li:not(:last-child), .pb-a { grid-template-columns: 8.4rem minmax(0, 1fr); } .szs label > span { font-size: 12px; } }
+  /* …и в окне пошире, когда между колонкой и кружком 31rem не помещаются (1280×720, prRoom) — той же раскладкой */
+  @container stage (min-width:1180px) { .pb-sl { --px: 1.1rem; } .pb-sl .pb-r > li:not(:last-child), .pb-sl .pb-a { grid-template-columns: 8.4rem minmax(0, 1fr); } .pb-sl .szs label > span { font-size: 12px; } }
   /* телефон: в кнопках размера — верхняя граница (диапазоны в шесть колонок не помещаются), весь диапазон — в подписи справа */
   @container stage (max-width:767px) {
     #pricing .frame > .inner { margin-top: 0; }
@@ -893,9 +895,20 @@
     .emp { gap: calc(0.4rem - 0.2rem * var(--pq, 0)); margin-top: calc(0.75rem - 0.4rem * var(--pq, 0)); } .sz-l { font-size: 12px; } .sz-l b { display: block; }
     .szs { height: calc(44px - 8px * var(--pq, 0)); border-radius: 13px; } .szs::before { border-radius: 10px; } .szs .lo { display: none; }
     .pb-tk { padding: calc(0.7rem - 0.35rem * var(--pq, 0)) 0 calc(0.8rem - 0.35rem * var(--pq, 0)); font-size: 12px; }
+    /* плотнее некуда (fitPricing): первые два пункта — в одну строку, и сама рамка мельчает меньше */
+    .pb-card.tw .pb-i { display: flex; flex-wrap: wrap; column-gap: 0.9rem; }
   }
+  /* телефон 360 px: поля рамки у́же — «Работа ИИ-сотрудников →» и «Проверяете на своём деле» входят в строку */
+  @container stage (max-width:374px) { .pb-card { --px: 0.55rem; } .pb-r > li:not(:last-child), .pb-a { grid-template-columns: 6.4rem minmax(0, 1fr); gap: 0 0.5rem; } .pb-a b { gap: 0.4rem; } .pb-i li { gap: 0.3rem; } }
   /* невысокий телефон (iPhone SE, Safari с панелями): рамка цен без надзаголовка — кнопка под ней над кружком, там же, где у других блоков */
   @container stage (max-width:767px) and (max-height:700px) { #pricing .kicker { display: none; } }
+  /* одна колонка шире телефона (планшет стоя, небольшое окно): плотнее — так же; невысокое окно (800×600, 900×660) — без надзаголовка,
+     иначе кнопка под рамкой уходила за низ экрана (FR-SITE345) */
+  @container stage (min-width:768px) and (max-width:1023px) {
+    .pr-split { gap: calc(clamp(1.2rem, 3cqh, 2rem) - 0.5rem * var(--pq, 0)); } #cv .pr-split > .cta-v { margin-top: calc(clamp(1.1rem, 3cqh, 1.6rem) * (1 - var(--pq, 0))); }
+    .pb-card.tw .pb-i { display: flex; flex-wrap: wrap; column-gap: 1.1rem; }
+  }
+  @container stage (min-width:768px) and (max-width:1023px) and (max-height:700px) { #pricing .kicker { display: none; } }
   /* маленькое окно шире телефона (640×520): без надзаголовка — рамка над кружком и без прокрутки (FR-SITE345) */
   @container stage (min-width:601px) and (max-width:767px) and (max-height:560px) { #pricing .kicker { display: none; } }
   /* ===== 9. вопросы ===== */
@@ -1009,6 +1022,8 @@
   .cs-q input::-webkit-search-cancel-button { display: none; }
   .cs-q button { width: 40px; height: 40px; flex: 0 0 auto; border: 0; border-radius: 50%; background: #fff; color: #0d0b12; cursor: pointer; font-size: 13px; }
   @container stage (max-width:767px) { .cs-q { margin-left: auto; margin-right: auto; } .cs-q input { font-size: 16px; } .cs-q input::placeholder { font-size: 14px; } }
+  /* телефон 360 px (почти все Android): строка поиска — той же ширины, что кнопки (FR-SITE346), подсказка входит целиком */
+  @container stage (max-width:374px) { .cs-q { gap: 0.4rem; padding-left: 1rem; } }
   /* место строки поиска в мобильной версии главной (FR-SITE219, стили — в начале, у главной); на компьютере и у других страниц — пустое
      и скрыто, поиск под заголовком */
   .cs-v { display: none; }
@@ -1683,7 +1698,7 @@
           <ul class="pb-r">
             <li>
               <span class="pb-p"><span class="pr-row"><span class="cur">$</span><span class="num">0</span></span><span class="per fr" data-i18n="pb.free">free</span></span>
-              <span class="pb-t"><b data-i18n="pb.s1">Assessment and first process</b><span data-i18n="pb.d1">Try it on your own work</span></span>
+              <span class="pb-t"><b data-i18n="pb.s1">Assessment and first process</b><span data-i18n="pb.d1">Try it on your own work</span></span>
             </li>
             <li class="pb-1">
               <span class="pb-p"><span class="pr-row" id="pb-row"><span class="cur">$</span><span class="num" id="pb-num">99</span></span><span class="per" data-i18n="pb.per">one-time</span></span>
@@ -1970,7 +1985,7 @@
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
     's8.k': 'Pricing', 's8.h': '<span class="l"><span class="go">Once</span> for the plan<span class="hc">,</span></span><span class="l"><span class="pv">then</span> for the work</span>', 's8.step1': 'Employees now',
-    'pb.free': 'free', 'pb.s1': 'Assessment and first process', 'pb.d1': 'Try it on your own work',
+    'pb.free': 'free', 'pb.s1': 'Assessment and first process', 'pb.d1': 'Try it on your own work',
     'pb.per': 'one-time', 'pb.s2': 'Analysis and plan', 'pb.i1': 'Process map', 'pb.i2': 'Playbook', 'pb.i3': '<span class="nw">Ready-to-work</span> <span class="nw">AI employees</span>', 'pb.i4': 'in Neuronium',
     'pb.solo': 'Solo', 'pb.pm': 'a month and up', 'pb.s3': 'AI employees at work', 'pb.d3': 'In Neuronium, credits based on workload',
     's9.h': '<span class="l">From <span class="go">AI assessment</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
@@ -2310,9 +2325,9 @@
      «FAQ тоже… Надо там по центру»): левая колонка — где стояла, карточка цен и список вопросов — по центру правой части экрана, как
      рисунки других экранов (между правым краем текста и правым краем экрана). Заходит на кружок справа внизу — встаёт левее ровно на
      нужное, не ближе отступа колонок к тексту (список вопросов растёт вниз до низа экрана — у него проверка по всей высоте) */
-  function deskSide(sp, txt, el, full) {
+  function deskSide(sp, txt, el, full, gp) {
     var fr = sp.closest('.frame'), bub = $('#bubble-probe'); if (!fr || !el || !txt) return;
-    var Wf = fr.offsetWidth, g = parseFloat(getComputedStyle(sp).columnGap) || 0, te = frOff(txt, fr).x + txt.offsetWidth, p = frOff(el, fr),
+    var Wf = fr.offsetWidth, g = gp != null ? gp : parseFloat(getComputedStyle(sp).columnGap) || 0, te = frOff(txt, fr).x + txt.offsetWidth, p = frOff(el, fr),
         w, x;
     /* список вопросов — не шире места от текста до кружка */
     if (full) { el.style.width = ''; if (bub && bub.offsetWidth) el.style.width = Math.max(320, Math.min(el.offsetWidth, Math.floor(rr(bub).left - 24 - te - g))) + 'px'; }
@@ -4404,14 +4419,29 @@
     var a = $('#pb-go'), v = $('#pricing .cta-v, #pricing .cta-u'), h = $('#pricing .cta-s'); if (!a || !v || !h) return;
     var to = CV().m ? v : h; if (a.parentNode !== to) to.appendChild(a);
   }
+  /* компьютер: рамка цен — не под кружком. Колонка слева у всех блоков одна (FR-SITE346), и в окне 1024…1340 px между ней и кружком рамке в
+     31rem тесно. Хватает на 26,5rem (с отступом от колонки не меньше 28 px) — рамка у́же (.pb-sl), не хватает — вся встаёт выше кружка:
+     возвращает её нижнюю границу, плотнее её делает fitPricing. side._g — отступ от колонки для deskSide */
+  function prRoom(card, fr) {
+    var r = card.parentNode, t = $('#pricing .pr-h'), b = $('#bubble-probe'), min = 26.5 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16), g, W;
+    r.style.width = r.style.top = r.style.left = ''; r._g = null; card.classList.remove('pb-sl');
+    if (CV().m || SW() < 1024 || !t || !b || !b.offsetWidth) return null;
+    g = parseFloat(getComputedStyle(r.parentNode).columnGap) || 0; W = Math.floor(rr(b).left - 24 - frOff(t, fr).x - t.offsetWidth - g);
+    if (W >= r.offsetWidth) return null;
+    if (W + g - 28 < min) return rr(b).top - 24;
+    r._g = Math.min(g, W + g - min); r.style.width = Math.max(W, min) + 'px'; card.classList.add('pb-sl'); return null;
+  }
   /* цены без прокрутки (FR-SITE95, ред. FR-SITE346): не помещается по высоте или кнопка под рамкой задевает кружок — рамка плотнее (--pq,
-     ровно на нужное), не хватило — мельче сама рамка (телефон — не мельче 0,86: владелец 02.12 «всё мелко, ничего не видно»). Кнопка не
+     ровно на нужное), не хватило — на телефоне первые два пункта в одну строку (.tw) и мельче сама рамка (телефон — не мельче 0,85:
+     владелец 02.12 «всё мелко, ничего не видно»), но не мельче, чем надо: строки от этого сходятся и место остаётся. Кнопка не
      ужимается: она на всех экранах одной величины. Не хватило и так (iPhone SE в Safari с панелями) — кнопка левее кружка (ctaClear), как
      под рисунками. На телефоне группа встаёт по середине места над кружком, как у других экранов (mobLayout) */
   function fitPricing() {
     var sl = $('#pricing'), fr = $('#pricing .frame'), inn = fr && fr.firstElementChild, card = $('#pricing .pb-card'), cv = $('#pricing .cta-v'); if (!inn || !card) return;
-    prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; inn.style.marginTop = ''; if (cv) ctaClear(sl, cv, true); fitPrices();
-    var m = CV().m, q, z, h, n0, n1, i, over = function () { return Math.max(0, fr.scrollHeight - fr.clientHeight, m && cv ? ctaNeed(sl, cv) : 0); };
+    prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = ''; if (cv) ctaClear(sl, cv, true);
+    var m = CV().m, side = card.parentNode, bot = prRoom(card, fr), top = (parseFloat(getComputedStyle($('#cv')).getPropertyValue('--hdr')) || 66) + 14, q, z, h, n0, n1, i,
+        over = function () { return Math.max(0, fr.scrollHeight - fr.clientHeight, m && cv ? ctaNeed(sl, cv) : 0, bot != null ? side.offsetHeight - (bot - top) : 0); };
+    fitPrices();
     n0 = over();
     if (n0 > 0) {
       sl.style.setProperty('--pq', '1'); n1 = over();
@@ -4419,10 +4449,15 @@
         for (q = Math.max(0.05, Math.min(1, Math.ceil(n0 / Math.max(n0, 160) * 20) / 20)), i = 0; q > 0 && i < 20; q -= 0.05, i++) { sl.style.setProperty('--pq', q.toFixed(2)); if (over() > 0) break; }
         for (; q < 1; q += 0.05) { sl.style.setProperty('--pq', q.toFixed(2)); if (over() <= 0) break; }
         if (q >= 1) sl.style.setProperty('--pq', '1');
-      }
-      for (z = 1, i = 0; i < 5 && (n1 = over()) > 0 && z > (m ? 0.86 : 0.5); i++) { h = card.offsetHeight * z; z = Math.max(m ? 0.86 : 0.5, z * (h - n1 - 0.5) / h); card.style.zoom = z.toFixed(4); }
+      } else if (m) card.classList.add('tw');
+      for (z = 1, i = 0; i < 5 && (n1 = over()) > 0 && z > (m ? 0.85 : 0.5); i++) { h = card.offsetHeight * z; z = Math.max(m ? 0.85 : 0.5, z * (h - n1 - 0.5) / h); card.style.zoom = z.toFixed(4); }
+      if (z < 1) for (i = 0; i < 14 && over() <= 0; i++) { h = z; z = Math.min(1, z + 0.01); card.style.zoom = z.toFixed(4); if (over() > 0) { z = h; card.style.zoom = z.toFixed(4); break; } if (z >= 1) break; }
     }
-    if (!m) return;
+    if (!m) {
+      if (bot != null && (h = frOff(side, fr).y + side.offsetHeight - bot) > 0.5) side.style.top = -Math.round(h) + 'px';
+      if (G && SW() >= 1024) deskSide(side.parentNode, $('#pricing .pr-h'), side, false, side._g);
+      return;
+    }
     var off = function (e) { return frOff(e, fr).y; }, last = cv && cv.offsetHeight ? cv : card, bt = bubTop(sl), y = off(last) + last.offsetHeight,
         lim = bt != null ? bt : fr.clientHeight - (parseFloat(getComputedStyle(fr).paddingBottom) || 0), sh = Math.floor((lim - y) / 2);
     if (cv) cv.style.marginTop = '';

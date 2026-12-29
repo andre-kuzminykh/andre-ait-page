@@ -1,5 +1,5 @@
-// Замер экранов «Цены» и FAQ на всех размерах, RU и EN: рамка цен целиком на экране, кнопка не под кружком с лицом, высота рамки
-// не скачет от размера компании; каждый из восьми ответов FAQ раскрывается без прокрутки (NFR-SITE117, FR-SITE329, FR-SITE331).
+// Замер экранов «Цены» и FAQ на всех размерах, RU и EN: рамка цен целиком на экране, ни кнопка, ни слова в рамке не под кружком с
+// лицом, высота рамки не скачет от размера компании; каждый из восьми ответов FAQ раскрывается без прокрутки (NFR-SITE117, FR-SITE329, FR-SITE331).
 //
 //   python3 -m http.server 8765 --bind 127.0.0.1      — сайт из корня репозитория, в фоне
 //   node tools/qa/fit.js pricing & node tools/qa/fit.js faq; wait    — по полминуты каждый; без слова — оба подряд
@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://127.0.0.1:8765';
 const WHAT = process.argv[2] ? [process.argv[2]] : ['pricing', 'faq'];
 const SIZES = [[320, 568, 1], [360, 640, 1], [375, 667, 1], [390, 664, 1], [390, 844, 1], [430, 932, 1], [820, 1180, 1], [844, 390, 1],
-  [1024, 600, 0], [1024, 768, 0], [1280, 720, 0], [1280, 800, 0], [1440, 900, 0], [1920, 1080, 0], [2560, 1440, 0]];
+  [1024, 600, 0], [1024, 768, 0], [1180, 820, 0], [1280, 720, 0], [1280, 800, 0], [1366, 768, 0], [1440, 900, 0], [1920, 1080, 0], [2560, 1440, 0]];
 
 const pricing = async () => {
   const wait = ms => new Promise(r => setTimeout(r, ms)), box = e => e.getBoundingClientRect(), bad = [], hs = [], prices = [];
@@ -22,6 +22,11 @@ const pricing = async () => {
     const c = box(card); hs.push(Math.round(c.height * 10) / 10); prices.push(document.querySelector('#pb-num').textContent);
     if (innerHeight > 400 && (c.top < 0 || c.bottom > innerHeight + 1)) bad.push('рамка за краем экрана при ' + inp.value);
     if (gap(box(go)) < 0) bad.push('кнопка под кружком при ' + inp.value);
+    if (innerHeight > 400) for (const e of card.querySelectorAll('.pb-p, .pb-t b, .pb-t > span, .pb-i li, .emp, .pb-tk')) {
+      const g = document.createRange(); g.selectNodeContents(e);
+      if ([...g.getClientRects()].some(r => r.width && gap(r) < 4)) { bad.push('под кружком «' + e.textContent.trim().slice(0, 24) + '»'); break; }
+      if ([...g.getClientRects()].some(r => r.width && r.right > c.right - 6)) { bad.push('за краем рамки «' + e.textContent.trim().slice(0, 24) + '»'); break; }
+    }
     const over = [...card.querySelectorAll('*')].filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline');
     if (over.length) bad.push('не помещается: ' + (over[0].className || over[0].id));
   }
