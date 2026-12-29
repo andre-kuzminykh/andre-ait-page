@@ -2575,7 +2575,7 @@ def test_private_contour_scene():
     pc = js[js.index("  function pcGeo("):js.index("  /* «Плейбук» продолжает «Маппинг»")]
     assert "var g = dpGeo(W, H), e = pkEdge(W)" in pc and "dpSys(d, g, W, H, true)" in pc and "agHTML(L, 'hg on', '100%', g)" in pc
     # слова: стена и модель — на двух языках, четыре подписи без цены и без «поддержки»
-    assert "co: 'Ваша компания', md: 'Своя модель'" in js and "co: 'Your company', md: 'Your own model'" in js
+    assert "co: 'Ваша компания', md: 'Своя модель'" in js and "co: 'Your company', md: 'Your model'" in js
     caps = {"ru": ["Всё то же — внутри вашего контура", "Модель тоже ваша", "Наружу не уходит ничего", "Мы устанавливаем и передаём вам"],
             "en": ["The same team, now inside your walls", "The model is yours too", "Nothing gets out", "We install it and hand it over to you"]}
     for lg in caps:
