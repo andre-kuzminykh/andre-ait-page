@@ -1703,9 +1703,9 @@ def test_hero_has_no_subtitle():
     txt = hero[hero.index('<div class="hero-txt">'):hero.index('<div class="hint"')]
     # ред. 07.12 (FR-SITE285): над заголовком — надпись, как у других экранов; между заголовком и кнопкой — по-прежнему ничего
     assert re.findall(r'<(h1|p|a)\b', txt) == ["p", "h1", "a"], "надпись, заголовок и кнопка — между заголовком и кнопкой ничего"
-    # ред. 29.12 (FR-SITE356): кнопка одна, «Узнать больше» — строкой под ней, а не второй кнопкой рядом
+    # ред. 29.12 (FR-SITE356): кнопка одна, «Узнать больше» — строкой под ней и без стрелки, а не второй кнопкой рядом
     assert '<div class="hero-b st d2"><a class="btn cta-s" href="https://strategy.andre.technology/?pkg=interview' in txt
-    assert txt.count("<button") == 1 and '<button type="button" class="link" data-more="hero" aria-haspopup="dialog"><span data-i18n="more">Узнать больше</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button></div>' in txt
+    assert txt.count("<button") == 1 and '<button type="button" class="link" data-more="hero" aria-haspopup="dialog"><span data-i18n="more">Узнать больше</span></button></div>' in txt
     assert "  .hero-sub { margin: 0;" in html and ".hero-sub.pb-sub" in _read("ai-strategy/index.html") and ".hero-sub.cv-sub" in _read("about/index.html")
 
 
