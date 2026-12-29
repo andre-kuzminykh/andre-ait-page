@@ -1064,6 +1064,16 @@ def test_render_conclusion_two_lines():
                 _clean(pg, where)
             finally:
                 ctx.close()
+    # на телефоне короткое слово не остаётся в строке одно: “Pricing and scope / stay / with the owner” (так было у каждой второй английской страницы)
+    for cid in ("sm02-09", "lg06-02", "lg09-04", "lg10-10", "lg03-08"):
+        ctx, pg = _open("en", cid, (390, 844))
+        try:
+            pg.evaluate("() => document.fonts.ready")
+            r = pg.evaluate("""() => [...document.querySelectorAll('.end .ln')].map((l) => { const g = document.createRange(), n = l.firstChild; g.selectNodeContents(n);
+              const w = {}; for (const b of g.getClientRects()) if (b.width > 1) w[Math.round(b.top)] = (w[Math.round(b.top)] || 0) + b.width; return Object.values(w); })""")
+            assert any(len(w) > 1 for w in r) and all(w[-1] > .4 * max(w) for w in r), (cid, r)
+        finally:
+            ctx.close()
 
 
 # самая высокая полоса экрана, на которой ничего не видно: буквы, снимки, бруски и точки — по их настоящему месту

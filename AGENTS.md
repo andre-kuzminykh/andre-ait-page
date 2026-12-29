@@ -48,7 +48,8 @@
   Тексты кейсов — естественная речь на двух языках (FR-SITE354): правила и приёмы — `tools/cases/kit/BRIEF-lang.md`, прочитать и поправить —
   `langkit.py` (`show`, `apply`, `sample`), время и порядок шагов под заголовок — `timekit.py`, что вычитано — `lang-review.md`, всё там же.
   Реалистично, без примет одной страны, инструменты — общими словами (FR-SITE357): критерии и таблица замен — `BRIEF-real.md`, кейс с расчётом и находки по
-  каталогу — `realkit.py show|scan`; число, которое похоже на ошибку, но верно, — в `real-ok.json` с причиной, иначе тест не проходит.
+  каталогу — `realkit.py show|scan`; число, которое похоже на ошибку, но верно, — в `real-ok.json` с причиной, иначе тест не проходит. Труд в месяц —
+  по мировым ставкам: 25 ₽ ставки `r` — $1 (`RATE_RUB` в `build_case_flows.py`, FR-SITE358). Чужие названия понимает только поиск: `say` в `sem.js`.
   После любой правки слоёв — `tools/cases/kit/rebuild.sh`: отпечатки, индексы, поиск, страницы одной командой; слои правятся под замком
   (`tools/case_layers.py`), поэтому несколько помощников могут работать сразу.
   Картинка каждого сценария `assets/cases/img/<id>.jpg` (1600 × 900) — на титуле страницы кейса, в превью ссылки (`og:image`) и в окне
@@ -110,7 +111,7 @@
    `git clone -b claude/gracious-ptolemy-n6q6gj https://github.com/andre-kuzminykh/andre-ai-cases ../andre-ai-cases`
    (без неё `build_cases.py` не собирает, а тест сверки с базой пропускается; страницы кейсов собираются и без неё).
    Незаконченное по главной, ценам, условиям и FAQ — **`HANDOFF-SITE.md`: единственная инструкция** — репозитории и ветки, что сделано
-   (FR-SITE305…357), что делать по шагам, решения владельца; работа — в ветке `claude/modest-archimedes-sev421` (продолжает `claude/friendly-maxwell-blcg5a`), а не в `main`.
+   (FR-SITE305…358), что делать по шагам, решения владельца; работа — в ветке `claude/modest-archimedes-sev421` (продолжает `claude/friendly-maxwell-blcg5a`), а не в `main`.
    По кейсам — `HANDOFF.md`. Оценки персон и снимки — `analysis/README.md` (на сайт не выкладывается, FR-SITE325).
 2. Проверки в браузере в тестах (`test_site`, `test_partners`) — через Python-Playwright той же версии, что у предустановленного
    Chromium (в облачной сессии 08.12 — 1.63.0): `pip install --target <папка> playwright==1.63.0` и `PYTHONPATH=<папка>`;
@@ -141,7 +142,7 @@
    python3 tests/test_partners.py   # сайт партнёров; проверки в Chromium — если есть Playwright
    python3 tests/test_pages.py      # лендинг ИИ-стратегии и «Обо мне» (собраны из главной)
    python3 tests/test_more.py       # окна «Узнать больше» (FR-SITE338, 339, 344); проверки в Chromium — если есть Playwright
-   python3 tests/test_cases.py      # страницы кейсов, их данные и картинки (FR-SITE288…299, 351…357); Node и Chromium — если есть
+   python3 tests/test_cases.py      # страницы кейсов, их данные и картинки (FR-SITE288…299, 351…358); Node и Chromium — если есть
    python3 tools/build_pages.py --check && python3 tools/build_cases.py --check && python3 tools/build_case_pages.py --check
    python3 tools/build_case_flows.py --check   # пошаговые данные кейсов целы и сверены со сценариями
    python3 tools/build_case_images.py --check  # картинка у каждого сценария (при andre-ai-cases рядом — и свежая)
