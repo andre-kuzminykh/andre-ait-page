@@ -3,7 +3,10 @@
 // Ретранслятор форм подменён ответом {ok:true} — владельцу в Telegram и на почту ничего не уходит (FR-SITE283).
 //
 // Запуск: сайт — `python3 -m http.server 8765 --bind 127.0.0.1` из корня репозитория, затем
-//   node tools/personas/walk.js olga igor dmitry sarah
+//   node tools/personas/walk.js olga igor dmitry sarah lena mark anna
+// Каждого — и с компьютера, и с телефона: дописать устройство, node tools/personas/walk.js olga:web olga:mobile …
+// (владелец 29.12: «пройти симулированными пользователями по вебу, по мобиле, чтобы все прошли, оставили свой фидбэк»).
+// Порядок обхода и анкета отзыва — HANDOFF-SITE.md, раздел 0.4.
 // Скриншоты и log.json (тексты экранов, ответы FAQ, выдача поиска, ошибки консоли) — в $OUT/<персона>/ (по умолчанию /tmp/personas).
 // Значки — со своего домена (FR-SITE326), отдельный пакет Font Awesome больше не нужен.
 // Оценку ставит агент, читая скриншоты и log.json глазами персоны, — скрипт её не считает.
@@ -32,6 +35,18 @@ const PERSONAS = {
     ctx: { viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, locale: 'en-US' },
     mobile: false, query: 'client reporting for marketing agency', msg: 'Hi, we are a 40-person marketing agency. Interested in automating client reporting.', contact: 'sarah@example.com', emp: 40,
   },
+  lena: { // соло-эксперт, работает одна, телефон: ступень «Соло»
+    ctx: { viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: 'ru-RU' },
+    mobile: true, query: 'контент-план посты', msg: 'Я одна: веду клиентов, посты и бухгалтерию. Что из этого можно отдать ИИ?', contact: '@lena_test', emp: 1,
+  },
+  mark: { // фаундер сервиса в Лондоне, 12 человек, телефон, английский
+    ctx: { viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: 'en-GB' },
+    mobile: true, query: 'customer support replies', msg: 'Hi, 12-person SaaS in London. Support and onboarding eat all our time. What would we start with?', contact: 'mark@example.com', emp: 12,
+  },
+  anna: { // финансовый директор производственной компании в ЕС, 120 человек, ноутбук, английский
+    ctx: { viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1, locale: 'en-IE' },
+    mobile: false, query: 'monthly management report', msg: 'We are 120 people in the EU. Interested in reporting and invoices. Where does our data live?', contact: 'anna@example.com', emp: 120,
+  },
 };
 
 async function swipe(page, cdp, up) {
@@ -52,8 +67,16 @@ async function textOf(page) {
   });
 }
 
-async function run(name) {
-  const P = PERSONAS[name];
+/* та же персона на другом устройстве: телефон 390×844 или ноутбук 1440×900; язык остаётся её */
+function on(P, dev) {
+  if (!dev || P.mobile === (dev === 'mobile')) return P;
+  const locale = P.ctx.locale;
+  return dev === 'mobile' ? { ...P, mobile: true, ctx: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale } }
+    : { ...P, mobile: false, ctx: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale } };
+}
+
+async function run(arg) {
+  const [who, dev] = arg.split(':'), name = arg.replace(':', '-'), P = on(PERSONAS[who], dev);
   const dir = path.join(OUT, name); fs.mkdirSync(dir, { recursive: true });
   const log = { name, console: [], pageErrors: [], failed: [], external: new Set(), steps: [], bytes: 0 };
   const browser = await chromium.launch();
@@ -96,9 +119,9 @@ async function run(name) {
   await page.goto(BASE + '/?v=' + Date.now() + '#pricing', { waitUntil: 'load' }); await sleep(3000);
   const onPricing = await page.evaluate(() => document.querySelector('.slide.on') && document.querySelector('.slide.on').id);
   if (onPricing === 'pricing') {
-    // размер компании — четыре ступени (FR-SITE329): первая, в которую помещается персона, иначе «250+»
+    // размер компании — ступени (FR-SITE347): первая, в которую помещается персона, иначе «250+»
     const sizes = await page.$$eval('#emp-s input', els => els.map(e => +e.value));
-    const size = sizes.find(v => P.emp <= v && v < 250) || 250;
+    const size = sizes.find(v => P.emp <= v) || sizes[sizes.length - 1];
     await page.click('#emp-s label:has(input[value="' + size + '"])'); await sleep(800);
     log.pricing = await page.evaluate(() => document.querySelector('#pricing').innerText.replace(/\n+/g, ' | ').slice(0, 1500));
     await page.screenshot({ path: path.join(dir, '20-pricing-emp.png') });
@@ -123,7 +146,7 @@ async function run(name) {
   log.heroText = await page.evaluate(() => document.querySelector('#hero').innerText.replace(/\n+/g, ' | ').slice(0, 800));
   // окна «Узнать больше» (FR-SITE338): открыть настоящей кнопкой блока, пролистать, записать заголовок и куда ведёт кнопка, закрыть
   log.windows = [];
-  for (const id of ['hero', 'maturity', 'mapping', 'playbook', 'deploy', 'support', 'pricing']) {
+  for (const id of await page.evaluate(() => Array.from(document.querySelectorAll('.slide')).filter(s => s.querySelector('[data-more="' + s.id + '"]') && document.querySelector('.lm-p[data-lm="' + s.id + '"]')).map(s => s.id))) {
     await page.goto('about:blank'); await page.goto(BASE + '/#' + id, { waitUntil: 'load' }); await sleep(1800);
     await page.click(`#${id} [data-more]:visible`); await sleep(id === 'mapping' ? 5200 : 2600);
     await page.screenshot({ path: path.join(dir, `22-win-${id}.png`) });
