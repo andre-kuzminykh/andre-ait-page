@@ -177,16 +177,19 @@ async function run(arg) {
     await sleep(3500);
     log.caseUrl = page.url();
     await page.screenshot({ path: path.join(dir, '23-case-top.png') });
-    const H = await page.evaluate(() => document.documentElement.scrollHeight);
-    log.caseHeight = H;
-    const vh = P.ctx.viewport.height;
-    let k = 0;
-    for (let y = vh; y < H && k < 6; y += Math.round(H / 6), k++) {
-      await page.mouse.wheel(0, Math.round(H / 6)); await sleep(1600);
-      await page.screenshot({ path: path.join(dir, '24-case-' + k + '.png') });
+    log.caseHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+    // страница кейса нового вида (FR-SITE351) — по местам: вопрос, каждый шаг процесса, часы людей, вывод, похожие, предложение
+    const N = await page.evaluate(() => document.querySelectorAll('.sx li').length);
+    log.caseSteps = N;
+    for (const at of ['.ask', ...Array.from({ length: N }, (_, k) => k), '.num', '.end', '.rel', '.fin']) {
+      await page.evaluate(a => {
+        const R = document.querySelector('#run').getBoundingClientRect(), n = document.querySelectorAll('.sx li').length;
+        if (typeof a === 'number') return scrollTo(0, R.top + scrollY + (R.height - innerHeight) * (a + .5) / n);
+        const r = document.querySelector(a).getBoundingClientRect(); scrollTo(0, r.top + scrollY - Math.max(0, (innerHeight - r.height) / 2));
+      }, at);
+      await sleep(at === '.num' ? 3000 : 1300);
+      await page.screenshot({ path: path.join(dir, '24-case-' + (typeof at === 'number' ? 'step' + String(at + 1).padStart(2, '0') : at.slice(1)) + '.png') });
     }
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await sleep(1500);
-    await page.screenshot({ path: path.join(dir, '25-case-end.png') });
     log.caseText = await page.evaluate(() => document.body.innerText.replace(/\n{2,}/g, '\n').slice(0, 5000));
     log.caseOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     await page.goBack().catch(() => {}); await sleep(2500);

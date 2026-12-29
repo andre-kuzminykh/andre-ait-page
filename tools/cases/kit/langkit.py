@@ -3,6 +3,7 @@
 видит читатель новой страницы, — только то, что на ней стоит, по порядку, русский и английский рядом.
   python3 langkit.py show <подсегмент> …      — что прочитать и поправить
   python3 langkit.py apply <файл правок> …    — проверить правки и внести в слои сайта (через neukit): всё или ничего
+  python3 langkit.py left <подсегмент> …      — только строки, где ⚑ ещё осталась
   python3 langkit.py sample <сколько> [зерно] — случайные кейсы со всего каталога: послушать, как звучит
   python3 langkit.py stats [подсегмент …]     — сколько строк с зацепками осталось
 Правка — строка файла: «<кейс> <адрес> <ru|en> <новый текст целиком>», например «md17-02 O3.t ru Доступ и записи раздавал вручную.»
@@ -109,6 +110,17 @@ def lines(lang, c, f, nu):
     yield 'end', f['end'][li]
     if nu:
         yield 'nu', nu[lang]
+
+
+def left(cid, idx, flows, nu):
+    """Что ещё с ⚑: кейс, адрес, язык, кто и заголовок шага, текст."""
+    for lang in ('ru', 'en'):
+        who, name, big = '', '', clocks(lang, cid)
+        for addr, t in lines(lang, idx[lang][cid], flows[cid], nu.get(cid)):
+            who, name = t if addr.endswith('.w') else who, t if addr.endswith('.n') else name
+            fl = flags(lang, addr, t, who, name, big.get(addr[:-2]))
+            if fl:
+                print('%s %s %s  %s | %s [%s]: %s%s' % (cid, addr, lang, who, name, big.get(addr[:-2], '—'), t if addr.endswith('.t') else '', fl))
 
 
 def dump(cid, idx, flows, nu):
@@ -293,10 +305,10 @@ def main(argv):
     if argv[0] == 'apply':
         return sys.exit(0 if apply(argv[1:]) else 1)
     idx, flows, nu = fresh()
-    if argv[0] == 'show':
+    if argv[0] in ('show', 'left'):
         for sub in argv[1:]:
             for cid in sorted(c for c in flows if c.split('-')[0] == sub or c == sub):
-                dump(cid, idx, flows, nu)
+                (dump if argv[0] == 'show' else left)(cid, idx, flows, nu)
     elif argv[0] == 'sample':
         rnd = random.Random(int(argv[2]) if len(argv) > 2 else 1)
         for cid in rnd.sample(sorted(flows), int(argv[1])):

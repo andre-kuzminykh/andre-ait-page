@@ -25,6 +25,9 @@
 import argparse, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+import case_layers  # noqa: E402 — один писатель слоёв за раз (FR-SITE354)
+
 FLOW_DIR = os.path.join(ROOT, 'tools', 'cases', 'flow')
 CYR = re.compile('[А-Яа-яЁё]')
 AGENT_RU, AGENT_EN = re.compile(r'агент(у|ам)$'), re.compile(r'to the agents?$')
@@ -131,14 +134,15 @@ def totals(f):
 
 def stamp(idx):
     """Отпечатки русского текста в данных схем — после того как схемы сверены с текущими сценариями."""
-    for fn in sorted(os.listdir(FLOW_DIR)):
-        if not fn.endswith('.json'):
-            continue
-        p = os.path.join(FLOW_DIR, fn)
-        d = json.load(open(p, encoding='utf-8'))
-        for cid, f in d.items():
-            f['ru'] = ru_print(idx['ru'][cid])
-        open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
+    with case_layers.locked():
+        for fn in sorted(os.listdir(FLOW_DIR)):
+            if not fn.endswith('.json'):
+                continue
+            p = os.path.join(FLOW_DIR, fn)
+            d = json.load(open(p, encoding='utf-8'))
+            for cid, f in d.items():
+                f['ru'] = ru_print(idx['ru'][cid])
+            case_layers.write(p, json.dumps(d, ensure_ascii=False, indent=2) + '\n')
 
 
 def ready(idx=None):

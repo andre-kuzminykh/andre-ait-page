@@ -33,6 +33,7 @@ import argparse, ast, hashlib, html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_case_pages  # noqa: E402 — страницы кейсов для поисковиков (FR-SITE287)
+import case_layers  # noqa: E402 — один писатель слоёв за раз (FR-SITE354)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EN_DIR = os.path.join(ROOT, 'tools', 'cases', 'en')
@@ -335,17 +336,18 @@ def marquee(data, en):
 
 def stamp(subs, data):
     """Отпечатки русского текста в переводах — после того как переводы сверены с текущими сценариями."""
-    for code, items in sorted(data.items()):
-        p = os.path.join(EN_DIR, code + '.json')
-        if not os.path.exists(p):
-            continue
-        t = json.load(open(p, encoding='utf-8'))
-        t['sub']['ru'] = fingerprint(list(subs[code]))
-        by = {s['id']: s for s in items}
-        for x in t['items']:
-            if x['id'] in by:
-                x['ru'] = ru_print(by[x['id']])
-        write_en(p, t)
+    with case_layers.locked():
+        for code, items in sorted(data.items()):
+            p = os.path.join(EN_DIR, code + '.json')
+            if not os.path.exists(p):
+                continue
+            t = json.load(open(p, encoding='utf-8'))
+            t['sub']['ru'] = fingerprint(list(subs[code]))
+            by = {s['id']: s for s in items}
+            for x in t['items']:
+                if x['id'] in by:
+                    x['ru'] = ru_print(by[x['id']])
+            write_en(p, t)
 
 
 def write_en(p, t):
@@ -353,9 +355,7 @@ def write_en(p, t):
     lines = ['{"code": %s, "sub": %s, "items": [' % (json.dumps(t['code']), json.dumps(t['sub'], ensure_ascii=False))]
     lines.append(',\n'.join(' ' + json.dumps(x, ensure_ascii=False) for x in t['items']))
     lines.append(']}\n')
-    with open(p + '.new', 'w', encoding='utf-8') as fh:   # подменой: переводы читают и правят сразу несколько помощников
-        fh.write('\n'.join(lines))
-    os.replace(p + '.new', p)
+    case_layers.write(p, '\n'.join(lines))
 
 
 def main():

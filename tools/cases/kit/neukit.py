@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 sys.path.insert(0, HERE)
 import build_cases as B  # noqa: E402
 import build_case_flows as BF  # noqa: E402
+import case_layers  # noqa: E402
 import nukit as NK  # noqa: E402
 
 CYR = re.compile('[А-Яа-яЁё]')
@@ -246,6 +247,11 @@ STEP = re.compile(r'^([OT])(\d+)\.(n|w|t|alt|loop|at|bt)$')
 
 
 def apply(sub, path):
+    with case_layers.locked():   # читаем слой, правим и пишем, пока никто другой его не держит (FR-SITE354)
+        return _apply(sub, path)
+
+
+def _apply(sub, path):
     edits = json.load(open(path, encoding='utf-8'))
     subs, funcs, data, en = load()
     sc = {s['id']: s for s in data[sub]}
@@ -366,9 +372,7 @@ def apply(sub, path):
     for kind, d in (('num', num), ('flow', F), ('nuance', N)):
         p = os.path.join(LAYER, kind, sub + '.json')
         if d or os.path.exists(p):
-            with open(p + '.new', 'w', encoding='utf-8') as fh:   # подменой: рядом тот же слой читает другой помощник
-                fh.write(json.dumps(d, ensure_ascii=False, indent=2) + '\n')
-            os.replace(p + '.new', p)
+            case_layers.write(p, json.dumps(d, ensure_ascii=False, indent=2) + '\n')
     B.write_en(os.path.join(LAYER, 'en', sub + '.json'), ent)
     for x in log:
         print('·', x)
