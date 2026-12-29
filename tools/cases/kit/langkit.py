@@ -80,7 +80,7 @@ def flags(lang, addr, t, who='', name='', clock=''):
         n, body = stems(name), stems(t)
         if len(n) > 1 and sum(x in body for x in n) >= max(2, len(n) * .66):
             out.append('повтор имени шага')
-        w = stems(who)
+        w, body = stems(who), stems(re.sub(r'\bphotos?\b', '', t))     # «photos» у фотографа — не исполнитель
         if w and all(x in body for x in w) and not who.lower().startswith(('агент', 'клиент', 'client')):
             out.append('исполнитель в тексте')
         if lang == 'ru' and FEM.search(who) and re.match(r'[А-ЯЁ][а-яё]+(?:л|лся)\b', t):

@@ -4,7 +4,7 @@
     "unit": "day",
     "title": [
       "Как подбирать замену импортным комплектующим / за 3 недели вместо 12",
-      "How to find a replacement for imported components / in 3 weeks instead of 12"
+      "How to find substitutes for imported parts / in 3 weeks instead of 12"
     ],
     "kc": [
       "срок подбора",
@@ -29,7 +29,7 @@
         "s": 0,
         "n": [
           "Выписать параметры из КД",
-          "Copy specs from drawings"
+          "Pull specs from drawings"
         ],
         "w": [
           "Конструктор",
@@ -42,15 +42,15 @@
           900
         ],
         "t": [
-          "Около 150 импортных позиций в месяц нужно было заменить. Параметры каждой конструктор выписывал из КД и спецификации вручную — по шесть часов на позицию.",
-          "About 150 imported items a month needed replacing. A design engineer copied each one’s parameters from the drawings and specification by hand — six hours per item."
+          "Вручную вычитывал чертежи и спецификацию, по шесть часов на позицию.",
+          "Combed through the drawings and the bill of materials by hand, six hours per part."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Искать по каталогам",
-          "Search catalogs and fairs"
+          "Найти аналоги",
+          "Find substitutes"
         ],
         "w": [
           "Снабженец",
@@ -63,15 +63,15 @@
           4500
         ],
         "t": [
-          "Замену искали по каталогам и выставкам, переписываясь с производителями. Одну и ту же позицию разные заводы холдинга искали независимо друг от друга.",
-          "Replacements were hunted for in catalogs and at trade fairs, with emails to manufacturers. Different plants of the holding searched for the same item independently."
+          "Листал каталоги, ходил по выставкам, переписывался с производителями. Разные заводы искали одно и то же порознь.",
+          "Went through catalogs and trade shows and emailed manufacturers. Different plants hunted for the same part separately."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Сравнить в таблице",
-          "Compare in a spreadsheet"
+          "Сравнить характеристики",
+          "Compare the specs"
         ],
         "w": [
           "Конструктор",
@@ -84,8 +84,8 @@
           1800
         ],
         "t": [
-          "Характеристики, габариты и сроки поставки найденных аналогов конструктор сводил в таблицу и сравнивал вручную.",
-          "The design engineer put the characteristics, dimensions and lead times of the analogs into a spreadsheet and compared them by hand."
+          "Сводил их в таблицу вместе с габаритами и сроками поставки, тоже вручную.",
+          "Put them into a spreadsheet by hand, along with dimensions and lead times."
         ]
       },
       {
@@ -109,8 +109,8 @@
           "sample failed — search again"
         ],
         "t": [
-          "Образцы запрашивали письмами и ждали неделями. Если образец не подходил, поиск начинался заново.",
-          "Samples were requested by email and took weeks to arrive. If a sample did not fit, the search started over."
+          "Писал производителям и ждал неделями. Если деталь не подходила, поиск начинался заново.",
+          "Emailed manufacturers and waited for weeks. If a part didn’t fit, the search started over."
         ]
       },
       {
@@ -130,8 +130,8 @@
           900
         ],
         "t": [
-          "О допустимости замены и испытаниях конструктор решал по разрозненным письмам и таблицам. Позиция подбиралась 12 недель, сборка ждала.",
-          "The design engineer decided on acceptability and tests from scattered emails and spreadsheets. One item took 12 weeks, and assembly waited."
+          "Выяснял по разрозненным письмам и таблицам, годится ли аналог и как его испытывать. Сборка тем временем ждала.",
+          "Used scattered emails and spreadsheets to work out if the part was acceptable and how to test it. Meanwhile, assembly waited."
         ]
       },
       {
@@ -151,8 +151,8 @@
           150
         ],
         "t": [
-          "Изменение КД утверждал главный инженер — около часа на каждую позицию.",
-          "The chief engineer approved the design documentation change — about an hour per item."
+          "Тратил около часа на каждую позицию.",
+          "Spent about an hour on every part."
         ]
       }
     ],
@@ -163,12 +163,12 @@
         ],
         "s": 0,
         "n": [
-          "Разобрать параметры",
-          "Parse the item specs"
+          "Выписать параметры из КД",
+          "Pull specs from drawings"
         ],
         "w": [
           "Агент разбора параметров позиции",
-          "Item parameters analysis agent"
+          "Part specs agent"
         ],
         "x": "ai",
         "r": 1500,
@@ -177,8 +177,8 @@
           20
         ],
         "t": [
-          "Агент разбора параметров позиции берёт параметры из КД в PLM и спецификации в ERP и сверяет позицию со справочником НСИ.",
-          "The item parameters analysis agent takes the parameters from the design documentation in PLM and the specification in the ERP and checks the item against master data."
+          "Берёт их из PLM и спецификации в ERP и тут же сверяет позицию со справочником НСИ.",
+          "Takes them from PLM and the bill of materials in the ERP and checks the part against master data."
         ]
       },
       {
@@ -188,11 +188,11 @@
         "s": 1,
         "n": [
           "Найти аналоги",
-          "Find analogs"
+          "Find substitutes"
         ],
         "w": [
           "Агент поиска аналогов",
-          "Analog search agent"
+          "Substitute search agent"
         ],
         "x": "ai",
         "r": 800,
@@ -201,8 +201,8 @@
           40
         ],
         "t": [
-          "Агент поиска аналогов ищет в каталогах местных и зарубежных производителей и в базе замен, уже одобренных на других заводах, — одну позицию больше не ищут двенадцать раз.",
-          "The analog search agent searches catalogs of local and foreign manufacturers and the base of replacements approved at other plants — no item is hunted for twelve times."
+          "Просматривает каталоги местных и зарубежных производителей и замены, которые уже одобрили другие заводы холдинга.",
+          "Goes through catalogs of local and foreign manufacturers and swaps that other plants in the group have already approved."
         ]
       },
       {
@@ -212,11 +212,11 @@
         "s": 1,
         "n": [
           "Сравнить характеристики",
-          "Compare characteristics"
+          "Compare the specs"
         ],
         "w": [
           "Агент сравнения характеристик",
-          "Characteristics comparison agent"
+          "Spec comparison agent"
         ],
         "x": "ai",
         "r": 1500,
@@ -225,8 +225,8 @@
           30
         ],
         "t": [
-          "Агент сравнения характеристик сопоставляет характеристики, габариты, сроки и условия поставки и готовит пакет конструктору.",
-          "The characteristics comparison agent compares specs, dimensions, lead times and delivery terms and prepares a package for the design engineer."
+          "Сверяет ещё и габариты, сроки и условия поставки. Всё собирает в один пакет для конструктора.",
+          "Checks dimensions, lead times and delivery terms too, and puts it all in one package for the design engineer."
         ]
       },
       {
@@ -240,7 +240,7 @@
         ],
         "w": [
           "Агент поиска аналогов",
-          "Analog search agent"
+          "Substitute search agent"
         ],
         "x": "ai",
         "r": 800,
@@ -249,8 +249,8 @@
           15
         ],
         "t": [
-          "Образцы запрашивает тот же агент поиска аналогов — письма уходят сразу всем подходящим производителям.",
-          "The same analog search agent requests samples, with emails going out to all suitable manufacturers at once."
+          "Пишет сразу всем подходящим производителям.",
+          "Writes to all the suitable manufacturers at once."
         ]
       },
       {
@@ -260,7 +260,7 @@
         "s": 2,
         "n": [
           "Решить о замене",
-          "Decide on the swap"
+          "Decide on the replacement"
         ],
         "w": [
           "Конструктор",
@@ -273,8 +273,8 @@
           600
         ],
         "t": [
-          "Конструктор решает, допустима ли замена и какие нужны испытания, — по готовому пакету, а не по переписке.",
-          "The design engineer decides whether the replacement is acceptable and which tests are needed — from a ready package, not an email trail."
+          "Перед ним готовый пакет, а не переписка. Остаётся понять, годится ли аналог и какие нужны испытания.",
+          "Has a ready package instead of an email trail. What’s left is to judge if the part will do and what tests it needs."
         ]
       },
       {
@@ -297,15 +297,15 @@
           150
         ],
         "t": [
-          "Изменение КД по-прежнему утверждает главный инженер.",
-          "The chief engineer still approves the design documentation change."
+          "Здесь всё как раньше: последнее слово за ним.",
+          "Nothing changes here: still has the final word."
         ]
       },
       {
         "s": 2,
         "n": [
           "Договориться о поставках",
-          "Agree on deliveries"
+          "Negotiate the supply deal"
         ],
         "w": [
           "Снабженец",
@@ -318,22 +318,22 @@
           450
         ],
         "t": [
-          "Снабжение договаривается с производителем о поставках. Подбор замены занимает 3 недели вместо 12.",
-          "Purchasing agrees deliveries with the manufacturer. Finding a replacement takes 3 weeks instead of 12."
+          "Аналог уже одобрен, остаются сроки и условия. Раньше до этого доходило через 12 недель.",
+          "The part is already approved, so only dates and terms are left. It used to take 12 weeks to get this far."
         ]
       }
     ],
     "end": [
       "Поиск и сравнение — агентам. Решение о замене — конструктору.",
-      "Search and comparison — to the agents. Replacement decisions — to the designer."
+      "Search and comparison — to the agents. Final choice — to the design engineer."
     ]
   },
   "lg09-02": {
-    "ru": "d1815414d3",
+    "ru": "1347e61c2d",
     "unit": "day",
     "title": [
       "Как сократить потери от срывов поставок сырья / в 4 раза",
-      "How to cut losses from raw material supply failures / 4x"
+      "How to cut losses from missed raw material deliveries / 4x"
     ],
     "kc": [
       "потери от срывов",
@@ -357,12 +357,12 @@
       {
         "s": 0,
         "n": [
-          "Проверить при допуске",
-          "Vet at onboarding"
+          "Проверить поставщиков",
+          "Check the suppliers"
         ],
         "w": [
-          "Сотрудник СЭБ",
-          "Security officer"
+          "Служба безопасности",
+          "Corporate security"
         ],
         "x": "ai",
         "r": 1000,
@@ -371,8 +371,8 @@
           480
         ],
         "t": [
-          "Из 2 500 поставщиков проверяли только новых — один раз, при допуске. Дальше за 400 критичными поставщиками сырья никто не следил.",
-          "Of 2,500 suppliers, only new ones were checked — once, at onboarding. From then on, no one watched the 400 critical raw material suppliers."
+          "Смотрела только новых, один раз, при допуске. Дальше даже за критичными никто не следил.",
+          "Only looked at new ones, once, at onboarding. After that, even the critical ones went unwatched."
         ]
       },
       {
@@ -392,15 +392,15 @@
           1600
         ],
         "t": [
-          "Категорийные менеджеры следили за поставками в ERP вручную и замечали проблему, когда сырьё уже не приехало.",
-          "Category managers tracked deliveries in the ERP by hand and noticed a problem only when the raw material failed to arrive."
+          "Следил за поставками в ERP вручную и видел проблему, только когда сырьё уже не приехало.",
+          "Tracked deliveries in the ERP by hand and saw a problem only when the raw material didn’t show up."
         ]
       },
       {
         "s": 1,
         "n": [
           "Выяснить причину срыва",
-          "Find out why it failed"
+          "Find out what went wrong"
         ],
         "w": [
           "Категорийный менеджер",
@@ -413,15 +413,15 @@
           600
         ],
         "t": [
-          "О банкротстве, аресте счетов или смене владельца узнавали уже после срыва — из звонков и писем поставщику.",
-          "Bankruptcy, frozen accounts or a change of owner came to light only after the failure — from calls and emails to the supplier."
+          "Звонил и писал поставщику. О банкротстве, аресте счетов или смене владельца узнавал уже задним числом.",
+          "Called and emailed the supplier. Bankruptcy, frozen accounts or a new owner only came to light after the fact."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Срочно искать сырьё",
-          "Rush to source materials"
+          "Найти замену поставщику",
+          "Find a backup supplier"
         ],
         "w": [
           "Категорийный менеджер",
@@ -434,15 +434,15 @@
           1200
         ],
         "t": [
-          "Сырьё срочно искали у других поставщиков и покупали втридорога. Потери от срывов доходили до $3,8 млн в год.",
-          "Raw material was urgently sought elsewhere and bought at a steep markup. Losses from supply failures reached $3.8M a year."
+          "Искал в спешке и покупал втридорога. Потери от срывов доходили до $3,8 млн в год.",
+          "Searched in a rush and paid through the nose. Losses from missed deliveries reached $3.8M a year."
         ]
       },
       {
         "s": 2,
         "n": [
           "Перенести объёмы",
-          "Move the volumes"
+          "Shift the volume"
         ],
         "w": [
           "Категорийный менеджер",
@@ -455,8 +455,8 @@
           300
         ],
         "t": [
-          "Перенос объёмов к другому поставщику категорийный менеджер решал в спешке, без сравнения вариантов.",
-          "The category manager decided on moving volumes to another supplier in a hurry, without comparing options."
+          "На ходу решал, кому их отдать, и варианты не сравнивал.",
+          "Decided on the fly who would get it, without comparing options."
         ]
       }
     ],
@@ -467,8 +467,8 @@
         ],
         "s": 0,
         "n": [
-          "Проверять каждый день",
-          "Check every day"
+          "Проверить поставщиков",
+          "Check the suppliers"
         ],
         "w": [
           "Агент мониторинга поставщиков",
@@ -481,8 +481,8 @@
           20
         ],
         "t": [
-          "Агент мониторинга поставщиков каждый день следит за 400 критичными поставщиками через сервис проверки контрагентов, данные налоговой и базу судебных дел: отчётность, суды, исполнительные производства, новости.",
-          "The supplier monitoring agent tracks the 400 critical suppliers daily through a company check service, tax office data and court records: financials, lawsuits, enforcement proceedings, news."
+          "Каждый день следит за критичными: отчётность, суды, взыскания, новости. Данные берёт в налоговой, судах и сервисе проверки контрагентов.",
+          "Goes over the critical ones every day: financials, lawsuits, judgments, news. Pulls data from tax and court records and a vendor screening service."
         ]
       },
       {
@@ -491,8 +491,8 @@
         ],
         "s": 0,
         "n": [
-          "Сверить сроки в ERP",
-          "Match lead times in ERP"
+          "Заметить задержку поставки",
+          "Spot a late delivery"
         ],
         "w": [
           "Агент мониторинга поставщиков",
@@ -505,8 +505,8 @@
           10
         ],
         "t": [
-          "Тот же агент сверяет фактические сроки поставок в ERP — задержки видны заранее, а не когда сырьё уже не приехало.",
-          "The same agent checks actual delivery times in the ERP, so delays show up before the raw material fails to arrive."
+          "Сверяет сроки в ERP и видит сбой заранее, а не когда сырьё уже не приехало.",
+          "Compares dates in the ERP and sees trouble ahead of time, not when the raw material has already failed to arrive."
         ]
       },
       {
@@ -516,11 +516,11 @@
         "s": 1,
         "n": [
           "Пересчитать оценку риска",
-          "Recalculate the risk score"
+          "Update the risk score"
         ],
         "w": [
           "Агент оценки риска",
-          "Risk assessment agent"
+          "Risk scoring agent"
         ],
         "x": "ai",
         "r": 1200,
@@ -529,8 +529,8 @@
           10
         ],
         "t": [
-          "Агент оценки риска пересчитывает оценку и при росте сразу предупреждает категорийного менеджера в Telegram и по почте.",
-          "The risk assessment agent recalculates the score and, if it rises, warns the category manager in Telegram and by email at once."
+          "Если риск вырос, сразу пишет категорийному менеджеру в Telegram и на почту.",
+          "If it goes up, messages the category manager on Telegram and by email right away."
         ]
       },
       {
@@ -540,8 +540,8 @@
           "Check the warning"
         ],
         "w": [
-          "Сотрудник СЭБ",
-          "Security officer"
+          "Служба безопасности",
+          "Corporate security"
         ],
         "x": "human",
         "r": 1000,
@@ -550,8 +550,8 @@
           160
         ],
         "t": [
-          "Сигналы о недобросовестности поставщика проверяет служба экономической безопасности.",
-          "Signs that a supplier is acting in bad faith are checked by the economic security service."
+          "Разбирается, правда ли поставщик ведёт себя недобросовестно.",
+          "Looks into whether the supplier is really acting in bad faith."
         ]
       },
       {
@@ -560,12 +560,12 @@
         ],
         "s": 2,
         "n": [
-          "Предложить резервного",
-          "Propose a backup supplier"
+          "Найти замену поставщику",
+          "Find a backup supplier"
         ],
         "w": [
           "Агент резервных поставщиков",
-          "Backup suppliers agent"
+          "Backup supplier agent"
         ],
         "x": "ai",
         "r": 1200,
@@ -574,8 +574,8 @@
           20
         ],
         "t": [
-          "Агент резервных поставщиков заранее предлагает, к кому перенести объёмы, — сырьё больше не покупают втридорога в последний момент.",
-          "The backup suppliers agent proposes in advance where to move volumes, so raw material is no longer bought at a markup at the last minute."
+          "Предлагает её заранее. Сырьё больше не покупают втридорога в последний момент.",
+          "Suggests one ahead of time, so nobody overpays at the last minute anymore."
         ]
       },
       {
@@ -584,8 +584,8 @@
         ],
         "s": 2,
         "n": [
-          "Решить о переносе объёмов",
-          "Decide on moving volumes"
+          "Перенести объёмы",
+          "Shift the volume"
         ],
         "w": [
           "Категорийный менеджер",
@@ -598,14 +598,14 @@
           300
         ],
         "t": [
-          "Переносить ли объёмы, решает категорийный менеджер. Потери от срывов — $940 тыс. в год вместо $3,8 млн.",
-          "Whether to move volumes is up to the category manager. Losses from failures are $940k a year instead of $3.8M."
+          "Сравнивает варианты и решает сам. Потери от срывов теперь $940 тыс. в год вместо $3,8 млн.",
+          "Compares the options and makes the call. Losses from missed deliveries are $940k a year instead of $3.8M."
         ]
       }
     ],
     "end": [
       "Мониторинг поставщиков — агентам. Перенос объёмов — менеджеру.",
-      "Supplier monitoring — to the agents. Moving volumes — to the manager."
+      "Supplier monitoring — to the agents. Volume shifts — to the manager."
     ]
   },
   "lg09-03": {
@@ -651,15 +651,15 @@
           300
         ],
         "t": [
-          "Бухгалтерии 14 юрлиц выгружали из своих ERP около 60 тысяч внутригрупповых документов в месяц и пересылали друг другу в таблицах.",
-          "The accounting teams of 14 legal entities exported about 60,000 intercompany documents a month from their ERP systems and emailed them to each other as spreadsheets."
+          "Брал документы из ERP своего завода и рассылал коллегам в другие юрлица.",
+          "Pulled documents from the plant’s own ERP and emailed them to colleagues at the other entities."
         ]
       },
       {
         "s": 0,
         "n": [
           "Сопоставить поставки",
-          "Match deliveries"
+          "Match the shipments"
         ],
         "w": [
           "Бухгалтер",
@@ -672,14 +672,14 @@
           1500
         ],
         "t": [
-          "Кооперационные поставки, давальческий металл и платежи сопоставляли вручную: литейный завод — с механическим, механический — со сборочным.",
-          "Cooperation deliveries, tolling metal and payments were matched by hand: the foundry against the machining plant, machining against assembly."
+          "Сверял вручную: литейный завод с механическим, механический со сборочным. А ещё давальческий металл и платежи.",
+          "Checked by hand: the foundry against the machining plant, machining against assembly. Plus tolling metal and payments."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Выяснить причину",
+          "Найти причину расхождения",
           "Find the cause"
         ],
         "w": [
@@ -697,8 +697,8 @@
           "no match — another email"
         ],
         "t": [
-          "Причину расхождения выясняли перепиской: документ в пути, разные цены и НДС, нет отчёта о переработке.",
-          "The cause of each discrepancy was chased by email: a document in transit, different prices and VAT, a missing processing report."
+          "Переписывался с коллегами: то документ в пути, то цены и НДС разные, то нет отчёта о переработке.",
+          "Emailed back and forth: a document was still in transit, prices or tax didn’t match, a processing report was missing."
         ]
       },
       {
@@ -709,7 +709,7 @@
         ],
         "w": [
           "Главный бухгалтер юрлица",
-          "Entity chief accountant"
+          "Entity controller"
         ],
         "x": "human",
         "r": 1800,
@@ -718,15 +718,15 @@
           220
         ],
         "t": [
-          "Главные бухгалтеры юрлиц вносили корректировки в последние дни перед консолидацией.",
-          "The chief accountants of the legal entities posted adjustments in the last days before consolidation."
+          "Всё откладывалось на последние дни перед консолидацией.",
+          "It all got pushed to the last few days before consolidation."
         ]
       },
       {
         "s": 2,
         "n": [
           "Составить акты сверки",
-          "Draw up statements"
+          "Prepare the statements"
         ],
         "w": [
           "Бухгалтер",
@@ -739,8 +739,8 @@
           400
         ],
         "t": [
-          "Акты сверки составляли вручную. Сверка при закрытии квартала занимала 12 рабочих дней, и консолидация ждала.",
-          "Reconciliation statements were drawn up by hand. Reconciliation at quarter close took 12 business days, and consolidation waited."
+          "Делал каждый вручную, и консолидация всё это время ждала.",
+          "Did each one by hand while consolidation waited."
         ]
       }
     ],
@@ -751,12 +751,12 @@
         ],
         "s": 0,
         "n": [
-          "Сопоставлять каждый день",
-          "Match every day"
+          "Сопоставить поставки",
+          "Match the shipments"
         ],
         "w": [
           "Агент сопоставления документов группы",
-          "Group document matching agent"
+          "Document matching agent"
         ],
         "x": "ai",
         "r": 700,
@@ -765,8 +765,8 @@
           40
         ],
         "t": [
-          "Агент сопоставления документов группы каждый день сводит поставки, отчёты о переработке, продажи через торговый дом и платежи из ERP заводов, ЭДО и банк-клиента.",
-          "The group document matching agent matches deliveries, processing reports, trading house sales and payments daily from the plants’ ERP systems, e-documents and online banking."
+          "Делает это каждый день: берёт из ERP, ЭДО и банк-клиента отгрузки, отчёты о переработке, продажи и платежи.",
+          "Does it every day, using shipments, processing reports, sales and payments from the ERPs, EDI and online banking."
         ]
       },
       {
@@ -775,12 +775,12 @@
         ],
         "s": 1,
         "n": [
-          "Найти причину",
+          "Найти причину расхождения",
           "Find the cause"
         ],
         "w": [
           "Агент причин расхождений",
-          "Discrepancy causes agent"
+          "Discrepancy analysis agent"
         ],
         "x": "ai",
         "r": 700,
@@ -789,8 +789,8 @@
           30
         ],
         "t": [
-          "Агент причин расхождений определяет, в чём дело — документ в пути, ошибка цены, нет отчёта, — и пишет нужной бухгалтерии.",
-          "The discrepancy causes agent works out what is wrong — a document in transit, a price error, a missing report — and writes to the right accounting team."
+          "Видит, что документ в пути, цена с ошибкой или нет отчёта, и сам пишет нужной бухгалтерии.",
+          "Sees that a document is in transit, a price is wrong or a report is missing, and writes to the right accounting team."
         ]
       },
       {
@@ -801,7 +801,7 @@
         ],
         "w": [
           "Финансовый контролёр группы",
-          "Group financial controller"
+          "Group controller"
         ],
         "x": "human",
         "r": 2500,
@@ -810,8 +810,8 @@
           60
         ],
         "t": [
-          "Спорные расхождения решает финансовый контролёр группы — по расчёту агента, а не по цепочке писем.",
-          "The group financial controller settles disputed discrepancies using the agent’s breakdown rather than an email chain."
+          "Смотрит расчёт агента, а не разбирает цепочку писем.",
+          "Looks at the agent’s breakdown instead of digging through an email chain."
         ]
       },
       {
@@ -825,7 +825,7 @@
         ],
         "w": [
           "Главный бухгалтер юрлица",
-          "Entity chief accountant"
+          "Entity controller"
         ],
         "x": "human",
         "r": 1800,
@@ -834,8 +834,8 @@
           180
         ],
         "t": [
-          "Корректировки вносят главные бухгалтеры юрлиц — в течение месяца, а не в последние дни.",
-          "The entities’ chief accountants post adjustments during the month rather than in the last few days."
+          "Вносит их в течение месяца, а не в последние дни.",
+          "Posts them throughout the month, not in the last few days."
         ]
       },
       {
@@ -844,12 +844,12 @@
         ],
         "s": 2,
         "n": [
-          "Подготовить акты сверки",
-          "Prepare statements"
+          "Составить акты сверки",
+          "Prepare the statements"
         ],
         "w": [
           "Агент актов сверки",
-          "Reconciliation statements agent"
+          "Reconciliation statement agent"
         ],
         "x": "ai",
         "r": 700,
@@ -858,14 +858,14 @@
           20
         ],
         "t": [
-          "К закрытию агент актов сверки готовит акты для программы консолидации. Сверка занимает 2 рабочих дня вместо 12.",
-          "By close the reconciliation statements agent prepares the statements for the consolidation software. Reconciliation takes 2 business days instead of 12."
+          "К закрытию периода они уже готовы для программы консолидации.",
+          "By period close they’re ready for the consolidation software."
         ]
       }
     ],
     "end": [
       "Сопоставление и причины — агентам. Корректировки — главному бухгалтеру.",
-      "Matching and causes — to the agents. Adjustments — to the chief accountant."
+      "Matching and causes — to the agents. Adjustments — to the controllers."
     ]
   },
   "lg09-04": {
@@ -873,7 +873,7 @@
     "unit": "day",
     "title": [
       "Как внедрять изменения чертежей на заводах / за 7 дней вместо 35",
-      "How to implement drawing changes at plants / in 7 days instead of 35"
+      "How to roll out drawing changes at every plant / in 7 days instead of 35"
     ],
     "kc": [
       "срок внедрения",
@@ -897,8 +897,8 @@
       {
         "s": 0,
         "n": [
-          "Узнать из рассылки",
-          "Learn from the mailing"
+          "Разобрать извещение",
+          "Read the change notice"
         ],
         "w": [
           "Технолог завода",
@@ -911,8 +911,8 @@
           600
         ],
         "t": [
-          "Конструкторский центр выпускал в PDM около 400 извещений в месяц, а три завода узнавали о них из почтовой рассылки.",
-          "The design center issued about 400 change notices a month in PDM, and the three plants learned of them from an email list."
+          "Узнавал о нём из почтовой рассылки, а не из PDM, где его выпустили.",
+          "Found out about it from an email list, not from PDM, where it was issued."
         ]
       },
       {
@@ -932,8 +932,8 @@
           3600
         ],
         "t": [
-          "Какие техпроцессы и программы ЧПУ затронуты, технологи каждого завода искали вручную — по три часа на извещение.",
-          "Process engineers at each plant searched by hand for the affected process plans and CNC programs — three hours per notice."
+          "Перебирал техпроцессы и программы ЧПУ вручную, по три часа на извещение. И так на каждом заводе.",
+          "Went through process plans and CNC programs by hand, three hours per notice. And that was at every plant."
         ]
       },
       {
@@ -953,8 +953,8 @@
           1800
         ],
         "t": [
-          "Снабжение и склад отдельно выясняли, какие заказы поставщикам, запасы и задел относятся к старой версии.",
-          "Purchasing and the warehouse separately worked out which supplier orders, stock and work in progress belonged to the old version."
+          "Выяснял, какие заказы поставщикам ещё идут по старой версии. Склад отдельно разбирался с запасами и заделом.",
+          "Figured out what was still on order for the old version. The warehouse sorted out inventory and work in progress separately."
         ]
       },
       {
@@ -974,8 +974,8 @@
           3600
         ],
         "t": [
-          "Техпроцессы и управляющие программы технологи меняли, когда доходили руки. Внедрение занимало 35 дней.",
-          "The process engineers changed process plans and CNC programs when they got round to it. A rollout took 35 days."
+          "Брался за это, только когда доходили руки.",
+          "Only got to it when there was time."
         ]
       },
       {
@@ -995,8 +995,8 @@
           800
         ],
         "t": [
-          "Пока изменение шло, часть изделий собирали по старой версии, а потом дорабатывали.",
-          "While the change was in progress, some products were assembled to the old version and reworked later."
+          "Пока изменение шло до цеха, часть изделий успевали собрать по старой версии.",
+          "By the time the change reached the shop floor, some units had already been built to the old drawing."
         ]
       }
     ],
@@ -1008,11 +1008,11 @@
         "s": 0,
         "n": [
           "Разобрать извещение",
-          "Parse the notice"
+          "Read the change notice"
         ],
         "w": [
           "Агент анализа извещений",
-          "Notice analysis agent"
+          "Change notice agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -1021,8 +1021,8 @@
           10
         ],
         "t": [
-          "Агент анализа извещений разбирает каждое извещение, как только его выпустили в PDM.",
-          "The notice analysis agent parses each notice as soon as it is issued in PDM."
+          "Начинает, как только оно вышло в PDM. Ждать рассылки не нужно.",
+          "Starts as soon as it comes out in PDM. No waiting for an email."
         ]
       },
       {
@@ -1036,7 +1036,7 @@
         ],
         "w": [
           "Агент анализа извещений",
-          "Notice analysis agent"
+          "Change notice agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -1045,8 +1045,8 @@
           20
         ],
         "t": [
-          "По составу изделия агент находит на каждом заводе затронутые техпроцессы, программы ЧПУ, заказы поставщикам, запасы и задел в ERP и MES.",
-          "From the product structure the agent finds the affected process plans, CNC programs, supplier orders, stock and work in progress at each plant in the ERP and MES."
+          "Идёт по составу изделия и проверяет в ERP и MES каждого завода техпроцессы, программы ЧПУ, заказы поставщикам, запасы и задел.",
+          "Works from the product structure and checks process plans, CNC programs, supplier orders, stock and work in progress in each plant’s ERP and MES."
         ]
       },
       {
@@ -1056,11 +1056,11 @@
         "s": 1,
         "n": [
           "Поставить задания службам",
-          "Assign tasks to services"
+          "Assign the tasks"
         ],
         "w": [
           "Агент заданий службам заводов",
-          "Plant services tasks agent"
+          "Task assignment agent"
         ],
         "x": "ai",
         "r": 800,
@@ -1069,8 +1069,8 @@
           10
         ],
         "t": [
-          "Агент заданий службам заводов ставит в СЭД задания технологам, снабжению и складу — с перечнем того, что именно поменять.",
-          "The plant services tasks agent assigns tasks in the document system to process engineers, purchasing and the warehouse, listing exactly what to change."
+          "Технологи, снабжение и склад получают в СЭД список того, что именно поменять.",
+          "Process engineers, purchasing and the warehouse get a list in the document system of exactly what to change."
         ]
       },
       {
@@ -1090,8 +1090,8 @@
         "x": "human",
         "r": 1500,
         "t": [
-          "Если технологу что-то неясно в извещении, на вопрос отвечает конструктор.",
-          "If something in the notice is unclear to a process engineer, the design engineer answers the question."
+          "Объясняет технологу, что имел в виду.",
+          "Explains to the process engineer what was meant."
         ]
       },
       {
@@ -1114,8 +1114,8 @@
           3000
         ],
         "t": [
-          "Техпроцессы и программы технологи меняют сами, но больше не ищут, что затронуто, — список уже в задании.",
-          "The process engineers still change process plans and programs themselves but no longer hunt for what is affected — the list is in the task."
+          "По-прежнему делает это сам, но уже не ищет, что затронуто: список в задании.",
+          "Still does this, but no longer hunts for what’s affected: the list is in the task."
         ]
       },
       {
@@ -1135,8 +1135,8 @@
           200
         ],
         "t": [
-          "Что делать с запасами и заделом по старой версии, решает главный технолог.",
-          "The chief process engineer decides what to do with stock and work in progress on the old version."
+          "Выбирает: использовать то, что осталось от старой версии, или доработать.",
+          "Chooses whether to use up what’s left of the old version or rework it."
         ]
       },
       {
@@ -1150,7 +1150,7 @@
         ],
         "w": [
           "Агент контроля внедрения",
-          "Implementation control agent"
+          "Rollout tracking agent"
         ],
         "x": "ai",
         "r": 900,
@@ -1159,8 +1159,8 @@
           10
         ],
         "t": [
-          "Агент контроля внедрения не даёт запускать партии по старой версии, пока изменение не внедрено. Срок внедрения — 7 дней.",
-          "The implementation control agent blocks old-version batches until the change is in place. A rollout takes 7 days."
+          "Пока изменение не внедрено, запустить партию по старому чертежу нельзя.",
+          "Until the change is in place, nobody can start a batch from the old drawing."
         ]
       }
     ],
@@ -1174,7 +1174,7 @@
     "unit": "day",
     "title": [
       "Как сократить повторный брак комплектующих от поставщиков / в 5 раз",
-      "How to cut repeat component defects from suppliers / 5x"
+      "How to cut repeat defects in supplier parts / 5x"
     ],
     "kc": [
       "повторный брак",
@@ -1198,8 +1198,8 @@
       {
         "s": 0,
         "n": [
-          "Написать акт от руки",
-          "Write a report by hand"
+          "Описать дефект",
+          "Write up the defect"
         ],
         "w": [
           "Контролёр ОТК",
@@ -1212,15 +1212,15 @@
           550
         ],
         "t": [
-          "Около 1 100 несоответствий в месяц контролёры ОТК описывали в актах от руки — по полчаса на каждое.",
-          "QC inspectors wrote up about 1,100 nonconformities a month in handwritten reports — half an hour each."
+          "Писал акты от руки, по полчаса на каждый.",
+          "Filled out reports by hand, half an hour each."
         ]
       },
       {
         "s": 0,
         "n": [
           "Перенести акт в таблицу",
-          "Copy report to a spreadsheet"
+          "Copy it into a spreadsheet"
         ],
         "w": [
           "Инженер по качеству",
@@ -1233,15 +1233,15 @@
           440
         ],
         "t": [
-          "Инженер по качеству переносил акты в таблицу — через день-два и с ошибками в номерах партий.",
-          "A quality engineer copied the reports into a spreadsheet a day or two later, with errors in batch numbers."
+          "Руки доходили через день-два, и в номерах партий бывали ошибки.",
+          "Got around to it a day or two later, and mistakes crept into the batch numbers."
         ]
       },
       {
         "s": 1,
         "n": [
           "Подготовить претензию",
-          "Draft the supplier claim"
+          "File the supplier claim"
         ],
         "w": [
           "Инженер по качеству",
@@ -1254,15 +1254,15 @@
           1100
         ],
         "t": [
-          "Претензию поставщику готовили через неделю, похожие случаи и партии не искали.",
-          "The claim to the supplier was prepared a week later, without looking for similar cases and batches."
+          "Садился за неё через неделю. Похожие случаи и партии никто не искал.",
+          "Sat down to write it a week later. Nobody looked for similar cases or batches."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Прочитать отчёт 8D",
-          "Read the 8D report"
+          "Проверить отчёт 8D",
+          "Check the 8D report"
         ],
         "w": [
           "Инженер по качеству",
@@ -1275,15 +1275,15 @@
           600
         ],
         "t": [
-          "Отчёты 8D приходили формальными, но их принимали — с прошлыми дефектами не сверяли.",
-          "8D reports came in as a formality but were accepted anyway — no one checked them against past defects."
+          "Приходили отписки, но их всё равно принимали и с прошлыми дефектами не сверяли.",
+          "Got boilerplate and accepted it anyway, without comparing it to past defects."
         ]
       },
       {
         "s": 2,
         "n": [
           "Разобрать повторный брак",
-          "Handle the repeat defect"
+          "Deal with repeat defects"
         ],
         "w": [
           "Инженер по качеству",
@@ -1300,8 +1300,8 @@
           "same defect — again"
         ],
         "t": [
-          "Одни и те же дефекты возвращались на сборку, и круг начинался заново: повторными были 35% несоответствий.",
-          "The same defects kept coming back to assembly, and the cycle started again: 35% of nonconformities were repeats."
+          "Те же дефекты возвращались на сборку, и круг начинался заново. Таких было 35%.",
+          "The same problems kept coming back to assembly, and the cycle started over. They made up 35% of cases."
         ]
       }
     ],
@@ -1312,8 +1312,8 @@
         ],
         "s": 0,
         "n": [
-          "Снять дефект на фото",
-          "Photograph the defect"
+          "Описать дефект",
+          "Write up the defect"
         ],
         "w": [
           "Контролёр ОТК",
@@ -1326,8 +1326,8 @@
           90
         ],
         "t": [
-          "Контролёр снимает дефект на фото в мобильном приложении ОТК и описывает голосом — пять минут вместо получаса.",
-          "The inspector photographs the defect in the QC mobile app and describes it by voice — five minutes instead of half an hour."
+          "Фотографирует в мобильном приложении ОТК и наговаривает, что не так. Пять минут вместо получаса.",
+          "Takes photos and dictates the description into the QC app. Five minutes instead of half an hour."
         ]
       },
       {
@@ -1337,11 +1337,11 @@
         "s": 0,
         "n": [
           "Завести карточку",
-          "Open a nonconformity card"
+          "Open a record"
         ],
         "w": [
           "Агент карточек несоответствий",
-          "Nonconformity cards agent"
+          "Nonconformity record agent"
         ],
         "x": "ai",
         "r": 1000,
@@ -1350,8 +1350,8 @@
           5
         ],
         "t": [
-          "Агент карточек несоответствий заводит карточку в QMS и находит похожие случаи и партии.",
-          "The nonconformity cards agent opens a card in the QMS and finds similar cases and batches."
+          "Открывает её в QMS и тут же находит похожие случаи и партии.",
+          "Creates it in the QMS right away and finds similar cases and batches."
         ]
       },
       {
@@ -1371,8 +1371,8 @@
           275
         ],
         "t": [
-          "Инженер по качеству подтверждает дефект по карточке — с фото и историей партии перед глазами.",
-          "The quality engineer confirms the defect from the card, with the photos and batch history in front of them."
+          "В карточке уже есть фото и история партии.",
+          "The photos and batch history are already in the record."
         ]
       },
       {
@@ -1382,11 +1382,11 @@
         "s": 1,
         "n": [
           "Подготовить претензию",
-          "Draft the supplier claim"
+          "File the supplier claim"
         ],
         "w": [
           "Агент претензий по браку",
-          "Defect claims agent"
+          "Supplier claim agent"
         ],
         "x": "ai",
         "r": 1000,
@@ -1395,8 +1395,8 @@
           10
         ],
         "t": [
-          "Агент претензий по браку в тот же день готовит претензию и отправляет её через портал поставщиков.",
-          "The defect claims agent prepares the claim the same day and sends it through the supplier portal."
+          "Отправляет её через портал поставщиков в тот же день.",
+          "Sends it through the supplier portal the same day."
         ]
       },
       {
@@ -1410,7 +1410,7 @@
         ],
         "w": [
           "Агент проверки отчётов 8D",
-          "8D reports check agent"
+          "8D review agent"
         ],
         "x": "ai",
         "r": 1000,
@@ -1419,15 +1419,15 @@
           10
         ],
         "t": [
-          "Агент проверки отчётов 8D смотрит, найдена ли коренная причина и есть ли меры, и возвращает формальные отчёты.",
-          "The 8D reports check agent checks whether a root cause was found and measures taken, and sends formal reports back."
+          "Смотрит, названа ли коренная причина и есть ли меры. Отписку возвращает поставщику.",
+          "Looks for a root cause and corrective actions. Boilerplate goes back to the supplier."
         ]
       },
       {
         "s": 2,
         "n": [
           "Принять отчёт 8D",
-          "Accept the 8D report"
+          "Sign off on the 8D report"
         ],
         "w": [
           "Инженер по качеству",
@@ -1440,8 +1440,8 @@
           200
         ],
         "t": [
-          "Принимает отчёт инженер по качеству — уже после проверки агента.",
-          "The quality engineer accepts the report once the agent has checked it."
+          "Читает только те отчёты, что прошли проверку агента.",
+          "Only reads reports that have passed the agent’s check."
         ]
       },
       {
@@ -1455,7 +1455,7 @@
         ],
         "w": [
           "Агент проверки отчётов 8D",
-          "8D reports check agent"
+          "8D review agent"
         ],
         "x": "ai",
         "r": 1000,
@@ -1464,14 +1464,14 @@
           5
         ],
         "t": [
-          "Агент следит, не повторяется ли дефект, и пересчитывает рейтинг поставщика; о блокировке решает руководитель качества. Повторных дефектов — 7% вместо 35%.",
-          "The agent watches for recurring defects and recalculates the supplier rating; the quality head decides on blocking. Repeat defects are down to 7% from 35%."
+          "Если дефект вернулся, пересчитывает рейтинг поставщика, а о блокировке решает руководитель качества. Повторов 7% вместо 35%.",
+          "If a defect comes back, updates the supplier’s rating. Blocking is the quality director’s call. Repeats are at 7% instead of 35%."
         ]
       }
     ],
     "end": [
       "Карточки и претензии — агентам. Приёмка 8D — инженеру по качеству.",
-      "Cards and claims — to the agents. 8D acceptance — to the quality engineer."
+      "Records and claims — to the agents. 8D sign-off — to the quality engineer."
     ]
   },
   "lg09-06": {
@@ -1507,7 +1507,7 @@
           "Take in the claim"
         ],
         "w": [
-          "Инженер гарантии",
+          "Инженер по гарантии",
           "Warranty engineer"
         ],
         "x": "ai",
@@ -1517,18 +1517,18 @@
           720
         ],
         "t": [
-          "180 дилерских центров присылали на портал около 2 400 рекламаций в месяц с фото и описанием, и они ждали в очереди к инженеру.",
-          "180 dealerships sent about 2,400 warranty claims a month to the portal with photos and descriptions, and the claims queued for an engineer."
+          "Дилеры присылали на портал фото и описание, и дальше всё ждало в очереди.",
+          "Dealers sent photos and a description through the portal, and then it all sat in the queue."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Проверить VIN и историю ТО",
-          "Check VIN and service log"
+          "Проверить срок и ТО",
+          "Check warranty and service"
         ],
         "w": [
-          "Инженер гарантии",
+          "Инженер по гарантии",
           "Warranty engineer"
         ],
         "x": "ai",
@@ -1538,8 +1538,8 @@
           1800
         ],
         "t": [
-          "Инженер вручную проверял VIN, гарантийный срок и пройденные ТО в ERP.",
-          "The engineer manually checked the VIN, warranty period and completed services in the ERP."
+          "Искал машину в ERP по VIN и смотрел, действует ли гарантия и пройдены ли все ТО.",
+          "Looked up the vehicle in the ERP by VIN to see if it was still covered and had been serviced on schedule."
         ]
       },
       {
@@ -1549,7 +1549,7 @@
           "Go through telematics"
         ],
         "w": [
-          "Инженер гарантии",
+          "Инженер по гарантии",
           "Warranty engineer"
         ],
         "x": "ai",
@@ -1559,8 +1559,8 @@
           1200
         ],
         "t": [
-          "Данные телематики о перегрузах и ошибках смотрели не всегда — на это не хватало времени.",
-          "Telematics data on overloads and errors was not always looked at — there was no time for it."
+          "Были ли перегрузы и ошибки, смотрел не всегда: на это не было времени.",
+          "Didn’t always check for overloads and fault codes: there was no time for it."
         ]
       },
       {
@@ -1570,7 +1570,7 @@
           "Match parts to the catalog"
         ],
         "w": [
-          "Инженер гарантии",
+          "Инженер по гарантии",
           "Warranty engineer"
         ],
         "x": "ai",
@@ -1584,18 +1584,18 @@
           "data missing — ask again"
         ],
         "t": [
-          "Заменённые детали сверяли с электронным каталогом, а за недостающими фото и данными снова писали дилеру.",
-          "Replaced parts were checked against the electronic catalog, and the dealer was asked again for missing photos and data."
+          "Если не хватало фото или данных, снова писал дилеру и ждал.",
+          "If photos or data were missing, had to write to the dealer again and wait."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Решить и компенсировать",
-          "Decide and compensate"
+          "Решить о выплате",
+          "Decide on the payout"
         ],
         "w": [
-          "Инженер гарантии",
+          "Инженер по гарантии",
           "Warranty engineer"
         ],
         "x": "human",
@@ -1605,8 +1605,8 @@
           1200
         ],
         "t": [
-          "Решение занимало 24 дня, клиент ждал. $2,8 млн в год уходило на поломки от нарушения эксплуатации.",
-          "A decision took 24 days while the customer waited. $2.8M a year went on breakdowns caused by misuse."
+          "Клиент ждал, а $2,8 млн в год уходило на поломки, в которых техника не виновата.",
+          "The customer waited, and $2.8M a year went to breakdowns that weren’t the machine’s fault."
         ]
       },
       {
@@ -1616,7 +1616,7 @@
           "Bill the part supplier"
         ],
         "w": [
-          "Инженер гарантии",
+          "Инженер по гарантии",
           "Warranty engineer"
         ],
         "x": "ai",
@@ -1626,8 +1626,8 @@
           600
         ],
         "t": [
-          "Претензию поставщику узла выставляли вручную и не по каждому случаю.",
-          "Claims against the component supplier were raised by hand, and not for every case."
+          "Писал поставщику узла вручную и не по каждому случаю.",
+          "Wrote up claims by hand, and not for every case."
         ]
       }
     ],
@@ -1643,7 +1643,7 @@
         ],
         "w": [
           "Агент проверки рекламаций",
-          "Claims check agent"
+          "Claim check agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -1652,8 +1652,8 @@
           5
         ],
         "t": [
-          "Агент проверки рекламаций забирает рекламацию с дилерского портала сразу, без очереди.",
-          "The claims check agent picks up the claim from the dealer portal at once, with no queue."
+          "Забирает её с дилерского портала сразу, очереди больше нет.",
+          "Picks it up from the dealer portal right away. No more queue."
         ]
       },
       {
@@ -1667,7 +1667,7 @@
         ],
         "w": [
           "Агент проверки рекламаций",
-          "Claims check agent"
+          "Claim check agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -1676,8 +1676,8 @@
           10
         ],
         "t": [
-          "Агент проверяет по VIN гарантийный срок и пройденные ТО в ERP.",
-          "The agent checks the warranty period and completed services by VIN in the ERP."
+          "По VIN находит в ERP гарантию и все пройденные ТО.",
+          "Uses the VIN to pull coverage dates and every completed service visit from the ERP."
         ]
       },
       {
@@ -1700,8 +1700,8 @@
           10
         ],
         "t": [
-          "Агент анализа телематики находит перегрузы и ошибки в данных машины перед поломкой.",
-          "The telematics analysis agent finds overloads and errors in the vehicle’s data before the breakdown."
+          "Показывает, были ли перед поломкой перегрузы и ошибки.",
+          "Shows if there were overloads or fault codes before the breakdown."
         ]
       },
       {
@@ -1715,7 +1715,7 @@
         ],
         "w": [
           "Агент проверки рекламаций",
-          "Claims check agent"
+          "Claim check agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -1724,8 +1724,8 @@
           10
         ],
         "t": [
-          "Агент сверяет заменённые детали с каталогом, ищет похожие случаи и готовит инженеру заключение с рекомендацией.",
-          "The agent checks replaced parts against the catalog, looks for similar cases and prepares a finding with a recommendation for the engineer."
+          "Заодно ищет похожие случаи и готовит инженеру заключение с рекомендацией.",
+          "Also looks for similar cases and gives the engineer a finding with a recommendation."
         ]
       },
       {
@@ -1734,11 +1734,11 @@
         ],
         "s": 2,
         "n": [
-          "Решить по заключению",
-          "Decide on the finding"
+          "Решить о выплате",
+          "Decide on the payout"
         ],
         "w": [
-          "Инженер гарантии",
+          "Инженер по гарантии",
           "Warranty engineer"
         ],
         "x": "human",
@@ -1748,29 +1748,29 @@
           600
         ],
         "t": [
-          "Инженер гарантийного отдела решает по заключению, а спорные детали запрашивает на исследование. Лишних выплат — $690 тыс. в год вместо $2,8 млн.",
-          "The warranty engineer decides on the finding and requests disputed parts for examination. Unjustified payouts are down to $690k a year from $2.8M."
+          "Читает заключение, а спорную деталь отправляет на исследование. Лишних выплат $690 тыс. в год вместо $2,8 млн.",
+          "Reads the finding and sends disputed parts for analysis. Bad payouts are $690k a year instead of $2.8M."
         ]
       },
       {
         "s": 2,
         "alt": [
           "Крупная компенсация?",
-          "Large compensation?"
+          "Large payout?"
         ],
         "n": [
           "Утвердить компенсацию",
-          "Approve the compensation"
+          "Approve the payout"
         ],
         "w": [
           "Руководитель сервиса",
-          "Service head"
+          "Service director"
         ],
         "x": "human",
         "r": 2800,
         "t": [
-          "Крупные компенсации дилеру утверждает руководитель сервиса.",
-          "Large compensations to dealers are approved by the service head."
+          "Большие суммы без этой подписи дилеру не уходят.",
+          "Large amounts don’t go out to a dealer without this signature."
         ]
       },
       {
@@ -1784,7 +1784,7 @@
         ],
         "w": [
           "Агент претензий поставщикам узлов",
-          "Assembly suppliers claims agent"
+          "Supplier claim agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -1793,8 +1793,8 @@
           10
         ],
         "t": [
-          "После решения агент претензий поставщикам узлов сам выставляет претензию поставщику узла.",
-          "Once the decision is made, the assembly suppliers claims agent raises the claim against the component supplier itself."
+          "Отправляет её поставщику узла сразу после решения.",
+          "Sends the claim as soon as the decision is made."
         ]
       }
     ],
@@ -1846,15 +1846,15 @@
           7700
         ],
         "t": [
-          "На четырёх заводах выдавали около 350 нарядов-допусков в день. Каждый набирали по старым образцам — по часу на наряд, а совмещённые работы в одном месте никто не сверял.",
-          "The four plants issued about 350 permits a day. Each took an hour to type up from old templates, and no one checked for other work in the same place."
+          "Брал старый и правил под новое задание, по часу на каждый. Идут ли рядом другие работы, никто не проверял.",
+          "Took an old one and edited it for the new job, an hour each time. Nobody checked for other work nearby."
         ]
       },
       {
         "s": 1,
         "n": [
           "Проверить допуски",
-          "Check clearances"
+          "Check crew certifications"
         ],
         "w": [
           "Выдающий наряд",
@@ -1867,8 +1867,8 @@
           2310
         ],
         "t": [
-          "Удостоверения и медосмотры бригады проверяли по бумажным журналам, и просроченные проскакивали.",
-          "The crew’s certificates and medical checks were verified in paper logbooks, and expired ones slipped through."
+          "Смотрел удостоверения и медосмотры бригады по бумажным журналам, и просроченные проскакивали.",
+          "Looked them up in paper logbooks, along with medical exams. Expired ones slipped through."
         ]
       },
       {
@@ -1889,11 +1889,11 @@
         ],
         "loop": [
           "замечания — переписать",
-          "remarks — rewrite"
+          "comments — rewrite"
         ],
         "t": [
-          "С нарядом ходили к энергетику и в пожарную охрану; при замечаниях его переписывали и шли снова.",
-          "The permit was carried to the power engineer and the fire service; if they had remarks, it was rewritten and taken round again."
+          "Ходил с бумагой к энергетику и в пожарную охрану. При замечаниях переписывал и шёл снова.",
+          "Took the paper to the electrical supervisor and the fire safety team. If they had comments, rewrote it and made the rounds again."
         ]
       },
       {
@@ -1904,7 +1904,7 @@
         ],
         "w": [
           "Выдающий и допускающий",
-          "Issuer and admitter"
+          "Issuer and area supervisor"
         ],
         "x": "human",
         "r": 1100,
@@ -1913,8 +1913,8 @@
           3850
         ],
         "t": [
-          "Выдающий наряд и допускающий осматривали место работ и подписывали наряд.",
-          "The permit issuer and the admitting person inspected the work site and signed the permit."
+          "Выходили на место и только потом ставили подписи.",
+          "Went to the site first and only then signed off."
         ]
       },
       {
@@ -1934,8 +1934,8 @@
           1155
         ],
         "t": [
-          "За сроками и закрытием нарядов следили по журналу. На проверках 12% нарядов были с нарушениями.",
-          "Permit deadlines and closures were tracked in a logbook. Inspections found violations in 12% of permits."
+          "За сроками следил по журналу. На проверках нарушения находили в 12% нарядов.",
+          "Tracked deadlines in a logbook. Inspections turned up violations in 12% of permits."
         ]
       }
     ],
@@ -1944,7 +1944,7 @@
         "s": 0,
         "n": [
           "Подать заявку на терминале",
-          "File a terminal request"
+          "Request a permit"
         ],
         "w": [
           "Производитель работ",
@@ -1957,8 +1957,8 @@
           770
         ],
         "t": [
-          "Производитель работ подаёт заявку на опасные работы на терминале в цехе — шесть минут вместо часа на наряд.",
-          "The work supervisor files a hazardous-work request at a shop-floor terminal — six minutes instead of an hour per permit."
+          "Делает это прямо в цехе. Раньше на один наряд уходил час.",
+          "Does it at a terminal right on the shop floor. It used to take an hour each time."
         ]
       },
       {
@@ -1969,7 +1969,7 @@
         ],
         "w": [
           "Агент проверки совмещённых работ",
-          "Simultaneous work check agent"
+          "Overlapping work agent"
         ],
         "x": "ai",
         "r": 900,
@@ -1979,7 +1979,7 @@
         ],
         "t": [
           "Агент проверки совмещённых работ смотрит в программе учёта ремонтов и в системе охраны труда, нет ли других работ в том же месте и в то же время.",
-          "The simultaneous work check agent checks the maintenance system and the safety system for other work at the same place and time."
+          "Looks in the maintenance and safety systems to see if anyone else is working in that spot at the same time."
         ]
       },
       {
@@ -1989,12 +1989,12 @@
         ],
         "s": 1,
         "n": [
-          "Подставить меры и допуски",
-          "Add measures, clearances"
+          "Вписать меры и допуски",
+          "Add measures, check the crew"
         ],
         "w": [
           "Агент мер безопасности и допусков",
-          "Safety measures and clearances agent"
+          "Safety measures agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -2003,8 +2003,8 @@
           15
         ],
         "t": [
-          "Агент мер безопасности и допусков подставляет меры по виду работ и сверяет удостоверения и медосмотры бригады в кадровой программе.",
-          "The safety measures and clearances agent adds the measures for the type of work and checks the crew’s certificates and medicals in the HR system."
+          "Меры берёт по виду работ, а удостоверения и медосмотры бригады сверяет в кадровой программе.",
+          "Picks measures for the type of work and looks up certifications and medical exams in the HR system."
         ]
       },
       {
@@ -2013,12 +2013,12 @@
         ],
         "s": 2,
         "n": [
-          "Отправить на согласование",
-          "Route for sign-off"
+          "Собрать согласования",
+          "Collect sign-offs"
         ],
         "w": [
           "Агент согласования и закрытия нарядов",
-          "Permit approval and closure agent"
+          "Permit routing agent"
         ],
         "x": "ai",
         "r": 900,
@@ -2027,8 +2027,8 @@
           20
         ],
         "t": [
-          "Агент согласования и закрытия нарядов отправляет наряд энергетику и пожарной охране через СЭД — ходить с бумагой не нужно.",
-          "The permit approval and closure agent sends the permit to the power engineer and fire service through the document system — no more walking it round."
+          "Отправляет наряд энергетику и пожарной охране через СЭД. Ходить с бумагой не нужно.",
+          "Sends the permit to the electrical supervisor and the fire safety team through the document system. No more walking it around."
         ]
       },
       {
@@ -2042,7 +2042,7 @@
         ],
         "w": [
           "Выдающий и допускающий",
-          "Issuer and admitter"
+          "Issuer and area supervisor"
         ],
         "x": "human",
         "r": 1100,
@@ -2051,8 +2051,8 @@
           3850
         ],
         "t": [
-          "Место работ по-прежнему осматривают выдающий наряд и допускающий — и подписывают наряд сами.",
-          "The permit issuer and the admitting person still inspect the work site and sign the permit themselves."
+          "По-прежнему выходят на место сами, агент за них этого не сделает.",
+          "Still go to the site themselves. The agent can’t do that for them."
         ]
       },
       {
@@ -2061,12 +2061,12 @@
         ],
         "s": 2,
         "n": [
-          "Закрыть в срок",
-          "Close on time"
+          "Закрыть наряд",
+          "Close the permit"
         ],
         "w": [
           "Агент согласования и закрытия нарядов",
-          "Permit approval and closure agent"
+          "Permit routing agent"
         ],
         "x": "ai",
         "r": 900,
@@ -2075,8 +2075,8 @@
           10
         ],
         "t": [
-          "После выдачи агент следит за сроком наряда и напоминает закрыть его — незакрытых нарядов не остаётся.",
-          "Once a permit is issued, the agent tracks its expiry and reminds people to close it, so no permits are left open."
+          "Следит за сроком и напоминает. Незакрытых больше не остаётся.",
+          "Keeps an eye on the deadline and sends a reminder, so none are left open."
         ]
       },
       {
@@ -2097,8 +2097,8 @@
         ],
         "par": 1,
         "t": [
-          "Инженер по охране труда проводит выборочные проверки. С нарушениями — 3% нарядов вместо 12%.",
-          "The occupational safety engineer runs spot checks. Violations are found in 3% of permits instead of 12%."
+          "Нарушения находит в 3% нарядов вместо 12%.",
+          "Finds violations in 3% of permits instead of 12%."
         ]
       }
     ],
@@ -2112,7 +2112,7 @@
     "unit": "day",
     "title": [
       "Как сократить отклонения тендерных заявок по технике / в 4 раза",
-      "How to cut rejections of technical tender bids / 4x"
+      "How to cut equipment bid rejections / 4x"
     ],
     "kc": [
       "отклонённые заявки",
@@ -2137,7 +2137,7 @@
         "s": 0,
         "n": [
           "Прочитать техзадание",
-          "Read the specification"
+          "Read the spec"
         ],
         "w": [
           "Инженер по продажам",
@@ -2150,8 +2150,8 @@
           2400
         ],
         "t": [
-          "Около 300 закупок в месяц, техзадания на 100–300 страниц. Инженеры читали их целиком — по восемь часов на закупку.",
-          "About 300 tenders a month, with specifications of 100–300 pages. Engineers read them in full — eight hours per tender."
+          "Сидел над каждым по восемь часов: все 100–300 страниц, от корки до корки.",
+          "Spent eight hours on each one, reading all 100–300 pages cover to cover."
         ]
       },
       {
@@ -2171,15 +2171,15 @@
           1800
         ],
         "t": [
-          "Требования вручную сверяли с каталогом продукции — трансформатор за трансформатором.",
-          "Requirements were checked against the product catalog by hand, one transformer at a time."
+          "Сравнивал требования с нашими моделями вручную, трансформатор за трансформатором.",
+          "Compared the requirements with our models by hand, one transformer at a time."
         ]
       },
       {
         "s": 1,
         "n": [
           "Составить таблицу",
-          "Write the compliance table"
+          "Build the compliance matrix"
         ],
         "w": [
           "Инженер по продажам",
@@ -2192,15 +2192,15 @@
           1200
         ],
         "t": [
-          "Таблицу соответствия писали руками, и пункты техзадания пропускали.",
-          "The compliance table was written by hand, and specification items got missed."
+          "Писал таблицу соответствия руками, и какие-то пункты техзадания терялись.",
+          "Typed it up by hand, and some items in the spec got missed."
         ]
       },
       {
         "s": 2,
         "n": [
           "Заполнить опросные листы",
-          "Fill in questionnaires"
+          "Fill out the data sheets"
         ],
         "w": [
           "Инженер по продажам",
@@ -2213,15 +2213,15 @@
           600
         ],
         "t": [
-          "Опросные листы заполняли по одному, копируя параметры из каталога.",
-          "Questionnaires were filled in one by one, copying parameters from the catalog."
+          "Переносил в каждый параметры из каталога, тоже вручную.",
+          "Copied parameters from the catalog into each one, also by hand."
         ]
       },
       {
         "s": 2,
         "n": [
           "Собрать техническую часть",
-          "Build the technical part"
+          "Write the technical proposal"
         ],
         "w": [
           "Инженер по продажам",
@@ -2238,19 +2238,19 @@
           "gap found — redo"
         ],
         "t": [
-          "Техническую часть собирали 6 дней, часть закупок пропускали. 18% заявок отклоняли за несоответствие техзаданию.",
-          "The technical part took 6 days, and some tenders were skipped. 18% of bids were rejected for not matching the specification."
+          "Времени на все закупки не хватало, часть пропускали. 18% заявок отклоняли за несоответствие техзаданию.",
+          "There wasn’t time for every bid, so some were skipped. 18% of bids were rejected for not meeting the spec."
         ]
       },
       {
         "s": 2,
         "n": [
           "Решить об участии и цене",
-          "Decide on bid and price"
+          "Decide on the bid and price"
         ],
         "w": [
           "Руководитель тендерного отдела",
-          "Tender department head"
+          "Bid manager"
         ],
         "x": "human",
         "r": 2500,
@@ -2259,8 +2259,8 @@
           150
         ],
         "t": [
-          "Об участии и цене руководитель тендерного отдела решал в последний день перед подачей.",
-          "The tender department head decided on participation and price on the last day before submission."
+          "Дело до этого доходило только в последний день перед подачей.",
+          "Didn’t get to it until the last day before submission."
         ]
       }
     ],
@@ -2271,12 +2271,12 @@
         ],
         "s": 0,
         "n": [
-          "Разобрать техзадание",
-          "Parse the specification"
+          "Прочитать техзадание",
+          "Read the spec"
         ],
         "w": [
           "Агент разбора техзаданий",
-          "Specification parsing agent"
+          "Spec reading agent"
         ],
         "x": "ai",
         "r": 1200,
@@ -2285,8 +2285,8 @@
           15
         ],
         "t": [
-          "Агент разбора техзаданий забирает техзадание с электронной площадки и вытаскивает из него все требования.",
-          "The specification parsing agent takes the specification from the e-procurement platform and pulls out every requirement."
+          "Берёт его с электронной площадки и выписывает все требования.",
+          "Downloads it from the bidding platform and pulls out every requirement."
         ]
       },
       {
@@ -2296,12 +2296,12 @@
         ],
         "s": 1,
         "n": [
-          "Свести таблицу",
-          "Build the compliance table"
+          "Составить таблицу",
+          "Build the compliance matrix"
         ],
         "w": [
           "Агент таблиц соответствия",
-          "Compliance tables agent"
+          "Compliance matrix agent"
         ],
         "x": "ai",
         "r": 1200,
@@ -2310,8 +2310,8 @@
           15
         ],
         "t": [
-          "Агент таблиц соответствия сводит требования с параметрами наших моделей из каталога и отмечает отклонения и спорные пункты.",
-          "The compliance tables agent matches the requirements with our models’ parameters from the catalog and flags deviations and disputed items."
+          "Ставит требования рядом с параметрами наших моделей и отмечает отклонения и спорные пункты.",
+          "Puts the requirements next to our models’ parameters and flags deviations and disputed items."
         ]
       },
       {
@@ -2331,19 +2331,19 @@
           750
         ],
         "t": [
-          "Инженер по продажам проверяет отклонения — два-три часа на закупку вместо двух дней.",
-          "The sales engineer reviews the deviations — two or three hours per tender instead of two days."
+          "Смотрит только их, а не всё техзадание. Два-три часа на закупку вместо двух дней.",
+          "Looks only at those, not at the whole spec. Two or three hours per bid instead of two days."
         ]
       },
       {
         "s": 1,
         "alt": [
           "Нужен аналог?",
-          "Need an analog?"
+          "Need an alternative?"
         ],
         "n": [
           "Предложить аналог",
-          "Offer an analog"
+          "Offer an alternative"
         ],
         "w": [
           "Инженер по продажам",
@@ -2352,8 +2352,8 @@
         "x": "human",
         "r": 1200,
         "t": [
-          "Где наша модель не подходит точно, инженер решает, какой аналог предложить.",
-          "Where our model is not an exact fit, the engineer decides which analog to offer."
+          "Сам подбирает его, если наша модель подходит не полностью.",
+          "Picks one when our model isn’t an exact fit."
         ]
       },
       {
@@ -2364,11 +2364,11 @@
         "s": 2,
         "n": [
           "Собрать техническую часть",
-          "Build the technical part"
+          "Write the technical proposal"
         ],
         "w": [
           "Агент технической части заявки",
-          "Bid technical part agent"
+          "Technical proposal agent"
         ],
         "x": "ai",
         "r": 1200,
@@ -2377,8 +2377,8 @@
           15
         ],
         "t": [
-          "Агент технической части заявки заполняет опросные листы и собирает техническую часть по решениям инженера.",
-          "The bid technical part agent fills in the questionnaires and assembles the technical part based on the engineer’s decisions."
+          "Заполняет опросные листы и складывает всё вместе с учётом решений инженера.",
+          "Fills out the data sheets and puts everything together based on the engineer’s decisions."
         ]
       },
       {
@@ -2388,11 +2388,11 @@
         "s": 2,
         "n": [
           "Решить об участии и цене",
-          "Decide on bid and price"
+          "Decide on the bid and price"
         ],
         "w": [
           "Руководитель тендерного отдела",
-          "Tender department head"
+          "Bid manager"
         ],
         "x": "human",
         "r": 2500,
@@ -2401,14 +2401,14 @@
           150
         ],
         "t": [
-          "Об участии и цене решает руководитель тендерного отдела. Отклоняют 4% заявок вместо 18%.",
-          "The tender department head decides on participation and price. 4% of bids are rejected instead of 18%."
+          "Успевает подумать, а не решает в последний день. Отклоняют 4% заявок вместо 18%.",
+          "Has time to think instead of deciding on the last day. 4% of bids are rejected instead of 18%."
         ]
       }
     ],
     "end": [
       "Разбор и таблицы — агентам. Отклонения — инженеру по продажам.",
-      "Parsing and tables — to the agents. Deviations — to the sales engineer."
+      "Spec review and matrix — to the agents. Deviations — to the sales engineer."
     ]
   },
   "lg09-09": {
@@ -2416,7 +2416,7 @@
     "unit": "day",
     "title": [
       "Как готовить экологическую отчётность площадки / за 4 дня вместо 20",
-      "How to prepare a site’s environmental reporting / in 4 days instead of 20"
+      "How to get a site’s environmental reports done / in 4 days instead of 20"
     ],
     "kc": [
       "срок отчётности",
@@ -2445,7 +2445,7 @@
         ],
         "w": [
           "Эколог площадки",
-          "Site ecologist"
+          "Environmental specialist"
         ],
         "x": "ai",
         "r": 1100,
@@ -2454,8 +2454,8 @@
           400
         ],
         "t": [
-          "Экологи четырёх площадок выписывали данные из журналов лабораторий вручную — для 40 отчётов и деклараций в год.",
-          "Ecologists at the four sites copied data from lab logs by hand — for 40 reports and declarations a year."
+          "Выписывал цифры из лабораторных журналов вручную.",
+          "Copied the numbers out of the lab logs by hand."
         ]
       },
       {
@@ -2466,7 +2466,7 @@
         ],
         "w": [
           "Эколог площадки",
-          "Site ecologist"
+          "Environmental specialist"
         ],
         "x": "ai",
         "r": 1100,
@@ -2475,19 +2475,19 @@
           200
         ],
         "t": [
-          "Учёт отходов и объёмы производства собирали отдельно и с данными лабораторий не сверяли.",
-          "Waste records and production volumes were collected separately and never checked against the lab data."
+          "Собирал отдельно от лабораторных данных, вместе с объёмами производства. Друг с другом их никто не сверял.",
+          "Collected them together with production volumes, separately from the lab data. Nobody compared the two."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Посчитать выбросы в таблице",
-          "Count emissions in a sheet"
+          "Посчитать выбросы",
+          "Calculate emissions"
         ],
         "w": [
           "Эколог площадки",
-          "Site ecologist"
+          "Environmental specialist"
         ],
         "x": "ai",
         "r": 1100,
@@ -2496,19 +2496,19 @@
           280
         ],
         "t": [
-          "Выбросы и сбросы считали в таблицах по формулам, которые каждая площадка вела по-своему.",
-          "Emissions and discharges were calculated in spreadsheets with formulas each site kept its own way."
+          "Считал в таблице вместе со сбросами. Формулы у каждой площадки были свои.",
+          "Worked in a spreadsheet, discharges included. Every site had its own formulas."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Посчитать плату за загрязнение",
-          "Calculate the impact fee"
+          "Посчитать плату",
+          "Calculate the pollution fee"
         ],
         "w": [
           "Эколог площадки",
-          "Site ecologist"
+          "Environmental specialist"
         ],
         "x": "ai",
         "r": 1100,
@@ -2517,19 +2517,19 @@
           80
         ],
         "t": [
-          "Плату за негативное воздействие на окружающую среду считали там же, вручную.",
-          "The fee for negative environmental impact was calculated there too, by hand."
+          "Плату за загрязнение считал в той же таблице и тоже вручную.",
+          "Did it in the same spreadsheet, again by hand."
         ]
       },
       {
         "s": 2,
         "n": [
           "Свести отчёты и декларацию",
-          "Compile the reports"
+          "Draft the reports"
         ],
         "w": [
           "Эколог площадки",
-          "Site ecologist"
+          "Environmental specialist"
         ],
         "x": "ai",
         "r": 1100,
@@ -2538,8 +2538,8 @@
           200
         ],
         "t": [
-          "Статотчёт о выбросах, отчёт по экоконтролю и декларацию сводили из разных таблиц. Пакет по площадке готовился 20 дней.",
-          "The emissions statistics report, the environmental control report and the declaration were compiled from different tables. A site’s package took 20 days."
+          "Цифры для каждого документа собирал по разным таблицам.",
+          "Pulled the numbers for each document from different spreadsheets."
         ]
       },
       {
@@ -2550,7 +2550,7 @@
         ],
         "w": [
           "Эколог площадки",
-          "Site ecologist"
+          "Environmental specialist"
         ],
         "x": "human",
         "r": 1100,
@@ -2559,8 +2559,8 @@
           40
         ],
         "t": [
-          "Отчётность подавали через личный кабинет экологической инспекции, а расхождения с производством всплывали уже на проверках.",
-          "Reports were filed through the regulator’s online account, and discrepancies with production data surfaced only at inspections."
+          "Отправлял через личный кабинет экологической инспекции. Расхождения с производством всплывали уже на проверках.",
+          "Filed through the regulator’s website. Mismatches with production data only came out at inspections."
         ]
       }
     ],
@@ -2577,7 +2577,7 @@
         ],
         "w": [
           "Агент сбора экологических данных",
-          "Environmental data collection agent"
+          "Environmental data agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -2586,19 +2586,19 @@
           20
         ],
         "t": [
-          "Агент сбора экологических данных забирает данные лабораторий из ЛИМС, учёт отходов и объёмы производства из ERP.",
-          "The environmental data collection agent pulls lab data from the LIMS, and waste records and production volumes from the ERP."
+          "Лабораторные цифры берёт из ЛИМС, учёт отходов и объёмы производства — из ERP.",
+          "Takes lab numbers from the LIMS, and waste records and production volumes from the ERP."
         ]
       },
       {
         "s": 0,
         "n": [
           "Сверить с производством",
-          "Match to production data"
+          "Check against production"
         ],
         "w": [
           "Агент сбора экологических данных",
-          "Environmental data collection agent"
+          "Environmental data agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -2607,8 +2607,8 @@
           5
         ],
         "t": [
-          "Тот же агент сверяет данные с объёмами производства и разрешениями — расхождения видны до подачи, а не на проверке.",
-          "The same agent checks the data against production volumes and permits, so discrepancies show up before filing, not at an inspection."
+          "Заодно проверяет разрешения. Расхождения видны до подачи, а не на проверке.",
+          "Looks at the permits too. Mismatches show up before filing, not at an inspection."
         ]
       },
       {
@@ -2619,11 +2619,11 @@
         "s": 1,
         "n": [
           "Посчитать выбросы и плату",
-          "Count emissions and fees"
+          "Calculate emissions and fees"
         ],
         "w": [
           "Агент расчёта выбросов и платы",
-          "Emissions and fee calculation agent"
+          "Emissions calculation agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -2632,19 +2632,19 @@
           10
         ],
         "t": [
-          "Агент расчёта выбросов и платы считает выбросы, сбросы и плату за загрязнение по единым для всех площадок правилам.",
-          "The emissions and fee calculation agent calculates emissions, discharges and the impact fee with the same rules for all sites."
+          "Сбросы тоже считает. Правила теперь одни для всех площадок.",
+          "Covers discharges too. The rules are now the same for every site."
         ]
       },
       {
         "s": 1,
         "n": [
           "Проверить расхождения",
-          "Check the discrepancies"
+          "Look into the mismatches"
         ],
         "w": [
           "Эколог площадки",
-          "Site ecologist"
+          "Environmental specialist"
         ],
         "x": "human",
         "r": 1100,
@@ -2653,8 +2653,8 @@
           120
         ],
         "t": [
-          "Эколог площадки разбирает расхождения и превышения, которые показал агент.",
-          "The site ecologist goes through the discrepancies and exceedances the agent has flagged."
+          "Выясняет, откуда взялись расхождения и превышения, которые нашёл агент.",
+          "Finds out what’s behind the discrepancies and exceeded limits the agent flagged."
         ]
       },
       {
@@ -2669,13 +2669,13 @@
         ],
         "w": [
           "Руководитель экослужбы",
-          "Head of environment"
+          "Environmental director"
         ],
         "x": "human",
         "r": 2500,
         "t": [
-          "По превышениям нормативов решает руководитель экологической службы — он же общается с экологической инспекцией.",
-          "The head of the environmental service decides on exceedances and deals with the environmental regulator."
+          "Сам решает, что делать, и сам говорит с инспекцией.",
+          "Makes the call and talks to the regulator directly."
         ]
       },
       {
@@ -2684,12 +2684,12 @@
         ],
         "s": 2,
         "n": [
-          "Подготовить проекты отчётов",
+          "Свести отчёты и декларацию",
           "Draft the reports"
         ],
         "w": [
           "Агент подготовки отчётов",
-          "Reports preparation agent"
+          "Report drafting agent"
         ],
         "x": "ai",
         "r": 1100,
@@ -2698,8 +2698,8 @@
           10
         ],
         "t": [
-          "Агент подготовки отчётов готовит проекты статотчёта о выбросах, отчёта по экоконтролю и декларации.",
-          "The reports preparation agent drafts the emissions statistics report, the environmental control report and the declaration."
+          "Пишет сразу три черновика: статистику по выбросам, экоконтроль и декларацию.",
+          "Does all of them at once: the emissions report, the monitoring report and the declaration."
         ]
       },
       {
@@ -2708,12 +2708,12 @@
         ],
         "s": 2,
         "n": [
-          "Проверить и подписать",
-          "Check and sign"
+          "Подписать и подать",
+          "Sign and submit"
         ],
         "w": [
           "Эколог площадки",
-          "Site ecologist"
+          "Environmental specialist"
         ],
         "x": "human",
         "r": 1100,
@@ -2722,14 +2722,14 @@
           40
         ],
         "t": [
-          "Эколог проверяет и подписывает отчётность. Пакет по площадке готов за 4 дня вместо 20.",
-          "The ecologist checks and signs the reports. A site’s package is ready in 4 days instead of 20."
+          "Цифры уже сошлись, остаётся перечитать отчёты и отправить в инспекцию.",
+          "The numbers already add up, so the reports just need one last read before they go out."
         ]
       }
     ],
     "end": [
       "Сбор и расчёты — агентам. Проверка и подпись — экологу.",
-      "Data and calculations — to the agents. Checks and sign-off — to the ecologist."
+      "Data and calculations — to the agents. Checks and sign-off — to the specialist."
     ]
   },
   "lg09-10": {
@@ -2737,7 +2737,7 @@
     "unit": "hour",
     "title": [
       "Как сократить простои станков в ожидании технолога / в 6 раз",
-      "How to cut machine downtime waiting for a process engineer / 6x"
+      "How to cut machine downtime spent waiting for a process engineer / 6x"
     ],
     "kc": [
       "простои станков",
@@ -2762,7 +2762,7 @@
         "s": 0,
         "n": [
           "Спросить мастера",
-          "Ask the foreman"
+          "Ask the supervisor"
         ],
         "w": [
           "Рабочий",
@@ -2775,19 +2775,19 @@
           500
         ],
         "t": [
-          "Около 2 500 вопросов в месяц — про допуски, режимы резания, порядок операций. С каждым рабочий шёл к мастеру смены.",
-          "About 2,500 questions a month — on tolerances, cutting modes, the order of operations. A worker took each one to the shift foreman."
+          "Какой допуск, какой режим резания, что делать первым. С каждым вопросом шёл к мастеру смены.",
+          "What tolerance, what feeds and speeds, which operation goes first. Every question meant a walk to the shift supervisor."
         ]
       },
       {
         "s": 1,
         "n": [
-          "Искать в техпроцессе",
-          "Search the process plan"
+          "Найти ответ в документах",
+          "Find it in the documents"
         ],
         "w": [
           "Мастер смены",
-          "Shift foreman"
+          "Shift supervisor"
         ],
         "x": "ai",
         "r": 800,
@@ -2796,8 +2796,8 @@
           1000
         ],
         "t": [
-          "Мастер искал ответ в бумажном техпроцессе и чертеже, а если не находил — вопрос ждал утра.",
-          "The foreman looked for the answer in the paper process plan and drawing, and if nothing turned up, the question waited till morning."
+          "Листал бумажный техпроцесс и чертёж. Если ничего не находил, вопрос ждал утра.",
+          "Flipped through the paper process plan and the drawing. If nothing turned up, the question waited till morning."
         ]
       },
       {
@@ -2817,8 +2817,8 @@
           480
         ],
         "t": [
-          "Технологи работали в первую смену. Вечером и ночью станок ждал до утра или деталь делали по памяти — простоев набегало 900 часов в месяц.",
-          "Process engineers worked the day shift. At night the machine waited till morning or the part was made from memory — 900 hours of downtime a month."
+          "Работал только в первую смену. Ночью станок стоял или деталь делали по памяти. Простоев набегало 900 часов в месяц.",
+          "Only worked the day shift. At night the machine stood idle or the part was made from memory. Downtime added up to 900 hours a month."
         ]
       },
       {
@@ -2838,8 +2838,8 @@
           240
         ],
         "t": [
-          "Детали, сделанные по памяти, частью уходили в брак, и утром технолог разбирал, что пошло не так.",
-          "Some parts made from memory ended up as scrap, and in the morning the process engineer worked out what had gone wrong."
+          "Часть деталей, сделанных по памяти, шла в отходы. Утром выяснял, что пошло не так.",
+          "Some of the parts made from memory ended up in the scrap bin. Spent the morning working out what had gone wrong."
         ]
       }
     ],
@@ -2864,8 +2864,8 @@
           125
         ],
         "t": [
-          "Рабочий задаёт вопрос голосом или текстом — на терминале у станка или в Telegram.",
-          "The worker asks by voice or text — at the machine terminal or in Telegram."
+          "Прямо у станка, голосом или текстом. Можно и в Telegram.",
+          "Right at the machine, by voice or text. Telegram works too."
         ]
       },
       {
@@ -2874,12 +2874,12 @@
         ],
         "s": 1,
         "n": [
-          "Найти в документах",
-          "Search the documents"
+          "Найти ответ в документах",
+          "Find it in the documents"
         ],
         "w": [
           "Агент поиска в документации",
-          "Documentation search agent"
+          "Document search agent"
         ],
         "x": "ai",
         "r": 800,
@@ -2888,19 +2888,19 @@
           5
         ],
         "t": [
-          "Агент поиска в документации находит ответ в техпроцессе, операционной карте, чертеже в PDM и в базе инструкций.",
-          "The documentation search agent finds the answer in the process plan, operation sheet, drawing in PDM and the instruction base."
+          "Смотрит техпроцесс, операционную карту, чертёж в PDM и базу инструкций.",
+          "Checks the process plan, the operation sheet, the drawing in PDM and the instruction library."
         ]
       },
       {
         "s": 1,
         "n": [
           "Ответить со ссылкой",
-          "Answer with a reference"
+          "Answer with a source"
         ],
         "w": [
           "Агент ответов по техпроцессу",
-          "Process answers agent"
+          "Process question agent"
         ],
         "x": "ai",
         "r": 1200,
@@ -2909,8 +2909,8 @@
           5
         ],
         "t": [
-          "Агент ответов по техпроцессу отвечает за минуты и даёт ссылку на документ — рабочий видит, откуда ответ.",
-          "The process answers agent replies within minutes and links to the document, so the worker sees where the answer comes from."
+          "На это уходят минуты, а рабочий видит, из какого документа ответ.",
+          "Takes minutes, and the operator sees which document the answer came from."
         ]
       },
       {
@@ -2919,12 +2919,12 @@
         ],
         "s": 1,
         "n": [
-          "Ответить на нестандартное",
-          "Handle non-standard cases"
+          "Ответить на сложный вопрос",
+          "Answer the tough ones"
         ],
         "w": [
           "Дежурный технолог",
-          "On-duty process engineer"
+          "On-call process engineer"
         ],
         "x": "human",
         "r": 1200,
@@ -2933,8 +2933,8 @@
           150
         ],
         "t": [
-          "Если в документах ответа нет, агент вызывает дежурного технолога. Он же решает об отступлениях от техпроцесса.",
-          "If the documents have no answer, the agent calls the on-duty process engineer, who also decides on deviations from the process plan."
+          "Агент зовёт его, если в документах ничего нет. Об отступлениях от техпроцесса решает тоже он.",
+          "Gets a call from the agent if the documents have no answer. Also decides on any departure from the process plan."
         ]
       },
       {
@@ -2957,8 +2957,8 @@
           80
         ],
         "t": [
-          "Деталей по памяти почти не делают, и технолог разбирает втрое меньше брака. Простои — 150 часов в месяц вместо 900.",
-          "Parts are rarely made from memory now, and the engineer investigates a third as much scrap. Downtime is 150 hours a month instead of 900."
+          "По памяти почти ничего не делают, и брака втрое меньше. Простои 150 часов в месяц вместо 900.",
+          "Hardly anything is made from memory now, so there’s only a third as much. Downtime is 150 hours a month instead of 900."
         ]
       },
       {
@@ -2978,15 +2978,15 @@
           5
         ],
         "t": [
-          "Агент частых вопросов сводит повторяющиеся вопросы — по ним видно, где техпроцесс написан неясно.",
-          "The frequent questions agent groups repeated questions, which show where a process plan is unclear."
+          "Из них видно, где техпроцесс написан неясно.",
+          "They show where a process plan is unclear."
         ]
       },
       {
         "s": 2,
         "n": [
           "Доработать техпроцессы",
-          "Improve process plans"
+          "Fix the process plans"
         ],
         "w": [
           "Главный технолог",
@@ -2999,8 +2999,8 @@
           40
         ],
         "t": [
-          "По этой сводке главный технолог дорабатывает документацию, и таких вопросов становится меньше.",
-          "Using this summary the chief process engineer improves the documentation, and such questions become rarer."
+          "Переписывает неясные места, и таких вопросов становится меньше.",
+          "Rewrites the unclear parts, and such questions come up less often."
         ]
       }
     ],

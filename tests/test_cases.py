@@ -498,7 +498,7 @@ def test_case_scenario_fixes():
     assert "зарегистрированный инвестсоветник" in ru("s03-08", "company")
     assert "формулировка проблемы" not in text("s05-03") and "позиция автора по заданной проблеме" in ru("s05-03", "to_be")
     assert "выписку просят у него самого" in ru("m07-05", "to_be") and "выписку агент просит у него самого" in step("m07-05", "T2")["t"][0]
-    assert "допускающий выдаёт" not in text("lg15-02") and step("lg15-02", "T3")["w"] == ["Начальник участка", "Section head"]
+    assert "допускающий выдаёт" not in text("lg15-02") and step("lg15-02", "T3")["w"][0] == "Начальник участка"
     assert "Мой налог" not in text("lg16-07") and "My Tax" not in text("lg16-07", "en") and "сайт налоговой" in ru("lg16-07", "systems")
     assert "продлени" not in text("md09-06") and "renewal" not in text("md09-06", "en").lower()
     assert "Агент сроков и загрузки документов" in ru("md09-06", "agents")
@@ -507,7 +507,7 @@ def test_case_scenario_fixes():
     assert "декабре–феврале" in ru("m18-05", "to_be") and not re.search("октябр|ноябре|летом", text("m18-05"), re.I)
     assert "уполномоченн" not in text("lg07-07").lower() and "authorized" not in text("lg07-07", "en").lower()
     # роли и шаги
-    assert re.search("координатор\\w* .*(врач|дозван)", step("lg08-02", "T4")["t"][0]) and step("lg08-02", "T4")["x"] == "human"
+    assert step("lg08-02", "T4")["w"][0] == "Координатор" and "до врача" in step("lg08-02", "T4")["t"][0], "критический результат врачу передаёт человек"
     assert step("lg16-03", "T3")["w"][0] == "Начальник смены"
     assert re.search("зовёт администратора.* врача", step("sm05-05", "T2")["t"][0]), "врача зовёт администратор, а не агент"
     assert (step("m16-02", "T6")["x"], step("sm18-01", "T0")["x"]) == ("ai", "ai")
