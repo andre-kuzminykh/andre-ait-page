@@ -1,0 +1,297 @@
+"""Расчёты страницы кейса, новый вид (FR-SITE351…353): время шагов → место на полосе, счётчик, подписи времени, цифра результата, точки.
+
+Образец md18-02 — пять рабочих дней, шаги по порядку, срок сократился в пять раз. Остальные кейсы другие: минуты и месяцы, шаги «вне времени»,
+«если случай спорный», «одновременно», срок не сократился вовсе (главное там — не время). Здесь — что показать в каждом таком случае.
+Страницу из этого собирает tools/build_case_pages.py (story_page), вид — page.css, движение — page.js.
+"""
+import math
+import re
+
+DAY = {'day': 480, 'hour': 1440}     # минут в дне: в кейсах «в днях» день рабочий (8 часов), «в часах» — сутки
+PILL = 1.6                           # меньше этой доли полосы (в %) брусок шага не виден — короткие шаги подтягиваются до неё
+TXT = {
+    'ru': {'dot': ',', 'sep': '\u00a0', 'off': 'вместо', 'day': 'День', 'h': 'ч', 'm': 'мин', 's': 'с',
+           'sec': ['секунда', 'секунды', 'секунд'], 'min': ['минута', 'минуты', 'минут'], 'hour': ['час', 'часа', 'часов'],
+           'day_': ['день', 'дня', 'дней']},
+    'en': {'dot': '.', 'sep': ',', 'off': 'instead of', 'day': 'Day', 'h': 'h', 'm': 'min', 's': 's',
+           'sec': ['second', 'seconds', 'seconds'], 'min': ['minute', 'minutes', 'minutes'], 'hour': ['hour', 'hours', 'hours'],
+           'day_': ['day', 'days', 'days']},
+}
+
+
+def word(lang, x, forms):
+    """Слово при числе: «1 день», «2,5 дня», «5 дней»; “1 day”, “2.5 days”."""
+    if lang == 'en':
+        return forms[0] if x == 1 else forms[1]
+    if x != int(x):
+        return forms[1]
+    x = int(x)
+    return forms[0] if x % 10 == 1 and x % 100 != 11 else forms[1] if 2 <= x % 10 <= 4 and not 12 <= x % 100 <= 14 else forms[2]
+
+
+def num(lang, x):
+    """Число для глаз: «2,5», «12 000»; “2.5”, “12,000”."""
+    s = str(int(x)) if x == int(x) else ('%.1f' % x)
+    a, _, b = s.partition('.')
+    return re.sub(r'\B(?=(\d{3})+$)', TXT[lang]['sep'], a) + (TXT[lang]['dot'] + b if b else '')
+
+
+def clock(lang, m, unit, total=1e9, fine=False):
+    """Сколько прошло, в минутах → число, слово и единица счётчика: до минуты — секунды, до часа — минуты, до дня — часы, дальше — дни.
+    Весь процесс короче двух часов — только минуты: после «58 минут» — «68», а не «1,1 часа». В кейсах «в часах» день — сутки, и часы
+    держатся до трёх суток: «48 часов» точнее, чем «2 дня». fine — с десятыми и у больших чисел («30,5 дня»)."""
+    T, D = TXT[lang], DAY[unit]
+    lim = D if unit == 'day' else 3 * D
+    r = lambda x: round(x, 1) if fine or x < 10 or abs(x * 2 - round(x * 2)) < .04 else round(x)  # noqa: E731  «2,4 часа», «10,5 дня», но «14 дней»
+    if 0 < m < 1:
+        x, k, u = max(1, round(m * 60)), 'sec', 1 / 60
+    elif round(m) < (121 if total <= 120 else 60):
+        x, k, u = (round(m, 1) if 0 < m < 3 else round(m)), 'min', 1
+    elif r(m / 60) * 60 < lim:
+        x, k, u = r(m / 60), 'hour', 60
+    else:
+        x, k, u = r(m / D), 'day_', D
+    return {'n': num(lang, x), 'w': word(lang, x, T[k]), 'v': round(m, 3), 'u': u}
+
+
+# ── цифра результата: «5 раб. дн.» → «1 раб. дн.», «$1 100» → «$250», «20 заявок» → «34 заявки» ──────────────────────────
+# слово: формы при числе и после «вместо» («вместо 1 часа», «вместо 2 часов»)
+KP = {
+    'ru': {'мин': (['минута', 'минуты', 'минут'], 'минуты', 1), 'ч': (['час', 'часа', 'часов'], 'часа', 60),
+           'дн': (['день', 'дня', 'дней'], 'дня', 'd'), 'раб. дн': (['рабочий день', 'рабочих дня', 'рабочих дней'], 'рабочего дня', 'w'),
+           'нед': (['неделя', 'недели', 'недель'], 'недели', 'dw'), 'раб. нед': (['рабочая неделя', 'рабочие недели', 'рабочих недель'], 'рабочей недели', 'ww'),
+           'мес': (['месяц', 'месяца', 'месяцев'], 'месяца', 'mo')},
+    'en': {'min': (['minute', 'minutes', 'minutes'], 'minute', 1), 'h': (['hour', 'hours', 'hours'], 'hour', 60),
+           'day': (['day', 'days', 'days'], 'day', 'd'), 'business day': (['business day', 'business days', 'business days'], 'business day', 'w'),
+           'week': (['week', 'weeks', 'weeks'], 'week', 'dw'), 'business week': (['business week', 'business weeks', 'business weeks'], 'business week', 'ww'),
+           'month': (['month', 'months', 'months'], 'month', 'mo')},
+}
+KP['ru'].update({'день': KP['ru']['дн'], 'дня': KP['ru']['дн'], 'дней': KP['ru']['дн']})
+KP['en'].update({k + 's': v for k, v in list(KP['en'].items()) if len(k) > 3 or k == 'day'})
+KPI = re.compile(r'^(\$?\d[\d.,\s]*(?:%|k|M)?(?:\s?(?:тыс\.|млн))?)\s*(.*)$')
+
+
+def split(lang, s):
+    """«34 заявки» → ('34', 'заявки'), «$100 тыс.» → ('$100 тыс.', ''), «2 раб. дн.» → ('2', 'раб. дн')."""
+    n, w = KPI.match(s.strip()).groups()
+    return n.strip().replace(' ', '\u00a0'), w.strip().rstrip('.') if w.strip().rstrip('.') in KP[lang] else w.strip()
+
+
+def value(n):
+    """Число из записи: «1,5» → 1.5, «1,200» → 1200 (по-английски запятая делит тысячи)."""
+    s = re.sub(r'[^\d.,]', '', n)
+    s = re.sub(r',(?=\d{3}(?:\D|$))', '', s) if re.search(r',\d{3}(?!\d)', s) else s
+    return float(s.replace(',', '.'))
+
+
+def kpi(lang, was, now):
+    """Цифра результата крупно и слово под ней: ('2', 'минуты вместо 2 часов'), ('30%', 'вместо 20%'), ('34', 'заявки вместо 20')."""
+    (a, wa), (b, wb) = split(lang, was), split(lang, now)
+    ta, tb = KP[lang].get(wa), KP[lang].get(wb)
+    if ta and tb:
+        va, vb = value(a), value(b)
+        one = va == 1 or va != int(va) or (lang == 'ru' and va % 10 == 1 and va % 100 != 11)
+        # «вместо 21 часа», «вместо 1,5 часа», но «вместо 2 часов»; по-английски — обычное слово при числе
+        wa = (ta[1] if one else ta[0][2]) if lang == 'ru' else word(lang, va, ta[0])
+        return b, '%s %s %s%s' % (word(lang, vb, tb[0]), TXT[lang]['off'], a, '' if ta is tb else '\u00a0' + wa)
+    return b, ('%s ' % wb if wb else '') + '%s %s' % (TXT[lang]['off'], a)
+
+
+def nominal(lang, s):
+    """Срок из цифры результата словами счётчика: «5 раб. дн.» → 5 дней (дни в кейсе и так рабочие), «12 нед.» → 12 недель."""
+    n, w = split(lang, s)
+    k = KP[lang][w][0] if 'раб' not in w and 'business' not in w else KP[lang][w.replace('раб. ', '').replace('business ', '')][0]
+    return {'n': n, 'w': word(lang, value(n), k)}
+
+
+def minutes(lang, s, unit):
+    """Во сколько минут кейса может переводиться срок из цифры результата: «2 дн.» — рабочие или календарные; не срок — None."""
+    n, w = split(lang, s)
+    k = KP[lang].get(w)
+    if not k:
+        return None
+    v, D, k = value(n), DAY[unit], k[2]
+    f = {1: [1], 60: [60] if unit == 'hour' else [60, 20], 'd': [D] if unit == 'day' else [480, 540, 600, 720, D],
+         'w': [480] if unit == 'day' else [480, 540], 'dw': [5 * D, 7 * D] if unit == 'day' else [2400, 7 * D],
+         'ww': [5 * 480], 'mo': [20 * D, 21 * D, 22 * D, 30 * D] if unit == 'day' else [20 * 480, 30 * D]}[k]
+    return [v * x for x in f]
+
+
+# ── шаги на полосе ───────────────────────────────────────────────────────────────────────────────────────────────────────
+def spent(s, key):
+    """Время шага в минутах кейса или None: «вне времени» (сама работа, которую процесс не ускоряет) и «если случай спорный»."""
+    v = s.get(key)
+    return None if not v or v[0] is None else v[0]
+
+
+def rows(steps):
+    """Шаги, которые идут одновременно, — в одном ряду."""
+    out = []
+    for i, s in enumerate(steps):
+        if i and (s.get('par') or s.get('alt')):
+            out[-1].append(i)
+        else:
+            out.append([i])
+    return out
+
+
+class Lane:
+    """Полоса «как было» или «как стало»: у каждого шага — место и ширина. Короткий шаг подтянут до видимой ширины, поэтому время кладётся на
+    полосу по отрезкам (at), а сетка времени — той же функцией: шаг стоит у своего дня. Шаг без времени — капсула (pill) постоянной ширины."""
+
+    def __init__(self, steps, key, unit, scale, to=None):
+        self.steps, self.time = steps, scale
+        k = DAY[unit] if unit == 'day' else 60
+        t = [spent(s, key) for s in steps]
+        if to:          # срок из цифры результата и сумма шагов расходятся на доли — ведём по цифре: она стоит в заголовке
+            k *= to / (k * sum(max(t[i] or 0 for i in r) for r in rows(steps)))
+        self.t = [None if x is None else x * k for x in t]
+        self.bars, self.end = [None] * len(steps), []
+        if not scale:   # время — не главное: шаги равными клетками
+            n = len(steps)
+            self.total, self.pills = 0, 0
+            for i in range(n):
+                self.bars[i] = dict(x=100 * i / n, w=100 / n, q=0, l=0, L=1, pill=False)
+            return
+        rs = rows(steps)
+        T = [max([self.t[i] or 0 for i in r]) for r in rs]
+        self.total = sum(T)
+        long = [x for r, x in zip(rs, T) if any(self.t[i] is not None for i in r)]
+        w, fix = [100 * x / self.total for x in long], set()
+        while True:     # короткие — до видимой ширины, остальным — что осталось, в той же пропорции
+            small = {i for i, x in enumerate(w) if x < PILL - 1e-9}
+            if small <= fix:
+                break
+            fix |= small
+            rest = sum(x for i, x in enumerate(long) if i not in fix)
+            w = [PILL if i in fix else (100 - PILL * len(fix)) * x / rest for i, x in enumerate(long)]
+        self.knots, x, m, q, j, shown = [(0.0, 0.0, 0)], 0.0, 0.0, 0, 0, 0.0
+        for r, tt in zip(rs, T):
+            on = [i for i in r if self.t[i] is not None]
+            if on:
+                for l, i in enumerate(on):
+                    self.bars[i] = dict(x=x, w=w[j] * (self.t[i] / tt if tt else 1), q=q, l=l, L=len(on), pill=False)
+                    self.bars[i]['w'] = max(self.bars[i]['w'], PILL)
+                x, m, j = x + w[j], m + tt, j + 1
+                self.knots.append((m, x, q))
+            for i in r:
+                if self.t[i] is None:
+                    self.bars[i] = dict(x=x, w=0, q=q, l=0, L=1, pill=True)
+                    q += 1
+        self.pills = q
+        at = 0.0
+        for r, tt in zip(rs, T):    # сколько прошло к концу шага: у одновременных часы назад не идут
+            for i in r:
+                shown = max(shown, at + (self.t[i] or 0))
+                self.end.append(shown)
+            at += tt
+
+    def at(self, m):
+        """Время → место на полосе: доля (в %) и сколько капсул уже левее."""
+        for (m0, x0, _), (m1, x1, q) in zip(self.knots, self.knots[1:]):
+            if m <= m1 + 1e-6:
+                return x0 + (x1 - x0) * ((m - m0) / (m1 - m0) if m1 > m0 else 1), q
+        return 100.0, self.pills
+
+
+def ruler(lang, lane, unit):
+    """Сетка времени: [(доля, капсул слева, подпись, вид)]. До десяти дней — дни по именам («День 1» — подпись внутри дня); дольше и короче —
+    сколько прошло: «10 дней», «20 мин» — у своей черты, слева от неё."""
+    T, D, m = TXT[lang], DAY[unit], lane.total
+    out = [lane.at(0) + ('', '')]
+    if m > (D if unit == 'day' else 3 * D) * 1.001 and m <= 10.5 * D:
+        n = math.ceil(m / D - 1e-6)
+        out = [lane.at(i * D) + ('%s %d' % (T['day'], i + 1), 'd') for i in range(n)]
+    else:
+        if m > 10 * D:
+            st = next(s for s in (5, 10, 20, 50, 100, 200) if m / (s * D) <= 6.5) * D
+            lab = lambda v: '%s %s' % (num(lang, v / D), word(lang, v / D, T['day_']))  # noqa: E731
+        elif m < 2:
+            st = next(s for s in (5, 10, 15, 20) if m * 60 / s <= 8.5) / 60
+            lab = lambda v: '%d %s' % (round(v * 60), T['s'])  # noqa: E731
+        elif m <= 120:
+            st = next(s for s in (.5, 1, 2, 5, 10, 15, 20) if m / s <= 8.5)
+            lab = lambda v: '%s %s' % (num(lang, v), T['m'])  # noqa: E731
+        else:
+            st = next(s for s in (30, 60, 120, 180, 240, 360, 720, 1440) if m / s <= 8.5)
+            lab = lambda v: '%s %s' % (num(lang, v / 60), T['h'])  # noqa: E731
+        for i in range(1, int(m / st + 1e-6) + 1):
+            out.append(lane.at(i * st) + (lab(i * st), 'e'))
+    if out[-1][0] < 99.9:
+        out.append(lane.at(m) + ('', ''))
+    return out
+
+
+# часы и дни «в месяц», «за сезон» — это объём, а не срок процесса: «120 ч простоя в месяц»
+PER = {'ru': re.compile(r'\b(?:в|за) (?:месяц|год|недел[юи]|сезон|кампанию|сутки|день|смену|квартал)\b'),
+       'en': re.compile(r'\b(?:per|a|an|each|every) (?:month|year|week|season|campaign|day|shift|quarter)\b|\b(?:monthly|annual|yearly|weekly|daily)\b', re.I)}
+
+
+# срок самого процесса — такой обязан встретиться на часах; «время юриста на договор» — работа внутри него, часы идут дальше
+SPAN = re.compile(r'^(?:Средн\w+ )?(?:срок|время (?:от|до|между|ответа|выдачи|реакции)|за сколько|задержка|ожидание)\b', re.I)
+
+
+def plan(flow, name, was, now, lang='ru'):
+    """Что показывать: scale — шаги в масштабе времени или равными клетками; same — (было, стало) в минутах, если срок процесса и есть цифра
+    результата. Равными — когда срок не сократился, времени у шагов почти нет или срок из цифры результата не сходится с шагами: там
+    сравнивать полосы по длине было бы неправдой. Решает русская строка кейса — у английской страницы вид тот же."""
+    u = flow['unit']
+    A, B = Lane(flow['ops'], 'a', u, True), Lane(flow['tobe'], 'b', u, True)
+    ok = sum(1 for t in A.t if t) >= 3 and sum(1 for t in B.t if t) >= 2 and B.total <= .85 * A.total
+    a, b = (None, None) if PER[lang].search(name) else (minutes(lang, was, u), minutes(lang, now, u))
+    if not (ok and a and b):
+        return {'scale': ok, 'same': None}
+    near = lambda t, xs: min(xs, key=lambda x: abs(x - t))  # noqa: E731
+    x, y = near(A.total, a), near(B.total, b)
+    if abs(A.total - x) <= .25 * x and abs(B.total - y) <= .25 * y:
+        return {'scale': True, 'same': (x, y)}
+    # срок из цифры — часть процесса («первый ответ», «работа юриста»): она не может быть длиннее самого процесса
+    on = lambda xs, lane, tol: any(abs(v - t) <= tol * v for v in xs for t in lane.end)  # noqa: E731
+    ok = min(a) <= 1.1 * A.total and min(b) <= 1.1 * B.total
+    return {'scale': ok and (not SPAN.search(name) or on(a, A, .2) and on(b, B, .35)), 'same': None}
+
+
+# ── точки: часы людей ────────────────────────────────────────────────────────────────────────────────────────────────────
+def dots(old, now):
+    """Сколько часов в одной точке, сколько точек было и осталось, сколько их в ряду (поле — примерно 2,5 : 1)."""
+    k = next(k for k in (1, 10, 100, 1000) if old / k <= 1200)
+    n, left = math.ceil(old / k - 1e-9), max(1, math.ceil(now / k - 1e-9))
+    cols = n if n <= 6 else 35 if n == 490 else max(5, round(math.sqrt(n * 2.5)))
+    return {'k': k, 'n': n, 'left': min(left, n), 'cols': cols, 'rows': math.ceil(n / cols)}
+
+
+# ── «Агент качества событий: Агент качества событий сверяет…» → «Сверяет…» ─────────────────────────────────────────────────
+RU_V = re.compile(r'(?:[лт]|ла|ло|ли|лся|лась|лось|лись|ет|ёт|ит|ют|ут|ат|ят|ется|ётся|ится|ются|утся|атся|ятся)$')
+RU_OK = set('вручную сам сама сами не ещё сразу каждый каждую каждое раз теперь уже просто заново только тоже по-прежнему ежедневно лишь снова '
+            'всё все один одна дважды обычно иногда редко часто наугад заранее автоматически выборочно вечером утром днём ночью отдельно вёз '
+            'круглосуточно вежливо коротко лично бережно вечерами чаще параллельно несколько почти прямо'.split())
+RU_PRE = set('по в во за с со из до после к у на при для через без перед от каждые каждой неделю тем'.split())
+RU_NO = set('ответ отчёт чат сайт лист счёт акт аудит кредит лимит клиент пациент объект проект продукт документ момент эксперт агент аккаунт '
+            'консультант ассистент кабинет билет бюджет пакет совет сюжет предмет макет комитет факультет или отдел отдела специалист'.split())
+EN_OK = set('still now also then only just always manually personally never no usually already simply sometimes rarely often '
+            'wrote kept sent made took went spent saw found did gave got read set put built held led met paid ran sat sold told thought chose drew '
+            'knew left lost brought bought caught taught dealt drove flew forgot heard hid hit let rang rode showed spoke stood stuck '
+            'swept threw understood woke won wore cut drives came dug split shot reread rewrote broke said hung laid felt first'.split())
+EN_NO = set('is was has errors items teams'.split())
+
+
+def drop_who(lang, who, text):
+    """Имя исполнителя уже стоит строкой выше: в начале текста шага оно лишнее. Убираем, только если дальше идёт действие: «Аналитик
+    вручную проверял…» → «Вручную проверял…», но «Менеджер и юрист…», «Агент, который…», «Отдел продаж…» остаются как есть."""
+    ws = text.split(' ')
+    i = 1 if lang == 'en' and ws[0] in ('The', 'A', 'An') else 0
+    own = re.findall(r"[\w'’/-]+", who.lower())
+    mine = lambda w: w in own or (lang == 'en' and own and w == own[-1] + 's')  # noqa: E731  who — analyst, в тексте — analysts
+    j = i
+    while j < len(ws) and mine(ws[j].lower()):
+        j += 1
+    if j == i or j >= len(ws):
+        return text
+    nx = ws[j].rstrip(',:')
+    if lang == 'ru':
+        ok = nx in RU_OK or (j - i == len(own) and nx in RU_PRE) or (RU_V.search(nx) and nx not in RU_NO)
+    else:
+        ok = nx not in EN_NO and (nx in EN_OK or re.search(r'(?:[^s]s|ed|ly)$', nx))
+    if not ok:
+        return text
+    return ws[j][0].upper() + ws[j][1:] + ''.join(' ' + w for w in ws[j + 1:])

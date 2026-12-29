@@ -131,7 +131,7 @@ html.cso-on,html.cso-on body{overflow:hidden}
 .progress i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8b55f6 0%,#c43cf2 34%,#f2449a 66%,#f9894b 100%)}
 .progress b{position:absolute;left:0;top:-4px;width:72px;height:10px;margin-left:-60px;background:radial-gradient(closest-side,rgba(249,137,75,.75),transparent);filter:blur(3px)}
 
-/* FR-SITE351: страница кейса — новый вид, образец md18-02 (владелец 29.12: «сделай чтобы шикарно было пример 1 страницы… без затемнений
+/* FR-SITE351…353: страница кейса — новый вид, образец md18-02 (владелец 29.12: «сделай чтобы шикарно было пример 1 страницы… без затемнений
    лишних и все четко работало… сногсшибательный дизайн… и по смыслу и естественно все»). Остальные 999 кейсов — прежние, пока он не сказал
    «да». Перед этим файлом tools/build_case_pages.py ставит общее начало из tools/cases/scrolly/page.css: цвета, кнопки, шапку, поиск, ленту.
    Источник — tools/cases/story/page.css, правьте его.
@@ -157,7 +157,7 @@ s{text-decoration:none}
 /* вопрос клиента */
 .ask{padding:clamp(5rem,20svh,12rem) 0 clamp(4rem,15svh,9rem)}
 .ask-q{margin:0;max-width:24em;font-size:clamp(1.5rem,3vw,3.2rem);line-height:1.27;font-weight:700;letter-spacing:-.035em;color:#fff;text-wrap:balance}
-.ask-c{margin:1.7rem 0 0;font-size:1.08rem;line-height:1.6;color:#aab6c9}.ask-c .v::before{content:"· "}
+.ask-c{margin:1.7rem 0 0;font-size:1.08rem;line-height:1.6;color:#aab6c9;text-wrap:balance}.ask-c .v::before{content:"· "}
 
 /* процесс в масштабе времени: экран стоит, шаги идут по прокрутке */
 .run{position:relative;height:calc(100svh + (var(--n) - 1)*64svh)}
@@ -167,56 +167,62 @@ s{text-decoration:none}
 .ph h2{grid-area:1/1;margin:0;font-size:clamp(1.55rem,2.7vw,3rem);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;transition:opacity .35s ease,transform .6s var(--ease)}
 .ph .pa{color:var(--o2)}.ph .pb{color:var(--p2)}
 .run.is-a .pb{opacity:0;transform:translateY(70%)}.run:not(.is-a) .pa{opacity:0;transform:translateY(-70%)}
-.wk{position:relative;height:clamp(5rem,13svh,8.4rem);margin:3.7rem 0 2.2rem}
-/* сетка: дни недели, а внутри дня — часы */
-.wk-g{position:absolute;inset:-.5rem 0;display:flex;transition:opacity .5s ease}
-.wk-g span{position:relative;flex:1 1 0;border-left:1px solid rgba(255,255,255,.2)}.wk-g span:last-child{border-right:1px solid rgba(255,255,255,.2)}
-.wk-g b{position:absolute;left:.65rem;top:calc(100% + .1rem);font-size:.95rem;line-height:1.4;font-weight:500;letter-spacing:-.02em;white-space:nowrap;color:#aab6c9}
+.wk{--pw:2.6rem;position:relative;height:clamp(5rem,13svh,8.4rem);margin:3.7rem 0 2.2rem}
+/* место на полосе (FR-SITE352): доля времени --x плюс капсулы левее (--q из --P) — шаги вне времени, у них постоянная ширина --pw */
+.wk-g span,.b,.lp{--W:(100% - var(--P,0)*var(--pw));--X:(var(--x)/100*var(--W) + var(--q,0)*var(--pw))}
+/* сетка: день по имени — подпись внутри него; «10 дней», «20 мин» — сколько прошло, слева от своей черты */
+.wk-g{position:absolute;inset:-.5rem 0;transition:opacity .5s ease}
+.wk-g span{position:absolute;top:0;bottom:0;left:calc(var(--X));border-left:1px solid rgba(255,255,255,.2)}.wk-g span:last-child{margin-left:-1px}
+.wk-g b{position:absolute;left:.65rem;top:calc(100% + .1rem);font-size:.95rem;line-height:1.4;font-weight:500;letter-spacing:-.02em;white-space:nowrap;color:#aab6c9}.wk-g .e b{left:auto;right:.6rem}.wk-g b.no{visibility:hidden}
 .run:not(.is-b) .wk-g.gb,.run.is-b .wk-g.ga{opacity:0}
-.wk ol{list-style:none;margin:0;padding:0}
-.b{--c:var(--o2);--k:#170b02;position:absolute;top:0;bottom:0;left:calc(var(--x)*var(--z,1)*1%);width:calc(var(--w)*var(--z,1)*1%);padding:0 3px;
-  transition:left 1s var(--ease),width 1s var(--ease),top 1s var(--ease),bottom 1s var(--ease),opacity .4s ease,transform .7s var(--ease)}
-.b.ai{--c:var(--violet);--k:#fff}
-.b>span{position:relative;display:block;height:100%;border-radius:1rem;background:var(--c);color:var(--k);container-type:inline-size;overflow:hidden;transition:background-color .35s ease,color .35s ease,box-shadow .35s ease,clip-path .75s var(--ease),border-radius .6s ease}
+.wk ol{position:absolute;inset:0;list-style:none;margin:0;padding:0;transition:top 1s var(--ease),bottom 1s var(--ease),opacity .4s ease,transform .7s var(--ease)}
+.b{--c:var(--o2);--k:#170b02;position:absolute;left:calc(var(--X)*var(--z,1));width:calc(var(--w)/100*var(--W)*var(--z,1));top:calc(100%*var(--l,0)/var(--L,1));height:calc(100%/var(--L,1));container-type:size;transition:left 1s var(--ease),width 1s var(--ease)}
+.b.ai{--c:var(--violet);--k:#fff}.b.system{--c:#6f6b80;--k:#fff}
+.b>span{position:absolute;inset:calc((var(--L,1) - 1)*1.5px) min(3px,8cqw);border-radius:1rem;background:var(--c);color:var(--k);overflow:hidden;transition:background-color .35s ease,color .35s ease,box-shadow .35s ease,clip-path .75s var(--ease),border-radius .6s ease}
+/* шаг вне времени (сама работа, спорный случай) — капсула: часы на нём стоят */
+.b.p{width:calc(var(--pw)*var(--z,1))}.b.p>span{inset-block:14%;border-radius:3rem}
 .b i{position:absolute;left:.95rem;top:.95rem;font-size:1.15rem;line-height:1}
 .b em{position:absolute;left:.95rem;right:.4rem;bottom:.8rem;font-style:normal;font-size:1rem;line-height:1.24;font-weight:700;letter-spacing:-.03em;transition:opacity .3s ease}
 .b:not(.nm) em{display:none}.b:not(.nm) i{left:50%;top:50%;transform:translate(-50%,-50%)}
-@container (max-width:1.35rem){.b i{display:none}}
+@container (max-width:2.1rem) or (max-height:1.35rem){.b i{display:none}}
 /* «как было»: неделя заполняется шаг за шагом */
 .wk-a .b>span{clip-path:inset(0 100% 0 0 round 1rem)}.wk-a .b.on>span{clip-path:inset(0 0 0 0 round 1rem)}
 /* сравнение: пять дней сверху, один день снизу — в одном масштабе */
-.run.is-m .wk-a .b{bottom:54%}.run.is-m .wk-b .b{top:54%}.run.is-m .b em,.run.is-a .wk-b .b em{opacity:0}.run.is-m .b>span{border-radius:.7rem}
+.run.is-m .wk-a{bottom:54%}.run.is-m .wk-b{top:54%}.run.is-m .b em,.run.is-a .wk-b .b em{opacity:0}.run.is-m .b>span{border-radius:.7rem}
 .run.is-m .b i{left:50%;top:50%;transform:translate(-50%,-50%)}
-.run.is-b .wk-a .b{bottom:54%;opacity:0;transform:translateY(-1.6rem)}
-/* «как стало»: этот день — во весь экран; шаги по очереди загораются, следующие видны контуром */
-.wk-b .b{--z:var(--r)}.run.is-a .wk-b .b{top:54%;opacity:0;transform:translateY(1.2rem)}.run.is-m .wk-b .b{transition-delay:.3s}
+.run.is-b .wk-a{bottom:54%;opacity:0;transform:translateY(-1.6rem)}
+/* «как стало»: этот день — во весь экран; шаги по очереди загораются, следующие видны контуром. Срок в сто раз короче виден всё равно */
+.wk-b .b{--z:max(var(--r),var(--rm,.012))}.run.is-a .wk-b{top:54%;opacity:0;transform:translateY(1.2rem)}.run.is-m .wk-b,.run.is-m .wk-b .b{transition-delay:.3s}
 .run.is-b .wk-b .b{--z:1}.run.is-b .wk-b .b:not(.on)>span{background:#0b0a0f;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
-/* возврат в шаге: ошибка — и всё заново */
-.lp{position:absolute;left:calc(var(--x)*1%);width:calc(var(--w)*1%);bottom:calc(100% + .75rem);height:.95rem;opacity:0;transition:opacity .4s ease}
-.lp::before{content:"";position:absolute;inset:0 22% 0 22%;border:2.5px solid var(--o2);border-bottom:0;border-radius:.8rem .8rem 0 0}
-.lp::after{content:"";position:absolute;left:calc(22% - 5.7px);bottom:-.35rem;border:7px solid transparent;border-bottom:0;border-top:9px solid var(--o2)}
-.lp span{position:absolute;left:50%;bottom:calc(100% + .3rem);transform:translateX(-50%);white-space:nowrap;font-size:.98rem;line-height:1.3;font-weight:600;letter-spacing:-.02em;color:var(--o2)}
-.run.is-a .lp.on{opacity:1;transition-delay:.45s}
+/* возврат в шаге: ошибка — и всё заново. Подпись сдвинута по месту шага на полосе и за её край не выходит */
+.lp{--C:(var(--X) + var(--w)/200*var(--W));position:absolute;left:0;right:0;bottom:calc(100% + .75rem);height:.95rem;color:var(--o2);opacity:0;transition:opacity .4s ease}.lp.lb{color:var(--p2)}
+.lp i{position:absolute;top:0;bottom:0;left:calc(var(--C));width:max(2.4rem,calc(var(--w)*.0056*var(--W)));transform:translateX(-50%);border:2.5px solid;border-bottom:0;border-radius:.8rem .8rem 0 0}
+.lp i::after{content:"";position:absolute;left:-8.2px;bottom:-.35rem;border:7px solid transparent;border-bottom:0;border-top:9px solid currentColor}
+.lp span{position:absolute;left:calc(var(--C));bottom:calc(100% + .3rem);transform:translateX(calc(var(--c)*-1%));white-space:nowrap;font-size:.98rem;line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.run.is-a .lp:not(.lb).on,.run.is-b .lp.lb.on{opacity:1;transition-delay:.45s}
 /* под неделей: сколько уже прошло — и что в это время делают */
 .tx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;min-height:0;padding-top:1rem}
-.ct{margin:0}
-.ct b{display:block;font-size:min(32svh,16rem,calc(35vw/(var(--len)*.55)));line-height:.9;font-weight:800;letter-spacing:-.075em;color:#fff;white-space:nowrap}
+.ct{margin:0;--len:3;--ns:min(32svh,16rem,calc(35vw/(var(--len)*.55)))}
+.ct b{display:block;font-size:calc(var(--ns)*var(--fs,1));line-height:.9;font-weight:800;letter-spacing:-.075em;color:#fff;white-space:nowrap}
 .ct span{display:block;margin-top:.9rem;font-size:clamp(1.3rem,2.1vw,2.2rem);line-height:1.2;font-weight:700;letter-spacing:-.03em;color:var(--o2);transition:color .4s ease}.run:not(.is-a) .ct span{color:var(--p2)}
-.sx{list-style:none;display:grid;margin:0;padding:0}
+/* вместо числа: «Спорный случай?» — у шага только для таких случаев; значок — у шага без времени */
+.ct[data-k=q]{--ns:min(4.6rem,4.6vw,calc(31vw/(var(--len)*.56)))}.ct[data-k=q] b{line-height:1.1;letter-spacing:-.05em;white-space:normal;text-wrap:balance}.ct[data-k=i]{--ns:min(20svh,9rem)}.ct[data-k=i] b{color:var(--o2)}.ct[data-k=i].ai b{color:var(--p2)}.ct span:empty{display:none}
+.sx{--hs:clamp(1.6rem,2.9vw,3.1rem);--ts:1.15rem;list-style:none;display:grid;margin:0;padding:0}
 .sx li{grid-area:1/1;align-self:center}
 .js .sx li{opacity:0;visibility:hidden;transform:translateY(1.5rem);transition:opacity .16s ease,transform .16s ease,visibility 0s .16s}
 .js .sx li.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease .16s,transform .7s var(--ease) .16s,visibility 0s .16s}
-.who{display:flex;align-items:center;gap:.7rem;margin:0 0 .85rem;font-size:1.08rem;line-height:1.35;font-weight:600;color:var(--o2)}.ai .who{color:var(--p2)}
-.sx h3{margin:0;font-size:clamp(1.6rem,2.9vw,3.1rem);line-height:1.13;font-weight:800;letter-spacing:-.045em;color:#fff;text-wrap:balance}
-.sx .t{margin:1.1rem 0 0;max-width:35em;font-size:1.15rem;line-height:1.62;color:var(--ink2);text-wrap:pretty}
+.who{display:flex;align-items:center;gap:.7rem;margin:0 0 .85rem;font-size:1.08rem;line-height:1.35;font-weight:600;color:var(--o2)}.ai .who{color:var(--p2)}.system .who{color:#aab6c9}
+.sx h3{margin:0;font-size:calc(var(--hs)*var(--fs,1));line-height:1.13;font-weight:800;letter-spacing:-.045em;color:#fff;text-wrap:balance}
+.sx .t{margin:1.1rem 0 0;max-width:35em;font-size:calc(var(--ts)*var(--fs,1));line-height:1.62;color:var(--ink2);text-wrap:pretty}
 
-/* часы людей: одна точка — один час */
+/* часы людей: одна точка — один час; у больших чисел — десять или сто, тогда это подписано */
 .num{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,5svh,3.2rem) clamp(2rem,4vw,4rem);align-items:end;align-content:center;min-height:100svh;padding-block:calc(var(--hdt) + 1rem) 2rem}
-.dots{grid-area:1/2/3/3;align-self:center}
 .num p{margin:0}
 .n1{font-size:min(8.6rem,calc(38vw/(var(--len)*.57)));line-height:.95;font-weight:800;letter-spacing:-.075em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#fff}
-.nl{margin-top:1rem!important;font-size:clamp(1.15rem,1.6vw,1.6rem);line-height:1.35;font-weight:600;color:var(--ink2)}
-.dots{display:block;width:100%;aspect-ratio:var(--ar2)}
+.nl{margin-top:1rem!important;text-wrap:balance;font-size:clamp(1.15rem,1.6vw,1.6rem);line-height:1.35;font-weight:600;color:var(--ink2)}
+.df{grid-area:1/2/3/3;align-self:center;width:100%;max-width:calc(var(--cols)*4.6rem)}
+.dots{display:block;width:100%;aspect-ratio:var(--cols)/var(--rows)}
+.df p{margin-top:1rem;font-size:1.05rem;line-height:1.4;color:#aab6c9}
 .n2{font-size:min(4.6rem,6.4vw);line-height:1.02;font-weight:800;letter-spacing:-.07em;white-space:nowrap;color:#fff}.mo{align-self:start}.mo .nl{margin-top:.7rem!important}
 
 /* вывод */
@@ -253,40 +259,42 @@ s{text-decoration:none}
   .hero{display:block;min-height:0;padding:var(--hdt) 0 0}
   /* первый экран — ровно экран: сначала место тексту и кнопке, остальное — снимку, но не больше трети */
   .hero>.in{display:flex;flex-direction:column;gap:0;height:calc(100svh - var(--hdt));min-height:max-content}
-  .hero-i{order:-1;flex:999 1 7rem;max-height:clamp(31svh,56.25vw,40svh);margin-inline:calc(-1*var(--pad));border-radius:0}.hero-i img{object-position:var(--op,72%) 22%}
+  .hero-i{order:-1;flex:999 1 7rem;max-height:clamp(31svh,56.25vw,40svh);margin-inline:calc(-1*var(--pad));border-radius:0}.hero-i img{object-position:72% 22%}
   .hero-t{flex:1 0 auto;align-self:stretch;display:grid;align-content:center;justify-items:center;padding:1.3rem 0 1.5rem;text-align:center}.hero-t p{width:100%}
   .js .hero-i.r,.js .hero-i.r.on{clip-path:none;transition:opacity .5s ease}
   .h1{font-size:min(7.6vw,2.5rem);line-height:1.14}.lead{margin:1.1rem 0 1.7rem;font-size:1rem;line-height:1.6;text-wrap:balance}
   .ask{padding:5rem 0 5.5rem;text-align:center}.ask-q{font-size:min(6vw,2rem);line-height:1.34}.ask-c{font-size:1rem}.ask-c,.ask-c .v{text-wrap:balance}.ask-c .v{display:block;margin-top:.6rem}.ask-c .v::before{content:none}
   .run{height:calc(100svh + (var(--n) - 1)*56svh)}.pin{padding:calc(var(--hdt) + 2.4svh) 0 2svh}
-  .ph{text-align:center}.ph h2{font-size:1.6rem}.wk{height:4rem;margin:calc(2.7rem + 2.6svh) 0 1.9rem}
+  .ph{text-align:center}.ph h2{font-size:1.6rem}.wk{--pw:1.8rem;--rm:.025;height:4rem;margin:calc(2.7rem + 2.6svh) 0 1.9rem}
   .strip-h{justify-content:center;text-align:center}.strip-h h2{font-size:1.6rem}.row li{flex-basis:min(60vw,16.5rem)}
-  .b{padding:0 1.5px}.b>span,.run.is-m .b>span{border-radius:.55rem}.wk-a .b>span{clip-path:inset(0 100% 0 0 round .55rem)}.wk-a .b.on>span{clip-path:inset(0 0 0 0 round .55rem)}
-  .wk-g b{left:.4rem;font-size:.86rem}.gb b:not(.ev){display:none}.lp span{font-size:.92rem}
+  .b>span,.run.is-m .b>span{border-radius:.55rem}.b>span{inset-inline:min(1.5px,8cqw)}.b i{font-size:.95rem}@container (min-width:1.6rem) and (min-height:1.2rem){.b i{display:inline-block}}.wk-a .b>span{clip-path:inset(0 100% 0 0 round .55rem)}.wk-a .b.on>span{clip-path:inset(0 0 0 0 round .55rem)}
+  .wk-g b{left:.4rem;font-size:.86rem}.wk-g .e b{right:.4rem}.lp span{font-size:.92rem;letter-spacing:-.04em}
   .tx{grid-template-columns:minmax(0,1fr);align-content:center;gap:min(4svh,2.2rem);padding:0 0 3svh;text-align:center}
-  .ct{display:flex;align-items:baseline;justify-content:center;gap:.8rem}.ct b{font-size:min(14svh,30vw)}.ct span{margin:0;font-size:1.5rem}
-  .sx li{align-self:start}.who{display:block;margin-bottom:.55rem;font-size:1rem;text-wrap:balance}.who i{margin-right:.6rem}.sx h3{font-size:min(6.7vw,1.9rem)}.sx .t{margin:.7rem auto 0;font-size:1.02rem;line-height:1.56;text-wrap:balance}
-  .num{grid-template-columns:minmax(0,1fr);gap:2.2rem;min-height:0;padding-block:7rem 4rem;text-align:center}.dots{grid-area:auto}.n1{font-size:min(27vw,8rem)}.nl,.mo .nl{margin-top:.6rem!important}.n2{font-size:min(15.5vw,4.6rem)}
+  /* высота числа одна на всех шагах — имя шага под ним не прыгает */
+  .ct{--nb:min(14svh,30vw);--ns:min(var(--nb),calc(62vw/(var(--len)*.55)));display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;justify-content:center;gap:.8rem;min-height:calc(var(--nb)*var(--fs,1)*.9 + 1.9rem)}.ct span{margin:0;font-size:1.5rem}
+  .ct[data-k=k]{--ns:min(13svh,27vw,calc(84vw/(var(--len)*.56)));flex-flow:column;align-items:center;gap:.5rem}.ct[data-k=k] span{font-size:1.3rem}.ct[data-k=q]{--ns:min(9vw,2.7rem,calc(86vw/(var(--len)*.56)))}.ct[data-k=i]{--ns:min(11svh,5rem)}
+  .sx{--hs:min(6.7vw,1.9rem);--ts:1.02rem}.sx li{align-self:start}.who{display:block;margin-bottom:.55rem;font-size:1rem;text-wrap:balance}.who i{margin-right:.6rem}.sx .t{margin:.7rem auto 0;line-height:1.56;text-wrap:balance}
+  .num{grid-template-columns:minmax(0,1fr);gap:2.2rem;min-height:0;padding-block:7rem 4rem;text-align:center}.df{grid-area:auto;justify-self:center}.n1{font-size:min(27vw,8rem)}.nl,.mo .nl{margin-top:.6rem!important}.n2{font-size:min(15.5vw,4.6rem)}
   .end{padding:3.5rem 0 5rem;text-align:center}.end h2{font-size:min(8.2vw,2.5rem);line-height:1.16}.end .ln+.ln{margin-top:1.1rem}.end em{display:block}.end .da{display:none}
   .nu{padding-left:1.2rem;text-align:left}.fin{min-height:80svh}.fin h2{font-size:min(8.6vw,2.6rem)}.rel{padding:2.4rem 20px 1rem}
   .by{bottom:calc(14px + env(safe-area-inset-bottom,0px));height:42px;font-size:11px;letter-spacing:.08em}
 }
 /* невысокое окно: число и текст плотнее, шаг виден целиком */
-@media (max-height:760px){.wk{margin:3.2rem 0 1.9rem}.lp{height:.7rem;bottom:calc(100% + .6rem)}.lp span{bottom:calc(100% + .15rem);font-size:.9rem}.sx .t{font-size:1.05rem;line-height:1.55;margin-top:.8rem}.tx{padding-top:.4rem}}
-@media (max-height:620px){.ph h2{font-size:1.35rem}.wk{margin:2.8rem 0 1.7rem;height:3.6rem}.ct b{font-size:min(16svh,30vw)}.sx .t{font-size:1rem}}
+@media (max-height:760px){.wk{margin:3.2rem 0 1.9rem}.lp{height:.7rem;bottom:calc(100% + .6rem)}.lp span{bottom:calc(100% + .15rem);font-size:.9rem}.sx{--ts:1.05rem}.sx .t{line-height:1.55;margin-top:.8rem}.tx{padding-top:.4rem}}
+@media (max-height:620px){.ph h2{font-size:1.35rem}.wk{margin:2.8rem 0 1.7rem;height:3.6rem}.ct{--ns:min(16svh,30vw)}.sx{--ts:1rem}}
 @media (max-width:559px) and (max-height:620px){
   .hero-i{height:7.4rem}.hero-t{padding-top:1.1rem}.h1{font-size:7.4vw}.lead{margin:.7rem 0 .9rem;font-size:.9rem;line-height:1.5}.btn.big{height:48px}
-  .tx{gap:.7rem;padding-top:.5rem}.ct b{font-size:13svh}.sx .t{margin-top:.45rem;font-size:.95rem;line-height:1.5}
+  .tx{gap:.7rem;padding-top:.5rem}.ct{--nb:13svh}.sx{--ts:.95rem}.sx .t{margin-top:.45rem;line-height:1.5}
 }
 /* телефон лёжа: всё то же, но в 390 px высоты; справа внизу — место кнопке «наверх» */
 @media (max-height:480px){
   .hero{padding-bottom:1rem}.h1{font-size:1.4rem}.lead{margin:.7rem 0 1rem;font-size:.92rem;line-height:1.5}.btn.big{height:2.75rem}
   .pin{padding:calc(var(--hdt) + .2rem) 0 .6rem}.ph h2{font-size:1.1rem}.wk{height:2.7rem;margin:1.9rem 0 2.1rem}.lp{height:.6rem;bottom:calc(100% + .6rem)}.lp span{font-size:.85rem;bottom:calc(100% + .1rem)}
-  .tx{padding-top:0;align-items:start}.ct b{font-size:5rem}.ct span{margin-top:.35rem;font-size:1.1rem}.sx li{align-self:start}
-  .who{margin-bottom:.3rem;font-size:.88rem}.sx h3{font-size:1.15rem}.sx .t{margin-top:.35rem;padding-right:3.6rem;font-size:.9rem;line-height:1.45}
+  .tx{padding-top:0;align-items:start}.ct{--ns:min(5rem,calc(35vw/(var(--len)*.55)))}.ct span{margin-top:.35rem;font-size:1.1rem}.sx li{align-self:start}
+  .who{margin-bottom:.3rem;font-size:.88rem}.sx{--hs:1.15rem;--ts:.9rem}.sx .t{margin-top:.35rem;padding-right:3.6rem;line-height:1.45}
   .n1{font-size:5.4rem}.n2{font-size:3rem}.nl{font-size:.95rem}
 }
 /* скрипта нет — нет и сцены: шаги обычным списком */
 :root:not(.js) .run{height:auto}:root:not(.js) .pin{position:static;height:auto;overflow:visible}:root:not(.js) .sx li{grid-area:auto;margin-bottom:2.6rem}
-:root:not(.js) .wk-a .b>span{clip-path:none}:root:not(.js) .ct,:root:not(.js) .wk-b,:root:not(.js) .dots{display:none}
+:root:not(.js) .wk-a .b>span{clip-path:none}:root:not(.js) .ct,:root:not(.js) .wk-b,:root:not(.js) .df{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.js .r{opacity:1;transform:none}.js .hero-i.r{clip-path:none}.js .hero-i img{transform:none}}

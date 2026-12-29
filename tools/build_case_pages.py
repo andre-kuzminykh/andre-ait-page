@@ -35,6 +35,8 @@ import argparse, html, json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_case_flows as BF  # noqa: E402  схемы кейсов (FR-SITE288)
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'cases', 'story'))
+import story as SY  # noqa: E402  расчёты новой страницы кейса (FR-SITE352)
 
 SITE = 'https://andre.technology'
 LOGO = '/assets/ait-logo.png'   # значки и логотип — со своего домена: cdnjs и сторонний хостинг картинок в части сетей не открываются (FR-SITE11, FR-SITE326)
@@ -486,7 +488,11 @@ def load():
         d = json.load(open(os.path.join(ROOT, 'assets', 'cases', lang + '.json'), encoding='utf-8'))
         d['fnBy'] = {f[0]: f for f in d['funcs']}
         out[lang] = d
+    ROW_RU.update({c[0]: c for c in out['ru']['cases']})
     return out
+
+
+ROW_RU = {}     # русские строки кейсов: вид страницы (FR-SITE352) у обоих языков один, решает его русская
 
 
 def sub_of(cid):
@@ -883,87 +889,116 @@ def scrolly_page(lang, d, c, x):
             + '\n'.join(x for x in body if x.strip()) + '\n' + TAIL.format(lang=lang))
 
 
-# FR-SITE351: новый вид страницы кейса — пока один образец (владелец 29.12: «пример 1 страницы (может мы остальные также переведем)»).
-# Вечером принял: «мне кейсы вот так вот нравятся в таком формате. Давай так это сделаем» — сюда попадут все, порядок — HANDOFF-SITE.md, 0.6
-STORY = ('md18-02',)
+# FR-SITE351: новый вид страницы кейса. Образец — md18-02; владелец 29.12: «мне кейсы вот так вот нравятся в таком формате. Давай так это
+# сделаем», «сначала десять разных — покажи мне, потом остальные». Десять — по одному на каждый непохожий случай (FR-SITE352): минуты,
+# недели, доля, деньги, «30 дней → 42 минуты», срок не сократился, мало часов, обычный, счёт штук, система и шаги одновременно
+STORY = ('md18-02', 'sm07-01', 'lg09-01', 'm09-01', 'lg03-10', 'lg11-04', 'm08-02', 's03-09', 'lg05-01', 'm16-10', 'lg06-01')
 ST_SRC = os.path.join(ROOT, 'tools', 'cases', 'story')
 ST_TXT = {
-    'ru': {'day': ('День', ['день', 'дня', 'дней']), 'hour': ('', ['час', 'часа', 'часов']), 'min': ('', ['минута', 'минуты', 'минут']),
-           'h': 'ч', 'dot': ',', 'sep': '\u00a0', 'turn': '%s шагов делают ИИ-агенты', 'was': '%s работы людей в месяц вместо %s', 'off': 'вместо'},
-    'en': {'day': ('Day', ['day', 'days', 'days']), 'hour': ('', ['hour', 'hours', 'hours']), 'min': ('', ['minute', 'minutes', 'minutes']),
-           'h': 'h', 'dot': '.', 'sep': ',', 'turn': 'AI agents do %s steps', 'was': '%s of people’s work a month instead of %s', 'off': 'instead of'},
+    'ru': {'turn': '%d из %d шагов делают ИИ-агенты', 'was': '%s работы людей в месяц вместо\u00a0%s', 'mon': 'труд в месяц вместо\u00a0%s',
+           'dot1': '1 точка — %s часов', 'faster': re.compile(r'^(?:за|в|через|с) (?:\d|час\b|полчаса|сутки|минуту|день\b|один|полтора).*(?:быстрее|вместо|\bдо\b)|^за \S+ \S+$')},
+    'en': {'turn': 'AI agents do %d of %d steps', 'was': '%s of people’s work a month instead of\u00a0%s', 'mon': 'labor a month instead of\u00a0%s',
+           'dot1': '1 dot = %s hours', 'faster': re.compile(r'^(?:in|within|from) (?:\d|an? |half|one|under).*(?:instead|\bto\b)|^\d[\d.]*(?:x| times) faster$')},
 }
+ST_IC = {'ai': 'fa-robot', 'system': 'fa-gears'}
+HOOK = re.compile(r'(?<=[.!?…»”])\s+(?=[A-ZА-ЯЁ«“$\d])')   # фразы хука; «$500 тыс. в год» — не конец фразы
 
 
-def st_word(lang, x, forms):
-    """Слово при числе: «1 день», «2,5 дня», «5 дней»; “1 day”, “2.5 days”."""
-    if lang == 'en':
-        return forms[0] if x == 1 else forms[1]
-    if x != int(x):
-        return forms[1]
-    x = int(x)
-    return forms[0] if x % 10 == 1 and x % 100 != 11 else forms[1] if 2 <= x % 10 <= 4 and not 12 <= x % 100 <= 14 else forms[2]
+def st_text(t):
+    """Строки рвутся по смыслу: число — со своим словом («за 1 / день» нет), тире — не в начале строки, предлог и «не» — не в конце,
+    короткие слова с дефисом целы («что- / то», «A/B- / теста» нет)."""
+    t = re.sub(r'(\d) (?=[^\W\d])', '\\1\u00a0', e(t)).replace(' — ', '\u00a0— ')
+    t = re.sub(r'(?<![\w-])((?:[вскоуиа]|во|со|ко|об|на|не|ни|но|по|за|от|до|из)) (?=[^\W_])', '\\1\u00a0', t, flags=re.I)
+    return re.sub(r'(?<![\w&/-])([\w/]+(?:-\w+)+)', lambda m: '<span class="nw">%s</span>' % m[1] if len(m[1]) <= 16 else m[1], t)
 
 
-def st_time(lang, v):
-    """Сколько прошло с начала, в рабочих днях → число, слово и единица счётчика: до часа — минуты, до дня — часы (в дне 8 часов)."""
-    T, m = ST_TXT[lang], round(v * 480)
-    k, x, u = ('min', m, 1 / 480) if m < 60 else ('hour', round(m / 60, 1), 1 / 8) if m < 480 else ('day', round(m / 480, 1), 1)
-    n = str(int(x)) if x == int(x) else ('%.1f' % x).replace('.', T['dot'])
-    return {'n': n, 'w': st_word(lang, x, T[k][1]), 'v': round(v, 4), 'u': u}
+def story_face(cid):
+    """Сдвиг снимка в рамке титула, %: лицо целиком и с запасом у края (tools/cases/face.json — середина и ширина лица, доли кадра 16 : 9).
+    Рамка на компьютере — около 0,86 : 1, от кадра видна половина; пока лицо и так внутри, снимок стоит, как у образца, — видны и вещи слева."""
+    x, _, w = FACE[cid]
+    return round(max(52, (16 / 9 * (x + w / 2) - .93 * .86) / (16 / 9 - .86) * 100), 1)
+
+
+FACE = json.load(open(os.path.join(ROOT, 'tools', 'cases', 'face.json'), encoding='utf-8'))
 
 
 def story_page(lang, d, c, x):
-    """Страница кейса, новый вид (FR-SITE351): снимок, вопрос, процесс в масштабе времени, часы людей точками, вывод, похожие, предложение.
-    Тексты и цифры — те же данные, что у прежней страницы: сценарий и tools/cases/flow. Пока — для процессов в рабочих днях."""
+    """Страница кейса, новый вид (FR-SITE351…353): снимок, вопрос, процесс в масштабе времени, часы людей точками, вывод, похожие,
+    предложение. Тексты и цифры — те же данные, что у прежней страницы: сценарий и tools/cases/flow; расчёты — tools/cases/story/story.py."""
     ui, cid, li, f = UI[lang], c[0], 0 if lang == 'ru' else 1, x['flow']
-    T, m = ST_TXT[lang], fmt_mets(x['mets'], lang)
-    ops, tobe = f['ops'], f['tobe']
-    ta, tb = sum(s['a'][0] for s in ops), sum(s['b'][0] for s in tobe)
-    if f['unit'] != 'day':
-        raise SystemExit('%s: story_page пока умеет только рабочие дни, а не %s' % (cid, f['unit']))
-    # число не отрывается от своего слова («за 1 / день»), строка не начинается с тире, «BI-системе» не рвётся по дефису
-    tx = lambda t: re.sub(r'\b([A-ZА-ЯЁ/]{2,}-\w+)', r'<span class="nw">\1</span>',  # noqa: E731
-                          re.sub(r'(\d) (?=[^\W\d])', '\\1\u00a0', e(t)).replace(' — ', '\u00a0— '))
-    nm = lambda t: re.sub(r'([\w/]+-\w+)', r'<span class="nw">\1</span>', e(t))  # noqa: E731  «A/B-теста» не рвётся
+    T, Y, m = ST_TXT[lang], SY.TXT[lang], fmt_mets(x['mets'], lang)
+    ops, tobe, u = f['ops'], f['tobe'], f['unit']
+    P = SY.plan(f, *ROW_RU[cid][11:14])
+    A = SY.Lane(ops, 'a', u, P['scale'], P['same'] and P['same'][0])
+    B = SY.Lane(tobe, 'b', u, P['scale'], P['same'] and P['same'][1])
+    tx = st_text
+    kind = lambda s, b: s['x'] if b and s['x'] in ST_IC else ''  # noqa: E731  «как было» всё делают люди
+    ic = lambda k: ST_IC.get(k, 'fa-user')  # noqa: E731
+    cl = lambda *k: ' class="%s"' % ' '.join(x for x in k if x) if any(k) else ''  # noqa: E731
 
-    def bars(steps, key, total):
-        out, at = [], 0.0
-        for s in steps:
-            ai = key == 'b' and s['x'] == 'ai'
-            out.append('<li class="b%s" style="--x:%.3f;--w:%.3f"><span><i class="fa-solid %s"></i><em>%s</em></span></li>'
-                       % (' ai' if ai else '', at / total * 100, s[key][0] / total * 100, 'fa-robot' if ai else 'fa-user', e(s['n'][li])))
-            at += s[key][0]
-        return ''.join(out)
+    def place(b):
+        return '--x:%.3f;--w:%.3f%s%s' % (b['x'], b['w'], ';--q:%d' % b['q'] if b['q'] else '', ';--l:%d;--L:%d' % (b['l'], b['L']) if b['L'] > 1 else '')
 
-    def step(s, ai):
+    def bars(steps, lane, b):
+        out = ''.join('<li%s style="%s"><span><i class="fa-solid %s"></i><em>%s</em></span></li>'
+                      % (cl('b', kind(s, b), 'p' if g['pill'] else ''), place(g), ic(kind(s, b)), e(s['n'][li])) for s, g in zip(steps, lane.bars))
+        return '<ol class="wk-%s"%s>%s</ol>' % ('b' if b else 'a', ' style="--P:%d"' % lane.pills if lane.pills else '', out)
+
+    def loops(steps, lane, b, k0):
+        return ''.join('<div class="lp%s" data-s="%d" style="%s;--c:%.1f%s"><i></i><span>%s</span></div>' % (
+            ' lb' if b else '', k0 + i, place(g), g['x'] + g['w'] / 2, ';--P:%d' % lane.pills if lane.pills else '', e(s['loop'][li]))
+            for i, (s, g) in enumerate(zip(steps, lane.bars)) if s.get('loop'))
+
+    def grid(lane, b):
+        if not P['scale']:
+            return ''
+        return '<div class="wk-g g%s"%s>%s</div>' % ('b' if b else 'a', ' style="--P:%d"' % lane.pills if lane.pills else '', ''.join(
+            '<span%s style="--x:%.3f%s">%s</span>' % (cl(k), at, ';--q:%d' % q if q else '', '<b>%s</b>' % t if t else '')
+            for at, q, t, k in SY.ruler(lang, lane, u)))
+
+    def step(s, b):
+        k = kind(s, b)
         return ('<li%s><p class="who"><i class="fa-solid %s" aria-hidden="true"></i>%s</p><h3>%s</h3><p class="t">%s</p></li>'
-                % (' class="ai"' if ai else '', 'fa-robot' if ai else 'fa-user', e(s['w'][li]), nm(s['n'][li]), tx(s['t'][li])))
+                % (cl(k), ic(k), e(s['w'][li]), tx(s['n'][li]), tx(SY.drop_who(lang, s['w'][li], s['t'][li]))))
 
-    st, at = [], 0.0
-    for s in ops:
-        at += s['a'][0]
-        st.append(st_time(lang, at))
-    st.append(st_time(lang, tb))
-    at = 0.0
-    for s in tobe:
-        at += s['b'][0]
-        st.append(st_time(lang, at))
+    def clock(steps, lane, b, end):
+        """Что стоит крупно у каждого шага: сколько прошло; «Спорный случай?» — если шаг только для таких случаев. В кейсе с равными
+        клетками — сколько занял сам шаг, а у шага без времени — кто его делает."""
+        out, zero = [], next((SY.clock(lang, t, u, lane.total) for t in (lane.end if P['scale'] else ()) if t), None)
+        for i, s in enumerate(steps):
+            t = lane.end[i] if P['scale'] else lane.t[i]
+            if s.get('alt'):
+                out.append({'q': s['alt'][li]})
+            elif t is None:
+                out.append({'i': ic(kind(s, b)), 'c': kind(s, b)})
+            elif end and t >= lane.total * .999:
+                out.append(dict(SY.clock(lang, t, u, lane.total), **end))
+            elif not t and zero:        # часы ещё не пошли: «0 дней», а не «0 минут» перед днями
+                out.append({'n': '0', 'w': SY.word(lang, 0, next(k for k in SY.TXT[lang].values() if zero['w'] in k and isinstance(k, list))), 'v': 0, 'u': zero['u']})
+            else:
+                x = SY.clock(lang, t, u, lane.total or 1e9)
+                if P['scale'] and out and x['n'] == out[-1].get('n') and t > lane.end[i - 1]:
+                    x = SY.clock(lang, t, u, lane.total, True)      # шаг прошёл, а «30 дней» стоит — показать десятые: «30,5 дня»
+                out.append(x)
+        return out
+
+    was, now = (SY.nominal(lang, c[k]) if P['same'] else None for k in (12, 13))
     t1, _, t2 = f['title'][li].partition(' / ')
-    hook = sentences(c[15])
+    hook = HOOK.split(c[15])
+    kn, kw = SY.kpi(lang, c[12], c[13])
+    if P['same'] and T['faster'].search(t2):    # «за 1 день вместо 5» уже сказано заголовком
+        big, h3 = dict(SY.clock(lang, B.total, u, B.total), **now), t2[0].upper() + t2[1:]
+    else:
+        big, h3 = {'n': kn, 'w': kw, 'k': 1}, c[11]
+    st = clock(ops, A, False, was) + [big] + clock(tobe, B, True, now)
     turn = '<li class="ai"><p class="who"><i class="fa-solid fa-robot" aria-hidden="true"></i>%s</p><h3>%s</h3><p class="t">%s</p></li>' % (
-        nm(T['turn'] % m[3]['now']), nm(t2[0].upper() + t2[1:]), tx(' '.join(hook[1:]) or c[7]))
-    lp, at = '', 0.0
-    for i, s in enumerate(ops):
-        if s.get('loop'):
-            lp += '<div class="lp" data-s="%d" style="--x:%.3f;--w:%.3f"><span>%s</span></div>' % (i, at / ta * 100, s['a'][0] / ta * 100, e(s['loop'][li]))
-        at += s['a'][0]
-    days = ''.join('<span><b>%s %d</b></span>' % (T['day'][0], i + 1) for i in range(int(ta)))
-    # каждый второй час подписан и на телефоне, остальные — только на компьютере
-    hours = ''.join('<span><b%s>%d %s</b></span>' % (' class="ev"' if i % 2 else '', i + 1, T['h']) for i in range(8))
-    hrs = [int(re.sub(r'\D', '', m[1][k])) for k in ('old', 'now')]
-    cols = 35
-    D = {'st': st, 'h': hrs, 'cols': cols, 'dot': T['dot'], 'sep': T['sep']}
+        tx(T['turn'] % (sum(s['x'] == 'ai' for s in tobe), len(tobe))), tx(h3), tx(' '.join(hook[1:]) or c[7]))
+    ho, hn = (SY.split(lang, m[1][k])[0] for k in ('old', 'now'))
+    vo, vn = SY.value(ho), SY.value(hn)
+    dt = SY.dots(vo, vn)
+    D = {'st': st, 'h': [vo, vn], 'hn': hn, 'n': dt['n'], 'left': dt['left'], 'cols': dt['cols'], 'dot': Y['dot'], 'sep': Y['sep']}
+    if not P['scale']:
+        D['each'] = 1   # равные клетки: число — сколько занял сам шаг, а не сколько прошло
     punch, pn = punch_html(f['end'][li])
     # цвет людей и ИИ — как на главной: агентам — фиолетовым, человеку — оранжевым (у прежней страницы наоборот)
     punch = punch.replace('class="go"', 'class="@"').replace('class="pv"', 'class="go"').replace('class="@"', 'class="pv"')
@@ -972,33 +1007,35 @@ def story_page(lang, d, c, x):
     ss = sentences(ui['offer'])
     other = path('ru' if lang == 'en' else 'en', cid)
     img = case_img(cid)
+    first = '<b>%s</b><span>%s</span>' % (st[0]['n'], st[0]['w']) if 'n' in st[0] else '<b><i class="fa-solid %s"></i></b><span></span>' % st[0]['i']
     body = [
         '<main class="st">',
         '<section class="hero" id="top" aria-labelledby="h1"><div class="in">',
         '  <div class="hero-t">',
-        '    <h1 class="h1 r" id="h1"><span class="l">%s</span> <span class="l pv">%s</span></h1>' % (nm(t1), nm(t2)),
+        '    <h1 class="h1 r" id="h1"><span class="l">%s</span> <span class="l pv">%s</span></h1>' % (tx(t1), tx(t2)),
         '    <p class="lead r" style="--d:1">%s</p>' % tx(c[15]),
         '    <p class="r" style="--d:2;margin:0"><a class="btn big" href="%s">%s%s</a></p>' % (e(ENTRY[lang]), ui['go'], ARROW),
         '  </div>',
-        '  <figure class="hero-i r"><img src="%s" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></figure>' % img,
+        '  <figure class="hero-i r"><img src="%s" alt="" width="1600" height="900" style="--op:%s%%" fetchpriority="high" decoding="async"></figure>' % (img, story_face(cid)),
         '</div></section>',
         '<section class="ask"><div class="in"><p class="ask-q r">%s</p><p class="ask-c r" style="--d:1">%s <span class="v">%s</span></p></div></section>' % (tx(c[3]), tx(c[4]), tx(c[5])),
         '<section class="run is-a" id="run" style="--n:%d"><div class="pin"><div class="in">' % len(st),
         '  <div class="ph"><h2 class="pa">%s</h2><h2 class="pb">%s</h2></div>' % (ui['was2'], ui['now']),
-        '  <div class="wk" style="--r:%.4f" aria-hidden="true">' % (tb / ta),
-        '    <div class="wk-g ga">%s</div><div class="wk-g gb">%s</div>' % (days, hours),
-        '    <ol class="wk-a">%s</ol><ol class="wk-b">%s</ol>%s' % (bars(ops, 'a', ta), bars(tobe, 'b', tb), lp),
+        '  <div class="wk" style="--r:%.4f" aria-hidden="true">' % (B.total / A.total if P['scale'] else 1),
+        '    ' + grid(A, False) + grid(B, True),
+        '    ' + bars(ops, A, False) + bars(tobe, B, True) + loops(ops, A, False, 0) + loops(tobe, B, True, len(ops) + 1),
         '  </div>',
         '  <div class="tx">',
-        '    <p class="ct" aria-hidden="true" style="--len:%d"><b>%s</b><span>%s</span></p>' % (max(len(s['n']) for s in st), st[0]['n'], st[0]['w']),
-        '    <ol class="sx">%s</ol>' % ''.join([step(s, False) for s in ops] + [turn] + [step(s, s['x'] == 'ai') for s in tobe]),
+        '    <p class="ct" aria-hidden="true">%s</p>' % first,
+        '    <ol class="sx">%s</ol>' % ''.join([step(s, False) for s in ops] + [turn] + [step(s, True) for s in tobe]),
         '  </div>',
         '</div></div></section>',
         '<section class="in num">',
         '  <div><p class="n1" style="--len:%d">%s</p><p class="nl">%s</p></div>' % (
-            len(str(hrs[0])), thou(str(hrs[1]), lang), tx(T['was'] % (st_word(lang, hrs[1], T['hour'][1]), thou(str(hrs[0]), lang)))),
-        '  <canvas class="dots" style="--ar2:%d/%d" aria-hidden="true"></canvas>' % (cols, -(-hrs[0] // cols)),
-        '  <div class="mo"><p class="n2">%s</p><p class="nl">%s %s %s</p></div>' % (e(m[2]['now']), e(m[2]['caps'][1]), T['off'], e(m[2]['old']).replace(' ', '\u00a0')),
+            max(len(ho), len(hn)), hn, tx(T['was'] % (SY.word(lang, vn, Y['hour']), ho))),
+        '  <div class="df" style="--cols:%d;--rows:%d"><canvas class="dots" aria-hidden="true"></canvas>%s</div>' % (
+            dt['cols'], dt['rows'], '<p>%s</p>' % T['dot1'] % SY.num(lang, dt['k']) if dt['k'] > 1 else ''),
+        '  <div class="mo"><p class="n2">%s</p><p class="nl">%s</p></div>' % (e(m[2]['now']), T['mon'] % e(m[2]['old']).replace(' ', '\u00a0')),
         '</section>',
         '<section class="end"><div class="in"><h2 class="r" style="--n:%d">%s</h2>' % (pn, punch),
         ('  <p class="nu r" style="--d:1">%s</p>' % tx(nu[lang])) if nu else '',
