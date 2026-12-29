@@ -374,7 +374,8 @@ def drop_who(lang, who, text, ai=False):
     проверял…» → «Вручную проверял…», но «Менеджер и юрист…», «Агент, который…», «Отдел продаж…» остаются как есть. У ИИ-агента — ещё имя
     в середине: «Каждую неделю агент сверки сверяет…» → «Каждую неделю сверяет…», “Every week it checks…”. Местоимение в начале не
     трогаем: в вычитанных текстах «она», “they” — это заявка или отзывы, а не исполнитель (“They came by messenger” становилось
-    “Came by messenger” — будто пришёл менеджер), FR-SITE354."""
+    “Came by messenger” — будто пришёл менеджер), FR-SITE354. Одного слова из имени мало, нужно главное («агент», “agent”): у Schedule agent
+    из “The schedule needs a second look” выходило “Needs a second look”, FR-SITE357."""
     ws = text.split(' ')
     i = 1 if lang == 'en' and ws[0] in ('The', 'A', 'An') else 0
     if ai and (ws[:2] in (['Тот', 'же'], ['Этот', 'же']) or ws[:2] == ['The', 'same']):
@@ -384,7 +385,8 @@ def drop_who(lang, who, text, ai=False):
     j = i
     while j < len(ws) and mine(ws[j].lower()):
         j += 1
-    if i < j < len(ws) and acts(lang, ws[j], j - i == len(own)):
+    head = {own[-1], own[-1] + 's'} if lang == 'en' and own else set(own[:2] if own and re.search(r'(?:[ыио]й|[ая]я)$', own[0]) else own[:1])
+    if i < j < len(ws) and head & {w.lower() for w in ws[i:j]} and acts(lang, ws[j], j - i == len(own)):
         return ws[j][0].upper() + ws[j][1:] + ''.join(' ' + w for w in ws[j + 1:])
     if ai:
         # имя агента в середине: перед ним — «когда» или «что» без своего глагола либо «Если клиент молчит,»

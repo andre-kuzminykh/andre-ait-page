@@ -41,9 +41,10 @@ NUM_DIR = os.path.join(ROOT, 'tools', 'cases', 'num')
 # названия и примеры подсегментов без сервисов и российских аббревиатур (FR-SITE302): {код: [название, примеры]} поверх segments.py
 SUBS_FIX = os.path.join(ROOT, 'tools', 'cases', 'subs.json')
 # поля сценария, в которых сайт правит цифры (FR-SITE294): заголовок, вопрос, объём, тексты, метрика и хук;
-# FR-SITE301 (ошибки в сценариях): ещё «бизнес», системы и агенты — агенты списком, как в сценарии
+# FR-SITE301 (ошибки в сценариях): ещё «бизнес», системы и агенты — агенты списком, как в сценарии; FR-SITE357: направление
+# показателя (better) — когда меняется сам показатель: «доля ответов за час ↑» стала «время ответа ↓»
 NUM_KEYS = ('title', 'question', 'volume', 'as_is', 'to_be', 'human', 'kpi', 'before', 'after', 'hook',
-            'company', 'systems', 'agents')
+            'company', 'systems', 'agents', 'better')
 SEGS = ['s', 'm', 'sm', 'md', 'lg']
 SEG_TXT = {
     'ru': {'s': ('Соло', '1 человек'), 'm': ('Микро', '2–15 человек'), 'sm': ('Малый', '16–100 человек'),
@@ -215,7 +216,7 @@ def apply_num(data):
             if cid not in by:
                 sys.exit('✗ tools/cases/num/%s: нет сценария %s' % (f, cid))
             ok = lambda k, v: (isinstance(v, list) and v and all(isinstance(x, str) and x.strip() for x in v)  # noqa: E731
-                               if k == 'agents' else isinstance(v, str) and v.strip())
+                               if k == 'agents' else v in ('↑', '↓') if k == 'better' else isinstance(v, str) and v.strip())
             bad = sorted(set(fix) - set(NUM_KEYS)) + [k for k, v in fix.items() if not ok(k, v)]
             if bad:
                 sys.exit('✗ tools/cases/num/%s: %s — поля %s (можно только %s, непустой текст; агенты — список)'

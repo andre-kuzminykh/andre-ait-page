@@ -129,7 +129,7 @@
         "r": 400,
         "b": [
           0.02,
-          1
+          3
         ],
         "t": [
           "Показывает в Telegram расписание и свободные места, видит остаток абонемента.",
@@ -182,27 +182,6 @@
         ]
       },
       {
-        "s": 1,
-        "n": [
-          "Решить спорное списание",
-          "Settle a disputed charge"
-        ],
-        "w": [
-          "Администратор",
-          "Front desk manager"
-        ],
-        "x": "human",
-        "r": 400,
-        "b": [
-          0.5,
-          4
-        ],
-        "t": [
-          "Сам решает, когда сделать исключение из правила отмены за 12 часов.",
-          "Decides when to make an exception to the 12-hour cancellation rule."
-        ]
-      },
-      {
         "from": [
           3
         ],
@@ -224,6 +203,27 @@
         "t": [
           "Сразу предлагает место следующему из листа ожидания, и реформеры заполнены на 90%.",
           "Offers it to the next person on the waitlist right away. 90% of spots are now filled."
+        ]
+      },
+      {
+        "s": 2,
+        "n": [
+          "Решить спорное списание",
+          "Settle a disputed charge"
+        ],
+        "w": [
+          "Администратор",
+          "Front desk manager"
+        ],
+        "x": "human",
+        "r": 400,
+        "b": [
+          0.5,
+          4
+        ],
+        "t": [
+          "Сам решает, когда сделать исключение из правила отмены за 12 часов.",
+          "Decides when to make an exception to the 12-hour cancellation rule."
         ]
       },
       {
@@ -760,10 +760,10 @@
     ]
   },
   "m10-04": {
-    "ru": "747b1e9ec0",
+    "ru": "ccdb53194a",
     "unit": "day",
     "title": [
-      "Как получать оплату за секцию в срок / от 95% родителей вместо 70%",
+      "Как получать оплату за занятия в срок / от 95% родителей вместо 70%",
       "How to get 95% of parents to pay on time / instead of 70%"
     ],
     "kc": [
@@ -848,8 +848,8 @@
           13
         ],
         "t": [
-          "Каждый перевод на карту искал в таблице.",
-          "Looked up every card transfer in a spreadsheet."
+          "Каждый платёж искал в таблице вручную.",
+          "Looked up every transfer in a spreadsheet by hand."
         ]
       },
       {
@@ -910,7 +910,7 @@
           "Settle the dispute"
         ],
         "w": [
-          "Руководитель секции",
+          "Руководитель клуба",
           "Club director"
         ],
         "x": "human",
@@ -964,7 +964,7 @@
           1
         ],
         "t": [
-          "Смотрит в банк-клиенте, какой счёт уже оплачен, а какой ещё нет.",
+          "Смотрит в онлайн-банке, какой счёт уже оплачен, а какой ещё нет.",
           "Checks online banking to see which invoices are settled and which aren’t."
         ]
       },
@@ -1144,7 +1144,7 @@
         "x": "human",
         "r": 2000,
         "b": [
-          1,
+          0.0,
           2
         ],
         "t": [
@@ -2084,15 +2084,15 @@
     ]
   },
   "m10-09": {
-    "ru": "0bc2b03d77",
+    "ru": "5a92e9cf59",
     "unit": "day",
     "title": [
-      "Как в 5 раз сократить / выплаты тренерам без чеков самозанятых",
-      "How to cut trainer payouts missing a receipt / 5x"
+      "Как в 5 раз реже оставаться / без счетов от тренеров",
+      "How to cut trainer payouts missing an invoice / 5x"
     ],
     "kc": [
-      "выплаты без чека",
-      "no-receipt payouts"
+      "выплаты без счетов",
+      "no-invoice payouts"
     ],
     "stages": [
       [
@@ -2104,8 +2104,8 @@
         "Payout"
       ],
       [
-        "Чеки",
-        "Receipts"
+        "Счета",
+        "Invoices"
       ]
     ],
     "ops": [
@@ -2168,15 +2168,15 @@
           1
         ],
         "t": [
-          "Отправлял их из банк-клиента, без актов и реестра.",
-          "Paid through online banking, with no statements or payout list."
+          "Отправлял их из онлайн-банка по одному, без общего реестра.",
+          "Paid through online banking one by one, with no payout list."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Получить чек",
-          "Get the receipt"
+          "Получить счёт",
+          "Get the invoice"
         ],
         "w": [
           "Владелец",
@@ -2189,7 +2189,7 @@
           1
         ],
         "t": [
-          "Тренеры присылали его, когда вспомнят. Каждая четвёртая выплата так и оставалась без чека.",
+          "Тренеры присылали его, когда вспомнят. Каждая четвёртая выплата так и оставалась без счёта.",
           "Trainers sent it whenever they remembered. One payout in four never got one."
         ]
       }
@@ -2244,11 +2244,11 @@
       {
         "s": 1,
         "n": [
-          "Подготовить акт и реестр",
+          "Подготовить реестр",
           "Prepare the paperwork"
         ],
         "w": [
-          "Агент актов и реестров",
+          "Агент реестра выплат",
           "Payout paperwork agent"
         ],
         "x": "ai",
@@ -2258,7 +2258,7 @@
           0
         ],
         "t": [
-          "Оформляет их на всех тренеров. Раньше деньги уходили без документов.",
+          "Готовит каждому тренеру понятный расчёт, а на все выплаты — общий реестр. Раньше деньги уходили без них.",
           "Makes a statement for each trainer and one payout list. Money used to go out with neither."
         ]
       },
@@ -2282,7 +2282,7 @@
           1
         ],
         "t": [
-          "Сначала утверждает реестр, потом отправляет всё из банк-клиента.",
+          "Сначала утверждает реестр, потом отправляет всё из онлайн-банка.",
           "Approves the payout list first, then pays everyone through online banking."
         ]
       },
@@ -2292,12 +2292,12 @@
         ],
         "s": 2,
         "n": [
-          "Получить чек",
-          "Get the receipt"
+          "Получить счёт",
+          "Get the invoice"
         ],
         "w": [
-          "Агент сбора чеков",
-          "Receipt collection agent"
+          "Агент сбора счетов",
+          "Invoice collection agent"
         ],
         "x": "ai",
         "r": 2500,
@@ -2306,23 +2306,23 @@
           0
         ],
         "loop": [
-          "нет чека — напомнить",
-          "no receipt — remind"
+          "нет счёта — напомнить",
+          "no invoice — remind"
         ],
         "t": [
-          "Просит в Telegram прислать его из налогового приложения и напоминает, пока не придёт.",
-          "Asks the trainer on Telegram to send it from the tax app and keeps reminding them until it arrives."
+          "Просит в Telegram прислать его и напоминает, пока не придёт.",
+          "Asks the trainer for it on Telegram and keeps reminding them until it arrives."
         ]
       },
       {
         "s": 2,
         "n": [
-          "Проверить чек",
-          "Check the receipt"
+          "Проверить счёт",
+          "Check the invoice"
         ],
         "w": [
-          "Агент сбора чеков",
-          "Receipt collection agent"
+          "Агент сбора счетов",
+          "Invoice collection agent"
         ],
         "x": "ai",
         "r": 2500,
@@ -2331,14 +2331,14 @@
           0
         ],
         "t": [
-          "Сверяет его с реестром. Без чека остаётся одна выплата из двадцати.",
+          "Сверяет его с реестром. Без счёта остаётся одна выплата из двадцати.",
           "Compares it with the payout list. One payout in twenty still comes without one."
         ]
       }
     ],
     "end": [
-      "Расчёт и чеки — агентам. Реестр и споры — владельцу.",
-      "Pay and receipts — to the agents. Approval and disputes — to the owner."
+      "Расчёт и счета — агентам. Реестр и споры — владельцу.",
+      "Pay and invoices — to the agents. Approval and disputes — to the owner."
     ]
   },
   "m10-10": {
@@ -2609,8 +2609,8 @@
           0.5
         ],
         "t": [
-          "Делает это каждый месяц, а не раз в год. Последнее слово остаётся за ней.",
-          "Does it every month now instead of once a year, and has the final say."
+          "Правит её по ходу сезона, группа за группой, а не раз в год на глаз. Последнее слово за ней.",
+          "Adjusts it during the season, class by class, instead of once a year by gut feel, and has the final say."
         ]
       }
     ],

@@ -2,10 +2,10 @@
 """Кейсы: реалистично, без местного, инструменты — общими словами (FR-SITE357, BRIEF-real.md). Владелец 29.12: «проверь что все кейсы реалистично
 там все и ничего про русское, обобщены инструменты».
   python3 tools/cases/kit/realkit.py show <подсегмент|кейс> …  — кейс целиком по-русски, с расчётом (минуты людей на штуку, сколько людям осталось) и находками
-  python3 tools/cases/kit/realkit.py scan [подсегмент …]       — только находки; без аргументов — весь каталог
+  python3 tools/cases/kit/realkit.py scan [подсегмент …]       — только находки; без аргументов — весь каталог; число с причиной в real-ok.json — не находка
 Правки — теми же инструментами: тексты и числа — langkit.py apply (новое число — «!» у адреса), время, часы и порядок шагов — timekit.py apply.
 """
-import os, re, sys
+import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.abspath(os.path.join(HERE, '..', '..')), os.path.abspath(os.path.join(HERE, '..', 'story'))]
@@ -22,6 +22,14 @@ STAFF = re.compile(r'(\d[\d\s\u00a0]*(?:,\d+)?)\s*(тыс\.)?\s*(?:сотруд�
 CREW = re.compile(r'(?<![\d–-])(\d{1,2}(?:[–-]\d{1,2})?)\s+(?:[а-яё-]+(?:ых|их|ый|ий)\s+)?(?:бухгалтер|юрист|адвокат|консультант|аналитик|инженер|дизайнер|декларант|поверенн|помощник|оценщик|аудитор|'
                   r'риелтор|эксперт|специалист|исследовател|писател|редактор|менеджер|мастер|администратор|продав[ец]|врач|тренер|педагог|преподавател|монтажник|техник|механик|курьер|водител|повар|'
                   r'бариста|флорист|программист|разработчик|рекрутер|диспетчер|проектировщик|сметчик|переводчик|фотограф|монтаж[её]р|автор|сотрудник)')
+
+
+# число, которое похоже на ошибку, но верно: {кейс: почему}. Причину, которая больше не нужна, ловит тест
+OK = os.path.join(HERE, 'real-ok.json')
+
+
+def reasons():
+    return json.load(open(OK, encoding='utf-8'))
 
 
 def num(a, k):
@@ -92,7 +100,7 @@ def show(cid, s, e, f, nu, c):
             print(' %s%d [%s%s] %s — %s: %s' % (L, i, at, ', одновременно' if x.get('par') else '', x['w'][0], x['n'][0], x['t'][0]))
     print('end: %s%s' % (f['end'][0], '\nnu (T%d): %s' % (nu['tobe'], nu['ru']) if nu else ''))
     for b in bad:
-        print('⚑ число: ' + b)
+        print('⚑ число: %s%s' % (b, ' — объяснено: ' + reasons()[cid] if cid in reasons() else ''))
     for (lang, h), at in out.items():
         print('⚑ %s: %s  (%s)' % (lang, h, ', '.join(at)))
     for a, t in en.items():
@@ -103,7 +111,7 @@ def main(argv):
     if not argv or argv[0] not in ('show', 'scan') or argv[0] == 'show' and len(argv) < 2:
         raise SystemExit(__doc__)
     subs, funcs, data, en = NE.load()
-    idx, flows, n, k = NE.fresh_index(subs, funcs, data, en), BF.load_flows(), 0, 0
+    idx, flows, n, k, ok, told = NE.fresh_index(subs, funcs, data, en), BF.load_flows(), 0, 0, reasons(), 0
     for a in argv[1:] or sorted(data):
         sub = a.split('-')[0]
         ei, N = {x['id']: x for x in en[sub]['items']}, NE.jread('nuance', sub, {})
@@ -115,11 +123,13 @@ def main(argv):
                 show(cid, s, ei[cid], flows[cid], N.get(cid), idx['ru'][cid])
                 continue
             bad, (out, _) = numbers(idx['ru'][cid], flows[cid])[1], found(s, ei[cid], flows[cid], N.get(cid))
+            if cid in ok:
+                bad, told = [], told + len(bad)
             n, k = n + len(bad), k + sum(map(len, out.values()))
             for x in bad + ['%s: %s (%s)' % (l, h, ', '.join(at)) for (l, h), at in out.items()]:
                 print(cid, x)
     if argv[0] == 'scan':
-        print('чисел под вопросом: %d, местного и сокращений: %d' % (n, k))
+        print('чисел под вопросом: %d (объяснено в real-ok.json: %d), местного и сокращений: %d' % (n, told, k))
 
 
 if __name__ == '__main__':

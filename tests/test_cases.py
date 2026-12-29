@@ -521,7 +521,7 @@ def test_case_scenario_fixes():
     ru = lambda cid, k: case[("ru", cid)][k]  # noqa: E731
     # по существу
     assert "ставит диагноз" not in text("md18-08") and "назначает лечение" in ru("md18-08", "human")
-    assert "зарегистрированный инвестсоветник" in ru("s03-08", "company")
+    assert "с лицензией" in ru("s03-08", "company")   # планы и советы по деньгам — работа с лицензией; как она называется, в каждой стране своё
     assert "формулировка проблемы" not in text("s05-03") and "позиция автора по заданной проблеме" in ru("s05-03", "to_be")
     assert "выписку просят у него самого" in ru("m07-05", "to_be") and "выписку просит у него самого" in step("m07-05", "T2")["t"][0]
     assert "допускающий выдаёт" not in text("lg15-02") and step("lg15-02", "T3")["w"][0] == "Начальник участка"
@@ -744,6 +744,10 @@ def test_story_text_does_not_repeat_the_name():
     assert d("en", "Analyst", "The analyst checked every request by hand.") == "Checked every request by hand."
     for lang, who, t in (("ru", "Менеджер", "Менеджер и юрист спорили неделю."), ("ru", "Агент заявок", "Агент, который видит всё."), ("en", "Analyst", "Analysts were short of time.")):
         assert d(lang, who, t) == t, t
+    # одного слова из имени мало: «график», «продажи» — подлежащее фразы, а не исполнитель (FR-SITE357)
+    for lang, who, t in (("en", "Schedule agent", "The schedule needs a second look."), ("en", "Sales manager", "Sales drops every May."),
+                         ("ru", "Владелец студии", "Студии звонили сами.")):
+        assert d(lang, who, t) == d(lang, who, t, True) == t, t
     # местоимение — это заявка, отзывы, заказ, а не тот, кто стоит строкой выше: без него выходило, что пришёл менеджер (FR-SITE354)
     for lang, who, t in (("en", "Franchise manager", "They came by messenger and by email, from 360 restaurants."),
                          ("ru", "Дежурный врач", "Она попадала в общую очередь поддержки."), ("ru", "Партнёр", "Она приходит в Telegram.")):
@@ -853,14 +857,14 @@ def test_story_strip():
 def test_story_plan_and_ruler():
     """FR-SITE352: что показывать у непохожих кейсов: срок процесса и есть цифра результата — ведём по ней; доля, деньги, штуки — масштаб
     времени отдельно, цифра отдельно; срок не сократился или не сходится с шагами — равные клетки. Подписи времени: дни по именам до
-    десяти, дальше — «10 дней», у коротких — «15 мин», «3 ч». Вид английской страницы — тот же, что у русской."""
+    десяти, дальше — «10 дней», у коротких — «10 мин», «3 ч». Вид английской страницы — тот же, что у русской."""
     import build_case_flows as BF
     SY, idx, flows = _story(), _index(), BF.load_flows()
     pl = {cid: SY.plan(flows[cid], *idx["ru"][cid][11:14]) for cid in KINDS}
     assert {c for c, p in pl.items() if not p["scale"]} == {"m08-02"}
     assert {c: p["same"] for c, p in pl.items() if p["same"]} == {"md18-02": (2400, 480), "lg09-01": (84 * 480, 21 * 480), "lg05-01": (12 * 480, 2 * 480), "lg06-01": (18 * 60, 60)}
     lab = lambda c: [t for *_x, t, _k in SY.ruler("ru", SY.Lane(flows[c]["ops"], "a", flows[c]["unit"], True, pl[c]["same"] and pl[c]["same"][0]), flows[c]["unit"]) if t]  # noqa: E731
-    assert lab("md18-02") == ["День %d" % i for i in range(1, 6)] and lab("sm07-01") == ["15 мин", "30 мин", "45 мин", "60 мин", "75 мин"]
+    assert lab("md18-02") == ["День %d" % i for i in range(1, 6)] and lab("sm07-01") == ["%d мин" % i for i in range(10, 60, 10)]
     assert lab("lg03-10") == ["5 дней", "10 дней"] and lab("m09-01")[:2] == ["3 ч", "6 ч"]
     # срок в цифре результата не может разойтись с часами: «5 дней» в заголовке — «5 дней» на последнем шаге
     for cid, f in flows.items():
