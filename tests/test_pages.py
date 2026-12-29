@@ -81,9 +81,12 @@ def test_landing_is_an_ad_for_the_product():
     for sid in ("cases", "pricing"):
         a = re.search(r'<section class="slide[^"]*" id="%s".*?\n  </section>' % sid, home, re.S).group(0)
         b = re.search(r'<section class="slide[^"]*" id="%s".*?\n  </section>' % sid, _read("ai-strategy/ru/index.html"), re.S).group(0)
-        # FR-SITE205: кнопка «Начать ИИ-трансформацию» у каждого экрана — только у главной; на лендинге блок тот же, но без неё
-        assert no_home_cta(a) == b, sid + ": на лендинге — тот же блок, что на главной (без кнопки главной)"
-        assert 'cta-s' not in b and 'cta-v' not in b, sid
+        # FR-SITE205: кнопка «Начать ИИ-трансформацию» у каждого экрана — только у главной; на лендинге блок тот же, но без неё. У цен
+        # кнопка своя (#pb-go, FR-SITE346) — она есть и здесь; место под рамкой зовётся .cta-u: по .cta-v движок узнаёт главную
+        assert no_home_cta(a, keep=sid == "pricing") == b, sid + ": на лендинге — тот же блок, что на главной (без кнопки главной)"
+        b = re.sub(r"<!--.*?-->", " ", b, flags=re.S)
+        assert 'cta-v' not in b and ('cta-s' in b) == (sid == "pricing"), sid
+        assert b.count('id="pb-go"') == (sid == "pricing") and b.count('cta-u') == (sid == "pricing"), sid
     assert no_home_cta(re.search(r'<section class="slide[^"]*" id="cases".*?\n  </section>', home, re.S).group(0)).count('class="actions') == 0
 
 
