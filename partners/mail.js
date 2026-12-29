@@ -12,7 +12,7 @@
           m: 'Сообщение', mph: 'Расскажите о задаче', send: 'Отправить', ok: 'Отправлено. Отвечу лично.', again: 'Написать ещё', close: 'Закрыть',
           fail: 'Не отправилось: сервис отправки сейчас не отвечает. Напишите на admin@andre.technology — кнопка откроет письмо с вашим текстом.', mail: 'Открыть письмо', back: 'Назад к тексту' },
     en: { l: 'Message', t: 'Message Andre', c: 'Telegram or email', cph: '@username or you@company.com',
-          m: 'Message', mph: 'Tell me about your task', send: 'Send', ok: 'Sent. I’ll reply personally.', again: 'Write another', close: 'Close',
+          m: 'Message', mph: 'Tell me about your task', send: 'Send', ok: 'Sent. I’ll reply personally.', again: 'Send another message', close: 'Close',
           fail: 'Not sent: the sending service isn’t responding. Email admin@andre.technology — the button opens a message with your text.', mail: 'Open email', back: 'Back to the text' }
   };
   var css = '.amw{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:900;--amwb:46px;display:flex;flex-direction:column;align-items:flex-end;font-family:"JetBrains Mono",ui-monospace,monospace;pointer-events:none}' +
