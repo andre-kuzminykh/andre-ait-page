@@ -19,9 +19,9 @@
       row.scrollBy({ left: d * (li.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0)), behavior: 'smooth' });
     });
   });
-  /* язык — список у кнопки, как на главной (владелец 10.12: «Ru/En поле со списком»); у скроллителлинга — в его page.js */
+  /* язык — список у кнопки, как на главной (владелец 10.12: «Ru/En поле со списком») */
   var lb = document.getElementById('lang-b'), lm = document.getElementById('lang-m');
-  if (lb && lm && !document.querySelector('main.sc')) {
+  if (lb && lm) {
     var open = function (o) { lm.hidden = !o; lb.setAttribute('aria-expanded', String(o)); };
     lb.addEventListener('click', function (ev) { ev.stopPropagation(); open(lm.hidden); });
     lm.querySelector('button').addEventListener('click', function () { open(false); });

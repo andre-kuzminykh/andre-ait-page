@@ -1620,29 +1620,29 @@ def test_case_pages_for_search_engines():
             t = re.search(r"<title>([^<]+)</title>", p).group(1)
             assert t.startswith(html_lib.escape(c[2])), (c[0], t)
             assert '<meta name="description" content="%s">' % html_lib.escape(c[15]) in p, "описание — хук кейса"
-            # FR-SITE288: у кейса со схемой — страница-скроллителлинг: заголовок двумя строками (вторая — оранжевым), поиск и язык —
-            # в шапке (как у шаблона), «Похожие кейсы» — до финального экрана с оффером (tests/test_cases.py)
-            sc = '<main class="sc">' in p
-            h1 = re.search(r"<h1[^>]*>(.*?)</h1>", p).group(1)
-            assert re.sub(r"<[^>]+>", "", h1) == html_lib.escape(c[2]) and (sc or "<h1>%s</h1>" % h1 in p), c[0]
+            # вид — FR-SITE351…353: заголовок двумя строками, вопрос, компания, шаги «было» и «стало», вывод; всё — текстом в самой странице,
+            # без скрипта. Простая страница кейса без пошаговых данных — tests/test_cases.py, test_case_without_flow_keeps_old_page
+            plain = lambda h: html_lib.unescape(re.sub(r"<[^>]+>", "", h)).replace("\u00a0", " ")   # noqa: E731
+            assert '<main class="st">' in p and plain(re.search(r"<h1[^>]*>(.*?)</h1>", p).group(1)) == plain(c[2]), c[0]
             main = p[p.index("<main"):p.index("</main>")]
-            for text in [c[3], c[4], c[6], c[7], c[8], c[10], c[11], c[12], c[13]] + c[9]:
-                assert html_lib.escape(text) in main, (c[0], text[:40])
-            # «Обсудить такой процесс» — письмо Андрею на главной; на странице-скроллителлинге его нет (владелец 09.12, FR-SITE288)
-            assert ("ask=%s#cases" % c[0] in main) != sc, c[0]
+            for text in [c[3], c[4], c[5], c[15]]:
+                assert plain(text) in plain(main), (c[0], text[:40])
+            assert main.count("<h3>") >= 9 and len(plain(main)) > 1500, (c[0], len(plain(main)))
+            # «Обсудить такой процесс» — письмо Андрею на главной; на странице кейса его нет (владелец 09.12, FR-SITE288)
+            assert "ask=%s#cases" % c[0] not in main, c[0]
             if lang == "en":
                 assert not re.search("[А-Яа-яЁё]", main + t), c[0]
             graph = json.loads(re.search(r'<script type="application/ld\+json">(.+?)</script>', p).group(1))["@graph"]
             assert {g["@type"] for g in graph} == {"BreadcrumbList", "Article"} and graph[1]["headline"] == c[2]
             # минимально (владелец 08.12): без крошек, строки «размер · люди · бизнес», ссылок в шапке и подвала; поиск — справа
             # вверху, в шапке, язык — списком (владелец 10.12, FR-SITE291); с FR-SITE296 в шапке — лупа, строка — в окне поиска
-            assert 'class="crumbs"' not in p and 'class="who"' not in p and "<footer" not in p, c[0]
+            assert 'class="crumbs"' not in p and "<footer" not in p, c[0]
             assert p.index('id="cq-b"') < p.index("</header>") < p.index("<h1") and 'id="lang-m"' in p, "поиск — в шапке"
             assert p.index('id="cso"') < p.index('id="cq"') < p.index("<h1"), "строка поиска — в окне поиска"
             # в конце, перед кнопками, — лента похожих вбок: сначала весь этот бизнес, дальше та же функция у бизнеса близкого размера
             at = main.index('<section class="strip">')
             strip = main[at:main.index("</section>", at)]
-            assert at < main.index('<section class="offer"' if sc else '<div class="act">'), "лента — до оффера"
+            assert at < main.index('<section class="fin in" id="offer">'), "лента — до предложения"
             rel = re.findall(r'<a href="%s([a-z]{1,2}\d\d-\d\d)/">' % re.escape(base), strip)
             sub = c[0].split("-")[0]
             seg = re.sub(r"\d", "", sub)
@@ -4161,9 +4161,9 @@ def test_case_note_is_gone():
     кейсом, ни в оглавлении кейсов, ни в стилях: сборщик страниц её не пишет."""
     html = _html()
     bp = _read("tools/build_case_pages.py")
-    for src in (html, bp, _read("tools/cases/scrolly/page.css")):
+    for src in (html, bp, _read("tools/cases/story/page.css")):
         assert "собирательн" not in src and "composite example" not in src
-    assert "'note'" not in bp and 'class="note"' not in bp and ".step .note" not in _read("tools/cases/scrolly/page.css")
+    assert "'note'" not in bp and 'class="note"' not in bp and ".step .note" not in _read("tools/cases/story/page.css")
     for rel in ("cases/index.html", "cases/ru/index.html"):
         h = _read(rel)
         assert "собирательн" not in h and "composite" not in h, rel

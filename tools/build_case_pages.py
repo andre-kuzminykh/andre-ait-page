@@ -24,19 +24,18 @@ sitemap.xml и robots.txt со ссылкой на неё.
   /cases/cases.css, /cases/cases.js                  — общие стили и скрипт (поиск, стрелки ленты).
 Страницы руками не правятся: тексты кейсов — в andre-ai-cases и tools/cases/en, подписи и вёрстка — здесь.
 
-Кейс со схемой (FR-SITE288; владелец 09.12 о шаблоне andre-ai-cases reels/scrolly: «у всех должно быть так и может чуть получше выровнено»)
-— страница-скроллителлинг: титул (заголовок «строка 1 / строка 2», хук, четыре итога «было → стало»), статья слева, справа — схема движка
-рилса, которая проигрывается по блокам статьи, в конце — экран-оффер и лента похожих; поиск — в шапке. Пошаговые данные схем и посчитанное
-движком — tools/cases/flow (их пишет tools/build_case_flows.py), стили и скрипт страницы — tools/cases/scrolly/page.{css,js} (копируются в
-cases/scrolly/ рядом с движком reel.html и веб-схемой diagram.{js,css}). Кейс без данных схемы — прежняя страница.
+Кейс с пошаговыми данными (tools/cases/flow, есть у всех 1000) — страница нового вида (FR-SITE351…353; владелец 29.12: «мне кейсы вот так
+вот нравятся в таком формате. Давай так это сделаем»): снимок и заголовок → вопрос клиента → процесс в настоящем масштабе времени → часы
+людей точками → вывод → похожие → предложение; поиск — в шапке. Расчёты, стили и скрипт — tools/cases/story/ (стили и скрипт копируются в
+cases/story/). Кейс без пошаговых данных — простая страница (case_page).
 """
 import argparse, html, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build_case_flows as BF  # noqa: E402  схемы кейсов (FR-SITE288)
+import build_case_flows as BF  # noqa: E402  пошаговые данные кейсов (FR-SITE288)
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'cases', 'story'))
-import story as SY  # noqa: E402  расчёты новой страницы кейса (FR-SITE352)
+import story as SY  # noqa: E402  расчёты страницы кейса (FR-SITE352)
 
 SITE = 'https://andre.technology'
 LOGO = '/assets/ait-logo.png'   # значки и логотип — со своего домена: cdnjs и сторонний хостинг картинок в части сетей не открываются (FR-SITE11, FR-SITE326)
@@ -66,14 +65,10 @@ UI = {
         'how': 'Как это делают ИИ-агенты', 'hum': 'Что остаётся человеку', 'was': 'Как было', 'sys': 'Системы',
         'cta': 'Начать с бесплатной диагностики', 'talk': 'Обсудить такой процесс',
         'rel': 'Похожие кейсы', 'prev': 'Назад', 'next': 'Дальше',
-        # страница-скроллителлинг (FR-SITE288)
         # кнопка шапки — как на главной (FR-SITE263): «ИИ-трансформация»; дефис обычный — неразрывного «‑» нет в JetBrains Mono,
         # он рисовался чужим шрифтом и надпись была неровной (владелец 11.12, FR-SITE300); перенос и так запрещён (.btn nowrap)
-        'kicker': 'Кейс', 'read': 'Читать кейс', 'go': 'Начать ИИ-трансформацию', 'diag': 'ИИ-трансформация', 'up': 'Наверх', 'lang': 'Язык',
-        'scheme': 'Схема процесса', 'frame': 'Схема процесса «было → стало»', 'was2': 'Как было', 'now': 'Как стало',
-        'people': 'Что остаётся людям', 'total': 'Итог', 'agents': 'ИИ-агенты', 'nu': 'Нюанс',
-        'overview': 'Итого в месяц — {h} работы людей и {m} стоимости труда. {k} — {v}.',
-        'totals': '{k}: {a} → {b}. Людям нужно {h1} в месяц вместо {h0}, стоимость труда — {m1} вместо {m0}. ИИ-агенты делают {n} шагов.',
+        'go': 'Начать ИИ-трансформацию', 'diag': 'ИИ-трансформация', 'up': 'Наверх', 'lang': 'Язык',
+        'now': 'Как стало',
         # финал кейса — как главная (FR-SITE316; ред. 23.12 — FR-SITE328): «без роста штата», бесплатное начало и план ИИ-трансформации (ред. FR-SITE343)
         # бесплатны диагностика и первый процесс — как в ценах и на последнем экране главной (FR-SITE322; владелец 14.12: «бесплатный
         # первый процесс… должен быть написан, да, везде, где можно»)
@@ -92,11 +87,8 @@ UI = {
         'how': 'How AI agents do it', 'hum': 'What stays with people', 'was': 'How it was', 'sys': 'Systems',
         'cta': 'Start with the free assessment', 'talk': 'Discuss this process',
         'rel': 'Similar cases', 'prev': 'Back', 'next': 'Next',
-        'kicker': 'Case', 'read': 'Read the case', 'go': 'Start AI transformation', 'diag': 'AI Transformation', 'up': 'Top', 'lang': 'Language',
-        'scheme': 'Process diagram', 'frame': 'Process diagram: before → after', 'was2': 'How it was', 'now': 'How it works now',
-        'people': 'What stays with people', 'total': 'Result', 'agents': 'AI agents', 'nu': 'The catch',
-        'overview': 'In total — {h} of people’s work and {m} of labour a month. {k}: {v}.',
-        'totals': '{k}: {a} → {b}. People need {h1} a month instead of {h0}, labour costs {m1} instead of {m0}. AI agents do {n} steps.',
+        'go': 'Start AI transformation', 'diag': 'AI Transformation', 'up': 'Top', 'lang': 'Language',
+        'now': 'How it works now',
         'offer': 'Scale your business, not your headcount. The assessment and your first process are free\u00a0— then an AI transformation plan built around your company.',
         'by': '2026 &copy; Andre AI Technologies',
     },
@@ -163,7 +155,7 @@ HEAD = """<!DOCTYPE html>
 """
 CSS_LINK = '<link rel="stylesheet" href="/cases/cases.css">'
 # шапка: поиск по кейсам — всегда справа вверху, язык — списком (владелец 10.12: «Ru/En поле со списком», «поиск всегда справа
-# вверху», FR-SITE291); как у страницы-скроллителлинга, только без кнопки — эта страница минимальная (владелец 08.12)
+# вверху», FR-SITE291); как у страницы кейса, только без кнопки — эта страница минимальная (владелец 08.12)
 HDR = """<header class="hdr">
   <a class="logo" href="{home}" aria-label="Andre AI Technologies"><img src="{logo}" alt="AIT" width="42" height="42"></a>
   <div class="hdr-r">
@@ -180,15 +172,6 @@ HDR = """<header class="hdr">
 # страницу, туда же, где был
 ICON_Q = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">'
           '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>')
-# FR-SITE299: переключатель «Было / Стало» над схемой телефона — значки человека и робота, как в кадре схемы на ноутбуке
-# (тот же рисунок, что у карточек схемы). Показывает, что сейчас на схеме; не кнопка — главы статьи и так подписаны
-TG_HUMAN = '<circle cx="12" cy="7.2" r="4.4"/><path d="M3.6 21.4c0-4.9 3.8-8 8.4-8s8.4 3.1 8.4 8c0 .6-.4.9-.9.9H4.5c-.5 0-.9-.3-.9-.9z"/>'
-TG_AI = ('<rect x="11" y="1.6" width="2" height="4" rx="1"/><circle cx="12" cy="2.4" r="1.6"/><path fill-rule="evenodd" d="M6.6 6.4h10.8c1.9 0 '
-         '3.4 1.5 3.4 3.4v7.6c0 1.9-1.5 3.4-3.4 3.4H6.6c-1.9 0-3.4-1.5-3.4-3.4V9.8c0-1.9 1.5-3.4 3.4-3.4zm2.6 5.1a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 '
-         '0-3.4zm5.6 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM9 17.2h6v1.4H9z"/><rect x="0.6" y="11" width="1.8" height="5" rx=".9"/>'
-         '<rect x="21.6" y="11" width="1.8" height="5" rx=".9"/>')
-TOGGLE = ('<div class="tg" aria-hidden="true"><i class="tk"></i><span class="ts tsh"><svg viewBox="0 0 24 24">%s</svg></span>'
-          '<span class="ts tsa"><svg viewBox="0 0 24 24">%s</svg></span></div>' % (TG_HUMAN, TG_AI))
 ICON_X = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">'
           '<path d="M6 6l12 12M18 6 6 18"/></svg>')
 QBTN = ('<a class="cq-b" id="cq-b" href="{hub}" role="button" aria-haspopup="dialog" aria-controls="cso" aria-label="{label}">'
@@ -233,9 +216,9 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
       row.scrollBy({ left: d * (li.offsetWidth + parseFloat(getComputedStyle(row).columnGap || 0)), behavior: 'smooth' });
     });
   });
-  /* язык — список у кнопки, как на главной (владелец 10.12: «Ru/En поле со списком»); у скроллителлинга — в его page.js */
+  /* язык — список у кнопки, как на главной (владелец 10.12: «Ru/En поле со списком») */
   var lb = document.getElementById('lang-b'), lm = document.getElementById('lang-m');
-  if (lb && lm && !document.querySelector('main.sc')) {
+  if (lb && lm) {
     var open = function (o) { lm.hidden = !o; lb.setAttribute('aria-expanded', String(o)); };
     lb.addEventListener('click', function (ev) { ev.stopPropagation(); open(lm.hidden); });
     lm.querySelector('button').addEventListener('click', function () { open(false); });
@@ -350,8 +333,7 @@ JS = """/* FR-SITE287: поиск по кейсам и стрелки ленты
 })();
 """
 
-# окно поиска (FR-SITE296) — одно на все страницы кейсов: в cases.css его вставляет сборка, в tools/cases/scrolly/page.css он лежит
-# слово в слово (проверяет tests/test_cases.py)
+# окно поиска (FR-SITE296) — одно на все страницы кейсов: и в cases.css, и в стили страницы кейса его вставляет сборка
 SO_CSS = """/* поиск (FR-SITE296; владелец 11.12: «просто иконка поиска и нажимаешь»; «по два в ряд, а не три, и сам элемент поиска огромный —
    посмотри размеры в меню»; «из статьи уйти из поиска по крестику — и ты в статье»): в шапке — лупа без кружка; нажал — окно на весь
    экран, как на главной: строка — как элементы шапки (44 px, текст 14 px), найденное — по две карточки в ряд (телефон — по одной),
@@ -597,9 +579,9 @@ def strip(lang, d, c, ind='  '):
     ]
 
 
-def case_page(lang, d, c, sc=None):
-    if sc:   # все 1000 — в новом виде (FR-SITE353); прежний, scrolly_page, убирает следующий коммит вместе с движком
-        return story_page(lang, d, c, sc)
+def case_page(lang, d, c, f=None):
+    if f:
+        return story_page(lang, d, c, f)
     ui, cid = UI[lang], c[0]
     graph = case_graph(lang, d, c)
     body = [
@@ -630,14 +612,9 @@ def case_page(lang, d, c, sc=None):
             + '\n'.join(x for x in body if x.strip()) + '\n' + TAIL.format(lang=lang))
 
 
-# ── страница-скроллителлинг (FR-SITE288): шаблон andre-ai-cases reels/scrolly/page.html v1; схема — cases/scrolly (tools/build_case_flows.py) ──
-SC_HEAD = """<script>document.documentElement.className += " js top";</script>
-<link rel="stylesheet" href="/cases/scrolly/diagram.css">
-<link rel="stylesheet" href="/cases/scrolly/page.css">"""
+# ── страница кейса (FR-SITE351…353) ─────────────────────────────────────────────────────────────────────────────────────────
 ARROW = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" '
          'stroke-linejoin="round" d="M4.5 12h14M13 6.2 18.8 12 13 17.8"/></svg>')
-DOWN = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
-        'stroke-linejoin="round" d="M12 4.5v14M6.2 13 12 18.8 17.8 13"/></svg>')
 UP = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
       'stroke-linejoin="round" d="M12 19.5v-14M6.2 11 12 5.2 17.8 11"/></svg>')
 CARET = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" '
@@ -649,50 +626,23 @@ def sentences(t):
     return [x for x in SENT.split(t.strip()) if x]
 
 
-def accent(t):
-    """Заголовок как на главной: «AI»/«ИИ» — фиолетовым; слово через дефис не рвётся по дефису на узком экране."""
-    h = re.sub(r'(?<![\w-])(AI|ИИ)(?!\w)', r'<span class="pv">\1</span>', e(t))
-    # FR-SITE292: не рвётся, только пока влезает в строку: кегль заголовка на телефоне — ширина / 13, а знак JetBrains Mono — 0,6 кегля,
-    # в строку встаёт 21 знак. Длиннее («inquiry-to-sales-office-visit», 29) — переносится по дефису, иначе вылезал за экран
-    def nw(m):
-        w = m.group(1)
-        return w if len(re.sub(r'<[^>]+>', '', w)) > NW_MAX else '<span class="nw">%s</span>' % w
-    return re.sub(r'((?:<span class="pv">\w+</span>|\w+)(?:-\w+)+)', nw, h)
-
-
-NW_MAX = 21
+NW_MAX = 21   # знаков: слово через дефис длиннее строки карточки ленты на главной переносится (build_cases.whole)
 
 
 def punch_html(t):
-    """Вывод кейса на финальном экране — всегда две строки, без точек: верхняя — что берёт агент (после тире — оранжевым), нижняя — что
-    остаётся человеку (фиолетовым); владелец 09.12: «это две строчки всегда и всегда верхняя что-то кому-то и нижняя человеку». Строка не
-    переносится: кегль считает CSS по самой длинной (--n знаков моноширинного шрифта). Форму вывода проверяет build_case_flows."""
+    """Вывод кейса — всегда две строки, без точек: верхняя — что берёт агент, нижняя — что остаётся человеку (владелец 09.12: «это две строчки
+    всегда и всегда верхняя что-то кому-то и нижняя человеку»). Агентам — фиолетовым, человеку — оранжевым, как везде на сайте. Строка не
+    переносится: кегль считает CSS по самой длинной (--n знаков моноширинного шрифта); на телефоне вторая половина — своей строкой, без
+    тире на конце (.da). Форму вывода проверяет build_case_flows."""
     out, n = [], 0
     for k, x in enumerate(sentences(t)):
         x = x[:-1] if x.endswith('.') and not x.endswith('..') else x
         a, dash, b = x.partition(' — ')
         n = max(n, len(x))
-        cl = 'go' if k == 0 else 'pv'
-        # тире — с неразрывным пробелом перед ним: строка не начинается с «—»
-        out.append('<span class="ln">%s\u00a0— <em class="%s">%s</em></span>' % (e(a), cl, e(b)) if dash
+        cl = 'pv' if k == 0 else 'go'
+        out.append('<span class="ln">%s<span class="da">\u00a0— </span><em class="%s">%s</em></span>' % (e(a), cl, e(b)) if dash
                    else '<span class="ln"><em class="%s">%s</em></span>' % (cl, e(x)))
     return ''.join(out), n
-
-
-def offer_html(t):
-    ss = sentences(t)
-    first = ss[0][:-1] if ss[0].endswith('.') else ss[0]
-    return '<p class="of-t">%s</p><p class="of-s">%s</p>' % (accent(first), accent(' '.join(ss[1:])))
-
-
-def anchor_time(a, T, freeze):
-    """@якорь статьи → время схемы, с (как anchor() в scrolly/build.py)."""
-    k, _, n = a.partition(':')
-    a0 = next((x for x in T['stepsA'] if x is not None), 0.0)
-    at = {'start': max(0.0, min(1.7, a0 - 1.2)), 'overview': T['ov1'], 'switch': T['grey'], 'human': T['human'],
-          'totals': T['totalsTobe'], 'ops': T['stepsA'][int(n)] if k == 'ops' else None,
-          'tobe': T['stepsB'][int(n)] if k == 'tobe' else None}[k]
-    return None if at is None else min(at, freeze)
 
 
 NU_DIR = os.path.join(ROOT, 'tools', 'cases', 'nuance')
@@ -700,7 +650,9 @@ _NU = []
 
 
 def nuances():
-    """Нюансы кейсов (FR-SITE297): tools/cases/nuance/<подсегмент>.json — {id: {tobe: шаг «Стало», n: его имя, ru, en}}."""
+    """Нюансы кейсов (FR-SITE297): tools/cases/nuance/<подсегмент>.json — {id: {tobe: шаг «Стало», n: его имя, ru, en}} — чего агент
+    не видит или почему шаг остаётся человеку. Владелец 11.12: «чтобы было что сказать интересного о нюансах, но не много» — одна-две
+    фразы; «не пишется "Нюанс"… просто фиолетово-оранжевая линия рядом»."""
     if not _NU:
         got = {}
         for name in sorted(os.listdir(NU_DIR)) if os.path.isdir(NU_DIR) else []:
@@ -710,187 +662,6 @@ def nuances():
     return _NU[0]
 
 
-def nu_html(lang, nu):
-    """«Нюанс» у шага «Стало»: чего агент тут не видит или почему шаг остаётся человеку. Владелец 11.12: «чтобы было что сказать
-    интересного о нюансах, но не много» — одна-две фразы; реальные истории компаний («Так уже было») — «не надо». Без подписи
-    «Нюанс · шаг» (владелец 11.12: «не пишется "Нюанс" и нет "согласовать с врачом" — просто фиолетово-оранжевая линия рядом»):
-    слово «Нюанс» — только для экранного диктора."""
-    return '<aside class="nu" aria-label="%s"><p>%s</p></aside>' % (UI[lang]['nu'], e(nu[lang]))
-
-
-_THOU = re.compile(r'(?<![\d.,\u00a0])\d{4,}(?![\d])')
-_DOTS = re.compile(r'(?<!\.)\.\.(?!\.)')
-
-
-def thou(s, lang):
-    """FR-SITE320: тысячи — как у денег рядом («$62 125» / «$62,125»): «14 200 ч», «3,550 h». Движок рилса и сценарии пишут часы
-    слитно, а прогон персонами 14.12 спотыкался о «14200 ч» рядом с «$62 125» на одной строке."""
-    sep = '\u00a0' if lang == 'ru' else ','
-    return _THOU.sub(lambda mo: re.sub(r'\B(?=(\d{3})+$)', sep, mo.group(0)), s or '')
-
-
-def fmt_mets(mets, lang):
-    return [dict(m, old=thou(m['old'], lang), now=thou(m['now'], lang)) for m in mets]
-
-
-def sentence(s):
-    """FR-SITE320: цифра сценария со своей точкой («2 дн.») перед точкой шаблона давала «2 дн..»; многоточие не трогаем."""
-    return _DOTS.sub('.', s)
-
-
-def sc_blocks(lang, c, x):
-    """Статья кейса блоками @якорь → [(якорь, [(вид, html)])]: вступление (кто, вопрос, как было), шаги «Было», общий план, «Как стало»
-    (что делают агенты, их имена, системы), шаги «Стало» (у одного — нюанс, FR-SITE297), что остаётся людям, итог. Тексты шагов — из
-    данных схемы, остальное — сценарий."""
-    ui, li, f, m = UI[lang], 0 if lang == 'ru' else 1, x['flow'], fmt_mets(x['mets'], lang)
-    k0, k1 = thou(c[12], lang), thou(c[13], lang)
-    nu = nuances().get(c[0])
-    P = lambda t: ('p', e(t))  # noqa: E731
-    out = [('start', [('co', '%s · %s' % (e(c[4]), e(c[5]))), ('q', e(c[3])), P(c[6])])]
-    for i, s in enumerate(f['ops']):
-        out.append(('ops:%d' % i, ([('h', ui['was2'])] if i == 0 else []) + [P(s['t'][li])]))
-    out.append(('overview', [P(sentence(ui['overview'].format(h=m[1]['old'], m=m[2]['old'], k=c[11], v=k0)))]))
-    out.append(('switch', [('h', ui['now']), P(c[7]),
-                           ('ag', ''.join('<li>%s</li>' % e(a) for a in c[9])), ('sys', '%s: %s' % (ui['sys'], e(c[10])))]))
-    for j, s in enumerate(f['tobe']):
-        out.append(('tobe:%d' % j, [P(s['t'][li])] + ([('nu', nu_html(lang, nu))] if nu and nu['tobe'] == j else [])))
-    out.append(('human', [('h', ui['people']), P(c[8])]))
-    out.append(('totals', [('h', ui['total']),
-                           P(sentence(ui['totals'].format(k=c[11], a=k0, b=k1, h0=m[1]['old'], h1=m[1]['now'], m0=m[2]['old'], m1=m[2]['now'],
-                                                          n=m[3]['now'])))]))
-    return out
-
-
-def sc_html(items):
-    tag = {'h': '<h2>%s</h2>', 'q': '<p class="q">%s</p>', 'p': '<p>%s</p>', 'co': '<p class="co">%s</p>', 'ag': '<ul class="ag">%s</ul>',
-           'sys': '<p class="sys">%s</p>', 'nu': '%s'}
-    return ''.join(tag[k] % v for k, v in items)
-
-
-KN_MAX = 9   # длиннее — число карточки на телефоне 390 px шире самой карточки (FR-SITE342)
-
-
-def kpis_html(mets):
-    """Итоги на титуле: было (зачёркнуто) → стало, подпись; число докручивает page.js. Длинному числу («1 business day», «10 тыс.
-    коробок») — --n знаков: кегль по ширине карточки (FR-SITE342); с запасом на «было» — оно видно, пока число докручивается."""
-    out = []
-    for k, m in enumerate(mets):
-        cap = m['caps'][1] or m['caps'][0]
-        old = '<s class="ko">%s</s>' % e(m['old']) if m['old'] else '<s class="ko" aria-hidden="true"></s>'
-        n = max(len(m['old']), len(m['now']))
-        fit = ' style="--n:%d"' % n if n > KN_MAX else ''
-        out.append('<div class="kpi" style="--i:%d">%s<b class="kn"%s>%s</b><span class="kc">%s</span></div>' % (k, old, fit, e(m['now']), e(cap)))
-    return ''.join(out)
-
-
-def scrolly_page(lang, d, c, x):
-    ui, cid = UI[lang], c[0]
-    x = dict(x, mets=fmt_mets(x['mets'], lang))   # титул, «Итог» схемы и статья — одними цифрами (FR-SITE320)
-    T, f = x['T'], x['flow']
-    freeze = round(T['outro'] - 0.05, 3)   # дальше в ролике финальная карточка — на схеме её нет
-    blocks = []
-    for a, items in sc_blocks(lang, c, x):
-        t0 = anchor_time(a, T, freeze)
-        # шаг без своего места в ролике (или раньше прошлого блока) — абзацем к прошлому блоку: схема идёт только вперёд
-        if blocks and (t0 is None or t0 < blocks[-1][1]):
-            blocks[-1][2].extend(items)
-            continue
-        blocks.append([a, t0 or 0.0, list(items)])
-    spans = [[freeze, freeze] if a == 'start' else [round(t0, 3), round(nb[1] if nb else freeze, 3)]
-             for (a, t0, _), nb in zip(blocks, blocks[1:] + [None])]
-    D = {'poster': freeze, 'steps': spans, 'lead': sum(1 for b in blocks if b[0] == 'start'),
-         's0': round(min([b[1] for b in blocks if b[0] == 'start'] or [0.0]), 3)}
-
-    def state(a):
-        k, _, n = a.partition(':')
-        if k == 'totals':   # «Итог» — один абзац про все цифры: на веб-схеме все строки итога сразу (diagram.js, строка за последней)
-            return {'k': k, 'n': len(x['mets'])}
-        return {'k': 'hero', 'n': -1} if k == 'start' else {'k': k, 'n': int(n)} if n else {'k': k, 'n': -1}
-    model = dict(BF.kpi_model(x['model']), mets=x['mets'], states=[state(b[0]) for b in blocks])
-    for s in (model.get('A') or []) + (model.get('B') or []):   # часы у шагов схемы — тоже с тысячами (FR-SITE320)
-        if s.get('chips'):
-            s['chips'] = [[a, thou(b, lang)] for a, b in s['chips']]
-    t1, _, t2 = f['title'][0 if lang == 'ru' else 1].partition(' / ')
-    punch, pn = punch_html(f['end'][0 if lang == 'ru' else 1])
-    other = path('ru' if lang == 'en' else 'en', cid)
-    langs = ('<a href="%s" hreflang="ru" lang="ru">RU</a>' % other, '<button type="button" class="on" aria-current="true">EN</button>') if lang == 'en' else \
-        ('<a href="%s" hreflang="en" lang="en">EN</a>' % other, '<button type="button" class="on" aria-current="true">RU</button>')
-    J = lambda v: ld(v)  # noqa: E731
-    body = [
-        '<div class="grain" aria-hidden="true"></div>',
-        '<header class="hdr" id="hdr">',
-        '  <div class="hdr-in">',
-        '    <a class="logo" href="%s" aria-label="Andre AI Technologies"><img src="%s" alt="AIT" width="44" height="44"></a>' % (home(lang), LOGO),
-        '    <div class="hdr-r">',
-        '      ' + search_btn(lang),
-        '      <div class="lang" id="lang">',
-        '        <button type="button" class="lang-b" id="lang-b" aria-haspopup="true" aria-expanded="false" aria-label="%s"><span>%s</span>%s</button>'
-        % (ui['lang'], lang.upper(), CARET),
-        '        <div class="lang-m" id="lang-m" hidden>%s%s</div>' % langs,
-        '      </div>',
-        '      <a class="btn cta" href="%s">%s%s</a>' % (e(ENTRY[lang]), ui['diag'], ARROW),
-        '    </div>',
-        '  </div>',
-        '</header>',
-        search_overlay(lang).rstrip('\n'),
-        '<main class="sc">',
-        '<div class="wrap">',
-        '<section class="intro%s" id="top" aria-labelledby="h1">' % (' im' if case_img(cid) else ''),
-        # титул — картинка сценария (владелец 10.12: «картинки будут на первом тайтле», схема — только когда начинаешь листать)
-        '  ' + cover_img(cid),
-        '  <div class="in-c">',
-        '    <p class="kicker rise" style="--d:0">%s</p>' % ui['kicker'],
-        '    <h1 class="h1 rise" id="h1" style="--d:1"><span class="l">%s</span> <span class="l go">%s</span></h1>' % (accent(t1), accent(t2)),
-        '    <p class="lead rise" style="--d:2">%s</p>' % ' '.join('<span class="s">%s</span>' % e(t) for t in sentences(c[15])),
-        '    <div class="kpis">%s</div>' % kpis_html(x['mets']),
-        '    <div class="actions rise" style="--d:7">',
-        '      <a class="btn" href="%s">%s%s</a>' % (e(ENTRY[lang]), ui['go'], ARROW),
-        '      <a class="link more" href="#story">%s%s</a>' % (ui['read'], DOWN),
-        '    </div>',
-        '  </div>',
-        '</section>',
-        '  <article class="txt" id="story">',
-    ] + ['<section class="step" data-a="%s">%s</section>' % (a, sc_html(items)) for a, _, items in blocks] + [
-        '    <div class="tail"></div>',
-        '  </article>',
-        '  <aside class="pl" aria-label="%s">' % ui['scheme'],
-        '    <div class="frame"><iframe id="reel" data-src="/cases/scrolly/reel.html" scrolling="no" title="%s"></iframe></div>' % e(ui['frame']),
-        '    ' + TOGGLE,
-        '    <div class="panel"></div>',
-        '  </aside>',
-        '</div>',
-        # «Похожие кейсы» — в конце до оффера (владелец 08.12), финал — последний экран, как в шаблоне
-        '<div class="rel">',
-    ] + strip(lang, d, c) + [
-        '</div>',
-        '<section class="offer" id="offer" aria-labelledby="of-h">',
-        '  <h2 class="of-h of-r" id="of-h" style="--d:0;--n:%d">%s</h2>' % (pn, punch),
-        '  <div class="of-cw of-r" style="--d:1"><div class="of-card">',
-        '    ' + offer_html(ui['offer']),
-        '    <a class="btn" href="%s">%s%s</a>' % (e(ENTRY[lang]), ui['go'], ARROW),
-        '  </div></div>',
-        '  <p class="by of-r" style="--d:2">%s</p>' % ui['by'],
-        '</section>',
-        '</main>',
-        '<button class="up" id="up" type="button" aria-label="%s">%s<span>%s</span></button>' % (ui['up'], UP, ui['up']),
-        '<div class="progress" aria-hidden="true"><i></i><b></b></div>',
-        '<script id="data" type="application/json">%s</script>' % J(D),
-        '<script id="model" type="application/json">%s</script>' % J(model),
-        '<script id="case-js" type="application/json">%s</script>' % J(x['js']),
-        '<script src="/cases/scrolly/diagram.js"></script>',
-        '<script src="/cases/scrolly/page.js"></script>',
-    ]
-    img = case_img(cid)
-    pre = '\n<link rel="preload" as="image" href="%s" fetchpriority="high">' % img if img else ''
-    return (head(lang, ui['title'].format(t=c[2]), c[15], path('en', cid), path('ru', cid), 'article', case_graph(lang, d, c),
-                 og_title=c[2], css=SC_HEAD + pre, hdr=False, img=img)
-            + '\n'.join(x for x in body if x.strip()) + '\n' + TAIL.format(lang=lang))
-
-
-# FR-SITE351: новый вид страницы кейса. Образец — md18-02; владелец 29.12: «мне кейсы вот так вот нравятся в таком формате. Давай так это
-# сделаем», «сначала десять разных — покажи мне, потом остальные». Десять — по одному на каждый непохожий случай (FR-SITE352): минуты,
-# недели, доля, деньги, «30 дней → 42 минуты», срок не сократился, мало часов, обычный, счёт штук, система и шаги одновременно
-STORY = ('md18-02', 'sm07-01', 'lg09-01', 'm09-01', 'lg03-10', 'lg11-04', 'm08-02', 's03-09', 'lg05-01', 'm16-10', 'lg06-01')
 ST_SRC = os.path.join(ROOT, 'tools', 'cases', 'story')
 ST_TXT = {
     'ru': {'turn': '%d из %d шагов делают ИИ-агенты', 'was': '%s работы людей в месяц вместо\u00a0%s', 'mon': 'труд в месяц вместо\u00a0%s',
@@ -920,11 +691,11 @@ def story_face(cid):
 FACE = json.load(open(os.path.join(ROOT, 'tools', 'cases', 'face.json'), encoding='utf-8'))
 
 
-def story_page(lang, d, c, x):
-    """Страница кейса, новый вид (FR-SITE351…353): снимок, вопрос, процесс в масштабе времени, часы людей точками, вывод, похожие,
-    предложение. Тексты и цифры — те же данные, что у прежней страницы: сценарий и tools/cases/flow; расчёты — tools/cases/story/story.py."""
-    ui, cid, li, f = UI[lang], c[0], 0 if lang == 'ru' else 1, x['flow']
-    T, Y, m = ST_TXT[lang], SY.TXT[lang], fmt_mets(x['mets'], lang)
+def story_page(lang, d, c, f):
+    """Страница кейса (FR-SITE351…353): снимок, вопрос, процесс в масштабе времени, часы людей точками, вывод, похожие, предложение.
+    Тексты и цифры — сценарий (c) и пошаговые данные (f, tools/cases/flow); расчёты — tools/cases/story/story.py."""
+    ui, cid, li = UI[lang], c[0], 0 if lang == 'ru' else 1
+    T, Y = ST_TXT[lang], SY.TXT[lang]
     ops, tobe, u = f['ops'], f['tobe'], f['unit']
     P = SY.plan(f, *ROW_RU[cid][11:14])
     A = SY.Lane(ops, 'a', u, P['scale'], P['same'] and P['same'][0])
@@ -991,16 +762,15 @@ def story_page(lang, d, c, x):
     st = clock(ops, A, False, was) + [big] + clock(tobe, B, True, now)
     turn = '<li class="ai"><p class="who"><i class="fa-solid fa-robot" aria-hidden="true"></i>%s</p><h3>%s</h3><p class="t">%s</p></li>' % (
         tx(T['turn'] % (sum(s['x'] == 'ai' for s in tobe), len(tobe))), tx(h3), tx(' '.join(hook[1:]) or c[7]))
-    ho, hn = (SY.split(lang, m[1][k])[0] for k in ('old', 'now'))
+    # часы людей и стоимость труда в месяц — из шагов: ставки в рублях, на странице — доллары (FR-SITE304)
+    (h0, m0), (h1, m1) = BF.totals(f)
+    ho, hn, mo, mn = SY.hours(lang, h0), SY.hours(lang, h1), SY.money(lang, m0 / BF.USD_RUB), SY.money(lang, m1 / BF.USD_RUB)
     vo, vn = SY.value(ho), SY.value(hn)
     dt = SY.dots(vo, vn)
     D = {'st': st, 'h': [vo, vn], 'hn': hn, 'n': dt['n'], 'left': dt['left'], 'cols': dt['cols'], 'dot': Y['dot'], 'sep': Y['sep']}
     if not P['scale']:
         D['each'] = 1   # равные клетки: число — сколько занял сам шаг, а не сколько прошло
     punch, pn = punch_html(f['end'][li])
-    # цвет людей и ИИ — как на главной: агентам — фиолетовым, человеку — оранжевым (у прежней страницы наоборот)
-    punch = punch.replace('class="go"', 'class="@"').replace('class="pv"', 'class="go"').replace('class="@"', 'class="pv"')
-    punch = punch.replace('\u00a0— <em', '<span class="da">\u00a0— </span><em')   # на телефоне вторая половина — своей строкой, без тире на конце
     nu = nuances().get(cid)
     ss = sentences(ui['offer'])
     other = path('ru' if lang == 'en' else 'en', cid)
@@ -1018,7 +788,7 @@ def story_page(lang, d, c, x):
         '</div></section>',
         '<section class="ask"><div class="in"><p class="ask-q r">%s</p><p class="ask-c r" style="--d:1">%s <span class="v">%s</span></p></div></section>' % (tx(c[3]), tx(c[4]), tx(c[5])),
         '<section class="run is-a" id="run" style="--n:%d"><div class="pin"><div class="in">' % len(st),
-        '  <div class="ph"><h2 class="pa">%s</h2><h2 class="pb">%s</h2></div>' % (ui['was2'], ui['now']),
+        '  <div class="ph"><h2 class="pa">%s</h2><h2 class="pb">%s</h2></div>' % (ui['was'], ui['now']),
         '  <div class="wk" style="--r:%.4f" aria-hidden="true">' % (B.total / A.total if P['scale'] else 1),
         '    ' + grid(A, False) + grid(B, True),
         '    ' + bars(ops, A, False) + bars(tobe, B, True) + loops(ops, A, False, 0) + loops(tobe, B, True, len(ops) + 1),
@@ -1033,7 +803,7 @@ def story_page(lang, d, c, x):
             max(len(ho), len(hn)), hn, tx(T['was'] % (SY.word(lang, vn, Y['hour']), ho))),
         '  <div class="df" style="--cols:%d;--rows:%d"><canvas class="dots" aria-hidden="true"></canvas>%s</div>' % (
             dt['cols'], dt['rows'], '<p>%s</p>' % T['dot1'] % SY.num(lang, dt['k']) if dt['k'] > 1 else ''),
-        '  <div class="mo"><p class="n2">%s</p><p class="nl">%s</p></div>' % (e(m[2]['now']), T['mon'] % e(m[2]['old']).replace(' ', '\u00a0')),
+        '  <div class="mo"><p class="n2">%s</p><p class="nl">%s</p></div>' % (e(mn), T['mon'] % e(mo)),
         '</section>',
         '<section class="end"><div class="in"><h2 class="r" style="--n:%d">%s</h2>' % (pn, punch),
         ('  <p class="nu r" style="--d:1">%s</p>' % tx(nu[lang])) if nu else '',
@@ -1060,7 +830,7 @@ def story_page(lang, d, c, x):
 
 
 def story_hdr(lang, other):
-    """Шапка — та же, что у страницы-скроллителлинга."""
+    """Шапка: лого, лупа, язык списком, кнопка — как на главной."""
     ui = UI[lang]
     cur = '<button type="button" class="on" aria-current="true">%s</button>' % lang.upper()
     langs = '<a href="%s" hreflang="ru" lang="ru">RU</a>%s' % (other, cur) if lang == 'en' else '<a href="%s" hreflang="en" lang="en">EN</a>%s' % (other, cur)
@@ -1075,16 +845,12 @@ def story_hdr(lang, other):
 
 
 def story_css():
-    """Стили нового вида: общее начало прежних (цвета, кнопки, шапка, поиск) и лента со стрелкой «наверх» — из tools/cases/scrolly/page.css,
-    чтобы шапка и карточки не разошлись, — и свои из tools/cases/story/page.css."""
-    b = open(os.path.join(SC_SRC, 'page.css'), encoding='utf-8').read()
-
-    def cut(a, z):
-        i = b.index(a)
-        return b[i:b.index(z, i)]
-    return ('/* собрано tools/build_case_pages.py (story_css) — правьте tools/cases/story/page.css и tools/cases/scrolly/page.css */\n'
-            + cut(':root{', '/* ── титул кейса') + cut('/* лента «Похожие кейсы»', '/* ── телефон и планшет стоя')
-            + open(os.path.join(ST_SRC, 'page.css'), encoding='utf-8').read())
+    """Стили страницы кейса: общее начало (цвета, кнопки, шапка — base.css), окно поиска (SO_CSS) и свои (page.css)."""
+    rd = lambda n: open(os.path.join(ST_SRC, n), encoding='utf-8').read()  # noqa: E731
+    base = rd('base.css')
+    assert base.count('/*SO-CSS*/\n') == 1
+    return ('/* собрано tools/build_case_pages.py (story_css) — правьте tools/cases/story/base.css и page.css */\n'
+            + base.replace('/*SO-CSS*/\n', SO_CSS) + rd('page.css'))
 
 
 def hub_page(lang, d):
@@ -1134,23 +900,18 @@ Sitemap: %s/sitemap.xml
 """ % SITE
 
 
-SC_SRC = os.path.join(ROOT, 'tools', 'cases', 'scrolly')
-
-
 def outputs():
     data = load()
     out = {'cases/cases.css': CSS.replace('/*SO-CSS*/\n', SO_CSS), 'cases/cases.js': JS, 'sitemap.xml': sitemap(data), 'robots.txt': ROBOTS}
-    # кейсы со схемой (FR-SITE288) — страница-скроллителлинг; у остальных, пока нет пошаговых данных, — прежняя страница
-    ready, _ = BF.scrolly_cases({lang: {c[0]: c for c in d['cases']} for lang, d in data.items()})
-    for name in ('page.css', 'page.js'):
-        out['cases/scrolly/' + name] = open(os.path.join(SC_SRC, name), encoding='utf-8').read()
+    # у сценария без пошаговых данных (или пока они не сверены с поправленным текстом) — простая страница
+    ready, _ = BF.ready({lang: {c[0]: c for c in d['cases']} for lang, d in data.items()})
     out['cases/story/page.css'] = story_css()
     out['cases/story/page.js'] = open(os.path.join(ST_SRC, 'page.js'), encoding='utf-8').read()
     for lang, d in data.items():
         out[hub(lang).strip('/') + '/index.html'] = hub_page(lang, d)
         out[hub(lang).strip('/') + '/search.json'] = search_index(d)
         for c in d['cases']:
-            out[path(lang, c[0]).strip('/') + '/index.html'] = case_page(lang, d, c, (ready.get(c[0]) or {}).get(lang))
+            out[path(lang, c[0]).strip('/') + '/index.html'] = case_page(lang, d, c, ready.get(c[0]))
     return out
 
 

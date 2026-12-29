@@ -45,9 +45,9 @@
 - Сценарии кейсов лежат в репозитории andre-ai-cases (ветка `claude/gracious-ptolemy-n6q6gj`, клон рядом:
   `../andre-ai-cases`). В andre-ai-cases ничего не писать и PR туда не открывать: все правки делаются слоями в этом
   репозитории, `tools/cases/…`.
-- В соседнем клоне andre-ai-cases на ветке по умолчанию нет `reels/scrolly/build.py`, поэтому `test_case_flows_build_is_fresh`
-  там падает. Сборка и проверка схем — с `--src` на движок ветки `claude/gracious-ptolemy-n6q6gj`, индекс кейсов — с `--src` на
-  её сценарии (`facts`).
+- **С 29.12 у страниц кейсов другой вид** (FR-SITE351…353, `HANDOFF-SITE.md`, 0.6): схемы и движка рилсов на сайте нет, `tools/build_case_flows.py`
+  только проверяет пошаговые данные. Записи ниже о схеме, `ENGINE_PATCH`, `TOGGLE` и `cases/scrolly` — история.
+- Индекс кейсов собирается с `--src` на сценарии ветки `claude/gracious-ptolemy-n6q6gj` (`facts`).
 
 ## Сделано
 
@@ -152,8 +152,7 @@ Instagram; 20 агентов вычитали все 1000 кейсов (~5 000 �
   - найденное — по две карточки в ряд, на телефоне по одной;
   - «нет такого кейса» и кнопка «Написать Андрею» — по центру.
 - **Выход.** Крестик и Esc возвращают на то же место страницы.
-- **Стили.** Стили окна — `SO_CSS` в `tools/build_case_pages.py`. Тот же блок дословно лежит в `tools/cases/scrolly/page.css`, тест
-  сверяет. Поменяли один — поменяйте и другой.
+- **Стили.** Стили окна — `SO_CSS` в `tools/build_case_pages.py`: сборка вставляет их и на страницы кейсов, и в оглавления.
 - **Главная.** Окно кейсов на главной тоже по две в ряд, строка 44 px, «нет кейса» — во всю ширину сетки.
 - **Чёрная линия внизу главной** и прогресс-бар над ней (скрин владельца 11.12): в Chromium не воспроизводится ни на одном размере.
   Спросили у владельца браузер и размер окна; ответа пока нет.
@@ -259,7 +258,7 @@ python3 tools/cases/kit/numkit.py show <подсегмент>   # 10 кейсо�
 python3 tools/cases/kit/numkit.py lint <подсегмент>   # до OK; строки «·» — «можно ярче?»
 python3 tools/cases/kit/numkit.py merge <подсегмент>  # переложить в tools/cases/{num,flow,en}/
 python3 tools/build_cases.py --stamp && python3 tools/build_cases.py
-python3 tools/build_case_flows.py --stamp && python3 tools/build_case_flows.py   # Chromium, долго
+python3 tools/build_case_flows.py --stamp && python3 tools/build_case_pages.py
 python3 tools/build_case_search.py --embed            # векторы поменявшихся кейсов
 ```
 

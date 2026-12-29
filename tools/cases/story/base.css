@@ -1,0 +1,103 @@
+/* FR-SITE351: общее начало стилей страницы кейса — цвета, кнопки, шапка, карточки найденного и похожих, стрелка «наверх», лента прогресса.
+   Взято из прежней страницы-скроллителлинга (FR-SITE288…299), чтобы шапка и поиск не изменились. Окно поиска сборка вставляет сюда же из
+   build_case_pages.SO_CSS. Правьте этот файл: cases/story/page.css собирает tools/build_case_pages.py */
+:root{color-scheme:dark;--bg:#050505;--line-c:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#E5E7EB;--ink2:#cbd5e1;--ink3:#94a3b8;
+  --violet:#8854F3;--orange:#F97316;--p2:#a071ff;--o2:#ff8a33;--fm:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);--hdr:4.5rem;--hdt:calc(var(--hdr) + env(safe-area-inset-top,0px));--pad:max(4vw,16px)}
+*{box-sizing:border-box;min-width:0}
+/* шире 1440 всё плавно крупнее, до ×1,35 на 2560 — как холст главной */
+html{background:var(--bg);font-size:clamp(16px,calc(.5vw + 8.8px),21.6px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.75 var(--fm);-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+.pv{color:var(--p2)}.go{color:var(--o2)}
+.grain{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.035;background-size:180px 180px;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* кнопки — как на главной: белая пилюля, на наведении — переливающийся градиент бренда */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.7rem;white-space:nowrap;cursor:pointer;background:#fff;color:#050505;border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;font:700 .75rem/1.6 var(--fm);text-transform:uppercase;letter-spacing:.14em;padding:.82rem 1.55rem;box-shadow:0 4px 15px rgba(0,0,0,.18);
+  transition:background-color .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease,transform .3s ease}
+.btn svg{flex:none;width:1.05em;height:1.05em}
+@keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@media (hover:hover){.btn:hover{background:linear-gradient(100deg,#8854F3 0%,#F97316 50%,#8854F3 100%);background-size:250% 250%;color:#fff;border-color:transparent;
+  box-shadow:0 10px 25px -5px rgba(136,84,243,.45);transform:translateY(-2px);animation:shimmer 4.5s ease infinite}}
+
+/* ── шапка: как на главной и в тесте ИИ-диагностики — лого слева, язык и кнопка справа, без меню; всегда на месте.
+   Над статьёй — фон страницы с мягким краем снизу (как шапка теста на вопросах): текст уходит под неё, а не под кнопки ── */
+.hdr{position:fixed;z-index:40;top:0;left:0;right:0;height:var(--hdt);padding:env(safe-area-inset-top,0px) var(--pad) 0;pointer-events:none}
+.hdr::before{content:"";position:absolute;inset:0 0 -12px;z-index:-1;background:linear-gradient(to bottom,var(--bg) 0,var(--bg) calc(100% - 12px),rgba(5,5,5,0));
+  opacity:0;transition:opacity .35s ease}
+.hdr.sc::before{opacity:1}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:100%;max-width:80rem;margin:0 auto}
+.hdr-in>*{pointer-events:auto}
+.logo{display:block;border-radius:10px}
+.logo img{display:block;width:2.75rem;height:2.75rem;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.hdr-r{display:flex;align-items:center;gap:.9rem}
+.lang{position:relative;display:flex;align-items:center}
+.lang-b{display:inline-flex;align-items:center;gap:.4rem;height:2.4rem;padding:0 .7rem;border:0;border-radius:999px;background:none;cursor:pointer;
+  font:600 .75rem/1 var(--fm);letter-spacing:.1em;color:#fff;transition:background .2s}
+.lang-b svg{width:9px;height:9px;color:var(--ink3);transition:transform .25s ease}
+.lang-b[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media (hover:hover){.lang-b:hover{background:rgba(255,255,255,.07)}}
+.lang-m{position:absolute;z-index:5;top:calc(100% + .4rem);left:50%;min-width:4.6rem;padding:.3rem;border-radius:14px;border:1px solid var(--line2);background:rgba(12,12,17,.96);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:.15rem;
+  transform:translateX(-50%);animation:langIn .18s ease}
+.lang-m[hidden]{display:none}
+@keyframes langIn{from{opacity:0;transform:translate(-50%,-4px)}to{opacity:1;transform:translateX(-50%)}}
+.lang-m a,.lang-m button{display:block;background:none;border:0;padding:.55rem .8rem;border-radius:10px;cursor:pointer;text-align:center;font:600 12px/1 var(--fm);letter-spacing:.1em;color:var(--ink3)}
+.lang-m .on{color:#fff;background:rgba(255,255,255,.08)}
+@media (hover:hover){.lang-m a:hover,.lang-m button:hover{color:#fff}}
+.cta{height:2.5rem;padding:0 1.15rem;font-size:.72rem;letter-spacing:.1em;gap:.45rem}
+/*SO-CSS*/
+/* найденное — карточками с картинкой сценария и заголовком, без описаний (владелец 10.12, FR-SITE290) — те же, что в ленте «Похожие кейсы» */
+.cres a,.row a{position:relative;isolation:isolate;display:flex;align-items:flex-end;aspect-ratio:16/9;overflow:hidden;padding:.8rem .95rem;border-radius:16px;
+  border:1px solid var(--line-c);background:#0b0b10;font-size:.8rem;line-height:1.4;font-weight:700;color:#fff;transition:border-color .2s}
+.cres a::after,.row a::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(5,5,7,.96) 0%,rgba(5,5,7,.74) 38%,rgba(5,5,7,0) 76%)}
+.cres img,.row img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:70% 30%;transition:transform .6s var(--ease)}
+.cres span,.row span{text-wrap:balance;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* стрелка — карточку можно нажать (владелец 10.12: «стрелка… минималистичная»): справа внизу, на строке заголовка */
+.cres a,.row a{padding-right:2.7rem}
+.cres a::before,.row a::before{content:"";position:absolute;right:.95rem;bottom:1rem;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  opacity:.85;transition:transform .2s,opacity .2s}
+.cres i,.row i{flex:none;width:1.15rem;margin-right:.7rem;text-align:center;font-size:.9rem;color:var(--p2)}
+@media (hover:hover){.cres a:hover,.row a:hover{border-color:rgba(160,113,255,.6)}.cres a:hover img,.row a:hover img{transform:scale(1.04)}
+  .cres a:hover::before,.row a:hover::before{transform:translateX(3px);opacity:1}}
+[hidden]{display:none!important}
+
+/* лента «Похожие кейсы» (FR-SITE287) — после статьи, до финала (владелец 08.12: «в конце до оффера»), по сетке страницы: сначала этот же
+   бизнес, дальше та же задача у бизнеса близкого размера */
+.rel{max-width:calc(80rem + 2*var(--pad));margin:0 auto;padding:clamp(2.5rem,7svh,4.5rem) var(--pad) clamp(1rem,4svh,2.5rem)}
+.strip-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.strip-h h2{margin:0;font:500 .75rem/1.4 var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+.arr{display:none;gap:.45rem}
+@media (hover:hover) and (pointer:fine){.arr{display:flex}}
+.arr button{display:inline-flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--ink2);cursor:pointer;
+  font-size:.75rem;transition:border-color .2s,color .2s}
+@media (hover:hover){.arr button:hover{border-color:rgba(160,113,255,.6);color:#fff}}
+.row{list-style:none;display:flex;gap:.75rem;margin:0 calc(-1 * var(--pad));padding:0 var(--pad) .3rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  scroll-padding:0 var(--pad);scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+/* карточки ленты — те же, что у поиска: картинка сценария и заголовок поверх неё внизу (FR-SITE290) */
+.row li{flex:0 0 min(19rem,78vw);scroll-snap-align:start;display:flex}
+.row a{flex:1 1 auto}
+/* копирайт — в самом низу по центру, на одной линии со стрелкой «наверх» (та же высота и отступ снизу, что у стрелки; владелец 09.12) */
+.by{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));height:46px;margin:0;display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;line-height:1;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
+
+/* ── наверх (как конверт «Написать» на главной: серый круг, на наведении выезжает подпись) и лента прогресса ── */
+.up{position:fixed;z-index:20;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;gap:0;
+  height:46px;min-width:46px;padding:0 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(38,38,42,.72);color:#fff;cursor:pointer;
+  font:500 12px/1 var(--fm);box-shadow:0 10px 30px -14px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  opacity:0;visibility:hidden;transform:translateY(12px) scale(.88);
+  transition:opacity .3s ease,transform .45s var(--ease),visibility 0s linear .3s,gap .42s var(--ease),background .25s ease,border-color .25s ease}
+.up.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .45s var(--ease),visibility 0s,gap .42s var(--ease),background .25s ease,border-color .25s ease}
+.up svg{flex:none;width:17px;height:17px}
+.up span{display:inline-block;max-width:0;overflow:hidden;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;opacity:0;transition:max-width .42s var(--ease),opacity .3s ease}
+@media (hover:hover){.up:hover,.up:focus-visible{gap:10px;background:rgba(58,58,64,.82);border-color:rgba(255,255,255,.22)}.up:hover span,.up:focus-visible span{max-width:120px;opacity:1}}
+.up:active{transform:scale(.95)}
+.progress{position:fixed;z-index:19;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);height:2px;background:rgba(255,255,255,.08);pointer-events:none}
+.progress i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8b55f6 0%,#c43cf2 34%,#f2449a 66%,#f9894b 100%)}
+.progress b{position:absolute;left:0;top:-4px;width:72px;height:10px;margin-left:-60px;background:radial-gradient(closest-side,rgba(249,137,75,.75),transparent);filter:blur(3px)}
+

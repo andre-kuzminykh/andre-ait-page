@@ -38,23 +38,23 @@
   (его же вызывает `build_cases.py`), руками не правятся, FR-SITE287.
   Перевести новые или изменённые сценарии — правила и порядок в `tools/cases/TRANSLATE.md`, проверка перевода —
   `python3 tools/cases/check_en.py <подсегмент|all>`.
-  Кейс с пошаговыми данными схемы (`tools/cases/flow/<подсегмент>.json`; с FR-SITE292 — все 1000, по файлу на подсегмент) — страница-скроллителлинг
-  по шаблону andre-ai-cases `reels/scrolly` (его ветка `claude/relaxed-meitner-m15wmv`): статья слева, кадр движка рилса справа, финал
-  с оффером, FR-SITE288. Движок `cases/scrolly/reel.html` (один на все кейсы, место `/*CASE-DATA*/`), веб-схема `cases/scrolly/diagram.*`
-  и тайминг кейсов `tools/cases/flow/out/` собирает `python3 tools/build_case_flows.py` (Chromium + Node Playwright; пересобирает и
-  страницы); стили и скрипт страницы правятся в `tools/cases/scrolly/page.{css,js}`. Кейсы без данных схемы — прежняя страница.
-  Новый вид страницы — пока один образец, `md18-02` (`STORY`, `story_page` в `build_case_pages.py`; стили и скрипт — `tools/cases/story/page.{css,js}`), FR-SITE351:
-  владелец принял его 29.12, переводим все 1000 — порядок в `HANDOFF-SITE.md`, 0.6, вычитка текстов — `tools/cases/kit/BRIEF-lang.md`.
+  Страница кейса — процесс в настоящем масштабе времени (FR-SITE351…353, все 1000 на двух языках): снимок и заголовок, вопрос клиента, шаги
+  «как было» и «как стало» на полосе, часы людей точками, вывод, похожие, предложение. Собирает `story_page` в `build_case_pages.py` из
+  пошаговых данных `tools/cases/flow/<подсегмент>.json` (проверка и отпечатки — `python3 tools/build_case_flows.py --check`, после правки
+  сценария — `--stamp`); расчёты (место шага, счётчик, цифра результата, точки) — `tools/cases/story/story.py`, вид и движение —
+  `tools/cases/story/base.css` (шапка, кнопки), `page.css`, `page.js`; в `cases/story/` — сборка, руками не правится. Где лицо на снимке —
+  `tools/cases/face.json` (новый снимок — `tools/cases/kit/face.py`). Помещается ли каждый шаг — `tools/qa/case-fit.js`. Кейс без
+  пошаговых данных — простая страница FR-SITE287. Вычитка текстов — `tools/cases/kit/BRIEF-lang.md`.
   Картинка каждого сценария `assets/cases/img/<id>.jpg` (1600 × 900) — на титуле страницы кейса, в превью ссылки (`og:image`) и в окне
   кейса на главной, FR-SITE289; миниатюра для карточек `assets/cases/thumb/<id>.jpg` (640 × 360) — карточки кейсов везде картинка + заголовок
   со стрелкой, FR-SITE290; сжимает обе из andre-ai-cases (`reels/covers/scenarios/out/<id>.jpg`, та же ветка) `python3 tools/build_case_images.py`
   (нужен Pillow), руками не правятся. Поиск кейсов — лупа справа вверху (FR-SITE291), нажал — окно на весь экран: по две карточки в ряд, крестик — назад на то же место
-  страницы; стили окна страниц кейсов — `SO_CSS` в `build_case_pages.py`, его же содержит `tools/cases/scrolly/page.css`, FR-SITE296; язык — списком.
+  страницы; стили окна страниц кейсов — `SO_CSS` в `build_case_pages.py`, FR-SITE296; язык — списком.
   Цифры кейсов (метрика, заголовок, хук, тексты с цифрами) правятся поверх сценариев — `tools/cases/num/<подсегмент>.json`
   (`{id: {поле: русский текст}}`, английский — в `tools/cases/en/`, часы и ставки — в `tools/cases/flow/`), FR-SITE294; правила и
-  помощник — `tools/cases/kit/` (`BRIEF-num.md`, `numkit.py`). Нюанс у одного шага «Стало» — врезка в статье, одна-две фразы
+  помощник — `tools/cases/kit/` (`BRIEF-num.md`, `numkit.py`). Нюанс у одного шага «Стало» — под выводом кейса, одна-две фразы
   о том, чего агент не видит: `tools/cases/nuance/<подсегмент>.json` (`{id: {tobe, n, ru, en}}`), правила и помощник —
-  `tools/cases/kit/BRIEF-nuance.md`, `nukit.py`, итог проверки и ошибки в сценариях — `nuance-review.md`, FR-SITE297; ошибки в сценариях исправлены теми же слоями (`num` принимает ещё `company`, `systems` и `agents` списком), FR-SITE301. Кейсы без названий сервисов и привязки к России, английский — в долларах (80 ₽ = $1), FR-SITE302: правки — слоями через `tools/cases/kit/neukit.py` (`BRIEF-neutral.md`; `lint` — 0 находок), названия подсегментов — `tools/cases/subs.json`, суммы в английском — `tools/cases/kit/usd.py`, в русском тоже доллары — `rusd.py` (FR-SITE304). WhatsApp в кейсах — Telegram: сценарии правит сборка (`no_whatsapp` в `build_cases.py`), в своих слоях его нет, FR-SITE298. Переключатель «Было / Стало» — значки человека и робота: в кадре схемы — `ENGINE_PATCH` (правка движка — пересчёт всех схем), на телефоне — `TOGGLE` и `.tg`, FR-SITE299. Поиск по смыслу, FR-SITE295: фразы, которыми люди ищут каждый кейс, —
+  `tools/cases/kit/BRIEF-nuance.md`, `nukit.py`, итог проверки и ошибки в сценариях — `nuance-review.md`, FR-SITE297; ошибки в сценариях исправлены теми же слоями (`num` принимает ещё `company`, `systems` и `agents` списком), FR-SITE301. Кейсы без названий сервисов и привязки к России, английский — в долларах (80 ₽ = $1), FR-SITE302: правки — слоями через `tools/cases/kit/neukit.py` (`BRIEF-neutral.md`; `lint` — 0 находок), названия подсегментов — `tools/cases/subs.json`, суммы в английском — `tools/cases/kit/usd.py`, в русском тоже доллары — `rusd.py` (FR-SITE304). WhatsApp в кейсах — Telegram: сценарии правит сборка (`no_whatsapp` в `build_cases.py`), в своих слоях его нет, FR-SITE298. Поиск по смыслу, FR-SITE295: фразы, которыми люди ищут каждый кейс, —
   `tools/cases/q/<подсегмент>.json` (`BRIEF-q.md`, `qkit.py`); `assets/cases/{q,sem}-<язык>.json`, `vec-<язык>.i8` и `sem.js` (источник —
   `tools/case-search/sem.js`) собирает `python3 tools/build_case_search.py --embed` (нужны sentence-transformers и модель BAAI/bge-m3),
   руками не правятся; вектор запроса считает воркер `tools/case-search/` (Cloudflare Workers AI, бесплатный лимит; развёртывание —
@@ -90,7 +90,7 @@
   Пути внутри — только относительные: те же файлы отдаёт
   поддомен через Caddy (`/x` → `/partners/x`, блок — в SPEC-SITE.md, NFR-SITE110);
 - `backup/` — ручные бэкапы состояний (не трогать);
-- `tools/qa/` — быстрые проверки: `run_tests.py` — все тесты параллельно, `fit.js` — помещаются ли цены и FAQ на 17 размерах, `buttons.js` — место и
+- `tools/qa/` — быстрые проверки: `run_tests.py` — все тесты параллельно, `case-fit.js` — помещается ли каждый шаг страницы кейса, `fit.js` — помещаются ли цены и FAQ на 17 размерах, `buttons.js` — место и
   размер кнопок, `transitions.js` — все 90 переходов, `windows-fit.js` — окна «Узнать больше» во всех состояниях, `shots.js` — снимки экранов для владельца, `onefile.py` — главная одним HTML-файлом, посмотреть до выкладки; `tools/personas/walk.js` — прогон персон;
 - `tests/` — тесты без зависимостей (см. ниже);
 - `SPEC-SITE.md` — **спека: как всё должно работать**. Источник правды.
@@ -104,7 +104,7 @@
    `git clone -b claude/gracious-ptolemy-n6q6gj https://github.com/andre-kuzminykh/andre-ai-cases ../andre-ai-cases`
    (без неё `build_cases.py` не собирает, а тест сверки с базой пропускается; страницы кейсов собираются и без неё).
    Незаконченное по главной, ценам, условиям и FAQ — **`HANDOFF-SITE.md`: единственная инструкция** — репозитории и ветки, что сделано
-   (FR-SITE305…351), что делать по шагам, решения владельца; работа — в ветке `claude/modest-archimedes-sev421` (продолжает `claude/friendly-maxwell-blcg5a`), а не в `main`.
+   (FR-SITE305…353), что делать по шагам, решения владельца; работа — в ветке `claude/modest-archimedes-sev421` (продолжает `claude/friendly-maxwell-blcg5a`), а не в `main`.
    По кейсам — `HANDOFF.md`. Оценки персон и снимки — `analysis/README.md` (на сайт не выкладывается, FR-SITE325).
 2. Проверки в браузере в тестах (`test_site`, `test_partners`) — через Python-Playwright той же версии, что у предустановленного
    Chromium (в облачной сессии 08.12 — 1.63.0): `pip install --target <папка> playwright==1.63.0` и `PYTHONPATH=<папка>`;
@@ -135,9 +135,9 @@
    python3 tests/test_partners.py   # сайт партнёров; проверки в Chromium — если есть Playwright
    python3 tests/test_pages.py      # лендинг ИИ-стратегии и «Обо мне» (собраны из главной)
    python3 tests/test_more.py       # окна «Узнать больше» (FR-SITE338, 339, 344); проверки в Chromium — если есть Playwright
-   python3 tests/test_cases.py      # страницы кейсов со схемой и картинки кейсов (FR-SITE288, 289); Node и Chromium — если есть
+   python3 tests/test_cases.py      # страницы кейсов, их данные и картинки (FR-SITE288…299, 351…353); Node и Chromium — если есть
    python3 tools/build_pages.py --check && python3 tools/build_cases.py --check && python3 tools/build_case_pages.py --check
-   python3 tools/build_case_flows.py --check   # схемы кейсов пересчитаны (без andre-ai-cases — без сравнения движка)
+   python3 tools/build_case_flows.py --check   # пошаговые данные кейсов целы и сверены со сценариями
    python3 tools/build_case_images.py --check  # картинка у каждого сценария (при andre-ai-cases рядом — и свежая)
    python3 tools/build_case_search.py --check  # фразы, векторы и sem.js поиска кейсов свежие (FR-SITE295)
    python3 tools/cut_heads.py --check   # ролики экранов на месте, субтитры совпадают с расшифровкой

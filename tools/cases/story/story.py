@@ -168,6 +168,10 @@ class Lane:
         self.knots, x, m, q, j, shown = [(0.0, 0.0, 0)], 0.0, 0.0, 0, 0, 0.0
         for r, tt in zip(rs, T):
             on = [i for i in r if self.t[i] is not None]
+            for i in r:     # капсула — в том порядке, в каком шаги идут в рассказе: до первого шага со временем или после
+                if self.t[i] is None and (not on or i < on[0]):
+                    self.bars[i] = dict(x=x, w=0, q=q, l=0, L=1, pill=True)
+                    q += 1
             if on:
                 for l, i in enumerate(on):
                     self.bars[i] = dict(x=x, w=w[j] * (self.t[i] / tt if tt else 1), q=q, l=l, L=len(on), pill=False)
@@ -175,7 +179,7 @@ class Lane:
                 x, m, j = x + w[j], m + tt, j + 1
                 self.knots.append((m, x, q))
             for i in r:
-                if self.t[i] is None:
+                if self.bars[i] is None:
                     self.bars[i] = dict(x=x, w=0, q=q, l=0, L=1, pill=True)
                     q += 1
         self.pills = q
@@ -249,6 +253,18 @@ def plan(flow, name, was, now, lang='ru'):
     on = lambda xs, lane, tol: any(abs(v - t) <= tol * v for v in xs for t in lane.end)  # noqa: E731
     ok = min(a) <= 1.1 * A.total and min(b) <= 1.1 * B.total
     return {'scale': ok and (not SPAN.search(name) or on(a, A, .2) and on(b, B, .35)), 'same': None}
+
+
+# ── часы людей и стоимость труда в месяц ─────────────────────────────────────────────────────────────────────────────────
+def hours(lang, h):
+    """Часы для глаз: «102», «35,5», «1 305»; “1,305”. Половинка видна, остальные доли — нет; меньше часа — с десятыми."""
+    a = math.floor(h)
+    return num(lang, math.floor(h * 10 + .5) / 10 if 0 < h < 1 else a + .5 if abs(h - a - .5) < .15 else math.floor(h + .5))
+
+
+def money(lang, v):
+    """Деньги целиком: «$62 125», “$62,125”."""
+    return '$' + num(lang, math.floor(v + .5))
 
 
 # ── точки: часы людей ────────────────────────────────────────────────────────────────────────────────────────────────────

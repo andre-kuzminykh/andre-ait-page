@@ -1,9 +1,10 @@
-/* собрано tools/build_case_pages.py (story_css) — правьте tools/cases/story/page.css и tools/cases/scrolly/page.css */
+/* собрано tools/build_case_pages.py (story_css) — правьте tools/cases/story/base.css и page.css */
+/* FR-SITE351: общее начало стилей страницы кейса — цвета, кнопки, шапка, карточки найденного и похожих, стрелка «наверх», лента прогресса.
+   Взято из прежней страницы-скроллителлинга (FR-SITE288…299), чтобы шапка и поиск не изменились. Окно поиска сборка вставляет сюда же из
+   build_case_pages.SO_CSS. Правьте этот файл: cases/story/page.css собирает tools/build_case_pages.py */
 :root{color-scheme:dark;--bg:#050505;--line-c:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#E5E7EB;--ink2:#cbd5e1;--ink3:#94a3b8;
   --violet:#8854F3;--orange:#F97316;--p2:#a071ff;--o2:#ff8a33;--fm:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --ease:cubic-bezier(.22,1,.36,1);--ar:.7479;--line:45vh;--ph:0px;--tail:30vh;--out:0;--near:0;--col:40rem;
-  --hdr:4.5rem;--hdt:calc(var(--hdr) + env(safe-area-inset-top,0px));--gap:clamp(32px,5vw,5rem);--pad:max(4vw,16px);
-  --fw:min(calc((100svh - var(--hdt) - 28px) * var(--ar)),46vw,40rem)}
+  --ease:cubic-bezier(.22,1,.36,1);--hdr:4.5rem;--hdt:calc(var(--hdr) + env(safe-area-inset-top,0px));--pad:max(4vw,16px)}
 *{box-sizing:border-box;min-width:0}
 /* шире 1440 всё плавно крупнее, до ×1,35 на 2560 — как холст главной */
 html{background:var(--bg);font-size:clamp(16px,calc(.5vw + 8.8px),21.6px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -23,10 +24,6 @@ a{color:inherit;text-decoration:none}
 @keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @media (hover:hover){.btn:hover{background:linear-gradient(100deg,#8854F3 0%,#F97316 50%,#8854F3 100%);background-size:250% 250%;color:#fff;border-color:transparent;
   box-shadow:0 10px 25px -5px rgba(136,84,243,.45);transform:translateY(-2px);animation:shimmer 4.5s ease infinite}}
-.link{display:inline-flex;align-items:center;gap:.6rem;padding:.5rem 0;font:500 .75rem/1 var(--fm);text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.55);transition:color .3s}
-.link svg{width:1.1em;height:1.1em;animation:nudge 1.8s var(--ease) infinite}
-@media (hover:hover){.link:hover{color:#fff}}
-@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(4px)}}
 
 /* ── шапка: как на главной и в тесте ИИ-диагностики — лого слева, язык и кнопка справа, без меню; всегда на месте.
    Над статьёй — фон страницы с мягким краем снизу (как шапка теста на вопросах): текст уходит под неё, а не под кнопки ── */
@@ -34,7 +31,7 @@ a{color:inherit;text-decoration:none}
 .hdr::before{content:"";position:absolute;inset:0 0 -12px;z-index:-1;background:linear-gradient(to bottom,var(--bg) 0,var(--bg) calc(100% - 12px),rgba(5,5,5,0));
   opacity:0;transition:opacity .35s ease}
 .hdr.sc::before{opacity:1}
-.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:100%;max-width:calc(var(--col) + var(--gap) + var(--fw));margin:0 auto}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:100%;max-width:80rem;margin:0 auto}
 .hdr-in>*{pointer-events:auto}
 .logo{display:block;border-radius:10px}
 .logo img{display:block;width:2.75rem;height:2.75rem;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
@@ -98,7 +95,7 @@ html.cso-on,html.cso-on body{overflow:hidden}
 
 /* лента «Похожие кейсы» (FR-SITE287) — после статьи, до финала (владелец 08.12: «в конце до оффера»), по сетке страницы: сначала этот же
    бизнес, дальше та же задача у бизнеса близкого размера */
-.rel{max-width:calc(var(--col) + var(--gap) + var(--fw) + 2 * var(--pad));margin:0 auto;padding:clamp(2.5rem,7svh,4.5rem) var(--pad) clamp(1rem,4svh,2.5rem)}
+.rel{max-width:calc(80rem + 2*var(--pad));margin:0 auto;padding:clamp(2.5rem,7svh,4.5rem) var(--pad) clamp(1rem,4svh,2.5rem)}
 .strip-h{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem}
 .strip-h h2{margin:0;font:500 .75rem/1.4 var(--fm);letter-spacing:.18em;text-transform:uppercase;color:var(--ink3)}
 .arr{display:none;gap:.45rem}
@@ -131,14 +128,12 @@ html.cso-on,html.cso-on body{overflow:hidden}
 .progress i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,#8b55f6 0%,#c43cf2 34%,#f2449a 66%,#f9894b 100%)}
 .progress b{position:absolute;left:0;top:-4px;width:72px;height:10px;margin-left:-60px;background:radial-gradient(closest-side,rgba(249,137,75,.75),transparent);filter:blur(3px)}
 
-/* FR-SITE351…353: страница кейса — новый вид, образец md18-02 (владелец 29.12: «сделай чтобы шикарно было пример 1 страницы… без затемнений
-   лишних и все четко работало… сногсшибательный дизайн… и по смыслу и естественно все»). Остальные 999 кейсов — прежние, пока он не сказал
-   «да». Перед этим файлом tools/build_case_pages.py ставит общее начало из tools/cases/scrolly/page.css: цвета, кнопки, шапку, поиск, ленту.
-   Источник — tools/cases/story/page.css, правьте его.
+/* FR-SITE351…353: страница кейса (владелец 29.12 об образце md18-02: «сделай чтобы шикарно было пример 1 страницы… без затемнений лишних и все
+   четко работало… сногсшибательный дизайн… и по смыслу и естественно все»; после показа: «мне кейсы вот так вот нравятся в таком формате.
+   Давай так это сделаем»). Перед этим файлом сборка ставит base.css — цвета, кнопки, шапку, поиск, ленту.
    Одна мысль на экран: снимок → вопрос → рабочая неделя в настоящем масштабе (шаги занимают столько места, сколько времени) → она сжимается
    в день → часы людей точками → вывод → предложение. Текст всегда в полную яркость: гасить нечего, лишнего на экране нет.
    Цвет — как на главной: люди — оранжевые, ИИ — фиолетовый */
-.hdr-in{max-width:80rem}
 .in{width:min(100% - 2*var(--pad),80rem);margin-inline:auto}
 /* кнопка — того же размера, что на главной (FR-SITE346) */
 .btn.big{width:17rem;height:3.25rem;padding:0 .5rem;font-size:.75rem;letter-spacing:.06em}
@@ -234,7 +229,6 @@ s{text-decoration:none}
 
 .strip-h h2{font-size:clamp(1.55rem,2.7vw,3rem);line-height:1.15;font-weight:800;letter-spacing:-.03em;text-transform:uppercase;color:#fff}.strip-h{margin-bottom:1.6rem}
 /* похожие: снимок чистый, заголовок — под ним, а не поверх затемнения */
-.rel{max-width:calc(80rem + 2*var(--pad))}
 .row a{display:block;aspect-ratio:auto;padding:0;border:0;border-radius:0;background:none;overflow:visible;font-size:.95rem;line-height:1.45}
 .row a::before,.row a::after{display:none}
 .row img{position:static;display:block;height:auto;aspect-ratio:16/9;border-radius:16px}.row a:hover img{transform:none!important}
@@ -277,7 +271,7 @@ s{text-decoration:none}
   .num{grid-template-columns:minmax(0,1fr);gap:2.2rem;min-height:0;padding-block:7rem 4rem;text-align:center}.df{grid-area:auto;justify-self:center}.n1{font-size:min(27vw,8rem)}.nl,.mo .nl{margin-top:.6rem!important}.n2{font-size:min(15.5vw,4.6rem)}
   .end{padding:3.5rem 0 5rem;text-align:center}.end h2{font-size:min(8.2vw,2.5rem);line-height:1.16}.end .ln+.ln{margin-top:1.1rem}.end em{display:block}.end .da{display:none}
   .nu{padding-left:1.2rem;text-align:left}.fin{min-height:80svh}.fin h2{font-size:min(8.6vw,2.6rem)}.rel{padding:2.4rem 20px 1rem}
-  .by{bottom:calc(14px + env(safe-area-inset-bottom,0px));height:42px;font-size:11px;letter-spacing:.08em}
+  .by{bottom:calc(14px + env(safe-area-inset-bottom,0px));height:42px;font-size:min(11px,3.1vw);letter-spacing:.04em}
 }
 /* невысокое окно: число и текст плотнее, шаг виден целиком */
 @media (max-height:760px){.wk{margin:3.2rem 0 1.9rem}.lp{height:.7rem;bottom:calc(100% + .6rem)}.lp span{bottom:calc(100% + .15rem);font-size:.9rem}.sx{--ts:1.05rem}.sx .t{line-height:1.55;margin-top:.8rem}.tx{padding-top:.4rem}}
