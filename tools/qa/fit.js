@@ -1,4 +1,4 @@
-// Замер экранов «Цены» и FAQ на всех размерах, RU и EN: рамка цен целиком на экране, ни кнопка, ни слова в рамке не под кружком с
+// Замер экранов «Цены» и FAQ на всех размерах, RU и EN: рамка цен целиком на экране, ни надпись кнопки, ни слова в рамке не под кружком с
 // лицом, высота рамки не скачет от размера компании; каждый из восьми ответов FAQ раскрывается без прокрутки (NFR-SITE117, FR-SITE329, FR-SITE331).
 //
 //   python3 -m http.server 8765 --bind 127.0.0.1      — сайт из корня репозитория, в фоне
@@ -21,7 +21,9 @@ const pricing = async () => {
     inp.click(); await wait(420);
     const c = box(card); hs.push(Math.round(c.height * 10) / 10); prices.push(document.querySelector('#pb-num').textContent);
     if (innerHeight > 400 && (c.top < 0 || c.bottom > innerHeight + 1)) bad.push('рамка за краем экрана при ' + inp.value);
-    if (gap(box(go)) < 0) bad.push('кнопка под кружком при ' + inp.value);
+    // край кнопки может зайти под кружок (владелец 30.12: «это ок если заходит под кружок», FR-SITE368), надпись и стрелка — нет
+    if (gap(box(go)) < -12) bad.push('кнопка под кружком при ' + inp.value);
+    for (const e of go.children) { const g = document.createRange(); g.selectNodeContents(e); if ([box(e), ...g.getClientRects()].some(r => r.width && gap(r) < 4)) bad.push('надпись кнопки под кружком при ' + inp.value); }
     if (innerHeight > 400) for (const e of card.querySelectorAll('.pb-p, .pb-t b, .pb-t > span, .pb-i li, .emp, .pb-tk')) {
       const g = document.createRange(); g.selectNodeContents(e);
       if ([...g.getClientRects()].some(r => r.width && gap(r) < 4)) { bad.push('под кружком «' + e.textContent.trim().slice(0, 24) + '»'); break; }

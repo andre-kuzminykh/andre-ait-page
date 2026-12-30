@@ -4704,7 +4704,7 @@ def test_everything_is_centred():
     assert ".fa-solid, .fa-regular, .fa-brands { line-height: normal; }" in html and re.search(r"\n  \.btn \{[^}]*line-height: normal;", html)
     # кегль значков в кнопках: 11, 13, 14 и 15 px рисунок размазывают по двум строкам пикселей
     css = html[html.index("<style"):html.index("</style>")]
-    for sel in (r"\.btn-s i", r"\.lm-nx i", r"\.mw-x", r"\.nt-i button", r"\.tkx \.tkx-x", r"\.burger", r"\.cx-x"):
+    for sel in (r"\.btn-s i", r"\.lm-nx i", r"\.nc-a i", r"\.mw-x", r"\.nt-i button", r"\.tkx \.tkx-x", r"\.burger", r"\.cx-x"):
         got = re.findall(r"(?:^|[\s,}])%s(?:, [^{]*)? \{[^}]*?font(?:-size)?: (?:\d+ )?(\d+)px" % sel, css)
         assert got and all(int(x) % 4 == 0 for x in got), (sel, got)
     page, base = _read("tools/cases/story/page.css"), _read("tools/cases/story/base.css")
@@ -4725,7 +4725,7 @@ def test_render_everything_is_centred():
     if not node or subprocess.run([node, "-e", "require('playwright')"], env=env, capture_output=True).returncode:
         _skip("нет Node или Playwright для него")
     runs = [subprocess.Popen([node, os.path.join(_ROOT, "tools", "qa", "centered.js"), e["base"], size, "--quick"], env=env, stdout=subprocess.PIPE, text=True)
-            for size in ("390x844", "1440x900")]
+            for size in ("390x664", "375x548", "1440x900")]   # телефоны — с панелями браузера: на 375 × 548 надпись кнопки стояла на 0,8 px ниже
     for r in runs:
         out = r.communicate()[0]
         n = re.search(r"промерено (\d+), неровно (\d+)", out)

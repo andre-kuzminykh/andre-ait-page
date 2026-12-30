@@ -206,6 +206,9 @@
     #cv .cta-x { position: relative; left: calc(-1 * var(--cx, 0px)); }
     #cv .cta-b .btn-s, #cv .cta-x .btn-s { width: calc(var(--btw) - (var(--btw) - var(--btn)) * var(--ck, 0)); font-size: calc(12px - 1px * var(--ck, 0));
       letter-spacing: calc(0.06em - 0.05em * var(--ck, 0)); gap: calc(0.6rem - 0.15rem * var(--ck, 0)); }
+    /* строка мельче 12 px бывает нечётной высоты: её верх — на половине пикселя, базовую линию браузер округляет вниз экрана, и надпись стояла на 0,8 px
+       ниже середины (375 × 548, FR-SITE365). Чуть выше половины — округляет вверх */
+    #cv .cta-b .btn-s > span, #cv .cta-x .btn-s > span { top: -0.1px; }
     /* FAQ: место под раскрытый ответ не держится заранее — строки становятся плотнее, когда ответ раскрыт (pinFaq), и плавно */
     #cv #faq .qa summary { transition: padding 0.3s ease; }
     #cv #faq .qa-mz .qa summary { transition: none; }
@@ -1662,7 +1665,7 @@
   .nc.gh { visibility: hidden; } .nc.off { opacity: 0; transform: translate(130px, -34px) rotate(7deg); z-index: 10; transition: transform 0.6s cubic-bezier(0.5,0,0.7,0.4), opacity 0.5s ease 0.1s; }
   .nc-h { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; } .nc-h .rg-a { flex: none; width: min(50px, 6.6cqh); height: min(50px, 6.6cqh); font-size: 18px; }
   .nc-t { margin: 0; font-size: clamp(15px, 2.4cqh, 18.5px); line-height: 1.4; font-weight: 500; letter-spacing: -0.015em; color: #4b4659; } .nc-t b { display: block; margin-top: 3px; font-size: clamp(24px, 4.05cqh, 32px); line-height: 1.22; font-weight: 800; letter-spacing: -0.045em; color: var(--pi); }
-  .nc-a { width: 100%; height: clamp(44px, 7cqh, 56px); padding: 0; border: 0; border-radius: 999px; background: var(--p); color: #fff; font: 700 17px/1 var(--fd); cursor: pointer; transition: background-color 0.3s ease, transform 0.25s var(--ease); } .nc-a i { margin-right: 10px; font-size: 14px; }
+  .nc-a { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: clamp(44px, 7cqh, 56px); padding: 0; border: 0; border-radius: 999px; background: var(--p); color: #fff; font: 700 17px/normal var(--fd); cursor: pointer; transition: background-color 0.3s ease, transform 0.25s var(--ease); } .nc-a i { font-size: 16px; }
   @media (hover:hover) { .nc-a:hover { background: #7440e0; } } .nc-a:active { transform: scale(0.98); } .nc-a.on { background: var(--pi); } .nc-a:focus-visible { outline: 2px solid var(--pi); outline-offset: 3px; border-radius: 999px; }
   .nt-i { display: flex; justify-content: center; gap: 6px; margin-top: calc(var(--st) * 2 + 3cqh); } .nt-i button { display: grid; place-items: center; width: min(46px, 6.6cqh); height: min(46px, 6.6cqh); padding: 0; border: 0; border-radius: 50%; background: none; color: #757b8c; font-size: 16px; cursor: pointer; transition: color 0.3s ease, background-color 0.3s ease; } .nt-i button[aria-pressed="true"] { background: #fff; color: #0b0a10; }
   @media (hover:hover) { .nt-i button:not([aria-pressed="true"]):hover { color: #fff; } } .nt-i button:focus-visible { outline: 2px solid var(--p2); outline-offset: 2px; border-radius: 50%; }
