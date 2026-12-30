@@ -22,7 +22,7 @@
 | 1 | Привет, я Андре AI — ИИ-консультант. | Hi, I’m Andre AI — an AI consultant. |
 | 2 | Я масштабирую бизнес без роста штата. | I scale businesses without growing headcount. |
 | 3 | Рутину забирают ИИ-агенты, а люди решают и проверяют. | AI agents take the routine; people decide and review. |
-| 4 | Начинаем с бесплатной ИИ-диагностики: тридцать минут, тридцать пять вопросов. | We start with a free AI assessment: thirty minutes, thirty-five questions. |
+| 4 | Начинаем с бесплатной ИИ-диагностики: тридцать пять вопросов о вашем бизнесе. | We start with a free AI assessment: thirty-five questions about your business. |
 | 5 | Вы видите, готов ли ваш бизнес к ИИ-трансформации. | You see whether your business is ready for AI transformation. |
 | 6 | Потом вы просто рассказываете, как работаете, | Then you simply tell me how you work, |
 | 7 | и получаете персональный ИИ-плейбук: процессы «как есть» и «как будет» | and get your personal AI Playbook: your processes as they are and as they will be |
@@ -46,7 +46,7 @@
 |---|---|---|
 | 1 | С чего начать с ИИ? | Where should you start with AI? |
 | 2 | Не с выбора нейросети, а с того, как на самом деле работает ваш бизнес. | Not with picking a model — with how your business actually works. |
-| 3 | Сначала — бесплатная диагностика: за тридцать минут вы увидите, где вы сейчас. | First, a free assessment: in thirty minutes you see where you stand. |
+| 3 | Сначала — бесплатная диагностика: она покажет, где вы сейчас. | First, a free assessment: it shows where you stand. |
 | 4 | Потом просто расскажите мне голосом, как вы работаете: | Then just tell me, out loud, how you work: |
 | 5 | откуда приходят клиенты, кто что делает, где всё застревает. | where clients come from, who does what, where things get stuck. |
 | 6 | Я соберу ваш бизнес в процессы | I turn your business into processes |
@@ -56,7 +56,7 @@
 | 10 | С этим планом настраивайте сами — в Нейронии или в любом инструменте. | With that plan, set it up yourself — in Neuronium or any tool. |
 | 11 | Или позовите ИИ-консультанта: он настроит автоматизацию по вашей карте. | Or bring in an AI consultant to set up automation from your map. |
 | 12 | Начните с бесплатной диагностики. | Start with the free assessment. |
-| 13 | Через тридцать минут вы будете знать, с чего начать. | In thirty minutes you’ll know where to start. |
+| 13 | После неё вы будете знать, с чего начать. | After it, you’ll know where to start. |
 
 ---
 
@@ -68,7 +68,7 @@
 
 | Экран | Русский | English |
 |---|---|---|
-| Диагностика | Тридцать пять вопросов о бизнесе — и через тридцать минут вы знаете свой уровень ИИ-зрелости. Бесплатно. | Thirty-five questions about your business, and in thirty minutes you know your AI maturity level. Free. |
+| Диагностика | Тридцать пять вопросов о бизнесе — и вы знаете свой уровень ИИ-зрелости. Бесплатно. | Thirty-five questions about your business, and you know your AI maturity level. Free. |
 | Стратегия | Расскажите, как работаете, — я покажу процессы «как есть» и «как будет» и напишу ТЗ на ИИ-агентов. | Tell me how you work — I’ll show your processes as-is and to-be and write the specs for your AI agents. |
 | Платформа | В Нейронии стратегия начинает работать: ИИ-сотрудники ведут процессы, люди решают. | In Neuronium the strategy starts working: AI employees run the processes, people decide. |
 | Внедрение | Внедряйте сами — или позовите сертифицированного консультанта: он запустит всё вместе с командой. | Implement it yourself — or bring in a certified consultant to launch it with your team. |
