@@ -218,6 +218,16 @@
     #cv #faq .cta-b.cta-gl .btn-s { transition: width 0.3s ease, font-size 0.3s ease, letter-spacing 0.3s ease, gap 0.3s ease,
       background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
   }
+  /* телефон: воздух (FR-SITE368; владелец 30.12, снимок главной на 360×560: «слишком прилепает друг к другу все»; «это ок если заходит под
+     кружок»). Свободное место висело сверху и снизу экрана, а внутри части стояли вплотную: подпись — в 11 px от сцены, стена контура — в 6 px
+     от вкладок. Теперь его поровну делят все просветы (pathAir, ctaRow). Место под них: надзаголовка на телефоне до 700 px нет ни у одного
+     блока (он повторяет заголовок; у цен и FAQ его и так не было), шапка на низком телефоне ниже, а кнопка опускается под край кружка (rgap) */
+  @container stage (max-width:600px) and (max-height:700px) { #cv { --hdr: 60px; } #cv .frame .kicker { display: none; }
+    #cv .frame { padding-top: calc(var(--hdr) + env(safe-area-inset-top, 0px) + var(--safe-t, 0px) / var(--sk, 1) + 0.4rem); } }
+  @container stage (max-width:600px) and (max-height:631px) { #cv { --hdr: 58px; } }
+  /* вкладки: колонка — по своему слову, а не пятая часть ширины: «РАЗРАБОТКА» и «ИНЖИНИРИНГ» стояли в 6 px друг от друга, а вокруг «HR» было
+     пусто. Между соседними словами — не меньше 12 px, кегль под это считает pkFit */
+  @container stage (max-width:600px) { #cv .pbx-pick { grid-template-columns: repeat(5, auto); justify-content: space-between; column-gap: 0; } #cv .pbx-pick button { padding: 0.6px 0 0; } }
   /* первый экран (FR-SITE356): кнопка одна, «Узнать больше» — строкой под ней: «там без кнопки будет отдельно лен мор а снизу типа так»,
      «без стрелочки» (владелец 29.12). Поля строки — место для пальца (44 px), снизу они в раскладку не входят: иначе группа уезжала бы вверх */
   /* строка поиска кейсов — той же величины и на том же месте, что кнопка других блоков (FR-SITE346) */
@@ -290,6 +300,9 @@
      1280 рамка меню заходила на лупу (снимки 29.12) */
   @container stage (min-width:1280px) and (max-width:1439px) { .nav { padding: 0 0.4rem; left: calc(50% - (1440px - 100cqw) * 0.2); } .nav a { padding: 0.3rem 0.42rem; font-size: 13px; } }
   .hdr-r { display: flex; align-items: center; gap: clamp(0.4rem, 1.6cqw, 0.9rem); }
+  /* телефон (FR-SITE368; владелец 30.12: «слишком прилепает друг к другу все»): кружок меню стоял в 6 px от белой кнопки, а у лупы и языка
+     вокруг было по 18–30 — у них невидимые поля под палец. Поля на месте, но заходят друг на друга; видимые просветы — от 13 px */
+  @container stage (max-width:600px) { .hdr-r { gap: clamp(13px, 3.4cqw, 16px); } .hdr-r > .hdr-q { margin-right: -7px; } .hdr-r > .lang { margin: 0 -6px 0 -7px; } }
   .lang { position: relative; display: flex; align-items: center; }
   .lang-b { display: inline-flex; align-items: center; gap: 0.4rem; height: var(--hbt); padding: 0 0.7rem; border: 0; border-radius: 999px; background: none; cursor: pointer;
     font: 600 12px/normal var(--fm); letter-spacing: 0.1em; color: #fff; transition: background 0.2s; }
@@ -705,6 +718,8 @@
   /* мобильная вёрстка в широком невысоком окне (планшет лёжа, окно ~920×700): радар по ширине выходил выше места — кнопка уходила за низ
      экрана; над текстом (≈ 400 px с шапкой и уровнями) — не выше остатка высоты */
   @container stage (max-width:1023px) { #radar { max-height: min(60cqh, calc(100cqh - 400px)); } }
+  /* телефон (FR-SITE368): выше радар не делает подпись «Инфраструктура» — она доходила бы до края экрана; место по высоте делит matAir */
+  @container stage (max-width:600px) { #cv #radar { max-height: min(60cqh, calc(55cqw - 13px)); } }
   #radar .rg { fill: none; stroke: rgba(255,255,255,0.07); }
   #radar .ra { stroke: rgba(255,255,255,0.06); }
   #radar .rp { stroke-width: 2.4; filter: drop-shadow(0 0 14px rgba(160,113,255,0.45)); }
@@ -962,6 +977,9 @@
     /* плотнее некуда (fitPricing): первые два пункта — в одну строку, и сама рамка мельчает меньше */
     .pb-card.tw .pb-i { display: flex; flex-wrap: wrap; column-gap: 0.9rem; }
   }
+  /* невысокий телефон (FR-SITE368; владелец 30.12: «слишком прилепает друг к другу все»): в рамке одиннадцать строк текста стояли вплотную. Без
+     вторых строк («Проверяете на своём деле», «В Нейронии, кредитами по объёму») и с пунктом покороче остаётся то, за что платят, и вокруг — место */
+  @container stage (max-width:600px) and (max-height:700px) { #cv .pb-t > span, #cv .pb-i .lw { display: none; } #cv .pb-card { --nf: calc(32px - 2px * var(--pq, 0)); } }
   /* телефон 360 px: поля рамки у́же — «Работа ИИ-сотрудников →» и «Проверяете на своём деле» входят в строку */
   @container stage (max-width:374px) { .pb-card { --px: 0.55rem; } .pb-r > li:not(:last-child), .pb-a { grid-template-columns: 6.4rem minmax(0, 1fr); gap: 0 0.5rem; } .pb-a b { gap: 0.4rem; } .pb-i li { gap: 0.3rem; } }
   /* невысокий телефон (iPhone SE, Safari с панелями): рамка цен без надзаголовка — кнопка под ней над кружком, там же, где у других блоков */
@@ -1410,7 +1428,7 @@
     .pbx-nd { gap: 0.42rem; padding: 0 0.5rem; border-radius: 9px; } .pbx-nd > i { width: 12px; font-size: 10.5px; } .pbx-nd .nm { font-size: 10.5px; line-height: 1.2; }
     .pbx-el { font-size: 9px; letter-spacing: 0.03em; }
     .pbx-ag { gap: 0.28rem; padding: 0.45rem; --rw: 2px; } .pbx-ag > i { font-size: 17px; } .pbx-ag .pc { font-size: 10px; }
-    .dpx-sy .nm { font-size: 10px; }
+    .dpx-sy .nm { font-size: 10px; } .dpx-sy > i { font-size: calc(var(--dh) * 0.36); }
     .ctx-l { font-size: 12px; } .ctx-m .nm { font-size: 10px; } .ctx-h { width: 76px; height: 4px; }
   }
   /* телефон и планшет (FR-SITE240): подпись системы под цилиндром — ближе и уже */
@@ -2052,7 +2070,7 @@
                 <ul class="pb-i">
                   <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.i1">Карта процессов</span></li>
                   <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.i2">Плейбук</span></li>
-                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><span data-i18n="pb.i3">Готовые к работе <span class="nw">ИИ-сотрудники</span></span> <a class="pb-n nw" href="https://neuronium.ai/" target="_blank" rel="noopener" data-i18n="pb.i4">в Нейронии</a></span></li>
+                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><span data-i18n="pb.i3"><span class="lw">Готовые к работе </span><span class="nw">ИИ-сотрудники</span></span> <a class="pb-n nw" href="https://neuronium.ai/" target="_blank" rel="noopener" data-i18n="pb.i4">в Нейронии</a></span></li>
                 </ul>
               </div>
               <div class="emp">
@@ -2485,7 +2503,7 @@
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
     's8.k': 'Pricing', 's8.h': '<span class="l"><span class="go">Pay once</span> for the plan<span class="hc">,</span></span><span class="l"><span class="pv">then</span> for the work</span>', 's8.step1': 'Team size',
     'pb.free': 'free', 'pb.s1': 'Assessment and first process', 'pb.d1': 'Try it on your own work',
-    'pb.per': 'one-time', 'pb.s2': 'Analysis and plan', 'pb.i1': 'Process map', 'pb.i2': 'Playbook', 'pb.i3': '<span class="nw">Ready-to-work</span> <span class="nw">AI employees</span>', 'pb.i4': 'in Neuronium',
+    'pb.per': 'one-time', 'pb.s2': 'Analysis and plan', 'pb.i1': 'Process map', 'pb.i2': 'Playbook', 'pb.i3': '<span class="lw"><span class="nw">Ready-to-work</span> </span><span class="nw">AI employees</span>', 'pb.i4': 'in Neuronium',
     'pb.solo': 'Solo', 'pb.pm': 'a month and up', 'pb.s3': 'AI employees at work', 'pb.d3': 'In Neuronium, with usage-based credits',
     's9.h': '<span class="l">From <span class="go">AI assessment</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
     'fq.q1': "What is AI transformation?", 'fa.q1': "AI employees do the routine work, and your people make the decisions. You pay once for the analysis and the plan: a process map, a playbook and AI employees for every process. It’s all yours to keep.",
@@ -2878,8 +2896,12 @@
   var DENSE = /^(maturity|strategy|mapping|playbook|deploy|private)$/;
   /* главная (FR-SITE205, FR-SITE338): кнопка экрана — под контентом (.cta-v), кружок на телефоне — справа внизу */
   var CTAV = !!document.querySelector('.cta-v');
-  /* кольцо прогресса вокруг кружка — на RINGP px шире кружка с каждой стороны (placeAux); кнопка в ряду кружка держит от кольца 8 px */
+  /* кольцо прогресса вокруг кружка — на RINGP px шире кружка с каждой стороны (placeAux); кнопка держит от кольца rgap() */
   var RINGP = 5;
+  /* просвет между кнопкой и кольцом. Телефон (FR-SITE368): 12 px, а где экрану тесно — ниже 760 px, но кнопка ещё над кружком, — кружок
+     заходит на её нижний край на 12 px: надпись не задета, а частям экрана достаётся ещё 24 px воздуха (владелец 30.12: «слишком
+     прилепает друг к другу все», «это ок если заходит под кружок»). side — кнопка в ряду кружка, слева от него. Остальные окна — 8 px */
+  function rgap(side) { return SW() > 600 || !CTAV ? 8 : side || SH() >= 760 || lowPh() ? 12 : -12; }
   /* низкий телефон (FR-SITE367): кнопка над кружком помещается не на всех экранах — тогда на всех она стоит в его ряду слева, на одном
      месте, как у вопросов (ctaBot, side), а «заголовок + рисунок» — по середине места над кружком. Высота — в px холста; с 632 кнопка над
      кружком помещается везде. То же число — у кружка в CSS */
@@ -2908,7 +2930,7 @@
     var pr = $('#bubble-probe'), ml = $('#mw-l'), fr = cv.closest('.frame'), inn = cv.closest('.inner');
     if (!CTAV || !CV().m || !a || !fr || !inn || !pr || !pr.offsetWidth || !sl || sl.getAttribute('data-head') !== 'bubble' || !cv.offsetHeight) return null;
     var g = parseFloat(getComputedStyle(cv).marginTop) || 0, cl = frOff(inn, fr).x, cr = cl + inn.offsetWidth, b = rr(pr),
-        bx = b.left + b.width / 2, by = b.top + b.height / 2, R = b.width / 2 + RINGP + 8, m = ml && ml.offsetWidth ? rr(ml) : null;
+        bx = b.left + b.width / 2, by = b.top + b.height / 2, R = b.width / 2 + RINGP + rgap(true), m = ml && ml.offsetWidth ? rr(ml) : null;
     cv.classList.add('cta-b');
     /* правый край кнопки высотой h с серединой на yc, при котором её скруглённый край не ближе R к середине кружка */
     var h = a.offsetHeight, rc = h / 2, yc = Math.min(m ? m.top + m.height / 2 : b.top + b.height - rc, fr.clientHeight - 10 - rc),
@@ -2919,12 +2941,12 @@
           cv.style.left = Math.round(x - o2.x) + 'px'; cv.style.top = Math.round(y - o2.y) + 'px';
           /* планшет: кружок правее колонки — контент колонки в ряд кружка заходить может, до кнопки с её отступом */
           if (low && b.left - 5 >= cr) low = false;
-          cv._ct = Math.round(y); cv._g = g; cv._y = low ? Math.floor(b.top - 10) : Math.round(y) - g; return cv._y;
+          cv._ct = Math.round(y); cv._g = g; cv._y = low ? Math.floor(b.top - (airPh() ? RINGP + rgap(true) : 10)) : Math.round(y) - g; return cv._y;
         };
     /* FAQ, раскрыт ответ (FR-SITE252): кнопка по центру на высоте yAt — под списком с ответом; кружок может зайти на неё */
     if (yAt != null) return put((cl + cr - w0) / 2, yAt, false);
     if ((cl + cr + w0) / 2 <= x1) return put((cl + cr - w0) / 2, yc - h / 2, true);
-    if (!side) return put((cl + cr - w0) / 2, b.top - RINGP - 8 - h, false);
+    if (!side) return put((cl + cr - w0) / 2, b.top - RINGP - rgap() - h, false);
     if (cl + w0 <= x1) return put(cl, yc - h / 2, true);
     cv.style.setProperty('--ck', '1');
     var w1 = a.offsetWidth;
@@ -2946,7 +2968,7 @@
   function ctaNeed(sl, cv) {
     var a = cv && cv.classList.contains('cta-v') ? cv.firstElementChild : null, pr = $('#bubble-probe'), fr = cv && cv.closest('.frame');
     if (!a || !fr || !pr || !pr.offsetWidth || !a.offsetWidth || !CTAV || !CV().m || bubTop(sl) == null) return 0;
-    var b = rr(pr), o = frOff(a, fr), rc = a.offsetHeight / 2, bx = b.left + b.width / 2, by = b.top + b.height / 2, d = b.width / 2 + RINGP + 8 + rc,
+    var b = rr(pr), o = frOff(a, fr), rc = a.offsetHeight / 2, bx = b.left + b.width / 2, by = b.top + b.height / 2, d = b.width / 2 + RINGP + rgap() + rc,
         dx = bx - Math.max(o.x + rc, Math.min(o.x + a.offsetWidth - rc, bx));
     return Math.abs(dx) < d ? Math.max(0, Math.ceil(o.y + rc - (by - Math.sqrt(d * d - dx * dx)))) : 0;
   }
@@ -2975,13 +2997,59 @@
      вместе, по середине места между шапкой и ней. Места нет — всё стоит, как встало */
   function ctaRow(sl, sp, vis, cv, off) {
     var a = cv && cv.firstElementChild, pr = $('#bubble-probe'); if (!CTAV || !a || !a.offsetHeight || !pr || !pr.offsetWidth || bubTop(sl) == null) return;
-    var m0 = parseFloat(sp.style.marginTop) || 0, y = off(a), free = Math.floor(rr(pr).top - RINGP - 8 - a.offsetHeight) - y; if (free <= 0) return;
-    var hd = parseFloat(getComputedStyle($('#cv')).getPropertyValue('--hdr')) || 66, t = off(sp.firstElementChild), b = off(vis) + vis.offsetHeight,
+    var m0 = parseFloat(sp.style.marginTop) || 0, y = off(a), free = Math.floor(rr(pr).top - RINGP - rgap(cv.classList.contains('cs-v')) - a.offsetHeight) - y; if (free <= 0) return;
+    var ap = airPh(), h2 = ap && $('.h2', sp), hd = ap ? hdInk() : parseFloat(getComputedStyle($('#cv')).getPropertyValue('--hdr')) || 66, t = h2 ? txInk(h2, off(h2))[0] : off(sp.firstElementChild), b = off(vis) + vis.offsetHeight,
         d = Math.max(-m0, Math.min(free, Math.round((y + free - b - (t - hd)) / 2)));
     sp.style.marginTop = (m0 + d) + 'px'; cv.style.marginTop = ((parseFloat(getComputedStyle(cv).marginTop) || 0) + free - d) + 'px';
   }
+  /* телефон: воздух (FR-SITE368; владелец 30.12, снимок главной на 360×560: «слишком прилепает друг к другу все»). Экран — столбик частей
+     между шапкой и кнопкой (на низком телефоне — между шапкой и кружком), и свободное место делят поровну все просветы, а не только верхний и
+     нижний. Меряем нарисованное, а не рамки строк: у строки рамка выше букв, у вкладки — место под палец, у шапки — поле под кнопками */
+  function airPh() { return CTAV && CV().m && SW() <= 600 && !!$('#bubble-probe'); }
+  function hdInk() { var r = rr($('.hdr .cta')); return r.top + r.height; }
+  /* верх прописных и низ строки у текста e, который стоит на высоте y (JetBrains Mono: прописные — 0,73 кегля) */
+  function txInk(e, y) { var c = getComputedStyle(e), f = parseFloat(c.fontSize), l = parseFloat(c.lineHeight) || 1.32 * f; return [y + l / 2 - 0.37 * f, y + e.offsetHeight - l / 2 + 0.36 * f]; }
+  /* P — части столбика [верх, низ], w — доли просветов: над первой, между соседними, под последней. Внутри просвет не шире AIRM своей доли —
+     на высоком телефоне части не разбегаются, остаток встаёт сверху и снизу. u — сколько px приходится на долю 1: меньше AIRN — тесно */
+  var AIRM = 40, AIRN = 22;
+  function airCol(top, bot, P, w) {
+    var n = P.length, F = bot - top, W = 0, G = [], i;
+    P.forEach(function (p) { F -= p[1] - p[0]; }); w.forEach(function (x) { W += x; }); G.u = F / W; G.w = W;
+    for (i = 1; i < n; i++) { G[i] = Math.min(G.u, AIRM) * w[i]; F -= G[i]; }
+    G[0] = F * w[0] / (w[0] + w[n]); G[n] = F - G[0]; return G;
+  }
+  /* верх кнопки, которая стоит над кружком (одинаково на всех экранах, FR-SITE346) */
+  function ctaY(a) { return Math.floor(rr($('#bubble-probe')).top - RINGP - rgap() - a.offsetHeight); }
+  /* экраны пути: заголовок — вкладки — сцена — подпись. Подпись — при сцене: к ней на треть ближе. Тесно — ниже сама сцена, но не ниже pathPm.
+     На четырёх экранах всё одинаково: сцена продолжается (FR-SITE207). Отступы ставит mobLayout — sp._air: над группой, над вкладками, над кнопкой */
+  function pathAir(it, o, low) {
+    var fr = o.sp.closest('.frame'), Y = function (e) { return frOff(e, fr).y; }, px = function (e, k) { return parseFloat(getComputedStyle(e)[k]) || 0; }, pk = $('.pbx-pick', o.pbx), st = $('.pbx-stage', o.pbx),
+        cp = $('.pbx-cap', o.pbx), B = $$('button', pk), lb = B[B.length - 1].lastElementChild, h = $('.h2', o.txt), k = $('.kicker', o.txt), h0 = st.offsetHeight, ph = h0, w = [1.1, 1, 1, 0.66, 1],
+        top = hdInk(), bot = low ? rr($('#bubble-probe')).top - RINGP : ctaY(o.cv.firstElementChild), t = txInk(h, Y(h)), P, G, m, r, cut;
+    if (k && k.offsetHeight) t[0] = txInk(k, Y(k))[0];
+    P = [t, [Y(B[0].firstElementChild), txInk(lb, Y(lb))[1]], [Y(st) + 3, Y(st) + ph - 3], txInk(cp, Y(cp))]; G = airCol(top, bot, P, w);
+    if (G.u < AIRN && (cut = Math.min(ph - pathPm(o.pbx), Math.ceil((AIRN - G.u) * G.w))) > 0) { ph -= cut; P[2][1] -= cut; P[3][0] -= cut; P[3][1] -= cut; G = airCol(top, bot, P, w); }
+    m = [Math.max(0, px(o.sp, 'marginTop') + top + G[0] - t[0]), px(o.vis, 'marginTop') + G[1] - (P[1][0] - P[0][1]), px(pk, 'marginBottom') + G[2] - (P[2][0] - P[1][1]), px(cp, 'marginTop') + G[3] - (P[3][0] - P[2][1])];
+    r = m.map(Math.round); m = m[0] + m[1] + m[2] + m[3] - r[0] - r[1] - r[2] - r[3] + G[4] - (Y(cp) + cp.offsetHeight - (h0 - ph) - P[3][1]);
+    it.forEach(function (q) { q.pbx.style.setProperty('--ph', ph + 'px'); q.pbx.style.setProperty('--pkm', r[2] + 'px'); q.pbx.style.setProperty('--cpm', r[3] + 'px'); q.sp._air = [r[0], r[1], m]; });
+  }
+  /* диагностика: заголовок — уровень — радар — шкала — подпись. Уровень держится радара, подпись — шкалы */
+  function matAir(sp, vis, cv, low) {
+    var fr = sp.closest('.frame'), Y = function (e) { return frOff(e, fr).y; }, h = $('.h2', sp), k = $('.kicker', sp), nm = $('.lvnow', vis), rd = $('#radar', vis), br = $('.lvbar', vis), cp = $('.rd-cap', vis),
+        w = [1.1, 1, 0.5, 0.8, 0.5, 1], top = hdInk(), bot = low ? rr($('#bubble-probe')).top - RINGP : ctaY(cv.firstElementChild), E = [vis, nm, br, cp], K = ['marginTop', 'marginBottom', 'marginTop', 'marginTop'], P, G, rh;
+    function see() {
+      var t = txInk(h, Y(h)), v = Y(vis) - rr(vis).top, q = rr(rd), n = nm.firstElementChild, c = cp.firstElementChild; if (k && k.offsetHeight) t[0] = txInk(k, Y(k))[0];
+      /* поля рисунка радара сверху и снизу — 6 и 7 % его высоты (viewBox) */
+      P = [t, txInk(n, Y(n)), [v + q.top + 0.06 * q.height, v + q.top + 0.926 * q.height], [Y(br), Y(br) + br.offsetHeight], txInk(c, Y(c))]; return q.height;
+    }
+    sp.style.rowGap = '0px'; rh = see(); G = airCol(top, bot, P, w);
+    if (G.u < AIRN && rh > 96) { rd.style.maxHeight = Math.max(96, Math.floor(rh - (AIRN - G.u) * G.w / 0.866)) + 'px'; see(); G = airCol(top, bot, P, w); }
+    sp.style.marginTop = Math.max(0, Math.round((parseFloat(sp.style.marginTop) || 0) + top + G[0] - P[0][0])) + 'px';
+    E.forEach(function (e, i) { e.style[K[i]] = ((parseFloat(getComputedStyle(e)[K[i]]) || 0) + G[i + 1] - (P[i + 1][0] - P[i][1])).toFixed(1) + 'px'; });
+    if (!low) { cv.style.marginTop = '0px'; cv.style.marginTop = (bot - Y(cv.firstElementChild)) + 'px'; }
+  }
   /* поджатие снято — зазоры, отступ под надзаголовком и высота радара из стилей (перед каждой раскладкой) */
-  function liftOff(sp) { var k = $('.kicker', sp), rd = $('#radar', sp); sp.style.rowGap = ''; if (k) k.style.marginBottom = ''; if (rd) rd.style.maxHeight = ''; }
+  function liftOff(sp) { var k = $('.kicker', sp), rd = $('#radar', sp); sp.style.rowGap = ''; if (k) k.style.marginBottom = ''; if (rd) { rd.style.maxHeight = ''; $$('.lvnow, .lvbar, .rd-cap', sp).forEach(function (e) { e.style.margin = ''; }); } }
   /* запасной ход (FR-SITE232, прежний FR-SITE230): кнопку по центру не поднять над кружком и поджатием (375×548 — iPhone SE в Safari с
      панелями) — она встаёт левее, ровно настолько, чтобы её скруглённый край был не ближе 8 px к кольцу кружка; у левого края колонки
      места не хватает — плотнее (--ck) ровно настолько, насколько нужно; не хватает и так — по центру, кружок заходит на неё (FR-SITE217).
@@ -2991,7 +3059,7 @@
     cv.classList.remove('cta-x'); cv.style.removeProperty('--cx'); cv.style.removeProperty('--ck');
     var a = cv.firstElementChild, pr = $('#bubble-probe'), fr = cv.closest('.frame'), inn = cv.closest('.inner');
     if (off || !a || !fr || !inn || !pr || !pr.offsetWidth || !a.offsetWidth || !CTAV || !CV().m || bubTop(sl) == null) return;
-    var b = rr(pr), bx = b.left + b.width / 2, by = b.top + b.height / 2, R = b.width / 2 + RINGP + 8, cl = frOff(inn, fr).x,
+    var b = rr(pr), bx = b.left + b.width / 2, by = b.top + b.height / 2, R = b.width / 2 + RINGP + rgap(), cl = frOff(inn, fr).x,
         h = a.offsetHeight, rc = h / 2, dy = Math.abs(frOff(a, fr).y + rc - by);
     if (dy >= R + rc) return;
     var x1 = bx - Math.sqrt((R + rc) * (R + rc) - dy * dy) + rc, x0 = frOff(a, fr).x, w0 = a.offsetWidth;
@@ -3031,15 +3099,16 @@
   function pathFit(phone) {
     var it = $$('.sc-s .split').map(function (sp) { var vis = $('.vis', sp); return { sp: sp, vis: vis, txt: vis && vis.previousElementSibling, pbx: vis && $('.pbx', vis), cv: $('.cta-v', sp), sl: sp.closest('.slide') }; })
       .filter(function (o) { return o.vis && o.txt && o.pbx; });
-    it.forEach(function (o) { o.pbx.style.removeProperty('--ph'); o.txt.style.minHeight = ''; o.sp._vm = null; liftOff(o.sp); });
+    it.forEach(function (o) { ['--ph', '--pkm', '--cpm'].forEach(function (k) { o.pbx.style.removeProperty(k); }); o.txt.style.minHeight = ''; o.sp._vm = o.sp._air = null; liftOff(o.sp); });
     if (!it.length || !phone) return;
     pkFit(true);
     var th = 0, o = it[0], fr = o.sp.closest('.frame'), bt = bubTop(o.sl), low = lowPh();
-    if (low) it.forEach(function (q) { ctaBot(q.sl, q.cv, true); });
+    if (low) it.forEach(function (q) { if (ctaBot(q.sl, q.cv, true) == null) low = false; });
     it.forEach(function (q) { th = Math.max(th, q.txt.offsetHeight); });
     it.forEach(function (q) { q.txt.style.minHeight = th + 'px'; });
     if (!fr || bt == null) return;
     o.sp.style.marginTop = '0px'; o.vis.style.marginTop = ''; if (o.cv) o.cv.style.marginTop = '';
+    if (airPh() && o.cv && o.cv.offsetHeight) { pathAir(it, o, low); return; }
     var last = o.cv && o.cv.offsetHeight && !low ? o.cv : o.vis, ex = frOff(last, fr).y + last.offsetHeight - bt;
     if (ex > 0) {
       var m1 = parseFloat(getComputedStyle(o.vis).marginTop) || 0, m2 = o.cv ? parseFloat(getComputedStyle(o.cv).marginTop) || 0 : 8,
@@ -3128,6 +3197,9 @@
       if (sp.classList.contains('vis-top')) {
         /* кнопка по центру под рисунком, кружок её задевает — группа плотнее (FR-SITE232; у четырёх экранов пути — pathFit) */
         if (low) low = ctaBot(sl, cv0, true) != null;
+        /* телефон (FR-SITE368): просветы посчитаны по всему столбику — экраны пути (pathAir) и диагностика (matAir) */
+        if (sp._air) { sp.style.marginTop = sp._air[0] + 'px'; vis.style.marginTop = sp._air[1] + 'px'; if (low) ctaBot(sl, cv0, true); else cv0.style.marginTop = sp._air[2] + 'px'; return; }
+        if (airPh() && sl.id === 'maturity') { matAir(sp, vis, cv0, low); if (low) ctaBot(sl, cv0, true); return; }
         if (CTAV && sl && !sl.classList.contains('sc-s') && !low) ctaLift(sl, sp, txt, vis, cv0);
         var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot = function () {
               var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight && !(low && c === cv0)) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },
@@ -3203,6 +3275,8 @@
         room = bw - (phone ? 0.2 : 0.4) * rem;
     p.removeChild(pr);
     if (!phone) root.classList.toggle('pk-col', col);
+    /* телефон (FR-SITE368): колонка — по длинному из двух своих слов, между колонками — не меньше 12 px; под это и кегль, до 11 px */
+    if (phone && SW() <= 600 && CTAV) { p.appendChild(pr); var all = lab, j; w = 0; for (j = 0; j < 5; j++) { lab = [all[j], all[j + 5]]; w += tw(11, 0) - 1; } p.removeChild(pr); room = p.clientWidth - 48; }
     if (col && w > room) { var f = Math.max(7, Math.floor(fs * room / w * 10) / 10); picks.forEach(function (x) { x.style.setProperty('--pkf', f + 'px'); }); }
   }
   /* размер сцены поменялся (новая раскладка — окно, масштаб, шрифт, язык) — собрать её заново под новый размер (FR-SITE249; владелец
@@ -3828,7 +3902,7 @@
      иные операции»): по середине карточки, чуть выше, подпись под цилиндром. Возвращает места: ИИ-сотрудник (ax, ay, R), цилиндр
      (dw, dh), системы P */
   function dpGeo(W, H) {
-    var g = agGeo(W, H), dh = Math.round(g.rh * (g.vt ? 0.72 : 0.8)), dw = Math.round(dh * 0.84);
+    var g = agGeo(W, H), dh = Math.round(g.rh * (g.vt ? (airPh() ? 0.64 : 0.72) : 0.8)), dw = Math.round(dh * 0.84);
     g.dw = dw; g.dh = dh;
     /* столбик систем — у края вкладок (FR-SITE267; владелец 06.12: «не надо так линии… прям ужимать, дай простор… до границ меню»):
        внешний край самой широкой на своей стороне (цилиндр или подпись под ним) — у края, пунктир от кольца — длиннее. Ширину подписи
@@ -4946,11 +5020,15 @@
      под рисунками. На телефоне группа встаёт по середине места над кружком, как у других экранов (mobLayout) */
   function fitPricing() {
     var sl = $('#pricing'), fr = $('#pricing .frame'), inn = fr && fr.firstElementChild, card = $('#pricing .pb-card'), cv = $('#pricing .cta-v'); if (!inn || !card) return;
-    prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = ''; if (cv) { ctaOff(cv); ctaClear(sl, cv, true); }
+    prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = inn.style.rowGap = card.parentNode.style.marginTop = ''; if (cv) { ctaOff(cv); ctaClear(sl, cv, true); }
     var m = CV().m, low = !!cv && lowPh() && ctaBot(sl, cv, true) != null, side = card.parentNode, bot = prRoom(card, fr), top = (parseFloat(getComputedStyle($('#cv')).getPropertyValue('--hdr')) || 66) + 14, q, z, h, n0, n1, i,
-        over = function () { return Math.max(0, fr.scrollHeight - fr.clientHeight, low ? frOff(side, fr).y + side.offsetHeight - bubTop(sl) : m && cv ? ctaNeed(sl, cv) : 0, bot != null ? side.offsetHeight - (bot - top) : 0); };
+        off = function (e) { return frOff(e, fr).y; }, air = m && !!cv && airPh(), h2 = $('#pricing .h2'), t0 = air && hdInk(), t1 = air && (low ? rr($('#bubble-probe')).top - RINGP : ctaY(cv.firstElementChild)), aw = 3.1, G2,
+        over = function () { if (air) { var c = txInk(h2, 0); return Math.max(0, Math.ceil(c[1] - c[0] + side.offsetHeight + 20 * aw - t1 + t0)); } return Math.max(0, fr.scrollHeight - fr.clientHeight, low ? frOff(side, fr).y + side.offsetHeight - bubTop(sl) : m && cv ? ctaNeed(sl, cv) : 0, bot != null ? side.offsetHeight - (bot - top) : 0); };
     fitPrices();
     n0 = over();
+    /* низкий телефон (FR-SITE368): над кружком рамке тесно и плотной — её нижний угол уходит под кружок (владелец 30.12: «это ок если
+       заходит под кружок»), строка «Нужен закрытый контур?» — выше него */
+    if (air && low && n0 > 0) { sl.style.setProperty('--pq', '1'); if (over() > 0) { t1 += 16; aw = 2.1; } sl.style.removeProperty('--pq'); n0 = over(); }
     if (n0 > 0) {
       sl.style.setProperty('--pq', '1'); n1 = over();
       if (n1 <= 0) {
@@ -4966,7 +5044,14 @@
       if (G && SW() >= 1024) deskSide(side.parentNode, $('#pricing .pr-h'), side, false, side._g);
       return;
     }
-    var off = function (e) { return frOff(e, fr).y; }, last = low ? side : cv && cv.offsetHeight ? cv : card, bt = bubTop(sl), y = off(last) + last.offsetHeight,
+    /* телефон: шапка — заголовок — рамка — кнопка, просветы поровну (airCol) */
+    if (air) {
+      inn.style.rowGap = '0px'; h = txInk(h2, off(h2)); q = off(side); G2 = airCol(t0, t1, [h, [q, q + side.offsetHeight]], [1.1, 1, aw > 3 ? 1 : 0]);
+      inn.style.marginTop = Math.max(0, Math.round(t0 + G2[0] - h[0])) + 'px'; side.style.marginTop = Math.round(G2[1] - q + h[1]) + 'px';
+      if (low) ctaBot(sl, cv, true); else { cv.style.marginTop = '0px'; cv.style.marginTop = (t1 - off(cv.firstElementChild)) + 'px'; }
+      return;
+    }
+    var last = low ? side : cv && cv.offsetHeight ? cv : card, bt = bubTop(sl), y = off(last) + last.offsetHeight,
         lim = bt != null ? bt : fr.clientHeight - (parseFloat(getComputedStyle(fr).paddingBottom) || 0), sh = Math.floor((lim - y) / 2);
     if (cv) cv.style.marginTop = '';
     if (sh > 0) { inn.style.marginTop = sh + 'px'; n1 = over(); if (n1 > 0) inn.style.marginTop = Math.max(0, sh - Math.ceil(n1)) + 'px'; }
