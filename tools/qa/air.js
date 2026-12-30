@@ -21,7 +21,7 @@ function column(id) {
   const head = document.querySelector('#head'), bub = document.documentElement.classList.contains('has-bubble'), H = R(head), ring = { x: H.left + H.width / 2, y: H.top + H.height / 2, r: H.width / 2 + 5 * k };
   box('шапка', document.querySelector('.hdr .cta'));
   if (id === 'hero') box('плашка', document.querySelector('.speaker'));
-  if (id === 'start') out.push(['лицо', H.top, H.bottom]);
+  if (id === 'start') box('плашка', document.querySelector('.speaker'));
   text('надзаголовок', q('.kicker')); text('заголовок', q('h1, h2'));
   const pk = q('.pbx-pick');
   if (shown(pk)) { const B = [...pk.children]; out.push(['вкладки', Math.min(...B.map(b => R(b.querySelector('i')).top)), Math.max(...B.map(b => ink(lines(b))[1]))]); }
@@ -65,7 +65,7 @@ if (require.main === module) (async () => {
     for (const [n, t, z] of r.parts) {
       const g = pb == null ? null : t - pb;
       line += (g == null ? '' : ' ←' + g.toFixed(0) + '→ ') + n + ' ' + (z - t).toFixed(0);
-      if (g != null && g < 10 && n !== 'кружок' && pn !== 'лицо' && pn !== 'кружок' && !(n === 'надзаголовок' && pn === 'лицо')) bad.push(`${s} ${l} ${id}: ${pn} → ${n} ${g.toFixed(1)} px`);
+      if (g != null && g < 10 && n !== 'кружок' && pn !== 'кружок') bad.push(`${s} ${l} ${id}: ${pn} → ${n} ${g.toFixed(1)} px`);
       if (pb == null || z > pb) { pb = z; pn = n; }
     }
     if (r.under.length) bad.push(`${s} ${l} ${id}: слова под кружком на ${Math.max(...r.under)} px`);
