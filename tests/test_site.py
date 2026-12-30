@@ -4714,6 +4714,23 @@ def test_everything_is_centred():
     assert ".burger i { width: 14px; height: 2px;" in html and ".burger i::before { content: none; }" in html
 
 
+def test_one_file_pages_still_build():
+    """tools/qa/onefile.py и onefile_case.py: владелец смотрит главную и кейс одним файлом до выкладки («где хтмл дай мне», 24.12). Окно методологии
+    добавило портрет — и сборка главной тихо сломалась: заметили только 30.12, перед показом. Здесь — та же сборка без роликов и сети: всё, что
+    страница берёт со своего домена, лежит внутри файла."""
+    qa = os.path.join(_ROOT, "tools", "qa")
+    if qa not in sys.path:
+        sys.path.insert(0, qa)
+    import onefile
+    keep = onefile.fonts, onefile.clip
+    try:
+        onefile.fonts, onefile.clip = (lambda: ""), (lambda p: b"x")
+        page = onefile.build()
+    finally:
+        onefile.fonts, onefile.clip = keep
+    assert page.count("--one-face:url(") == 1 and page.count("var(--one-face)") == 2 and '"/andre_ai.jpg"' not in page
+
+
 def test_render_everything_is_centred():
     """FR-SITE365 в Chromium: tools/qa/centered.js меряет нарисованное, а не рамки. Шапка, первый экран, окно, письмо, поиск и страница кейса — ничего не
     сдвинуто больше чем на 0,6 px; все размеры и экраны — тот же скрипт без --quick."""

@@ -149,8 +149,10 @@ def build():
     s = swap(s, ", viewport-fit=cover", "")
     s = swap(s, "((navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en')", "'ru'")
 
-    # портрет в файле один раз — фоном лица; роликам его передаёт строка скрипта ниже
-    s = swap(s, 'url("/andre_ai.jpg")', 'url("%s")' % uri("andre_ai.jpg", "image/jpeg"))
+    # портрет в файле один раз — переменной: он и фон лица, и кружок в окне методологии; роликам его передаёт строка скрипта ниже
+    s = swap(s, "<style id=\"one-font\">", '<style>:root{--one-face:url("%s")}</style>\n<style id="one-font">' % uri("andre_ai.jpg", "image/jpeg"))
+    s = swap(s, 'url("/andre_ai.jpg")', "var(--one-face)")
+    s = swap(s, "url(/andre_ai.jpg)", "var(--one-face)")
     s = swap(s, 'poster="/andre_ai.jpg"', "data-one-poster", 2)
     s = swap(s, 'src="/assets/ait-logo.png"', 'src="%s"' % uri("assets/ait-logo.png", "image/png"), 2)   # шапка и обложка книги в окне плейбука
 
