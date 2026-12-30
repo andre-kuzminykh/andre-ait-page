@@ -47,6 +47,8 @@ FR-SITE150…164 (владелец 30.11, озвучка) — главная б�
             вопросы справа; финал «Масштабируйте бизнес без роста штата» и путь на чёрном; поиск кейсов по задаче и по
             сайту; лендинг ИИ-стратегии и «Обо мне» собираются из главной; лицо не обрезается на широких экранах.
 """
+import base64
+import gzip
 import html as html_lib
 import json
 import os
@@ -4758,9 +4760,17 @@ def test_one_file_pages_still_build():
     try:
         onefile.fonts, onefile.clip = (lambda: ""), (lambda p: b"x")
         page = onefile.build()
+        import onefile_all   # весь сайт одним файлом (владелец 30.12: «как мне все посмотреть? хтмл дашь?»): в нём всё новое, а не прежний сайт
+        every = onefile_all.build()
     finally:
         onefile.fonts, onefile.clip = keep
     assert page.count("--one-face:url(") == 1 and page.count("var(--one-face)") == 2 and '"/andre_ai.jpg"' not in page
+    for lang in ("ru", "en"):
+        for part in ["k-%s-%d" % (lang, i) for i in range(20)] + ["p-%s-%s" % (k, lang) for k in ("cases", "about", "ai-strategy")]:
+            assert every.count('id="%s"' % part) == 1, part
+    where = json.loads(re.search(r'id="one-where">(.*?)</script>', every).group(1))
+    raw = gzip.decompress(base64.b64decode(re.search(r'id="k-ru-%d">(.*?)</script>' % (where["m09-01"] // 50), every).group(1))).decode()
+    assert "неявки в стоматологии" in raw.split("\x01")[where["m09-01"] % 50].split("</title>")[0], "кейс лежит там, где его ищет страница"
 
 
 def test_render_reduced_motion_radar_is_on_the_last_level():
