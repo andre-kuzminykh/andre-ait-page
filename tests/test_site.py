@@ -2867,6 +2867,9 @@ def test_reduced_motion_has_no_transitions_that_delay_layout():
     assert "*, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition: none !important; }" in rm
     assert "transition-duration: 0.001s" not in css
     assert "transitionend" not in html, "конца перехода никто не ждёт — без переходов ничего не зависает"
+    # ред. 30.12: радар «Диагностики» — сразу на последнем уровне, как его название и подпись
+    assert ".slide.on .lvbar span::after { animation-delay: 0s; }" in rm, "шкала уровней — сразу вся"
+    assert "rd.setCurrentTime(RM ? 10 : 0); } catch (e) {} if (RM) rd.pauseAnimations(); else rd.unpauseAnimations();" in html
 
 
 def test_cta_clears_the_bubble_on_short_phones():
@@ -4729,6 +4732,27 @@ def test_one_file_pages_still_build():
     finally:
         onefile.fonts, onefile.clip = keep
     assert page.count("--one-face:url(") == 1 and page.count("var(--one-face)") == 2 and '"/andre_ai.jpg"' not in page
+
+
+def test_render_reduced_motion_radar_is_on_the_last_level():
+    """NFR-SITE120, ред. 30.12. С «уменьшением движения» название уровня и подпись сразу были последними («AI-NATIVE», «Процессы выстроены вокруг
+    ИИ»), а фигура ещё десять секунд росла с первого уровня, и горела одна полоска из пяти. Теперь всё — на последнем уровне и стоит."""
+    e = _env()
+    js = r"""() => { const s = document.querySelector('#maturity'), p = s.querySelector('#radar .rp'), at = q => [...s.querySelectorAll(q)].findIndex(x => +getComputedStyle(x).opacity > 0.9);
+      const last = p.querySelector('animate[attributeName="points"]').getAttribute('values').split(';').pop().split(/[ ,]/).map(Number), now = [...p.animatedPoints].flatMap(q => [q.x, q.y]);
+      return { on: s.classList.contains('on'), name: at('.lvnow span'), cap: at('.rd-cap span'), off: Math.max(...last.map((v, i) => Math.abs(v - now[i]))),
+        bars: [...s.querySelectorAll('.lvbar span')].map(x => new DOMMatrix(getComputedStyle(x, '::after').transform).a) }; }"""
+    for size, path in (((390, 664), "/?lang=ru#maturity"), ((1440, 900), "/?lang=en#maturity")):
+        ctx = e["browser"].new_context(viewport={"width": size[0], "height": size[1]}, reduced_motion="reduce")
+        try:
+            pg = ctx.new_page()
+            pg.goto(e["base"] + path, wait_until="load")
+            pg.wait_for_function("() => document.querySelector('#maturity').classList.contains('on')", timeout=8000)
+            pg.wait_for_timeout(700)
+            got = pg.evaluate(js)
+            assert got["name"] == 4 and got["cap"] == 4 and got["off"] < 0.2 and got["bars"] == [1] * 5, (size, got)
+        finally:
+            ctx.close()
 
 
 def test_render_everything_is_centred():

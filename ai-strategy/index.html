@@ -1451,6 +1451,7 @@
      телефона), получала прежнее значение — ИИ-сотрудник вставал в разных местах «Плейбука» и «Установки» (375×812, 360×760) */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition: none !important; }
+    .slide.on .lvbar span::after { animation-delay: 0s; }   /* шкала уровней — сразу вся, как и название уровня */
   }
 </style>
 </head>
@@ -3892,7 +3893,8 @@
   }
   /* радар и шкала — с первого уровня */
   function radarRun(rd) {
-    try { rd.setCurrentTime(0); } catch (e) {} rd.unpauseAnimations();
+    /* без движения — сразу последний уровень: название и подпись и так на нём, а фигура росла к нему ещё десять секунд (NFR-SITE120) */
+    try { rd.setCurrentTime(RM ? 10 : 0); } catch (e) {} if (RM) rd.pauseAnimations(); else rd.unpauseAnimations();
     $$('.lvnow span, .rd-cap span').forEach(function (n) { n.style.animation = 'none'; void n.offsetWidth; n.style.animation = ''; });
     /* заливка шкалы — псевдоэлементы: перезапуск — через класс на самой шкале */
     var lb = $('.lvbar'); if (lb) { lb.classList.add('rs'); void lb.offsetWidth; lb.classList.remove('rs'); }
