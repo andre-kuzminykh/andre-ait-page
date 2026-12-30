@@ -348,7 +348,15 @@ PB_CSS = r'''  /* ===== лендинг ИИ-стратегии: номер ша�
   @container stage (max-width:767px) { .vc-lines li, .pm-s { font-size: 12px; } .ag-t { font-size: 13.5px; padding-right: 0; } .ag-m { position: static; grid-column: 2; }
     .ag-f { grid-column: 1 / -1; } .ag-f span { font-size: 11px; } .ag-c { padding: 0.8rem 0.9rem; gap: 0.35rem 0.8rem; } .vc { padding: 1.1rem 1rem; } }
   /* невысокий телефон: два агента из трёх и две строки интервью из четырёх — экран не листается внутри */
-  @container stage (max-width:767px) and (max-height:799px) { .ag-c:nth-child(3), .vc-lines li:nth-child(4) { display: none; } .pm { gap: 0.6rem; } .pm-lane { padding: 0.75rem 0.85rem 0.85rem; } }'''
+  @container stage (max-width:767px) and (max-height:859px) { .ag-c:nth-child(3) { display: none; } }
+  @container stage (max-width:767px) and (max-height:799px) { .vc-lines li:nth-child(4) { display: none; } .pm { gap: 0.6rem; } .pm-lane { padding: 0.75rem 0.85rem 0.85rem; } }
+  /* …а с панелями браузера (390 × 664, 360 × 560) — ещё короче: ссылка и кнопка над карточками стояли вплотную к ним (FR-SITE368) */
+  @container stage (max-width:600px) and (max-height:700px) { .vc-lines li:nth-child(3) { display: none; } }
+  /* у радара здесь меньше места, чем на главной: над ним ещё и кнопка */
+  @container stage (max-width:600px) { #cv #maturity #radar { max-height: min(calc(100cqh - 410px), calc(55cqw - 13px)); } }
+  @container stage (max-width:600px) and (max-height:631px) { .ag-c:nth-child(2), .pm-lane:nth-child(2) { display: none; } }
+  /* подпись под картой стояла под кружком с лицом: буквы из-под него не прочесть */
+  @container stage (max-width:600px) { .pm-n { display: none; } }'''
 
 PB_EN = {
     'pb.nav1': 'How it works', 'pb.nav5': 'Andre AI', 'pb.h1': 'Where to <span class="go">start</span>', 'pb.h2': 'with <span class="pv">AI</span>?',
@@ -530,7 +538,13 @@ CV_CSS = r'''  /* ===== «Обо мне»: цифры в шапке, больш�
   @keyframes cvIn { to { opacity: 1; transform: none; } }
   .cv-soc { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem; margin-top: 0.4rem; }
   .cv-soc a { color: var(--tx3); font-size: 18px; transition: color 0.2s, transform 0.2s; } .cv-soc a:hover { color: #fff; transform: translateY(-1px); }
-  @container stage (max-width:767px) { .cv-facts b { font-size: 16px; } .cv-facts { gap: 0.4rem 1rem; } .cvl li { font-size: 12.5px; padding: 0.6rem 0.75rem; } .cvm-l { margin-bottom: 0.8rem; } }'''
+  @container stage (max-width:767px) { .cv-facts b { font-size: 16px; } .cv-facts { gap: 0.4rem 1rem; } .cvl li { font-size: 12.5px; padding: 0.6rem 0.75rem; } .cvm-l { margin-bottom: 0.8rem; } }
+  /* телефон (FR-SITE368): три цифры — в один ряд, подпись под цифрой — в две строки, фото — по месту под текст. Раньше на 390 × 664 имя заходило
+     под плашку с голосом, а «Резюме» — за низ экрана */
+  @container stage (max-width:600px) { #cv { --heroH: max(40cqh, min(62cqh, 100cqh - 330px)); } #hero .hero-txt { gap: 0.8rem; }
+    .cv-facts { display: grid; grid-template-columns: repeat(3, auto); gap: 0 1.1rem; } .cv-facts span { max-width: 7.4rem; text-align: center; text-wrap: balance; font-size: 9.5px; letter-spacing: 0.08em; } }
+  /* низкий телефон (360 × 560): третий пункт роли уходил за низ экрана */
+  @container stage (max-width:600px) and (max-height:631px) { .cvl li:nth-child(3) { display: none; } }'''
 
 CV_EN = {
     'cv.n1': 'Now', 'cv.n2': 'Consulting', 'cv.n3': 'Startups', 'cv.n4': 'Sber', 'cv.n5': 'Education', 'cv.home': 'Andre AI Technologies',

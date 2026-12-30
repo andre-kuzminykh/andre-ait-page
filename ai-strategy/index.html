@@ -178,7 +178,15 @@
   @container stage (max-width:767px) { .vc-lines li, .pm-s { font-size: 12px; } .ag-t { font-size: 13.5px; padding-right: 0; } .ag-m { position: static; grid-column: 2; }
     .ag-f { grid-column: 1 / -1; } .ag-f span { font-size: 11px; } .ag-c { padding: 0.8rem 0.9rem; gap: 0.35rem 0.8rem; } .vc { padding: 1.1rem 1rem; } }
   /* невысокий телефон: два агента из трёх и две строки интервью из четырёх — экран не листается внутри */
-  @container stage (max-width:767px) and (max-height:799px) { .ag-c:nth-child(3), .vc-lines li:nth-child(4) { display: none; } .pm { gap: 0.6rem; } .pm-lane { padding: 0.75rem 0.85rem 0.85rem; } }
+  @container stage (max-width:767px) and (max-height:859px) { .ag-c:nth-child(3) { display: none; } }
+  @container stage (max-width:767px) and (max-height:799px) { .vc-lines li:nth-child(4) { display: none; } .pm { gap: 0.6rem; } .pm-lane { padding: 0.75rem 0.85rem 0.85rem; } }
+  /* …а с панелями браузера (390 × 664, 360 × 560) — ещё короче: ссылка и кнопка над карточками стояли вплотную к ним (FR-SITE368) */
+  @container stage (max-width:600px) and (max-height:700px) { .vc-lines li:nth-child(3) { display: none; } }
+  /* у радара здесь меньше места, чем на главной: над ним ещё и кнопка */
+  @container stage (max-width:600px) { #cv #maturity #radar { max-height: min(calc(100cqh - 410px), calc(55cqw - 13px)); } }
+  @container stage (max-width:600px) and (max-height:631px) { .ag-c:nth-child(2), .pm-lane:nth-child(2) { display: none; } }
+  /* подпись под картой стояла под кружком с лицом: буквы из-под него не прочесть */
+  @container stage (max-width:600px) { .pm-n { display: none; } }
   /* page:css:end */
   *, *::before, *::after { box-sizing: border-box; }
   /* жёсткий холст: компьютер 1280 по ширине, телефон 390; размер окна меняет только масштаб */
@@ -2743,7 +2751,8 @@
           bub = $('#bubble-probe'), bt = (bub ? rr(bub).top : lim) - 12;
       /* дорожная карта — по свободному месту до кружка-аватарки (кружок не закрывает нижний этап); места мало — до низа экрана */
       if (road) road.style.height = Math.round(Math.max(270, Math.min(440, (bt - (t0 + tH + GAP) - 8 >= 270 ? bt : lim) - (t0 + tH + GAP) - 8))) + 'px';
-      var vb = visBox(vis), v0 = off(vis), m = t0 + tH + GAP - (v0 + vb.t);
+      var vb = visBox(vis); if (fill) { vb.t = 0; vb.b = vis.offsetHeight; } /* у карточки край — рамка: по содержимому она заходила на ссылку над ней */
+      var v0 = off(vis), m = t0 + tH + GAP - (v0 + vb.t);
       /* не выходим за экран (и рамкой рисунка тоже) — иначе он начнёт прокручиваться; отступ от текста не меньше 12 px */
       var over = Math.max(v0 + m + vb.b - lim, v0 + m + vb.ext - H + 1); if (over > 0) m = Math.max(m - over, t0 + tH + 12 - (v0 + vb.t));
       if (Math.abs(m) > 0.5) vis.style.marginTop = Math.round(m) + 'px';

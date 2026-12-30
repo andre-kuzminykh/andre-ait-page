@@ -5,14 +5,18 @@
 «Andre AI | ИИ-консультант» со звуком слева, конверт «Написать» справа внизу, лента прогресса, кейсы и цены. Здесь проверяется,
 что страницы на диске совпадают со сборкой, что в них нет убранного владельцем и есть то, что он просил.
 
-Запуск: python3 tests/test_pages.py (зависимостей нет).
+Запуск: python3 tests/test_pages.py (зависимостей нет; проверка в Chromium — если есть Playwright).
 """
 import os
 import re
+import shutil
 import subprocess
 import sys
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [_ROOT, os.path.join(_ROOT, "tests")]
+import test_site as S  # noqa: E402
+
 PAGES = {"ai-strategy/index.html": "en", "ai-strategy/ru/index.html": "ru", "about/index.html": "en", "about/ru/index.html": "ru"}
 
 
@@ -115,11 +119,31 @@ def test_face_is_not_cropped_on_wide_screens():
         assert "html.head-big .head video { left: 0; width: 100%; object-position: 50% 18%; }" in s, rel
 
 
+def test_render_phone_cards_do_not_touch_the_link_above():
+    """FR-SITE368 в Chromium, та же просьба владельца 30.12 («слишком прилепает друг к другу все») на страницах, собранных из главной: на 390 × 664
+    имя в «Обо мне» заходило под плашку с голосом, «Резюме» — за низ экрана, ссылка «Начать» касалась карточки под ней. tools/qa/pages-air.js:
+    просветы от 10 px, последняя карточка — выше низа экрана."""
+    e = S._env()
+    node = shutil.which("node")
+    env = dict(os.environ, PORT=e["base"].rsplit(":", 1)[1].strip("/"))
+    if node and "NODE_PATH" not in env:
+        env["NODE_PATH"] = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    if not node or subprocess.run([node, "-e", "require('playwright')"], env=env, capture_output=True).returncode:
+        S._skip("нет Node или Playwright для него")
+    out = subprocess.run([node, os.path.join(_ROOT, "tools", "qa", "pages-air.js"), "390x664", "360x560"], env=env, capture_output=True, text=True).stdout
+    assert "экранов 56, тесно 0" in out, out[-1500:]
+
+
 if __name__ == "__main__":
-    n = 0
+    n = skipped = 0
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):
-            fn()
+            try:
+                fn()
+            except S.Skip as e:
+                skipped += 1
+                print("skip", name + ":", e)
+                continue
             print("ok  ", name)
             n += 1
-    print("\nВсе тесты страниц пройдены:", n)
+    print("\nВсе тесты страниц пройдены:", n, "(пропущено: %d)" % skipped if skipped else "")
