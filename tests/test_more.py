@@ -116,6 +116,9 @@ def test_window_texts_have_english_and_follow_the_owner():
     pages = _pages()
     assert '<span class="l">Готовые к работе</span><span class="l pv">ИИ-сотрудники</span>' in pages["deploy"].replace("\xa0", " ")
     assert "бесплатно" not in pages["maturity"] and "free" not in "".join(re.findall(r"'lm\.m\.[\w]+': '[^']*'", en))
+    # над кнопкой — что человек получит, а не сколько это займёт (владелец 30.12: «про 30 минут ничего не пиши», FR-SITE369)
+    assert ">Точный индекс и первые шаги<" in pages["maturity"].replace("\xa0", " ")
+    assert "'lm.m.n': 'Your exact index and first steps'" in en.replace("\xa0", " ")
     js = _part("/* page:more-js:start */", "/* page:more-js:end */")
     both = w + en + re.sub(r"/\*.*?\*/", " ", js, flags=re.S)
     for gone in ("Claude", "Codex", "n8n", "ChatGPT", "WhatsApp", "152-ФЗ", "защищённ", "под ключ", "ИИ-коуч", "IKEA", "ИКЕА", "…", "своим ключом", "own key", "own AI key"):

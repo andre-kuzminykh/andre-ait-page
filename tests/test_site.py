@@ -841,8 +841,8 @@ def test_every_stage_leads_into_the_product():
     assert "data-ask=" not in deck and "data-lead=" not in deck, "на экранах главной — одна кнопка, без вопроса и заявки"
     # лендинг ИИ-стратегии: вопрос «сначала диагностика?» перед интервью и плейбуком — как был; кнопки главной у него нет
     assert "strategy: ['" in html and "map: ['" in html and "platform: ['" not in html and 'data-ask="platform"' not in html
-    assert "'С ней карта процессов точнее. 30 минут, без звонков.', 'Сначала диагностика', 'Сразу к интервью']" in html
-    assert "'It makes the process map sharper. 30 minutes, no calls.', 'Assessment first', 'Straight to the interview']" in html
+    assert "'С ней карта процессов точнее. Онлайн, без\u00a0звонков.', 'Сначала диагностика', 'Сразу к интервью']" in html
+    assert "'It makes the process map sharper. Online, no\u00a0calls.', 'Assessment first', 'Straight to the interview']" in html
     assert "var df = k === 'strategy' || k === 'map', fh = df ? diagUrl() : entryUrl('strategy', curN());" in html
     assert """$$('[data-entry], [data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) {""" in html
     # из вопроса можно сразу к делу — теперь это интервью первого процесса и у «стратегии», и у «карты» (FR-SITE330)
@@ -1709,6 +1709,35 @@ def test_hero_has_no_subtitle():
     assert '<div class="hero-b st d2"><a class="btn cta-s" href="https://strategy.andre.technology/?pkg=interview' in txt
     assert txt.count("<button") == 1 and '<button type="button" class="link" data-more="hero" aria-haspopup="dialog"><span data-i18n="more">Узнать больше</span></button></div>' in txt
     assert "  .hero-sub { margin: 0;" in html and ".hero-sub.pb-sub" in _read("ai-strategy/index.html") and ".hero-sub.cv-sub" in _read("about/index.html")
+
+
+def test_nowhere_does_the_site_say_how_long_the_assessment_takes():
+    """FR-SITE369. Владелец 30.12 про строку «Точный индекс — за 30 минут» над кнопкой окна диагностики: «про 30 минут ничего не пиши…
+    Другое что-нибудь сделай». Полчаса — это цена, а не польза: ни на одной странице, ни в текстах для роликов, ни в записанных роликах
+    времени диагностики нет. Пробелы сводятся к обычным: строку в окне простой поиск не видел из-за неразрывного пробела."""
+    rx = re.compile(r"\b30[ -]?(?:минут|мин\b|minute|min\b)|полчаса|half an hour|half-hour|тридцат\w* минут|thirty[ -]minute", re.I)
+    home = _html()
+    # ленты кейсов — не про диагностику: там «за 30 минут вместо 4 часов» — это результат
+    for a, b in (("<!-- cases:mq:start -->", "<!-- cases:mq:end -->"), ("/* cases:mq-en:start */", "/* cases:mq-en:end */")):
+        home = home[:home.index(a)] + home[home.index(b):]
+    texts = {"index.html": home}
+    for rel in ("about/index.html", "about/ru/index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html", "partners/index.html", "privacy/index.html",
+                "privacy/ru/index.html", "terms/index.html", "terms/ru/index.html", "tools/build_pages.py", "VIDEO-SCRIPTS.md"):
+        texts[rel] = _read(rel)
+    for lang in ("ru", "en"):
+        for f in sorted(os.listdir(os.path.join(_ROOT, "assets/heads", lang))):
+            if f.endswith(".srt"):
+                texts["%s/%s" % (lang, f)] = _read("assets/heads/%s/%s" % (lang, f))
+    for rel, t in texts.items():
+        t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
+        t = re.sub(r"&nbsp;|\\u00a0|[\u00a0\u202f\u2009]", " ", t)
+        assert not rx.search(t), (rel, t[max(0, rx.search(t).start() - 60):rx.search(t).end() + 30])
+    # вместо времени — что человек получит и что звонков нет
+    flat = home.replace("\u00a0", " ").replace("&nbsp;", " ")
+    assert "ИИ-зрелости</span>: 35 вопросов. Дальше — интервью с командой" in flat and "maturity assessment: 35 questions. Then team interviews" in flat
+    assert "'С ней плейбук точнее. Онлайн, без звонков.'" in flat and "'It makes the playbook sharper. Online, no calls.'" in flat
+    pb = {k: _read("ai-strategy/%sindex.html" % k).replace("&nbsp;", " ") for k in ("", "ru/")}
+    assert "Онлайн, без звонков — и вы знаете, с чего начать<" in pb["ru/"] and "Online, no calls — and you know where to start<" in pb[""]
 
 
 def test_maturity_starts_with_where_to_begin_and_a_continuous_bar():

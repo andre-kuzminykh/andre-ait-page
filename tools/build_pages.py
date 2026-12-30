@@ -280,7 +280,7 @@ def pb_deck(home):
     strat_btn = '<a class="btn btn-s" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-ask="strategy"><span data-i18n="s4.cta">Построить ИИ-стратегию</span><i class="fa-solid fa-arrow-right"></i></a>'
     steps = (
         step('maturity', '01', 'pb.s1.k', 'Где вы сейчас', 'pb.s1.h', '<span class="l">Посмотрите,</span><span class="l">где вы <span class="go">сейчас</span></span>',
-             'pb.s1.p', '35 вопросов о бизнесе — уровень ИИ-зрелости по 7 измерениям за 30 минут.', radar, diag_btn) +
+             'pb.s1.p', '35 вопросов о бизнесе — и ваш уровень <span class="nw">ИИ-зрелости</span> по&nbsp;7&nbsp;измерениям.', radar, diag_btn) +
         step('voice', '02', 'pb.s2.k', 'Интервью', 'pb.s2.h', '<span class="l">Просто <span class="pv">расскажите</span>,</span><span class="l">как вы работаете</span>',
              'pb.s2.p', 'Голосом, как коллеге: откуда приходят клиенты, кто что делает, где всё застревает.', VOICE, strat_link) +
         step('procmap', '03', 'pb.s3.k', 'Процессы', 'pb.s3.h', '<span class="l">Ваш <span class="go">бизнес</span> —</span><span class="l">как <span class="pv">процессы</span></span>',
@@ -294,7 +294,7 @@ def pb_deck(home):
   <section class="slide scene" id="start" data-head="big" data-side="left" aria-label="Начните с диагностики" data-i18n-aria="pbstart">
     <div class="hero-txt">
       <h2 class="h1 glow st"><span class="l" data-i18n="pb.f1"><span class="go">Начните</span></span><span class="l" data-i18n="pb.f2">с <span class="pv">диагностики</span></span></h2>
-      <p class="hero-sub st d1" data-i18n="pb.fp">30 минут, без звонков — и вы знаете, с чего начать</p>
+      <p class="hero-sub st d1" data-i18n="pb.fp">Онлайн, без звонков — и вы знаете, с&nbsp;чего&nbsp;начать</p>
       <a class="btn st d2" href="https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/" data-href-ru="https://maturity.andre.technology/?lang=ru"><span data-i18n="hero.cta">Бесплатная <span class="pv">ИИ-диагностика</span></span><i class="fa-solid fa-arrow-right"></i></a>
     </div>
   </section>
@@ -362,7 +362,7 @@ PB_EN = {
     'pb.nav1': 'How it works', 'pb.nav5': 'Andre AI', 'pb.h1': 'Where to <span class="go">start</span>', 'pb.h2': 'with <span class="pv">AI</span>?',
     'pb.sub': 'Tell me how your business works — get your AI strategy', 'pb.how': 'How it works',
     'pb.s1.k': 'Where you are', 'pb.s1.h': '<span class="l">See where</span><span class="l">you stand <span class="go">today</span></span>',
-    'pb.s1.p': '35 questions about your business — your AI maturity level across 7 dimensions in 30 minutes.', 'pb.s1.cta': 'Take it free',
+    'pb.s1.p': '35 questions about your business — and your AI maturity level across&nbsp;7&nbsp;dimensions.', 'pb.s1.cta': 'Take it free',
     'pb.s2.k': 'Interview', 'pb.s2.h': '<span class="l">Just <span class="pv">tell</span> me</span><span class="l">how you work</span>',
     'pb.s2.p': 'Out loud, as you would to a colleague: where clients come from, who does what, where things get stuck.',
     'pb.v.rec': 'Recording', 'pb.v1': '“Leads come from the website and <b>Telegram</b>”', 'pb.v2': '“A manager calls back <b>within a day</b>”',
@@ -378,7 +378,7 @@ PB_EN = {
     'pb.a1': 'Lead qualification AI agent', 'pb.am1': 'Month 1', 'pb.a1a': 'In: leads from the website and Telegram', 'pb.a1b': 'Out: client class and next step', 'pb.a1c': 'Human: calls the hot ones',
     'pb.a2': 'Proposal AI agent', 'pb.am2': 'Month 1–2', 'pb.a2a': 'In: notes from the call', 'pb.a2b': 'Out: a proposal in Google Docs', 'pb.a2c': 'Human: approves the price',
     'pb.a3': 'Payment matching AI agent', 'pb.am3': 'Month 2', 'pb.a3a': 'In: the bank statement', 'pb.a3b': 'Out: marks in the sheet', 'pb.a3c': 'Human: sorts out mismatches',
-    'pb.go': 'Start', 'pb.f1': '<span class="go">Start</span>', 'pb.f2': 'with the <span class="pv">assessment</span>', 'pb.fp': '30 minutes, no calls — and you know where to start',
+    'pb.go': 'Start', 'pb.f1': '<span class="go">Start</span>', 'pb.f2': 'with the <span class="pv">assessment</span>', 'pb.fp': 'Online, no calls — and you know where&nbsp;to&nbsp;start',
 }
 PLAYBOOK = {
     'id': 'playbook', 'paths': {'en': '/ai-strategy/', 'ru': '/ai-strategy/ru/'},
