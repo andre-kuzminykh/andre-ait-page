@@ -124,20 +124,22 @@ def test_start_buttons_lead_into_the_strategy():
     html = _html()
     entry = 'href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"'
     tags = [m.group(0) for m in re.finditer(r'<a\s[^>]*data-entry="[a-z]+"[^>]*>', html)]
-    # ред. 26.12 (FR-SITE338): шапка, первый экран, FAQ (два места кнопки), финал — и окна первого экрана, «Систематизации» и «Плейбука»
-    assert len(tags) == 8 and all(entry in t for t in tags), tags
+    # ред. 26.12 (FR-SITE338): шапка, первый экран, FAQ (два места кнопки), финал — и окна первого экрана, «Систематизации», «Плейбука»
+    # и, с 31.12 (FR-SITE372: Нейроний не раскрываем), «Внедрения»
+    assert len(tags) == 9 and all(entry in t for t in tags), tags
     hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
     assert 'class="btn cta" ' + entry in hdr
-    # ред. 29.12 (FR-SITE346): так называется и кнопка цен — но ведёт она к оплате плана
+    # ред. 31.12 (FR-SITE370): в разметке цен — «Начать бесплатно»; «Начать ИИ-трансформацию» на ней появляется вместе с размером компании
     acts = [m.group(0) for m in re.finditer(r'<a\s[^>]*>(?=<span data-i18n="s10.cta">)', html)]
-    assert html.count('data-i18n="s10.cta"') == len(acts) == 6 and [entry in a for a in acts] == [True, False, True, True, True, True]
+    assert html.count('data-i18n="s10.cta"') == len(acts) == 6 and all(entry in a for a in acts)
     assert ("$$('[data-entry], [data-ask=\"strategy\"], [data-ask=\"map\"], #pth [data-step=\"strategy\"]').forEach(function (a) "
             "{ a.setAttribute('href', entryUrl('interview')); });") in html
     assert not any("data-href-ru" in t for t in tags), "язык подставляет entryUrl, а не data-href-*"
-    # платный вход — только у кнопки цен; размер — верхняя граница ступени, периода в адресе нет (платёж разовый)
+    # платный вход — только у кнопки цен и только когда выбран размер (renderCalc): без скрипта и до выбора она ведёт к бесплатному
+    # первому процессу (FR-SITE370); размер — верхняя граница ступени, периода в адресе нет (платёж разовый)
     seen = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S)
-    paid = 'href="https://strategy.andre.technology/?pkg=strategy&amp;emp=10&amp;lang=ru"'
-    assert seen.count("?pkg=strategy") == 1 and 'id="pb-go" ' + paid in seen, "окна цен с 29.12 нет: платный вход один"
+    assert "?pkg=strategy" not in seen and 'id="pb-go" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-pick="strategy">' in seen
+    assert "go.setAttribute('href', !n ? entryUrl('interview') : S ? entryUrl('strategy', n) : 'mailto:" in seen
     assert "period" not in seen, "ни в адресах, ни в состоянии"
     for rel in ("ai-strategy/index.html", "ai-strategy/ru/index.html"):   # лендинг ИИ-стратегии — туда же (язык — тоже renderCalc)
         asks = [m.group(0) for m in re.finditer(r'<a\s[^>]*data-ask="(?:strategy|map)"[^>]*>', _read(rel))]
@@ -831,8 +833,10 @@ def test_every_stage_leads_into_the_product():
     assert sum(secs[sid].count("data-more=") for sid in SLIDES) == sum(more.values()), "кнопка блока открывает окно только своего блока"
     assert {sid: secs[sid].count("data-tk-open aria-haspopup=") for sid in SLIDES} == dict(dict.fromkeys(SLIDES, 0), private=2), "контур — своё окно"
     assert html.count('data-i18n="more">Узнать больше<') == sum(more.values()) + 2 and "'more': 'Learn more'," in html
-    assert {sid: secs[sid].count('data-i18n="s10.cta"') for sid in SLIDES} == dict(home, pricing=1), "других кнопок с этой подписью нет"
+    assert {sid: secs[sid].count('data-i18n="s10.cta"') for sid in SLIDES} == home, "других кнопок с этой подписью нет"
     assert "'s10.cta': 'Start <span class=\"pv\">AI transformation</span>'" in html
+    # ред. 31.12 (FR-SITE370): у цен кнопка — «Начать бесплатно», пока выбран первый процесс
+    assert {sid: secs[sid].count('data-i18n="pr.go">Начать <span class="pv">бесплатно</span></span>') for sid in SLIDES} == dict(dict.fromkeys(SLIDES, 0), pricing=1)
     for sid in SLIDES:
         s = secs[sid]
         if sid in ("maturity", "mapping", "playbook", "deploy", "private", "pricing", "faq"):
@@ -854,7 +858,7 @@ def test_every_stage_leads_into_the_product():
         page = _read(rel)
         assert page.count('data-ask="strategy"') == 5 and page.count('data-ask="map"') == 1, rel
         # ред. 29.12 (FR-SITE346): у экрана цен кнопка своя — она и на лендинге под заголовком (телефон — под рамкой, .cta-u)
-        assert page.count('data-i18n="s10.cta"') == 1 and re.findall(r'class="[^"]*\b(cta-[suv])\b', page) == ["cta-s", "cta-u"], rel
+        assert page.count('data-i18n="pr.go"') == 1 and page.count('data-i18n="s10.cta"') == 0 and re.findall(r'class="[^"]*\b(cta-[suv])\b', page) == ["cta-s", "cta-u"], rel
 
 
 def test_seat_price_formula():
@@ -881,9 +885,9 @@ def test_seat_price_formula():
         prev = os_price(n)
     # 02.12 (вечер): ИИ ОС — допом на карточке цен: своя цена в месяц (больше 100 — по запросу), консультанты — от $59 за воркфлоу
     # владелец 02.12 (ночь): «цена одна в ценах» — у Нейрония цены нет, только ссылка (с 04.12, вечер — в строке «Внедрение», FR-SITE198)
-    # ред. 29.12 (FR-SITE347; владелец: «вот тут типа ссылка на продукт Нейроний»): строка месяца — вся ссылкой туда, расчёт — там же
-    assert "ad-os" not in _html() and "osP:" not in js and _pricing().count('href="https://neuronium.ai/"') == 2
-    assert "own:" not in js and "$19/мес со своим ключом" not in js and "own AI key" not in js, "владелец 02.12: «or $19/mo with your own AI key — убери»"
+    # ред. 31.12 (FR-SITE372; владелец: «мы не продаем нейроний — это отдельно… изначально не раскрываем»): в ценах нет ни ссылки, ни имени
+    assert "ad-os" not in _html() and "osP:" not in js and "neuronium" not in _pricing().lower() and "нейрони" not in _pricing().lower()
+    assert not re.search(r"\bown:", js) and "$19/мес со своим ключом" not in js and "own AI key" not in js, "владелец 02.12: «or $19/mo with your own AI key — убери»"
     low = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", _html(), flags=re.S).lower()
     for gone in ("своим ключом", "свой ключ", "own ai provider key", "own ai model key", "own key"):
         assert gone not in low, ("владелец 02.12: «own model убери вообще» (про свой ключ) — ни в ценах, ни в окне, ни в FAQ", gone)
@@ -911,19 +915,16 @@ def test_ai_os_tiers():
     owner = {1: 19, 2: 99, 10: 99, 11: 490, 50: 490, 51: 890, 100: 890, 101: 1990, 250: 1990, 251: None, 1000: None}
     assert {n: price(n) for n in owner} == owner
     assert ("function pbPrice(n) { for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return PB_TIERS[i][1]; return null; }") in js
-    # ступени переключателя — верхние границы сетки и «больше 250»; на телефоне — без нижней границы (.lo), весь диапазон — в #emp-v
-    seg = [(int(v), re.sub(r"<[^>]+>", "", t), bool(c)) for v, c, t in
-           re.findall(r'<label><input type="radio" name="emp" value="(\d+)" autocomplete="off"( checked)?>(.*?)</label>', _pricing())]
-    assert seg == [(1, "Соло", False), (10, "2–10", True), (50, "11–50", False), (100, "51–100", False), (250, "101–250", False), (251, "250+", False)], seg
-    assert [v for v, _, _ in seg[:-1]] == [t for t, _ in tiers] and seg[-1][0] == 251, "у каждой ступени цены — своя кнопка"
-    assert "emp: 10, mwOpen" in html and '<b id="emp-v" aria-hidden="true">2–10</b>' in _pricing() and "'pb.solo': 'Solo'" in html
-    # прежнего нет: месяца на сайте, навыков, ползунка с полем, бесплатной ступени
-    for gone in ("в месяц',", "per month", "pbSkills", "pb-sk", "RNG_MAX", "posToN", "nToPos", 'id="emp-n"', 'id="emp-in"', "state.period",
-                 "RNG_FREE", "state.free", "Начать бесплатно", "Start free", "s8.first", "pb-tier", "tier: function"):
-        assert gone not in html, gone
+    # ред. 31.12 (FR-SITE370; владелец: «просто кнопка с выбором сотрудников»): размеры — списком под кнопкой, вместе с ценами; строки
+    # собирает код из той же сетки, и последняя — «250+». Пока размер не выбран — ни размера, ни цены: выбран бесплатный первый процесс
+    assert "pkFill(pk, PB_TIERS.concat([[MAXN]]).map(function (r) { return [r[0], '<span>' + empSize(r[0]) + '</span><b>' + (r[1] ? money(r[1], L) : P.req) + '</b>']; }), n);" in js
+    assert "emp: 0, paid: false," in html and "function curN() { return state.paid ? state.emp : 0; }" in js
+    # прежнего нет: месяца на сайте, навыков, ползунка с полем, шести кнопок-ступеней
+    for gone in ("в месяц", "per month", "a month", "pbSkills", "pb-sk", "RNG_MAX", "posToN", "nToPos", 'id="emp-n"', 'id="emp-in"', "state.period",
+                 "RNG_FREE", "state.free", "Start free<", "s8.first", "pb-tier", "tier: function", 'type="radio"', 'class="szs"', "s8.step1"):
+        assert gone not in re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S), gone
     # только прайс: без зачёркнутой цены, без «−10%», без копеек и без слова «скидка» на странице
-    assert "roll($('#pb-num'), S ? big(S) : P.req, quiet);" in js
-    assert "function big(d) { return thin(money(d, L).slice(1)); }" in js
+    assert "roll($('#pb-num'), S ? thin(money(S, L).slice(1)) : n ? P.req : t('pb.free'), quiet);" in js
     seen = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S)
     for gone in ("pb-was", "pb-old", "pb-off", "pbDeal", "PB_OFF", 'class="ct"', ".pb-p .ct", "−10%", "10% off"):
         assert gone not in seen, gone
@@ -931,8 +932,9 @@ def test_ai_os_tiers():
     # деньги — целые доллары: «$1 990» (разряды неразрывным пробелом), по-английски «$1,990»
     assert "function money(d, L) { return '$' + grp(Math.round(d), L); }" in js
     assert "function grp(d, L) { return String(d).replace(/\\B(?=(\\d{3})+(?!\\d))/g, L === 'en' ? ',' : '\xa0'); }" in js
-    assert "gs.innerHTML = S ? t(gs.getAttribute('data-i18n')) : P.contact;" in js
-    assert "ru: { req: 'По договору', contact: 'Связаться'," in js and "en: { req: 'Custom', contact: 'Contact us'," in js
+    assert "gs.innerHTML = !n ? t('pr.go') : S ? t('s10.cta') : P.contact; prPlace();" in js
+    # «Contact me», а не «us»: на сайте говорит один человек (FR-SITE373)
+    assert "ru: { req: 'По договору', contact: 'Связаться'," in js and "en: { req: 'Custom', contact: 'Contact me'," in js
     # «Связаться» больше 250 открывает заявку — порог тот же, что у цены
     assert "if (curN() < MAXN) return;\n      e.preventDefault(); openLead(leadSource(), 'quote'); });" in js
     # цена в FAQ — та же сетка, слово в слово
@@ -941,26 +943,19 @@ def test_ai_os_tiers():
     assert "$19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, custom above that" in flat
 
 
-def test_monthly_part_is_the_same_everywhere():
-    """FR-SITE343 (владелец 28.12: «единоразово вы делаете анализ, исходя из сколько у вас сотрудников. И потом вот сколько в месяц будет
-    оплата в зависимости от сколько у вас там что используется… набор кредитов»), ред. FR-SITE347. Месяц — работа ИИ-сотрудников в
-    Нейронии, его кредитами: на сайте — только младшая цена, «$59 в месяц и выше», одна и та же в рамке и в FAQ; расчёта и ступеней
-    здесь нет, строка ведёт на neuronium.ai."""
-    html = _html()
-    assert "NR_PACKS" not in html and "NR_TEAM" not in html and "lmPrice" not in html, "сетка кредитов — на neuronium.ai, а не здесь"
-    sec = _pricing().replace("\xa0", " ")
-    low = int(re.search(r'<span class="num">(\d+)</span></span><span class="per" data-i18n="pb\.pm">в месяц и выше</span>', sec).group(1))
-    assert low == 59, "младшая цена neuronium.ai, сверено 28.12.2026"
-    row = sec[sec.index('<a class="pb-a" href="https://neuronium.ai/" target="_blank" rel="noopener">'):]
-    row = row[:row.index("</a>")]
-    assert '<span class="num">59</span>' in row and 'data-i18n="pb.s3">Работа ИИ-сотрудников</span>' in row and "fa-arrow-right" in row
-    assert "'pb.pm': 'a month and up'" in html
-    faq = html[html.index('<section class="slide" id="faq"'):html.index('id="start"')]
-    assert "ИИ-сотрудники</span> в Нейронии — от $%d в месяц." % low in faq.replace("\xa0", " ")
-    assert "AI employees in Neuronium start at $%d a month." % low in html.replace("\xa0", " ")
-    # других сумм в месяц на странице нет: и закрытый контур — один платёж (FR-SITE348)
-    seen = re.sub(r"<[^>]+>", " ", re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S)).replace("\xa0", " ")
-    assert set(re.findall(r"\$\s*(\d[\d,]*)(?=\s+(?:в месяц|a month))", seen)) == {str(low)}
+def test_neuronium_is_not_revealed():
+    """FR-SITE372 (заменяет месячную часть FR-SITE343 и FR-SITE347). Владелец 31.12: «мы не продаем нейроний - это отдельно мы будем вести туда,
+    изначально не раскрываем». На главной и на лендинге ИИ-стратегии платформы нет вовсе — ни имени, ни ссылки, ни её цены в месяц: ни в
+    ценах, ни в FAQ, ни в окнах, ни в сценах, ни на английском. Про деньги честно: в ответе о цене — одна строка, что платформа для
+    ИИ-сотрудников оплачивается отдельно, и нигде не обещано «без подписки»."""
+    for rel in ("index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html"):
+        page = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", _read(rel), flags=re.S)
+        for gone in ("neuronium", "нейрони", "/мес", "в месяц", "a month", "per month", "/mo<", "подписк", "subscription", "NR_PACKS", "NR_TEAM", "lmPrice"):
+            assert gone.lower() not in page.lower(), (rel, gone)
+    html = _html().replace("\xa0", " ").replace("&nbsp;", " ")
+    assert 'Платформа для <span class="nw">ИИ-сотрудников</span> оплачивается отдельно.' in html
+    assert "The platform AI employees run on is billed separately." in html
+    assert html.count("оплачивается отдельно") == 1 == html.count("billed separately"), "один раз — в ответе о цене"
 
 
 def test_price_code_runs_like_the_table():
@@ -974,9 +969,11 @@ def test_price_code_runs_like_the_table():
     js = _calc_js()
     pick = [re.search(r"^  var MAXN = .*?;$", js, re.M).group(0), re.search(r"^  var PB_TIERS = .*?;$", js, re.M).group(0)]
     pick += [re.search(r"^  function %s\(.*\}$" % f, js, re.M).group(0) for f in ("pbPrice", "grp", "money", "curN", "entryUrl", "leadSource")]
-    code = ("var PRODUCT = 'https://strategy.andre.technology/', REF = '&promo=NIKA10&partner=nika', state = { emp: 10, lang: 'ru' };\n" + "\n".join(pick) + """
+    pick.append(re.search(r"^  function empSize\(n\) \{\n.*?^  \}$", js, re.M | re.S).group(0))
+    code = ("var PRODUCT = 'https://strategy.andre.technology/', REF = '&promo=NIKA10&partner=nika', TXT = { ru: { solo: 'Соло' } }, state = { emp: 10, paid: true, lang: 'ru' };\n" + "\n".join(pick) + """
     var out = { p: [1, 2, 10, 11, 50, 51, 100, 101, 250, 251, 5000].map(pbPrice), ru: money(1990, 'ru'), en: money(1990, 'en'),
-      free: entryUrl('interview'), pay: entryUrl('strategy', 250), src: [] };
+      free: entryUrl('interview'), pay: entryUrl('strategy', 250), src: [], sz: PB_TIERS.map(function (r) { return empSize(r[0]); }).concat(empSize(MAXN)), n: [curN()] };
+    state.paid = false; out.n.push(curN()); state.paid = true;
     state.lang = 'en'; out.en2 = entryUrl('strategy', 100); state.emp = 251; out.src.push(leadSource()); state.lang = 'ru'; out.src.push(leadSource()); console.log(JSON.stringify(out));""")
     r = subprocess.run([node, "-e", code], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
@@ -985,51 +982,51 @@ def test_price_code_runs_like_the_table():
     assert o["free"] == "https://strategy.andre.technology/?pkg=interview&lang=ru&promo=NIKA10&partner=nika", o
     assert o["pay"] == "https://strategy.andre.technology/?pkg=strategy&emp=250&lang=ru&promo=NIKA10&partner=nika", o
     assert o["en2"] == "https://strategy.andre.technology/?pkg=strategy&emp=100&lang=en&promo=NIKA10&partner=nika", o
+    # строки списка размеров; пока выбран первый процесс, размера нет (FR-SITE370)
+    assert o["sz"] == ["Соло", "2–10", "11–50", "51–100", "101–250", "250+"] and o["n"] == [10, 0], o
     # тема письма и заявки — на языке страницы: посетитель видит её у себя в почте (FR-SITE361)
     assert o["src"] == ["Pricing: 250+ employees, analysis and plan", "Цены: 250+ сотрудников, анализ и план"], o
 
 
 def test_pricing_controls_and_cards():
-    """FR-SITE170 → … → FR-SITE343 → FR-SITE347. Владелец 03.12: «где прайс двигаю — это один виджет, одна рамка… самую топовую
-    минималистичную»; «фиолетово-оранжевые переходы не надо»; 04.12: «пунктирные линии — мусорно»; 28.12: «единоразово вы делаете анализ,
-    исходя из сколько у вас сотрудников. И потом вот сколько в месяц будет оплата». Слева — надзаголовок, заголовок «Один раз — за план,
-    дальше — за работу» и кнопка; справа — одна рамка из трёх строк, число слева, за что — справа: $0 — диагностика и первый процесс, $99
-    один раз — анализ и план, $59 в месяц и выше — работа ИИ-сотрудников. Ред. 29.12: «"Process map, playbook and ready-to-work AI
-    employees" — надо по пунктам и сослаться на Нейроний» — три пункта, у третьего ссылка; «"a month and up / AI employees at work" — вот
-    тут типа ссылка на продукт Нейроний» — строка месяца вся ссылкой; «Без "learn more" где прайсинг, но оставь там типа нужен private
-    deployment» — под строками только «Нужен закрытый контур?»."""
+    """FR-SITE170 → … → FR-SITE347 → FR-SITE370. Владелец 03.12: «где прайс двигаю — это один виджет, одна рамка… самую топовую
+    минималистичную»; «фиолетово-оранжевые переходы не надо»; 04.12: «пунктирные линии — мусорно»; 29.12: «надо по пунктам», «Без "learn more" где
+    прайсинг, но оставь там типа нужен private deployment». Ред. 31.12: «либо 0 бесплатно попробовать либо сколько сотрудников — но сделай так
+    чтобы это было не 0 а про это что просто бесплатно… просто кнопка с выбором сотрудников». Слева — «Сначала попробуйте, потом решайте» и
+    кнопка; справа — одна рамка с одним ответом: сверху выбор «Первый процесс | Сколько сотрудников?», под ним крупно «Бесплатно» или цена за
+    всю компанию, три пункта, что входит, и «Нужен закрытый контур?». Ни нуля, ни цены в месяц, ни другой платформы (FR-SITE372)."""
     sec = _pricing()
     html = _html()
     assert '<div class="inner split pr-split">' in sec and '<div class="pr-r st d1" id="pkgs">' in sec
     assert sec.index('class="pr-h"') < sec.index('id="pkgs"'), "слева — заголовок и кнопка, справа — рамка цен"
-    assert ('<h2 class="h2 st" data-i18n="s8.h"><span class="l"><span class="go">Один раз</span> — за план<span class="hc">,</span></span><span class="l">'
-            '<span class="pv">дальше</span> — за работу</span></h2>') in sec.replace("\xa0", " ")
-    assert ("""'s8.h': '<span class="l"><span class="go">Pay once</span> for the plan<span class="hc">,</span></span><span class="l"><span class="pv">then"""
-            """</span> for the work</span>'""") in html
+    assert ('<h2 class="h2 st" data-i18n="s8.h"><span class="l">Сначала <span class="go">попробуйте</span><span class="hc">,</span></span><span class="l">потом '
+            '<span class="pv">решайте</span></span></h2>') in sec
+    assert ("""'s8.h': '<span class="l"><span class="go">Try it</span> first<span class="hc">,</span></span><span class="l"><span class="pv">decide</span> later</span>'""") in html
     assert "s8.sub" not in html and "Помесячно, по числу сотрудников" not in html and "Monthly, priced by headcount" not in html
     head = sec[sec.index('class="pr-h"'):sec.index('id="pkgs"')]
     assert head.count("<p ") == 1 and head.count("<a ") == 1 and "data-more" not in sec, "у заголовка — надзаголовок и одна кнопка; окна у цен нет"
-    # одна рамка: бесплатно → один раз (пункты, размер компании) → в месяц → контур
+    # одна рамка: выбор → ответ → что входит → контур
     assert sec.count('<article class="pb-card"') == 1 and 'class="tier"' not in sec and 'class="tiers"' not in html
     card = sec[sec.index('<article class="pb-card"'):sec.index('</article>')]
-    order = ['<span class="num">0</span>', '<span class="per fr" data-i18n="pb.free">бесплатно</span>', 'data-i18n="pb.s1">Диагностика и первый процесс</b>',
-             '<li class="pb-1">', 'id="pb-num">99</span>', '<span class="per" data-i18n="pb.per">один раз</span>', 'data-i18n="pb.s2">Анализ и план</b>',
-             'data-i18n="pb.i1">Карта процессов</span>', 'data-i18n="pb.i2">Плейбук</span>', 'data-i18n="pb.i3"><span class="lw">Готовые к работе </span><span class="nw">ИИ-сотрудники</span></span>',
-             '<a class="pb-n nw" href="https://neuronium.ai/" target="_blank" rel="noopener" data-i18n="pb.i4">в Нейронии</a>',
-             '<span data-i18n="s8.step1">Сотрудников сейчас</span><b id="emp-v" aria-hidden="true">2–10</b>',
-             '<div class="szs" id="emp-s" role="radiogroup" aria-label="Сотрудников сейчас" data-i18n-aria="emp">', 'data-i18n="pb.solo">Соло</span>', '<span>250+</span>',
-             '<a class="pb-a" href="https://neuronium.ai/" target="_blank" rel="noopener">', '<span class="num">59</span>',
-             '<span class="per" data-i18n="pb.pm">в месяц и выше</span>', 'data-i18n="pb.s3">Работа ИИ-сотрудников</span>',
-             'data-i18n="pb.d3">В Нейронии, кредитами по объёму</span>', '<a class="pb-tk"']
+    order = ['<div class="pb-sw" id="pb-sw">', '<button type="button" id="pb-free" aria-pressed="true"><span data-i18n="pb.one">Первый процесс</span></button>',
+             '<div class="pk" id="emp-s"><button type="button" class="pk-b" id="emp-b"><span id="emp-v" data-i18n="pb.ask">Сколько сотрудников?</span>',
+             '<div class="pk-m" hidden></div>', '<p class="pb-p" aria-live="polite">', 'id="pb-num" data-i18n="pb.free">Бесплатно</span>',
+             'id="pb-per" data-i18n="pb.d1">Проверьте на своей работе</span>', '<ul class="pb-i" id="pb-i0">', 'data-i18n="pr.f1">Индекс <span class="nw">ИИ-зрелости</span></span>',
+             'data-i18n="pr.f2">Интервью о вашей работе</span>', 'data-i18n="pr.f3">Карта первого процесса</span>', '<ul class="pb-i off" id="pb-i1">',
+             'data-i18n="pb.i1">Карта всех процессов</span>', 'data-i18n="pb.i2">Плейбук <span class="nw">ИИ-трансформации</span></span>',
+             'data-i18n="pb.i3">Готовые к работе <span class="nw">ИИ-сотрудники</span></span>', '<a class="pb-tk"']
     flat = card.replace("\xa0", " ")
     at = [flat.find(k) for k in order]
     assert -1 not in at and at == sorted(at), [k for k, a in zip(order, at) if a < 0] or "порядок в рамке"
-    assert card.rstrip().endswith('</a>') and "<button" not in card and 'id="pb-go"' not in card, "после контура в рамке ничего нет; кнопка — вне рамки"
+    assert card.rstrip().endswith('</a>') and card.count("<button") == 2 and 'id="pb-go"' not in card, "после контура в рамке ничего нет; кнопка — вне рамки"
     assert "pb-name" not in html and "'pb.n'" not in html, "названия у рамки нет"
     assert sec.count('id="emp-s"') == 1 and 'id="ad-os"' not in html and '<a class="ad"' not in html and "'ad.os'" not in html
-    # пунктов — ровно три, у каждого галочка; значков у остальных строк нет
-    assert len(re.findall(r'<li><i class="fa-solid fa-check" aria-hidden="true"></i>', card)) == 3 == card.count("fa-check")
-    assert "pb-inc" not in html and "pb-nr" not in html and "pb.nr" not in html and "pb.d2" not in html and "pb-ex" not in html and "pb-mo" not in html
+    # пунктов — по три у каждого ответа, у каждого галочка; значков у остальных строк нет
+    assert len(re.findall(r'<li><i class="fa-solid fa-check" aria-hidden="true"></i>', card)) == 6 == card.count("fa-check")
+    # не «0»: бесплатно — словом (владелец: «чтобы это было не 0 а… просто бесплатно»), и цены в разметке нет, пока размер не выбран
+    assert not re.search(r">\s*\$?\d", card.replace('<span class="cur">$</span>', "")), "в рамке до выбора — ни одного числа"
+    for gone in ("pb-inc", "pb-nr", "pb.nr", "pb.d2", "pb-ex", "pb-mo", "pb.pm", "pb.s1", "pb.s2", "pb.s3", "pb.d3", "pb.i4", "pb.per", "pb.solo", 'class="pb-a"', 'class="pb-1"', "pb-n nw"):
+        assert gone not in html, gone
     # других платформ на страницах нет: ни названий, ни значков, ни «совместимо с»
     for rel in ("index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html", "about/index.html", "about/ru/index.html"):
         page = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", _read(rel), flags=re.S)
@@ -1037,12 +1034,12 @@ def test_pricing_controls_and_cards():
                      "Файлы для внедрения", "Files to deploy"):
             assert gone not in page, (rel, gone)
     assert "Готовые ИИ" not in re.sub(r"<!--.*?-->", " ", html, flags=re.S), "«готовые» — только «готовые к работе»"
-    for k, v in (("pb.free", "free"), ("pb.s1", "Assessment and\u00a0first process"), ("pb.d1", "Try it on your own work"), ("pb.per", "one-time"),
-                 ("pb.s2", "Analysis and plan"), ("pb.i1", "Process map"), ("pb.i2", "Playbook"), ("pb.i4", "in Neuronium"), ("pb.solo", "Solo"),
-                 ("pb.pm", "a month and up"), ("pb.s3", "AI employees at work"), ("pb.d3", "In Neuronium, with usage-based credits"),
-                 ("s8.step1", "Team size")):
+    for k, v in (("pb.one", "First process"), ("pb.ask", "How many employees?"), ("pb.free", "Free"), ("pb.d1", "Try it on your own work"),
+                 ("pr.go", 'Start <span class="pv">for free</span>'), ("pr.f1", "AI maturity index"), ("pr.f2", "An interview about your work"),
+                 ("pr.f3", "A map of your first process"), ("pb.i1", "A map of every process"), ("pb.i2", "AI transformation playbook"),
+                 ("pb.i3", '<span class="nw">Ready-to-work</span> <span class="nw">AI employees</span>')):
         assert "'%s': '%s'" % (k, v) in html, k
-    assert re.search(r"""'pb\.i3': '<span class="lw"><span class="nw">Ready-to-work</span> </span><span class="nw">AI employees</span>'""", html), "третий пункт"
+    assert "per: 'Один раз за всю компанию'," in html and "per: 'One-time, for the whole company'," in html, "у цены — за что и сколько раз"
     # убрано: «в одной подписке», «Открывается и в Нейронии», «закрытая модель», «программа установки»
     seen = re.sub(r"/\*.*?\*/", " ", re.sub(r"<!--.*?-->", " ", html, flags=re.S), flags=re.S)
     for gone in ("s8.first", "t-foot", "First process free", "Also opens in", "Открывается и в", "одной подписке", "one subscription", "pb.s4", "pb-ic",
@@ -1050,35 +1047,35 @@ def test_pricing_controls_and_cards():
                  "install program", "Программа <span", "ИИ-плейбук</p>", "pb-fn", "fns:", "pb-desc", "наборы ИИ-навыков",
                  "100 ИИ-сотрудников", "100 AI employees", "ad.oss"):
         assert gone not in seen, gone
-    assert 'ad.h' not in html and sec.count('class="num"') == 3, "три числа: бесплатно, один раз, в месяц"
+    assert 'ad.h' not in html and sec.count('class="num"') == 1, "ответ один: бесплатно или цена"
     assert "Private model" not in html and 'id="ad-cons"' not in sec and "ИИ-консультант" not in sec and "wfP" not in html and "партнёр" not in sec
     assert '≈' not in sec and 'Рекомендуем' not in sec and 'id="period"' not in sec and "−17%" not in html
-    # без пунктира и «точек-проводников» (владелец: «пунктирные линии — мусорно»); без черт: строку, которую покупает кнопка, держит подложка
+    # без пунктира и «точек-проводников» (владелец: «пунктирные линии — мусорно»)
     css = html[html.index("  /* ===== 8. цены (владелец 03.12"):html.index("  /* ===== 9. вопросы ===== */")]
-    assert "dashed" not in css and "dotted" not in css and "border-top" not in css and '<i aria-hidden="true"></i><b' not in card
-    assert "background: #17161d; }" in css[css.index(".pb-r > .pb-1 {"):] and ".pb-p .fr, .pb-r .fr { font-weight: 600; color: var(--o2); }" in css
-    # числа одного кегля и по одному краю — читаются как лестница
-    assert ".pb-r > li:not(:last-child), .pb-a { display: grid; grid-template-columns: 9.6rem minmax(0, 1fr); align-items: center;" in css
+    assert "dashed" not in css and "dotted" not in css and "border-top" not in css
     assert ".pb-p .num { font-size: var(--nf); font-weight: 800; line-height: 1; letter-spacing: -0.045em; }" in css
     # без фиолетово-оранжевых переходов: рамка, переключатель и кнопка — одним цветом
     for gone in ("#8854F3", "#F97316", "rgba(136,84,243", "rgba(249,115,22", "gradientShimmer", "#a071ff, #ff8a33", "border-box", "linear-gradient("):
         assert gone not in css, gone
-    assert ".pb-card { --nf: 54px; --px: 1.35rem; position: relative; display: flex; flex-direction: column; padding: 0.6rem 0.6rem 0; border-radius: 30px;" in css
+    assert ".pb-card { --nf: 62px; --px: 1.9rem; position: relative; display: flex; flex-direction: column;" in css
     assert "border: 1px solid rgba(255,255,255,0.11); background: #0a0a0e; }" in css
-    # переключатель — радиокнопки браузера: стрелки, фокус и диктор — его; плашка едет за выбранной ступенью; ступеней — шесть
-    assert "grid-template-columns: repeat(6, minmax(0, 1fr)); height: 44px;" in css and "width: calc((100% - 6px) / 6);" in css
-    assert "transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }" in css
-    assert ".szs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }" in css
-    assert ".szs input:checked + span { color: #fff; }" in css and ".szs input:focus-visible + span { outline: 1.5px solid" in css
+    # переключатель: две половины, плашка переезжает к выбранной; размеры — списком под ним, вместе с ценами
+    assert "grid-template-columns: 2fr 3fr; height: 52px;" in css and "right: calc(3px + (100% - 6px) * 0.6);" in css and ".pb-sw.on::before { left: calc(3px + (100% - 6px) * 0.4); right: 3px; }" in css
+    assert ".pb-sw .pk-m { left: 0; right: 0; width: auto;" in css
+    # оба списка стоят в одной клетке: рамка не меняет высоту, когда меняется выбор
+    assert ".pb-l > .pb-i { grid-area: 1 / 1; }" in css and ".pb-i.off { opacity: 0; visibility: hidden; transition: none; }" in css
     js = _calc_js()
-    assert "if (r.checked) { seg.style.setProperty('--i', i); $('#emp-v').textContent = lb; } });" in js and "r.setAttribute('aria-label', lb);" in js
-    assert "$('#emp-s').addEventListener('change', function (e) {\n      state.emp = +e.target.value; renderCalc();\n      try { if (!e.target.matches(':focus-visible')) e.target.blur(); }" in js
-    # «По договору» — свой класс: .ask — это всплывающая подсказка
-    assert "$('#pb-row').classList.toggle('req', !S);" in js and ".pb-p .req .num {" in html and ".pb-p .ask" not in html
-    # телефон: шесть диапазонов в кнопки не помещаются — в них верхняя граница, весь диапазон — справа в подписи
-    assert ".szs .lo { display: none; }" in css and ".sz-l b { display: block; }" in css and ".sz-l b { display: none;" in css
-    # телефон: пояснения — 12 px, не мельче (владелец: «не мельчи сильно»)
-    assert ".pb-t b { font-size: 13px; } .pb-t > span { margin-top: calc(0.2rem - 0.1rem * var(--pq, 0)); font-size: 12px; line-height: 1.4; }" in css
+    assert "$('#pb-sw').classList.toggle('on', !!n); $('#pb-free').setAttribute('aria-pressed', String(!n));" in js
+    assert "$('#pb-i0').classList.toggle('off', !!n); $('#pb-i1').classList.toggle('off', !n);" in js
+    assert "$('#emp-v').textContent = state.emp ? empSize(state.emp) + (state.emp > 1 ? P.staff : '') : t('pb.ask');" in js
+    # выбрали мышью или пальцем — фокус с кнопки снят: стрелки снова листают экраны (FR-SITE329)
+    assert "$('#pb-free').addEventListener('click', function (e) { state.paid = false; renderCalc(); if (e.detail) this.blur(); });" in js
+    assert ("pkInit($('#emp-s'), function (n) { state.emp = n; state.paid = true; renderCalc(); }, function () { if (state.paid || !state.emp) return false; "
+            "state.paid = true; renderCalc(); return true; });") in js, "размер уже выбирали — первое нажатие возвращает к нему"
+    # знак доллара — только у цены; у «Бесплатно» и «По договору» его нет
+    assert "$('#pb-row').classList.toggle('usd', !!S);" in js and ".pb-p .cur { display: none;" in css and ".pb-p .usd .cur { display: block; }" in css
+    # телефон: пункты — 13,5 px, переключатель — 12,5 px (владелец: «не мельчи сильно»)
+    assert ".pb-i li { gap: 0.6rem; font-size: 13.5px; }" in css and ".pb-sw > button, .pb-sw .pk-b { padding: 0 0.3rem; font-size: 12.5px; }" in css
     # компьютер: колонка заголовка не шире своей дорожки — длинный заголовок ужимается, а не уходит за экран (окно 1024…1179)
     assert ".split > :first-child { justify-self: end; max-width: 100%; text-align: right; }" in html
     # прежних цен (01.12, 30.11, 04.12) в стилях нет
@@ -1092,8 +1089,9 @@ def test_every_card_has_its_own_button_and_team_box():
     «один раз» (23.12: подписка в месяц — только в Нейронии)."""
     js = _calc_js()
     html = _html()
-    assert "go.setAttribute('href', S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource()));" in js
-    assert "if (S) go.removeAttribute('aria-haspopup'); else go.setAttribute('aria-haspopup', 'dialog');" in js
+    assert ("go.setAttribute('href', !n ? entryUrl('interview') : S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + "
+            "encodeURIComponent(leadSource()));") in js, "ред. 31.12 (FR-SITE370): пока выбран первый процесс — вход в него"
+    assert "if (n && !S) go.setAttribute('aria-haspopup', 'dialog'); else go.removeAttribute('aria-haspopup');" in js
     assert 'id="pb-tier"' not in html and 'id="pb-skills"' not in html and "tier: function" not in html
 
 
@@ -1119,7 +1117,7 @@ def test_price_fit_has_no_transitions_to_wait_for():
     js = _calc_js()
     assert "$$('#pkgs .pr-row').forEach(function (r) { shrink(r, $('.num', r), 0.55); });" in js
     fp = js[js.index("  function fitPricing() {"):]
-    assert "prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = inn.style.rowGap = card.parentNode.style.marginTop = ''; if (cv) { ctaOff(cv); ctaClear(sl, cv, true); }" in fp, "с нуля"
+    assert "prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; inn.style.marginTop = inn.style.rowGap = card.parentNode.style.marginTop = ''; if (cv) { ctaOff(cv); ctaClear(sl, cv, true); }" in fp, "с нуля"
     assert fp.index("prRoom(card, fr)") < fp.index("    fitPrices();\n") < fp.index("n0 = over();"), "сначала ширина рамки, потом кегль цены, потом высота"
     assert "var f = function () { placeLang(); mobLayout(); buildPath(); fitPricing(); fitOne(); pinFaq(); };" in html
     assert "document.fonts.ready.then(fontLay);" in html
@@ -1129,15 +1127,15 @@ def test_phone_pricing_fits_above_the_bubble():
     """FR-SITE276, FR-SITE278 (владелец 07.12: «тут можно чуть ниже поставить элементы все», «финально проверь что на всех любых размерах
     все ок отображается»), ред. FR-SITE346 (29.12: «почему кнопки разного размера каждый блок???? БРЕД»). Кнопка цен — той же величины и
     на том же месте, что у других блоков: под рамкой, над кружком. Группа не помещается — плотнее отступы рамки (--pq, ровно на
-    нужное), не хватило — первые два пункта в одну строку (.tw) и мельче сама рамка, но не мельче 0,83 (владелец 02.12: «всё мелко, ничего не видно»); кнопка не ужимается. Не
+    нужное), не хватило — мельче сама рамка, но не мельче 0,83 (владелец 02.12: «всё мелко, ничего не видно»); кнопка не ужимается. Не
     хватило и так — кнопка левее кружка (ctaClear). Дальше — по середине места над кружком и на общую высоту кнопок (ctaRow). Значки
     и шрифт приходят позже — наблюдатель размера рамки пересчитывает в следующем кадре."""
     html = _html()
     fp = html[html.index("  function fitPricing() {"):]
     fp = fp[:fp.index("\n  }\n") + 4]
-    steps = ["prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = inn.style.rowGap = card.parentNode.style.marginTop = '';",   # с нуля, кнопка на своём месте
-             "sl.style.setProperty('--pq', '1'); n1 = over();", "if (n1 > 0 && m) { card.classList.add('tw'); n1 = over(); }", "z > (m ? 0.83 : 0.5)", "card.style.zoom = z.toFixed(4);",
-             # плотнее → пункты в строку → мельче рамка → но не мельче, чем надо; компьютер — выше кружка и по середине места (deskSide)
+    steps = ["prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; inn.style.marginTop = inn.style.rowGap = card.parentNode.style.marginTop = '';",   # с нуля, кнопка на своём месте
+             "sl.style.setProperty('--pq', '1'); n1 = over();", "z > (m ? 0.83 : 0.5)", "card.style.zoom = z.toFixed(4);",
+             # плотнее → мельче рамка → но не мельче, чем надо; компьютер — выше кружка и по середине места (deskSide)
              "if (z < 1) for (i = 0; i < 14 && over() <= 0; i++) {", "deskSide(side.parentNode, $('#pricing .pr-h'), side, false, side._g);",
              # телефон — шапка, заголовок, рамка и кнопка с ровными просветами (FR-SITE368); дальше — планшет и лендинг ИИ-стратегии
              "    if (air) {\n      inn.style.rowGap = '0px';", "sh = Math.floor((lim - y) / 2);", "ctaRow(sl, inn, card.parentNode, cv, off);", "if (cv) ctaClear(sl, cv);\n  }"]
@@ -1150,14 +1148,14 @@ def test_phone_pricing_fits_above_the_bubble():
     assert "if (CV().m || SW() < 1024 || !t || !b || !b.offsetWidth) return null;" in pr and "if (W >= r.offsetWidth) return null;" in pr
     assert "if (W + g - 28 < min) return rr(b).top - 24;" in pr and "card.classList.add('pb-sl'); return null;" in pr
     # телефон 360 px: поля у́же, и у строки поиска кейсов — ширина кнопки
-    assert "@container stage (max-width:374px) { .pb-card { --px: 0.55rem; }" in html and "@container stage (max-width:374px) { .cs-q { gap: 0.4rem; padding-left: 1rem; } }" in html
+    assert "@container stage (max-width:374px) { .pb-card { --px: 0.95rem; }" in html and "@container stage (max-width:374px) { .cs-q { gap: 0.4rem; padding-left: 1rem; } }" in html
     assert "pb-go" not in fp and "inn.style.zoom" not in fp, "кнопка не ужимается"
     # доля --pq — наименьшая подходящая: с запасом вниз, потом вверх по 0,05
     assert "q -= 0.05" in fp and "q += 0.05" in fp
     # --pq сужает только отступы и кегль чисел; 0 — как было
     for rule in ("#pricing .kicker { margin-bottom: calc(0.7rem - 0.25rem * var(--pq, 0)); }", ".pr-split { gap: calc(1rem - 0.45rem * var(--pq, 0)); }",
-                 "#cv .pr-split > .cta-v { margin-top: calc(0.4rem - 0.35rem * var(--pq, 0)); }", ".pb-card { --nf: calc(40px - 6px * var(--pq, 0));",
-                 ".szs { height: calc(44px - 8px * var(--pq, 0)); border-radius: 13px; }"):
+                 "#cv .pr-split > .cta-v { margin-top: calc(0.4rem - 0.35rem * var(--pq, 0)); }", ".pb-card { --nf: calc(48px - 6px * var(--pq, 0));",
+                 ".pb-sw { height: calc(48px - 4px * var(--pq, 0)); }"):
         assert rule in html, rule
     # кнопка переезжает: компьютер — под заголовком, телефон — под рамкой (у лендинга ИИ-стратегии это место — .cta-u)
     assert "var a = $('#pb-go'), v = $('#pricing .cta-v, #pricing .cta-u'), h = $('#pricing .cta-s');" in html
@@ -1234,7 +1232,8 @@ def test_faq_is_one_list_of_questions():
     безопасность — защищённая ИИ-модель. FR-SITE263 (владелец 06.12): заголовок — «От ИИ-диагностики до ИИ-сотрудников» («давай так»);
     в ответе про плейбук срока нет («Готов за срок от нескольких дней до двух недель» — «убери»). FR-SITE331 (владелец 23.12: «мы именно
     ИИ-трансформацию продаём… и месячная подписка уже на Нейроний будет только»): первый вопрос — про ИИ-трансформацию, цена (ред.
-    FR-SITE347) — анализ и план один раз по сетке цен, ИИ-сотрудники — в Нейронии, от $59 в месяц."""
+    FR-SITE347) — анализ и план один раз по сетке цен. Ред. 31.12 (FR-SITE372, FR-SITE373): Нейроний не назван — платформа для
+    ИИ-сотрудников «оплачивается отдельно»; за Андре — «я»: «подключу сам», «я веду весь путь», «установлю закрытый контур»."""
     html = _html()
     assert '<div class="frame"><div class="inner split faq-split">' in html
     assert "@container stage (min-width:1024px) { .faq-split > .fq-r { justify-self: start; width: min(100%, 36rem); } }" in html
@@ -1266,21 +1265,24 @@ def test_faq_is_one_list_of_questions():
     # диагностика — бесплатно; работают в Нейронии (FR-SITE339, владелец 26.12: «не будем для нейрония клод кода и тд выводить»)
     # ред. FR-SITE317: дообучение — на экране «Сопровождение» («ИИ-сотрудники учатся на ваших данных»), в ответе — срок и каналы
     assert "С бесплатной диагностики ИИ-зрелости" in faq and "карта процессов «как есть»" in faq
-    assert "Запускаете их в Нейронии одной кнопкой и подключаете к своим системам — они уже готовы к работе." in faq.replace("\xa0", " ")
-    assert "You launch them in Neuronium in one click and connect your systems: they come ready to work." in html
+    flat = faq.replace("\xa0", " ").replace("&nbsp;", " ")
+    assert "Включаете их одной кнопкой и подключаете к своим системам — они уже готовы к работе. Пишут вам в Telegram, Slack или на почту. Нужна помощь — подключу сам." in flat
+    assert "You switch them on in one click and connect your systems: they come ready to work." in html and "I’ll set them up myself." in html
+    assert "Я веду весь путь — от первого интервью до запуска." in flat and "I guide you the whole way, from the first interview to launch." in html
+    assert "Установлю закрытый контур." in flat and "I’ll set up a private deployment." in html
     assert "ChatGPT" not in faq and "Claude" not in faq and "n8n" not in faq and "Pick a platform" not in html and "With the free AI maturity assessment" in html
     # цена — разовая часть по числу сотрудников, та же сетка, что в ценах (FR-SITE329), и месячная — от первой ступени (FR-SITE343)
     # цена и её размер — одной связкой из неразрывных пробелов: строка рвётся только по запятым, а не «до 10 — / $99»
     nb = lambda t: t.replace(" ", "\xa0")
-    assert "Анализ и\xa0план\xa0— один раз: " + ", ".join(map(nb, ("соло — $19", "до 10 человек — $99", "до 50 — $490", "до 100 — $890", "до 250 — $1 990"))) in faq
-    assert "Analysis and plan, one-time: " + ", ".join(map(nb, ("$19 solo", "$99 up to 10 people", "$490 up to 50", "$890 up to 100", "$1,990 up to 250"))) in html
+    assert "Анализ и\xa0план\xa0— один раз за\xa0всю компанию: " + ", ".join(map(nb, ("соло — $19", "до 10 человек — $99", "до 50 — $490", "до 100 — $890", "до 250 — $1 990"))) in faq
+    assert "Analysis and plan, one-time for the whole company: " + ", ".join(map(nb, ("$19 solo", "$99 up to 10 people", "$490 up to 50", "$890 up to 100", "$1,990 up to 250"))) in html
     assert "ИИ-навыков" not in re.sub(r"<!--.*?-->", " ", faq, flags=re.S) and "AI skills" not in html
     # первый процесс — бесплатно: в ответе «С чего начать?», и только в нём (FR-SITE322; в ответе про цену был бы повтор)
     assert faq.count("Первый процесс — бесплатно") == 1 and html.count("first process is free") == 1
     assert "закрытой ИИ-модели" not in html and "closed AI model" not in html
     # строки под заголовком нет (FR-SITE229; владелец 06.12: «@Веду весь путь — от интервью до поддержки@ - убери»): под заголовком —
     # сразу кнопка (компьютер), на телефоне — список
-    assert 'data-i18n="s9.p"' not in html and "'s9.p'" not in html and "Веду весь путь" not in html and "I lead the way" not in html
+    assert 'data-i18n="s9.p"' not in html and "'s9.p'" not in html and "Веду весь путь" not in html and "I lead the way" not in html   # ответ «Я веду весь путь» — не строка под заголовком
     assert '<p class="lede' not in faq
     assert "ИИ ОС" not in re.sub(r"<!--.*?-->", " ", faq, flags=re.S) and "How much is AI OS?" not in html and "$1 330" not in faq
     assert "Can we do it all ourselves?" in html and "онсультант" not in faq
@@ -1880,28 +1882,23 @@ def _lay():
     return _js_value(m.group(1))
 
 
-def test_scene_tabs_are_shared_by_four_screens():
-    """FR-SITE193 → FR-SITE200 (владелец 04.12, ночь: «Там их 10 должно быть»; «компактнее, чтобы было в 2 ряда»; «там не нужны
-    дополнительные какое-то подчеркивание, чтобы лишнего не было такого»). Над каждой из четырёх сцен пути — одни и те же вкладки десяти функций: два ряда по пять, значок и слово;
-    выбранная — белая, без черты под ней; выбор общий для четырёх экранов; стрелки выбирают соседнюю; подсказка — функция и процесс. На
-    телефоне значок над словом; на компьютере в узком окне (подпись хоть одной вкладки не влезает в ряд — длинный заголовок, сцена
-    уже) — тоже значок над словом, у всех четырёх сцен сразу (html.pk-col). Ред. 05.12 (FR-SITE210; владелец 04.12, ночь: «разработка,
-    например, троеточие. Такого быть не должно, там троеточия никакого»; «Вот не надо, чтобы они переключались»): подписи — целиком,
-    без многоточий: самую длинную меряем пробной строкой тем же шрифтом, не влезает и значком над словом — кегль меньше (--pkf, не
-    мельче 7 px); вкладки сами не переключаются. Ред. 06.12 (FR-SITE245; владелец: «сверху подпись серая, потом анимация, потом выборы
-    из менеджмента и т. д.»): вкладки — под сценой. Ред. 06.12, вечер (FR-SITE259; владелец: «давай попробуем так, подписи анимаций под
-    ними, а выбор смм и тд сверху над анимацией»): вкладки — снова НАД сценой, у всех четырёх и на телефоне, и на компьютере; серая
-    подпись — под сценой."""
+def test_one_function_button_over_four_scenes():
+    """FR-SITE371 (заменяет вкладки FR-SITE193, 200, 210, 259, 267, 275, 327, 337). Владелец 31.12: «мне не нравится что-то типа менеджмент -
+    дизайн и прочее - не знаю как это сделать более минималистично но чтобы чел все таки мог выбрать свою функцию». Над каждой из четырёх
+    сцен пути — одна кнопка: значок и название выбранной функции; нажал — список всех десяти в две колонки. Выбор общий для четырёх
+    экранов; функция сама не переключается (04.12: «Вот не надо, чтобы они переключались»); названия — целиком, без многоточий; кнопка — над
+    сценой, серая подпись — под ней (06.12: «подписи анимаций под ними, а выбор смм и тд сверху над анимацией»)."""
     html = _html()
     js, css = _scenes()
     sec = html[html.index('<section class="slide sc-s" id="mapping"'):html.index('<section class="slide" id="cases"')]
-    tab = '<div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>'
-    assert sec.count(tab) == 4 and sec.count('class="pbx-pick"') == 4 and 'id="pbx-pick"' not in html
+    pick = ('<div class="pbx-pick pk" data-cols="2"><button type="button" class="pk-b"></button><div class="pk-m" aria-label="Функция" '
+            'data-i18n-aria="pbxpick" hidden></div></div>')
+    assert sec.count(pick) == 4 == html.count('class="pbx-pick') and 'role="radiogroup"' not in sec
     for sc in ("map", "pb", "dp", "pc"):
         part = sec[sec.index('data-sc="%s"' % sc):]
-        assert part.index(tab) < part.index('<div class="pbx-stage"') < part.index('<p class="pbx-cap" aria-hidden="true"></p>'), (
-            "вкладки — над сценой, подпись — под ней", sc)
-        assert part[part.index(">") + 1:].lstrip().startswith(tab), ("вкладки — первыми в сцене", sc)
+        assert part.index(pick) < part.index('<div class="pbx-stage"') < part.index('<p class="pbx-cap" aria-hidden="true"></p>'), (
+            "функция — над сценой, подпись — под ней", sc)
+        assert part[part.index(">") + 1:].lstrip().startswith(pick), ("функция — первой в сцене", sc)
     assert html.count("pbxpick: '") == 2 and "pbxpick: 'Функция'" in html and "pbxpick: 'Function'" in html
     data = _pbx()
     assert [d["k"] for d in data] == ["mgmt", "hr", "sales", "support", "smm", "marketing", "analytics", "design", "dev", "eng"]
@@ -1911,36 +1908,28 @@ def test_scene_tabs_are_shared_by_four_screens():
                                             "Development", "Engineering"]
     assert [d["ic"] for d in data] == ["fa-sitemap", "fa-user-plus", "fa-handshake", "fa-headset", "fa-hashtag", "fa-bullhorn",
                                        "fa-chart-line", "fa-pen-nib", "fa-code", "fa-server"]
-    # вкладка — значок и слово; подсказка — «функция · процесс»; одни вкладки у всех четырёх сцен, выбор общий
-    assert ("""return '<button type="button" role="radio" data-i="' + i + '" aria-label="' + nm + '" title="' + nm + '"><i class="fa-solid ' + """
-            """d.ic + '" aria-hidden="true"></i><span>' + pbxEsc(L.n) + '</span></button>';""") in js
-    assert "var L = d[state.lang], nm = pbxEsc(L.n + ' · ' + L.p);" in js
-    assert "els.forEach(function (el) { el.innerHTML = h; });" in js, "у всех четырёх сцен — одни вкладки"
-    assert "b.setAttribute('aria-checked', i === pbxI ? 'true' : 'false'); b.tabIndex = i === pbxI ? 0 : -1;" in js, "выбор общий"
-    assert "var dk = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];" in js
-    assert "else if ((e.key === ' ' || e.key === 'Enter') && e.target.tagName === 'BUTTON') e.stopPropagation();" in js
-    # два ряда по пять; выбранная — белая, без черты
-    assert ".pbx-pick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.2rem 0.3rem; margin: 0 0 var(--pkm, 1rem); }" in css
-    assert '.pbx-pick button[aria-checked="true"] { color: #fff; }' in css and ".pbx-pick button::after" not in css
+    # на кнопке — значок и слово, в списке — все десять; одно и то же у всех четырёх сцен, выбор общий
+    assert ("""row = function (d) { return '<i class="fa-solid ' + d.ic + '" aria-hidden="true"></i><span>' + pbxEsc(d[L].n) + '</span>'; };""") in js
+    assert "b.innerHTML = row(D) + '<i class=\"fa-solid fa-chevron-down\" aria-hidden=\"true\"></i>'; b.setAttribute('aria-label', ARIA[L].pbxpick + ': ' + D[L].n);" in js
+    assert "pkFill(el, PBX.map(function (d, i) { return [i, row(d)]; }), pbxI);" in js, "в списке — все функции"
+    assert "$$('.pbx-pick').forEach(function (el) { pkInit(el, function (i) { if (i !== pbxI) pbxPlay(i); }); });" in js
+    # ширина кнопки — под самое длинное название: меняется функция — кнопка стоит; место под палец — 44 px (низкий телефон — 40)
+    assert ".pbx-pick { width: max-content; margin: 0 auto var(--pkm, 1.5rem); }" in css and ".pbx-pick .pk-b { min-width: 12.4rem; height: 44px;" in css
+    assert ".pbx-pick .pk-m { grid-template-columns: repeat(2, 1fr);" in css
     # ::after в сценах — только в правиле «без переходов» (.now, FR-SITE249); слой обучения кольца ушёл с «Поддержкой» (FR-SITE348)
     assert [l.split("{")[0].strip() for l in css.split("\n") if "::after" in l and not l.lstrip().startswith("/*")] == [
         ".pbx.sc.now .pbx-stage *, .pbx.sc.now .pbx-stage *::before, .pbx.sc.now .pbx-stage *::after"]
-    # без многоточий: подпись — целиком
-    assert ".pbx-pick button > span { min-width: 0; }" in css and "ellipsis" not in css
-    # телефон — значок над словом; кегль может ужаться (--pkf); до 11 px, без разрядки (FR-SITE327)
-    assert ".pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0.6px 0.1rem 0; font-size: var(--pkf, 11px); letter-spacing: 0; }" in css
-    # невыбранная — 62 % белого и на телефоне, и на компьютере (FR-SITE337): один цвет в общем правиле
-    assert "background: none; color: rgba(255,255,255,0.62); font: 600 var(--pkf, 10.5px)/1 var(--fm); letter-spacing: 0.06em;" in css
-    # компьютер, узкое окно — значок над словом у всех четырёх сцен
-    assert "html.pk-col .pbx-pick button { flex-direction: column; gap: 0.3rem; height: 38px; padding: 0 0.2rem; font-size: var(--pkf, 9.5px); letter-spacing: 0.04em; }" in css
-    # решение — по пробной строке тем же шрифтом, ничего не переключая (прежняя проверка по многоточию — pkCut — снята)
-    assert "function pkFit(phone) {" in html and "pkCut" not in html
-    assert ("col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 11 : 9.5, w = col ? tw(fs, phone ? 0 : 0.04) : 0,\n"
-            "        room = bw - (phone ? 0.2 : 0.4) * rem;") in html
-    assert "if (!phone) root.classList.toggle('pk-col', col);" in html
-    assert ("if (col && w > room) { var f = Math.max(7, Math.floor(fs * room / w * 10) / 10); picks.forEach(function (x) { "
-            "x.style.setProperty('--pkf', f + 'px'); }); }") in html
-    assert "pkFit(true);" in html and "pkFit(false);" in html
+    assert "ellipsis" not in css, "без многоточий: название — целиком"
+    # вкладок и подгонки их кегля больше нет
+    for gone in ("pkFit", "pk-col", "--pkf", "pkKey", ".pbx-pick button {", "вкладки десяти функций; выбор"):
+        assert gone not in html, gone
+    # один вид выбора на всю страницу (.pk): список открыт — стрелки ходят по нему, Esc, Tab и нажатие мимо закрывают; экраны не листаются
+    pk = html[html.index("  /* ---------- выбор одной кнопкой (.pk, FR-SITE370, FR-SITE371) ---------- */"):html.index("  /* длинная цена не переносится")]
+    assert "b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false'); m.setAttribute('role', 'menu');" in pk
+    assert 'role="menuitemradio" tabindex="-1" data-v="' in pk and "aria-checked=\"' + (r[0] === cur) + '\"" in pk
+    assert "if (pkO && !pkO.contains(e.target)) pkShut(); }, true);" in pk and "else if (e.key === 'Tab') pkShut();" in pk
+    assert "d = { ArrowDown: c, ArrowUp: -c, ArrowRight: 1, ArrowLeft: -1 }[e.key];" in pk and "e.preventDefault(); e.stopPropagation(); if (d) pkGo(d); else if (e.key === 'Escape') pkShut(true);" in pk
+    assert "pkShut();" in html[html.index("  function go("):html.index("  function go(") + 6000], "ушли с экрана — список закрыт"
 
 
 def test_mapping_draws_the_as_is_map_from_the_interview():
@@ -1977,7 +1966,8 @@ def test_mapping_draws_the_as_is_map_from_the_interview():
     assert ".pbx.heard .pbx-txt { color: rgba(255,255,255,0.34); }" in css
     assert """'<mark class="' + m.c + '" data-i="' + m.i + '">'""" in js
     # карточка-компонент: рамка и значок цвета исполнителя, глагол до двух строк
-    assert (".pbx-nd .nm { flex: 1; min-width: 0; font: 600 12px/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 2; "
+    # подписи крупнее — вкладок над сценой нет, место есть (FR-SITE371; владельцу было мелко: «10 px на 1920»)
+    assert (".pbx-nd .nm { flex: 1; min-width: 0; font: 600 13.5px/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 2; "
             "-webkit-box-orient: vertical; overflow: hidden; }") in css
     assert (".pbx-nd.h { --c: #F97316; --ci: #ff8a33; } .pbx-nd.a { --c: #8854F3; --ci: #b08cff; } "
             ".pbx-nd.s { --c: rgba(255,255,255,0.3); --ci: #a0a8b8; }") in css
@@ -2108,7 +2098,8 @@ def test_playbook_turns_the_map_into_an_ai_employee():
     assert "function pbxS3() { return pbxBirth(false); }" in js and "function pbEnd() { pbxBirth(true); }" in js
     assert "tbs = pqa('.pbx-tb .pbx-nd'), g = agGeo(S.W, S.H)," in js
     assert ("    tbs.forEach(function (nd, q) {\n      nd.classList.add('mv'); nd.style.left = fx(g.C[q].x - g.cw / 2) + 'px'; nd.style.top = "
-            "fx(g.C[q].y - g.rh / 2) + 'px';\n      nd.style.width = fx(g.cw) + 'px'; nd.style.height = fx(g.rh) + 'px'; if (g.vt) agVt(nd, now);\n    });") in js
+            "fx(g.C[q].y - g.rh / 2) + 'px';\n      nd.style.width = fx(g.cw) + 'px'; nd.style.height = fx(g.rh) + 'px'; "
+            "if (g.vt) agVt(nd, now, g.cw); else agFs($('.nm', nd), g.cw - 52);\n    });") in js
     assert (".pbx-nd.mv { transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1), top 0.7s cubic-bezier(0.65,0,0.35,1), "
             "left 1s cubic-bezier(0.65,0,0.35,1) 0.25s,\n    width 1s cubic-bezier(0.65,0,0.35,1) 0.25s, height 0.7s cubic-bezier(0.65,0,0.35,1); }") in css
     assert "pbxLater(function () { ag.classList.add('on'); }, 950);" in js, "круг вырастает, когда карточки ушли с его места"
@@ -2261,12 +2252,10 @@ def test_ai_employee_keeps_one_place_in_the_middle():
     assert ("    g.sc = Math.min(rh + (vt ? 10 : 24), (H - rh - 4) / Math.max(1, sd[0].length - 1, sd[1].length - 1));\n"
             "    sd.forEach(function (Q, s) {\n") in js
     assert "g.lx" not in js and "g.Q" not in js, "места столбика задач «Сопровождения» больше нет: артефакты — у края вкладок (spNear, FR-SITE267)"
-    # края вкладок (FR-SITE267): по значкам и словам кнопок, в координатах сцены; вкладок нет — края сцены
-    assert ("  function pkEdge(W) {\n"
-            "    var p = PB && pq('.pbx-pick'), st = PB && pq('.pbx-stage'), l = W, r = 0;\n") in js
-    assert "var c = b.children[i], x = b.offsetLeft + c.offsetLeft - st.offsetLeft; if (!c.offsetWidth) continue;" in js
-    assert "return r > l ? { l: Math.max(0, l), r: Math.min(W, r) } : { l: 0, r: W };" in js
-    # не до самых краёв (FR-SITE268): схемы расходятся на 0,8 пути от середины сцены до края вкладок — одна доля у всех трёх сцен
+    # края, к которым расходится сцена (ред. FR-SITE371; было — края вкладок над ней, FR-SITE267): телефон и мобильная версия — вся сцена,
+    # компьютер — на 1/30 её ширины от края
+    assert "  function pkEdge(W) { var d = SW() < 1024 ? 0 : W / 30; return { l: d, r: W - d }; }" in js
+    # не до самых краёв (FR-SITE268): схемы расходятся на 0,8 пути от середины сцены до края — одна доля у всех трёх сцен
     assert "  var PKF = 0.8;\n  function pkIn(e, ax) { return { l: ax - (ax - e.l) * PKF, r: ax + (e.r - ax) * PKF }; }" in js
     assert js.count("pkIn(") == 2, "доля — в одном месте, у места ИИ-сотрудника (agMid): карточки, системы и артефакты берут края оттуда"
     assert ("      var k = s ? 1 : -1, D = s ? g.e.r - g.ax : g.ax - g.e.l;\n"
@@ -2274,8 +2263,8 @@ def test_ai_employee_keeps_one_place_in_the_middle():
     assert ("        var y = g.ay + (j - (Q.length - 1) / 2) * g.sc, x = g.ax + k * Math.max(R + 6 + lm + cw / 2, D - cw / 2), ex = x - k * (cw / 2 + 4), vx = ex - g.ax, vy = y - g.ay,\n"
             "            l = Math.sqrt(vx * vx + vy * vy) || 1;\n"
             "        g.C[q] = { x: x, y: y, ex: ex, ey: y, rx: g.ax + vx / l * (R + 5), ry: g.ay + vy / l * (R + 5), sd: k };\n      });") in js
-    # значок над словами — сразу или после того, как слова погасли (подгонку кегля по прежней ширине снимает go, FR-SITE279)
-    assert ("    var n = nd.querySelector('.nm'), go = function () { nd.classList.add('vt'); if (n) n.style.fontSize = ''; };\n"
+    # значок над словами — сразу или после того, как слова погасли (кегль — под новую ширину, целыми словами: agFs, FR-SITE371)
+    assert ("    var n = nd.querySelector('.nm'), go = function () { nd.classList.add('vt'); if (n) agFs(n, cw - 14.5); };\n"
             "    if (now) { go(); return; }\n"
             "    nd.classList.add('vf'); pbxLater(function () { go(); nd.classList.remove('vf'); }, 650);") in js
     assert ".pbx-nd.vt { flex-direction: column; justify-content: center; gap: 3px; padding: 0 0.35rem; text-align: center; }" in css
@@ -2289,8 +2278,8 @@ def test_ai_employee_keeps_one_place_in_the_middle():
     assert "    g.P = g.C.map(function (c) { return { x: c.sd < 0 ? Math.min(c.x, g.e.l + hw[0]) : Math.max(c.x, g.e.r - hw[1]), y: c.y - 7 }; });" in js
     # подпись системы — под цилиндром и на компьютере (FR-SITE247); на телефоне и в мобильной версии — ближе и уже
     assert (".dpx-sy .nm { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); width: max-content; max-width: 8.5rem; "
-            "text-align: center;\n    font: 600 11.5px/1.2 var(--fd);") in css
-    assert ".dpx-sy .nm { top: calc(100% + 3px); max-width: 7.5rem; }" in css and ".dpx-sy .nm { font-size: 10px; }" in css
+            "text-align: center;\n    font: 600 13px/1.2 var(--fd);") in css
+    assert ".dpx-sy .nm { top: calc(100% + 3px); }" in css and ".dpx-sy .nm { font-size: 11.5px; max-width: 7.5rem; }" in css
     # «Закрытый контур»: сцена — итог «Внедрения» целиком, чуть мельче (z), вокруг неё стена по краям вкладок (test_private_contour_scene)
     assert "    var g = dpGeo(W, H), e = pkEdge(W), p = g.vt ? 5 : 16, q = agHq(PBX[pbxI].ru)," in js
     assert "function pbxCw(W) { return Math.min(pbxVar('--nw'), (W - pbxVar('--cg')) / 2 - pbxVar('--bk') - 26); }" in js
@@ -2304,21 +2293,22 @@ def test_ai_employee_keeps_one_place_in_the_middle():
         out = {k: float(v) for k, v in re.findall(r"--(\w+): ([\d.]+)px", text)}
         out.update({k: float(v) * 16 for k, v in re.findall(r"--(\w+): ([\d.]+)rem", text)})
         return out
-    base = rule(".pbx { position: relative; width: min(100%, 38rem); margin: 0 auto; --nw: 204px; --cg: 64px; --rh: 46px; --st: 76px; --bk: 18px; --ph: 220px; "
-                "--tw: 136px;\n    --ln: 46px; --af: 14px; }")
-    tall = rule(".pbx { --nw: 214px; --rh: 50px; --st: 86px; --ph: 240px; --tw: 156px; }")
-    low = rule(".pbx { --rh: 42px; --st: 64px; --ph: 204px; --tw: 122px; }")
-    mob = rule(".pbx { width: min(100%, 34rem); --nw: 176px; --cg: 44px; --rh: 42px; --st: 64px; --bk: 16px; --ph: 196px; --tw: 120px;\n"
+    # сцены крупнее (FR-SITE371): над ними одна кнопка вместо двух рядов вкладок — освободившееся место отдано рисунку
+    base = rule(".pbx { position: relative; width: min(100%, 38rem); margin: 0 auto; --nw: 226px; --cg: 68px; --rh: 52px; --st: 82px; --bk: 18px; --ph: 256px; "
+                "--tw: 164px;\n    --ln: 46px; --af: 14px; }")
+    tall = rule(".pbx { --nw: 236px; --rh: 58px; --st: 92px; --ph: 290px; --tw: 184px; --af: 16px; }")
+    nar = rule("@container stage (min-width:1024px) and (max-width:1179px) { .pbx { --tw: 136px; }")
+    low = rule(".pbx { --rh: 44px; --st: 68px; --ph: 216px; --tw: 136px; }")
+    mob = rule(".pbx { width: min(100%, 38rem); --nw: 200px; --cg: 48px; --rh: 50px; --st: 76px; --bk: 16px; --ph: 240px; --tw: 144px;\n"
                "      --ln: 38px; --af: 13px; --cpm: 0.55rem; --pkm: 0.75rem; }")
-    ph6 = rule(".pbx { --nw: 140px; --cg: 32px; --rh: 38px; --st: 56px; --bk: 13px; --ph: 180px; --tw: 104px;\n"
+    ph6 = rule(".pbx { --nw: 160px; --cg: 28px; --rh: 46px; --st: 68px; --bk: 11px; --ph: 214px; --tw: 112px;\n"
                "      --ln: 26px; --af: 14px; }")
-    n380 = rule(".pbx { --tw: 96px; }")
-    h760 = rule(".pbx { --ph: 172px; --st: 52px; --rh: 36px; }")
+    n380 = rule("@container stage (max-width:380px) { .pbx { --tw: 100px; }")
+    h760 = rule(".pbx { --ph: 206px; --st: 64px; --rh: 44px; }")
     pk760 = rule(".pbx { --cpm: 0.4rem; --pkm: 0.55rem; }")
-    h680 = rule(".pbx { --ph: 160px; --st: 46px; --rh: 34px; --tw: 92px; }")
-    assert ".vt .pbx { width: min(100%, 44rem); }" in css
+    h680 = rule(".pbx { --ph: 196px; --st: 60px; --rh: 42px; --tw: 104px; }")
+    assert ".vt .pbx { width: min(100%, 48rem); }" in css
     assert ".pbx-stage { position: relative; height: var(--ph); }" in css and ".dpx .pbx-stage" not in css, "у всех четырёх сцен — одна высота"
-    assert ".pbx-pick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.2rem 0.3rem; margin: 0 0 var(--pkm, 1rem); }" in css
     # телефон: группа не помещается над кружком — сцена ниже, но не ниже места трёх рядов карточек ИИ-сотрудника (pathPm, от 150 px)
     assert "cut = Math.min(Math.ceil(ex), Math.max(0, ph - pathPm(o.pbx)));" in html
     assert ("function pathPm(pbx) { return Math.max(150, 3 * Math.round((parseFloat(getComputedStyle(pbx).getPropertyValue('--rh')) || 0) * 1.3) + 16); }"
@@ -2332,12 +2322,13 @@ def test_ai_employee_keeps_one_place_in_the_middle():
             out.update(p)
         return out
     # (где, ширины сцены, переменные, холст: d — компьютер, m — мобильная версия, p — телефон)
-    cases = [("компьютер", (448, 544, 640, 704), mix(base), "d"), ("компьютер, высокое окно", (448, 704), mix(base, tall), "d"),
-             ("компьютер, невысокое окно", (448, 704), mix(base, low), "d"), ("мобильная версия", (544,), mix(base, mob), "m"),
-             ("мобильная версия ниже 760", (544,), mix(base, mob, h760, pk760), "m"),
-             ("мобильная версия ниже 680", (544,), mix(base, mob, h760, pk760, h680), "m"),
-             ("телефон", (328, 358, 398, 568), mix(base, mob, ph6), "p"), ("телефон ниже 760", (328, 358, 568), mix(base, mob, ph6, h760, pk760), "p"),
-             ("телефон ниже 680", (328, 358, 568), mix(base, mob, ph6, h760, pk760, h680), "p")]
+    cases = [("компьютер", (534, 596, 671, 768), mix(base), "d"), ("компьютер, узкое окно", (463, 534), mix(base, nar), "d"),
+             ("компьютер, высокое окно", (534, 735, 768), mix(base, tall), "d"), ("компьютер, узкое высокое окно", (463, 534), mix(base, tall, nar), "d"),
+             ("компьютер, невысокое окно", (463, 596, 768), mix(base, low), "d"), ("мобильная версия", (552, 600), mix(base, mob), "m"),
+             ("мобильная версия ниже 760", (552, 600), mix(base, mob, h760, pk760), "m"),
+             ("мобильная версия ниже 680", (552, 600), mix(base, mob, h760, pk760, h680), "m"),
+             ("телефон", (328, 358, 398, 552), mix(base, mob, ph6), "p"), ("телефон ниже 760", (328, 358, 552), mix(base, mob, ph6, h760, pk760), "p"),
+             ("телефон ниже 680", (328, 358, 552), mix(base, mob, ph6, h760, pk760, h680), "p")]
 
     def jr(x):
         return math.floor(x + 0.5)
@@ -2397,11 +2388,13 @@ def test_ai_employee_keeps_one_place_in_the_middle():
         # «Установка»: цилиндр — на месте карточки, чуть выше, подпись под ним (строка 12 px на телефоне, 13,8 — шире; не шире
         # 7,5rem / 8,5rem); нижняя подпись может зайти в поле над серой строкой под сценой (--cpm, FR-SITE259), но не до неё; артефакт
         # (FR-SITE270) едет по пунктиру от цилиндра к кольцу — значком целиком в сцене на всём пути (над сценой — вкладки)
-        dh = jr(rh * (0.72 if vt else 0.8))
+        dh = jr(rh * (0.64 if kind == "p" else 0.72 if vt else 0.8))
         dw = jr(dh * 0.84)
-        # подпись системы — строкой (самая длинная — 17 знаков, «Мониторинг ошибок»; кегль 11,5 px, на телефоне 10) или не шире цилиндра
-        off, lh = (3 if vt else 4), (12 if kind == "p" else 13.8)
-        lw0 = min(120 if vt else 136, 0.6 * (10 if kind == "p" else 11.5) * slen)
+        # подпись системы — строкой (самая длинная — 17 знаков, «Мониторинг ошибок»; кегль 13 px, на телефоне 11,5 — FR-SITE371), не влезает в
+        # свою ширину — в две строки; или не шире цилиндра
+        off, fs, cap = (3 if vt else 4), (11.5 if kind == "p" else 13), (120 if kind == "p" else 136)
+        lw0 = min(cap, 0.6 * fs * slen)
+        lh = 1.2 * fs * (1 if 0.6 * fs * slen <= cap else 2)
         # столбик систем у края вкладок (FR-SITE267): сдвинута — внешним краем у края; место карточки и так дальше — стоит на нём
         for lw, q, p in [(lw, q, p) for lw in (lw0, dw) for q, p in enumerate(C)]:
             hw = max(dw / 2, lw / 2)
@@ -2413,7 +2406,7 @@ def test_ai_employee_keeps_one_place_in_the_middle():
             b = (x - dw / 2, y - dh / 2, x + dw / 2, y + dh / 2)
             lab = (x - lw / 2, b[3] + off, x + lw / 2, b[3] + off + lh)
             # подпись шире места карточки у края (телефон) — может выйти за сцену на пару пикселей, но не за поле экрана (16 px)
-            assert lab[0] >= -8 and lab[2] <= W + 8, ("подпись системы — в сцене или в поле экрана рядом", k, round(lab[0], 1))
+            assert lab[0] >= -9 and lab[2] <= W + 9, ("подпись системы — в сцене или в поле экрана рядом", k, round(lab[0], 1))
             assert b[1] >= 0 and lab[3] <= H + v["cpm"] - 2, ("цилиндр и подпись под ним — в сцене, подпись — не до строки под сценой", k,
                                                               round(lab[3] - H, 1))
             assert near(b, ax, ay) >= R + 12, ("цилиндр не наезжает на круг", k)
@@ -2435,7 +2428,7 @@ def test_ai_employee_keeps_one_place_in_the_middle():
 
     for where, widths, v0, kind in cases:
         for W in widths:
-            v = mix(v0, n380) if kind != "d" and W + 32 <= 380 else v0
+            v = mix(v0, n380) if kind == "p" and W + 32 <= 380 else v0
             rh = v["rh"]
             pm = (max(150, 3 * jr(rh * 1.3) + 16),) if kind != "d" else ()
             for H in (v["ph"],) + pm:
@@ -2587,7 +2580,7 @@ def test_deploy_scene():
         y1, y2 = (float(x) for x in cb.split(",")[1::2])
         assert 0 <= y1 <= 1 and 0 <= y2 <= 1, ("без отскока", cb)
     assert ("@media (prefers-reduced-motion: reduce) {\n    .pbx-say, .pbx-nd, .pbx-e, .pbx-eh, .pbx-el, .pbx-ag, .pbx-ag .pc, .pbx-en, .dpx-sy, .dpx-sy .nm, "
-            ".dpx-sy > i, .dpx-sy .g1, .dpx-ln path, .pbx-txt mark, .pbx-pick button, .ctx-in, .ctx-w path, .ctx-l, .ctx-m { transition: none !important; }\n"
+            ".dpx-sy > i, .dpx-sy .g1, .dpx-ln path, .pbx-txt mark, .ctx-in, .ctx-w path, .ctx-l, .ctx-m { transition: none !important; }\n"
             "    .pbx-wave i, .pbx-cur, .pbx-en.on, .dpx-ln path.on { animation: none !important; }\n    .dpx-ar, .ctx-f, .ctx-k, .ctx-h { display: none !important; }") in css
     # подписи сцен (aria) на двух языках
     for k in ("scmap", "scpb", "scdp", "scpc"):
@@ -2617,8 +2610,9 @@ def test_private_contour_scene():
     assert "var g = dpGeo(W, H), e = pkEdge(W)" in pc and "dpSys(d, g, W, H, true)" in pc and "agHTML(L, 'hg on', '100%', g)" in pc
     # слова: стена и модель — на двух языках, четыре подписи без цены и без «поддержки»
     assert "co: 'Ваша компания', md: 'Своя модель'" in js and "co: 'Your company', md: 'Your model'" in js
-    caps = {"ru": ["Всё то же — внутри вашего контура", "Модель тоже ваша", "Наружу не уходит ничего", "Мы устанавливаем и передаём вам"],
-            "en": ["The same team, now inside your walls", "The model is yours too", "Nothing gets out", "We install it and hand it over to you"]}
+    # всё делает Андре сам — от первого лица, без «мы» и «коллег» (FR-SITE373; владелец 31.12: «все равно все я типа делаю»)
+    caps = {"ru": ["Всё то же — внутри вашего контура", "Модель тоже ваша", "Наружу не уходит ничего", "Устанавливаю и передаю вам"],
+            "en": ["The same team, now inside your walls", "The model is yours too", "Nothing gets out", "I install it and hand it over to you"]}
     for lg in caps:
         for i, c in enumerate(caps[lg]):
             assert "c%d: '%s'" % (i, c) in js, (lg, c)
@@ -2713,14 +2707,20 @@ def test_path_card_labels_fit_narrow_phones():
     шире; слова длиннее любого места заменены («Оценить лид», «Усилить лучшее», «Усилить и отчитаться»); не влезает и так — кегль этой
     карточки меньше по 0,5 px, но не меньше 9,5 px (pbxNmFit). Карточки значком над словами (.vt) — свои правила."""
     html = _html()
-    assert ".pbx-nd { gap: 0.32rem; padding: 0 0.4rem; } }" in html
+    # подпись системы там чуть плотнее: «Рекламный кабинет» — между стеной контура и кругом, не касаясь ни того, ни другого (31.12)
+    assert ".pbx-nd { gap: 0.32rem; padding: 0 0.4rem; } .dpx-sy .nm { letter-spacing: -0.03em; } }" in html
+    assert "g.P.forEach(function (o, i) { var m = (g.ax - g.x0 - 5) / g.z - g.hw[g.C[i].sd < 0 ? 0 : 1]; o.x = g.ax + clamp(o.x - g.ax, -m, m); });" in html
     nm = html[html.index("  function pbxNmFit(box) {"):]
     nm = nm[:nm.index("\n  }\n") + 4]
     assert "$$('.pbx-nd:not(.vt) .nm', box)" in nm and "fs > 9.5" in nm and "fs -= 0.5" in nm
     assert "pbxNmFit(ops); pbxNmFit(tb);" in html and "agAll(pq('.dpx-ag')); pbxNmFit(S.st);" in html
-    vt = html[html.index("  function agVt(nd, now) {"):]
+    vt = html[html.index("  function agVt(nd, now, cw) {"):]
     vt = vt[:vt.index("\n  }\n")]
-    assert "n.style.fontSize = ''" in vt, "значок над словами — свой кегль"
+    # значок над словами — свой кегль: по длинной из двух строк, целыми словами (agFs, FR-SITE371)
+    assert "if (n) agFs(n, cw - 14.5);" in vt
+    fs = html[html.index("  function agFs(n, w) {"):]
+    fs = fs[:fs.index("\n  }\n")]
+    assert "n.style.fontSize = '';" in fs and "i = w / (0.6 * k); if (i < parseFloat(getComputedStyle(n).fontSize)) n.style.fontSize = i.toFixed(2) + 'px';" in fs
     # данные: подпись — не больше двух строк по 12 знаков (12 знаков JetBrains Mono 10,5 px — 75,6 px при месте 76,8 px)
     def lines(text, width=12):
         out, cur = [], ""
@@ -2774,33 +2774,34 @@ def test_scene_captions_say_what_happens():
         for k in keys:
             t = cap[lang][k]
             plain = t
-            assert 10 <= len(plain) <= 44, ("одна строка простыми словами", lang, k, plain)
+            assert 10 <= len(plain) <= 38, ("одна строка простыми словами", lang, k, plain)
             assert "<" not in t and "&" not in t, ("простым текстом, без выделения цветом", lang, k)
             for term in ("AS-IS", "TO-BE", "агент", "agent", "LLM", "пайплайн", "pipeline", "workflow"):
                 assert term.lower() not in plain.lower(), ("без терминов", lang, k, term)
+    # ред. 31.12 (FR-SITE371, FR-SITE373): строка крупнее (14 px), поэтому короче — до 38 знаков; устанавливает и передаёт сам Андре — «я», а не «мы»
     assert [cap["ru"][k] for k in keys] == [
         "Беру у вас интервью", "Ваш рассказ становится картой процесса", "Вместе ищем точки автоматизации", "ИИ берёт задачи, люди — решения",
         "Собираю задачи в ИИ-сотрудника", "У каждой задачи — своя система", "ИИ-сотрудник сам берёт из них данные",
-        "Всё то же — внутри вашего контура", "Модель тоже ваша", "Наружу не уходит ничего", "Мы устанавливаем и передаём вам"]
+        "Всё то же — внутри вашего контура", "Модель тоже ваша", "Наружу не уходит ничего", "Устанавливаю и передаю вам"]
     assert [cap["en"][k] for k in keys] == [
-        "I interview your team", "Your story becomes a process map", "Together we find automation opportunities",
-        "AI does the work, people make the decisions", "I assemble the tasks into an AI employee", "Every task gets its own system",
-        "The AI employee pulls data from all of them", "The same team, now inside your walls", "The model is yours too", "Nothing gets out",
-        "We install it and hand it over to you"]
-    # не только «я» (FR-SITE275, ред. FR-SITE261): строки от разных лиц — я, вы, мы, ИИ и вещи; соседние — не от одного лица
+        "I interview your team", "Your story becomes a process map", "Together we find what to automate",
+        "AI does the work, people decide", "I turn the tasks into an AI employee", "Every task gets its own system",
+        "The AI employee pulls data from them", "The same team, now inside your walls", "The model is yours too", "Nothing gets out",
+        "I install it and hand it over to you"]
+    # не только «я» (FR-SITE275, ред. FR-SITE261): строки от разных лиц — я, вы, мы вместе, ИИ и вещи; соседние — не от одного лица
     en = [cap["en"][k] for k in keys]
-    assert sum(t.startswith("I ") for t in en) <= 2 and "I retrain" not in " ".join(en)
-    for who in ("I ", "Your", "We", "Together we", "AI ", "The AI"):
+    assert sum(t.startswith("I ") for t in en) == 3 and "I retrain" not in " ".join(en) and not any(t.startswith("We ") for t in en)
+    for who in ("I ", "Your", "Together we", "AI ", "The AI"):
         assert any(t.startswith(who) for t in en), who
     assert all(not (a.startswith("I ") and b.startswith("I ")) for a, b in zip(en, en[1:])), "две строки подряд с «I»"
     ru = [cap["ru"][k] for k in keys]
-    for who in ("Беру ", "Ваш ", "Мы ", "Вместе ", "ИИ ", "ИИ-сотрудник "):
+    for who in ("Беру ", "Ваш ", "Вместе ", "ИИ ", "ИИ-сотрудник ", "Устанавливаю "):
         assert any(t.startswith(who) for t in ru), who
     assert "Дообучаю" not in " ".join(ru) and "Держу" not in " ".join(ru)
-    # в одну строку на телефоне 360 px (подпись 328 px, 12,5 px, 0,6 em на знак)
+    # в одну строку на телефоне 360 px (подпись 328 px, 14 px, 0,6 em на знак)
     for lang in ("ru", "en"):
         for k in keys:
-            assert len(cap[lang][k]) * 0.6 * 12.5 <= 328, ("в одну строку и на телефоне", lang, k)
+            assert len(cap[lang][k]) * 0.6 * 14 <= 328, ("в одну строку и на телефоне", lang, k)
     # заголовки экранов строки не повторяют: «Расскажите, как вы работаете», «ИИ-сотрудники работают в ваших системах», «Данные
     # остаются в вашей компании»
     for gone in ("Расскажите", "Вы рассказываете", "Подключите", "ваших системах", "Данные остаются", "Connect AI", "your systems", "data stays"):
@@ -2810,7 +2811,7 @@ def test_scene_captions_say_what_happens():
     for sc in ("map", "pb", "dp", "pc"):
         blk = html[html.index('data-sc="%s"' % sc):]
         blk = blk[:blk.index('<p class="pbx-cap" aria-hidden="true"></p>') + 40]
-        assert blk.index('<div class="pbx-pick"') < blk.index('<div class="pbx-stage') < blk.index('<p class="pbx-cap"'), sc
+        assert blk.index('<div class="pbx-pick pk"') < blk.index('<div class="pbx-stage') < blk.index('<p class="pbx-cap"'), sc
         assert blk.count('<div class="pbx-stage') == 1 and "<section" not in blk, sc
         assert blk[:blk.index('<p class="pbx-cap"')].rstrip().endswith("</div>"), ("подпись — сразу под сценой", sc)
     # каждый шаг ставит свою строку
@@ -2829,8 +2830,8 @@ def test_scene_captions_say_what_happens():
     assert "c._k = id; c.classList.add('out'); clearTimeout(c._t);" in pc
     assert "c._t = setTimeout(function () { c.textContent = CAP[state.lang][k] || ''; c.classList.remove('out'); }, 220);" in pc
     assert "innerHTML = CAP" not in js
-    # серая (как подписи «да» / «нет» и прочий второстепенный текст), обычного начертания; отступ от сцены — --cpm (на телефоне плотнее)
-    assert (".pbx-cap { min-height: 1.35em; margin: var(--cpm, 0.6rem) 0 0; font: 500 12.5px/1.35 var(--fd); color: var(--tx3); text-align: center; "
+    # серая, обычного начертания, 14 px — читается и с телефона (FR-SITE371); отступ от сцены — --cpm (на телефоне плотнее)
+    assert (".pbx-cap { min-height: 1.35em; margin: var(--cpm, 0.6rem) 0 0; font: 500 14px/1.35 var(--fd); color: var(--tx2); text-align: center; "
             "transition: opacity 0.22s ease; }") in css
     assert ".pbx-cap.out { opacity: 0; }" in css and ".pbx-cap b" not in css, "без выделения цветом"
 
@@ -2952,7 +2953,7 @@ def test_cta_clears_the_bubble_on_short_phones():
     assert ("function liftOff(sp) { var k = $('.kicker', sp), rd = $('#radar', sp); sp.style.rowGap = ''; if (k) k.style.marginBottom = ''; "
             "if (rd) { rd.style.maxHeight = ''; $$('.lvnow, .lvbar, .rd-cap', sp).forEach(function (e) { e.style.margin = ''; }); } }") in html
     # раскладка: сброс → поджатие → по середине, но не ниже, чем пускает кружок → запасной ход
-    mob = html[html.index("  function mobLayout() {"):html.index("  function pkFit(phone) {")]
+    mob = html[html.index("  function mobLayout() {"):html.index("  /* размер сцены поменялся (новая раскладка")]
     assert ("var cv0 = $('.cta-v', sp) || $('.cs-v', sp), low = !!cv0 && cv0.classList.contains('cta-v') && lowPh(); if (cv0) { cv0.style.marginTop = ''; ctaOff(cv0); } ctaClear(sl, cv0, true); "
             "if (!sl || !sl.classList.contains('sc-s')) liftOff(sp);") in mob, "у четырёх экранов пути поджатие ставит pathFit"
     i1 = mob.index("if (CTAV && sl && !sl.classList.contains('sc-s')) ctaLift(sl, sp, txt, vis, cv0);")
@@ -3013,12 +3014,13 @@ def test_cta_under_the_content_and_left_column_in_place():
     # компьютер: подзаголовков над рисунками нет; левая колонка — столбиком, рисунок — по центру своей половины
     assert not re.search(r"\bvis-t\b", html), "строки над рисунком нет"
     assert ".vt > :first-child { display: flex; flex-direction: column; }" in html
-    assert ".vt > .vis { justify-self: center; width: 100%; }" in html and ".vt .pbx { width: min(100%, 44rem); }" in html
+    assert ".vt > .vis { justify-self: center; width: 100%; }" in html and ".vt .pbx { width: min(100%, 48rem); }" in html
     # рисунок — по центру места от текста до края экрана; сцена — не уже 28rem и не шире 44rem; на кружок — поднимается рисунок, не колонка
     dv = html[html.index("  function deskVt(sp, txt, vis, dx) {"):html.index("  var DENSE = ")]
     assert "if (sp.classList.contains('vt')) { vts.push([sp, txt, vis]); return; }" in html
-    assert "if (vts.length) deskVts(vts); else if (!phone) root.classList.remove('pk-col');" in html
-    assert "if (sc0) vis.style.width = Math.round(Math.min(44 * rem, Math.max(Wf - te - 2 * g, Math.min(28 * rem, Wf - te - g - 12)))) + 'px';" in dv
+    assert "if (vts.length) deskVts(vts);" in html
+    # ред. 31.12 (FR-SITE371): вкладок над сценой нет — сцена до 48rem
+    assert "if (sc0) vis.style.width = Math.round(Math.min(48 * rem, Math.max(Wf - te - 2 * g, Math.min(28 * rem, Wf - te - g - 12)))) + 'px';" in dv
     # колонка — как будто сцена 40rem посередине своей половины (FR-SITE247): у одного экрана и у четырёх экранов пути — одинаково
     assert "cw = vis.offsetWidth, w0 = Math.min(cw, 40 * rem), vb;" in dv
     assert "var cw = a[2].offsetWidth, w0 = Math.min(cw, 40 * rem), d = deskDx(a[0], a[1], a[2], { l: (cw - w0) / 2, r: (cw + w0) / 2 });" in dv
@@ -3090,27 +3092,25 @@ def test_phone_faq_has_air_and_the_button_in_the_bubble_row():
     Ред. FR-SITE232 — в браузере 320×568, 360×640, 375×667, 390×664, 393×659, 390×844, 412×915, RU и EN: список закрыт — кнопка по центру
     над кружком, 7,5–8,5 px до кольца (320×568 — 6,4: холст уменьшен); раскрыт ответ на невысоком телефоне — кнопка в ряду кружка (как до
     правки), каждый из восьми ответов без прокрутки и не доходит до кнопки (12–21 px); 390×844 и 412×915 — по центру и с раскрытым
-    ответом (25–27 px); покадрово (390×664, 360×640) кнопка едет за 0,3 с без скачков туда и обратно, ширина меняется так же плавно
-    (244 → 231 px, 244 → 201 px); 375×548 — в ряду кружка слева, 8 px до кольца (раскрытый ответ там заходит на кнопку — как и до правки)."""
+    ответом (25–27 px); 375×548 — в ряду кружка слева, 8 px до кольца.
+    Ред. 31.12 (FR-SITE376): кнопка больше не ездит вовсе. Раскрытый ответ не помещается над ней — вопрос остаётся на экране один (.solo),
+    заголовок и кнопка на месте; слова — вне кружка (проверка в браузере — test_render_faq_answer_is_never_under_the_face)."""
     html = _html()
     pcss = html[html.index("/* page:css:start */"):html.index("/* page:css:end */")]
     for r in ("#cv .cta-b { position: absolute; margin: 0; z-index: 3; }",
               # ред. FR-SITE346: плотная кнопка — от общей ширины (--btw) к своей (--btn)
               "#cv .cta-b .btn-s, #cv .cta-x .btn-s { width: calc(var(--btw) - (var(--btw) - var(--btn)) * var(--ck, 0)); font-size: calc(12px - 1px * var(--ck, 0));",
               "letter-spacing: calc(0.06em - 0.05em * var(--ck, 0)); gap: calc(0.6rem - 0.15rem * var(--ck, 0)); }",
-              "#cv #faq .qa summary { transition: padding 0.3s ease; }", "#cv #faq .qa-mz .qa summary { transition: none; }",
-              "#cv #faq .cta-b { transition: left 0.3s ease, top 0.3s ease; }", "#cv #faq .cta-b.cta-mz { transition: none; }",
-              "#cv #faq .cta-b.cta-gl .btn-s { transition: width 0.3s ease, font-size 0.3s ease, letter-spacing 0.3s ease, gap 0.3s ease,\n"
-              "      background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }"):
+              "#cv #faq .qa summary { transition: padding 0.3s ease; }", "#cv #faq .qa-mz .qa summary { transition: none; }"):
         assert r in pcss, r
-    # переход плотности — только у переезжающей кнопки: у .btn самой по себе размеры без переходов (FR-SITE226)
-    assert pcss.count(".cta-gl") == 2 and html.count("cta-gl") == 6, "правило, комментарий, сброс в ctaBot, ctaGlide (добавить, снять)"
+    for gone in ("cta-gl", "cta-mz", "ctaGlide", "yAt"):
+        assert gone not in html, (gone, "кнопка FAQ стоит на месте — ехать ей некуда")
     assert pcss.index("@container stage (max-width:1023px) {\n    #cv .cta-b {") > 0, "только мобильная версия"
     # замер — сразу: у кнопки размеры без переходов (FR-SITE226); место — только на главной, на телефоне, у экрана с кружком
     assert "ctaBot0" not in html and "a.style.transition = 'none'" not in html
-    assert "  function ctaBot(sl, cv, side, yAt) {\n    if (!cv) return null;\n    var a = cv.firstElementChild;" in html
-    assert ("cv.classList.remove('cta-b'); cv.classList.remove('cta-gl'); cv.style.left = cv.style.top = cv.style.width = ''; "
-            "cv.style.removeProperty('--ck'); cv._y = cv._ct = null;\n    var pr = $('#bubble-probe'),") in html, "замер — без перехода плотности"
+    assert "  function ctaBot(sl, cv, side) {\n    if (!cv) return null;\n    var a = cv.firstElementChild;" in html
+    assert ("cv.classList.remove('cta-b'); cv.style.left = cv.style.top = cv.style.width = ''; "
+            "cv.style.removeProperty('--ck'); cv._y = cv._ct = null;\n    var pr = $('#bubble-probe'),") in html, "замер — с нуля"
     assert ("if (!CTAV || !CV().m || !a || !fr || !inn || !pr || !pr.offsetWidth || !sl || sl.getAttribute('data-head') !== 'bubble' || "
             "!cv.offsetHeight) return null;") in html
     # 8 px от кольца прогресса: кольцо — на RINGP шире кружка, то же число ставит placeAux
@@ -3118,57 +3118,41 @@ def test_phone_faq_has_air_and_the_button_in_the_bubble_row():
     assert "R = b.width / 2 + 8," not in html, "считали от кружка без кольца — зазор до кольца был 3 px"
     assert ("yc = Math.min(m ? m.top + m.height / 2 : b.top + b.height - rc, fr.clientHeight - 10 - rc),\n"
             "        dy = Math.abs(yc - by), x1 = dy < R + rc ? bx - Math.sqrt((R + rc) * (R + rc) - dy * dy) + rc : cr,") in html
-    # по центру: на заданной высоте (раскрыт ответ, FR-SITE252) → в ряду кружка → над кружком; запасной ход (side): от левого края →
-    # плотнее (с проверкой замером)
-    bot = html[html.index("  function ctaBot(sl, cv, side, yAt) {"):]
+    # по центру: в ряду кружка → над кружком; запасной ход (side): от левого края → плотнее (с проверкой замером)
+    bot = html[html.index("  function ctaBot(sl, cv, side) {"):]
     bot = bot[:bot.index("\n  }\n") + 4]
-    i0 = bot.index("if (yAt != null) return put((cl + cr - w0) / 2, yAt, false);")
     i1 = bot.index("if ((cl + cr + w0) / 2 <= x1) return put((cl + cr - w0) / 2, yc - h / 2, true);")
     i2 = bot.index("if (!side) return put((cl + cr - w0) / 2, b.top - RINGP - rgap() - h, false);")
     i3 = bot.index("if (cl + w0 <= x1) return put(cl, yc - h / 2, true);")
     i4 = bot.index("for (;;) { cv.style.setProperty('--ck', k.toFixed(2)); if (k >= 1 || cl + a.offsetWidth <= x1) break; k = Math.min(1, k + 0.02); }")
-    assert i0 < i1 < i2 < i3 < i4 and bot.rstrip().endswith("cv.style.removeProperty('--ck');\n    return null;\n  }")
+    assert i1 < i2 < i3 < i4 and bot.rstrip().endswith("cv.style.removeProperty('--ck');\n    return null;\n  }")
     assert "cv._ct = Math.round(y); cv._g = g; cv._y = low ? Math.floor(b.top - (airPh() ? RINGP + rgap(true) : 10)) : Math.round(y) - g; return cv._y;" in html
     assert "var op = cv.offsetParent, o2 = op && op !== fr && fr.contains(op) ? frOff(op, fr) : { x: 0, y: 0 };" in html, "у FAQ — от колонки"
     # экраны с рисунком — как было (владелец: «мне так норм»): ctaBot их не трогает, сцены не растягиваются; только на низком телефоне
     # (FR-SITE367) кнопка и у них — в ряду кружка
-    assert html.count("ctaBot(") == 12, ("два комментария в стилях, объявление, три вызова у FAQ (по центру, ниже под ответом, запасной) и шесть у низкого "
+    assert html.count("ctaBot(") == 11, ("два комментария в стилях, объявление, два вызова у FAQ (по центру, запасной) и шесть у низкого "
                                          "телефона (FR-SITE367, FR-SITE368): экраны пути, диагностика и цены — кнопку из потока и обратно в ряд кружка")
-    mob = html[html.index("  function mobLayout() {"):html.index("  function pkFit(phone) {")]
+    mob = html[html.index("  function mobLayout() {"):html.index("  /* размер сцены поменялся (новая раскладка")]
     assert len(mob) > 2000 and "pathFit(phone);" in mob
     assert len(re.findall(r"if \(low\) (?:low = )?ctaBot\(sl, cv0, true\)", mob)) == mob.count("ctaBot(") == 3, "только на низком телефоне"
     assert "p0 * 1.3" not in html and "cv0._y" not in html and "o.cv._y" not in html
     assert ("var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot = function () {\n"
             "              var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },") in html
-    # FAQ: строки свободнее, раскрытый ответ — плотнее до 4 px и плавно; пересчёт не посреди перехода; после шрифта — тоже
-    fl = html[html.index("  function faqLoose(f, fr, qa, hd, cv, strict) {"):html.index("  function pinFaq() {")]
-    # кнопка по центру над кружком (strict): раскрытый ответ над ней не помещается и при строках в 4 px — кнопка по центру ниже, сразу
-    # под ответом (FR-SITE252), строки — как у закрытого списка, внизу тесно — плотнее, до 4 px; кнопка — не ниже 10 px от низа экрана
-    assert fl.index("if (qc < 5) return false;") < fl.index("var qt = ") < fl.index("if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < QM) {")
-    assert "if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < 4) return false;" not in html, "раньше — запасной ход, кнопка уезжала влево"
-    assert ("var ym = fr.clientHeight - 10 - cv.firstElementChild.offsetHeight, yb = function (q) { return y0 + top + L + a + 2 * n * (q - q0) + "
-            "(cv._g || 0); };") in fl
-    assert "var QM = 3.5, rows" in fl and "qt = Math.max(QM, Math.min(qc, qc - (yb(qc) - ym) / (2 * n))); low = { y: Math.min(ym, Math.round(yb(Math.floor(qt * 10) / 10))) };" in fl
-    assert fl.rstrip().endswith("return low || true;\n  }")
-    assert "cap = 0.85 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16), l1 = cv._y - y0, l2 = cv._ct - cv._g - y0;" in fl
-    assert "var qt = a ? Math.max(QM, Math.min(qc, q0 + (l2 - top - L - a) / (2 * n))) : qc, low = null;" in fl
-    assert "f._qt = Date.now();" in fl
+    # FAQ: строки свободнее; раскрыт ответ — плотнее, но не плотнее QM, и плавно; самый длинный ответ так не помещается — вопрос один на
+    # экране (.solo), и так — у всех восьми, а не у того, кому повезло; пересчёт не посреди перехода; после шрифта — тоже
+    fl = html[html.index("  function faqLoose(f, fr, qa, hd, cv) {"):html.index("  function pinFaq() {")]
+    assert "var QM = 4.5, rows" in fl and fl.index("if (qc < 5) return false;") < fl.index("var solo = !!a && qp(faqTallest(qa), l1) < QM,") < fl.index("qa.classList.toggle('solo', solo);")
+    assert "cap = 0.85 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16), l1 = cv._y - y0," in fl
+    assert "f._qt = Date.now();" in fl and fl.rstrip().endswith("return true;\n  }")
+    css = html[html.index("  .qa.solo { border-top-color: transparent; }"):]
+    assert ".qa.solo details:not([open]) { display: none; }" in css and "#cv #faq .qa.solo details p { margin: 0.35rem 0 0; font-size: 16px; line-height: 1.65; }" in css
     pf = html[html.index("  function pinFaq() {"):]
-    j1 = pf.index("var qp0 = f.style.getPropertyValue('--qp'), cp = cv1 && cv1.classList.contains('cta-b') ? "
-                  "[cv1.style.left, cv1.style.top, cv1.style.getPropertyValue('--ck')] : null;")
-    j2 = pf.index("var lo = !lowPh() && ctaBot($('#faq'), cv1) != null && faqLoose(f, fr, qa, hd, cv1, true);")
-    assert pf.index("if (lo) { if (lo.y != null) ctaBot($('#faq'), cv1, false, lo.y); ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); "
-                    "return; }") > j2, "раскрыт ответ — кнопка по центру под ним, переезд плавно"
-    j3 = pf.index("if (qp0) f.style.setProperty('--qp', qp0);")
-    j4 = pf.index("if (ctaBot($('#faq'), cv1, true) != null && faqLoose(f, fr, qa, hd, cv1)) { ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); return; }")
-    # переезд плавно: прежнее место без перехода, стиль посчитан, новое — с переходом; первый расчёт (кнопка внизу не стояла) — сразу
-    gl = html[html.index("  function ctaGlide(cv, cp) {"):]
-    gl = gl[:gl.index("\n  }\n") + 4]
-    assert "if (cp[0] === nl && cp[1] === nt && cp[2] === nk) return;" in gl
-    assert ("cv.classList.add('cta-mz'); cv.style.left = cp[0]; cv.style.top = cp[1]; ck(cp[2]); void cv.offsetWidth;\n"
-            "    cv.classList.remove('cta-mz'); cv.classList.add('cta-gl'); cv.style.left = nl; cv.style.top = nt; ck(nk);\n"
-            "    clearTimeout(cv._gl); cv._gl = setTimeout(function () { cv.classList.remove('cta-gl'); }, 450);") in gl
-    assert j1 < j2 < j3 < j4 < pf.index("ctaOff(cv1); f.classList.add('qa-mz');"), "по центру → запасной ход → под списком, как раньше"
+    j2 = pf.index("ok = !lowPh() && ctaBot(fl, cv1) != null && faqLoose(f, fr, qa, hd, cv1);")
+    j3 = pf.index("if (!ok) { if (qp0) f.style.setProperty('--qp', qp0); ok = ctaBot(fl, cv1, true) != null && faqLoose(f, fr, qa, hd, cv1); }")
+    j4 = pf.index("if (ok) { if (G) bubCls(state.i, state.headKind, true); return; }")
+    assert j2 < j3 < j4 < pf.index("qa.classList.remove('solo');") < pf.index("ctaOff(cv1); f.classList.add('qa-mz');"), "по центру → в ряду кружка → под списком (компьютер)"
+    # нажатие (телефон): раскладка — в том же кадре, вопрос едет к началу списка и обратно на своё место; при уменьшении движения — сразу
+    assert "e.preventDefault(); all.forEach(function (o) { o.open = o === d && on; }); pinFaq();\n    if (RM || !d.animate || qa.classList.contains('solo') === was) return;" in html
     assert "ctaOff(cv1); f.classList.add('qa-mz');" in html and "void f.offsetHeight; f.classList.remove('qa-mz');" in html
     assert "if (f && f._qt && Date.now() - f._qt < 340) { clearTimeout(f._qT); f._qT = setTimeout(pinFaq, 360); return; }" in html
     assert "var f = function () { placeLang(); mobLayout(); buildPath(); fitPricing(); fitOne(); pinFaq(); };" in html
@@ -3232,15 +3216,14 @@ def test_scene_layout_holds_on_every_size():
             "    f(); requestAnimationFrame(function () { requestAnimationFrame(f); });\n  }") in html
     assert "document.fonts.ready.then(fontLay);" in html and "document.fonts.addEventListener('loadingdone', fontLay);" in html
     assert "document.fonts.addEventListener('loadingdone', function () {" not in html, "один обработчик — с двумя проходами"
-    assert ("pr.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;text-transform:uppercase;font-weight:600;"
-            "font-family:' + getComputedStyle(b).fontFamily;") in html
-    assert "p.removeChild(pr);" in html and "pkCut" not in html
+    # ред. 31.12 (FR-SITE371): вкладок нет — пробной строки для них тоже; ширина кнопки функции задана в стилях
+    assert "p.removeChild(pr);" not in html and "pkCut" not in html
     assert "opacity: 0; transition: stroke-dashoffset 0.55s cubic-bezier(0.65,0,0.35,1), opacity 0s linear 0.55s; }" in css
     pe = js[js.index("  function pcEnd() {"):]
     pe = pe[:pe.index("\n  }\n")]
     assert "pqa('.ctx-w, .ctx-l, .ctx-m').forEach(function (e) { e.classList.add('on'); });" in pe and "pq('.ctx-l').classList.add('key');" in pe
     assert ".pbx-stage { position: relative; height: var(--ph); }" in css and ".dpx .pbx-stage" not in css
-    assert "Math.min(44 * rem, Math.max(Wf - te - 2 * g, Math.min(28 * rem, Wf - te - g - 12)))" in html
+    assert "Math.min(48 * rem, Math.max(Wf - te - 2 * g, Math.min(28 * rem, Wf - te - g - 12)))" in html
 
 
 def test_scene_refits_on_resize_in_one_step():
@@ -3256,26 +3239,24 @@ def test_scene_refits_on_resize_in_one_step():
     assert ".pbx.sc.now .pbx-stage *, .pbx.sc.now .pbx-stage *::before, .pbx.sc.now .pbx-stage *::after { transition: none !important; }" in html
     fn = html[html.index("  function pbxRefit() {"):]
     fn = fn[:fn.index("\n  }\n") + 4]
-    assert "var rzAt = -1e9;\n  function pkKey(st) {" in html and "return Math.round(e.l) + ':' + Math.round(e.r); }\n  function pbxRefit() {" in html
+    assert "var rzAt = -1e9;\n  function pbxRefit() {" in html
     assert "if (!PB || PB._w == null) return;" in fn
-    # размер — и края вкладок над сценой (FR-SITE267): шрифт пришёл позже, вкладки шире или уже — сцена под новые края
-    assert ("if (!st || (Math.abs(st.offsetWidth - PB._w) < 1 && Math.abs(st.offsetHeight - PB._h) < 1 && PB._e === pkKey(st))) return;" in fn), \
-        "размер и края те же"
-    assert "function pkKey(st) { var e = pkEdge(st.offsetWidth); return Math.round(e.l) + ':' + Math.round(e.r); }" in html
+    # ред. 31.12 (FR-SITE371): края сцены — доля её ширины (pkEdge), следить за краями вкладок больше не нужно — только за размером
+    assert "if (!st || (Math.abs(st.offsetWidth - PB._w) < 1 && Math.abs(st.offsetHeight - PB._h) < 1)) return;" in fn, "размер тот же"
     assert "if (!PB._done && Date.now() - rzAt > 1000) { pbxPlay(pbxI, ''); return; }" in fn, "шрифт пришёл позже — сцена сначала"
     assert ("var sc = PB, S = scOf(); pbxClear(); sc.classList.remove('swap'); sc.classList.add('now'); sc._w = st.offsetWidth; "
-            "sc._h = st.offsetHeight; sc._e = pkKey(st);\n    S.build(); S.end(); sc._done = true; void sc.offsetWidth;\n"
+            "sc._h = st.offsetHeight;\n    S.build(); S.end(); sc._done = true; void sc.offsetWidth;\n"
             "    requestAnimationFrame(function () { sc.classList.remove('now'); });") in fn
     # размер, под который сцена собрана, — при каждом запуске; итог отмечается в конце шагов и при reduced motion
     play = html[html.index("  function pbxPlay(i, from, hold) {"):]
     play = play[:play.index("\n  }\n") + 4]
-    assert "PB._done = false; PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight; PB._e = pkKey(st);" in play
+    assert "PB._done = false; PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight;" in play
     assert "if (RM) { S.build(); S.end(); PB._done = true; return; }" in play
-    assert ("pbxLater(function () { PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight; PB._e = pkKey(st); S.build(); "
+    assert ("pbxLater(function () { PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight; S.build(); "
             "scStep(S.steps, 0); }, 450);") in play
     assert "function scStep(L, k) { if (k >= L.length) { PB._done = true; return; }" in html
     # пересборка — в конце каждой раскладки (окно, шрифт, язык); событие resize помечает время
-    mob = html[html.index("  function mobLayout() {"):html.index("  function pkFit(phone) {")]
+    mob = html[html.index("  function mobLayout() {"):html.index("  /* размер сцены поменялся (новая раскладка")]
     assert "if (G) bubCls(state.i, state.headKind, true);\n    pbxRefit();\n  }\n" in mob
     assert html.count("pbxRefit()") == 2, "объявление и вызов в конце раскладки"
     assert "window.addEventListener('resize', function () {\n    rzAt = Date.now(); measure();" in html
@@ -3327,15 +3308,21 @@ def test_automation_replaces_implementation():
     assert NAV_EN in html
 
 def test_case_cards_show_results_not_problems():
-    """FR-SITE169 (ред. 02.12 вечер). «Где Find a task — сделай как было до этого: в 2 ряда, по 2 строки, карточка с иконкой белой без фона,
-    их можно тыкать, нажимать, и они идут — куча таких, и нет тайтла никакого». Две бегущие ленты задач (заголовки кейсов — как сказал бы
-    человек), значок отдела белый без подложки, без подписи отдела; нажатие открывает кейс — решение и итог."""
+    """FR-SITE169 (ред. 02.12 вечер), ред. 31.12 (FR-SITE374). «Где Find a task — сделай как было до этого: в 2 ряда… их можно тыкать,
+    нажимать, и они идут — куча таких, и нет тайтла никакого». Две бегущие ленты задач (заголовки кейсов — как сказал бы человек); на
+    карточке — снимок кейса и заголовок со стрелкой, как у карточек кейсов везде (FR-SITE290: «на сайте должны быть карточки с
+    картинками… только тайтлы и картинка»), вместо белого значка; без подписи отдела; нажатие открывает кейс."""
     html = _html()
     sec = html[html.index('<section class="slide" id="cases"'):html.index('<section class="slide" id="pricing"')]
     assert "cs-card" not in html and "cs-tag" not in html and "Реальная история" not in sec and "cs.real" not in html
     assert sec.count('<div class="mq-row') == 2 and sec.count('<div class="mq-row rev">') == 1 and sec.count('<div class="mq-track">') == 2
-    cards = re.findall(r'<a class="mc" href="/cases/ru/[^"]+" data-href-ru="[^"]+" data-href-en="[^"]+" data-case="([^"]+)"><i class="fa-solid (fa-[a-z-]+)" aria-hidden="true"></i><span data-i18n="mq\.(\d+)">(.+?)</span></a>', sec)
+    cards = re.findall(r'<a class="mc" href="/cases/ru/[^"]+" data-href-ru="[^"]+" data-href-en="[^"]+" data-case="([^"]+)"><img data-src="/assets/cases/thumb/([^"]+)\.jpg" '
+                       r'alt="" width="640" height="360" decoding="async"><span data-i18n="mq\.(\d+)">(.+?)</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>', sec)
     assert 20 <= len(cards) <= 30 and len(cards) == sec.count('class="mc"'), len(cards)
+    assert all(cid == img and os.path.exists(os.path.join(_ROOT, "assets/cases/thumb/%s.jpg" % img)) for cid, img, _, _ in cards), "снимок — этого же кейса"
+    # снимки (0,7 МБ) грузятся, только когда до «Кейсов» осталось два экрана, — первый экран от них не медленнее
+    assert "L = c < 0 || Math.abs(i - c) > 2 ? [] : $$('.mc img[data-src]');" in html and "m.src = m.getAttribute('data-src'); m.removeAttribute('data-src');" in html
+    assert ".mc > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0;" in html and ".mc > img.in { opacity: 1; }" in html
     # ред. 29.12: слово через дефис в карточке целое — «пилот ИИ-» / «автоматизации» рвалось на всех размерах
     whole = lambda t: re.sub(r'<span class="nw">([^<]+)</span>', r"\1", t)
     for t in [c[3] for c in cards] + re.findall(r"""'mq\.\d+': "((?:[^"\\]|\\.)*)\"""", html):
@@ -3345,12 +3332,13 @@ def test_case_cards_show_results_not_problems():
     for cid, _, n, text in cards:
         assert whole(text) == by[cid][2], "в карточке — задача (заголовок кейса)"
         assert "'mq.%s': " % n in html, n
-    assert ".mc > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }" in html, "значок белый, без подложки"
-    assert "-webkit-line-clamp: 2" in html[html.index(".mc > span {"):html.index(".mc > span {") + 300], "две строки"
-    assert "$$('.mc > span').forEach(function (el) {" in html, "не влезает в две строки — шрифт карточки меньше"
+    assert ".mc > i { position: absolute; right: 1rem; bottom: 1.05rem; font-size: 12px; color: #fff;" in html, "стрелка — справа внизу"
+    span = html[html.index(".mc > span {"):html.index(".mc > span {") + 400]
+    assert "-webkit-line-clamp: 3" in span and "text-wrap: balance" in span, "до трёх строк, без одинокого слова в последней"
+    assert "$$('.mc > span').forEach(function (el) {" in html, "не влезает в три строки — шрифт карточки меньше"
     assert "cxPlain" not in html, "нажатие открывает страницу кейса: карточка — обычная ссылка (FR-SITE293)"
     assert ".mq-row:hover .mq-track { animation-play-state: paused; }" in html
-    assert "b.lastChild.textContent = c[2];" in html, "FR-SITE286: в карточке — значок и заголовок «Как … на N»"
+    assert "b.lastChild.textContent = c[2];" in html, "FR-SITE286: в карточке поиска — снимок и заголовок «Как … на N»"
 
 def test_headline_accents_0312():
     """FR-SITE182 (владелец 03.12): «Tell me how — how белое», «AI Transformation of Your Company — Your оранж», «"AI solves" —
@@ -3488,7 +3476,8 @@ def test_hero_title_is_your_company():
 
 NAV_EN = ("'nav.maturity': 'Assessment', 'nav.mapping': 'Mapping', 'nav.playbook': 'Playbook', 'nav.deploy': 'Deployment', "
           "'nav.private': 'Private', 'nav.cases': 'Cases', 'nav.pricing': 'Pricing', 'nav.faq': 'FAQ',")
-NAV_RU = ["Оценка", "Маппинг", "Плейбук", "Внедрение", "Контур", "Кейсы", "Цены", "FAQ"]
+# первый пункт — «Диагностика», как и надпись экрана (FR-SITE377): в меню было «Оценка» — два имени у одного и того же
+NAV_RU = ["Диагностика", "Маппинг", "Плейбук", "Внедрение", "Контур", "Кейсы", "Цены", "FAQ"]
 
 
 def test_menu_is_eight_screens():
@@ -3638,7 +3627,8 @@ def test_adaptive_canvas_bubble_face_and_language_list():
 
 def test_no_ai_os_block():
     """FR-SITE179 (снято), FR-SITE150 ред. 02.12 ночь. Владелец 02.12 (ночь): «убери ИИ ОС и блок тоже, оставим плейбук … потом уже
-    кейсы»: слайда ИИ ОС (мозг, Company Brain) нет, пункта меню нет, вопроса «сначала…?» перед ним нет; Нейроний — только ссылкой в ценах."""
+    кейсы»: слайда ИИ ОС (мозг, Company Brain) нет, пункта меню нет, вопроса «сначала…?» перед ним нет. Ред. 31.12 (FR-SITE372;
+    владелец: «мы не продаем нейроний - это отдельно мы будем вести туда, изначально не раскрываем»): ссылок на Нейроний нет вовсе."""
     html = _html()
     for gone in ('id="neuronium"', 'nav.neuronium', 'id="osv"', 'var BRV', 'BR3D', "'os.n", "'s5.", 'data-ask="platform"', "platform: ['",
                  'runBrain', 'buildBrain'):
@@ -3647,13 +3637,8 @@ def test_no_ai_os_block():
     low = re.sub(r"/\*.*?\*/", " ", low, flags=re.S)
     for gone in ("Company Brain", "ИИ-мозг", "ИИ ОС", "AI OS"):
         assert gone not in low, gone
-    # ред. 29.12 (FR-SITE347; владелец: «и на нейроний ссылки» — в рамке цен): на Нейроний ведут три ссылки, и все — по делу: в рамке цен
-    # — «в Нейронии» и строка «Работа ИИ-сотрудников», в окне «Внедрение» — кнопка; больше нигде
-    k = low.index('<div class="lm" id="lm"')
-    card = _pricing()
-    assert low[k:].count('<a class="btn" href="https://neuronium.ai/"') == 1 and low[k:].count('href="https://neuronium.ai/') == 1
-    assert card.count('<a class="pb-n nw" href="https://neuronium.ai/"') == 1 and card.count('<a class="pb-a" href="https://neuronium.ai/"') == 1
-    assert low[:k].count('href="https://neuronium.ai/') == 2
+    # подробно — test_neuronium_is_not_revealed; здесь — ни одной ссылки и в окнах
+    assert "neuronium.ai" not in low and "ейрони" not in low, "Нейроний не раскрываем (FR-SITE372)"
 
 
 def test_neuronium_link_opens_a_real_page():
@@ -3963,12 +3948,13 @@ def test_positioning_ai_transformation():
     deck = html[html.index('<section class="slide'):html.index('<div class="tkx" id="tkx"')]   # экраны; окна — в test_more
     seen = re.sub(r"<!--.*?-->", " ", deck, flags=re.S)
     btns = [re.sub(r"<[^>]+>", "", x) for x in re.findall(r'<a class="(?:btn|t-go)[^"]*"[^>]*>.*?</a>', seen, re.S)]
-    # ред. 26.12 (FR-SITE338): первый экран, FAQ (компьютер и телефон), финал и рамка цен; у экранов пути — «Узнать больше»
-    assert btns.count("Начать ИИ-трансформацию") == 5 and not any("Подобрать" in b for b in btns), btns
+    # ред. 26.12 (FR-SITE338): первый экран, FAQ (компьютер и телефон) и финал; у экранов пути — «Узнать больше». Ред. 31.12 (FR-SITE370): у
+    # цен — «Начать бесплатно», а выбран размер компании — та же «Начать ИИ-трансформацию» (меняет скрипт, s10.cta)
+    assert btns.count("Начать ИИ-трансформацию") == 4 and btns.count("Начать бесплатно") == 1 and not any("Подобрать" in b for b in btns), btns
     heads = [re.sub(r"<[^>]+>", " ", x) for x in re.findall(r'<h[12] class="h[12][^"]*"[^>]*>.*?</h[12]>', seen, re.S)]
-    assert sum("ИИ-трансформация" in h for h in heads) == 1, heads   # первый экран; у цен с FR-SITE343 — «Один раз — за план, дальше — за работу»
+    assert sum("ИИ-трансформация" in h for h in heads) == 1, heads   # первый экран; у цен с FR-SITE370 — «Сначала попробуйте, потом решайте»
     assert sum("ИИ-сотрудник" in h for h in heads) == 2, heads       # «Внедрение», FAQ
-    assert html.count('<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>') == 6   # пять на экранах (у цен — с FR-SITE347) и одна в окне первого
+    assert html.count('<span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span>') == 6   # четыре на экранах и две в окнах: первый экран, «Внедрение»
     assert "UI = { ru: { listen: 'Послушать', title: 'ИИ-трансформация бизнеса | Andre AI Technologies' }, en: { listen: 'Listen', title: 'AI Transformation of Your Business | Andre AI Technologies' } };" in html
     plain = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", html, flags=re.S)
     for gone in ("Подобрать ИИ-сотрудников", "Get your AI employees", "ИИ-сотрудники для вашего бизнеса", "AI Employees for Your Business", "в одной подписке",
@@ -4022,29 +4008,33 @@ def test_faq_about_ai_transformation_and_headcount_now():
     # кто управляет: люди; ролевая модель в плейбуке — от числа сотрудников сейчас; роли расставляет клиент
     assert ra["q3"].startswith("Ваши люди. В плейбуке — новая ролевая модель: сколько сотрудников у вас сейчас") and ra["q3"].endswith("Роли расставляете вы.")
     assert ea["q3"].startswith("Your people do. The playbook includes a new org chart") and ea["q3"].endswith("You assign the roles.")
-    # как выходят на работу: в Нейронии, одной кнопкой, уже готовые к работе (FR-SITE339; владелец 14.12: «сотрдуники работают сразу же»,
-    # 26.12: «только для нейрония типа Готовые к работе ИИ-сотрудники»); пишут там, где команда уже работает, — без WhatsApp: в продукте его нет
-    ra5 = ra["q5"].replace("\xa0", " ")
-    assert ra5.startswith("Запускаете их в Нейронии одной кнопкой") and ea["q5"].startswith("You launch them in Neuronium in one click")
+    # как выходят на работу: одной кнопкой, уже готовые к работе (владелец 14.12: «сотрдуники работают сразу же»); без имени платформы
+    # (FR-SITE372); пишут там, где команда уже работает, — без WhatsApp: в продукте его нет
+    ra5 = ra["q5"].replace("&nbsp;", " ").replace("\xa0", " ")
+    assert ra5.startswith("Включаете их одной кнопкой и подключаете к своим системам — они уже готовы к работе.")
+    assert ea["q5"].startswith("You switch them on in one click and connect your systems: they come ready to work.")
     assert "Пишут вам в Telegram, Slack или на почту." in ra5 and "They message you on Telegram, Slack or email." in ea["q5"]
-    # и «если нужен человек» (владелец 29.12 — вместо окна «Поддержки»)
-    assert ra5.endswith("Нужен человек — подключат мои коллеги.") and ea["q5"].endswith("Need a human? My team will set it up.")
+    # нужна помощь — подключает сам Андре: коллег нет (FR-SITE373; владелец 31.12: «не „обратитесь к моим коллегам“… все равно все я типа делаю»)
+    assert ra5.endswith("Нужна помощь — подключу сам.") and ea["q5"].endswith("Need a hand? I’ll set them up myself.")
     assert "WhatsApp" not in ra5 + ea["q5"]
-    # цена (ред. FR-SITE347): анализ и план — один раз, все пять размеров с ценами — те же, что в PB_TIERS; ИИ-сотрудники — в Нейронии,
-    # в месяц; возврат — 14 дней, ссылкой на раздел условий (FR-SITE323). Размер не отрывается от своей цены: «— $19» со строки не начинается
+    # цена (ред. FR-SITE347, FR-SITE370): анализ и план — один раз за всю компанию, все пять размеров с ценами — те же, что в PB_TIERS;
+    # платформа для ИИ-сотрудников — отдельно, без имени и цены (FR-SITE372); возврат — 14 дней, ссылкой на раздел условий (FR-SITE323).
+    # Размер не отрывается от своей цены: «— $19» со строки не начинается
     q6, e6 = ra["q6"], ea["q6"].replace("\\u00a0", "\xa0")
     tiers = json.loads(re.search(r"var PB_TIERS = (\[\[.*?\]\]);", html).group(1))
     num = lambda v, sep: format(v, ",").replace(",", sep)
-    assert q6.replace("\xa0", " ").startswith("Анализ и план — один раз: соло — $%d, " % tiers[0][1]) and e6.startswith("Analysis and plan, one-time: $%d\xa0solo, " % tiers[0][1])
+    assert q6.replace("\xa0", " ").startswith("Анализ и план — один раз за всю компанию: соло — $%d, " % tiers[0][1])
+    assert e6.startswith("Analysis and plan, one-time for the whole company: $%d\xa0solo, " % tiers[0][1])
     for n_, p in tiers[1:]:
         assert ("до\xa0%d%s\xa0—\xa0$%s" % (n_, "\xa0человек" if n_ == 10 else "", num(p, "\xa0"))) in q6, (n_, p, q6)
         assert ("$%s\xa0up\xa0to\xa0%d" % (num(p, ","), n_)) in e6, (n_, p, e6)
     assert "больше\xa0— по\xa0договору." in q6 and "custom above that." in e6
-    assert "ИИ-сотрудники в Нейронии — от $59 в месяц." in q6.replace("\xa0", " ") and "AI employees in Neuronium start at $59 a month." in e6.replace("\xa0", " ")
-    assert q6.endswith('<a href="/terms/ru/#refund">Возврат</a>\xa0—\xa014\xa0дней.'), q6
-    assert e6.replace("\xa0", " ").endswith('<a href=\\"/terms/#refund\\">Money back</a> within 14 days of payment.'), e6
-    # сами: специалисты и весь путь с нами — как в ролике FAQ
-    assert ra["q7"].startswith("Можно, но понадобятся специалисты:") and "Мы ведём весь путь" in ra["q7"] and "We guide you the whole way" in ea["q7"]
+    assert "Платформа для ИИ-сотрудников оплачивается отдельно." in q6.replace("\xa0", " ") and "The platform AI employees run on is billed separately." in e6.replace("\xa0", " ")
+    assert "$59" not in q6 + e6 and "в месяц" not in q6.replace("\xa0", " ") and "month" not in e6, "месячной цены на главной нет (FR-SITE372)"
+    assert q6.replace("&nbsp;", "\xa0").endswith('<a href="/terms/ru/#refund">Возврат</a>\xa0—\xa014\xa0дней.'), q6
+    assert e6.replace("&nbsp;", " ").replace("\xa0", " ").endswith('<a href=\\"/terms/#refund\\">Money back</a> within 14 days.'), e6
+    # сами: специалисты и весь путь — с Андре, от первого лица (FR-SITE373)
+    assert ra["q7"].startswith("Можно, но понадобятся специалисты:") and "Я веду весь путь" in ra["q7"] and "I guide you the whole way" in ea["q7"]
     # безопасность — только то, что правда (FR-SITE317): данные идут в модели OpenAI и Anthropic через API, поэтому не «не уходят в
     # публичные модели», а «модели на них не обучаются»; не должны покидать компанию — закрытый контур; подробно — в политике (FR-SITE318)
     # серверы — в ЕС, в Бельгии (FR-SITE321; владелец 14.12: «это там в Бельгии сервера»)
@@ -4059,11 +4049,9 @@ def test_faq_about_ai_transformation_and_headcount_now():
         assert len(a) <= 240, (len(a), a)  # «не листается» (NFR-SITE117): самый длинный ответ — не длиннее прежних
     # по-русски строки шире: ответ длиннее 225 знаков на 360×640 уходит на седьмую строку и рамка листается (проверено 14.12, FR-SITE321…323)
     assert max(len(re.sub(r"<[^>]+>", "", x)) for x in ra.values()) <= 225, {k: len(re.sub(r"<[^>]+>", "", x)) for k, x in ra.items()}
-    # размер в ценах — число людей в штате сейчас
-    assert ('<span class="sz-l"><span data-i18n="s8.step1">Сотрудников сейчас</span><b id="emp-v" aria-hidden="true">2–10</b></span>' in html
-            and "'s8.step1': 'Team size'," in html)
-    assert 'aria-label="Сотрудников сейчас" data-i18n-aria="emp"' in html and "data-i18n-aria=\"empn\"" not in html
-    assert "emp: 'Сотрудников сейчас', pkgs" in html and "emp: 'Team size', pkgs" in html and "empn:" not in html
+    # размер в ценах — сколько людей в компании сейчас: кнопка с выбором (FR-SITE370)
+    assert '<span id="emp-v" data-i18n="pb.ask">Сколько сотрудников?</span>' in html and "'pb.ask': 'How many employees?'" in html, "вопрос — на самой кнопке"
+    assert "s8.step1" not in html and "empn:" not in html
 
 
 def test_closed_contour_line_in_pricing_opens_window():
@@ -4106,7 +4094,7 @@ def test_closed_contour_line_in_pricing_opens_window():
     assert re.findall(r'data-i18n="tkx\.v\d">([^<]+)<', v) == ["Ваша компания", "Ваши данные", "Своя модель", "ИИ-сотрудники"]
     # минимализм: одна фраза, одна цена — один раз, срок и кнопка; разделов и списков нет
     price = re.findall(r'<b>(\$\d+)</b><span data-i18n="(tkx\.\w+)">(.*?)</span>', win)
-    assert price == [("$990", "tkx.per", "один раз: устанавливаем<br>и передаём вам")], price
+    assert price == [("$990", "tkx.per", "один раз: устанавливаю<br>и передаю вам")], price   # делает сам Андре (FR-SITE373)
     assert win.count('class="tkx-lead"') == 1 and 'data-i18n="tkx.lead">Когда данные не должны уходить наружу</p>' in win and "'tkx.lead': 'When your data can’t leave the company'," in html
     plain = re.sub(r"<!--.*?-->", " ", win, flags=re.S)
     assert len(re.sub(r"<[^>]+>", " ", plain).split()) <= 40 and not re.search(r"<(?:section|ul|ol|h4)\b", plain), "коротко: один экран"
@@ -4114,13 +4102,13 @@ def test_closed_contour_line_in_pricing_opens_window():
         assert w not in plain, w
     sla = '<p class="tkx-m" data-i18n="tkx.sla">Неделя после получения доступов</p>'
     assert win.count(sla) == 1 and win.index('class="tkx-pr"') < win.index(sla) < win.index('id="tkx-go"') and plain.lower().count("недел") == 1
-    assert "'tkx.sla': 'One week after we get access'," in html
+    assert "'tkx.sla': 'One week after I get access'," in html
     assert 'id="tkx-go" href="https://strategy.andre.technology/contour?lang=ru" data-href-ru="https://strategy.andre.technology/contour?lang=ru" ' \
            'data-href-en="https://strategy.andre.technology/contour?lang=en"' in win
     assert '<button type="button" class="cx-x tkx-x" id="tkx-x"' in win
     for k in ("pb.tk", "tkx.v0", "tkx.v1", "tkx.v2", "tkx.v3", "tkx.h", "tkx.lead", "tkx.per", "tkx.go"):
         assert "    '%s': " % k in html or ", '%s': " % k in html, k
-    assert "'tkx.per': 'one-time: we install it<br>and hand it over to you'," in html.replace("\xa0", " ")
+    assert "'tkx.per': 'one-time: I install it<br>and hand it over to you'," in html.replace("\xa0", " ")
     for k in ("tkx.then", "tkx.alt", "tkx.s1", "tkx.d1", "tkx.s4", "tkx.d4", "tkx.s5", "tkx.sup", "tkx.team"):
         assert "'%s'" % k not in html, k
     for g in ("state.leadOpen || state.cxOpen || state.tkOpen || state.lmOpen || state.mwOpen || menu.classList.contains('open')) return;",
@@ -4262,18 +4250,20 @@ def test_preview_is_english_and_current():
 
 
 def test_company_size_does_not_restore_a_stale_choice():
-    """FR-SITE308 (прогон персонами 13.12: «Назад» возвращал ползунок на 25, а цену — за 5) → FR-SITE329: переключатель размера — тоже
-    поля формы, и браузер вернул бы прежний выбор поверх состояния страницы; у каждой ступени `autocomplete="off"`, а отметку и цену
-    ставит один renderCalc."""
-    seg = _pricing()
-    seg = seg[seg.index('id="emp-s"'):seg.index('</div>', seg.index('id="emp-s"'))]
-    assert seg.count('type="radio"') == seg.count('autocomplete="off"') == 6 and seg.count(" checked>") == 1
+    """FR-SITE308 (прогон персонами 13.12: «Назад» возвращал ползунок на 25, а цену — за 5) → FR-SITE370: выбор — кнопка со списком, полей
+    формы в рамке нет вовсе, браузеру восстанавливать нечего; что выбрано, знает одно состояние страницы, а рамку рисует один renderCalc.
+    Начинается она с бесплатного первого процесса."""
+    html, card = _html(), _pricing()
+    assert "<input" not in card and "<select" not in card and 'type="radio"' not in card
+    assert "emp: 0, paid: false," in html and "function renderCalc() {" in html
 
 
 def test_render_company_size_switch():
-    """FR-SITE329 в Chromium (телефон и компьютер, RU и EN): каждая ступень ставит свою цену, адрес кнопки и плашку, рамка при этом не
-    прыгает; после нажатия ↓ листает экраны, а не ступени; с клавиатуры — Tab и стрелки меняют размер; больше 250 кнопка открывает заявку
-    «Pricing: 250+ employees, analysis and plan»; после страницы кейса и «Назад» (FR-SITE308) отметка и цена — одного состояния."""
+    """FR-SITE370 в Chromium (телефон и компьютер, RU и EN; было FR-SITE329). Сначала — бесплатный первый процесс. «Сколько сотрудников?»
+    открывает список из шести размеров со своими ценами; выбор ставит цену, состав, кнопку и её адрес, а рамка и кнопка не прыгают;
+    «Первый процесс» возвращает «Бесплатно», нажатие на размер — прежнюю цену, не открывая список; больше 250 — заявка. Список закрывают Esc
+    и нажатие мимо; с клавиатуры — стрелки и Enter; после мыши ↓ листает экраны; после страницы кейса и «Назад» (FR-SITE308) всё в рамке —
+    одного состояния."""
     try:
         import playwright.sync_api  # noqa: F401
     except ImportError:
@@ -4284,11 +4274,17 @@ def test_render_company_size_switch():
         _skip("нет Chromium: " + C.CHROMIUM)
     base, _b2, _s, _sub, stop = C.servers()
     browser = C.launch(C.playwright())
-    st = ("() => { const R = e => e.getBoundingClientRect(), c = R(document.querySelector('.pb-card')), r = document.querySelector('#emp-s input:checked'), "
-          "t = getComputedStyle(document.querySelector('#emp-s'), '::before').transform, l = R(r.parentNode), s = R(document.querySelector('#emp-s')); "
-          "return { v: r.value, p: document.querySelector('#pb-num').textContent.replace(/\\s/g, ''), h: document.querySelector('#pb-go').getAttribute('href'), "
-          "g: document.querySelector('#pb-go').textContent.trim(), top: Math.round(c.top), ht: Math.round(c.height), i: +document.querySelector('#emp-s').style.getPropertyValue('--i'), "
-          "foc: document.activeElement && document.activeElement.name || '' }; }")
+    st = ("() => { const Q = q => document.querySelector(q), R = e => e.getBoundingClientRect(), c = R(Q('.pb-card')), b = R(Q('#pb-go')), "
+          "a = Q('#emp-s [aria-checked=\"true\"]'), tx = e => e.textContent.replace(/\\s+/g, ' ').trim(); "
+          "return { v: a ? +a.dataset.v : 0, free: Q('#pb-free').getAttribute('aria-pressed') === 'true', "
+          "p: (Q('#pb-row').classList.contains('usd') ? '$' : '') + Q('#pb-num').textContent.replace(/\\s/g, ''), "
+          "say: tx(Q('#emp-v')), h: Q('#pb-go').getAttribute('href'), g: tx(Q('#pb-go')), list: [...document.querySelectorAll('.pb-i:not(.off) li')].map(tx), "
+          "open: !Q('#emp-s .pk-m').hidden, foc: document.activeElement && (document.activeElement.id || document.activeElement.dataset.v) || '', "
+          "box: [c.top, c.height, b.left, b.top, b.width].map(Math.round) }; }")
+    T = {"ru": dict(ask="Сколько сотрудников?", free="Бесплатно", go="Начать бесплатно", buy="Начать ИИ-трансформацию", own="Подоговору", talk="Связаться",
+                    f="Индекс ИИ-зрелости", p="Карта всех процессов", s=lambda x: x + " сотрудников", solo="Соло"),
+         "en": dict(ask="How many employees?", free="Free", go="Start for free", buy="Start AI transformation", own="Custom", talk="Contact me",
+                    f="AI maturity index", p="A map of every process", s=lambda x: x + " employees", solo="Solo")}
     try:
         for size, touch, lang in (((1440, 900), False, "ru"), ((390, 844), True, "en"), ((360, 640), True, "ru")):
             ctx, pg = C.new_page(browser, size, lang=lang, touch=touch)
@@ -4297,41 +4293,65 @@ def test_render_company_size_switch():
             pg.goto(base + "/?lang=%s#pricing" % lang, wait_until="load")
             pg.wait_for_function("document.querySelector('.slide.on') && document.querySelector('.slide.on').id === 'pricing'")
             pg.wait_for_timeout(1200)
+            W, wait = T[lang], lambda ms=380: pg.wait_for_timeout(ms)
+            calm = lambda got: all(abs(a - b) <= 1 for a, b in zip(got["box"], first["box"]))
             first = pg.evaluate(st)
-            assert first["v"] == "10" and first["p"] == "99" and first["i"] == 1, (size, first)
+            assert first["free"] and first["v"] == 0 and first["p"] == W["free"] and first["say"] == W["ask"] and not first["open"], (size, first)
+            assert first["g"] == W["go"] and first["h"] == "https://strategy.andre.technology/?pkg=interview&lang=" + lang and first["list"][0] == W["f"], (size, first)
             # шесть размеров (FR-SITE347): соло, 2–10, 11–50, 51–100, 101–250, больше — по договору
-            want = [("50", "490"), ("100", "890"), ("250", "1990" if lang == "ru" else "1,990"), ("251", "Подоговору" if lang == "ru" else "Custom"), ("1", "19"), ("10", "99")]
-            for k, (v, p) in enumerate(want):
-                pg.click('#emp-s label:has(input[value="%s"])' % v)
-                pg.wait_for_timeout(380)
+            want = [(50, "$490", "11–50"), (100, "$890", "51–100"), (250, "$1990" if lang == "ru" else "$1,990", "101–250"), (251, W["own"], "250+"), (1, "$19", ""), (10, "$99", "2–10")]
+            for v, p, name in want:
+                pg.click("#emp-b"); wait(220)
+                assert pg.evaluate(st)["open"] and pg.locator("#emp-s [data-v]").count() == 6, (size, v, "список")
+                pg.click('#emp-s [data-v="%d"]' % v); wait(420)
                 got = pg.evaluate(st)
-                assert got["v"] == v and got["p"] == p and got["i"] == (k + 2) % 6 and got["foc"] == "", (size, got)
-                assert abs(got["top"] - first["top"]) <= 1 and abs(got["ht"] - first["ht"]) <= 1, (size, "рамка не прыгает", first, got)
-                if v == "251":
-                    assert got["h"].startswith("mailto:") and got["g"] == ("Связаться" if lang == "ru" else "Contact us"), got
+                assert got["v"] == v and got["p"] == p and not got["free"] and not got["open"] and got["foc"] == "", (size, got)
+                assert got["say"] == (W["s"](name) if name else W["solo"]) and got["list"][0] == W["p"], (size, got)
+                assert calm(got), (size, "рамка и кнопка не прыгают", first["box"], got["box"])
+                if v == 251:
+                    assert got["h"].startswith("mailto:") and got["g"] == W["talk"], got
                 else:
-                    assert got["h"] == "https://strategy.andre.technology/?pkg=strategy&emp=%s&lang=%s" % (v, lang), got
+                    assert got["h"] == "https://strategy.andre.technology/?pkg=strategy&emp=%d&lang=%s" % (v, lang) and got["g"] == W["buy"], got
+            # «Первый процесс» — снова бесплатно; нажатие на размер возвращает его цену, а список не открывает
+            pg.click("#pb-free"); wait(420)
+            back = pg.evaluate(st)
+            assert back["free"] and back["p"] == W["free"] and back["g"] == W["go"] and calm(back), (size, back)
+            pg.click("#emp-b"); wait(420)
+            again = pg.evaluate(st)
+            assert not again["open"] and again["p"] == "$99" and again["v"] == 10, (size, again)
+            # список закрывают нажатие мимо и Esc — экран при этом не меняется
+            pg.click("#emp-b"); wait(200); assert pg.evaluate(st)["open"]
+            pg.mouse.click(size[0] // 2, 100); wait(200); assert not pg.evaluate(st)["open"], (size, "мимо")
             if not touch:
-                # с клавиатуры: Tab до переключателя, стрелка — следующая ступень, фокус остаётся
-                pg.focus('#emp-s input[value="10"]')
-                pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(350)
+                # с клавиатуры: Enter открывает список, стрелки ходят по нему, Enter выбирает; Esc закрывает, фокус — на кнопке
+                pg.focus("#emp-b"); pg.keyboard.press("Enter"); wait(200)
+                assert pg.evaluate(st)["foc"] == "10", "фокус — на выбранном размере"
+                pg.keyboard.press("ArrowDown"); pg.keyboard.press("Enter"); wait(420)
                 kb = pg.evaluate(st)
-                assert kb["v"] == "50" and kb["foc"] == "emp" and pg.evaluate("document.querySelector('.slide.on').id") == "pricing", kb
+                assert kb["v"] == 50 and kb["p"] == "$490" and kb["foc"] == "emp-b" and pg.evaluate("document.querySelector('.slide.on').id") == "pricing", kb
+                pg.keyboard.press("Enter"); wait(200); pg.keyboard.press("Escape"); wait(200)
+                kb = pg.evaluate(st)
+                assert not kb["open"] and kb["foc"] == "emp-b" and kb["v"] == 50, kb
                 # заявка, если сотрудников больше 250
-                pg.click('#emp-s label:has(input[value="251"])'); pg.wait_for_timeout(300)
-                pg.click("#pb-go"); pg.wait_for_timeout(500)
+                pg.click("#emp-b"); wait(200); pg.click('#emp-s [data-v="251"]'); wait(300)
+                pg.click("#pb-go"); wait(500)
                 assert pg.evaluate("document.querySelector('#lead').classList.contains('open') || !document.querySelector('#lead').hidden"), "больше 250 — заявка"
-                pg.keyboard.press("Escape"); pg.wait_for_timeout(400)
-                # «Назад» со страницы кейса: заново — по умолчанию, из bfcache — прежнее; разнобоя нет
-                pg.click('#emp-s label:has(input[value="100"])'); pg.wait_for_timeout(350)
+                pg.keyboard.press("Escape"); wait(400)
+                # «Назад» со страницы кейса: заново — бесплатно, из bfcache — прежнее; разнобоя нет
+                pg.click("#emp-b"); wait(200); pg.click('#emp-s [data-v="100"]'); wait(420)
                 before = pg.evaluate(st)
                 pg.goto(base + "/cases/ru/m09-03/", wait_until="load")
-                pg.go_back(wait_until="load"); pg.wait_for_timeout(1200)
+                pg.go_back(wait_until="load"); wait(1200)
                 after = pg.evaluate(st)
-                assert (after["v"], after["p"], after["i"]) in (("10", "99", 1), (before["v"], before["p"], before["i"])), (before, after)
+                same = lambda s: [s[k] for k in ("v", "p", "free", "say", "g", "h", "list")]
+                assert same(after) in (same(first), same(before)), (before, after)
                 # мышью — и снова листаем: ↓ уводит на следующий экран
-                pg.click('#emp-s label:has(input[value="250"])'); pg.wait_for_timeout(300)
-                pg.keyboard.press("ArrowDown"); pg.wait_for_timeout(1300)
+                if not after["free"]:
+                    pg.click("#pb-free"); wait(200)
+                pg.click("#emp-b"); wait(420)
+                if pg.evaluate(st)["open"]:
+                    pg.click('#emp-s [data-v="250"]'); wait(300)
+                pg.keyboard.press("ArrowDown"); wait(1300)
                 assert pg.evaluate("document.querySelector('.slide.on').id") == "faq", "после мыши стрелки листают экраны"
             assert not errs, errs
             ctx.close()
@@ -4464,42 +4484,35 @@ def test_render_sound_is_one_keyboard_stop():
             ctx.close()
 
 
-def test_render_phone_tabs_are_readable():
-    """FR-SITE327 (прогон персонами 16.12: «вкладки функций на телефоне — 9 px капсом, контраст ниже нормы для чтения»; владелец: «ок»):
-    на телефоне русские подписи вкладок — не мельче 10,5 px на 390 px и 10,2 px на 375, английские (они длиннее) — 9,6 px на 390 и
-    8,7 px на 360; невыбранная — с контрастом не ниже 4,5 : 1 к фону; ни одна подпись не шире своей вкладки, между соседними — не
-    меньше 4 px, страница не шире экрана."""
-    e = _env()
-    # ред. 24.12, FR-SITE337: контраст — и на компьютере (кегль и разрядка там прежние)
-    for lang, size, least in (("ru", (390, 844), 10.5), ("en", (390, 844), 9.6), ("en", (360, 640), 8.7), ("ru", (375, 667), 10.2),
-                              ("ru", (1440, 900), 10.5), ("en", (1024, 768), 9)):
-        ctx, pg = e["C"].new_page(e["browser"], size, lang=lang, touch=size[0] < 1000)
-        try:
-            pg.add_init_script("try { localStorage.setItem('ait_lang', '%s'); } catch (e) {}" % lang)
-            pg.goto(e["base"] + "/#playbook", wait_until="load")
-            pg.wait_for_function("() => document.fonts.status === 'loaded'", timeout=8000)
-            pg.wait_for_timeout(600)
-            r = pg.evaluate("""() => {
-                const p = document.querySelector('#playbook .pbx-pick'), bs = [...p.querySelectorAll('button')];
-                const un = bs.find(b => b.getAttribute('aria-checked') !== 'true'), cs = getComputedStyle(un);
-                const ch = c => c.match(/[\\d.]+/g).map(Number), lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-                const L = rgb => 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
-                let el = p, bg = null;
-                while (el && !bg) { const c = getComputedStyle(el).backgroundColor; if (!/rgba\\(0, 0, 0, 0\\)|transparent/.test(c)) bg = ch(c); el = el.parentElement; }
-                bg = bg || [5, 5, 5];
-                const fg = ch(cs.color), a = fg.length > 3 ? fg[3] : 1, mix = [0, 1, 2].map(i => fg[i] * a + bg[i] * (1 - a));
-                const l1 = L(mix), l2 = L(bg), spans = bs.map(b => b.querySelector('span').getBoundingClientRect());
-                const wide = bs.filter((b, i) => spans[i].width > b.getBoundingClientRect().width + 0.5).map(b => b.textContent);
-                const touch = spans.filter((s, i) => i % 5 < 4 && s.right > spans[i + 1].left - 4).length;
-                return { fs: parseFloat(cs.fontSize), ratio: (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05), wide, touch,
-                         over: document.documentElement.scrollWidth > document.documentElement.clientWidth };
-            }""")
-            assert r["fs"] >= least, (lang, size, r)
-            assert r["ratio"] >= 4.5, (lang, size, r)
-            assert not r["wide"] and not r["touch"] and not r["over"], (lang, size, r)
-            assert not pg.bad, (lang, size, pg.bad[:3])
-        finally:
-            ctx.close()
+def test_render_function_button_is_clear_and_steady():
+    """FR-SITE371 в Chromium (вместо вкладок FR-SITE327, где подпись на телефоне была 9–10,5 px). На кнопке — название функции 14 px холста;
+    под палец — не ниже 40 px холста; в списке — все десять, целиком на экране, ни одно слово не под кружком и не шире своей строки;
+    контраст — не ниже 4,5 : 1. Выбрали — функция одна на всех четырёх экранах, кнопка не сдвинулась ни на пиксель; ← → и ↑ ↓ ходят по
+    списку и экран не листают; ушли с экрана — список закрыт."""
+    js = r"""const W = ms => new Promise(r => setTimeout(r, ms)), bad = [], k = (window.__cv || {}).k || 1, B = e => e.getBoundingClientRect(), S = document.querySelector('#mapping'), pk = S.querySelector('.pbx-pick'), b = pk.querySelector('.pk-b'), m = pk.querySelector('.pk-m');
+      const ch = c => c.match(/[\d.]+/g).map(Number), lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }, lum = c => 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
+      const ratio = (f, g) => { f = ch(f); g = ch(g); const a = f.length > 3 ? f[3] : 1, x = lum([0, 1, 2].map(i => f[i] * a + g[i] * (1 - a))), y = lum(g); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+      if (parseFloat(getComputedStyle(b).fontSize) < 14) bad.push('кегль'); if (B(b).height / k < 39.5) bad.push('под палец ' + B(b).height / k); if (!m.hidden) bad.push('открыт сразу');
+      const h = B(document.querySelector('#head')), R = h.width / 2, cx = h.left + R, cy = h.top + R, pos = [], names = [];
+      for (let i = 0; i < 10; i++) { b.click(); await W(30); const L = [...m.querySelectorAll('[data-v]')]; if (L.length !== 10) bad.push('строк ' + L.length);
+        if (!i) L.forEach(o => { const q = o.querySelector('span'), g = document.createRange(); g.selectNodeContents(q); const r = g.getBoundingClientRect(), z = B(o); names.push(q.textContent);
+          if (z.left < 0 || z.right > innerWidth || z.bottom > innerHeight || z.top < 0) bad.push(q.textContent + ' за экраном'); if (r.right > z.right - 4 || r.left < z.left) bad.push(q.textContent + ' шире строки');
+          if (Math.hypot(Math.max(r.left, Math.min(cx, r.right)) - cx, Math.max(r.top, Math.min(cy, r.bottom)) - cy) < R) bad.push(q.textContent + ' под кружком');
+          if (ratio(getComputedStyle(o).color, getComputedStyle(m).backgroundColor) < 4.5) bad.push(q.textContent + ' бледно'); });
+        L[i].click(); await W(60); if (!m.hidden) bad.push('не закрылся'); const z = B(b); pos.push([z.left, z.top, z.width, z.height].map(v => Math.round(v * 2) / 2).join());
+        if (b.querySelector('span').textContent !== names[i]) bad.push(['на кнопке', names[i]]);
+        if ([...document.querySelectorAll('.pbx-pick .pk-b span')].some(q => q.textContent !== names[i])) bad.push(['у четырёх экранов — разное', names[i]]); }
+      if (new Set(pos).size !== 1) bad.push(['кнопка сдвинулась', [...new Set(pos)]]);
+      /* с клавиатуры: стрелка вниз открывает список на выбранной, → — соседняя, Enter — выбор; экран стоит */
+      const key = (e, n) => e.dispatchEvent(new KeyboardEvent('keydown', { key: n, bubbles: true, cancelable: true })); b.focus(); key(b, 'ArrowDown'); await W(40);
+      if (m.hidden || document.activeElement.dataset.v !== '9') bad.push('стрелка не открыла'); key(document.activeElement, 'ArrowLeft'); if (document.activeElement.dataset.v !== '8') bad.push('стрелка влево'); key(document.activeElement, 'ArrowUp'); if (document.activeElement.dataset.v !== '6') bad.push('стрелка вверх');
+      if (document.querySelector('.slide.on').id !== 'mapping') bad.push('стрелки листают экран'); key(document.activeElement, 'Escape'); if (!m.hidden || document.activeElement !== b) bad.push('Esc');
+      b.click(); await W(30); document.querySelector('[data-go="faq"]').click(); await W(500); if (!m.hidden) bad.push('ушли с экрана — список открыт');
+      if (document.documentElement.scrollWidth > innerWidth) bad.push('вширь'); return bad;"""
+    jobs = [((lang, size), size, lang, touch, False, "/#mapping", js) for lang in ("ru", "en")
+            for size, touch in (((1440, 900), False), ((1024, 768), False), ((820, 1180), True), ((390, 844), True), ((360, 560), True), ((320, 568), True))]
+    for key, got in _at_once(jobs):
+        assert got == [], (key, got if not isinstance(got, list) else got[:6])
 
 
 # Окна между телефоном и компьютером и сами телефон с компьютером — для FR-SITE345
@@ -4635,7 +4648,7 @@ def test_low_phone_button_stands_beside_the_face():
     assert mob.index("if (low) low = ctaBot(sl, cv0, true) != null;") < mob.index("if (low) ctaBot(sl, cv0, true); else cv0.style.marginTop = sp._air[2] + 'px'; return; }") < \
         mob.index("{ matAir(sp, vis, cv0, low); if (low) ctaBot(sl, cv0, true); return; }")
     assert fp.index("low = !!cv && lowPh() && ctaBot(sl, cv, true) != null") < fp.index("if (low) ctaBot(sl, cv, true); else { cv.style.marginTop")
-    assert "var lo = !lowPh() && ctaBot(" in pf[:2500]
+    assert "ok = !lowPh() && ctaBot(fl, cv1) != null" in pf[:2500], "FAQ: на низком телефоне место над кружком не ищется — сразу ряд кружка"
 
 
 def test_render_low_phone_nothing_under_the_face():
@@ -4678,13 +4691,13 @@ def test_phone_parts_share_the_air():
     home = html[html.index("/* page:css:start */"):html.index("/* page:css:end */")]
     low = "@container stage (max-width:600px) and (max-height:759px) { #cv { --hdr: 60px; } #cv .frame .kicker { display: none; }"
     assert low in home, "надзаголовок — только там, где есть место: телефон от 760 px"
-    assert "@container stage (max-width:600px) and (max-height:759px) { #cv .pb-t > span, #cv .pb-i .lw { display: none; }" in html, "рамка цен — без вторых строк, тот же порог"
+    assert "#cv .pb-t > span" not in html and ".pb-i .lw" not in html, "вторых строк в рамке цен больше нет ни на одном размере (FR-SITE370) — прятать нечего"
     # кнопка: 12 px от кольца; с 632 до 699 px — под край кружка, но не больше 12 px (до надписи внутри кнопки — ещё 8)
     assert "function rgap(side) { return SW() > 600 || !CTAV ? 8 : side || SH() >= 700 || lowPh() ? 12 : -12; }" in html
     # фото уступает тексту первого и последнего экранов непрерывно — без ступеней по высоте
     assert "#cv { --heroH: max(45cqh, min(62cqh, 100cqh - 312px)); }" in home
-    # вкладки: колонка по своему слову; шапка: просвет от меню до кнопки — не меньше 13 px
-    assert "#cv .pbx-pick { grid-template-columns: repeat(5, auto); justify-content: space-between; column-gap: 0; }" in home
+    # шапка: просвет от меню до кнопки — не меньше 13 px (вкладок с их просветами больше нет, FR-SITE371)
+    assert "#cv .pbx-pick {" not in home
     assert "@container stage (max-width:600px) { .hdr-r { gap: clamp(13px, 3.4cqw, 16px); }" in html
     # четыре экрана пути — одни и те же отступы: сцена продолжается (FR-SITE207)
     pa = html[html.index("  function pathAir(it, o, low) {"):html.index("  function matAir(sp, vis, cv, low) {")]
@@ -4846,19 +4859,21 @@ def test_render_private_contour():
     """FR-SITE348. Стена — вокруг всего: у всех десяти функций сотрудник, его системы, их подписи и своя модель — внутри неё, друг на друга не
     заходят, и подпись сцены — под стеной. Вживую: стена встаёт, модель подключается, артефакт долетает до стены, но ни разу не выходит за
     неё, а потом у подписи компании — ключ от Андре."""
-    geo = r"""const W = ms => new Promise(r => setTimeout(r, ms)), bad = [], P = document.querySelector('#private'), T = P.querySelectorAll('.pbx-pick button');
+    # функция выбирается в списке кнопки (FR-SITE371): строки собираются заново при каждом выборе
+    geo = r"""const W = ms => new Promise(r => setTimeout(r, ms)), bad = [], P = document.querySelector('#private'), T = Array.from({ length: 10 }, (_, i) => ({ click: () => P.querySelector('.pbx-pick [data-v="' + i + '"]').click() }));
       for (let i = 0; i < T.length; i++) { T[i].click(); await W(120);
         const st = P.querySelector('.pbx-stage'), B = e => e.getBoundingClientRect(), w = [...P.querySelectorAll('.ctx-w path')].map(p => { const b = p.getBBox(), m = p.getScreenCTM(); return [b.x * m.a + m.e, b.y * m.d + m.f, (b.x + b.width) * m.a + m.e, (b.y + b.height) * m.d + m.f]; });
         const x0 = Math.min(w[0][0], w[1][0]), y0 = Math.min(w[0][1], w[1][1]), x1 = Math.max(w[0][2], w[1][2]), y1 = Math.max(w[0][3], w[1][3]), it = [];
         const text = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); };
         P.querySelectorAll('.dpx-sy, .ctx-m, .pbx-ag').forEach(e => { it.push([e.className + ' ' + i, B(e)]); }); P.querySelectorAll('.dpx-sy .nm, .ctx-m .nm').forEach(e => it.push(['«' + e.textContent + '»', text(e)]));
-        it.forEach(([n, r]) => { if (r.left < x0 + 2 || r.right > x1 - 2 || r.top < y0 + 2 || r.bottom > y1 - 2) bad.push([i, n, 'за стеной', Math.round(Math.min(r.left - x0, x1 - r.right, r.top - y0, y1 - r.bottom))]); });
+        /* 31.12: «Рекламный кабинет» на 360 px стоял к стене вплотную — у подписей просвет не меньше 4 px */
+        it.forEach(([n, r]) => { const z = n[0] === '«' ? 4 : 2; if (r.left < x0 + z || r.right > x1 - z || r.top < y0 + 2 || r.bottom > y1 - 2) bad.push([i, n, 'за стеной', Math.round(Math.min(r.left - x0, x1 - r.right, r.top - y0, y1 - r.bottom))]); });
         const nm = it.filter(x => x[0][0] === '«'); nm.forEach(([a, r], k) => nm.slice(k + 1).forEach(([b, q]) => { if (r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1) bad.push([i, a, b, 'друг на друге']); }));
         const cap = text(P.querySelector('.pbx-cap')); if (cap.top < y1 - 1) bad.push([i, 'подпись на стене']); if (x0 < -1 || x1 > innerWidth + 1) bad.push([i, 'стена за экраном']);
         if (!P.querySelector('.ctx-l.key') || P.querySelectorAll('.ctx-w.on, .ctx-m.on').length !== 2) bad.push([i, 'итог не собран']); }
       return bad;"""
     # другая функция — сцена с первого шага
-    live = r"""const S = document.querySelector('#private'); S.querySelectorAll('.pbx-pick button')[2].click(); const t0 = performance.now(), B = e => e.getBoundingClientRect(), r = { hit: 0, out: 0, seen: 0, caps: [], key: false }; let near = false;
+    live = r"""const S = document.querySelector('#private'); S.querySelector('.pbx-pick [data-v="2"]').click(); const t0 = performance.now(), B = e => e.getBoundingClientRect(), r = { hit: 0, out: 0, seen: 0, caps: [], key: false }; let near = false;
       while (performance.now() - t0 < 9600) { await new Promise(requestAnimationFrame); const f = S.querySelector('.ctx-f'), p = S.querySelectorAll('.ctx-w path'), c = S.querySelector('.pbx-cap').textContent;
         if (c && performance.now() - t0 > 1000 && r.caps[r.caps.length - 1] !== c) r.caps.push(c); if (!f || p.length < 2) continue;
         if (+getComputedStyle(f).opacity > 0.3) { r.seen++; const b = B(f), y = b.top + b.height / 2, v = [B(p[0]), B(p[1])], y0 = Math.min(v[0].top, v[1].top), y1 = Math.max(v[0].bottom, v[1].bottom), x0 = Math.min(v[0].left, v[1].left), x1 = Math.max(v[0].right, v[1].right);
@@ -4872,8 +4887,8 @@ def test_render_private_contour():
         if key[0] != "live":
             assert got == [], (key, got[:6])
             continue
-        want = {"ru": ["Всё то же — внутри вашего контура", "Модель тоже ваша", "Наружу не уходит ничего", "Мы устанавливаем и передаём вам"],
-                "en": ["The same team, now inside your walls", "The model is yours too", "Nothing gets out", "We install it and hand it over to you"]}[key[1]]
+        want = {"ru": ["Всё то же — внутри вашего контура", "Модель тоже ваша", "Наружу не уходит ничего", "Устанавливаю и передаю вам"],
+                "en": ["The same team, now inside your walls", "The model is yours too", "Nothing gets out", "I install it and hand it over to you"]}[key[1]]
         assert isinstance(got, dict) and got["seen"] > 20 and got["out"] == 0 and got["hit"] >= 2 and got["key"], (key, got)
         assert [c.replace("\u00a0", " ") for c in got["caps"]][:4] == want, (key, got["caps"])
 

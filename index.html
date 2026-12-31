@@ -158,7 +158,7 @@
     #cv .vis-top > .vis { order: 0; margin: clamp(1.1rem, 3cqh, 1.8rem) 0 0; }
     #cv .vis-top > .cta-v { order: 1; }
     /* четыре сцены пути (FR-SITE245; владелец 06.12: «…чтобы расстояния между друг другом проверь нормальные, а не вот это вот»; ред.
-       06.12, вечер — FR-SITE259: «подписи анимаций под ними, а выбор смм и тд сверху над анимацией»): заголовок → вкладки → анимация →
+       06.12, вечер — FR-SITE259: «подписи анимаций под ними, а выбор смм и тд сверху над анимацией»): заголовок → функция → анимация →
        подпись → кнопка, отступы между ними ровные — без зазора сетки поверх полей (было по 50 px: зазор сетки и поле по 25) */
     #cv .sc-s .vis-top { row-gap: 0; }
     #cv .sc-s .vis-top > .vis { margin-top: clamp(1rem, 2.6cqh, 1.5rem); }
@@ -225,8 +225,6 @@
   @container stage (max-width:600px) { #cv { --heroH: max(45cqh, min(62cqh, 100cqh - 312px)); }
     #cv .scene .hero-txt { gap: 1rem; } #cv .scene .hero-txt .kicker { margin-bottom: -0.3rem; } }
   @container stage (max-width:374px) { #cv .scene .hero-txt .kicker { letter-spacing: 0.06em; } }
-  /* вкладки: колонка — по своему слову, а не пятая часть ширины: «РАЗРАБОТКА» и «ИНЖИНИРИНГ» стояли в 7 px друг от друга, а вокруг «HR» было
-     пусто. Между соседними словами — не меньше 12 px, кегль под это считает pkFit */
   /* первый экран (FR-SITE356): кнопка одна, «Узнать больше» — строкой под ней: «там без кнопки будет отдельно лен мор а снизу типа так»,
      «без стрелочки» (владелец 29.12). Поля строки — место для пальца (44 px), снизу они в раскладку не входят: иначе группа уезжала бы вверх */
   /* строка поиска кейсов — той же величины и на том же месте, что кнопка других блоков (FR-SITE346) */
@@ -882,7 +880,7 @@
   .mc::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(5,5,7,0.95) 0%, rgba(5,5,7,0.7) 36%, rgba(5,5,7,0) 74%); }
   .mc > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s ease, transform 0.6s var(--ease); }
   .mc > img.in { opacity: 1; }
-  .mc > span { min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.38; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.7); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .mc > span { min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.38; color: #fff; text-wrap: balance; text-shadow: 0 1px 8px rgba(0,0,0,0.7); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
   .mc > i { position: absolute; right: 1rem; bottom: 1.05rem; font-size: 12px; color: #fff; transition: transform 0.2s; }
   @media (hover:hover) { .mc:hover { border-color: rgba(160,113,255,0.6); } .mc:hover > img { transform: scale(1.04); } .mc:hover > i { transform: translateX(3px); } }
   /* телефон: сколько лент (.mq1 — одна) и какой высоты карточка, считает csAir — по месту между заголовком и поиском; ленты уходят за края
@@ -1168,13 +1166,13 @@
     #pricing .frame { padding-bottom: calc(var(--safeB) + 2.6rem + var(--safe-b, env(safe-area-inset-bottom, 0px))); }
   }
   /* ===== сцены пути: Маппинг → Плейбук → Установка → Поддержка (FR-SITE184…188; ред. 04.12, ночь — FR-SITE200…206) =====
-     Владелец 04.12 (ночь): «Там их 10 должно быть» — вкладки десяти функций; «компактнее, чтобы было в 2 ряда… использовать такое,
+     Владелец 04.12 (ночь): «Там их 10 должно быть» — десять функций; «компактнее… использовать такое,
      как компоненты»; «должно быть видно, где используются циклы, где ветвление, короче, там, мержи»; «все операции только это глаголы…
      То, что AI как бы фиолетовым, то, что человек оранжевым, то, что система серым»; вечер: «в туби тоже 4 карточки»; ред. 04.12,
      ночь — 05.12 (FR-SITE207…218): «рекомендация от Андрея AI убери», «файлы… снизу подпись… белая», «3 полоски… справа». Поэтому:
-     · над сценой — одни и те же вкладки десяти функций в два ряда, под сценой — серая подпись, что происходит (ред. 06.12, вечер —
-       FR-SITE259; владелец: «подписи анимаций под ними, а выбор смм и тд сверху над анимацией»; до того, FR-SITE245, — наоборот):
-       значок и слово, выбранная — белая, без черты; выбор общий для четырёх экранов;
+     · над сценой — кнопка с выбранной функцией (значок и слово, все десять — в её списке; ред. 31.12 — FR-SITE371, до того — десять
+       вкладок в два ряда), под сценой — серая подпись, что происходит (FR-SITE259; владелец: «подписи анимаций под ними, а выбор смм
+       и тд сверху над анимацией»); выбор общий для четырёх экранов;
      · карточка — один компонент на все сцены: рамка цвета исполнителя, значок и глагол до двух строк; схема — в две колонки, связи —
        SVG цвета карточки, из которой выходят: следом, слияние, развилка, цикл «нет» по полю;
      · ИИ-сотрудник — круг посередине сцены, на одном месте в трёх сценах (FR-SITE227, FR-SITE240, FR-SITE247): в «Плейбуке» навыки
@@ -1204,7 +1202,7 @@
   .pbx-pick .pk-m button[aria-checked="true"] > i { color: #fff; }
   @media (hover:hover) { .pbx-pick .pk-m button:hover > i { color: #fff; } }
   /* Интервью (FR-SITE194): фиолетовая волна голоса и рассказ печатной машинкой; слова-действия выделяются цветом того, кто их делает:
-     оранжевым — человек, серым — система; остальной текст гаснет. Волна и рассказ — по центру сцены, как вкладки над ней и подпись под
+     оранжевым — человек, серым — система; остальной текст гаснет. Волна и рассказ — по центру сцены, как функция над ней и подпись под
      ней (FR-SITE266; владелец 06.12: «там где аудиоволна сделай по середине а не слева выравнивание»); слова к карточкам летят от
      своего места на экране (pbxFly меряет его), выравнивание им не мешает */
   .pbx-say { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem; transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22,1,0.36,1); }
@@ -1403,7 +1401,7 @@
     .pbx-wave i, .pbx-cur, .pbx-en.on, .dpx-ln path.on { animation: none !important; }
     .dpx-ar, .ctx-f, .ctx-k, .ctx-h { display: none !important; }
   }
-  /* мобильная версия: карточки меньше, вкладки — значок над словом (пять в ряд, два ряда) */
+  /* мобильная версия: карточки меньше */
   @container stage (max-width:1023px) {
     .pbx { width: min(100%, 38rem); --nw: 200px; --cg: 48px; --rh: 50px; --st: 76px; --bk: 16px; --ph: 240px; --tw: 144px;
       --ln: 38px; --af: 13px; --cpm: 0.55rem; --pkm: 0.75rem; }
@@ -1415,27 +1413,25 @@
     .pbx-nd { gap: 0.42rem; padding: 0 0.5rem; border-radius: 9px; } .pbx-nd > i { width: 13px; font-size: 11.5px; } .pbx-nd .nm { font-size: 12px; line-height: 1.2; }
     .pbx-el { font-size: 9px; letter-spacing: 0.03em; }
     .pbx-ag { gap: 0.28rem; padding: 0.45rem; --rw: 2px; } .pbx-ag > i { font-size: 17px; } .pbx-ag .pc { font-size: 10px; }
-    .dpx-sy .nm { font-size: 11.5px; } .dpx-sy > i { font-size: calc(var(--dh) * 0.36); }
+    .dpx-sy .nm { font-size: 11.5px; max-width: 7.5rem; } .dpx-sy > i { font-size: calc(var(--dh) * 0.36); }
     .ctx-l { font-size: 12px; } .ctx-m .nm { font-size: 11.5px; } .ctx-h { width: 76px; height: 4px; }
   }
-  /* телефон и планшет (FR-SITE240): подпись системы под цилиндром — ближе и уже */
-  @container stage (max-width:1023px) {
-    .dpx-sy .nm { top: calc(100% + 3px); max-width: 7.5rem; }
-  }
-  @container stage (max-width:380px) { .pbx { --tw: 100px; }
-    /* узкий телефон (FR-SITE279): карточка схемы — 96 px, подписи — 72 px, и слова в 12 букв («Опубликовать», «applications») не
-       влезали; поля и зазор у значка меньше — подписи на 5 px шире. Что не влезает и так — меньше кеглем (pbxNmFit) */
-    .pbx-nd { gap: 0.32rem; padding: 0 0.4rem; } }
+  /* телефон и планшет (FR-SITE240): подпись системы под цилиндром — ближе; на телефоне — и уже (там она 11,5 px и в строку помещается) */
+  @container stage (max-width:1023px) { .dpx-sy .nm { top: calc(100% + 3px); } }
   /* невысокий телефон: сцена ниже — заголовок, сцена и кнопка внизу влезают без прокрутки */
   @container stage (max-width:1023px) and (max-height:760px) { .pbx { --ph: 206px; --st: 64px; --rh: 44px; } }
   @container stage (max-width:1023px) and (max-height:680px) { .pbx { --ph: 196px; --st: 60px; --rh: 42px; --tw: 104px; } .pbx-pick .pk-b { height: 40px; }
     .pbx-ag > i { font-size: 16px; } }
-  @container stage (max-width:340px) { .pbx { --tw: 88px; } }
+  @container stage (max-width:380px) { .pbx { --tw: 100px; }
+    /* узкий телефон (FR-SITE279): карточка схемы — 96 px, подписи — 72 px, и слова в 12 букв («Опубликовать», «applications») не
+       влезали; поля и зазор у значка меньше — подписи на 5 px шире. Что не влезает и так — меньше кеглем (pbxNmFit). Подпись системы
+       чуть плотнее: «Рекламный кабинет» стоит между стеной контура и кругом и не касается ни того, ни другого */
+    .pbx-nd { gap: 0.32rem; padding: 0 0.4rem; } .dpx-sy .nm { letter-spacing: -0.03em; } }
   /* то же невысокое окно, но шире телефона (FR-SITE345): круг ИИ-сотрудника там уже маленький, а поля оставались большими — и имя
      «ИИ-ассистент руководителя» обрезалось. Совсем низкое (900×500) — без надзаголовка: экраны пути помещаются без прокрутки */
   @container stage (min-width:601px) and (max-width:1023px) and (max-height:680px) { .pbx-ag { gap: 0.28rem; padding: 0.45rem; } .pbx-ag .pc { font-size: 10px; } }
   @container stage (min-width:601px) and (max-width:1023px) and (max-height:530px) { .sc-s .kicker { display: none; } }
-  /* невысокий телефон (FR-SITE242, ред. FR-SITE259): вкладки над сценой и подпись под ней — плотнее */
+  /* невысокий телефон (FR-SITE242, ред. FR-SITE259): функция над сценой и подпись под ней — плотнее */
   @container stage (max-width:1023px) and (max-height:760px) { .pbx { --cpm: 0.4rem; --pkm: 0.55rem; } }
   /* ===== компьютер, экраны .vt — диагностика и четыре сцены пути (FR-SITE205, ред. FR-SITE211): строк над рисунком и подзаголовков
      нет (владелец 04.12, ночь: «давай вообще уберем вот это вот то, что сверху… давай вот эти все, короче, уберем штуки»); левая колонка
@@ -1851,9 +1847,9 @@
        «разные блоки», у каждого своя сцена в одном стиле: без рамок вокруг, карточки и связи как на холсте Нейрония (серый — система,
        оранжевый — человек, фиолетовый — ИИ). История одна (ред. 04.12, ночь — FR-SITE200…204): слова интервью → карта «как есть» →
        «как будет» из четырёх карточек → они разлетаются, и между ними рождается ИИ-сотрудник → он подключается к рабочим системам →
-       учится на ваших файлах, и показатели растут (ред. 05.12 — FR-SITE207…218). Процесс общий для четырёх сцен: сверху у каждой — вкладки десяти функций
-       (значок и слово; владелец 04.12, вечер: «иконки вместе со словами вверху можно выбрать»; ночь: «их 10 должно быть»), выбранная на
-       одном экране — она же на следующих (ред. 06.12, вечер — FR-SITE259: вкладки над сценой, серая подпись — под ней). Заголовок — две
+       учится на ваших файлах, и показатели растут (ред. 05.12 — FR-SITE207…218). Процесс общий для четырёх сцен: сверху у каждой — кнопка с функцией
+       (ред. 31.12 — FR-SITE371; владелец: «мне не нравится что-то типа „менеджмент, дизайн“… более минималистично, но чтобы чел всё-таки
+       мог выбрать свою функцию»; до того — десять вкладок), выбранная на одном экране — она же на следующих; серая подпись — под сценой. Заголовок — две
        строки; подзаголовков и строк над сценой нет (FR-SITE216: «давай вообще уберем вот это вот то, что сверху»). Кнопка у всех — «Узнать больше» (FR-SITE338: окно о блоке, кнопка действия — в нём): на
        телефоне — под сценой, на компьютере — под заголовком. Соседние экраны пути листаются без смены сцены: рисунок и кнопка стоят на
        месте, анимация продолжается, меняется только текст слева (FR-SITE207: «то, что справа… остается, и просто продолжается какая-то
@@ -1987,8 +1983,8 @@
         </div>
       </div>
       <div class="vis cases-vis st d1">
-        <!-- ленты задач (владелец 02.12, вечер: «как было до этого — 2 ряда, по 2 строки, иконка белая без фона, их можно нажимать, идут —
-             куча таких, без тайтла»); нажатие открывает кейс -->
+        <!-- ленты задач (владелец 02.12, вечер: «как было до этого — 2 ряда… их можно нажимать, идут — куча таких, без тайтла»); нажатие
+             открывает кейс. Ред. 31.12 (FR-SITE374): вместо белого значка — снимок кейса, как у карточек кейсов везде (FR-SITE290) -->
         <div class="mq" role="list" aria-label="Задачи, которые решают ИИ-сотрудники" data-i18n-aria="mq">
 <!-- cases:mq:start -->
         <div class="mq-row"><div class="mq-track">
@@ -2099,7 +2095,7 @@
           <details><summary><span data-i18n="fq.q3">Кто ими управляет?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q3">Ваши люди. В плейбуке — новая ролевая модель: сколько сотрудников у вас сейчас, какие <span class="nw">ИИ-сотрудники</span> добавятся и кто из людей за кого отвечает. Роли расставляете вы.</p></details>
           <details><summary><span data-i18n="fq.q4">С чего начать?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q4">С бесплатной диагностики <span class="nw">ИИ-зрелости</span>: 35&nbsp;вопросов. Дальше&nbsp;— интервью с командой, карта процессов «как есть» и плейбук: каких <span class="nw">ИИ-сотрудников</span> подключить и в каком порядке. Первый процесс — бесплатно.</p></details>
           <details><summary><span data-i18n="fq.q5">Как они выходят на работу?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q5">Включаете их одной кнопкой и подключаете к своим системам&nbsp;— они уже готовы к работе. Пишут вам в Telegram, Slack или на почту. Нужна помощь&nbsp;— подключу сам.</p></details>
-          <details><summary><span data-i18n="fq.q6">Сколько это стоит?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q6">Анализ и план&nbsp;— один раз за всю компанию: соло&nbsp;— $19, до 10 человек&nbsp;— $99, до 50&nbsp;— $490, до 100&nbsp;— $890, до 250&nbsp;— $1&nbsp;990, больше&nbsp;— по договору. Платформа для <span class="nw">ИИ-сотрудников</span> оплачивается отдельно. <a href="/terms/ru/#refund">Возврат</a>&nbsp;— 14&nbsp;дней.</p></details>
+          <details><summary><span data-i18n="fq.q6">Сколько это стоит?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q6">Анализ и план — один раз за всю компанию: соло — $19, до 10 человек — $99, до 50 — $490, до 100 — $890, до 250 — $1 990, больше — по договору. Платформа для <span class="nw">ИИ-сотрудников</span> оплачивается отдельно. <a href="/terms/ru/#refund">Возврат</a> — 14 дней.</p></details>
           <details><summary><span data-i18n="fq.q7">Можно ли всё сделать самим?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q7">Можно, но понадобятся специалисты: опросить сотрудников, разложить процессы, составить плейбук и запустить <span class="nw">ИИ-сотрудников</span>. Я веду весь путь&nbsp;— от первого интервью до запуска.</p></details>
           <details><summary><span data-i18n="fq.q8">Это безопасно?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q8">Данные остаются вашими и хранятся в ЕС (Бельгия). Модели на них не обучаются, <span class="nw">ИИ-сотрудники</span> видят только нужные системы. Данные нельзя выпускать наружу? Установлю закрытый контур. Подробнее — в <a href="/privacy/ru/#security">политике конфиденциальности</a>.</p></details>
         </div>
@@ -2445,7 +2441,7 @@
     'tkx.h': '<span class="l">Turnkey AI</span><span class="l pv">in your own cloud</span>',
     'tkx.lead': 'When your data can’t leave the company',
     'tkx.per': 'one-time: I install it<br>and hand it over to you',
-    'tkx.sla': 'One week after we get access',
+    'tkx.sla': 'One week after I get access',
     'tkx.go': 'Set it up <span class="pv">for me</span>',
     /* page:more-en:start */
     'more': 'Learn more',
@@ -2483,7 +2479,7 @@
     'fq.q3': "Who manages them?", 'fa.q3': "Your people do. The playbook includes a new org chart: how many people you have now, which AI employees join and who manages whom. You assign the roles.",
     'fq.q4': "Where do I start?", 'fa.q4': "With the free AI maturity assessment: 35&nbsp;questions. Then team interviews, an <span class=\"nw\">as-is</span> process map and the playbook: which AI employees to add and in what order. Your first process is free.",
     'fq.q5': "How do they start working?", 'fa.q5': "You switch them on in one click and connect your systems: they come ready to work. They message you on Telegram, Slack or email. Need a hand? I’ll set them up myself.",
-    'fq.q6': "How much does it cost?", 'fa.q6': "Analysis and plan, one-time for the whole company: $19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, custom above that. The platform AI employees run on is billed separately. <a href=\"/terms/#refund\">Money back</a> within 14 days.",
+    'fq.q6': "How much does it cost?", 'fa.q6': "Analysis and plan, one-time for the whole company: $19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, custom above that. The platform AI employees run on is billed separately. <a href=\"/terms/#refund\">Money back</a> within 14 days.",
     'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, map your processes, build the playbook and launch AI employees. I guide you the whole way, from the first interview to launch.",
     'fq.q8': "Is it secure?", 'fa.q8': "Your data stays yours: it’s stored in the EU (Belgium), models aren’t trained on it, and AI employees see only the systems they need. If your data can’t leave the company, I’ll set up a private deployment. More in the <a href=\"/privacy/#security\">Privacy Policy</a>.",
     's10.l1': 'Scale <span class="go">your business</span><span class="hc">,</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.p': 'Your assessment and first process are <b class="fr">free</b>', 's10.cta': 'Start <span class="pv">AI transformation</span>',
@@ -2973,7 +2969,7 @@
   }
   /* телефон: воздух (FR-SITE368; владелец 30.12, снимок главной на 360×560: «слишком прилепает друг к другу все»). Экран — столбик частей
      между шапкой и кнопкой (на низком телефоне — между шапкой и кружком), и свободное место делят поровну все просветы, а не только верхний и
-     нижний. Меряем нарисованное, а не рамки строк: у строки рамка выше букв, у вкладки — место под палец, у шапки — поле под кнопками */
+     нижний. Меряем нарисованное, а не рамки строк: у строки рамка выше букв, у шапки — поле под кнопками */
   function airPh() { return CTAV && CV().m && SW() <= 600 && !!$('#bubble-probe'); }
   function hdInk() { var r = rr($('.hdr .cta')); return r.top + r.height; }
   /* верх прописных и низ строки у текста e, который стоит на высоте y (JetBrains Mono: прописные — 0,73 кегля) */
@@ -2991,9 +2987,9 @@
   }
   /* верх кнопки, которая стоит над кружком (одинаково на всех экранах, FR-SITE346) */
   function ctaY(a) { return Math.floor(rr($('#bubble-probe')).top - RINGP - rgap() - a.offsetHeight); }
-  /* экраны пути: заголовок — вкладки — сцена — подпись. Подпись — при сцене, к ней ближе; на низком телефоне под подписью не кнопка, а верх
+  /* экраны пути: заголовок — функция — сцена — подпись. Подпись — при сцене, к ней ближе; на низком телефоне под подписью не кнопка, а верх
      кружка — туда просвет меньше: он круглый и поверх всего. Тесно — ниже сама сцена, но не ниже pathPm.
-     На четырёх экранах всё одинаково: сцена продолжается (FR-SITE207). Отступы ставит mobLayout — sp._air: над группой, над вкладками, над кнопкой */
+     На четырёх экранах всё одинаково: сцена продолжается (FR-SITE207). Отступы ставит mobLayout — sp._air: над группой, над функцией, над кнопкой */
   function pathAir(it, o, low) {
     var fr = o.sp.closest('.frame'), Y = function (e) { return frOff(e, fr).y; }, px = function (e, k) { return parseFloat(getComputedStyle(e)[k]) || 0; }, pk = $('.pbx-pick', o.pbx), st = $('.pbx-stage', o.pbx),
         cp = $('.pbx-cap', o.pbx), h0 = st.offsetHeight, ph = h0, w = [1.1, 1, 1.1, 0.8, low ? 0.6 : 1],
@@ -3326,7 +3322,7 @@
   /* Четыре экрана, у каждого своя сцена, история одна и складывается по блокам: интервью → карта «как есть» → «как будет» из четырёх
      карточек → из них рождается ИИ-сотрудник → он подключается к рабочим системам и работает в них → учится на своих задачах,
      показатели растут.
-     Владелец 04.12 (ночь): «Там их 10 должно быть» — вкладки десяти функций, как отделы Нейрония; «использовать такое, как компоненты» —
+     Владелец 04.12 (ночь): «Там их 10 должно быть» — десять функций, как отделы компании; «использовать такое, как компоненты» —
      карточка: значок и глагол до двух строк, поток в две колонки; «должно быть видно, где используются циклы, где ветвление… мержи»;
      «все операции только это глаголы… AI как бы фиолетовым, то, что человек оранжевым, то, что система серым»; «Где to be, не надо
      проходиться вот этой белой»; «они разлетаются как бы и рождают агента. Они как бы должны наполнять 100%… от них это идет как
@@ -3349,11 +3345,11 @@
        (градиент обучения), показатели восстанавливаются, версия растёт (FR-SITE228, FR-SITE254).
      Кольцо ИИ-сотрудника — фиолетово-оранжевый градиент, оранжевое — к человеку (FR-SITE223); глитча нет — все превращения и переезды
      плавные (FR-SITE222).
-     Сверху у каждой сцены — вкладки десяти функций; выбор общий для четырёх экранов; сцена прошла — стоит на итоге, функцию меняет
+     Сверху у каждой сцены — кнопка с функцией; выбор общий для четырёх экранов; сцена прошла — стоит на итоге, функцию меняет
      только посетитель (FR-SITE210). Соседние экраны пути: сцена стоит на месте и продолжается — «Плейбук» с карты «Маппинга»,
      «Установка» с ИИ-сотрудника и карточек «Плейбука», «Поддержка» с систем «Установки» (FR-SITE207). Вне экрана таймеры стоят; при
      reduced motion — сразу итог сцены */
-  /* функции: k — ключ, ic — значок вкладки, lay — схема «как есть» (LAY), g — какие карточки «как есть» перетекают в каждую из четырёх
+  /* функции: k — ключ, ic — значок, lay — схема «как есть» (LAY), g — какие карточки «как есть» перетекают в каждую из четырёх
      карточек «как будет» (пусто — новая), y — рабочие системы, от трёх до пяти (FR-SITE224: «где-то может быть 3 системы… где-то
      5 систем»), [значок, RU, EN, значок артефакта — что ИИ-сотрудник в ней делает: встречи, письма, «сделано», подпись артефакта RU, EN —
      в «Сопровождении» под значком (FR-SITE228)]; по языкам: n — функция,
@@ -3866,6 +3862,7 @@
       Y.forEach(function (y, q) { var s = g.C[q].sd < 0 ? 0 : 1; pr.firstChild.textContent = y[lg]; hw[s] = Math.max(hw[s], pr.firstChild.offsetWidth / 2); });
       st.removeChild(pr);
     }
+    g.hw = hw;
     g.P = g.C.map(function (c) { return { x: c.sd < 0 ? Math.min(c.x, g.e.l + hw[0]) : Math.max(c.x, g.e.r - hw[1]), y: c.y - 7 }; });
     return g;
   }
@@ -3970,6 +3967,8 @@
     var g = dpGeo(W, H), e = pkEdge(W), p = g.vt ? 5 : 16, q = agHq(PBX[pbxI].ru), ys = g.P.map(function (o) { return o.y; });
     g.z = g.vt ? 0.94 : 0.95; g.r0 = g.vt ? 20 : 28;
     g.x0 = Math.max(1.5, e.l - p); g.x1 = Math.min(W - 1.5, e.r + p); g.y0 = g.vt ? -1 : 1; g.y1 = H + (g.vt ? 1 : -1);
+    /* узкий телефон: подпись шире карточки («Рекламный кабинет») — система отходит от стены на 5 px, а не касается её */
+    g.P.forEach(function (o, i) { var m = (g.ax - g.x0 - 5) / g.z - g.hw[g.C[i].sd < 0 ? 0 : 1]; o.x = g.ax + clamp(o.x - g.ax, -m, m); });
     g.m = { x: g.P[q].x, y: Math.min.apply(null, ys) };
     g.hit = [[-0.46, 1], [0.46, -1], [0.46, 1]].map(function (h) { return { x: g.ax + h[0] * (g.x1 - g.x0) / 2, y: h[1] > 0 ? g.y1 : g.y0 }; });
     return g;
@@ -4059,7 +4058,7 @@
   };
   function scOf() { return SC[PB.getAttribute('data-sc')]; }
   function scStep(L, k) { if (k >= L.length) { PB._done = true; return; } pbxLater(function () { scStep(L, k + 1); }, L[k]()); }
-  /* функция i на сцене экрана. Выбор вкладкой и вход с экрана не пути: прежняя гаснет (0,45 с), новая — с первого шага. Соседний экран
+  /* функция i на сцене экрана. Выбор в списке и вход с экрана не пути: прежняя гаснет (0,45 с), новая — с первого шага. Соседний экран
      пути (from задан, FR-SITE207): сцена встаёт сразу, без паузы — с итога предыдущей (from = 'k', дальше по пути) или с начала (назад).
      hold (FR-SITE349) — рисунок складывается из линий прежнего блока: сцена собрана сразу, первый шаг — через hold мс, когда они сели.
      При reduced motion — сразу итог. _w и _h — размер сцены, под который она собрана (раскладка его поменяла — собираем заново) */

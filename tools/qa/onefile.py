@@ -6,7 +6,7 @@
 Это та же index.html, а внутри — всё, что она берёт со своего домена: шрифт, значки, логотип, портрет, ролики на обоих языках, список
 кейсов, «Условия» и «Политика». Открывается двойным щелчком и без интернета. Отличия от сайта:
 - ролики пережаты (оригиналы — 31 МБ, файл вышел бы за 40);
-- картинки и страницы кейсов — с действующего сайта, без сети карточки остаются с одними заголовками;
+- картинки в поиске и страницы кейсов — с действующего сайта, без сети карточки там остаются с одними заголовками;
 - форма «Написать» не отправляет: ретранслятор принимает заявки только со страниц сайта (tools/contact-relay, ALLOWED_ORIGINS);
 - язык по умолчанию — русский: файл смотрит владелец.
 Нужны ffmpeg и доступ к Google Fonts. Готовый файл в репозиторий не кладём."""
@@ -163,6 +163,9 @@ def build():
     s = swap(s, "fetch('/assets/cases/' + L + '.json')", "fetch('%s/assets/cases/' + L + '.json')" % SITE)
     s = swap(s, "if (window.caseSem) return ok(window.caseSem);\n", "return no(new Error('one'));   /* в одном файле ищем по словам */\n")
     s = swap(s, "'<img src=\"/assets/cases/thumb/'", "'<img onerror=\"this.style.visibility=\\'hidden\\'\" src=\"%s/assets/cases/thumb/'" % SITE)
+    # снимки двух лент на экране кейсов (FR-SITE374) — внутри: их видит каждый, и без интернета экран не пустой
+    s, n = re.subn(r'data-src="/(assets/cases/thumb/[\w-]+\.jpg)"', lambda m: 'data-src="%s"' % uri(m[1], "image/jpeg"), s)
+    assert n == 25, "снимков в лентах %d, ждали 25" % n
     s = swap(s, "return '/cases/' + ", "return '%s/cases/' + " % SITE)
     s = re.sub(r'((?:href|data-href-ru|data-href-en)=")/cases/', r"\1%s/cases/" % SITE, s)
     s = re.sub(r"(['\"])/assets/(Andre_AIT_video_compressed(?:_ru)?\.mp4)", r"\1%s/assets/\2" % SITE, s)

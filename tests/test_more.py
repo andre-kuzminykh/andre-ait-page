@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Окна «Узнать больше» (FR-SITE338, ред. FR-SITE344), книга плейбука (FR-SITE350) и «только Нейроний» в них (FR-SITE339).
+"""Окна «Узнать больше» (FR-SITE338, ред. FR-SITE344) и книга плейбука (FR-SITE350); платформа в них не названа (FR-SITE339, ред. FR-SITE372).
 
 Владелец 26.12: «на каждом блоке кнопка будет про узнать больше об этом и будет открываться типа всплывающее окно которое можно
 листать и это все шикарно дорого выглядит… и потом быстро и выйти можно и в сплывающем окне кнопка пройти диагностику или там еще что
@@ -74,7 +74,8 @@ def test_one_window_with_a_page_for_each_block():
         "maturity": ('https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/"', "Пройти диагностику"),
         "mapping": ('?pkg=interview&amp;lang=ru" data-entry="interview"', "Разобрать первый процесс"),
         "playbook": ('?pkg=interview&amp;lang=ru" data-entry="interview"', "Получить плейбук"),
-        "deploy": ('href="https://neuronium.ai/" target="_blank" rel="noopener"', "Открыть Нейроний")}
+        # ред. 31.12 (FR-SITE372; владелец: «мы не продаем нейроний… изначально не раскрываем»): было «Открыть Нейроний»
+        "deploy": ('?pkg=interview&amp;lang=ru" data-entry="interview"', "Начать ИИ-трансформацию")}
     nxt = {"maturity": ["mapping"], "mapping": ["playbook"], "playbook": ["deploy"], "deploy": [], "hero": PAGES[1:]}
     thing = {"hero": "path", "maturity": "dial", "mapping": "xray", "playbook": "book", "deploy": "notes"}
     for k, s in pages.items():
@@ -103,7 +104,8 @@ def test_one_window_with_a_page_for_each_block():
 
 
 def test_window_texts_have_english_and_follow_the_owner():
-    """Каждый текст окна — на двух языках, лишних ключей нет. Слова владельца: только Нейроний, «Готовые к работе ИИ-сотрудники»; на
+    """Каждый текст окна — на двух языках, лишних ключей нет. Слова владельца: «Готовые к работе ИИ-сотрудники», платформа не названа
+    (31.12: «мы не продаем нейроний… изначально не раскрываем», FR-SITE372); на
     блоке диагностики нет «бесплатно» («free убери с того блока»); чужих платформ, своего ключа модели («own model убери вообще»),
     WhatsApp, 152-ФЗ и выдуманных результатов нет; первый процесс и диагностика — бесплатно."""
     w = re.sub(r"<!--.*?-->", " ", _win(), flags=re.S)
@@ -121,7 +123,8 @@ def test_window_texts_have_english_and_follow_the_owner():
     assert "'lm.m.n': 'Your exact index and first steps'" in en.replace("\xa0", " ")
     js = _part("/* page:more-js:start */", "/* page:more-js:end */")
     both = w + en + re.sub(r"/\*.*?\*/", " ", js, flags=re.S)
-    for gone in ("Claude", "Codex", "n8n", "ChatGPT", "WhatsApp", "152-ФЗ", "защищённ", "под ключ", "ИИ-коуч", "IKEA", "ИКЕА", "…", "своим ключом", "own key", "own AI key"):
+    for gone in ("Claude", "Codex", "n8n", "ChatGPT", "WhatsApp", "152-ФЗ", "защищённ", "под ключ", "ИИ-коуч", "IKEA", "ИКЕА", "…", "своим ключом", "own key", "own AI key",
+                 "ейрони", "euronium", "коллег", "colleague"):
         assert gone not in both, gone
     # цен в окнах нет вовсе: они на экране цен, из одной сетки (FR-SITE347); подписки и поддержки «на постоянке» — тоже (FR-SITE348)
     assert not re.search(r"\$\s?\d", w + en) and "PB_TIERS" not in js and "NR_PACKS" not in S._html() and "pbPrice" not in js
@@ -355,7 +358,7 @@ _FIT = r"""async lang => { const Q = (q, r) => [...(r || document).querySelector
       Q('li', P).forEach(e => { const s = Q('span', e)[0]; if (s && B(s).height > B(e).height + 1) say('строка выше места «' + s.textContent.slice(0, 20) + '»'); });
       Q('.bk-g b, .ln b', P).forEach(e => { if (parseFloat(getComputedStyle(e).fontSize) < 14) say('мелко ' + getComputedStyle(e).fontSize); }); }); };
   for (const id of ['hero', 'maturity', 'mapping', 'playbook', 'deploy']) for (const f of id === 'mapping' ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [0]) {
-    if (id === 'mapping') { Q('#lm-x')[0].click(); await zz(95); Q('.pbx-pick button[data-i="' + f + '"]')[0].click(); }   /* функция окна — та, что на экране; закрытие возвращает историю не сразу */
+    if (id === 'mapping') { Q('#lm-x')[0].click(); await zz(95); Q('.pbx-pick [data-v="' + f + '"]')[0].click(); }   /* функция окна — та, что на экране; закрытие возвращает историю не сразу */
     open(id); await zz(id === 'hero' ? 60 : 25); const root = '#lm .lm-p[data-lm="' + id + '"]', L = t => look(id + (f || '') + (t || ''), root, '#lm-s', '#lm-x'), P = Q(root)[0]; if (P.hidden) { bad.push(id + ' не открылось'); continue; } L();
     if (id === 'maturity') { for (let i = 0; i < 7; i++) { Q('.dq-a button', P)[i %% 3].click(); await zz(6); L(' вопрос ' + (i + 2)); } if (Q('.dq-a button', P).length !== 1) bad.push('итога нет'); }
     if (id === 'playbook') { const I = Q('.nt-i button', P), N = Q('.bk.one-p', P).length ? 5 : 3, at = () => I.findIndex(b => b.getAttribute('aria-pressed') === 'true'); I[0].click(); await zz(6);
@@ -460,10 +463,14 @@ def test_render_things_in_the_windows_work():
     «Утвердить» — карточка ушла, под ней следующая; значок — сразу нужная."""
     ctx, pg = _go((1440, 900), reduced=True, hash_="#maturity")
     try:
-        pg.evaluate("() => document.querySelector('.pbx-pick button[data-i=\"3\"]').click()")
+        pg.evaluate("() => document.querySelector('.pbx-pick [data-v=\"3\"]').click()")
         pg.evaluate(_OPEN, "maturity"); pg.wait_for_timeout(80)
+        # индекс растёт с ответами (FR-SITE378): первое «Да» — 14 из 100, а не сразу «100 · AI-Native» из одного ответа
+        seen = []
         for a in (2, 1, 0, 1, 2, 1, 0):   # 7 из 14 — ровно середина; слабее всего — инфраструктура
             pg.evaluate("a => document.querySelectorAll('.dq-a button')[a].click()", a); pg.wait_for_timeout(25)
+            seen.append(int(pg.evaluate("() => document.querySelector('.dl-c b').textContent")))
+        assert seen == [14, 21, 21, 29, 43, 50, 50], seen
         r = pg.evaluate("() => ({ n: document.querySelector('.dl-c b').textContent, l: document.querySelector('.dl-c span').textContent, tip: document.querySelector('.dq p').textContent, on: document.querySelectorAll('.dl line.on').length, b: document.querySelectorAll('.dq-a button').length })")
         assert r["n"] == "50" and r["l"] == "AI-Driven" and r["tip"].replace("\xa0", " ") == "Начните с инфраструктуры" and r["on"] == 51 and r["b"] == 1, r
         pg.evaluate("() => document.querySelector('.dq-a button').click()"); pg.wait_for_timeout(40)
@@ -479,7 +486,7 @@ def test_render_things_in_the_windows_work():
         steps = pg.evaluate("() => [...document.querySelectorAll('.xr .ln b')].map(b => b.textContent.replace(/\\s+/g, ' '))")
         # книга и карточка — той же функции
         pg.evaluate(_OPEN, "playbook"); pg.wait_for_timeout(80)
-        r = pg.evaluate("() => ({ c: document.querySelector('[data-v=\"book\"] .nt-i button[aria-pressed=\"true\"]').getAttribute('aria-label'), a: [...document.querySelectorAll('.bk-p.a .ln b')].map(b => b.textContent.replace(/\\s+/g, ' ')), t: document.querySelectorAll('.bk-p.t .ln li:not(.ln-b)').length, me: document.querySelector('.pbx-pick button[data-i=\"3\"]').textContent.trim() })")
+        r = pg.evaluate("() => ({ c: document.querySelector('[data-v=\"book\"] .nt-i button[aria-pressed=\"true\"]').getAttribute('aria-label'), a: [...document.querySelectorAll('.bk-p.a .ln b')].map(b => b.textContent.replace(/\\s+/g, ' ')), t: document.querySelectorAll('.bk-p.t .ln li:not(.ln-b)').length, me: document.querySelector('.pbx-pick .pk-b span').textContent.trim() })")
         assert r["a"] == steps and len(steps) >= 4 and r["t"] >= 3 and r["c"].lower() == r["me"].lower(), (steps, r)
         pg.evaluate(_OPEN, "deploy"); pg.wait_for_timeout(80)
         at = lambda: pg.evaluate("() => [[...document.querySelectorAll('[data-v=notes] .nt-i button')].findIndex(b => b.getAttribute('aria-pressed') === 'true'), document.querySelector('.nc[data-k=\"0\"]')._i, document.querySelectorAll('.nc:not(.gh)').length]")
