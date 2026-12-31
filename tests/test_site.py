@@ -2146,7 +2146,7 @@ def test_playbook_turns_the_map_into_an_ai_employee():
             "easing: 'cubic-bezier(0.37, 0, 0.63, 1)', composite: 'add' });") in js
     assert ".pbx-ag.full > i, .pbx-ag.full .pc { color: #fff; }" in css
     assert ("""return '<div class="pbx-ag ' + cls + '" style="--ho:' + agHo(L, g) + 'deg;left:' + fx(g.ax) + 'px;top:' + fx(g.ay) + 'px"><i class="fa-solid """
-            """fa-robot"></i><span class="nm">' +""") in js, "ИИ-сотрудник — на общем месте g у всех трёх сцен"
+            """fa-robot"></i><span class="nm" style="--k:' +""") in js, "ИИ-сотрудник — на общем месте g у всех трёх сцен"
     # кольцо (FR-SITE223; владелец 05.12: «фиолетово-оранжевый градиент, то есть он из градиента состоит… Но градиент в той стороне,
     # вот если оранжевый, да, то как бы на той стороне оранжевого, где вот там человек»): conic-gradient на ::before — оранжевое на стороне
     # карточки человека (--ho — угол на неё от «12 часов» по часовой стрелке), по кругу плавно уходит в фиолетовый; маски — кольцо
