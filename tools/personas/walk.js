@@ -115,14 +115,15 @@ async function run(arg) {
     await page.screenshot({ path: path.join(dir, String(i + 1).padStart(2, '0') + '-' + (tx && tx.id) + '.png') });
   }
 
-  // цены: вернуться на экран цен, ввести своё число сотрудников
+  // цены: вернуться на экран цен, выбрать своё число сотрудников
   await page.goto(BASE + '/?v=' + Date.now() + '#pricing', { waitUntil: 'load' }); await sleep(3000);
   const onPricing = await page.evaluate(() => document.querySelector('.slide.on') && document.querySelector('.slide.on').id);
   if (onPricing === 'pricing') {
     // размер компании — ступени (FR-SITE347): первая, в которую помещается персона, иначе «250+»
-    const sizes = await page.$$eval('#emp-s input', els => els.map(e => +e.value));
+    const sizes = await page.$$eval('#emp-s [data-v]', els => els.map(e => +e.dataset.v));
     const size = sizes.find(v => P.emp <= v) || sizes[sizes.length - 1];
-    await page.click('#emp-s label:has(input[value="' + size + '"])'); await sleep(800);
+    log.pricingFree = await page.evaluate(() => document.querySelector('.pb-card').innerText.replace(/\n+/g, ' | '));
+    await page.click('#emp-b'); await sleep(400); await page.click('#emp-s [data-v="' + size + '"]'); await sleep(800);
     log.pricing = await page.evaluate(() => document.querySelector('#pricing').innerText.replace(/\n+/g, ' | ').slice(0, 1500));
     await page.screenshot({ path: path.join(dir, '20-pricing-emp.png') });
     // куда ведёт кнопка покупки

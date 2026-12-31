@@ -1,5 +1,6 @@
 // Замер экранов «Цены» и FAQ на всех размерах, RU и EN: рамка цен целиком на экране, ни надпись кнопки, ни слова в рамке не под кружком с
-// лицом, высота рамки не скачет от размера компании; каждый из восьми ответов FAQ раскрывается без прокрутки (NFR-SITE117, FR-SITE329, FR-SITE331).
+// лицом, высота рамки не скачет от выбора; каждый из восьми ответов FAQ раскрывается без прокрутки, и ни слово ответа, ни вопросы, ни надпись
+// кнопки не под кружком (NFR-SITE117, FR-SITE329, FR-SITE370, FR-SITE376).
 //
 //   python3 -m http.server 8765 --bind 127.0.0.1      — сайт из корня репозитория, в фоне
 //   node tools/qa/fit.js pricing & node tools/qa/fit.js faq; wait    — по полминуты каждый; без слова — оба подряд
@@ -17,19 +18,22 @@ const pricing = async () => {
   // от круга (не от его рамки) до ближайшей точки прямоугольника
   const gap = b => { const c = box(head), r = c.width / 2, x = c.left + r, y = c.top + r;
     return Math.hypot(Math.max(b.left, Math.min(x, b.right)) - x, Math.max(b.top, Math.min(y, b.bottom)) - y) - r; };
-  for (const inp of document.querySelectorAll('#emp-s input')) {
-    inp.click(); await wait(420);
+  // список после выбора собирается заново — пункты ищем по числу сотрудников
+  const menu = document.querySelector('#emp-b'), item = v => document.querySelector(v ? `#emp-s [data-v="${v}"]` : '#pb-free');
+  for (const v of ['', ...[...document.querySelectorAll('#emp-s [data-v]')].map(e => e.dataset.v)]) {
+    if (v) { menu.click(); await wait(60); const m = box(item(v).parentNode); if (m.top < 0 || m.bottom > innerHeight + 1 || m.right > innerWidth) bad.push('список не помещается'); }
+    const inp = { value: item(v).textContent.trim() }; item(v).click(); await wait(420);
     const c = box(card); hs.push(Math.round(c.height * 10) / 10); prices.push(document.querySelector('#pb-num').textContent);
     if (innerHeight > 400 && (c.top < 0 || c.bottom > innerHeight + 1)) bad.push('рамка за краем экрана при ' + inp.value);
     // край кнопки может зайти под кружок (владелец 30.12: «это ок если заходит под кружок», FR-SITE368), надпись и стрелка — нет
     if (gap(box(go)) < -12) bad.push('кнопка под кружком при ' + inp.value);
     for (const e of go.children) { const g = document.createRange(); g.selectNodeContents(e); if ([box(e), ...g.getClientRects()].some(r => r.width && gap(r) < 4)) bad.push('надпись кнопки под кружком при ' + inp.value); }
-    if (innerHeight > 400) for (const e of card.querySelectorAll('.pb-p, .pb-t b, .pb-t > span, .pb-i li, .emp, .pb-tk')) {
+    if (innerHeight > 400) for (const e of card.querySelectorAll('.pb-p, .pb-sw > button span, #emp-v, .pb-i:not(.off) li, .pb-tk')) {
       const g = document.createRange(); g.selectNodeContents(e);
       if ([...g.getClientRects()].some(r => r.width && gap(r) < 4)) { bad.push('под кружком «' + e.textContent.trim().slice(0, 24) + '»'); break; }
       if ([...g.getClientRects()].some(r => r.width && r.right > c.right - 6)) { bad.push('за краем рамки «' + e.textContent.trim().slice(0, 24) + '»'); break; }
     }
-    const over = [...card.querySelectorAll('*')].filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline');
+    const over = [...card.querySelectorAll('*')].filter(e => !e.closest('.pk-m') && e.clientWidth && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline');
     if (over.length) bad.push('не помещается: ' + (over[0].className || over[0].id));
   }
   if (Math.max(...hs) - Math.min(...hs) > 1) bad.push('высота рамки скачет: ' + hs.join(' / '));
@@ -38,13 +42,18 @@ const pricing = async () => {
 };
 
 const faq = async () => {
-  const frame = document.querySelector('#faq .frame'), bad = [], lines = [];
+  const frame = document.querySelector('#faq .frame'), bad = [], lines = [], box = e => e.getBoundingClientRect(), head = box(document.querySelector('#head')), R = head.width / 2, X = head.left + R, Y = head.top + R;
+  // слова под кружком: строки текста без пустого поля строки
+  const under = e => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()].some(r => { const t = r.top + r.height * 0.18, b = r.bottom - r.height * 0.18;
+    return r.width && Math.hypot(Math.max(r.left - X, 0, X - r.right), Math.max(t - Y, 0, Y - b)) < R; }); };
   for (const [i, d] of [...document.querySelectorAll('#faq-qa details')].entries()) {
     d.querySelector('summary').click(); await new Promise(r => setTimeout(r, 420));
     const p = d.querySelector('p'), g = document.createRange(); g.selectNodeContents(p);
     lines.push(new Set([...g.getClientRects()].map(x => Math.round(x.top / 4))).size);
     const s = frame.scrollHeight - frame.clientHeight;
     if (s > 1 && innerHeight > 400) bad.push('ответ ' + (i + 1) + ' листается на ' + s + ' px');
+    if (innerHeight > 400 && [p, ...document.querySelectorAll('#faq-qa summary > span, #faq .btn > span')].some(e => e.offsetHeight && under(e))) bad.push('ответ ' + (i + 1) + ': слова под кружком');
+    d.querySelector('summary').click(); await new Promise(r => setTimeout(r, 60));
   }
   return { bad, note: 'строк в ответах ' + lines.join(',') };
 };

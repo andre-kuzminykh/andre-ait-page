@@ -919,10 +919,10 @@
   .pb-card { --nf: 62px; --px: 1.9rem; position: relative; display: flex; flex-direction: column; padding: calc(1.9rem - 0.9rem * var(--pq, 0)) var(--px) 0; border-radius: 34px;
     border: 1px solid rgba(255,255,255,0.11); background: #0a0a0e; }
   /* переключатель: первый процесс — или размер компании. Выбранная половина — светлая плашка, она переезжает */
-  .pb-sw { position: relative; display: grid; grid-template-columns: 1fr 1.42fr; height: 52px; padding: 3px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: var(--tx2); }
-  .pb-sw::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; right: calc(3px + (100% - 6px) * 0.5868); border-radius: 999px; background: rgba(255,255,255,0.14);
+  .pb-sw { position: relative; display: grid; grid-template-columns: 2fr 3fr; height: 52px; padding: 3px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: var(--tx2); }
+  .pb-sw::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; right: calc(3px + (100% - 6px) * 0.6); border-radius: 999px; background: rgba(255,255,255,0.14);
     transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1), right 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
-  .pb-sw.on::before { left: calc(3px + (100% - 6px) * 0.4132); right: 3px; }
+  .pb-sw.on::before { left: calc(3px + (100% - 6px) * 0.4); right: 3px; }
   .pb-sw > button, .pb-sw > .pk { position: relative; min-width: 0; } .pb-sw > .pk { display: grid; }
   .pb-sw > button, .pb-sw .pk-b { padding: 0 0.5rem; border: 0; border-radius: 999px; background: none; color: inherit; font: 600 14px/1 var(--fm); white-space: nowrap; cursor: pointer; transition: color 0.2s ease; }
   .pb-sw:not(.on) > button, .pb-sw.on .pk-b { color: #fff; }
@@ -2040,7 +2040,7 @@
         <h2 class="h2 st" data-i18n="s8.h"><span class="l">Сначала <span class="go">попробуйте</span><span class="hc">,</span></span><span class="l">потом <span class="pv">решайте</span></span></h2>
         <!-- кнопка одна (адрес и надпись меняет выбор в рамке) и стоит там же, где у других блоков: компьютер — под заголовком, телефон —
              под рамкой (.cta-v ниже, переносит prPlace) -->
-        <div class="actions st d2 cta-s"><a class="btn btn-s" id="pb-go" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-pick="strategy"><span data-i18n="pb.go">Начать <span class="pv">бесплатно</span></span><i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="actions st d2 cta-s"><a class="btn btn-s" id="pb-go" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-pick="strategy"><span data-i18n="pr.go">Начать <span class="pv">бесплатно</span></span><i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
       <div class="pr-r st d1" id="pkgs">
         <article class="pb-card" data-pkg="strategy">
@@ -2053,9 +2053,9 @@
           <!-- что входит — два списка на одном месте: рамка не меняет высоту, когда меняется выбор -->
           <div class="pb-l">
             <ul class="pb-i" id="pb-i0">
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.f1">Индекс <span class="nw">ИИ-зрелости</span></span></li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.f2">Интервью о вашей работе</span></li>
-              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.f3">Карта первого процесса</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pr.f1">Индекс <span class="nw">ИИ-зрелости</span></span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pr.f2">Интервью о вашей работе</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pr.f3">Карта первого процесса</span></li>
             </ul>
             <ul class="pb-i off" id="pb-i1">
               <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.i1">Карта всех процессов</span></li>
@@ -2382,8 +2382,8 @@
   };
   /* Цены (FR-SITE347; владелец 29.12: «1 — 19, 10 — 99, 50 — 490, 100 — 890, 250 — 1990», «соло тоже надо… там, где 250+, типа
      контакт аз»): анализ и план — один раз, по числу сотрудников: один — $19, 2–10 — $99, 11–50 — $490, 51–100 — $890, 101–250 —
-     $1 990, больше 250 — «Связаться». Те же ступени и цены берёт продукт. Работа ИИ-сотрудников — в Нейронии, его кредитами: в рамке —
-     младшая цена и ссылка. Консультантов на сайте нет (владелец 02.12: «убери всё, что касается консультантов»). Те же цены — на
+     $1 990, больше 250 — «Связаться». Те же ступени и цены берёт продукт. Первый процесс — бесплатно, цены за месяц нет (FR-SITE370,
+     FR-SITE372). Консультантов на сайте нет (владелец 02.12: «убери всё, что касается консультантов»). Те же цены — на
      лендинге ИИ-стратегии (собирается из этого файла) */
   /* MAXN — от скольких сотрудников по договору: «Связаться» открывает заявку, а не продукт */
   var MAXN = 251;
@@ -2474,8 +2474,8 @@
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
     's8.k': 'Pricing', 's8.h': '<span class="l"><span class="go">Try it</span> first<span class="hc">,</span></span><span class="l"><span class="pv">decide</span> later</span>',
-    'pb.one': 'First process', 'pb.ask': 'How many employees?', 'pb.free': 'Free', 'pb.d1': 'Try it on your own work', 'pb.go': 'Start <span class="pv">for free</span>',
-    'pb.f1': 'AI maturity index', 'pb.f2': 'An interview about your work', 'pb.f3': 'A map of your first process',
+    'pb.one': 'First process', 'pb.ask': 'How many employees?', 'pb.free': 'Free', 'pb.d1': 'Try it on your own work', 'pr.go': 'Start <span class="pv">for free</span>',
+    'pr.f1': 'AI maturity index', 'pr.f2': 'An interview about your work', 'pr.f3': 'A map of your first process',
     'pb.i1': 'A map of every process', 'pb.i2': 'AI transformation playbook', 'pb.i3': '<span class="nw">Ready-to-work</span> <span class="nw">AI employees</span>',
     's9.h': '<span class="l">From <span class="go">AI assessment</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
     'fq.q1': "What is AI transformation?", 'fa.q1': "AI employees do the routine work, and your people make the decisions. You pay once for the analysis and the plan: a process map, a playbook and AI employees for every process. It’s all yours to keep.",
@@ -2506,14 +2506,14 @@
           scdp: 'ИИ-сотрудник подключается к рабочим системам', scpc: 'Тот же ИИ-сотрудник, его системы и своя модель — внутри контура вашей компании: данные наружу не выходят', pbxpick: 'Функция',
           player: 'Плеер', hprev: 'Назад', hagain: 'Повторить', hnext: 'Дальше',
           start: 'Масштабируйте бизнес без роста штата',
-          emp: 'Сотрудников сейчас', pkgs: 'Пакеты', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', social: 'Соцсети' },
+          pkgs: 'Пакеты', csearch: 'Поиск кейсов', find: 'Найти', cases: 'Кейсы', social: 'Соцсети' },
     en: { send: 'Send', write: 'Message Andre', path: 'Your path', sound: 'Turn on sound', sections: 'Sections', menu: 'Menu', close: 'Close',
           hero: 'AI transformation of your business', seal: '$100+ millions saved', radar: '7 dimensions of AI maturity', flow: 'Process as-is and to-be', procs: 'Processes', mq: 'Tasks AI employees handle',
           scmap: 'An interview becomes an as-is process map', scpb: 'The as-is map becomes the to-be process: three AI tasks and one human decision add up to an AI employee',
           scdp: 'The AI employee connects to your work systems', scpc: 'The same AI employee, its systems and your own model inside your company’s walls: no data leaves', pbxpick: 'Function',
           player: 'Player', hprev: 'Back', hagain: 'Replay', hnext: 'Next',
           start: 'Scale your business without growing headcount',
-          emp: 'Team size', pkgs: 'Packages', csearch: 'Search cases', find: 'Search', cases: 'Cases', social: 'Social media' }
+          pkgs: 'Packages', csearch: 'Search cases', find: 'Search', cases: 'Cases', social: 'Social media' }
   };
   var LEAD_TXT = {
     ru: { early: ['Скоро запуск', 'Оставьте email — пришлю ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Цена по договору', 'Оставьте контакт — пришлю расчёт для вашей компании.'],
@@ -3019,15 +3019,17 @@
     E.forEach(function (e, i) { e.style[K[i]] = ((parseFloat(getComputedStyle(e)[K[i]]) || 0) + G[i + 1] - (P[i + 1][0] - P[i][1])).toFixed(1) + 'px'; });
     if (!low) { cv.style.marginTop = '0px'; cv.style.marginTop = (bot - Y(cv.firstElementChild)) + 'px'; }
   }
-  /* кейсы (FR-SITE374): заголовок — ленты снимков — поиск. Снимок — сколько есть места: на высоком телефоне две ленты, на невысоком одна, но
-     крупная (две были бы с марку), карточка — не шире 0,9 экрана */
-  function csAir(sp, vis, cv) {
-    var fr = sp.closest('.frame'), Y = function (e) { return frOff(e, fr).y; }, q = $('.mq', vis), a = cv.firstElementChild, W = SW(), top = hdInk(), bot = ctaY(a),
-        t = hdTxt(sp, Y), free = bot - top - (t[1] - t[0]) - 3 * 30, two = free >= 2 * 136 + 10, mh = two ? Math.min(W > 600 ? 190 : W * 0.45, (free - 10) / 2) : Math.min(W * 0.5, free), P, G;
+  /* кейсы (FR-SITE374): заголовок — ленты снимков — поиск; на лендинге ИИ-стратегии — ленты, заголовок с поиском. Снимок — сколько есть
+     места: на высоком телефоне две ленты, на невысоком одна, но крупная (две были бы с марку), карточка — не шире 0,9 экрана */
+  function csAir(sp, txt, vis, cv) {
+    var fr = sp.closest('.frame'), Y = function (e) { return frOff(e, fr).y; }, q = $('.mq', vis), a = cv && cv.firstElementChild, W = SW(), top = hdInk(),
+        bot = a ? ctaY(a) : rr($(SH() < 700 ? '#mw-l' : '#bubble-probe')).top - RINGP - 12, th = function () { if (a) return hdTxt(sp, Y); return [Y(txt), Y(txt) + txt.offsetHeight]; },
+        t = th(), free = bot - top - (t[1] - t[0]) - (a ? 3 : 2) * 28, two = free >= 2 * 136 + 10, mh = two ? Math.min(W > 600 ? 190 : W * 0.45, (free - 10) / 2) : Math.min(W * 0.5, free), M, G;
     q.classList.toggle('mq1', !two); q.style.setProperty('--mh', Math.max(108, Math.floor(mh)) + 'px'); sp.style.rowGap = '0px';
-    t = hdTxt(sp, Y); P = [t, [Y(q), Y(q) + q.offsetHeight]]; G = airCol(top, bot, P, [1.1, 1, 1]);
-    sp.style.marginTop = Math.max(0, Math.round((parseFloat(sp.style.marginTop) || 0) + top + G[0] - t[0])) + 'px';
-    vis.style.marginTop = ((parseFloat(getComputedStyle(vis).marginTop) || 0) + G[1] - (P[1][0] - t[1])).toFixed(1) + 'px';
+    t = th(); M = [Y(q), Y(q) + q.offsetHeight]; G = airCol(top, bot, a ? [t, M] : [M, t], [1.1, 1, a ? 1 : 0.6]);
+    sp.style.marginTop = Math.max(0, Math.round((parseFloat(sp.style.marginTop) || 0) + top + G[0] - (a ? t : M)[0])) + 'px';
+    if (!a) { txt.style.marginTop = ((parseFloat(getComputedStyle(txt).marginTop) || 0) + G[1] - (t[0] - M[1])).toFixed(1) + 'px'; return; }
+    vis.style.marginTop = ((parseFloat(getComputedStyle(vis).marginTop) || 0) + G[1] - (M[0] - t[1])).toFixed(1) + 'px';
     cv.style.marginTop = '0px'; cv.style.marginTop = (bot - Y(a)) + 'px';
   }
   /* компьютер: ленты целиком над кружком — где он выше их низа, они поднимаются */
@@ -3145,6 +3147,7 @@
       var road = vis.querySelector('.road'); sp.style.marginTop = ''; sp.style.left = ''; sp.style.top = ''; vis.style.marginTop = ''; vis.style.marginBottom = ''; vis.style.left = ''; vis.style.top = ''; vis.style.width = ''; if (road) road.style.height = '';
       /* под рисунком — кнопка (.cta-v) или, у кейсов, строка поиска на её месте (.cs-v, FR-SITE219) */
       var cv0 = $('.cta-v', sp) || $('.cs-v', sp), low = !!cv0 && cv0.classList.contains('cta-v') && lowPh(); if (cv0) { cv0.style.marginTop = ''; ctaOff(cv0); } ctaClear(sl, cv0, true); if (!sl || !sl.classList.contains('sc-s')) liftOff(sp);
+      if (sl && sl.id === 'cases') txt.style.marginTop = '';
       if (phone && sp._vm) { vis.style.marginTop = sp._vm[0] + 'px'; if (cv0) cv0.style.marginTop = sp._vm[1] + 'px'; }
       if (!G || (vis.classList.contains('cases-vis') && !phone)) return;
       /* рисунок-карточки (.vis-fill: CV, интервью, процессы, ТЗ агентов) — коробки, а не линии: по видимому краю их не двигаем */
@@ -3176,7 +3179,7 @@
            встал — кнопка снова в ряд кружка (её место отсчитывается от группы) */
         if (sp._air) { sp.style.marginTop = sp._air[0] + 'px'; vis.style.marginTop = sp._air[1] + 'px'; if (low) ctaBot(sl, cv0, true); else cv0.style.marginTop = sp._air[2] + 'px'; return; }
         if (airPh() && sl.id === 'maturity') { matAir(sp, vis, cv0, low); if (low) ctaBot(sl, cv0, true); return; }
-        if (sl.id === 'cases' && CTAV && bubTop(sl) != null) { csAir(sp, vis, cv0); return; }
+        if (sl.id === 'cases' && $('#bubble-probe') && $('#mw-l')) { csAir(sp, txt, vis, cv0); return; }
         if (CTAV && sl && !sl.classList.contains('sc-s')) ctaLift(sl, sp, txt, vis, cv0);
         var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot = function () {
               var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },
@@ -3500,15 +3503,16 @@
      собираю карту бизнес-процесса" и тд что я делаю на каждом шаге», «ищу точки автоматизации»): каждая строка — от первого лица, что
      на этом шаге делает Андре; заголовок экрана строка не повторяет. Ред. FR-SITE275 (владелец 07.12: «"I retrain the AI on a human
      decision" — давай не I, а просто друг за другом не только Я, но и Вы и что еще чтобы разнообразие было»): строки — по очереди
-     от разных лиц: я, вы, мы, ИИ и сами вещи (задача, случай, человек); две соседние строки не начинаются с одного и того же лица */
+     от разных лиц: я, вы, мы, ИИ и сами вещи (задача, случай, человек); две соседние строки не начинаются с одного и того же лица. Ред. 31.12:
+     строка — в одну строку и на телефоне 360 px, до 38 знаков (FR-SITE371) */
   var CAP = {
     ru: { m0: 'Беру у вас интервью', m1: 'Ваш рассказ становится картой процесса', p0: 'Вместе ищем точки автоматизации',
           p1: 'ИИ берёт задачи, люди — решения', p2: 'Собираю задачи в ИИ-сотрудника',
           d0: 'У каждой задачи — своя система', d1: 'ИИ-сотрудник сам берёт из них данные', c0: 'Всё то же — внутри вашего контура',
           c1: 'Модель тоже ваша', c2: 'Наружу не уходит ничего', c3: 'Устанавливаю и передаю вам' },
-    en: { m0: 'I interview your team', m1: 'Your story becomes a process map', p0: 'Together we find automation opportunities',
-          p1: 'AI does the work, people make the decisions', p2: 'I assemble the tasks into an AI employee',
-          d0: 'Every task gets its own system', d1: 'The AI employee pulls data from all of them', c0: 'The same team, now inside your walls',
+    en: { m0: 'I interview your team', m1: 'Your story becomes a process map', p0: 'Together we find what to automate',
+          p1: 'AI does the work, people decide', p2: 'I turn the tasks into an AI employee',
+          d0: 'Every task gets its own system', d1: 'The AI employee pulls data from them', c0: 'The same team, now inside your walls',
           c1: 'The model is yours too', c2: 'Nothing gets out', c3: 'I install it and hand it over to you' } };
   var pbxI = 0, pbxT = [], pbxR = [], pbxLang = '', PB = null, PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
   /* PB — сцена на экране; pq / pqa — поиск внутри неё (части у сцен одинаковые, без id). pbxR — кадры анимаций (кольцо, числа) */
@@ -4897,7 +4901,7 @@
     roll($('#pb-num'), S ? thin(money(S, L).slice(1)) : n ? P.req : t('pb.free'), quiet);
     roll($('#pb-per'), n ? P.per : t('pb.d1'), quiet);
     $('#pb-i0').classList.toggle('off', !!n); $('#pb-i1').classList.toggle('off', !n);
-    gs.innerHTML = !n ? t('pb.go') : S ? t('s10.cta') : P.contact; prPlace();
+    gs.innerHTML = !n ? t('pr.go') : S ? t('s10.cta') : P.contact; prPlace();
     go.setAttribute('href', !n ? entryUrl('interview') : S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource()));
     if (n && !S) go.setAttribute('aria-haspopup', 'dialog'); else go.removeAttribute('aria-haspopup');
     fitPricing();
@@ -4994,13 +4998,13 @@
     r._g = Math.min(g, W + g - min); r.style.width = Math.max(W, min) + 'px'; card.classList.add('pb-sl'); return null;
   }
   /* цены без прокрутки (FR-SITE95, ред. FR-SITE346): не помещается по высоте или кнопка под рамкой задевает кружок — рамка плотнее (--pq,
-     ровно на нужное), не хватило — на телефоне первые два пункта в одну строку (.tw) и мельче сама рамка (телефон — не мельче 0,83:
+     ровно на нужное), не хватило — мельче сама рамка (телефон — не мельче 0,83:
      владелец 02.12 «всё мелко, ничего не видно»), но не мельче, чем надо: строки от этого сходятся и место остаётся. Кнопка не
      ужимается: она на всех экранах одной величины. Не хватило и так (iPhone SE в Safari с панелями) — кнопка левее кружка (ctaClear), как
      под рисунками. На телефоне группа встаёт по середине места над кружком, как у других экранов (mobLayout) */
   function fitPricing() {
     var sl = $('#pricing'), fr = $('#pricing .frame'), inn = fr && fr.firstElementChild, card = $('#pricing .pb-card'), cv = $('#pricing .cta-v'); if (!inn || !card) return;
-    prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; card.classList.remove('tw'); inn.style.marginTop = inn.style.rowGap = card.parentNode.style.marginTop = ''; if (cv) { ctaOff(cv); ctaClear(sl, cv, true); }
+    prPlace(); sl.style.removeProperty('--pq'); card.style.zoom = ''; inn.style.marginTop = inn.style.rowGap = card.parentNode.style.marginTop = ''; if (cv) { ctaOff(cv); ctaClear(sl, cv, true); }
     var m = CV().m, low = !!cv && lowPh() && ctaBot(sl, cv, true) != null, side = card.parentNode, bot = prRoom(card, fr), top = (parseFloat(getComputedStyle($('#cv')).getPropertyValue('--hdr')) || 66) + 14, q, z, h, n0, n1, i,
         off = function (e) { return frOff(e, fr).y; }, air = m && !!cv && airPh(), t0 = air && hdInk(), t1 = air && (low ? rr($('#bubble-probe')).top - RINGP : ctaY(cv.firstElementChild)), aw = 3.1, G2,
         over = function () { if (air) { var c = hdTxt(inn, off); return Math.max(0, Math.ceil(c[1] - c[0] + side.offsetHeight + 20 * aw - t1 + t0)); } return Math.max(0, fr.scrollHeight - fr.clientHeight, m && cv ? ctaNeed(sl, cv) : 0, bot != null ? side.offsetHeight - (bot - top) : 0); };
@@ -5011,7 +5015,6 @@
     if (air && low && n0 > 0) { sl.style.setProperty('--pq', '1'); if (over() > 0) { t1 += 12; aw = 2.1; } sl.style.removeProperty('--pq'); n0 = over(); }
     if (n0 > 0) {
       sl.style.setProperty('--pq', '1'); n1 = over();
-      if (n1 > 0 && m) { card.classList.add('tw'); n1 = over(); }
       if (n1 <= 0) {
         for (q = Math.max(0.05, Math.min(1, Math.ceil(n0 / Math.max(n0, 160) * 20) / 20)), i = 0; q > 0 && i < 20; q -= 0.05, i++) { sl.style.setProperty('--pq', q.toFixed(2)); if (over() > 0) break; }
         for (; q < 1; q += 0.05) { sl.style.setProperty('--pq', q.toFixed(2)); if (over() <= 0) break; }

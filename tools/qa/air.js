@@ -1,8 +1,8 @@
 // air.js — воздух на экранах главной на телефоне (FR-SITE368; владелец 30.12: «слишком прилепает друг к другу все»).
 // Экран — столбик частей сверху вниз; меряем просветы между ними по нарисованному (буквы, значки, рамки), а не по рамкам строк.
 //   node tools/qa/air.js [ru|en|all] [WxH …]     сайт — http://127.0.0.1:8765 (или PORT=…), экраны — IDS=mapping,pricing
-// Печатает столбик каждого экрана и в конце — где тесно: между частями меньше 10 px, между кнопками шапки меньше 12, между соседними словами
-// вкладок меньше 9 (компактная строка), слова под кружком, цены — меньше 17 px вокруг рамки.
+// Печатает столбик каждого экрана и в конце — где тесно: между частями меньше 10 px, между кнопками шапки меньше 12,
+// слова под кружком, цены — меньше 17 px вокруг рамки.
 const { chromium } = require('playwright');
 const SIZES = ['390x664', '360x560', '375x548', '375x635', '390x620', '360x640', '393x659', '412x785', '430x739', '390x844'];
 const ALL = 'hero,maturity,mapping,playbook,deploy,private,cases,pricing,faq,start';
@@ -24,9 +24,7 @@ function column(id) {
   if (id === 'hero') box('плашка', document.querySelector('.speaker'));
   if (id === 'start') box('плашка', document.querySelector('.speaker'));
   text('надзаголовок', q('.kicker')); text('заголовок', q('h1, h2'));
-  const pk = q('.pbx-pick');
-  let tab = 99;
-  if (shown(pk)) { const B = [...pk.children], T = B.map(b => lines(b)[0]); T.forEach((t, i) => { if (i % 5) tab = Math.min(tab, (t.l - T[i - 1].r) / k); }); out.push(['вкладки', Math.min(...B.map(b => R(b.querySelector('i')).top)), Math.max(...B.map(b => ink(lines(b))[1]))]); }
+  box('функция', q('.pbx-pick .pk-b'));
   const st = q('.pbx-stage');
   if (shown(st)) { const L = lines(st).map(t => [t.t, t.b]); st.querySelectorAll('*').forEach(e => { if (!shown(e) || (e.closest('svg') && e.tagName !== 'path')) return; const s = getComputedStyle(e), z = R(e); if (e.tagName !== 'path' && s.borderTopWidth === '0px' && s.backgroundImage === 'none' && !/fa-/.test(e.className)) return; if (z.height > 2) L.push([z.top, z.bottom]); });
     if (L.length) out.push(['сцена', Math.min(...L.map(a => a[0])), Math.max(...L.map(a => a[1]))]); }
@@ -48,7 +46,7 @@ function column(id) {
     out.push(['кружок', H.top - 5 * k, H.bottom + 5 * k]);
     lines(S).forEach(t => { const cx = Math.max(t.l, Math.min(t.r, ring.x)), cy = Math.max(t.t, Math.min(t.b, ring.y)), d = Math.hypot(cx - ring.x, cy - ring.y); if (d < ring.r - 1) under.push(Math.round(ring.r - d)); });
   }
-  return { parts: out.map(p => [p[0], p[1] / k, p[2] / k]).sort((x, y) => x[1] - y[1]), H: innerHeight / k, under, tab };
+  return { parts: out.map(p => [p[0], p[1] / k, p[2] / k]).sort((x, y) => x[1] - y[1]), H: innerHeight / k, under };
 }
 
 /* в браузере: просветы между соседями в шапке (логотип, лупа, язык, меню, кнопка) */
@@ -77,7 +75,6 @@ if (require.main === module) (async () => {
   for (const s of sizes) for (const l of lang === 'all' ? ['ru', 'en'] : [lang]) { const res = await run(l, s, ids, port);
     if (Math.min(...res.header) < 12) bad.push(`${s} ${l} шапка: ${res.header.map(x => x.toFixed(1)).join(' ')} px`);
     for (const [id, r] of res) {
-    n++; if (r.tab < 9) bad.push(`${s} ${l} ${id}: между словами вкладок ${r.tab.toFixed(1)} px`);
     let line = '', pb = null, pn = '';
     for (const [n, t, z] of r.parts) {
       const g = pb == null ? null : t - pb;
@@ -85,6 +82,7 @@ if (require.main === module) (async () => {
       if (g != null && g < (n === 'рамка' || pn === 'рамка' ? 17 : 10) && n !== 'кружок' && pn !== 'кружок') bad.push(`${s} ${l} ${id}: ${pn} → ${n} ${g.toFixed(1)} px`);
       if (pb == null || z > pb) { pb = z; pn = n; }
     }
+    n++;
     if (r.under.length) bad.push(`${s} ${l} ${id}: слова под кружком на ${Math.max(...r.under)} px`);
     console.log(s.padEnd(8), l, id.padEnd(9), line, ' низ', (r.H - pb).toFixed(0));
   } }

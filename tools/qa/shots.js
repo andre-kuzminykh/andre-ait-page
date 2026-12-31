@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const BASE = process.env.BASE || 'http://127.0.0.1:8765';
 const [out = '/tmp/shots', lang = 'ru', ...pick] = process.argv.slice(2);
-const ALL = ['hero', 'maturity', 'mapping', 'playbook', 'deploy', 'private', 'cases', 'pricing@#emp-s label:has(input[value="100"])', 'faq@[data-i18n="fq.q6"]', 'start'];
+const ALL = ['hero', 'maturity', 'mapping', 'playbook', 'deploy', 'private', 'cases', 'pricing', 'faq@[data-i18n="fq.q6"]', 'start'];
 
 (async () => {
   fs.mkdirSync(out, { recursive: true });
