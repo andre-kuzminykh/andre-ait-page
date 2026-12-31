@@ -295,10 +295,18 @@ def index(subs, funcs, data, en, lang):
     return out
 
 
+# единица при числе: «за 1 день», “in 3 days” — вместе на строке (31.12: на телефоне 390 px стояло “an A/B test in 1” / “day instead of 5”)
+UNIT = re.compile(r'(\d) (?=(?:дн[яей]|день|час|минут|недел|месяц|раза?\b|days?\b|hours?\b|minutes?\b|weeks?\b|months?\b|times\b|visits\b))')
+
+
+def unit(t):
+    return UNIT.sub('\\1\u00a0', t)
+
+
 def whole(t):
-    """Слово через дефис в карточке ленты не рвётся по дефису («пилот ИИ-» / «автоматизации»). Предел тот же, что у заголовка страницы
-    кейса: слово длиннее строки карточки переносится, иначе вылезло бы за край."""
-    return re.sub(r'[\w/]+(?:-\w+)+', lambda m: m.group(0) if len(m.group(0)) > build_case_pages.NW_MAX else '<span class="nw">%s</span>' % m.group(0), t)
+    """Слово через дефис в карточке ленты не рвётся по дефису («пилот ИИ-» / «автоматизации»), число не отрывается от единицы (unit).
+    Предел тот же, что у заголовка страницы кейса: слово длиннее строки карточки переносится, иначе вылезло бы за край."""
+    return unit(re.sub(r'[\w/]+(?:-\w+)+', lambda m: m.group(0) if len(m.group(0)) > build_case_pages.NW_MAX else '<span class="nw">%s</span>' % m.group(0), t))
 
 
 def marquee(data, en):

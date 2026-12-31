@@ -3353,10 +3353,12 @@ def test_case_cards_show_results_not_problems():
     whole = lambda t: re.sub(r'<span class="nw">([^<]+)</span>', r"\1", t)
     for t in [c[3] for c in cards] + re.findall(r"""'mq\.\d+': "((?:[^"\\]|\\.)*)\"""", html):
         assert not re.search(r"\w-\w", re.sub(r'<span class=\\?"nw\\?">[^<]+</span>', "", t)), t
+        # 31.12: и число не отрывается от единицы — на телефоне стояло “…an A/B test in 1” / “day instead of 5”
+        assert not re.search(r"\d (?:дн[яей]|день|час|минут|недел|раза?\b|days?\b|hours?\b|minutes?\b|weeks?\b|times\b|visits\b)", t), t
     d = json.loads(_read("assets/cases/ru.json"))
     by = {c[0]: c for c in d["cases"]}
     for cid, _, n, text in cards:
-        assert whole(text) == by[cid][2], "в карточке — задача (заголовок кейса)"
+        assert whole(text).replace("\xa0", " ") == by[cid][2].replace("\xa0", " "), "в карточке — задача (заголовок кейса)"
         assert "'mq.%s': " % n in html, n
     assert ".mc > i { position: absolute; right: 1rem; bottom: 1.05rem; font-size: 12px; color: #fff;" in html, "стрелка — справа внизу"
     span = html[html.index(".mc > span {"):html.index(".mc > span {") + 400]
