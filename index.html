@@ -199,9 +199,8 @@
     #cv .cta-b { position: absolute; margin: 0; z-index: 3; }
     #cv .vis-top > .cta-b, #cv .pr-split > .cta-b { margin: 0 !important; }
     /* запасной ход (FR-SITE232): кнопку по центру не поднять над кружком даже поджатием — под рисунком это только окно 375×548
-       (iPhone SE в Safari с панелями), у FAQ — ещё раскрытый длинный ответ на невысоком телефоне (над кнопкой по центру он не
-       помещается). Тогда, как раньше (FR-SITE230, FR-SITE220), она левее кружка: под рисунком — сдвиг --cx без перестройки строки
-       (ctaClear), у FAQ — в ряду кружка (ctaBot(…, true)), пока ответ раскрыт; у края колонки места мало — плотнее на --ck. Закрытой
+       (iPhone SE в Safari с панелями). Тогда, как раньше (FR-SITE230, FR-SITE220), она левее кружка: под рисунком — сдвиг --cx без
+       перестройки строки (ctaClear), у FAQ — в ряду кружка (ctaBot(…, true)); у края колонки места мало — плотнее на --ck. Закрытой
        кружком кнопки нет */
     #cv .cta-x { position: relative; left: calc(-1 * var(--cx, 0px)); }
     #cv .cta-b .btn-s, #cv .cta-x .btn-s { width: calc(var(--btw) - (var(--btw) - var(--btn)) * var(--ck, 0)); font-size: calc(12px - 1px * var(--ck, 0));
@@ -209,17 +208,9 @@
     /* строка мельче 12 px бывает нечётной высоты: её верх — на половине пикселя, базовую линию браузер округляет вниз экрана, и надпись стояла на 0,8 px
        ниже середины (375 × 548, FR-SITE365). Чуть выше половины — округляет вверх */
     #cv .cta-b .btn-s > span, #cv .cta-x .btn-s > span { top: -0.1px; }
-    /* FAQ: место под раскрытый ответ не держится заранее — строки становятся плотнее, когда ответ раскрыт (pinFaq), и плавно */
+    /* FAQ, высокий телефон: место под раскрытый ответ не держится заранее — строки становятся плотнее, когда он раскрыт (pinFaq), и плавно */
     #cv #faq .qa summary { transition: padding 0.3s ease; }
     #cv #faq .qa-mz .qa summary { transition: none; }
-    /* FAQ: кнопка переезжает (по центру ↔ в ряд кружка: раскрыли или закрыли длинный ответ) — плавно, вместе со строками: прежнее место
-       ставится без перехода (.cta-mz), новое — с переходом (ctaGlide) */
-    #cv #faq .cta-b { transition: left 0.3s ease, top 0.3s ease; }
-    #cv #faq .cta-b.cta-mz { transition: none; }
-    /* …и плотность (--ck): в ряду кружка кнопка плотнее — ширина, кегль и разрядка меняются тоже за 0,3 с, а не скачком в начале
-       переезда. Только пока кнопка едет (.cta-gl): вне переезда ширину ctaBot меряет сразу (FR-SITE226) */
-    #cv #faq .cta-b.cta-gl .btn-s { transition: width 0.3s ease, font-size 0.3s ease, letter-spacing 0.3s ease, gap 0.3s ease,
-      background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease; }
   }
   /* телефон: воздух (FR-SITE368; владелец 30.12, снимок главной на 360×560: «слишком прилепает друг к другу все»; «это ок если заходит под
      кружок»). Свободное место висело сверху и снизу экрана, а внутри части стояли вплотную: подпись — в 11 px от сцены, стена контура — в 8 px
@@ -1022,6 +1013,14 @@
   /* невысокий телефон (до 700 px): без строки под заголовком и без подписи «FAQ» над ним — с раскрытым самым длинным ответом последний
      вопрос остаётся над кнопкой письма (360 × 640, 375 × 667) */
   @container stage (max-width:767px) and (max-height:700px) { #faq .fq-l .lede, #faq .fq-l .kicker { display: none; } #faq .qa summary { font-size: 14.5px; } }
+  /* невысокий телефон: ответ вместе со всеми вопросами над кнопкой не помещается — на экране остаётся один вопрос, крупнее и с воздухом,
+     × возвращает список (FR-SITE376). Раньше кнопка уходила вниз и вместе с последними вопросами оказывалась под кружком */
+  .qa.solo { border-top-color: transparent; }
+  .qa.solo details { border-bottom: 0; }
+  .qa.solo details:not([open]) { display: none; }
+  #cv #faq .qa.solo summary { font-size: 17px; }
+  .qa.solo summary i { font-size: 17px; }
+  #cv #faq .qa.solo details p { margin: 0.35rem 0 0; font-size: 16px; line-height: 1.65; }
   .qa details > .link { margin: -0.4rem 0 1.1rem; }
   .qa { border-top: 1px solid var(--line); }
   .qa details { border-bottom: 1px solid var(--line); }
@@ -1752,12 +1751,13 @@
 <!-- ===== Шапка ===== -->
 <header class="hdr">
   <a class="logo" href="#hero" data-go="hero" aria-label="Andre AI Technologies"><img src="/assets/ait-logo.png" alt="AIT"></a>
-  <!-- меню (владелец 04.12, по сценарию озвучки): восемь пунктов — путь клиента «Оценка → Маппинг → Плейбук → Внедрение → Поддержка»,
+  <!-- меню (владелец 04.12, по сценарию озвучки): восемь пунктов — путь клиента «Диагностика → Маппинг → Плейбук → Внедрение → Контур»
+       (ред. 31.12: «Оценка» — «Диагностика», как на самом экране, в окнах и в вопросах, FR-SITE377),
        потом «Кейсы · Цены · FAQ»; у каждого пункта свой экран («убери то, что мы делали, — это разные блоки»; «не настройка, а внедрение»,
        по-английски — Deployment). Пункт горит на своём экране -->
   <nav class="nav" aria-label="Разделы" data-i18n-aria="sections">
 <!-- page:nav:start -->
-    <a href="#maturity" data-go="maturity" style="--ul:#F97316" data-i18n="nav.maturity">Оценка</a>
+    <a href="#maturity" data-go="maturity" style="--ul:#F97316" data-i18n="nav.maturity">Диагностика</a>
     <a href="#mapping" data-go="mapping" style="--ul:#8854F3" data-i18n="nav.mapping">Маппинг</a>
     <a href="#playbook" data-go="playbook" style="--ul:#F97316" data-i18n="nav.playbook">Плейбук</a>
     <a href="#deploy" data-go="deploy" style="--ul:#8854F3" data-i18n="nav.deploy">Внедрение</a>
@@ -1783,7 +1783,7 @@
   <button class="menu-close" type="button" data-close-menu aria-label="Закрыть" data-i18n-aria="close"><i class="fa-solid fa-xmark"></i></button>
   <nav>
 <!-- page:menu:start -->
-    <a href="#maturity" data-go="maturity" style="--ic:#F97316"><i class="fa-solid fa-gauge-high"></i><span data-i18n="nav.maturity">Оценка</span><i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#maturity" data-go="maturity" style="--ic:#F97316"><i class="fa-solid fa-gauge-high"></i><span data-i18n="nav.maturity">Диагностика</span><i class="fa-solid fa-arrow-right"></i></a>
     <a href="#mapping" data-go="mapping" style="--ic:#8854F3"><i class="fa-solid fa-sitemap"></i><span data-i18n="nav.mapping">Маппинг</span><i class="fa-solid fa-arrow-right"></i></a>
     <a href="#playbook" data-go="playbook" style="--ic:#F97316"><i class="fa-solid fa-book-open"></i><span data-i18n="nav.playbook">Плейбук</span><i class="fa-solid fa-arrow-right"></i></a>
     <a href="#deploy" data-go="deploy" style="--ic:#8854F3"><i class="fa-solid fa-plug"></i><span data-i18n="nav.deploy">Внедрение</span><i class="fa-solid fa-arrow-right"></i></a>
@@ -2888,16 +2888,16 @@
      ж так растянуть чтоб кнопка пониже была»; 06.12: «сделай кнопку "Начать ИИ-трансформацию" по середине кнопку на мобиле а не
      слева»): кнопка под списком (.cta-v) уходит вниз и стоит по центру колонки — в ряду кружка (её середина — на одной линии с
      конвертом), если кружок её там не задевает (планшет), иначе — над кружком (телефон; низ кнопки — 8 px над кольцом, как у кнопки под
-     рисунком). side — запасной ход, когда над кнопкой над кружком не помещается список (375×548) или раскрытый длинный ответ (pinFaq):
+     рисунком). side — запасной ход, когда над кнопкой над кружком не помещается список (375×548, pinFaq):
      как раньше, в ряду кружка левее него, у края колонки места мало — плотнее (--ck). На экранах с
      рисунком (диагностика, путь, кейсы) кнопка — по центру сразу под контентом, как была (владелец 05.12 про «Маппинг — было»: «мне так
      норм»), ctaBot их не трогает. Результат — в cv._y: низ места под список над кнопкой (координаты рамки): у кнопки в ряду кружка —
      верх кружка с запасом (вопросы во всю ширину в этот ряд не заходят, кружок их не закроет), над кружком — верх кнопки с её отступом.
      null — кнопка стоит под списком, как раньше: компьютер, другие страницы, экран без кружка */
-  function ctaBot(sl, cv, side, yAt) {
+  function ctaBot(sl, cv, side) {
     if (!cv) return null;
     var a = cv.firstElementChild;
-    cv.classList.remove('cta-b'); cv.classList.remove('cta-gl'); cv.style.left = cv.style.top = cv.style.width = ''; cv.style.removeProperty('--ck'); cv._y = cv._ct = null;
+    cv.classList.remove('cta-b'); cv.style.left = cv.style.top = cv.style.width = ''; cv.style.removeProperty('--ck'); cv._y = cv._ct = null;
     var pr = $('#bubble-probe'), ml = $('#mw-l'), fr = cv.closest('.frame'), inn = cv.closest('.inner');
     if (!CTAV || !CV().m || !a || !fr || !inn || !pr || !pr.offsetWidth || !sl || sl.getAttribute('data-head') !== 'bubble' || !cv.offsetHeight) return null;
     var g = parseFloat(getComputedStyle(cv).marginTop) || 0, cl = frOff(inn, fr).x, cr = cl + inn.offsetWidth, b = rr(pr),
@@ -2914,8 +2914,6 @@
           if (low && b.left - 5 >= cr) low = false;
           cv._ct = Math.round(y); cv._g = g; cv._y = low ? Math.floor(b.top - (airPh() ? RINGP + rgap(true) : 10)) : Math.round(y) - g; return cv._y;
         };
-    /* FAQ, раскрыт ответ (FR-SITE252): кнопка по центру на высоте yAt — под списком с ответом; кружок может зайти на неё */
-    if (yAt != null) return put((cl + cr - w0) / 2, yAt, false);
     if ((cl + cr + w0) / 2 <= x1) return put((cl + cr - w0) / 2, yc - h / 2, true);
     if (!side) return put((cl + cr - w0) / 2, b.top - RINGP - rgap() - h, false);
     if (cl + w0 <= x1) return put(cl, yc - h / 2, true);
@@ -3064,19 +3062,6 @@
     var k = Math.min(1, Math.ceil((cl + w0 - x1) / (w0 - w1) * 100) / 100);
     for (;;) { cv.style.setProperty('--ck', k.toFixed(2)); if (k >= 1 || cl + a.offsetWidth <= x1) break; k = Math.min(1, k + 0.02); }
     cv.style.setProperty('--cx', Math.max(0, Math.round(frOff(a, fr).x - cl)) + 'px');
-  }
-  /* FAQ (FR-SITE232): кнопка переехала — по центру ↔ в ряд кружка (на невысоком телефоне раскрыли или закрыли длинный ответ) — плавно:
-     прежние место и плотность на миг без перехода (.cta-mz), потом новые с переходом 0,3 с — как у полей строк; переход плотности —
-     только на время переезда (.cta-gl, его снимает и ctaBot перед замером). cp — прежние style.left, style.top и --ck; null — кнопка
-     внизу ещё не стояла (первый расчёт): сразу */
-  function ctaGlide(cv, cp) {
-    if (!cv || !cp) return;
-    var nl = cv.style.left, nt = cv.style.top, nk = cv.style.getPropertyValue('--ck'),
-        ck = function (k) { if (k) cv.style.setProperty('--ck', k); else cv.style.removeProperty('--ck'); };
-    if (cp[0] === nl && cp[1] === nt && cp[2] === nk) return;
-    cv.classList.add('cta-mz'); cv.style.left = cp[0]; cv.style.top = cp[1]; ck(cp[2]); void cv.offsetWidth;
-    cv.classList.remove('cta-mz'); cv.classList.add('cta-gl'); cv.style.left = nl; cv.style.top = nt; ck(nk);
-    clearTimeout(cv._gl); cv._gl = setTimeout(function () { cv.classList.remove('cta-gl'); }, 450);
   }
   /* кнопка обратно под список (вопросы над ней с кнопкой внизу не помещаются) */
   function ctaOff(cv) { if (!cv) return; cv.classList.remove('cta-b'); cv.style.left = cv.style.top = cv.style.width = ''; cv.style.removeProperty('--ck'); cv._y = cv._ct = null; }
@@ -4441,7 +4426,7 @@
       }
     } else if (id === 'cases') $$('.mc', S).filter(fxSeen).forEach(function (c) { box(c, [255, 255, 255, 0.16], 1.2, [15, 15, 18, 0.98], true); });
     else if (id === 'pricing') $$('.pb-card, .pb-sw', S).forEach(function (l, i) { box(l, [255, 255, 255, to ? 0.11 : 0.18], 1.2, i ? [18, 18, 23, 1] : [10, 10, 14, 0.98]); });
-    else if (id === 'faq') $$('.qa details', S).forEach(function (d) { var r = rr(d); if (r.top < H) ln(r.left, r.top, r.left + r.width, r.top, [255, 255, 255, 0.16], 1.2); });
+    else if (id === 'faq') $$('.qa details', S).forEach(function (d) { var r = rr(d); if (r.height && r.top < H) ln(r.left, r.top, r.left + r.width, r.top, [255, 255, 255, 0.16], 1.2); });
     else {
       /* экран с лицом: первый — кольца печати «$100+» (их нет — рамка лица), последний — рамка вокруг растущего лица */
       var sl = id === 'hero' && $('#seal'), q = sl && (to || sl.classList.contains('in')) ? rr(sl) : null;
@@ -5131,51 +5116,37 @@
     return mx;
   }
   /* FAQ на телефоне главной (FR-SITE220; владелец 05.12: «тут как будто воздуха нет да и везде можно ж так растянуть чтоб кнопка пониже
-     была»): кнопка — внизу, в ряду кружка (ctaBot), а место под раскрытый ответ заранее не держится. Закрытый список — с полями строк
-     до 0,85rem и не ниже верха кружка (кружок не закрывает вопросы); раскрыт ответ — строки плотнее ровно настолько, чтобы ответ не
-     дошёл до кнопки (на низ длинного ответа кружок может зайти — FR-SITE217), но не плотнее 4 px, и плавно (CSS). Заголовок стоит
-     на месте, экран не листается (NFR-SITE117). QM — 3,5 px, а не 4: на 390 × 844 длинному ответу не хватало 0,2 px, и кнопка
-     уходила под кружок (персоны 29.12). false — так не помещается (кнопка над кружком, очень низкий экран): тогда как раньше —
-     кнопка под списком, место под самый длинный ответ заранее. strict (кнопка по центру над кружком, FR-SITE232): раскрытый ответ над
-     ней не помещается и при строках в 4 px — кнопка остаётся по центру и уходит ниже (FR-SITE252; владелец 06.12: «когда вопросы
-     открываются — это ок, чтобы кнопка ниже уходила! это ок, что кружок может что-то перекрывать: мы изначально проектируем так, чтобы
-     он не перекрывал, но если перекрыл — это ок, его оттащить можно»; раньше она уезжала влево, в ряд кружка): строки — как у
-     закрытого списка, кнопка — сразу под ответом (её обычный отступ), не ниже 10 px от низа экрана; внизу тесно — строки плотнее, до
-     4 px. Возвращает { y } — где встать кнопке (pinFaq ставит её туда, ctaBot) */
-  function faqLoose(f, fr, qa, hd, cv, strict) {
-    var QM = 3.5, rows = $$('details', qa), n = rows.length, sm = $('summary', qa), prev = f.style.getPropertyValue('--qp');
+     была»): кнопка стоит там же, где на всех экранах (ctaBot), место под раскрытый ответ заранее не держится. Закрытый список — с полями
+     строк до 0,85rem и не ниже верха кружка (кружок не закрывает вопросы). Раскрыт ответ: на высоком телефоне строки становятся плотнее, но
+     не плотнее QM, и плавно (CSS); на невысоком самый длинный ответ со всем списком не помещается — тогда любой раскрытый вопрос остаётся
+     на экране один (.solo, FR-SITE376; владелец 06.12: «мы изначально проектируем так, чтобы он не перекрывал»). Заголовок и кнопка на
+     месте, экран не листается (NFR-SITE117). false — не помещается и закрытый список */
+  function faqLoose(f, fr, qa, hd, cv) {
+    var QM = 4.5, rows = $$('details', qa), n = rows.length, sm = $('summary', qa), prev = f.style.getPropertyValue('--qp');
     if (!n || !sm || !cv || cv._y == null) return false;
-    f.classList.add('qa-mz'); f.style.removeProperty('--qp'); f.style.marginTop = '0px'; f.style.marginBottom = 'auto'; hd.style.marginTop = '';
+    f.classList.add('qa-mz'); qa.classList.remove('solo'); f.style.removeProperty('--qp'); f.style.marginTop = '0px'; f.style.marginBottom = 'auto'; hd.style.marginTop = '';
     var y0 = frOff(f, fr).y, top = frOff(qa, fr).y - y0, q0 = parseFloat(getComputedStyle(sm).paddingTop) || 0, a = 0, L = qa.offsetHeight,
-        cap = 0.85 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16), l1 = cv._y - y0, l2 = cv._ct - cv._g - y0;
+        cap = 0.85 * (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16), l1 = cv._y - y0,
+        qp = function (h, lim) { return q0 + (lim - top - L - h) / (2 * n); };
     rows.forEach(function (d) { if (d.open) { var e = d.offsetHeight - $('summary', d).offsetHeight - 1; a += e; L -= e; } });
-    var qc = Math.min(cap, q0 + (l1 - top - L) / (2 * n));
-    if (qc < 5) qc = Math.min(cap, q0 + (l2 - top - L) / (2 * n));
-    if (qc < 5) return false;
-    var qt = a ? Math.max(QM, Math.min(qc, q0 + (l2 - top - L - a) / (2 * n))) : qc, low = null;
-    if (strict && a && q0 + (l2 - top - L - a) / (2 * n) < QM) {
-      var ym = fr.clientHeight - 10 - cv.firstElementChild.offsetHeight, yb = function (q) { return y0 + top + L + a + 2 * n * (q - q0) + (cv._g || 0); };
-      qt = Math.max(QM, Math.min(qc, qc - (yb(qc) - ym) / (2 * n))); low = { y: Math.min(ym, Math.round(yb(Math.floor(qt * 10) / 10))) };
-    }
-    var v = (Math.floor(qt * 10) / 10).toFixed(1) + 'px';
+    var qc = Math.min(cap, qp(0, l1)); if (qc < 5) qc = Math.min(cap, qp(0, cv._ct - cv._g - y0)); if (qc < 5) return false;
+    var solo = !!a && qp(faqTallest(qa), l1) < QM, v = (Math.floor((a && !solo ? Math.min(qc, qp(a, l1)) : qc) * 10) / 10).toFixed(1) + 'px';
+    qa.classList.toggle('solo', solo);
     /* новое значение — плавно от прежнего (прежнее на место, стиль посчитан, переходы включены, новое); первый расчёт — сразу */
     if (prev && prev !== v) { f.style.setProperty('--qp', prev); void f.offsetHeight; f._qt = Date.now(); f.classList.remove('qa-mz'); f.style.setProperty('--qp', v); }
     else { f.style.setProperty('--qp', v); void f.offsetHeight; f.classList.remove('qa-mz'); }
-    return low || true;
+    return true;
   }
   function pinFaq() {
     var f = $('#faq .inner'), fr = f && f.parentNode, qa = $('#faq-qa'), hd = $('#faq .fq-l'); if (!f || !fr.clientHeight || !qa || !hd) return;
-    /* телефон, главная: кнопка — внизу по центру, в ряду кружка или над ним, строки — свободнее (FR-SITE220, FR-SITE232) */
-    var cv1 = $('.cta-v', f);
+    /* телефон, главная: кнопка — внизу по центру, над кружком, строки — свободнее (FR-SITE220, FR-SITE232); над кнопкой по центру не
+       помещается и закрытый список (низкий телефон) — кнопка в ряду кружка, левее него (FR-SITE367) */
+    var cv1 = $('.cta-v', f), fl = $('#faq');
     if (getComputedStyle(f).gridTemplateColumns.split(' ').length < 2) { f.style.marginTop = '0px'; hd.style.marginTop = ''; }
-    var qp0 = f.style.getPropertyValue('--qp'), cp = cv1 && cv1.classList.contains('cta-b') ? [cv1.style.left, cv1.style.top, cv1.style.getPropertyValue('--ck')] : null;
-    var lo = !lowPh() && ctaBot($('#faq'), cv1) != null && faqLoose(f, fr, qa, hd, cv1, true);
-    /* раскрытый ответ над кнопкой не помещается — она по центру ниже, под ответом (FR-SITE252); закрыли — плавно обратно */
-    if (lo) { if (lo.y != null) ctaBot($('#faq'), cv1, false, lo.y); ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); return; }
-    /* над кнопкой по центру не помещается и закрытый список (375×548) — запасной ход: кнопка в ряду кружка левее него, как раньше
-       (FR-SITE232, FR-SITE220) */
-    if (qp0) f.style.setProperty('--qp', qp0);
-    if (ctaBot($('#faq'), cv1, true) != null && faqLoose(f, fr, qa, hd, cv1)) { ctaGlide(cv1, cp); if (G) bubCls(state.i, state.headKind, true); return; }
+    var qp0 = f.style.getPropertyValue('--qp'), ok = !lowPh() && ctaBot(fl, cv1) != null && faqLoose(f, fr, qa, hd, cv1);
+    if (!ok) { if (qp0) f.style.setProperty('--qp', qp0); ok = ctaBot(fl, cv1, true) != null && faqLoose(f, fr, qa, hd, cv1); }
+    if (ok) { if (G) bubCls(state.i, state.headKind, true); return; }
+    qa.classList.remove('solo');
     ctaOff(cv1); f.classList.add('qa-mz');
     var cs = getComputedStyle(fr), two = getComputedStyle(f).gridTemplateColumns.split(' ').length > 1, cv = $('.cta-v', f),
         cb = !two && cv && cv.offsetHeight ? cv.offsetHeight + parseFloat(getComputedStyle(cv).marginTop) : 0,
@@ -5233,6 +5204,17 @@
   }); faqRO.observe($('#faq .inner')); faqRO.observe($('#faq .frame')); }
   window.addEventListener('resize', pinFaq); pinFaq();
   $$('.qa').forEach(function (qa) { qa.addEventListener('toggle', function (e) { var d = e.target; if (!d.open) return; $$('details', qa).forEach(function (o) { if (o !== d) o.open = false; }); }, true); });
+  /* телефон (FR-SITE376): вопрос раскрывается в тот же кадр, что и раскладка, и едет к началу списка, закрывается — на своё место в нём */
+  if (CTAV) $$('#faq-qa summary').forEach(function (s) { s.addEventListener('click', function (e) {
+    if (!CV().m) return;
+    var d = s.parentNode, qa = d.parentNode, all = $$('details', qa), y = rr(s).top, was = qa.classList.contains('solo'), on = !d.open, dy;
+    e.preventDefault(); all.forEach(function (o) { o.open = o === d && on; }); pinFaq();
+    if (RM || !d.animate || qa.classList.contains('solo') === was) return;
+    dy = Math.round(y - rr(s).top);
+    d.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+    if (on) $('p', d).animate([{ opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1 }], { duration: 460, easing: 'ease-out' });
+    else all.forEach(function (o) { if (o !== d) o.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); });
+  }); });
 
 
   /* ---------- последний блок: путь как меню (владелец 30.11) ---------- */
@@ -5797,7 +5779,8 @@
   }
   /* рассказ функции: слова, из которых получились шаги, — оранжевые (люди) и белые (системы) */
   function lmSay(D) { var t = D.say; D.a.forEach(function (a) { t = t.replace(a[0], '<mark class="' + a[2] + '">' + a[0] + '</mark>'); }); return lmNb(t).replace(/ — /g, '\u00a0— ').replace(/[A-Za-zА-Яа-яЁё]+-[A-Za-zА-Яа-яЁё]+/g, '<span class="nw">$&</span>'); }
-  function lmIdx() { return Math.round(LM.qz.reduce(function (a, b) { return a + b; }, 0) / (LM.qz.length || 1)); }
+  /* индекс растёт с каждым ответом: сумма — на все семь вопросов, а не на заданные, иначе одно «Да» показывало бы сразу 100 (FR-SITE378) */
+  function lmIdx() { return Math.round(LM.qz.reduce(function (a, b) { return a + b; }, 0) / LMT.ru.q.length); }
   /* пока вещь не трогали, она показывает себя сама; тронули — дальше только рука */
   function lmTouch(el, f) { ['pointerdown', 'keydown'].forEach(function (n) { el.addEventListener(n, f); }); }
 
