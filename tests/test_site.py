@@ -1061,7 +1061,12 @@ def test_pricing_controls_and_cards():
     assert "border: 1px solid rgba(255,255,255,0.11); background: #0a0a0e; }" in css
     # переключатель: две половины, плашка переезжает к выбранной; размеры — списком под ним, вместе с ценами
     assert "grid-template-columns: 2fr 3fr; height: 52px;" in css and "right: calc(3px + (100% - 6px) * 0.6);" in css and ".pb-sw.on::before { left: calc(3px + (100% - 6px) * 0.4); right: 3px; }" in css
-    assert ".pb-sw .pk-m { left: 0; right: 0; width: auto;" in css
+    # список — под своей половиной, не у́же её; на низком телефоне — поверх самой кнопки, иначе «250+» уходила под кружок
+    assert ".pb-sw .pk-m { left: auto; right: 0; min-width: 100%;" in css
+    assert "@container stage (max-width:600px) and (max-height:631px) { .pb-sw .pk-m { top: -5px; } }" in css
+    # список открыт — остальное гаснет: видно только выбор
+    assert ".pk-on .pbx-stage, .pk-on .pbx-cap, .pk-on .pb-p, .pk-on .pb-l, .pk-on .pb-tk { opacity: 0.16; }" in html
+    assert "function pkBox(p) { return p.closest('.pbx, .pr-split'); }" in html
     # оба списка стоят в одной клетке: рамка не меняет высоту, когда меняется выбор
     assert ".pb-l > .pb-i { grid-area: 1 / 1; }" in css and ".pb-i.off { opacity: 0; visibility: hidden; transition: none; }" in css
     js = _calc_js()
@@ -1320,6 +1325,26 @@ def test_render_faq_answers_fit_small_phones():
     finally:
         browser.close()
         stop()
+
+
+def test_render_faq_answer_is_never_under_the_face():
+    """FR-SITE376 в Chromium. Прогон 31.12: на телефоне раскрытый ответ уходил вниз, а кружок ложился на его слова и на кнопку. Теперь: список
+    закрыт или раскрыт любой из восьми ответов — ни слова вопроса, ответа и кнопки под кружком нет, экран не листается, кнопка и заголовок не
+    сдвинулись ни на пиксель; ответ, которому тесно, — на экране один, закрыли — вернулись все вопросы."""
+    js = r"""const W = ms => new Promise(r => setTimeout(r, ms)), Q = q => document.querySelector(q), B = e => e.getBoundingClientRect(), bad = [], D = [...document.querySelectorAll('#faq-qa details')], f = Q('#faq .frame'), at = [];
+      const h = B(Q('#head')), R = h.width / 2, cx = h.left + R, cy = h.top + R, see = () => D.filter(d => d.offsetHeight).length;
+      const words = (e, n) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) { if (!w.currentNode.data.trim()) continue; const g = document.createRange(); g.selectNodeContents(w.currentNode);
+        [...g.getClientRects()].forEach(r => { if (r.width && Math.hypot(Math.max(r.left, Math.min(cx, r.right)) - cx, Math.max(r.top + r.height * 0.18, Math.min(cy, r.bottom - r.height * 0.18)) - cy) < R) bad.push(n + ' под кружком «' + w.currentNode.data.trim().slice(0, 20) + '»'); }); } };
+      if (D.length !== 8) bad.push('вопросов ' + D.length);
+      for (let q = -1; q < 8; q++) { if (q >= 0) D[q].querySelector('summary').click(); await W(q < 0 ? 60 : 420); const b = Q('#faq .cta-v .btn'), n = 'вопрос ' + (q + 1), A = q < 0 ? null : D[q].querySelector('p'), t = B(b), hd = B(Q('#faq .h2')); at.push([t.left, t.top, t.width, hd.top].map(Math.round).join());
+        if (A && !D[q].open) bad.push(n + ' не раскрылся'); D.forEach(d => { if (d.offsetHeight) words(d.querySelector('summary'), n); }); if (A) { words(A, n); if (B(A).bottom > t.top + 1) bad.push(n + ': ответ на кнопке'); } words(b, n + ', кнопка');
+        if (f.scrollHeight - f.clientHeight > 1) bad.push(n + ': экран листается'); if (t.bottom > innerHeight - 4) bad.push(n + ': кнопка ниже экрана');
+        if (A && Q('#faq-qa').classList.contains('solo') && see() !== 1) bad.push(n + ': на экране вопросов ' + see());
+        if (A) { D[q].querySelector('summary').click(); await W(380); if (see() !== 8 || document.querySelector('#faq-qa details[open]')) bad.push(n + ': закрыли, а список не вернулся'); } }
+      if (new Set(at).size > 1) bad.push('кнопка или заголовок сдвинулись: ' + [...new Set(at)].join(' / ')); return bad;"""
+    jobs = [((lang, size), size, lang, True, False, "/#faq", js) for lang in ("ru", "en") for size in ((390, 664), (390, 844), (360, 640), (375, 667), (320, 568), (412, 785))]
+    for key, got in _at_once(jobs):
+        assert got == [], (key, got if not isinstance(got, list) else got[:6])
 
 
 def test_faq_never_scrolls_and_stays_clear_of_the_bubble():
@@ -4358,6 +4383,25 @@ def test_render_company_size_switch():
     finally:
         browser.close()
         stop()
+
+
+def test_render_size_list_is_in_full_view():
+    """FR-SITE370. Список размеров открыт — он весь на экране и ни одним словом не под кружком (на низком телефоне строка «250+» уходила под
+    него — там список открывается поверх самой кнопки), строка — под палец, «По договору» — со своим полем. Остальное на экране гаснет: видно
+    только выбор; закрыли — вернулось. То же у списка функций (FR-SITE371)."""
+    js = r"""const W = ms => new Promise(r => setTimeout(r, ms)), Q = q => document.querySelector(q), B = e => e.getBoundingClientRect(), bad = [], k = (window.__cv || {}).k || 1;
+      const op = q => +getComputedStyle(Q(q)).opacity; Q('#emp-b').click(); await W(60); const m = Q('#emp-s .pk-m'), M = B(m), L = [...m.querySelectorAll('[data-v]')], h = B(Q('#head')), R = h.width / 2, cx = h.left + R, cy = h.top + R;
+      if (M.left < 2 || M.top < 0 || M.right > innerWidth - 2 || M.bottom > innerHeight - 4) bad.push('список за экраном');
+      if (L.length !== 6) bad.push('размеров ' + L.length); if (Math.min(...L.map(o => B(o).height / k)) < (innerWidth < 1000 ? 43.5 : 41.5)) bad.push('строка мелкая');
+      L.forEach(o => { const c = [...o.children].map(e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); }); if (c[1].left - c[0].right < 14 * k || c[1].right > B(o).right - 8 * k) bad.push('тесно «' + o.textContent + '»');
+        c.forEach(r => { if (Math.hypot(Math.max(r.left, Math.min(cx, r.right)) - cx, Math.max(r.top, Math.min(cy, r.bottom)) - cy) < R) bad.push('под кружком «' + o.textContent + '»'); }); });
+      if (op('.pb-l') > 0.2 || op('.pb-p') > 0.2) bad.push('рамка не погасла'); Q('#emp-b').click(); await W(60); if (op('.pb-l') < 1 || op('.pb-p') < 1 || +getComputedStyle(Q('#pb-go')).opacity < 1) bad.push('рамка не вернулась');
+      Q('[data-go="playbook"]').click(); await W(500); Q('#playbook .pk-b').click(); await W(60); if (op('#playbook .pbx-stage') > 0.2) bad.push('сцена не погасла'); Q('#playbook .pk-b').click(); await W(60); if (op('#playbook .pbx-stage') < 1) bad.push('сцена не вернулась');
+      return bad;"""
+    jobs = [((lang, size), size, lang, touch, False, "/#pricing", js) for lang in ("ru", "en")
+            for size, touch in (((360, 560), True), ((375, 548), True), ((320, 568), True), ((390, 664), True), ((1024, 640), False), ((1440, 900), False))]
+    for key, got in _at_once(jobs):
+        assert got == [], (key, got if not isinstance(got, list) else got[:6])
 
 
 # ── FR-SITE326: значки и логотип — со своего домена ────────────────────────
