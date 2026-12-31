@@ -236,7 +236,6 @@
   @container stage (max-width:374px) { #cv .scene .hero-txt .kicker { letter-spacing: 0.06em; } }
   /* вкладки: колонка — по своему слову, а не пятая часть ширины: «РАЗРАБОТКА» и «ИНЖИНИРИНГ» стояли в 7 px друг от друга, а вокруг «HR» было
      пусто. Между соседними словами — не меньше 12 px, кегль под это считает pkFit */
-  @container stage (max-width:600px) { #cv .pbx-pick { grid-template-columns: repeat(5, auto); justify-content: space-between; column-gap: 0; } #cv .pbx-pick button { padding: 0.6px 0 0; } }
   /* первый экран (FR-SITE356): кнопка одна, «Узнать больше» — строкой под ней: «там без кнопки будет отдельно лен мор а снизу типа так»,
      «без стрелочки» (владелец 29.12). Поля строки — место для пальца (44 px), снизу они в раскладку не входят: иначе группа уезжала бы вверх */
   /* строка поиска кейсов — той же величины и на том же месте, что кнопка других блоков (FR-SITE346) */
@@ -864,7 +863,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .tkx, .tkx-in, .tkx-e { animation: none; } .tkx-v path.f { display: none; } }
 
-  /* ===== 7. кейсы: наклонные ленты ===== */
+  /* ===== 7. кейсы: две ленты снимков ===== */
   .cases-h { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; }
   .cases-h .actions { margin-top: clamp(0.8rem, 2cqh, 1.2rem); }
   .mq { position: relative; width: 100cqw; left: 50%; margin-left: -50cqw; margin-top: clamp(1.4rem, 4cqh, 3rem); display: flex; flex-direction: column; gap: 10px; }
@@ -883,79 +882,87 @@
   .mq-row:hover .mq-track { animation-play-state: paused; }
   @keyframes mq { to { transform: translateX(-50%); } }
 
-  /* карточка ленты: белый значок отдела без подложки и задача в две строки; без подписи отдела (владелец 02.12, вечер) */
-  .mc { flex: 0 0 auto; position: relative; display: flex; align-items: center; gap: 0.95rem; width: 22.5rem; height: 4.9rem; padding: 0 2.3rem 0 1.15rem; border-radius: 18px;
-    background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015)); border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: border-color 0.3s, transform 0.3s, background 0.3s; }
-  @media (hover:hover) { .mc:hover { border-color: rgba(160,113,255,0.6); transform: translateY(-2px); background: linear-gradient(160deg, rgba(136,84,243,0.14), rgba(255,255,255,0.02)); } }
-  .mc:active { transform: scale(0.98); }
-  .mc::after { content: '\f061'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 0.95rem; bottom: 0.8rem; font-size: 10px; color: rgba(255,255,255,0.35);
-    transform: rotate(-45deg); transition: color 0.25s, transform 0.25s; }
-  @media (hover:hover) { .mc:hover::after { color: #fff; transform: rotate(-45deg) translateX(2px); } }
-  .mc > i { flex: 0 0 auto; width: 1.3rem; text-align: center; font-size: 17px; color: #fff; }
-  .mc > span { min-width: 0; font-size: 13.5px; font-weight: 500; line-height: 1.42; color: #fff; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-  @container stage (max-width:767px) { .mc { width: 20rem; height: 4.4rem; gap: 0.8rem; padding: 0 2rem 0 1rem; border-radius: 15px; } .mc > i { font-size: 15px; } .mc > span { font-size: 12px; } }
+  /* карточка ленты — снимок сценария и задача, стрелка справа внизу: как карточка кейса в поиске (FR-SITE290) и на страницах кейсов
+     (FR-SITE374; владелец 10.12: «на сайте должны быть карточки с картинками… только тайтлы и картинка»; 31.12: «всё равно всё я
+     делаю» — на снимках он сам за работой в каждом из этих дел). --mh — высота карточки, ширина — 16 : 9 */
+  .mq { --mh: min(20cqh, 190px); }
+  .mc { flex: 0 0 auto; position: relative; isolation: isolate; display: flex; align-items: flex-end; box-sizing: border-box; height: var(--mh); width: calc(var(--mh) * 16 / 9); padding: 0 2.5rem 0.8rem 0.95rem; overflow: hidden; border-radius: 16px;
+    background: #0b0b10; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: border-color 0.3s; }
+  .mc::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(5,5,7,0.95) 0%, rgba(5,5,7,0.7) 36%, rgba(5,5,7,0) 74%); }
+  .mc > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s ease, transform 0.6s var(--ease); }
+  .mc > img.in { opacity: 1; }
+  .mc > span { min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.38; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.7); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .mc > i { position: absolute; right: 1rem; bottom: 1.05rem; font-size: 12px; color: #fff; transition: transform 0.2s; }
+  @media (hover:hover) { .mc:hover { border-color: rgba(160,113,255,0.6); } .mc:hover > img { transform: scale(1.04); } .mc:hover > i { transform: translateX(3px); } }
+  /* телефон: сколько лент (.mq1 — одна) и какой высоты карточка, считает csAir — по месту между заголовком и поиском; ленты уходят за края
+     экрана без затухания: у́же экрана оно гасило бы половину карточки */
+  .mq1 .mq-row.rev { display: none; }
+  @container stage (max-width:1023px) { .mq { --mh: 190px; } }
+  @container stage (max-width:600px) { .mq { --mh: 42cqw; } #cv .mq-row { -webkit-mask-image: none; mask-image: none; } .mq-track { margin-left: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .mc > img, .mc > i { transition: none; } }
+
+  /* ===== выбор одной кнопкой (.pk, FR-SITE370, FR-SITE371; владелец 31.12: «просто кнопка с выбором сотрудников», «не знаю, как это
+     сделать более минималистично, но чтобы чел всё-таки мог выбрать свою функцию»): на экране — одно слово и шеврон, варианты — в
+     списке по нажатию. Один вид на всё: размер компании в ценах и функция над сценами; список — как у языков в шапке ===== */
+  .pk { position: relative; }
+  .pk-b { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; border: 0; background: none; color: inherit; font: 600 14px/1 var(--fm); white-space: nowrap; cursor: pointer; }
+  .pk-b > .fa-chevron-down { font-size: 10px; color: var(--tx3); transform: translateY(-0.5px); transition: transform 0.25s ease, color 0.2s ease; }
+  .pk-b[aria-expanded="true"] > .fa-chevron-down { transform: rotate(180deg) translateY(-0.5px); }
+  .pk-m { position: absolute; z-index: 30; top: calc(100% + 0.5rem); left: 50%; width: max-content; padding: 0.35rem; border-radius: 20px; border: 1px solid var(--line2); background: #101016; box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    display: grid; gap: 0.1rem; transform: translateX(-50%); animation: langIn 0.18s ease; }
+  .pk-m[hidden] { display: none; }
+  .pk-m button { display: flex; align-items: center; gap: 0.7rem; min-width: 0; height: 42px; padding: 0 0.95rem; border: 0; border-radius: 15px; background: none; color: var(--tx2); font: 600 14px/1 var(--fm); white-space: nowrap; cursor: pointer; transition: color 0.15s ease, background 0.15s ease; }
+  .pk-m button[aria-checked="true"] { color: #fff; background: rgba(255,255,255,0.1); }
+  @media (hover:hover) { .pk-b:hover > .fa-chevron-down { color: #fff; } .pk-m button:hover { color: #fff; background: rgba(255,255,255,0.06); } .pk-m button[aria-checked="true"]:hover { background: rgba(255,255,255,0.1); } }
+  .pk-b:focus-visible, .pk-m button:focus-visible { outline: 1.5px solid rgba(255,255,255,0.6); outline-offset: -3px; }
 
   /* ===== 8. цены (владелец 03.12: «где прайс двигаю — это один виджет, одна рамка… сделай очень красиво… 5 разных и выбери самую
-     топовую минималистичную»): слева — заголовок и кнопка на чёрном, справа — одна рамка. Ред. 29.12 (FR-SITE347): три строки —
-     бесплатно, один раз, в месяц; размер компании — шесть ступеней внутри той строки, чью цену он меняет; что входит — по пунктам,
-     строка месяца — ссылка в Нейроний. Без градиентов (владелец 03.12: «фиолетово-оранжевые переходы не надо») ===== */
-  .sz-l { display: flex; justify-content: space-between; gap: 1rem; font-size: 13px; line-height: 1.4; color: var(--tx3); } .sz-l b { display: none; font-weight: 600; color: #fff; }
-  /* размер компании — шесть ступеней цены одним переключателем (FR-SITE329, ред. FR-SITE347). Ползунок с полем числа обещал расчёт, а
-     цена меняется ступенями. Выбранная ступень — светлая плашка, она переезжает (--i ставит скрипт). Внутри — обычные радиокнопки:
-     стрелки, фокус и «выбрано» для экранного диктора — от браузера */
-  .szs { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: 44px; padding: 3px; border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); }
-  .szs::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 6); border-radius: 11px; background: rgba(255,255,255,0.14);
-    transform: translateX(calc(var(--i, 0) * 100%)); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-  .szs label { position: relative; display: grid; place-items: center; min-width: 0; cursor: pointer; }
-  .szs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .szs label > span { font: 600 13px/1 var(--fm); white-space: nowrap; color: var(--tx2); transition: color 0.2s ease; }
-  .szs input:checked + span { color: #fff; }
-  @media (hover:hover) { .szs label:hover > span { color: #fff; } }
-  .szs input:focus-visible + span { outline: 1.5px solid rgba(255,255,255,0.6); outline-offset: 7px; border-radius: 4px; }
-
+     топовую минималистичную»): слева — заголовок и кнопка на чёрном, справа — одна рамка. Ред. 31.12 (FR-SITE370): в рамке один ответ —
+     «Бесплатно» или цена за всю компанию; сверху — что выбрано. Без градиентов (владелец 03.12: «фиолетово-оранжевые переходы не
+     надо») ===== */
   .pr-split .pr-h { display: block; margin: 0; }
   /* запятая висит за краем строки: в моноширинном шрифте она занимает место буквы, и правый край заголовка был рваным */
   .hc { margin-right: -0.6em; }
   .pr-r { position: relative; display: flex; flex-direction: column; width: min(100%, 31rem); min-width: 0; }
-  /* рамка цен: поля маленькие, чтобы светлая подложка строки «один раз» стояла от края до края. --pq (0…1) — плотнее ровно на нужное:
-     невысокое окно или кружок у кнопки под рамкой (ставит fitPricing) */
-  .pb-card { --nf: 54px; --px: 1.35rem; position: relative; display: flex; flex-direction: column; padding: 0.6rem 0.6rem 0; border-radius: 30px;
+  /* --pq (0…1) — рамка плотнее ровно на нужное: невысокое окно или кружок у кнопки под рамкой (ставит fitPricing) */
+  .pb-card { --nf: 62px; --px: 1.9rem; position: relative; display: flex; flex-direction: column; padding: calc(1.9rem - 0.9rem * var(--pq, 0)) var(--px) 0; border-radius: 34px;
     border: 1px solid rgba(255,255,255,0.11); background: #0a0a0e; }
-  /* три строки: число и как платите — слева, за что — справа. Числа одного кегля и по одному краю: $0 → $99 → $59 читаются как
-     лестница, без слов «тариф» и «пакет» */
-  .pb-r, .pb-i { list-style: none; margin: 0; padding: 0; }
-  .pb-r > li { border-radius: 21px; }
-  .pb-r > li:not(:last-child), .pb-a { display: grid; grid-template-columns: 9.6rem minmax(0, 1fr); align-items: center; gap: 0 1.1rem; padding: calc(1.05rem - 0.5rem * var(--pq, 0)) var(--px); }
-  .pb-r > .pb-1 { padding-top: calc(1.2rem - 0.5rem * var(--pq, 0)); padding-bottom: calc(1.25rem - 0.45rem * var(--pq, 0)); background: #17161d; }
-  .pb-p, .pb-t { display: block; min-width: 0; }
+  /* переключатель: первый процесс — или размер компании. Выбранная половина — светлая плашка, она переезжает */
+  .pb-sw { position: relative; display: grid; grid-template-columns: 1fr 1.42fr; height: 52px; padding: 3px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: var(--tx2); }
+  .pb-sw::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; right: calc(3px + (100% - 6px) * 0.5868); border-radius: 999px; background: rgba(255,255,255,0.14);
+    transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1), right 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .pb-sw.on::before { left: calc(3px + (100% - 6px) * 0.4132); right: 3px; }
+  .pb-sw > button, .pb-sw > .pk { position: relative; min-width: 0; } .pb-sw > .pk { display: grid; }
+  .pb-sw > button, .pb-sw .pk-b { padding: 0 0.5rem; border: 0; border-radius: 999px; background: none; color: inherit; font: 600 14px/1 var(--fm); white-space: nowrap; cursor: pointer; transition: color 0.2s ease; }
+  .pb-sw:not(.on) > button, .pb-sw.on .pk-b { color: #fff; }
+  @media (hover:hover) { .pb-sw > button:hover, .pb-sw .pk-b:hover { color: #fff; } }
+  .pb-sw > button:focus-visible { outline: 1.5px solid rgba(255,255,255,0.6); outline-offset: -3px; }
+  /* размеры — вместе с ценами: вся сетка видна в одно нажатие */
+  .pb-sw .pk-m { left: 0; right: 0; width: auto; transform: none; animation-name: pkIn; } @keyframes pkIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .pb-sw .pk-m button { justify-content: space-between; } .pb-sw .pk-m b { font-weight: 600; color: #fff; }
+  .pb-i { list-style: none; margin: 0; padding: 0; }
+  .pb-p { margin: calc(2rem - 0.9rem * var(--pq, 0)) 0 0; min-width: 0; }
   .pb-p .pr-row { display: flex; align-items: flex-start; flex-wrap: nowrap; white-space: nowrap; height: var(--nf); color: #fff; }
-  .pb-p .cur { margin: 0.32rem 0.14rem 0 0; font-size: 20px; line-height: 1.2; color: var(--tx3); }
+  .pb-p .cur { display: none; margin: 0.26rem 0.2rem 0 0; font-size: calc(var(--nf) * 0.39); font-weight: 600; line-height: 1.2; color: var(--tx3); } .pb-p .usd .cur { display: block; }
   .pb-p .num { font-size: var(--nf); font-weight: 800; line-height: 1; letter-spacing: -0.045em; }
   .pb-p .num .th { display: inline-block; width: 0.26em; }
-  .pb-p .per { display: block; margin-top: 0.35rem; font-size: 13px; line-height: 1.35; color: var(--tx2); }
-  .pb-p .req { align-items: flex-end; } .pb-p .req .cur { display: none; } .pb-p .req .num { font-size: calc(var(--nf) * 0.4); line-height: 1.1; letter-spacing: -0.02em; }
-  .pb-p .fr, .pb-r .fr { font-weight: 600; color: var(--o2); }
-  .pb-t b { display: block; font-size: 15px; line-height: 1.35; font-weight: 700; color: #fff; text-wrap: balance; }
-  .pb-t > span { display: block; margin-top: 0.3rem; font-size: 13px; line-height: 1.5; color: var(--tx2); text-wrap: pretty; }
-  /* что входит — по пунктам (владелец 29.12: «надо по пунктам и сослаться на Нейроний») */
-  .pb-i { display: grid; gap: 0.3rem; margin-top: 0.5rem; }
-  .pb-i li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0.6rem; font-size: 13px; line-height: 1.45; color: var(--tx2); }
-  .pb-i li > i { font-size: 10px; color: var(--p2); }
-  .pb-n { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.4); text-underline-offset: 3px; transition: text-decoration-color 0.25s ease; }
-  /* строка месяца — вся ссылкой в Нейроний (владелец 29.12: «вот тут типа ссылка на продукт Нейроний»): наведение — подложка и сдвиг стрелки */
-  .pb-a { color: inherit; text-decoration: none; border-radius: 21px; transition: background 0.25s ease; }
-  .pb-a b { display: flex; align-items: baseline; gap: 0.6rem; } .pb-a b i, .pb-tk i { font-size: 10px; transition: transform 0.25s ease; }
-  .emp { grid-column: 1 / -1; display: grid; gap: calc(0.5rem - 0.15rem * var(--pq, 0)); margin-top: calc(1.1rem - 0.45rem * var(--pq, 0)); }
+  .pb-p .per { display: block; margin-top: calc(0.75rem - 0.3rem * var(--pq, 0)); font-size: 15px; line-height: 1.4; color: var(--tx2); }
+  /* что входит — по пунктам (владелец 29.12: «надо по пунктам»); оба списка стоят в одной клетке — рамка не меняет высоту */
+  .pb-l { display: grid; margin: calc(1.6rem - 0.75rem * var(--pq, 0)) 0 calc(1.7rem - 0.8rem * var(--pq, 0)); } .pb-l > .pb-i { grid-area: 1 / 1; }
+  .pb-i { display: grid; align-content: start; gap: calc(0.6rem - 0.3rem * var(--pq, 0)); transition: opacity 0.28s ease, visibility 0s linear 0s; }
+  .pb-i.off { opacity: 0; visibility: hidden; transition: none; }
+  .pb-i li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0.75rem; font-size: 15px; line-height: 1.4; color: #fff; }
+  .pb-i li > i { font-size: 12px; color: var(--p2); }
   /* финал: «Диагностика и первый процесс — бесплатно» над кнопкой (владелец 14.12: «бесплатный первый процесс… должен быть написан,
-     везде, где можно»; FR-SITE322, ред. FR-SITE216) — «бесплатно» оранжевым, как в рамке цен */
+     везде, где можно»; FR-SITE322, ред. FR-SITE216) — «бесплатно» оранжевым */
   .hero-sub .fr { font-weight: 600; color: var(--o2); }
   /* «Нужен закрытый контур?» (FR-SITE315) — низ рамки, во всю её ширину: приглушённо и ссылкой, без замка (FR-SITE309: «Защищенные и
      модель писать не надо») */
-  .pb-tk { display: flex; align-items: baseline; justify-content: center; gap: 0.6rem; margin: 0 var(--px); padding: calc(0.95rem - 0.4rem * var(--pq, 0)) 0 calc(1.05rem - 0.4rem * var(--pq, 0)); font-size: 13px; line-height: 1.4;
+  .pb-tk { display: flex; align-items: baseline; justify-content: center; gap: 0.6rem; padding: calc(1.1rem - 0.5rem * var(--pq, 0)) 0 calc(1.2rem - 0.5rem * var(--pq, 0)); font-size: 13.5px; line-height: 1.4;
     color: var(--tx2); text-decoration: none; box-shadow: 0 -1px 0 rgba(255,255,255,0.09); transition: color 0.25s ease; }
-  @media (hover:hover) { .pb-n:hover { text-decoration-color: #fff; } .pb-a:hover { background: rgba(255,255,255,0.035); } .pb-tk:hover { color: #fff; } .pb-a:hover b i, .pb-tk:hover i { transform: translateX(3px); } }
-  .pb-n:focus-visible, .pb-a:focus-visible, .pb-tk:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 2px; } .pb-n:focus-visible, .pb-tk:focus-visible { border-radius: 4px; }
+  .pb-tk i { font-size: 10px; transition: transform 0.25s ease; }
+  @media (hover:hover) { .pb-tk:hover { color: #fff; } .pb-tk:hover i { transform: translateX(3px); } }
+  .pb-tk:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: 2px; border-radius: 4px; }
   /* подгонка цены меняет кегль и сразу меряет — без переходов */
   #pkgs .pb-p, #pkgs .pb-p *, #pricing .frame > .inner { transition: none !important; }
   /* компьютер: справа — место под кружок (у цен и у FAQ одно и то же — левая колонка на двух соседних экранах не скачет); карточку цен и
@@ -964,40 +971,27 @@
   @container stage (min-width:1024px) { #pricing .frame > .inner, #faq .frame > .inner { padding-right: calc(var(--bs) * 0.902 + var(--mwc) + 14px - var(--gut)); } .pr-split { grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); }
     #faq .frame { padding-bottom: calc(16px + var(--safe-b, env(safe-area-inset-bottom, 0px))); } }
   /* окно 1024…1179 — компьютер в натуральную величину (владелец 02.12: «так мелко ничего не должно быть»): рамка цен чуть уже */
-  @container stage (min-width:1024px) and (max-width:1179px) { .pr-split { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: 3cqw; } .pb-card { --px: 1.1rem; } .pb-r > li:not(:last-child), .pb-a { grid-template-columns: 8.4rem minmax(0, 1fr); } .szs label > span { font-size: 12px; } }
+  @container stage (min-width:1024px) and (max-width:1179px) { .pr-split { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); gap: 3cqw; } .pb-card { --px: 1.5rem; --nf: 58px; } .pb-sw > button, .pb-sw .pk-b { font-size: 13px; } }
   /* …и в окне пошире, когда между колонкой и кружком 31rem не помещаются (1280×720, prRoom) — той же раскладкой */
-  @container stage (min-width:1180px) { .pb-sl { --px: 1.1rem; } .pb-sl .pb-r > li:not(:last-child), .pb-sl .pb-a { grid-template-columns: 8.4rem minmax(0, 1fr); } .pb-sl .szs label > span { font-size: 12px; } }
-  /* телефон: в кнопках размера — верхняя граница (диапазоны в шесть колонок не помещаются), весь диапазон — в подписи справа */
+  @container stage (min-width:1180px) { .pb-sl { --px: 1.5rem; --nf: 58px; } .pb-sl .pb-sw > button, .pb-sl .pb-sw .pk-b { font-size: 13px; } }
   @container stage (max-width:767px) {
     #pricing .frame > .inner { margin-top: 0; }
     #pricing .kicker { margin-bottom: calc(0.7rem - 0.25rem * var(--pq, 0)); }
     .pr-split { gap: calc(1rem - 0.45rem * var(--pq, 0)); } .pr-r { width: 100%; } #cv .pr-split > .cta-v { margin-top: calc(0.4rem - 0.35rem * var(--pq, 0)); }
-    .pb-card { --nf: calc(40px - 6px * var(--pq, 0)); --px: 0.8rem; padding: 0.4rem 0.4rem 0; border-radius: 24px; }
-    .pb-r > li, .pb-a { border-radius: 18px; }
-    .pb-r > li:not(:last-child), .pb-a { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 0.7rem; padding: calc(0.75rem - 0.35rem * var(--pq, 0)) var(--px); }
-    .pb-r > .pb-1 { padding-top: calc(0.85rem - 0.35rem * var(--pq, 0)); padding-bottom: calc(0.85rem - 0.35rem * var(--pq, 0)); }
-    .pb-p .cur { margin-top: 0.2rem; font-size: 15px; }
-    .pb-p .per { margin-top: calc(0.25rem - 0.15rem * var(--pq, 0)); font-size: 12px; }
-    .pb-t b { font-size: 13px; } .pb-t > span { margin-top: calc(0.2rem - 0.1rem * var(--pq, 0)); font-size: 12px; line-height: 1.4; }
-    .pb-i { gap: calc(0.18rem - 0.12rem * var(--pq, 0)); margin-top: calc(0.35rem - 0.2rem * var(--pq, 0)); } .pb-i li { gap: 0.45rem; font-size: 12px; line-height: 1.4; } .pb-i li > i { font-size: 9px; }
-    .emp { gap: calc(0.4rem - 0.2rem * var(--pq, 0)); margin-top: calc(0.75rem - 0.4rem * var(--pq, 0)); } .sz-l { font-size: 12px; } .sz-l b { display: block; }
-    .szs { height: calc(44px - 8px * var(--pq, 0)); border-radius: 13px; } .szs::before { border-radius: 10px; } .szs .lo { display: none; }
-    .pb-tk { padding: calc(0.7rem - 0.35rem * var(--pq, 0)) 0 calc(0.8rem - 0.35rem * var(--pq, 0)); font-size: 12px; }
-    /* плотнее некуда (fitPricing): первые два пункта — в одну строку, и сама рамка мельчает меньше */
-    .pb-card.tw .pb-i { display: flex; flex-wrap: wrap; column-gap: 0.9rem; }
+    .pb-card { --nf: calc(48px - 6px * var(--pq, 0)); --px: 1.15rem; padding-top: calc(1.15rem - 0.35rem * var(--pq, 0)); border-radius: 28px; }
+    .pb-sw { height: calc(48px - 4px * var(--pq, 0)); } .pb-sw > button, .pb-sw .pk-b { padding: 0 0.3rem; font-size: 12.5px; } .pb-sw .pk-b { gap: 0.45rem; } .pk-m button { height: 44px; font-size: 13.5px; }
+    .pb-p { margin-top: calc(1.45rem - 0.7rem * var(--pq, 0)); } .pb-p .cur { margin-top: 0.2rem; } .pb-p .per { margin-top: calc(0.5rem - 0.2rem * var(--pq, 0)); font-size: 13.5px; }
+    .pb-l { margin: calc(1.15rem - 0.5rem * var(--pq, 0)) 0 calc(1.15rem - 0.55rem * var(--pq, 0)); } .pb-i { gap: calc(0.42rem - 0.24rem * var(--pq, 0)); } .pb-i li { gap: 0.6rem; font-size: 13.5px; } .pb-i li > i { font-size: 11px; }
+    .pb-tk { padding: calc(0.85rem - 0.4rem * var(--pq, 0)) 0 calc(0.95rem - 0.4rem * var(--pq, 0)); font-size: 13px; }
   }
-  /* невысокий телефон (FR-SITE368; владелец 30.12: «слишком прилепает друг к другу все»): в рамке одиннадцать строк текста стояли вплотную. Без
-     вторых строк («Проверяете на своём деле», «В Нейронии, кредитами по объёму») и с пунктом покороче остаётся то, за что платят, и вокруг — место */
-  @container stage (max-width:600px) and (max-height:759px) { #cv .pb-t > span, #cv .pb-i .lw { display: none; } #cv .pb-card { --nf: calc(32px - 2px * var(--pq, 0)); } }
-  /* телефон 360 px: поля рамки у́же — «Работа ИИ-сотрудников →» и «Проверяете на своём деле» входят в строку */
-  @container stage (max-width:374px) { .pb-card { --px: 0.55rem; } .pb-r > li:not(:last-child), .pb-a { grid-template-columns: 6.4rem minmax(0, 1fr); gap: 0 0.5rem; } .pb-a b { gap: 0.4rem; } .pb-i li { gap: 0.3rem; } }
+  /* телефон 360 px и у́же: надписи переключателя входят целиком */
+  @container stage (max-width:374px) { .pb-card { --px: 0.95rem; } .pb-sw > button, .pb-sw .pk-b { padding: 0 0.15rem; font-size: 11.5px; } .pb-sw .pk-b { gap: 0.35rem; } }
   /* невысокий телефон (iPhone SE, Safari с панелями): рамка цен без надзаголовка — кнопка под ней над кружком, там же, где у других блоков */
   @container stage (max-width:767px) and (max-height:700px) { #pricing .kicker { display: none; } }
   /* одна колонка шире телефона (планшет стоя, небольшое окно): плотнее — так же; невысокое окно (800×600, 900×660) — без надзаголовка,
      иначе кнопка под рамкой уходила за низ экрана (FR-SITE345) */
   @container stage (min-width:768px) and (max-width:1023px) {
     .pr-split { gap: calc(clamp(1.2rem, 3cqh, 2rem) - 0.5rem * var(--pq, 0)); } #cv .pr-split > .cta-v { margin-top: calc(clamp(1.1rem, 3cqh, 1.6rem) * (1 - var(--pq, 0))); }
-    .pb-card.tw .pb-i { display: flex; flex-wrap: wrap; column-gap: 1.1rem; }
   }
   @container stage (min-width:768px) and (max-width:1023px) and (max-height:700px) { #pricing .kicker { display: none; } }
   /* маленькое окно шире телефона (640×520): без надзаголовка — рамка над кружком и без прокрутки (FR-SITE345) */
@@ -1192,33 +1186,24 @@
   /* --nw — ширина карточки (не больше), --cg — промежуток между колонками, --rh — высота карточки, --st — шаг рядов, --bk — поле
      под возврат «нет», --ph — высота сцены, --tw — круг ИИ-сотрудника, --ln — от него зависит зазор карточки до кольца, --af — значок
      артефакта («Установка», «Закрытый контур») */
-  .pbx { position: relative; width: min(100%, 38rem); margin: 0 auto; --nw: 204px; --cg: 64px; --rh: 46px; --st: 76px; --bk: 18px; --ph: 220px; --tw: 136px;
+  .pbx { position: relative; width: min(100%, 38rem); margin: 0 auto; --nw: 226px; --cg: 68px; --rh: 52px; --st: 82px; --bk: 18px; --ph: 256px; --tw: 164px;
     --ln: 46px; --af: 14px; }
   .pbx-stage { position: relative; height: var(--ph); }
   .pbx.swap .pbx-stage > * { opacity: 0 !important; transition: opacity 0.4s ease; }
   /* сцену пересобрали под новый размер окна (pbxRefit, FR-SITE249): итог встаёт разом, без переходов — ничего не летит. Селектор
      сильнее правил с !important у карточек (.pbx .pbx-nd.vf > i) */
   .pbx.sc.now .pbx-stage *, .pbx.sc.now .pbx-stage *::before, .pbx.sc.now .pbx-stage *::after { transition: none !important; }
-  /* вкладки десяти функций (FR-SITE200): два ряда по пять — значок и слово; выбранная — белая, без черты под ней (владелец 04.12, ночь:
-     «там не нужны дополнительные какое-то подчеркивание, чтобы лишнего не было такого»). Невыбранная — 62 % белого на всех экранах
-     (FR-SITE337): 40 % давали контраст 3,7 : 1 — ниже нормы 4,5 : 1 для такого мелкого капса */
-  .pbx-pick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.2rem 0.3rem; margin: 0 0 var(--pkm, 1rem); }
-  .pbx-pick button { position: relative; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 0.45rem; height: 32px; padding: 0 0.35rem;
-    border: 0; border-radius: 8px; background: none; color: rgba(255,255,255,0.62); font: 600 var(--pkf, 10.5px)/1 var(--fm); letter-spacing: 0.06em; text-transform: uppercase;
-    white-space: nowrap; cursor: pointer; transition: color 0.25s ease; }
-  .pbx-pick button > i { flex: 0 0 auto; font-size: 12px; }
-  /* подпись — целиком, без многоточия (владелец 04.12, ночь: «разработка, например, троеточие. Такого быть не должно, там троеточия
-     никакого»): место под самую длинную подпись считает pkFit — вид вкладок и кегль (--pkf) */
-  .pbx-pick button > span { min-width: 0; }
-  .pbx-pick button:hover { color: rgba(255,255,255,0.78); }
-  .pbx-pick button[aria-checked="true"] { color: #fff; }
-  .pbx-pick button:focus-visible { outline: 1.5px solid rgba(255,255,255,0.55); outline-offset: -2px; }
-  /* компьютер, узкое окно (сцена уже): самая длинная подпись не влезает в ряд — у всех четырёх сцен значок над словом, как на телефоне;
-     не влезает и так — кегль меньше; вкладки одни на четыре экрана, поэтому и вид у них один (html.pk-col и --pkf ставит pkFit — только
-     на компьютере). Правило — без @container: после смены класса на html Chrome пересчитывает @container-стили не сразу, а высоту
-     вкладок раскладка меряет тут же */
-  html.pk-col .pbx-pick button { flex-direction: column; gap: 0.3rem; height: 38px; padding: 0 0.2rem; font-size: var(--pkf, 9.5px); letter-spacing: 0.04em; }
-  html.pk-col .pbx-pick button > i { font-size: 12px; }
+  /* функция (FR-SITE371, ред. FR-SITE200; владелец 31.12: «мне не нравится что-то типа „менеджмент, дизайн“ и прочее — не знаю, как это
+     сделать более минималистично, но чтобы чел всё-таки мог выбрать свою функцию»): над сценой — одна кнопка с выбранной функцией, все
+     десять — в её списке (.pk). Ширина — под самое длинное название: меняется функция — кнопка стоит */
+  .pbx-pick { width: max-content; margin: 0 auto var(--pkm, 1.5rem); }
+  .pbx-pick .pk-b { min-width: 12.4rem; height: 44px; padding: 0 1.2rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.03); color: #fff; transition: background 0.2s ease, border-color 0.2s ease; }
+  .pbx-pick .pk-b > i:first-child { font-size: 13px; }
+  .pbx-pick .pk-b[aria-expanded="true"] { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.24); }
+  @media (hover:hover) { .pbx-pick .pk-b:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.24); } }
+  .pbx-pick .pk-m { grid-template-columns: repeat(2, 1fr); gap: 0.1rem 0.15rem; } .pbx-pick .pk-m button > i { flex: 0 0 1.25em; text-align: center; font-size: 13px; color: var(--tx3); transition: color 0.15s ease; }
+  .pbx-pick .pk-m button[aria-checked="true"] > i { color: #fff; }
+  @media (hover:hover) { .pbx-pick .pk-m button:hover > i { color: #fff; } }
   /* Интервью (FR-SITE194): фиолетовая волна голоса и рассказ печатной машинкой; слова-действия выделяются цветом того, кто их делает:
      оранжевым — человек, серым — система; остальной текст гаснет. Волна и рассказ — по центру сцены, как вкладки над ней и подпись под
      ней (FR-SITE266; владелец 06.12: «там где аудиоволна сделай по середине а не слева выравнивание»); слова к карточкам летят от
@@ -1248,8 +1233,8 @@
     border-radius: 10px; border: 1.5px solid var(--c); background: #0b0b10; opacity: 0; transform: scale(0.92); will-change: transform, opacity;
     transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1), left 1s cubic-bezier(0.65,0,0.35,1), top 1s cubic-bezier(0.65,0,0.35,1); }
   .pbx-nd.on { opacity: 1; transform: none; }
-  .pbx-nd > i { flex: 0 0 auto; width: 14px; text-align: center; font-size: 12px; color: var(--ci); }
-  .pbx-nd .nm { flex: 1; min-width: 0; font: 600 12px/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pbx-nd > i { flex: 0 0 auto; width: 15px; text-align: center; font-size: 13px; color: var(--ci); }
+  .pbx-nd .nm { flex: 1; min-width: 0; font: 600 13.5px/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .pbx-nd.h { --c: #F97316; --ci: #ff8a33; } .pbx-nd.a { --c: #8854F3; --ci: #b08cff; } .pbx-nd.s { --c: rgba(255,255,255,0.3); --ci: #a0a8b8; }
   /* карточка «как будет», в которую перетекли карточки группы: проявляется на месте, без «вырастания» */
   .pbx-nd.mg { transform: none; transition: opacity 0.45s ease, left 1s cubic-bezier(0.65,0,0.35,1), top 1s cubic-bezier(0.65,0,0.35,1); }
@@ -1262,11 +1247,11 @@
   /* телефон и планшет (FR-SITE240): ИИ-сотрудник по центру, карточка задачи — значок над словами; слова гаснут, пока карточка едет */
   .pbx-nd.vt { flex-direction: column; justify-content: center; gap: 3px; padding: 0 0.35rem; text-align: center; }
   .pbx-nd.vt > i { width: auto; }
-  .pbx-nd.vt .nm { flex: 0 0 auto; width: 100%; font-size: 10px; line-height: 1.2; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+  .pbx-nd.vt .nm { flex: 0 0 auto; width: 100%; font-size: 11.5px; line-height: 1.2; overflow-wrap: anywhere; }
   .pbx-nd.vt > i, .pbx-nd.vt .nm { transition: opacity 0.35s ease; }
   .pbx .pbx-nd.vf > i, .pbx .pbx-nd.vf .nm { opacity: 0 !important; transition: opacity 0.25s ease !important; }
   /* подпись к анимации (FR-SITE242): одна строка под сценой (ред. FR-SITE259; поле над ней — --cpm), меняется плавно */
-  .pbx-cap { min-height: 1.35em; margin: var(--cpm, 0.6rem) 0 0; font: 500 12.5px/1.35 var(--fd); color: var(--tx3); text-align: center; transition: opacity 0.22s ease; }
+  .pbx-cap { min-height: 1.35em; margin: var(--cpm, 0.6rem) 0 0; font: 500 14px/1.35 var(--fd); color: var(--tx2); text-align: center; transition: opacity 0.22s ease; }
   .pbx-cap.out { opacity: 0; }
   /* связи схемы (FR-SITE201): SVG поверх сцены, под карточками; линия — цвета карточки, из которой выходит, рисуется штрихом; наконечник
      и подпись «да» / «нет» появляются, когда линия дошла */
@@ -1327,9 +1312,9 @@
   .pbx-ag.full::before { -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw)));
     -webkit-mask-composite: source-over; mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw))); mask-composite: add; }
   .pbx-ag.on { opacity: 1; transform: none; }
-  .pbx-ag > i { font-size: 22px; color: #b08cff; transition: color 0.5s ease 0.3s; }
-  .pbx-ag .nm { max-width: 88%; font: 700 clamp(8px, calc(var(--tw) * 0.095), 11px)/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .pbx-ag .pc { font: 600 11px/1 var(--fm); letter-spacing: 0.04em; color: var(--tx3); font-variant-numeric: tabular-nums; transition: color 0.3s ease, opacity 0.3s ease; }
+  .pbx-ag > i { font-size: 27px; color: #b08cff; transition: color 0.5s ease 0.3s; }
+  .pbx-ag .nm { max-width: 88%; font: 700 clamp(8px, calc(var(--tw) * 0.095), 14px)/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pbx-ag .pc { font: 600 12.5px/1 var(--fm); letter-spacing: 0.04em; color: var(--tx3); font-variant-numeric: tabular-nums; transition: color 0.3s ease, opacity 0.3s ease; }
   .pbx-ag.ok .pc { color: #fff; }
   /* собран — робот и подпись белеют (владелец 04.12, ночь: «он должен быть, по сути, фиолетово-оранжевым там заполняться, потому что он
      совокупность этого всего»: ИИ — фиолетовый, люди — оранжевый); заливки круга нет (ред. 05.12, FR-SITE218: «тут круг внутри
@@ -1364,7 +1349,7 @@
   .dpx-sy > i { position: absolute; left: 50%; top: 59%; transform: translate(-50%, -50%); font-size: calc(var(--dh) * 0.32); line-height: 1; color: #a0a8b8; transition: color 0.8s ease; }
   /* подпись — под цилиндром (FR-SITE240 на телефоне, FR-SITE247 и на компьютере: система стоит на месте карточки задачи) */
   .dpx-sy .nm { position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%); width: max-content; max-width: 8.5rem; text-align: center;
-    font: 600 11.5px/1.2 var(--fd); color: rgba(255,255,255,0.55); transition: color 0.8s ease; }
+    font: 600 13px/1.2 var(--fd); color: rgba(255,255,255,0.62); transition: color 0.8s ease; }
   .dpx-sy.ok > i, .dpx-sy.ok .nm { color: #fff; }
   /* система задачи (FR-SITE240; владелец 06.12: «системы подключаются такие, чтобы выполнять те или иные операции… там, где человек…
      свои системы могут быть, градиент остаётся такой же»): в работе — цветом того, кто делает задачу: ИИ — фиолетовым, человек —
@@ -1409,49 +1394,44 @@
     display: grid; place-items: center; border: 1.5px solid #a071ff; border-radius: 28%; background: rgba(136,84,243,0.24); }
   .ctx-m.on { opacity: 1; transform: none; }
   .ctx-m > i { font-size: calc(var(--dh) * 0.46); line-height: 1; color: #fff; }
-  .ctx-m .nm { position: absolute; left: 50%; top: calc(100% + 5px); transform: translateX(-50%); white-space: nowrap; font: 600 11.5px/1.2 var(--fd); color: #fff; }
+  .ctx-m .nm { position: absolute; left: 50%; top: calc(100% + 5px); transform: translateX(-50%); white-space: nowrap; font: 600 13px/1.2 var(--fd); color: #fff; }
   .ctx-f, .ctx-k { position: absolute; z-index: 4; line-height: 1; opacity: 0; transform: translate(-50%, -50%); pointer-events: none; }
   .ctx-f { font-size: calc(var(--af) + 2px); color: #b08cff; } .ctx-f.o { color: #ff9d5c; }
   .ctx-k { font-size: 13px; color: #ff8a33; }
   .ctx-h { position: absolute; z-index: 3; width: 104px; height: 5px; border-radius: 3px; background: #fff; opacity: 0; transform: translate(-50%, -50%); pointer-events: none; }
   @media (prefers-reduced-motion: reduce) {
-    .pbx-say, .pbx-nd, .pbx-e, .pbx-eh, .pbx-el, .pbx-ag, .pbx-ag .pc, .pbx-en, .dpx-sy, .dpx-sy .nm, .dpx-sy > i, .dpx-sy .g1, .dpx-ln path, .pbx-txt mark, .pbx-pick button, .ctx-in, .ctx-w path, .ctx-l, .ctx-m { transition: none !important; }
+    .pbx-say, .pbx-nd, .pbx-e, .pbx-eh, .pbx-el, .pbx-ag, .pbx-ag .pc, .pbx-en, .dpx-sy, .dpx-sy .nm, .dpx-sy > i, .dpx-sy .g1, .dpx-ln path, .pbx-txt mark, .ctx-in, .ctx-w path, .ctx-l, .ctx-m { transition: none !important; }
     .pbx-wave i, .pbx-cur, .pbx-en.on, .dpx-ln path.on { animation: none !important; }
     .dpx-ar, .ctx-f, .ctx-k, .ctx-h { display: none !important; }
   }
   /* мобильная версия: карточки меньше, вкладки — значок над словом (пять в ряд, два ряда) */
   @container stage (max-width:1023px) {
-    .pbx { width: min(100%, 34rem); --nw: 176px; --cg: 44px; --rh: 42px; --st: 64px; --bk: 16px; --ph: 196px; --tw: 120px;
+    .pbx { width: min(100%, 38rem); --nw: 200px; --cg: 48px; --rh: 50px; --st: 76px; --bk: 16px; --ph: 240px; --tw: 144px;
       --ln: 38px; --af: 13px; --cpm: 0.55rem; --pkm: 0.75rem; }
-    .pbx-pick { gap: 0.15rem 0.2rem; }
-    /* FR-SITE327 (прогон персонами 16.12: «вкладки функций на телефоне — 9 px капсом, контраст ниже нормы для чтения»; владелец: «ок»):
-       кегль до 11 px без разрядки; поля кнопки 0,1rem — подписи берут ширину вкладки почти целиком, между соседними остаётся не
-       меньше 0,4rem (зазор сетки и поля); цвет невыбранной — общий с компьютером */
-    .pbx-pick button { flex-direction: column; gap: 0.32rem; height: 44px; padding: 0.6px 0.1rem 0; font-size: var(--pkf, 11px); letter-spacing: 0; }
-    .pbx-pick button > i { font-size: 12px; }
   }
   @container stage (max-width:600px) {
-    .pbx { --nw: 140px; --cg: 32px; --rh: 38px; --st: 56px; --bk: 13px; --ph: 180px; --tw: 104px;
+    .pbx { --nw: 160px; --cg: 28px; --rh: 46px; --st: 68px; --bk: 11px; --ph: 214px; --tw: 112px;
       --ln: 26px; --af: 14px; }
     .pbx-say { gap: 0.9rem; } .pbx-wave { height: 24px; gap: 3px; } .pbx-wave i { flex-basis: 2.5px; } .pbx-txt { font-size: 14px; line-height: 1.55; }
-    .pbx-nd { gap: 0.42rem; padding: 0 0.5rem; border-radius: 9px; } .pbx-nd > i { width: 12px; font-size: 10.5px; } .pbx-nd .nm { font-size: 10.5px; line-height: 1.2; }
+    .pbx-nd { gap: 0.42rem; padding: 0 0.5rem; border-radius: 9px; } .pbx-nd > i { width: 13px; font-size: 11.5px; } .pbx-nd .nm { font-size: 12px; line-height: 1.2; }
     .pbx-el { font-size: 9px; letter-spacing: 0.03em; }
     .pbx-ag { gap: 0.28rem; padding: 0.45rem; --rw: 2px; } .pbx-ag > i { font-size: 17px; } .pbx-ag .pc { font-size: 10px; }
-    .dpx-sy .nm { font-size: 10px; } .dpx-sy > i { font-size: calc(var(--dh) * 0.36); }
-    .ctx-l { font-size: 12px; } .ctx-m .nm { font-size: 10px; } .ctx-h { width: 76px; height: 4px; }
+    .dpx-sy .nm { font-size: 11.5px; } .dpx-sy > i { font-size: calc(var(--dh) * 0.36); }
+    .ctx-l { font-size: 12px; } .ctx-m .nm { font-size: 11.5px; } .ctx-h { width: 76px; height: 4px; }
   }
   /* телефон и планшет (FR-SITE240): подпись системы под цилиндром — ближе и уже */
   @container stage (max-width:1023px) {
     .dpx-sy .nm { top: calc(100% + 3px); max-width: 7.5rem; }
   }
-  @container stage (max-width:380px) { .pbx { --tw: 96px; }
+  @container stage (max-width:380px) { .pbx { --tw: 100px; }
     /* узкий телефон (FR-SITE279): карточка схемы — 96 px, подписи — 72 px, и слова в 12 букв («Опубликовать», «applications») не
        влезали; поля и зазор у значка меньше — подписи на 5 px шире. Что не влезает и так — меньше кеглем (pbxNmFit) */
     .pbx-nd { gap: 0.32rem; padding: 0 0.4rem; } }
   /* невысокий телефон: сцена ниже — заголовок, сцена и кнопка внизу влезают без прокрутки */
-  @container stage (max-width:1023px) and (max-height:760px) { .pbx { --ph: 172px; --st: 52px; --rh: 36px; } .pbx-pick button { height: 40px; } }
-  @container stage (max-width:1023px) and (max-height:680px) { .pbx { --ph: 160px; --st: 46px; --rh: 34px; --tw: 92px; } .pbx-pick button { height: 36px; gap: 0.22rem; }
-    .pbx-ag > i { font-size: 15px; } }
+  @container stage (max-width:1023px) and (max-height:760px) { .pbx { --ph: 206px; --st: 64px; --rh: 44px; } }
+  @container stage (max-width:1023px) and (max-height:680px) { .pbx { --ph: 196px; --st: 60px; --rh: 42px; --tw: 104px; } .pbx-pick .pk-b { height: 40px; }
+    .pbx-ag > i { font-size: 16px; } }
+  @container stage (max-width:340px) { .pbx { --tw: 88px; } }
   /* то же невысокое окно, но шире телефона (FR-SITE345): круг ИИ-сотрудника там уже маленький, а поля оставались большими — и имя
      «ИИ-ассистент руководителя» обрезалось. Совсем низкое (900×500) — без надзаголовка: экраны пути помещаются без прокрутки */
   @container stage (min-width:601px) and (max-width:1023px) and (max-height:680px) { .pbx-ag { gap: 0.28rem; padding: 0.45rem; } .pbx-ag .pc { font-size: 10px; } }
@@ -1464,14 +1444,16 @@
   @container stage (min-width:1024px) {
     .vt > :first-child { display: flex; flex-direction: column; }
     .vt > .vis { justify-self: center; width: 100%; }
-    .vt .pbx { width: min(100%, 44rem); }
+    .vt .pbx { width: min(100%, 48rem); }
   }
   /* четыре экрана пути: текст одной высоты (min-height ставит mobLayout) прижат к низу — кнопка под ним стоит на одном месте у всех
      четырёх (FR-SITE207) */
   .sc-s .split > :first-child { display: flex; flex-direction: column; justify-content: flex-end; }
   /* компьютер в высоком окне — сцены крупнее */
-  @container stage (min-width:1024px) and (min-height:860px) { .pbx { --nw: 214px; --rh: 50px; --st: 86px; --ph: 240px; --tw: 156px; } .pbx-nd .nm { font-size: 13px; } }
-  @container stage (min-width:1024px) and (max-height:720px) { .pbx { --rh: 42px; --st: 64px; --ph: 204px; --tw: 122px; } }
+  @container stage (min-width:1024px) and (min-height:860px) { .pbx { --nw: 236px; --rh: 58px; --st: 92px; --ph: 290px; --tw: 184px; --af: 16px; } .pbx-nd .nm { font-size: 14.5px; } }
+  /* узкое окно компьютера: сцена у́же — круг меньше, карточкам остаётся ширина на свои слова */
+  @container stage (min-width:1024px) and (max-width:1179px) { .pbx { --tw: 136px; } .pbx-nd .nm { font-size: 12.5px; } }
+  @container stage (min-width:1024px) and (max-height:720px) { .pbx { --rh: 44px; --st: 68px; --ph: 216px; --tw: 136px; } .pbx-nd .nm { font-size: 13px; } }
 
   /* меню (телефон): соцсети — здесь, а не в последнем блоке */
   .m-soc { display: flex; justify-content: center; gap: 1.3rem; margin-top: 1.8rem; }
@@ -1889,7 +1871,7 @@
       </div>
       <div class="vis vis-fill vis-mid st d2">
         <div class="pbx sc" data-sc="map" role="group" aria-label="Интервью становится картой процессов «как есть»" data-i18n-aria="scmap">
-          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
+          <div class="pbx-pick pk" data-cols="2"><button type="button" class="pk-b"></button><div class="pk-m" aria-label="Функция" data-i18n-aria="pbxpick" hidden></div></div>
           <div class="pbx-stage" aria-hidden="true">
             <div class="pbx-say"><span class="pbx-wave"><i style="--k:0;--h:0.35"></i><i style="--k:1;--h:0.60"></i><i style="--k:2;--h:0.90"></i><i style="--k:3;--h:0.55"></i><i style="--k:4;--h:0.75"></i><i style="--k:5;--h:1.00"></i><i style="--k:6;--h:0.65"></i><i style="--k:7;--h:0.40"></i><i style="--k:8;--h:0.80"></i><i style="--k:9;--h:0.95"></i><i style="--k:10;--h:0.50"></i><i style="--k:11;--h:0.70"></i><i style="--k:12;--h:0.45"></i><i style="--k:13;--h:0.85"></i><i style="--k:14;--h:0.60"></i><i style="--k:15;--h:0.30"></i><i style="--k:16;--h:0.70"></i><i style="--k:17;--h:0.90"></i><i style="--k:18;--h:0.55"></i><i style="--k:19;--h:0.40"></i><i style="--k:20;--h:0.75"></i><i style="--k:21;--h:0.60"></i><i style="--k:22;--h:0.35"></i><i style="--k:23;--h:0.50"></i><i style="--k:24;--h:0.80"></i><i style="--k:25;--h:0.45"></i><i style="--k:26;--h:0.70"></i><i style="--k:27;--h:0.55"></i><i style="--k:28;--h:0.90"></i><i style="--k:29;--h:0.40"></i><i style="--k:30;--h:0.65"></i><i style="--k:31;--h:0.85"></i><i style="--k:32;--h:0.50"></i><i style="--k:33;--h:0.30"></i><i style="--k:34;--h:0.60"></i><i style="--k:35;--h:0.80"></i></span><p class="pbx-txt"></p></div>
             <div class="pbx-flow pbx-ops"></div>
@@ -1916,7 +1898,7 @@
       </div>
       <div class="vis vis-fill vis-mid st d2">
         <div class="pbx sc" data-sc="pb" role="group" aria-label="Карта «как есть» становится процессом «как будет»: три задачи ИИ и решение человека рождают ИИ-сотрудника" data-i18n-aria="scpb">
-          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
+          <div class="pbx-pick pk" data-cols="2"><button type="button" class="pk-b"></button><div class="pk-m" aria-label="Функция" data-i18n-aria="pbxpick" hidden></div></div>
           <div class="pbx-stage" aria-hidden="true">
             <div class="pbx-flow pbx-ops"></div>
             <div class="pbx-flow pbx-tb"></div>
@@ -1948,7 +1930,7 @@
       </div>
       <div class="vis vis-fill vis-mid st d2">
         <div class="pbx sc dpx" data-sc="dp" role="group" aria-label="ИИ-сотрудник подключается к рабочим системам" data-i18n-aria="scdp">
-          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
+          <div class="pbx-pick pk" data-cols="2"><button type="button" class="pk-b"></button><div class="pk-m" aria-label="Функция" data-i18n-aria="pbxpick" hidden></div></div>
           <div class="pbx-stage" aria-hidden="true"></div>
           <p class="pbx-cap" aria-hidden="true"></p>
           <!-- система «в работе» (FR-SITE224): обводка цилиндра — фиолетово-оранжевая, внутри — лёгкий тон того же градиента; цилиндры
@@ -1977,7 +1959,7 @@
       </div>
       <div class="vis vis-fill vis-mid st d2">
         <div class="pbx sc ctx" data-sc="pc" role="group" aria-label="Тот же ИИ-сотрудник, его системы и своя модель — внутри контура вашей компании: данные наружу не выходят" data-i18n-aria="scpc">
-          <div class="pbx-pick" role="radiogroup" aria-label="Функция" data-i18n-aria="pbxpick"></div>
+          <div class="pbx-pick pk" data-cols="2"><button type="button" class="pk-b"></button><div class="pk-m" aria-label="Функция" data-i18n-aria="pbxpick" hidden></div></div>
           <div class="pbx-stage" aria-hidden="true"></div>
           <p class="pbx-cap" aria-hidden="true"></p>
         </div>
@@ -2010,33 +1992,33 @@
         <div class="mq" role="list" aria-label="Задачи, которые решают ИИ-сотрудники" data-i18n-aria="mq">
 <!-- cases:mq:start -->
         <div class="mq-row"><div class="mq-track">
-          <a class="mc" href="/cases/ru/s02-01/" data-href-ru="/cases/ru/s02-01/" data-href-en="/cases/s02-01/" data-case="s02-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.1">Как доводить до консультации на 60% больше заявок</span></a>
-          <a class="mc" href="/cases/ru/m03-01/" data-href-ru="/cases/ru/m03-01/" data-href-en="/cases/m03-01/" data-case="m03-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.2">Как запускать пилот <span class="nw">ИИ-автоматизации</span> за 3 дня вместо 15</span></a>
-          <a class="mc" href="/cases/ru/sm05-01/" data-href-ru="/cases/ru/sm05-01/" data-href-en="/cases/sm05-01/" data-case="sm05-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.3">Как в 5 раз реже переносить примерки <span class="nw">из-за</span> лаборатории</span></a>
-          <a class="mc" href="/cases/ru/md16-02/" data-href-ru="/cases/ru/md16-02/" data-href-en="/cases/md16-02/" data-case="md16-02"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.4">Как продлевать клубные карты на треть чаще</span></a>
-          <a class="mc" href="/cases/ru/lg03-02/" data-href-ru="/cases/ru/lg03-02/" data-href-en="/cases/lg03-02/" data-case="lg03-02"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.5">Как выигрывать на 60% больше споров по чарджбэкам</span></a>
-          <a class="mc" href="/cases/ru/s11-02/" data-href-ru="/cases/ru/s11-02/" data-href-en="/cases/s11-02/" data-case="s11-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.6">Как в 4 раза сократить слитый рекламный бюджет клиентов</span></a>
-          <a class="mc" href="/cases/ru/m18-03/" data-href-ru="/cases/ru/m18-03/" data-href-en="/cases/m18-03/" data-case="m18-03"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.7">Как поднять число выездов на мастера с 4 до 6 в день</span></a>
-          <a class="mc" href="/cases/ru/sm14-02/" data-href-ru="/cases/ru/sm14-02/" data-href-en="/cases/sm14-02/" data-case="sm14-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.8">Как сократить списания готовой еды в 3 раза</span></a>
-          <a class="mc" href="/cases/ru/md14-07/" data-href-ru="/cases/ru/md14-07/" data-href-en="/cases/md14-07/" data-case="md14-07"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.9">Как в 3 раза снизить стоимость найма оператора</span></a>
-          <a class="mc" href="/cases/ru/lg17-01/" data-href-ru="/cases/ru/lg17-01/" data-href-en="/cases/lg17-01/" data-case="lg17-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.10">Как отвечать пассажирам за 1 минуту вместо 25</span></a>
-          <a class="mc" href="/cases/ru/s05-01/" data-href-ru="/cases/ru/s05-01/" data-href-en="/cases/s05-01/" data-case="s05-01"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.11">Как превращать в учеников на 60% больше заявок</span></a>
-          <a class="mc" href="/cases/ru/m04-01/" data-href-ru="/cases/ru/m04-01/" data-href-en="/cases/m04-01/" data-case="m04-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.12">Как проводить <span class="nw">ИИ-диагностику</span> компании за 2 недели вместо 8</span></a>
-          <a class="mc" href="/cases/ru/sm16-01/" data-href-ru="/cases/ru/sm16-01/" data-href-en="/cases/sm16-01/" data-case="sm16-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.13">Как в 4 раза реже оставаться без ходовых товаров</span></a>
+          <a class="mc" href="/cases/ru/s02-01/" data-href-ru="/cases/ru/s02-01/" data-href-en="/cases/s02-01/" data-case="s02-01"><img data-src="/assets/cases/thumb/s02-01.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.1">Как доводить до консультации на 60% больше заявок</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/m03-01/" data-href-ru="/cases/ru/m03-01/" data-href-en="/cases/m03-01/" data-case="m03-01"><img data-src="/assets/cases/thumb/m03-01.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.2">Как запускать пилот <span class="nw">ИИ-автоматизации</span> за 3 дня вместо 15</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/sm05-01/" data-href-ru="/cases/ru/sm05-01/" data-href-en="/cases/sm05-01/" data-case="sm05-01"><img data-src="/assets/cases/thumb/sm05-01.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.3">Как в 5 раз реже переносить примерки <span class="nw">из-за</span> лаборатории</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/md16-02/" data-href-ru="/cases/ru/md16-02/" data-href-en="/cases/md16-02/" data-case="md16-02"><img data-src="/assets/cases/thumb/md16-02.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.4">Как продлевать клубные карты на треть чаще</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/lg03-02/" data-href-ru="/cases/ru/lg03-02/" data-href-en="/cases/lg03-02/" data-case="lg03-02"><img data-src="/assets/cases/thumb/lg03-02.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.5">Как выигрывать на 60% больше споров по чарджбэкам</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/s11-02/" data-href-ru="/cases/ru/s11-02/" data-href-en="/cases/s11-02/" data-case="s11-02"><img data-src="/assets/cases/thumb/s11-02.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.6">Как в 4 раза сократить слитый рекламный бюджет клиентов</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/m18-03/" data-href-ru="/cases/ru/m18-03/" data-href-en="/cases/m18-03/" data-case="m18-03"><img data-src="/assets/cases/thumb/m18-03.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.7">Как поднять число выездов на мастера с 4 до 6 в день</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/sm14-02/" data-href-ru="/cases/ru/sm14-02/" data-href-en="/cases/sm14-02/" data-case="sm14-02"><img data-src="/assets/cases/thumb/sm14-02.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.8">Как сократить списания готовой еды в 3 раза</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/md14-07/" data-href-ru="/cases/ru/md14-07/" data-href-en="/cases/md14-07/" data-case="md14-07"><img data-src="/assets/cases/thumb/md14-07.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.9">Как в 3 раза снизить стоимость найма оператора</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/lg17-01/" data-href-ru="/cases/ru/lg17-01/" data-href-en="/cases/lg17-01/" data-case="lg17-01"><img data-src="/assets/cases/thumb/lg17-01.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.10">Как отвечать пассажирам за 1 минуту вместо 25</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/s05-01/" data-href-ru="/cases/ru/s05-01/" data-href-en="/cases/s05-01/" data-case="s05-01"><img data-src="/assets/cases/thumb/s05-01.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.11">Как превращать в учеников на 60% больше заявок</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/m04-01/" data-href-ru="/cases/ru/m04-01/" data-href-en="/cases/m04-01/" data-case="m04-01"><img data-src="/assets/cases/thumb/m04-01.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.12">Как проводить <span class="nw">ИИ-диагностику</span> компании за 2 недели вместо 8</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/sm16-01/" data-href-ru="/cases/ru/sm16-01/" data-href-en="/cases/sm16-01/" data-case="sm16-01"><img data-src="/assets/cases/thumb/sm16-01.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.13">Как в 4 раза реже оставаться без ходовых товаров</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div></div>
         <div class="mq-row rev"><div class="mq-track">
-          <a class="mc" href="/cases/ru/md18-02/" data-href-ru="/cases/ru/md18-02/" data-href-en="/cases/md18-02/" data-case="md18-02"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.14">Как подводить итоги <span class="nw">A/B-теста</span> за 1 день вместо 5</span></a>
-          <a class="mc" href="/cases/ru/lg04-02/" data-href-ru="/cases/ru/lg04-02/" data-href-en="/cases/lg04-02/" data-case="lg04-02"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.15">Как в 4 раза сократить <span class="nw">промо-акции</span>, убыточные для сети</span></a>
-          <a class="mc" href="/cases/ru/s18-04/" data-href-ru="/cases/ru/s18-04/" data-href-en="/cases/s18-04/" data-case="s18-04"><i class="fa-solid fa-truck" aria-hidden="true"></i><span data-i18n="mq.16">Как сократить опоздания к клиентам в 5 раз</span></a>
-          <a class="mc" href="/cases/ru/m11-05/" data-href-ru="/cases/ru/m11-05/" data-href-en="/cases/m11-05/" data-case="m11-05"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.17">Как рассчитывать оплату педагогов за 4 часа вместо 28</span></a>
-          <a class="mc" href="/cases/ru/sm15-02/" data-href-ru="/cases/ru/sm15-02/" data-href-en="/cases/sm15-02/" data-case="sm15-02"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span data-i18n="mq.18">Как нанимать швей на поток за 1 неделю вместо 4</span></a>
-          <a class="mc" href="/cases/ru/md01-01/" data-href-ru="/cases/ru/md01-01/" data-href-en="/cases/md01-01/" data-case="md01-01"><i class="fa-solid fa-gears" aria-hidden="true"></i><span data-i18n="mq.19">Как готовить плановый визит к врачу в 5 раз быстрее</span></a>
-          <a class="mc" href="/cases/ru/lg05-02/" data-href-ru="/cases/ru/lg05-02/" data-href-en="/cases/lg05-02/" data-case="lg05-02"><i class="fa-solid fa-handshake" aria-hidden="true"></i><span data-i18n="mq.20">Как на 80% больше консультаций в чате доводить до заказа</span></a>
-          <a class="mc" href="/cases/ru/s19-01/" data-href-ru="/cases/ru/s19-01/" data-href-en="/cases/s19-01/" data-case="s19-01"><i class="fa-solid fa-headset" aria-hidden="true"></i><span data-i18n="mq.21">Как отвечать гостям за 2 минуты вместо 3 часов</span></a>
-          <a class="mc" href="/cases/ru/m08-05/" data-href-ru="/cases/ru/m08-05/" data-href-en="/cases/m08-05/" data-case="m08-05"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span data-i18n="mq.22">Как продавать на 60% больше подарочных сертификатов в SPA</span></a>
-          <a class="mc" href="/cases/ru/sm17-01/" data-href-ru="/cases/ru/sm17-01/" data-href-en="/cases/sm17-01/" data-case="sm17-01"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span data-i18n="mq.23">Как в 4 раза сократить число пустых полок в магазинах сети</span></a>
-          <a class="mc" href="/cases/ru/md19-02/" data-href-ru="/cases/ru/md19-02/" data-href-en="/cases/md19-02/" data-case="md19-02"><i class="fa-solid fa-coins" aria-hidden="true"></i><span data-i18n="mq.24">Как рассматривать лизинговую заявку за 1 день вместо 5</span></a>
-          <a class="mc" href="/cases/ru/lg10-03/" data-href-ru="/cases/ru/lg10-03/" data-href-en="/cases/lg10-03/" data-case="lg10-03"><i class="fa-solid fa-sitemap" aria-hidden="true"></i><span data-i18n="mq.25">Как повысить точность прогноза спроса с 55% до 83%</span></a>
+          <a class="mc" href="/cases/ru/md18-02/" data-href-ru="/cases/ru/md18-02/" data-href-en="/cases/md18-02/" data-case="md18-02"><img data-src="/assets/cases/thumb/md18-02.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.14">Как подводить итоги <span class="nw">A/B-теста</span> за 1 день вместо 5</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/lg04-02/" data-href-ru="/cases/ru/lg04-02/" data-href-en="/cases/lg04-02/" data-case="lg04-02"><img data-src="/assets/cases/thumb/lg04-02.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.15">Как в 4 раза сократить <span class="nw">промо-акции</span>, убыточные для сети</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/s18-04/" data-href-ru="/cases/ru/s18-04/" data-href-en="/cases/s18-04/" data-case="s18-04"><img data-src="/assets/cases/thumb/s18-04.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.16">Как сократить опоздания к клиентам в 5 раз</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/m11-05/" data-href-ru="/cases/ru/m11-05/" data-href-en="/cases/m11-05/" data-case="m11-05"><img data-src="/assets/cases/thumb/m11-05.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.17">Как рассчитывать оплату педагогов за 4 часа вместо 28</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/sm15-02/" data-href-ru="/cases/ru/sm15-02/" data-href-en="/cases/sm15-02/" data-case="sm15-02"><img data-src="/assets/cases/thumb/sm15-02.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.18">Как нанимать швей на поток за 1 неделю вместо 4</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/md01-01/" data-href-ru="/cases/ru/md01-01/" data-href-en="/cases/md01-01/" data-case="md01-01"><img data-src="/assets/cases/thumb/md01-01.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.19">Как готовить плановый визит к врачу в 5 раз быстрее</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/lg05-02/" data-href-ru="/cases/ru/lg05-02/" data-href-en="/cases/lg05-02/" data-case="lg05-02"><img data-src="/assets/cases/thumb/lg05-02.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.20">Как на 80% больше консультаций в чате доводить до заказа</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/s19-01/" data-href-ru="/cases/ru/s19-01/" data-href-en="/cases/s19-01/" data-case="s19-01"><img data-src="/assets/cases/thumb/s19-01.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.21">Как отвечать гостям за 2 минуты вместо 3 часов</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/m08-05/" data-href-ru="/cases/ru/m08-05/" data-href-en="/cases/m08-05/" data-case="m08-05"><img data-src="/assets/cases/thumb/m08-05.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.22">Как продавать на 60% больше подарочных сертификатов в SPA</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/sm17-01/" data-href-ru="/cases/ru/sm17-01/" data-href-en="/cases/sm17-01/" data-case="sm17-01"><img data-src="/assets/cases/thumb/sm17-01.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.23">Как в 4 раза сократить число пустых полок в магазинах сети</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/md19-02/" data-href-ru="/cases/ru/md19-02/" data-href-en="/cases/md19-02/" data-case="md19-02"><img data-src="/assets/cases/thumb/md19-02.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.24">Как рассматривать лизинговую заявку за 1 день вместо 5</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="mc" href="/cases/ru/lg10-03/" data-href-ru="/cases/ru/lg10-03/" data-href-en="/cases/lg10-03/" data-case="lg10-03"><img data-src="/assets/cases/thumb/lg10-03.jpg" alt="" width="640" height="360" decoding="async"><span data-i18n="mq.25">Как повысить точность прогноза спроса с 55% до 83%</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div></div>
 <!-- cases:mq:end -->
         </div>
@@ -2047,61 +2029,40 @@
     </div></div>
   </section>
 
-  <!-- 8. Цены (ред. 29.12 — FR-SITE347; владелец: «1 — 19, 10 — 99, 50 — 490, 100 — 890, 250 — 1990», «соло тоже надо, потом уже 2–10,
-       потом там, где 250+, типа контакт аз», «Process map, playbook and ready-to-work AI employees — надо по пунктам и сослаться на
-       Нейроний», «AI employees at work — вот тут типа ссылка на продукт Нейроний», «без „learn more“, где прайсинг, но оставь там
-       „нужен private deployment“»): слева — заголовок и кнопка, как у всех блоков; справа — одна рамка из трёх строк: диагностика и
-       первый процесс бесплатно, анализ и план один раз по размеру компании (больше 250 — «Связаться»), работа ИИ-сотрудников — ссылкой
-       в Нейроний. Окна «Узнать больше» у цен больше нет -->
+  <!-- 8. Цены (ред. 31.12 — FR-SITE370; владелец: «мы не продаём Нейроний — это отдельно… либо 0 бесплатно попробовать, либо сколько
+       сотрудников — но сделай так, чтобы это было не 0, а просто бесплатно… просто кнопка с выбором сотрудников»): справа — одна рамка и
+       один ответ в ней. Сверху выбор: первый процесс — или размер компании (список с ценами, .pk); под ним цена, как платите и что
+       входит. Кнопка слева ведёт туда же, что выбрано -->
   <section class="slide" id="pricing" data-head="bubble">
     <div class="frame"><div class="inner split pr-split">
       <div class="pr-h">
         <p class="kicker st"><span data-i18n="s8.k">Цены</span></p>
-        <h2 class="h2 st" data-i18n="s8.h"><span class="l"><span class="go">Один раз</span> — за план<span class="hc">,</span></span><span class="l"><span class="pv">дальше</span> — за работу</span></h2>
-        <!-- кнопка одна (адрес и надпись меняет размер компании) и стоит там же, где у других блоков: компьютер — под заголовком, телефон —
+        <h2 class="h2 st" data-i18n="s8.h"><span class="l">Сначала <span class="go">попробуйте</span><span class="hc">,</span></span><span class="l">потом <span class="pv">решайте</span></span></h2>
+        <!-- кнопка одна (адрес и надпись меняет выбор в рамке) и стоит там же, где у других блоков: компьютер — под заголовком, телефон —
              под рамкой (.cta-v ниже, переносит prPlace) -->
-        <div class="actions st d2 cta-s"><a class="btn btn-s" id="pb-go" href="https://strategy.andre.technology/?pkg=strategy&amp;emp=10&amp;lang=ru" data-pick="strategy"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span><i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="actions st d2 cta-s"><a class="btn btn-s" id="pb-go" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-pick="strategy"><span data-i18n="pb.go">Начать <span class="pv">бесплатно</span></span><i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
       <div class="pr-r st d1" id="pkgs">
-        <!-- владелец 03.12: «где прайс двигаю — это один виджет, одна рамка… сделай 5 разных и выбери самую топовую минималистичную»; «щас прайсинг
-             нейрослоп»; «AI maturity free — самое первое». Ред. 28.12 (FR-SITE343; владелец: «комплексное решение: единоразово вы делаете анализ,
-             исходя из сколько у вас сотрудников. И потом сколько в месяц будет оплата в зависимости от сколько у вас там что используется… набор
-             кредитов»): три строки — бесплатно, один раз, в месяц. Число слева, за что — справа. Размер компании — внутри той строки, чью цену он
-             меняет; эта строка на светлой подложке: её и покупает кнопка -->
         <article class="pb-card" data-pkg="strategy">
-          <ul class="pb-r">
-            <li>
-              <span class="pb-p"><span class="pr-row"><span class="cur">$</span><span class="num">0</span></span><span class="per fr" data-i18n="pb.free">бесплатно</span></span>
-              <span class="pb-t"><b data-i18n="pb.s1">Диагностика и первый процесс</b><span data-i18n="pb.d1">Проверяете на своём деле</span></span>
-            </li>
-            <li class="pb-1">
-              <span class="pb-p"><span class="pr-row" id="pb-row"><span class="cur">$</span><span class="num" id="pb-num">99</span></span><span class="per" data-i18n="pb.per">один раз</span></span>
-              <div class="pb-t"><b data-i18n="pb.s2">Анализ и план</b>
-                <ul class="pb-i">
-                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.i1">Карта процессов</span></li>
-                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.i2">Плейбук</span></li>
-                  <li><i class="fa-solid fa-check" aria-hidden="true"></i><span><span data-i18n="pb.i3"><span class="lw">Готовые к работе </span><span class="nw">ИИ-сотрудники</span></span> <a class="pb-n nw" href="https://neuronium.ai/" target="_blank" rel="noopener" data-i18n="pb.i4">в Нейронии</a></span></li>
-                </ul>
-              </div>
-              <div class="emp">
-                <span class="sz-l"><span data-i18n="s8.step1">Сотрудников сейчас</span><b id="emp-v" aria-hidden="true">2–10</b></span>
-                <!-- размеры — как назвал владелец; на телефоне в кнопках — верхняя граница, а весь диапазон — строкой выше (#emp-v) -->
-                <div class="szs" id="emp-s" role="radiogroup" aria-label="Сотрудников сейчас" data-i18n-aria="emp">
-                  <label><input type="radio" name="emp" value="1" autocomplete="off"><span data-i18n="pb.solo">Соло</span></label>
-                  <label><input type="radio" name="emp" value="10" autocomplete="off" checked><span><span class="lo">2–</span>10</span></label>
-                  <label><input type="radio" name="emp" value="50" autocomplete="off"><span><span class="lo">11–</span>50</span></label>
-                  <label><input type="radio" name="emp" value="100" autocomplete="off"><span><span class="lo">51–</span>100</span></label>
-                  <label><input type="radio" name="emp" value="250" autocomplete="off"><span><span class="lo">101–</span>250</span></label>
-                  <label><input type="radio" name="emp" value="251" autocomplete="off"><span>250+</span></label>
-                </div>
-              </div>
-            </li>
-            <li>
-              <a class="pb-a" href="https://neuronium.ai/" target="_blank" rel="noopener">
-              <span class="pb-p"><span class="pr-row"><span class="cur">$</span><span class="num">59</span></span><span class="per" data-i18n="pb.pm">в месяц и выше</span></span>
-              <span class="pb-t"><b><span class="nw" data-i18n="pb.s3">Работа ИИ-сотрудников</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></b><span data-i18n="pb.d3">В Нейронии, кредитами по объёму</span></span></a>
-            </li>
-          </ul>
+          <div class="pb-sw" id="pb-sw">
+            <button type="button" id="pb-free" aria-pressed="true"><span data-i18n="pb.one">Первый процесс</span></button>
+            <!-- размеры и цены — из PB_TIERS (empMenu); без скрипта — ссылка кнопки всё равно ведёт к бесплатному первому процессу -->
+            <div class="pk" id="emp-s"><button type="button" class="pk-b" id="emp-b"><span id="emp-v" data-i18n="pb.ask">Сколько сотрудников?</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="pk-m" hidden></div></div>
+          </div>
+          <p class="pb-p" aria-live="polite"><span class="pr-row" id="pb-row"><span class="cur">$</span><span class="num" id="pb-num" data-i18n="pb.free">Бесплатно</span></span><span class="per" id="pb-per" data-i18n="pb.d1">Проверьте на своей работе</span></p>
+          <!-- что входит — два списка на одном месте: рамка не меняет высоту, когда меняется выбор -->
+          <div class="pb-l">
+            <ul class="pb-i" id="pb-i0">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.f1">Индекс <span class="nw">ИИ-зрелости</span></span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.f2">Интервью о вашей работе</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.f3">Карта первого процесса</span></li>
+            </ul>
+            <ul class="pb-i off" id="pb-i1">
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.i1">Карта всех процессов</span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.i2">Плейбук <span class="nw">ИИ-трансформации</span></span></li>
+              <li><i class="fa-solid fa-check" aria-hidden="true"></i><span data-i18n="pb.i3">Готовые к работе <span class="nw">ИИ-сотрудники</span></span></li>
+            </ul>
+          </div>
           <!-- закрытый контур (FR-SITE315; владелец 14.12: «дополнительно ты разворачиваешь закрытый контур»; экран «Под ключ» — «на скрине это
                херня», выбран вариант «2»: строка в ценах, открывает окно #tkx; без скрипта — сразу /contour) -->
           <a class="pb-tk" href="https://strategy.andre.technology/contour?lang=ru" data-href-ru="https://strategy.andre.technology/contour?lang=ru" data-href-en="https://strategy.andre.technology/contour?lang=en" data-tk-open><span data-i18n="pb.tk">Нужен закрытый контур?</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -2137,10 +2098,10 @@
           <details><summary><span data-i18n="fq.q2">Кто такие ИИ-сотрудники?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q2"><span class="nw">ИИ-агенты</span> с ролью, как у человека в штате: свои задачи, навыки, доступ к нужным системам и менеджер из вашей команды. Навык — одна работа с понятным результатом: собрать отчёт, ответить клиенту.</p></details>
           <details><summary><span data-i18n="fq.q3">Кто ими управляет?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q3">Ваши люди. В плейбуке — новая ролевая модель: сколько сотрудников у вас сейчас, какие <span class="nw">ИИ-сотрудники</span> добавятся и кто из людей за кого отвечает. Роли расставляете вы.</p></details>
           <details><summary><span data-i18n="fq.q4">С чего начать?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q4">С бесплатной диагностики <span class="nw">ИИ-зрелости</span>: 35&nbsp;вопросов. Дальше&nbsp;— интервью с командой, карта процессов «как есть» и плейбук: каких <span class="nw">ИИ-сотрудников</span> подключить и в каком порядке. Первый процесс — бесплатно.</p></details>
-          <details><summary><span data-i18n="fq.q5">Как они выходят на работу?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q5">Запускаете их в Нейронии одной кнопкой и подключаете к своим системам — они уже готовы к работе. Пишут вам в Telegram, Slack или на почту. Нужен человек — подключат мои коллеги.</p></details>
-          <details><summary><span data-i18n="fq.q6">Сколько это стоит?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q6">Анализ и план — один раз: соло — $19, до 10 человек — $99, до 50 — $490, до 100 — $890, до 250 — $1 990, больше — по договору. <span class="nw">ИИ-сотрудники</span> в Нейронии — от $59 в месяц. <a href="/terms/ru/#refund">Возврат</a> — 14 дней.</p></details>
-          <details><summary><span data-i18n="fq.q7">Можно ли всё сделать самим?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q7">Можно, но понадобятся специалисты: опросить сотрудников, разложить процессы, составить плейбук и запустить <span class="nw">ИИ-сотрудников</span>. Мы ведём весь путь — от первых интервью до запуска.</p></details>
-          <details><summary><span data-i18n="fq.q8">Это безопасно?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q8">Данные остаются вашими и хранятся в ЕС (Бельгия). Модели на них не обучаются, <span class="nw">ИИ-сотрудники</span> видят только нужные системы. Если данные не должны покидать компанию — закрытый контур. Подробнее — в <a href="/privacy/ru/#security">политике конфиденциальности</a>.</p></details>
+          <details><summary><span data-i18n="fq.q5">Как они выходят на работу?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q5">Включаете их одной кнопкой и подключаете к своим системам&nbsp;— они уже готовы к работе. Пишут вам в Telegram, Slack или на почту. Нужна помощь&nbsp;— подключу сам.</p></details>
+          <details><summary><span data-i18n="fq.q6">Сколько это стоит?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q6">Анализ и план&nbsp;— один раз за всю компанию: соло&nbsp;— $19, до 10 человек&nbsp;— $99, до 50&nbsp;— $490, до 100&nbsp;— $890, до 250&nbsp;— $1&nbsp;990, больше&nbsp;— по договору. Платформа для <span class="nw">ИИ-сотрудников</span> оплачивается отдельно. <a href="/terms/ru/#refund">Возврат</a>&nbsp;— 14&nbsp;дней.</p></details>
+          <details><summary><span data-i18n="fq.q7">Можно ли всё сделать самим?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q7">Можно, но понадобятся специалисты: опросить сотрудников, разложить процессы, составить плейбук и запустить <span class="nw">ИИ-сотрудников</span>. Я веду весь путь&nbsp;— от первого интервью до запуска.</p></details>
+          <details><summary><span data-i18n="fq.q8">Это безопасно?</span><i class="fa-solid fa-plus"></i></summary><p data-i18n="fa.q8">Данные остаются вашими и хранятся в ЕС (Бельгия). Модели на них не обучаются, <span class="nw">ИИ-сотрудники</span> видят только нужные системы. Данные нельзя выпускать наружу? Установлю закрытый контур. Подробнее — в <a href="/privacy/ru/#security">политике конфиденциальности</a>.</p></details>
         </div>
         <div class="actions st d2 cta-v"><a class="btn btn-s" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span><i class="fa-solid fa-arrow-right"></i></a></div>
       </div>
@@ -2194,7 +2155,7 @@
     <div id="lead-done" hidden>
       <div class="done-i"><i class="fa-solid fa-check"></i></div>
       <h3 data-i18n="lead.thx">Спасибо!</h3>
-      <p class="sub" data-i18n="lead.thxs">Мы скоро свяжемся с вами.</p>
+      <p class="sub" data-i18n="lead.thxs">Скоро свяжусь с вами.</p>
       <button class="btn" type="button" data-lead-close style="width: 100%;">OK</button>
     </div>
     <!-- FR-SITE282: сервис отправки не принял заявку — честно и с письмом, где уже стоят данные -->
@@ -2251,7 +2212,7 @@
           <span class="tkx-n a" style="--x:81.5%;--y:21%"><i class="fa-solid fa-robot"></i></span><span class="tkx-n a" style="--x:81.5%;--y:46%"><i class="fa-solid fa-robot"></i></span><span class="tkx-n a" style="--x:81.5%;--y:71%"><i class="fa-solid fa-robot"></i></span>
           <span class="tkx-c" style="--x:18.5%" data-i18n="tkx.v1">Ваши данные</span><span class="tkx-c" style="--x:50%" data-i18n="tkx.v2">Своя модель</span><span class="tkx-c" style="--x:81.5%" data-i18n="tkx.v3">ИИ-сотрудники</span>
         </div>
-        <p class="tkx-pr"><b>$990</b><span data-i18n="tkx.per">один раз: устанавливаем<br>и передаём вам</span></p>
+        <p class="tkx-pr"><b>$990</b><span data-i18n="tkx.per">один раз: устанавливаю<br>и передаю вам</span></p>
       </div>
       <div class="tkx-b">
         <p class="tkx-m" data-i18n="tkx.sla">Неделя после получения доступов</p>
@@ -2282,7 +2243,7 @@
         <div class="lm-t">
           <span class="rg-a mt-me" role="img" aria-label="Andre AI"></span>
           <h2 class="lm-h" id="lm-h-hero" data-i18n="lm.a.h"><span class="l">Моя методология</span><span class="l pv">ИИ-трансформации</span></h2>
-          <p class="lm-lead" data-i18n="lm.a.p"><span class="nw">Сначала разбираемся в бизнесе,</span> <span class="nw">потом подключаем ИИ</span></p>
+          <p class="lm-lead" data-i18n="lm.a.p"><span class="nw">Сначала разбираюсь в бизнесе,</span> <span class="nw">потом подключаю ИИ</span></p>
         </div>
         <div class="lm-o"><ol class="mt" data-v="path">
           <li><button type="button" data-more="maturity"><span class="mt-d"></span><b data-i18n="lm.k1">Диагностика</b><small data-i18n="lm.a.1">35&nbsp;вопросов&nbsp;— и&nbsp;видно, с&nbsp;чего начать</small></button></li>
@@ -2309,7 +2270,7 @@
       <article class="lm-p" data-lm="mapping" hidden>
         <div class="lm-t">
           <h2 class="lm-h" id="lm-h-mapping" data-i18n="lm.s.h"><span class="l"><span class="pv">Рентген</span></span><span class="l">вашего <span class="go">бизнеса</span></span></h2>
-          <p class="lm-lead" data-i18n="lm.s.p">Вы рассказываете, как работаете, — и получается карта</p>
+          <p class="lm-lead" data-i18n="lm.s.p">Вы рассказываете, как работаете,&nbsp;— я составляю карту</p>
         </div>
         <div class="lm-o" data-v="xray"></div>
         <div class="lm-b"><p class="lm-n" data-i18n="lm.free1">Первый процесс — <b class="fr">бесплатно</b></p><a class="btn" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"><span data-i18n="lm.s.go">Разобрать первый процесс</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -2326,14 +2287,15 @@
           <button type="button" class="lm-nx" data-more="deploy"><span data-i18n="lm.k4">Внедрение</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
       </article>
 
-      <!-- Внедрение: ИИ-сотрудник сделал работу и ждёт решения — одна кнопка; работают только в Нейронии (FR-SITE339) -->
+      <!-- Внедрение: ИИ-сотрудник сделал работу и ждёт решения — одна кнопка. Где они работают, здесь не говорится (FR-SITE372; владелец
+           31.12: «мы не продаём Нейроний — это отдельно, мы будем вести туда, изначально не раскрываем»); «Подключу сам» — форма (FR-SITE373) -->
       <article class="lm-p" data-lm="deploy" hidden>
         <div class="lm-t">
           <h2 class="lm-h" id="lm-h-deploy" data-i18n="lm.d.h"><span class="l">Готовые к работе</span><span class="l pv">ИИ-сотрудники</span></h2>
-          <p class="lm-lead" data-i18n="lm.d.p">Запускаете в Нейронии, а пишут вам в Telegram, Slack или на почту</p>
+          <p class="lm-lead" data-i18n="lm.d.p">Делают работу и пишут вам в Telegram, Slack или на почту</p>
         </div>
         <div class="lm-o" data-v="notes"></div>
-        <div class="lm-b"><p class="lm-n"><span data-i18n="lm.d.help">Нужен человек?</span> <button type="button" class="lm-a" data-lead="Deploy help" data-lead-kind="deploy" data-i18n="lm.d.ask">Подключим</button></p><a class="btn" href="https://neuronium.ai/" target="_blank" rel="noopener"><span data-i18n="lm.nr">Открыть Нейроний</span><i class="fa-solid fa-arrow-right lm-out" aria-hidden="true"></i></a></div>
+        <div class="lm-b"><p class="lm-n"><span data-i18n="lm.d.help">Нужна помощь?</span> <button type="button" class="lm-a" data-lead="Deploy help" data-lead-kind="deploy" data-i18n="lm.d.ask">Подключу сам</button></p><a class="btn" href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"><span data-i18n="s10.cta">Начать <span class="pv">ИИ-трансформацию</span></span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
       </article>
     </div>
     <button type="button" class="lm-x" id="lm-x" aria-label="Закрыть" data-i18n-aria="close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
@@ -2398,8 +2360,8 @@
       cues: { ru: [[0.2,"По инструкции"],[0.82,"подключаете AI-сотрудников к"],[2.66,"своим рабочим системам."]],
               en: [[0.2,"Follow the instructions"],[1.12,"to connect your AI employees to"],[2.96,"the systems you already use."]] } },
     private: { label: { ru: "Закрытый контур", en: "Private deployment" }, src: { ru: "/assets/heads/ru/06-private.mp4", en: "/assets/heads/en/06-private.mp4" },
-      cues: { ru: [[0.3,"Если понадобится помощь, вы"],[1.74,"можете обратиться к моим коллегам."]],
-              en: [[0.18,"If you need help, you can"],[1.37,"reach out to my colleagues."]] } },
+      cues: { ru: [[0.21,"После запуска я помогаю"],[1.61,"вашей команде адаптироваться к"],[3.25,"работе с AI-сотрудниками."]],
+              en: [[0.24,"After launch, I help"],[1.32,"your team get comfortable"],[2.32,"working with AI employees."]] } },
     cases: { label: { ru: "Результаты", en: "Cases" }, src: { ru: "/assets/heads/ru/07-cases.mp4", en: "/assets/heads/en/07-cases.mp4" },
       cues: { ru: [[0.27,"Не знаете, с чего начать?"],[1.85,"Я больше 12 лет"],[3.19,"помогаю компаниям внедрять AI."],[5.01,"За это время я собрал сотни"],[7.09,"кейсов о том, как AI решает"],[9.01,"конкретные бизнес-задачи."],[11.03,"Возможно, вашу задачу я уже решал."]],
               en: [[0.21,"Not sure where to start?"],[1.51,"I've spent more than 12 years"],[3.09,"helping companies put AI to work."],[5.27,"Along the way, I've"],[6.21,"collected hundreds of case"],[7.47,"studies showing how AI"],[8.73,"solves specific business problems."],[11.03,"I may have already solved yours."]] } },
@@ -2435,7 +2397,7 @@
   function money(d, L) { return '$' + grp(Math.round(d), L); }
   function plural(n, f) { var d = n % 10, h = n % 100; return d === 1 && h !== 11 ? f[0] : d >= 2 && d <= 4 && (h < 12 || h > 14) ? f[1] : f[2]; }
   var TXT = {
-    ru: { req: 'По договору', contact: 'Связаться', from: 'от',
+    ru: { req: 'По договору', contact: 'Связаться', solo: 'Соло', staff: ' сотрудников', per: 'Один раз за всю компанию',
           emp: function (n, more) { return n + (more ? '+' : '') + ' ' + (more ? 'сотрудников' : plural(n, ['сотрудник', 'сотрудника', 'сотрудников'])); },
           ask: { strategy: ['Сначала бесплатная ИИ-\u2060диагностика?', 'С ней плейбук точнее. Онлайн, без звонков.', 'Сначала диагностика', 'Сразу к интервью'],
                  map: ['Сначала бесплатная ИИ-\u2060диагностика?', 'С ней карта процессов точнее. Онлайн, без звонков.', 'Сначала диагностика', 'Сразу к интервью'] },
@@ -2446,7 +2408,7 @@
                 loading: 'Загружаем кейсы…', fail: 'Кейсы не загрузились. Обновите страницу.', write: 'Написать Андрею' },
           path: { pick: 'ваш выбор', note: function (s, n) { return 'Вы выбрали: ' + s + (n ? ' · ' + n : '') + ' — '; }, cont: 'продолжить' },
           mw: { bad: 'Укажите Telegram (@username) или email' } },
-    en: { req: 'Custom', contact: 'Contact us', from: 'from',
+    en: { req: 'Custom', contact: 'Contact me', solo: 'Solo', staff: ' employees', per: 'One-time, for the whole company',
           emp: function (n, more) { return n + (more ? '+' : '') + (n === 1 && !more ? ' employee' : ' employees'); },
           ask: { strategy: ['Start with the free AI assessment?', 'It makes the playbook sharper. Online, no calls.', 'Assessment first', 'Straight to the interview'],
                  map: ['Start with the free AI assessment?', 'It makes the process map sharper. Online, no calls.', 'Assessment first', 'Straight to the interview'] },
@@ -2482,14 +2444,14 @@
     'tkx.v0': 'Your company', 'tkx.v1': 'Your data', 'tkx.v2': 'Your model', 'tkx.v3': 'AI employees',
     'tkx.h': '<span class="l">Turnkey AI</span><span class="l pv">in your own cloud</span>',
     'tkx.lead': 'When your data can’t leave the company',
-    'tkx.per': 'one-time: we install it<br>and hand it over to you',
+    'tkx.per': 'one-time: I install it<br>and hand it over to you',
     'tkx.sla': 'One week after we get access',
-    'tkx.go': 'Have us <span class="pv">set it up</span>',
+    'tkx.go': 'Set it up <span class="pv">for me</span>',
     /* page:more-en:start */
     'more': 'Learn more',
     'lm.k1': 'Assessment', 'lm.k2': 'Mapping', 'lm.k3': 'Playbook', 'lm.k4': 'Deployment',
     'lm.a.h': '<span class="l">My AI transformation</span><span class="l pv">methodology</span>',
-    'lm.a.p': '<span class="nw">First we get to know your business,</span> <span class="nw">then we bring in AI</span>',
+    'lm.a.p': '<span class="nw">First I get to know your business,</span> <span class="nw">then I bring in AI</span>',
     'lm.a.1': '35 questions show you where to start',
     'lm.a.2': 'Your team’s answers become a process map',
     'lm.a.3': 'The plan: what AI does and what people decide',
@@ -2499,35 +2461,34 @@
     'lm.m.p': 'Seven questions give you a rough index right here',
     'lm.m.n': 'Your exact index and first steps', 'lm.m.go': 'Take the assessment',
     'lm.s.h': '<span class="l">An <span class="pv">X-ray</span></span><span class="l">of your <span class="go">business</span></span>',
-    'lm.s.p': 'You describe how you work, and we turn it into a map',
+    'lm.s.p': 'You describe how you work, and I turn it into a map',
     'lm.s.go': 'Map your first process',
     'lm.p.h': '<span class="l pv">AI transformation</span><span class="l">playbook</span>',
     'lm.p.go': 'Get your playbook',
     'lm.d.h': '<span class="l">Ready-to-work</span><span class="l pv">AI employees</span>',
-    'lm.d.p': 'Launch them in Neuronium, then chat on Telegram, Slack or email',
-    'lm.d.help': 'Need a human?', 'lm.d.ask': 'We’ll set it up',
-    'lm.nr': 'Open Neuronium',
+    'lm.d.p': 'They do the work and message you on Telegram, Slack or email',
+    'lm.d.help': 'Need a hand?', 'lm.d.ask': 'I’ll set it up',
     /* page:more-en:end */
     's7.k': 'Cases', 's7.h': '<span class="l">Find <span class="go">your task</span></span><span class="l">and how <span class="pv">AI solves</span> it</span>',
     'cs.ph': 'Describe your task',
     'c1': 'AI agent answers inbound leads', 'c2': 'AI agent handles routine questions', 'c3': 'AI agent drafts the content plan', 'c4': 'AI agent reconciles payments', 'c5': 'AI agent onboards newcomers',
     'c6': 'AI agent watches the stock', 'c7': 'AI agent reviews contracts', 'c8': 'AI agent builds the reports', 'c9': 'AI agent plans deliveries',
-    's8.k': 'Pricing', 's8.h': '<span class="l"><span class="go">Pay once</span> for the plan<span class="hc">,</span></span><span class="l"><span class="pv">then</span> for the work</span>', 's8.step1': 'Team size',
-    'pb.free': 'free', 'pb.s1': 'Assessment and first process', 'pb.d1': 'Try it on your own work',
-    'pb.per': 'one-time', 'pb.s2': 'Analysis and plan', 'pb.i1': 'Process map', 'pb.i2': 'Playbook', 'pb.i3': '<span class="lw"><span class="nw">Ready-to-work</span> </span><span class="nw">AI employees</span>', 'pb.i4': 'in Neuronium',
-    'pb.solo': 'Solo', 'pb.pm': 'a month and up', 'pb.s3': 'AI employees at work', 'pb.d3': 'In Neuronium, with usage-based credits',
+    's8.k': 'Pricing', 's8.h': '<span class="l"><span class="go">Try it</span> first<span class="hc">,</span></span><span class="l"><span class="pv">decide</span> later</span>',
+    'pb.one': 'First process', 'pb.ask': 'How many employees?', 'pb.free': 'Free', 'pb.d1': 'Try it on your own work', 'pb.go': 'Start <span class="pv">for free</span>',
+    'pb.f1': 'AI maturity index', 'pb.f2': 'An interview about your work', 'pb.f3': 'A map of your first process',
+    'pb.i1': 'A map of every process', 'pb.i2': 'AI transformation playbook', 'pb.i3': '<span class="nw">Ready-to-work</span> <span class="nw">AI employees</span>',
     's9.h': '<span class="l">From <span class="go">AI assessment</span></span><span class="l">to <span class="pv nw">AI employees</span></span>',
     'fq.q1': "What is AI transformation?", 'fa.q1': "AI employees do the routine work, and your people make the decisions. You pay once for the analysis and the plan: a process map, a playbook and AI employees for every process. It’s all yours to keep.",
     'fq.q2': "What are AI employees?", 'fa.q2': "AI agents with a role, like someone on your staff: their own tasks, skills, access to the systems they need and a manager from your team. A skill is one piece of work with a clear result: build a report, answer a customer.",
     'fq.q3': "Who manages them?", 'fa.q3': "Your people do. The playbook includes a new org chart: how many people you have now, which AI employees join and who manages whom. You assign the roles.",
     'fq.q4': "Where do I start?", 'fa.q4': "With the free AI maturity assessment: 35&nbsp;questions. Then team interviews, an <span class=\"nw\">as-is</span> process map and the playbook: which AI employees to add and in what order. Your first process is free.",
-    'fq.q5': "How do they start working?", 'fa.q5': "You launch them in Neuronium in one click and connect your systems: they come ready to work. They message you on Telegram, Slack or email. Need a human? My team will set it up.",
-    'fq.q6': "How much does it cost?", 'fa.q6': "Analysis and plan, one-time: $19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, custom above that. AI employees in Neuronium start at $59 a month. <a href=\"/terms/#refund\">Money back</a> within 14 days of payment.",
-    'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, map your processes, build the playbook and launch AI employees. We guide you the whole way, from the first interviews to launch.",
-    'fq.q8': "Is it secure?", 'fa.q8': "Your data stays yours: it’s stored in the EU (Belgium), models aren’t trained on it, and AI employees see only the systems they need. If your data can’t leave the company, we set up a private deployment. More in the <a href=\"/privacy/#security\">Privacy Policy</a>.",
+    'fq.q5': "How do they start working?", 'fa.q5': "You switch them on in one click and connect your systems: they come ready to work. They message you on Telegram, Slack or email. Need a hand? I’ll set them up myself.",
+    'fq.q6': "How much does it cost?", 'fa.q6': "Analysis and plan, one-time for the whole company: $19 solo, $99 up to 10 people, $490 up to 50, $890 up to 100, $1,990 up to 250, custom above that. The platform AI employees run on is billed separately. <a href=\"/terms/#refund\">Money back</a> within 14 days.",
+    'fq.q7': "Can we do it all ourselves?", 'fa.q7': "You can, but you’ll need specialists to interview your people, map your processes, build the playbook and launch AI employees. I guide you the whole way, from the first interview to launch.",
+    'fq.q8': "Is it secure?", 'fa.q8': "Your data stays yours: it’s stored in the EU (Belgium), models aren’t trained on it, and AI employees see only the systems they need. If your data can’t leave the company, I’ll set up a private deployment. More in the <a href=\"/privacy/#security\">Privacy Policy</a>.",
     's10.l1': 'Scale <span class="go">your business</span><span class="hc">,</span>', 's10.l2': 'not <span class="pv">your headcount</span>', 's10.p': 'Your assessment and first process are <b class="fr">free</b>', 's10.cta': 'Start <span class="pv">AI transformation</span>',
     'legal.privacy': 'Privacy Policy', 'legal.terms': 'Terms of Use',
-    'ph.name': 'Your name', 'ph.email': 'Your email *', 'lead.err': 'Please enter a valid email.', 'lead.btn': 'Contact me', 'lead.thx': 'Thank you!', 'lead.thxs': 'We’ll contact you soon.',
+    'ph.name': 'Your name', 'ph.email': 'Your email *', 'lead.err': 'Please enter a valid email.', 'lead.btn': 'Contact me', 'lead.thx': 'Thank you!', 'lead.thxs': 'I’ll be in touch soon.',
     'lead.fail': 'Not sent', 'lead.fails': 'The sending service isn’t responding. Email admin@andre.technology — the button opens a message with your details.', 'lead.mail': 'Open email',
     'mw.t': 'Message Andre', 'mw.c': 'Telegram or email', 'mw.cph': '@username or you@company.com',
     'mw.m': 'Message', 'mw.mph': 'Tell me about your task', 'mw.send': 'Send', 'mw.ok': 'Sent. I’ll reply personally.', 'mw.again': 'Send another message', 'mw.tg': 'Or message me on Telegram',
@@ -2555,10 +2516,10 @@
           emp: 'Team size', pkgs: 'Packages', csearch: 'Search cases', find: 'Search', cases: 'Cases', social: 'Social media' }
   };
   var LEAD_TXT = {
-    ru: { early: ['Скоро запуск', 'Оставьте email — пришлём ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Цена по договору', 'Оставьте контакт — пришлю расчёт для вашей компании.'],
-          deploy: ['Помощь с внедрением', 'Оставьте контакт — мои коллеги помогут подключить ИИ-сотрудников к вашим системам.'], sending: 'Отправка…' },
+    ru: { early: ['Скоро запуск', 'Оставьте email — пришлю ранний доступ.'], base: ['Оставьте контакт', 'Я свяжусь с вами и всё расскажу.'], quote: ['Цена по договору', 'Оставьте контакт — пришлю расчёт для вашей компании.'],
+          deploy: ['Помощь с внедрением', 'Оставьте контакт — сам подключу ИИ-сотрудников к вашим системам.'], sending: 'Отправка…' },
     en: { early: ['Coming soon', 'Leave your email to get early access.'], base: ['Leave your contact details', 'I’ll get back to you with the answers.'], quote: ['Custom pricing', 'Leave your contact details and I’ll send a quote for your company.'],
-          deploy: ['Help with setup', 'Leave your contact details, and my colleagues will help connect AI employees to your systems.'], sending: 'Sending…' }
+          deploy: ['Help with setup', 'Leave your contact details and I’ll connect AI employees to your systems myself.'], sending: 'Sending…' }
   };
   var UI = { ru: { listen: 'Послушать', title: 'ИИ-трансформация бизнеса | Andre AI Technologies' }, en: { listen: 'Listen', title: 'AI Transformation of Your Business | Andre AI Technologies' } };
   if (PAGE.title) { UI.ru.title = PAGE.title.ru; UI.en.title = PAGE.title.en; }
@@ -2582,7 +2543,7 @@
 
   function rr(el) { var r = el.getBoundingClientRect(), c = CV(); return { left: (r.left - c.x) / c.k, top: (r.top - c.y) / c.k, width: r.width / c.k, height: r.height / c.k }; }
   var slides = $$('.slide'), ORDER = slides.map(function (s) { return s.id; });
-  var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, emp: 10, mwOpen: false, cxOpen: false, lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
+  var state = { lang: root.lang === 'en' ? 'en' : 'ru', muted: true, i: 0, busy: false, emp: 0, paid: false, mwOpen: false, cxOpen: false, lead: 'General', leadOpen: false, leadGen: 0, pos: null, headKind: 'big', side: 'left' };
   var BASE = null, BASE_PH = null, DICT = PAGE.base === 'ru' ? EN : {};
   function t(k) { return state.lang === PAGE.base ? BASE[k] : (DICT[k] != null ? DICT[k] : BASE[k]); }
 
@@ -2797,7 +2758,7 @@
     if (dx == null) { vb = sc0 ? { l: (cw - w0) / 2, r: (cw + w0) / 2 } : visBox(vis); dx = deskDx(sp, txt, vis, sc0 ? vb : { l: 0, r: vb.r - vb.l }); }
     if (Math.abs(dx) > 0.5) sp.style.left = Math.round(dx) + 'px';
     var Wf = fr.offsetWidth, g = parseFloat(getComputedStyle(sp).columnGap) || 0, te = frOff(txt, fr).x + txt.offsetWidth;
-    if (sc0) vis.style.width = Math.round(Math.min(44 * rem, Math.max(Wf - te - 2 * g, Math.min(28 * rem, Wf - te - g - 12)))) + 'px';
+    if (sc0) vis.style.width = Math.round(Math.min(48 * rem, Math.max(Wf - te - 2 * g, Math.min(28 * rem, Wf - te - g - 12)))) + 'px';
     vb = sc0 ? { l: 0, r: vis.offsetWidth } : visBox(vis);
     var w = vb.r - vb.l, x = Math.max(te + g, Math.min((te + Wf - w) / 2, Wf - 12 - w)), mx = Math.round(x - (frOff(vis, fr).x + vb.l));
     if (Math.abs(mx) > 0.5) vis.style.left = mx + 'px';
@@ -2881,7 +2842,6 @@
     list.forEach(function (a) { deskVt(a[0], a[1], a[2], deskTE - X(a)); });
     list.forEach(function (a) { if (path.indexOf(a) < 0) radClear(a[2]); });
     if (!path.length) return;
-    pkFit(false);
     var a = path[0], pbx = a[2].querySelector('.pbx'), bub = $('#bubble-probe'); if (!pbx || !bub) return;
     var b = rr(bub), p = frOff(pbx, a[0].closest('.frame')), over = p.y + pbx.offsetHeight - (b.top - 18);
     if (p.x + pbx.offsetWidth > b.left - 18 && over > 0.5) path.forEach(function (q) { deskBub(q[2], q[2].querySelector('.pbx')); });
@@ -3038,9 +2998,9 @@
      На четырёх экранах всё одинаково: сцена продолжается (FR-SITE207). Отступы ставит mobLayout — sp._air: над группой, над вкладками, над кнопкой */
   function pathAir(it, o, low) {
     var fr = o.sp.closest('.frame'), Y = function (e) { return frOff(e, fr).y; }, px = function (e, k) { return parseFloat(getComputedStyle(e)[k]) || 0; }, pk = $('.pbx-pick', o.pbx), st = $('.pbx-stage', o.pbx),
-        cp = $('.pbx-cap', o.pbx), B = $$('button', pk), lb = B[B.length - 1].lastElementChild, h0 = st.offsetHeight, ph = h0, w = [1.1, 1, 1.1, 0.8, low ? 0.6 : 1],
+        cp = $('.pbx-cap', o.pbx), h0 = st.offsetHeight, ph = h0, w = [1.1, 1, 1.1, 0.8, low ? 0.6 : 1],
         top = hdInk(), bot = low ? rr($('#bubble-probe')).top - RINGP : ctaY(o.cv.firstElementChild), t = hdTxt(o.txt, Y), P, G, m, r, cut;
-    P = [t, [Y(B[0].firstElementChild), txInk(lb, Y(lb))[1]], [Y(st) + 3, Y(st) + ph - 3], txInk(cp, Y(cp))]; G = airCol(top, bot, P, w);
+    P = [t, [Y(pk), Y(pk) + pk.offsetHeight], [Y(st) + 3, Y(st) + ph - 3], txInk(cp, Y(cp))]; G = airCol(top, bot, P, w);
     if (G.u < AIRN && (cut = Math.min(ph - pathPm(o.pbx), Math.ceil((AIRN - G.u) * G.w))) > 0) { ph -= cut; P[2][1] -= cut; P[3][0] -= cut; P[3][1] -= cut; G = airCol(top, bot, P, w); }
     m = [Math.max(0, px(o.sp, 'marginTop') + top + G[0] - t[0]), px(o.vis, 'marginTop') + G[1] - (P[1][0] - P[0][1]), px(pk, 'marginBottom') + G[2] - (P[2][0] - P[1][1]), px(cp, 'marginTop') + G[3] - (P[3][0] - P[2][1])];
     r = m.map(Math.round); m = m[0] + m[1] + m[2] + m[3] - r[0] - r[1] - r[2] - r[3] + G[4] - (Y(cp) + cp.offsetHeight - (h0 - ph) - P[3][1]);
@@ -3060,6 +3020,24 @@
     sp.style.marginTop = Math.max(0, Math.round((parseFloat(sp.style.marginTop) || 0) + top + G[0] - P[0][0])) + 'px';
     E.forEach(function (e, i) { e.style[K[i]] = ((parseFloat(getComputedStyle(e)[K[i]]) || 0) + G[i + 1] - (P[i + 1][0] - P[i][1])).toFixed(1) + 'px'; });
     if (!low) { cv.style.marginTop = '0px'; cv.style.marginTop = (bot - Y(cv.firstElementChild)) + 'px'; }
+  }
+  /* кейсы (FR-SITE374): заголовок — ленты снимков — поиск. Снимок — сколько есть места: на высоком телефоне две ленты, на невысоком одна, но
+     крупная (две были бы с марку), карточка — не шире 0,9 экрана */
+  function csAir(sp, vis, cv) {
+    var fr = sp.closest('.frame'), Y = function (e) { return frOff(e, fr).y; }, q = $('.mq', vis), a = cv.firstElementChild, W = SW(), top = hdInk(), bot = ctaY(a),
+        t = hdTxt(sp, Y), free = bot - top - (t[1] - t[0]) - 3 * 30, two = free >= 2 * 136 + 10, mh = two ? Math.min(W > 600 ? 190 : W * 0.45, (free - 10) / 2) : Math.min(W * 0.5, free), P, G;
+    q.classList.toggle('mq1', !two); q.style.setProperty('--mh', Math.max(108, Math.floor(mh)) + 'px'); sp.style.rowGap = '0px';
+    t = hdTxt(sp, Y); P = [t, [Y(q), Y(q) + q.offsetHeight]]; G = airCol(top, bot, P, [1.1, 1, 1]);
+    sp.style.marginTop = Math.max(0, Math.round((parseFloat(sp.style.marginTop) || 0) + top + G[0] - t[0])) + 'px';
+    vis.style.marginTop = ((parseFloat(getComputedStyle(vis).marginTop) || 0) + G[1] - (P[1][0] - t[1])).toFixed(1) + 'px';
+    cv.style.marginTop = '0px'; cv.style.marginTop = (bot - Y(a)) + 'px';
+  }
+  /* компьютер: ленты целиком над кружком — где он выше их низа, они поднимаются */
+  function csUp() {
+    var q = $('#cases .mq'), b = $('#bubble-probe'), over; if (!q || CV().m) return;
+    q.classList.remove('mq1'); q.style.removeProperty('--mh'); q.parentNode.style.top = ''; if (!b || !b.offsetWidth) return;
+    over = frOff(q, q.closest('.frame')).y + q.offsetHeight - (rr(b).top - RINGP - 14);
+    if (over > 0) q.parentNode.style.top = -Math.ceil(over) + 'px';
   }
   /* поджатие снято — зазоры, отступ под надзаголовком и высота радара из стилей (перед каждой раскладкой) */
   function liftOff(sp) { var k = $('.kicker', sp), rd = $('#radar', sp); sp.style.rowGap = ''; if (k) k.style.marginBottom = ''; if (rd) { rd.style.maxHeight = ''; $$('.lvnow, .lvbar, .rd-cap', sp).forEach(function (e) { e.style.margin = ''; }); } }
@@ -3114,7 +3092,6 @@
       .filter(function (o) { return o.vis && o.txt && o.pbx; });
     it.forEach(function (o) { ['--ph', '--pkm', '--cpm'].forEach(function (k) { o.pbx.style.removeProperty(k); }); o.txt.style.minHeight = ''; o.sp._vm = o.sp._air = null; liftOff(o.sp); });
     if (!it.length || !phone) return;
-    pkFit(true);
     var th = 0, o = it[0], fr = o.sp.closest('.frame'), bt = bubTop(o.sl), low = lowPh();
     if (low) it.forEach(function (q) { if (ctaBot(q.sl, q.cv, true) == null) low = false; });
     it.forEach(function (q) { th = Math.max(th, q.txt.offsetHeight); });
@@ -3214,6 +3191,7 @@
            встал — кнопка снова в ряд кружка (её место отсчитывается от группы) */
         if (sp._air) { sp.style.marginTop = sp._air[0] + 'px'; vis.style.marginTop = sp._air[1] + 'px'; if (low) ctaBot(sl, cv0, true); else cv0.style.marginTop = sp._air[2] + 'px'; return; }
         if (airPh() && sl.id === 'maturity') { matAir(sp, vis, cv0, low); if (low) ctaBot(sl, cv0, true); return; }
+        if (sl.id === 'cases' && CTAV && bubTop(sl) != null) { csAir(sp, vis, cv0); return; }
         if (CTAV && sl && !sl.classList.contains('sc-s')) ctaLift(sl, sp, txt, vis, cv0);
         var lim0 = fr.clientHeight - parseFloat(getComputedStyle(fr).paddingBottom), bot = function () {
               var mb = 0, c, q; for (q = 0; q < sp.children.length; q++) { c = sp.children[q]; if (c.offsetHeight) mb = Math.max(mb, off(c) + c.offsetHeight); } return mb; },
@@ -3261,53 +3239,28 @@
       if (sh > 0) { sp.style.marginTop = sh + 'px'; var ov2 = fr.scrollHeight - fr.clientHeight; if (ov2 > 0) sp.style.marginTop = Math.max(0, sh - ov2) + 'px'; }
     });
     deskTE = deskTY = null;
-    if (vts.length) deskVts(vts); else if (!phone) root.classList.remove('pk-col');
+    if (vts.length) deskVts(vts);
     var prR = $('#pricing .pr-r'), fqR = $('#faq .fq-r');
     [prR, fqR].forEach(function (e) { if (e) e.style.left = e.style.width = ''; });
-    deskText($('#cases .cases-h'), $('#cases .cases-vis')); deskText($('#pricing .pr-h')); deskText($('#faq .fq-l')); faqTop();
+    deskText($('#cases .cases-h'), $('#cases .cases-vis')); deskText($('#pricing .pr-h')); deskText($('#faq .fq-l')); faqTop(); csUp();
     if (G && !phone && SW() >= 1024) { if (prR) deskSide(prR.parentNode, $('#pricing .pr-h'), prR); if (fqR) deskSide(fqR.parentNode, $('#faq .fq-l'), fqR, true); }
     /* низ пар пересчитан — кружку открытого экрана заново решаем, есть ли под ним место */
     if (G) bubCls(state.i, state.headKind, true);
     pbxRefit();
-  }
-  /* вкладки функций (FR-SITE210; владелец 04.12, ночь: «разработка, например, троеточие. Такого быть не должно, там троеточия
-     никакого»): подписи — целиком. Самую длинную меряем пробной строкой тем же шрифтом, ничего не переключая: на компьютере влезает в
-     ряд со значком (значок до 14 px, зазор и поля кнопки) — вкладки в ряд, нет — значок над словом (html.pk-col), как на телефоне; не
-     влезает и так — кегль меньше (--pkf, не мельче 7 px). Телефон — до 11 px без разрядки, подпись — на всю ширину вкладки без полей кнопки
-     (FR-SITE327, ред. FR-SITE316: 10 px с разрядкой 0,02em; персоны 14.12 и 16.12: подписи вкладок мельче всего текста экрана; владелец
-     02.12: «всё мелко, ничего не видно») */
-  function pkFit(phone) {
-    var picks = $$('.sc-s .pbx-pick'), p = picks[0], b = p && p.querySelector('button'); if (!b) return;
-    picks.forEach(function (x) { x.style.removeProperty('--pkf'); });
-    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, bw = (p.clientWidth - 4 * (parseFloat(getComputedStyle(p).columnGap) || 0)) / 5,
-        lab = $$('button > span', p).map(function (x) { return x.textContent; }), pr = document.createElement('span');
-    pr.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;text-transform:uppercase;font-weight:600;font-family:' + getComputedStyle(b).fontFamily;
-    p.appendChild(pr);
-    var tw = function (fs, ls) { var m = 0; pr.style.fontSize = fs + 'px'; pr.style.letterSpacing = ls + 'em'; lab.forEach(function (t) { pr.textContent = t; m = Math.max(m, pr.offsetWidth); }); return m + 1; },
-        col = phone || tw(10.5, 0.06) + 14 + 1.15 * rem > bw, fs = phone ? 11 : 9.5, w = col ? tw(fs, phone ? 0 : 0.04) : 0,
-        room = bw - (phone ? 0.2 : 0.4) * rem;
-    p.removeChild(pr);
-    if (!phone) root.classList.toggle('pk-col', col);
-    /* телефон (FR-SITE368): колонка — по длинному из двух своих слов, между колонками — не меньше 12 px; под это и кегль, до 11 px */
-    if (phone && SW() <= 600 && CTAV) { p.appendChild(pr); var all = lab, j; w = 0; for (j = 0; j < 5; j++) { lab = [all[j], all[j + 5]]; w += tw(11, 0) - 1; } p.removeChild(pr); room = p.clientWidth - 48; }
-    if (col && w > room) { var f = Math.max(7, Math.floor(fs * room / w * 10) / 10); picks.forEach(function (x) { x.style.setProperty('--pkf', f + 'px'); }); }
   }
   /* размер сцены поменялся (новая раскладка — окно, масштаб, шрифт, язык) — собрать её заново под новый размер (FR-SITE249; владелец
      06.12: «когда на вебе меняю масштаб экрана, то все прямоугольники и прочее элементы плохо летят куда-то, а не плавно адаптируются
      красиво вместе с линиями»). Сцена прошла — сразу её итог, и без переходов (.now): карточки, линии, подписи и системы встают на
      новые места разом — раньше карточки ИИ-сотрудника переезжали к своим местам за секунду (переход .mv), сцена «разлеталась». Сцена
      ещё идёт и окно меняет посетитель (событие resize меньше секунды назад, rzAt) — тоже сразу итог: так при каждом шаге перетаскивания
-     рисунок просто перестраивается, а не начинается заново; иначе (шрифт пришёл позже) — сначала, чтобы её увидели целиком. Края
-     вкладок над сценой (pkEdge, FR-SITE267) — тоже часть размера: шрифт пришёл позже, вкладки стали шире или уже — сцена собирается
-     под новые края (_e — края, под которые она собрана) */
+     рисунок просто перестраивается, а не начинается заново; иначе (шрифт пришёл позже) — сначала, чтобы её увидели целиком */
   var rzAt = -1e9;
-  function pkKey(st) { var e = pkEdge(st.offsetWidth); return Math.round(e.l) + ':' + Math.round(e.r); }
   function pbxRefit() {
     if (!PB || PB._w == null) return;
     var st = PB.querySelector('.pbx-stage');
-    if (!st || (Math.abs(st.offsetWidth - PB._w) < 1 && Math.abs(st.offsetHeight - PB._h) < 1 && PB._e === pkKey(st))) return;
+    if (!st || (Math.abs(st.offsetWidth - PB._w) < 1 && Math.abs(st.offsetHeight - PB._h) < 1)) return;
     if (!PB._done && Date.now() - rzAt > 1000) { pbxPlay(pbxI, ''); return; }
-    var sc = PB, S = scOf(); pbxClear(); sc.classList.remove('swap'); sc.classList.add('now'); sc._w = st.offsetWidth; sc._h = st.offsetHeight; sc._e = pkKey(st);
+    var sc = PB, S = scOf(); pbxClear(); sc.classList.remove('swap'); sc.classList.add('now'); sc._w = st.offsetWidth; sc._h = st.offsetHeight;
     S.build(); S.end(); sc._done = true; void sc.offsetWidth;
     requestAnimationFrame(function () { sc.classList.remove('now'); });
   }
@@ -3336,6 +3289,12 @@
     });
     $('#orbit-lab').innerHTML = lab;
   }
+  /* снимки лент (0,7 МБ) грузятся не с первым экраном, а когда до «Кейсов» осталось два экрана; грузится картинка — проявляется */
+  function mqLoad(i) {
+    var c = ORDER.indexOf('cases'), L = c < 0 || Math.abs(i - c) > 2 ? [] : $$('.mc img[data-src]');
+    L.forEach(function (m) { m.src = m.getAttribute('data-src'); m.removeAttribute('data-src'); });
+  }
+  $$('.mq').forEach(function (m) { m.addEventListener('load', function (e) { e.target.classList.add('in'); }, true); });
   function buildMarquee() {
     $$('.mq-track').forEach(function (tr) {
       var base = $$(':scope > *', tr), guard = 0;
@@ -3561,11 +3520,11 @@
     ru: { m0: 'Беру у вас интервью', m1: 'Ваш рассказ становится картой процесса', p0: 'Вместе ищем точки автоматизации',
           p1: 'ИИ берёт задачи, люди — решения', p2: 'Собираю задачи в ИИ-сотрудника',
           d0: 'У каждой задачи — своя система', d1: 'ИИ-сотрудник сам берёт из них данные', c0: 'Всё то же — внутри вашего контура',
-          c1: 'Модель тоже ваша', c2: 'Наружу не уходит ничего', c3: 'Мы устанавливаем и передаём вам' },
+          c1: 'Модель тоже ваша', c2: 'Наружу не уходит ничего', c3: 'Устанавливаю и передаю вам' },
     en: { m0: 'I interview your team', m1: 'Your story becomes a process map', p0: 'Together we find automation opportunities',
           p1: 'AI does the work, people make the decisions', p2: 'I assemble the tasks into an AI employee',
           d0: 'Every task gets its own system', d1: 'The AI employee pulls data from all of them', c0: 'The same team, now inside your walls',
-          c1: 'The model is yours too', c2: 'Nothing gets out', c3: 'We install it and hand it over to you' } };
+          c1: 'The model is yours too', c2: 'Nothing gets out', c3: 'I install it and hand it over to you' } };
   var pbxI = 0, pbxT = [], pbxR = [], pbxLang = '', PB = null, PBXI = { h: 'fa-user', a: 'fa-robot', s: 'fa-cube' };
   /* PB — сцена на экране; pq / pqa — поиск внутри неё (части у сцен одинаковые, без id). pbxR — кадры анимаций (кольцо, числа) */
   function pq(q) { return PB.querySelector(q); }
@@ -3577,18 +3536,14 @@
   function fx(v) { return (+v).toFixed(1); }
   /* значок: сплошной (fa-solid) или знак бренда, если класс задан целиком */
   function faI(c) { return c.indexOf(' ') > 0 ? c : 'fa-solid ' + c; }
-  /* вкладки десяти функций — сверху каждой из четырёх сцен (FR-SITE200): значок и слово; подпись при наведении — функция и процесс */
+  /* функция — одна кнопка над каждой из четырёх сцен (FR-SITE371), выбор у них общий: на кнопке — значок и название, в списке — все десять */
   function pbxPick() {
-    var els = $$('.pbx-pick'); if (!els.length) return;
-    if (pbxLang !== state.lang) {
-      pbxLang = state.lang;
-      var h = PBX.map(function (d, i) {
-        var L = d[state.lang], nm = pbxEsc(L.n + ' · ' + L.p);
-        return '<button type="button" role="radio" data-i="' + i + '" aria-label="' + nm + '" title="' + nm + '"><i class="fa-solid ' + d.ic + '" aria-hidden="true"></i><span>' + pbxEsc(L.n) + '</span></button>';
-      }).join('');
-      els.forEach(function (el) { el.innerHTML = h; });
-    }
-    els.forEach(function (el) { $$('button', el).forEach(function (b, i) { b.setAttribute('aria-checked', i === pbxI ? 'true' : 'false'); b.tabIndex = i === pbxI ? 0 : -1; }); });
+    var L = state.lang, D = PBX[pbxI]; if (pbxLang === L + pbxI) return; pbxLang = L + pbxI;
+    $$('.pbx-pick').forEach(function (el) {
+      var b = $('.pk-b', el), row = function (d) { return '<i class="fa-solid ' + d.ic + '" aria-hidden="true"></i><span>' + pbxEsc(d[L].n) + '</span>'; };
+      b.innerHTML = row(D) + '<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>'; b.setAttribute('aria-label', ARIA[L].pbxpick + ': ' + D[L].n);
+      pkFill(el, PBX.map(function (d, i) { return [i, row(d)]; }), pbxI);
+    });
   }
   /* рассказ с размеченными словами-действиями: класс — кто делает (оранжевый — человек, серый — система) */
   function pbxMarked(L) {
@@ -3781,21 +3736,10 @@
     $$('#playbook .pbx-stage, #deploy .pbx-stage, #private .pbx-stage').forEach(function (e) { if (e.offsetWidth) { W = Math.min(W, e.offsetWidth); H = Math.min(H, e.offsetHeight); } });
     return agMid(W, H);
   }
-  /* края вкладок над сценой (FR-SITE267; владелец 06.12 про «Сопровождение»: «не надо так линии и артефакты слева прям ужимать, дай
-     простор если возможно до границ меню сверху»): от левого края значка или слова в первой колонке вкладок до правого края в последней —
-     в координатах сцены (вкладки и сцена — в одной .pbx и во всю её ширину; offsetLeft — по раскладке, без сдвига анимации смены
-     экрана). До этих краёв расходятся карточки «Плейбука», системы «Установки» и артефакты «Сопровождения» — ИИ-сотрудник посередине,
-     связи к нему длиннее. Вкладок нет — края сцены */
-  function pkEdge(W) {
-    var p = PB && pq('.pbx-pick'), st = PB && pq('.pbx-stage'), l = W, r = 0;
-    if (p && st) $$('button', p).forEach(function (b) {
-      for (var i = 0; i < b.children.length; i++) {
-        var c = b.children[i], x = b.offsetLeft + c.offsetLeft - st.offsetLeft; if (!c.offsetWidth) continue;
-        l = Math.min(l, x); r = Math.max(r, x + c.offsetWidth);
-      }
-    });
-    return r > l ? { l: Math.max(0, l), r: Math.min(W, r) } : { l: 0, r: W };
-  }
+  /* края, к которым расходится сцена (FR-SITE267; владелец 06.12 про «Сопровождение»: «не надо так линии и артефакты слева прям ужимать,
+     дай простор»): карточки «Плейбука», системы «Внедрения» и стена контура — почти во всю ширину сцены, ИИ-сотрудник посередине. До
+     FR-SITE371 это были края десяти вкладок над сценой */
+  function pkEdge(W) { var d = SW() < 1024 ? 0 : W / 30; return { l: d, r: W - d }; }
   /* не до самых краёв (FR-SITE268; владелец 06.12, ночь: «линии можно и поправее а артефакты тоже правее то есть короче расстояние…
      чуть сократи расстояния и везде также»): схемы расходятся на долю PKF пути от середины сцены до края вкладок — связи короче, а
      простор, о котором просил FR-SITE267, остаётся; одна доля у карточек, систем и артефактов и на всех размерах */
@@ -3819,9 +3763,16 @@
     return g;
   }
   /* карточка на телефоне встаёт значком над словами (.vt): слова гаснут, пока она едет на место, и проступают уже в новом виде */
-  function agVt(nd, now) {
+  /* подпись — в две строки целыми словами: кегль — по длинной из них (шрифт моноширинный: знак — 0,6 кегля), w — место под подпись. Узкие
+     телефон и окно, «Опубликовать и ответить» (FR-SITE371) */
+  function agFs(n, w) {
+    var W = n.textContent.split(' '), k = 99, i; n.style.fontSize = '';
+    for (i = 1; i <= W.length; i++) k = Math.min(k, Math.max(W.slice(0, i).join(' ').length, W.slice(i).join(' ').length));
+    i = w / (0.6 * k); if (i < parseFloat(getComputedStyle(n).fontSize)) n.style.fontSize = i.toFixed(2) + 'px';
+  }
+  function agVt(nd, now, cw) {
     /* у значка над словами свой кегль и перенос (.vt) — подгонка по прежней ширине (pbxNmFit) снимается */
-    var n = nd.querySelector('.nm'), go = function () { nd.classList.add('vt'); if (n) n.style.fontSize = ''; };
+    var n = nd.querySelector('.nm'), go = function () { nd.classList.add('vt'); if (n) agFs(n, cw - 14.5); };
     if (now) { go(); return; }
     nd.classList.add('vf'); pbxLater(function () { go(); nd.classList.remove('vf'); }, 650);
   }
@@ -3882,7 +3833,7 @@
     pqa('.pbx-tb [data-e]').forEach(function (e) { e.classList.remove('on'); });
     tbs.forEach(function (nd, q) {
       nd.classList.add('mv'); nd.style.left = fx(g.C[q].x - g.cw / 2) + 'px'; nd.style.top = fx(g.C[q].y - g.rh / 2) + 'px';
-      nd.style.width = fx(g.cw) + 'px'; nd.style.height = fx(g.rh) + 'px'; if (g.vt) agVt(nd, now);
+      nd.style.width = fx(g.cw) + 'px'; nd.style.height = fx(g.rh) + 'px'; if (g.vt) agVt(nd, now, g.cw); else agFs($('.nm', nd), g.cw - 52);
     });
     pbxCap('p2');
     if (now) {
@@ -4127,12 +4078,12 @@
     pbxClear(); pbxI = (i + PBX.length) % PBX.length; pbxPick();
     if (!PB) return;
     var S = scOf(), K = from === 'k' && S.k, st = PB.querySelector('.pbx-stage');
-    PB._done = false; PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight; PB._e = pkKey(st);
+    PB._done = false; PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight;
     if (RM) { S.build(); S.end(); PB._done = true; return; }
     if (from != null) { S.build(!!K); scStep(K || S.steps, 0); return; }
     if (hold) { S.build(false); pbxLater(function () { scStep(S.steps, 0); }, hold); return; }
     PB.classList.add('swap');
-    pbxLater(function () { PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight; PB._e = pkKey(st); S.build(); scStep(S.steps, 0); }, 450);
+    pbxLater(function () { PB.classList.remove('swap'); PB._w = st.offsetWidth; PB._h = st.offsetHeight; S.build(); scStep(S.steps, 0); }, 450);
   }
   /* экран id: ушли со сцены — её таймеры стоят; пришли — та же функция (from — как в pbxPlay) */
   function runScene(id, from, hold) {
@@ -4141,15 +4092,7 @@
     pbxClear(); if (PB) PB.classList.remove('swap');
     PB = el; if (PB) pbxPlay(pbxI, from, hold);
   }
-  $$('.pbx-pick').forEach(function (el) {
-    el.addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b && +b.getAttribute('data-i') !== pbxI) pbxPlay(+b.getAttribute('data-i')); });
-    /* вкладки — группа переключателей: стрелки выбирают соседнюю; пробел и Enter на кнопках не листают слайды */
-    el.addEventListener('keydown', function (e) {
-      var dk = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (dk) { e.preventDefault(); e.stopPropagation(); pbxPlay(pbxI + dk); var b = $$('button', el)[pbxI]; if (b) b.focus(); }
-      else if ((e.key === ' ' || e.key === 'Enter') && e.target.tagName === 'BUTTON') e.stopPropagation();
-    });
-  });
+  $$('.pbx-pick').forEach(function (el) { pkInit(el, function (i) { if (i !== pbxI) pbxPlay(i); }); });
 
   /* ---------- язык ---------- */
   function setLang(lang, init) {
@@ -4352,7 +4295,7 @@
       s.classList.toggle('gone-up', !on && k < idx);
       if (on) s.removeAttribute('inert'); else s.setAttribute('inert', '');
     });
-    state.i = idx;
+    state.i = idx; mqLoad(idx);
     bubCls(idx, kind, instant);
     ctlSync();
     if (ORDER[idx] === 'faq' && CTAV) pinFaq();
@@ -4375,7 +4318,7 @@
     runScene(id, kp ? (idx > prev ? 'k' : '') : undefined, at);
     if (fx) fxAim(id);
     if ($('#seal')) stampSeal(id === 'hero', fx);
-    askClose();
+    askClose(); pkShut();
     var stg = $('#stage'); if (stg) { stg.scrollTop = 0; stg.scrollLeft = 0; } if (window.scrollY) window.scrollTo(0, 0);
     /* телефон: лента тарифов всегда открывается с начала — с рекомендованного (порядок карточек меняет CSS, браузер может «запомнить» другую) */
     if (id === 'pricing') { var tw = $('#pkgs'); if (tw) tw.scrollLeft = 0; }
@@ -4497,7 +4440,7 @@
         $$('.dpx-sy, .ctx-m', sc).forEach(function (y) { if (to || y.classList.contains('on')) box(y, y.classList.contains('h') ? [255, 138, 51, 1] : [160, 113, 255, 1], 1.5, [15, 15, 20, 0.96]); });
       }
     } else if (id === 'cases') $$('.mc', S).filter(fxSeen).forEach(function (c) { box(c, [255, 255, 255, 0.16], 1.2, [15, 15, 18, 0.98], true); });
-    else if (id === 'pricing') $$('.pb-r > li', S).forEach(function (l) { box(l, [255, 255, 255, to ? 0.06 : 0.16], 1.2, l.classList.contains('pb-1') ? [23, 22, 29, 1] : [13, 13, 18, 0.98]); });
+    else if (id === 'pricing') $$('.pb-card, .pb-sw', S).forEach(function (l, i) { box(l, [255, 255, 255, to ? 0.11 : 0.18], 1.2, i ? [18, 18, 23, 1] : [10, 10, 14, 0.98]); });
     else if (id === 'faq') $$('.qa details', S).forEach(function (d) { var r = rr(d); if (r.top < H) ln(r.left, r.top, r.left + r.width, r.top, [255, 255, 255, 0.16], 1.2); });
     else {
       /* экран с лицом: первый — кольца печати «$100+» (их нет — рамка лица), последний — рамка вокруг растущего лица */
@@ -4513,7 +4456,7 @@
   function fxSeen(c) { var r = rr(c), m = rr(c.closest('.mq-row')), W = SW(); return CV().m ? Math.min(r.left + r.width, W) - Math.max(r.left, 0) > r.width * 0.5 : r.left > m.left + 6 && r.left < W - r.width * 0.25; }
   /* значки рисунка: где стоят, какого размера и цвета */
   function fxIco(id) {
-    var S = $('#' + id), v = CV(), L = $$({ hero: '.none', maturity: '.rl', cases: '.mc > i', pricing: '.pb-i li > i', faq: 'summary > i', start: '.soc i' }[id] || '.pbx-pick button > i', S), out = [];
+    var S = $('#' + id), v = CV(), L = $$({ hero: '.none', maturity: '.rl', cases: '.mc > i', pricing: '.pb-i:not(.off) li > i', faq: 'summary > i', start: '.soc i' }[id] || '.pbx-pick .pk-b > i:first-child, .pbx-nd.on > i, .dpx-sy.on > i', S), out = [];
     L.forEach(function (e) {
       var s, r, m, t; if (id === 'cases' && !fxSeen(e.parentNode)) return;
       if (id === 'maturity') { t = $('.ri', e); s = getComputedStyle(t); m = e.getScreenCTM(); try { r = e.getExtentOfChar(0); } catch (x) { return; } out.push({ x: ((r.x + r.width / 2) * m.a + m.e - v.x) / v.k, y: ((r.y + r.height / 2) * m.d + m.f - v.y) / v.k, s: parseFloat(s.fontSize) * m.a / v.k, h: t.textContent, c: fxCol(s.fill), n: s.fontWeight, y0: 0, z: s.fontFamily }); return; }
@@ -4622,7 +4565,7 @@
   /* детали сели: рисунок проступает, его строки — друг за другом, то, что ждало (радар), начинается */
   function fxLand() {
     var s = fxS; if (!s || s.land) return; s.land = true; if (s.vb) s.vb.classList.add('fx-a'); s.q.forEach(function (fn) { fn(); });
-    if (s.vb && s.vb.animate) $$({ pricing: '.pb-p, .pb-t, .emp, .pb-tk', faq: 'summary > span', maturity: '.rl' }[s.id] || '.none', s.vb).forEach(function (e, i) {
+    if (s.vb && s.vb.animate) $$({ pricing: '.pb-sw span, .pb-p, .pb-i:not(.off) li > span, .pb-tk', faq: 'summary > span', maturity: '.rl' }[s.id] || '.none', s.vb).forEach(function (e, i) {
       e.animate(s.id === 'maturity' ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 360, delay: i * 38, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'backwards' }); });
   }
   function fxStop() {
@@ -4940,7 +4883,8 @@
     });
     return out;
   })();
-  function curN() { return state.emp; }
+  /* сколько сотрудников выбрано в ценах; 0 — выбран бесплатный первый процесс (FR-SITE370) */
+  function curN() { return state.paid ? state.emp : 0; }
   function entryUrl(pkg, n) { return PRODUCT + '?pkg=' + pkg + (n ? '&emp=' + Math.min(n, MAXN) : '') + '&lang=' + state.lang + REF; }
   function diagUrl() { return DIAG + (state.lang === 'ru' ? '?lang=ru' : ''); }
   function partnersUrl() { return PARTNERS + (state.lang === 'ru' ? '?lang=ru' : ''); }
@@ -4949,28 +4893,65 @@
   function leadSource() { var n = curN() >= MAXN ? (MAXN - 1) + '+' : curN(); return state.lang === 'ru' ? 'Цены: ' + n + ' сотрудников, анализ и план' : 'Pricing: ' + n + ' employees, analysis and plan'; }
   var calcLang = null;
   function renderCalc() {
-    var seg = $('#emp-s'), n = curN(), L = state.lang;
+    var pk = $('#emp-s'), n = curN(), L = state.lang;
     /* кнопка шапки, «Начать ИИ-трансформацию», кнопки окон «Узнать больше» ([data-entry]) и кнопки лендинга ИИ-стратегии ([data-ask]) — во вход стратегии
        (FR-SITE306; владелец 13.12: «в стратегию пока веди») с бесплатным первым процессом (FR-SITE330): кто ещё не видел цен, не
        упирается в оплату. Промокод и партнёр доезжают (FR-SITE141) */
     $$('[data-entry], [data-ask="strategy"], [data-ask="map"], #pth [data-step="strategy"]').forEach(function (a) { a.setAttribute('href', entryUrl('interview')); });
     $$('#pth [data-step="transformation"]').forEach(function (a) { a.setAttribute('href', entryUrl('transformation', n)); });
     $$('#pth [data-step="diag"]').forEach(function (a) { a.setAttribute('href', diagUrl()); });
-    if (!seg) return;
-    var P = TXT[L], quiet = calcLang !== L;
+    if (!pk) return;
+    var P = TXT[L], quiet = calcLang !== L, S = n ? pbPrice(n) : 0, go = $('#pb-go'), gs = $('[data-i18n]', go);
     calcLang = L;
-    $$('input', seg).forEach(function (r, i) { var lb = r.nextElementSibling.textContent; r.checked = +r.value === n; r.setAttribute('aria-label', lb); if (r.checked) { seg.style.setProperty('--i', i); $('#emp-v').textContent = lb; } });
-    /* крупно: разряды — узким промежутком */
-    function big(d) { return thin(money(d, L).slice(1)); }
-    /* рамка цен: разовая часть по размеру компании (FR-SITE347); больше 250 — «По договору» и «Связаться» (заявка) */
-    var S = pbPrice(n);
-    $('#pb-row').classList.toggle('req', !S);
-    roll($('#pb-num'), S ? big(S) : P.req, quiet);
-    var go = $('#pb-go'), gs = $('[data-i18n]', go); gs.innerHTML = S ? t(gs.getAttribute('data-i18n')) : P.contact; prPlace();
-    go.setAttribute('href', S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource()));
-    if (S) go.removeAttribute('aria-haspopup'); else go.setAttribute('aria-haspopup', 'dialog');
+    /* список размеров — вместе с ценами; на самой кнопке — то, что выбрано */
+    pkFill(pk, PB_TIERS.concat([[MAXN]]).map(function (r) { return [r[0], '<span>' + empSize(r[0]) + '</span><b>' + (r[1] ? money(r[1], L) : P.req) + '</b>']; }), n);
+    $('#emp-v').textContent = state.emp ? empSize(state.emp) + (state.emp > 1 ? P.staff : '') : t('pb.ask');
+    $('#pb-sw').classList.toggle('on', !!n); $('#pb-free').setAttribute('aria-pressed', String(!n));
+    /* крупно: разряды — узким промежутком; больше 250 — «По договору» и «Связаться» (заявка) */
+    $('#pb-row').classList.toggle('usd', !!S);
+    roll($('#pb-num'), S ? thin(money(S, L).slice(1)) : n ? P.req : t('pb.free'), quiet);
+    roll($('#pb-per'), n ? P.per : t('pb.d1'), quiet);
+    $('#pb-i0').classList.toggle('off', !!n); $('#pb-i1').classList.toggle('off', !n);
+    gs.innerHTML = !n ? t('pb.go') : S ? t('s10.cta') : P.contact; prPlace();
+    go.setAttribute('href', !n ? entryUrl('interview') : S ? entryUrl('strategy', n) : 'mailto:admin@andre.technology?subject=' + encodeURIComponent(leadSource()));
+    if (n && !S) go.setAttribute('aria-haspopup', 'dialog'); else go.removeAttribute('aria-haspopup');
     fitPricing();
   }
+  /* ступень цены словами: «Соло», «11–50», «250+» */
+  function empSize(n) {
+    if (n >= MAXN) return (MAXN - 1) + '+';
+    for (var i = 0; i < PB_TIERS.length; i++) if (n <= PB_TIERS[i][0]) return i ? PB_TIERS[i - 1][0] + 1 + '–' + PB_TIERS[i][0] : TXT[state.lang].solo;
+  }
+  /* ---------- выбор одной кнопкой (.pk, FR-SITE370, FR-SITE371) ---------- */
+  /* нажатие открывает список; выбор, Esc, нажатие мимо и смена экрана — закрывают. Пока он открыт, стрелки ходят по нему, а не листают
+     экраны. Выбрали мышью или пальцем — фокус с кнопки снимаем: ↑/↓ снова листают экраны (FR-SITE329) */
+  var pkO = null;
+  function pkShut(foc) {
+    var p = pkO, b; if (!p) return; pkO = null; b = $('.pk-b', p); $('.pk-m', p).hidden = true; b.setAttribute('aria-expanded', 'false');
+    if (foc) b.focus({ preventScroll: true }); else if (p.contains(document.activeElement)) document.activeElement.blur();
+  }
+  function pkOpen(p, foc) { pkShut(); pkO = p; $('.pk-m', p).hidden = false; $('.pk-b', p).setAttribute('aria-expanded', 'true'); if (foc) pkGo(0); }
+  function pkGo(d, to) {
+    var L = $$('[data-v]', pkO), k = L.indexOf(document.activeElement), c = L.indexOf($('[aria-checked="true"]', pkO));
+    k = to != null ? to : k < 0 ? Math.max(0, c) : k + d; L[clamp(k, 0, L.length - 1)].focus({ preventScroll: true });
+  }
+  /* строки списка: [значение, разметка] */
+  function pkFill(p, rows, cur) {
+    $('.pk-m', p).innerHTML = rows.map(function (r) { return '<button type="button" role="menuitemradio" tabindex="-1" data-v="' + r[0] + '" aria-checked="' + (r[0] === cur) + '">' + r[1] + '</button>'; }).join('');
+  }
+  /* pick(значение) — выбрали; first() — нажали на кнопку: вернула true — список не нужен */
+  function pkInit(p, pick, first) {
+    var b = $('.pk-b', p), m = $('.pk-m', p); b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', 'false'); m.setAttribute('role', 'menu');
+    b.addEventListener('click', function (e) { if (pkO === p) { pkShut(!e.detail); return; } if (!(first && first())) pkOpen(p, !e.detail); else if (e.detail) b.blur(); });
+    m.addEventListener('click', function (e) { var o = e.target.closest('[data-v]'); if (!o) return; pkShut(!e.detail); pick(+o.getAttribute('data-v')); });
+    p.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); else if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); pkOpen(p, true); } });
+  }
+  document.addEventListener('pointerdown', function (e) { if (pkO && !pkO.contains(e.target)) pkShut(); }, true);
+  document.addEventListener('keydown', function (e) {
+    if (!pkO) return; var c = +pkO.getAttribute('data-cols') || 1, d = { ArrowDown: c, ArrowUp: -c, ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (d || e.key === 'Home' || e.key === 'End' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (d) pkGo(d); else if (e.key === 'Escape') pkShut(true); else pkGo(0, e.key === 'Home' ? 0 : 99); }
+    else if (e.key === 'Tab') pkShut();
+  }, true);
   /* длинная цена не переносится и не распирает карточку: цифры ужимаются по ширине карточки, высота строки цены прежняя (--nf, NFR-SITE103) */
   function shrink(box, el, min) {
     el.style.fontSize = '';
@@ -4986,7 +4967,7 @@
   /* слайд цен не листается внутри (FR-SITE95): если содержимое выше рамки — оно ужимается целиком */
   /* строки «в одну строку»: не влезают — шрифт уменьшается ровно настолько, чтобы влезли (не меньше 9 px) */
   function fitOne() {
-    /* карточки ленты кейсов: задача — ровно в две строки; не влезает — шрифт карточки чуть меньше */
+    /* карточки ленты кейсов: задача — до трёх строк; не влезает — шрифт карточки чуть меньше */
     $$('.mc > span').forEach(function (el) {
       el.style.fontSize = ''; var fs = parseFloat(getComputedStyle(el).fontSize), g = 0;
       while (el.scrollHeight > el.clientHeight + 1 && fs > 10.5 && g++ < 8) { fs -= 0.5; el.style.fontSize = fs + 'px'; }
@@ -5079,12 +5060,11 @@
   var prRaf = 0;
   if (window.ResizeObserver && $('#pricing .pb-card')) new ResizeObserver(function () { cancelAnimationFrame(prRaf); prRaf = requestAnimationFrame(fitPricing); }).observe($('#pricing .pb-card'));
   if ($('#emp-s')) {
-    /* размер компании (FR-SITE329): выбрали мышью или пальцем — фокус с переключателя снимаем, иначе ↑/↓ меняли бы размер, а не
-       листали экраны; с клавиатуры фокус остаётся */
-    $('#emp-s').addEventListener('change', function (e) {
-      state.emp = +e.target.value; renderCalc();
-      try { if (!e.target.matches(':focus-visible')) e.target.blur(); } catch (x) {}
-    });
+    /* цены (FR-SITE370): слева — бесплатный первый процесс, справа — размер компании. Размер уже выбирали — первое нажатие
+       возвращает к нему, следующее открывает список */
+    $('#pb-free').addEventListener('click', function (e) { state.paid = false; renderCalc(); if (e.detail) this.blur(); });
+    $('#pb-free').addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
+    pkInit($('#emp-s'), function (n) { state.emp = n; state.paid = true; renderCalc(); }, function () { if (state.paid || !state.emp) return false; state.paid = true; renderCalc(); return true; });
     /* до 250 — обычный переход в продукт по кнопке цен; больше — заявка */
     $('#pricing').addEventListener('click', function (e) { if (!e.target.closest('[data-pick]')) return;
       if (curN() < MAXN) return;

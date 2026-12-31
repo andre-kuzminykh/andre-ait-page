@@ -303,7 +303,8 @@ def whole(t):
 
 def marquee(data, en):
     """Ленты задач на слайде «Кейсы» (FR-SITE169, FR-SITE286): две бегущие строки, 13 и 12 карточек — заголовок сценария
-    («Как … на N»; до 58 знаков по-русски и 60 по-английски, не влезает — шрифт карточки чуть меньше, fitOne), значок функции.
+    («Как … на N»; до 58 знаков по-русски и 60 по-английски, не влезает — шрифт карточки чуть меньше, fitOne) на его снимке, как
+    карточка кейса в поиске (FR-SITE374); снимок — data-src: его грузит mqLoad, когда до «Кейсов» два экрана.
     Пять кругов по пяти сегментам: в каждом круге — от соло до крупного, функции не повторяются, пока есть неиспользованные.
     На ленте — задачи, понятные любому владельцу: продажи, сервис, маркетинг, работа, деньги, люди, склад, логистика, управление;
     узкие (право, качество, IT — «публикации на Федресурсе», «молоко с антибиотиками») находятся поиском."""
@@ -328,8 +329,9 @@ def marquee(data, en):
             k = picks.index(s) + 1
             # ссылка — на страницу кейса (FR-SITE287): поисковик идёт по ней с главной; нажатие на главной открывает кейс в оверлее
             cards.append('          <a class="mc" href="/cases/ru/%s/" data-href-ru="/cases/ru/%s/" data-href-en="/cases/%s/" data-case="%s">'
-                         '<i class="fa-solid %s" aria-hidden="true"></i><span data-i18n="mq.%d">%s</span></a>'
-                         % (s['id'], s['id'], s['id'], s['id'], FUNC_ICON[s['func']], k, whole(html.escape(s['title'], quote=False))))
+                         '<img data-src="/assets/cases/thumb/%s.jpg" alt="" width="640" height="360" decoding="async">'
+                         '<span data-i18n="mq.%d">%s</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>'
+                         % (s['id'], s['id'], s['id'], s['id'], s['id'], k, whole(html.escape(s['title'], quote=False))))
             mq_en.append("'mq.%d': %s" % (k, json.dumps(whole(tr[s['id']]['title']), ensure_ascii=False)))
         rows.append('        <div class="mq-row%s"><div class="mq-track">\n%s\n        </div></div>' % (' rev' if r else '', '\n'.join(cards)))
     return '\n' + '\n'.join(rows) + '\n', '\n  var MQ_EN = { ' + ', '.join(mq_en) + ' };\n  '
