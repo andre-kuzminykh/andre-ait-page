@@ -2754,8 +2754,11 @@ def test_path_card_labels_fit_narrow_phones():
             assert len(w) <= width, ("слово шире карточки на узком телефоне", text)
             cur = w if not cur else (cur + " " + w if len(cur) + 1 + len(w) <= width else (out.append(cur) or w))
         return out + [cur]
+    # имя ИИ-сотрудника в круге: слово через дефис целиком («ИИ-» / «маркетолог» — так было на телефоне до 31.12), кегль — по длинному слову
+    assert "calc(var(--tw) * 0.104), calc((var(--tw) - 17px) / (var(--k) * 0.6)))" in html and "replace(/\\S+-\\S+/g, '<span class=\"nw\">$&</span>') + '</span><span class=\"pc\">'" in html
     for d in _pbx():
         for lang in ("ru", "en"):
+            assert max(len(w) for w in d[lang]["b"].split()) <= 15, ("на круге в 100 px кегль имени стал бы ниже 9 px", d["k"], lang, d[lang]["b"])
             for label in [a[1] for a in d[lang]["a"]] + [t[0] for t in d[lang]["t"]]:
                 assert len(lines(label)) <= 2, ("подпись карточки — в две строки", d["k"], lang, label)
     rus = {d["k"]: d["ru"] for d in _pbx()}

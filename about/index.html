@@ -1241,7 +1241,8 @@
     -webkit-mask-composite: source-over; mask: radial-gradient(farthest-side, transparent calc(100% - var(--rw) - 0.6px), #000 calc(100% - var(--rw))); mask-composite: add; }
   .pbx-ag.on { opacity: 1; transform: none; }
   .pbx-ag > i { font-size: 27px; color: #b08cff; transition: color 0.5s ease 0.3s; }
-  .pbx-ag .nm { max-width: 88%; font: 700 clamp(8px, calc(var(--tw) * 0.095), 14px)/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  /* имя: слово через дефис целиком на строке («ИИ-маркетолог» рвалось на «ИИ-»), кегль — по самому длинному слову (--k, знаков) */
+  .pbx-ag .nm { max-width: 100%; font: 700 min(14px, calc(var(--tw) * 0.104), calc((var(--tw) - 17px) / (var(--k) * 0.6)))/1.25 var(--fd); color: #fff; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .pbx-ag .pc { font: 600 12.5px/1 var(--fm); letter-spacing: 0.04em; color: var(--tx3); font-variant-numeric: tabular-nums; transition: color 0.3s ease, opacity 0.3s ease; }
   .pbx-ag.ok .pc { color: #fff; }
   /* собран — робот и подпись белеют (владелец 04.12, ночь: «он должен быть, по сути, фиолетово-оранжевым там заполняться, потому что он
@@ -3171,8 +3172,8 @@
   /* ИИ-сотрудник: робот, имя, под ним — проценты сборки или версия; место — общее у трёх сцен (agGeo, FR-SITE227), --ho — сторона
      человека на кольце */
   function agHTML(L, cls, pc, g) {
-    return '<div class="pbx-ag ' + cls + '" style="--ho:' + agHo(L, g) + 'deg;left:' + fx(g.ax) + 'px;top:' + fx(g.ay) + 'px"><i class="fa-solid fa-robot"></i><span class="nm">' +
-      pbxEsc(L.b) + '</span><span class="pc">' + pc + '</span></div>';
+    return '<div class="pbx-ag ' + cls + '" style="--ho:' + agHo(L, g) + 'deg;left:' + fx(g.ax) + 'px;top:' + fx(g.ay) + 'px"><i class="fa-solid fa-robot"></i><span class="nm" style="--k:' +
+      Math.max.apply(0, L.b.split(' ').map(function (w) { return w.length; })) + '">' + pbxEsc(L.b).replace(/\S+-\S+/g, '<span class="nw">$&</span>') + '</span><span class="pc">' + pc + '</span></div>';
   }
   /* Рождение ИИ-сотрудника (FR-SITE202, ред. FR-SITE227, FR-SITE240, FR-SITE247; владелец 04.12, ночь: «они разлетаются как бы и
      рождают агента. Они как бы должны наполнять 100%… от них это идет как энергия… А агент наполняется фиолетово-оранжевым»; 06.12:
