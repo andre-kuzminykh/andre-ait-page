@@ -74,7 +74,7 @@ def test_one_window_with_a_page_for_each_block():
         "maturity": ('https://maturity.andre.technology/?lang=ru" data-href-en="https://maturity.andre.technology/"', "Пройти диагностику"),
         "mapping": ('?pkg=interview&amp;lang=ru" data-entry="interview"', "Разобрать первый процесс"),
         "playbook": ('?pkg=interview&amp;lang=ru" data-entry="interview"', "Получить плейбук"),
-        # ред. 31.12 (FR-SITE372; владелец: «мы не продаем нейроний… изначально не раскрываем»): было «Открыть Нейроний»
+        # ред. 31.12 (FR-SITE372): было «Открыть Нейроний»
         "deploy": ('?pkg=interview&amp;lang=ru" data-entry="interview"', "Начать ИИ-трансформацию")}
     nxt = {"maturity": ["mapping"], "mapping": ["playbook"], "playbook": ["deploy"], "deploy": [], "hero": PAGES[1:]}
     thing = {"hero": "path", "maturity": "dial", "mapping": "xray", "playbook": "book", "deploy": "notes"}
@@ -105,8 +105,7 @@ def test_one_window_with_a_page_for_each_block():
 
 def test_window_texts_have_english_and_follow_the_owner():
     """Каждый текст окна — на двух языках, лишних ключей нет. Слова владельца: «Готовые к работе ИИ-сотрудники», платформа не названа
-    (31.12: «мы не продаем нейроний… изначально не раскрываем», FR-SITE372); на
-    блоке диагностики нет «бесплатно» («free убери с того блока»); чужих платформ, своего ключа модели («own model убери вообще»),
+    (31.12, FR-SITE372); на блоке диагностики нет «бесплатно» («free убери с того блока»); чужих платформ, своего ключа модели («own model убери вообще»),
     WhatsApp, 152-ФЗ и выдуманных результатов нет; первый процесс и диагностика — бесплатно."""
     w = re.sub(r"<!--.*?-->", " ", _win(), flags=re.S)
     keys = set(re.findall(r'data-i18n="(lm\.[\w.]+)"', w))

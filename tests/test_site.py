@@ -125,7 +125,7 @@ def test_start_buttons_lead_into_the_strategy():
     entry = 'href="https://strategy.andre.technology/?pkg=interview&amp;lang=ru" data-entry="interview"'
     tags = [m.group(0) for m in re.finditer(r'<a\s[^>]*data-entry="[a-z]+"[^>]*>', html)]
     # ред. 26.12 (FR-SITE338): шапка, первый экран, FAQ (два места кнопки), финал — и окна первого экрана, «Систематизации», «Плейбука»
-    # и, с 31.12 (FR-SITE372: Нейроний не раскрываем), «Внедрения»
+    # и, с 31.12 (FR-SITE372), «Внедрения»
     assert len(tags) == 9 and all(entry in t for t in tags), tags
     hdr = html[html.index('<header class="hdr">'):html.index('</header>')]
     assert 'class="btn cta" ' + entry in hdr
@@ -885,7 +885,7 @@ def test_seat_price_formula():
         prev = os_price(n)
     # 02.12 (вечер): ИИ ОС — допом на карточке цен: своя цена в месяц (больше 100 — по запросу), консультанты — от $59 за воркфлоу
     # владелец 02.12 (ночь): «цена одна в ценах» — у Нейрония цены нет, только ссылка (с 04.12, вечер — в строке «Внедрение», FR-SITE198)
-    # ред. 31.12 (FR-SITE372; владелец: «мы не продаем нейроний — это отдельно… изначально не раскрываем»): в ценах нет ни ссылки, ни имени
+    # ред. 31.12 (FR-SITE372): в ценах нет ни ссылки на платформу, ни её имени
     assert "ad-os" not in _html() and "osP:" not in js and "neuronium" not in _pricing().lower() and "нейрони" not in _pricing().lower()
     assert not re.search(r"\bown:", js) and "$19/мес со своим ключом" not in js and "own AI key" not in js, "владелец 02.12: «or $19/mo with your own AI key — убери»"
     low = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", _html(), flags=re.S).lower()
@@ -944,11 +944,12 @@ def test_ai_os_tiers():
 
 
 def test_neuronium_is_not_revealed():
-    """FR-SITE372 (заменяет месячную часть FR-SITE343 и FR-SITE347). Владелец 31.12: «мы не продаем нейроний - это отдельно мы будем вести туда,
-    изначально не раскрываем». На главной и на лендинге ИИ-стратегии платформы нет вовсе — ни имени, ни ссылки, ни её цены в месяц: ни в
-    ценах, ни в FAQ, ни в окнах, ни в сценах, ни на английском. Про деньги честно: в ответе о цене — одна строка, что платформа для
-    ИИ-сотрудников оплачивается отдельно, и нигде не обещано «без подписки»."""
+    """FR-SITE372 (заменяет месячную часть FR-SITE343 и FR-SITE347). Владелец 31.12: «мы не продаем нейроний - это отдельно». На главной и на
+    лендинге ИИ-стратегии платформы нет вовсе — ни имени, ни ссылки, ни её цены в месяц: ни в ценах, ни в FAQ, ни в окнах, ни в сценах, ни
+    на английском. Про деньги честно: в ответе о цене — одна строка, что платформа для ИИ-сотрудников оплачивается отдельно, и нигде не
+    обещано «без подписки». Исходник страницы открыт любому: и в комментариях о продаже платформы — ни слова."""
     for rel in ("index.html", "ai-strategy/index.html", "ai-strategy/ru/index.html"):
+        assert not re.search(r"не прода[её]м нейрони|не раскрыва", _read(rel), re.I), (rel, "слова владельца о платформе — в исходнике страницы")
         page = re.sub(r"<!--.*?-->|/\*.*?\*/", " ", _read(rel), flags=re.S)
         for gone in ("neuronium", "нейрони", "/мес", "в месяц", "a month", "per month", "/mo<", "подписк", "subscription", "NR_PACKS", "NR_TEAM", "lmPrice"):
             assert gone.lower() not in page.lower(), (rel, gone)
@@ -3652,8 +3653,8 @@ def test_adaptive_canvas_bubble_face_and_language_list():
 
 def test_no_ai_os_block():
     """FR-SITE179 (снято), FR-SITE150 ред. 02.12 ночь. Владелец 02.12 (ночь): «убери ИИ ОС и блок тоже, оставим плейбук … потом уже
-    кейсы»: слайда ИИ ОС (мозг, Company Brain) нет, пункта меню нет, вопроса «сначала…?» перед ним нет. Ред. 31.12 (FR-SITE372;
-    владелец: «мы не продаем нейроний - это отдельно мы будем вести туда, изначально не раскрываем»): ссылок на Нейроний нет вовсе."""
+    кейсы»: слайда ИИ ОС (мозг, Company Brain) нет, пункта меню нет, вопроса «сначала…?» перед ним нет. Ред. 31.12 (FR-SITE372):
+    ссылок на Нейроний нет вовсе."""
     html = _html()
     for gone in ('id="neuronium"', 'nav.neuronium', 'id="osv"', 'var BRV', 'BR3D', "'os.n", "'s5.", 'data-ask="platform"', "platform: ['",
                  'runBrain', 'buildBrain'):
@@ -3663,7 +3664,7 @@ def test_no_ai_os_block():
     for gone in ("Company Brain", "ИИ-мозг", "ИИ ОС", "AI OS"):
         assert gone not in low, gone
     # подробно — test_neuronium_is_not_revealed; здесь — ни одной ссылки и в окнах
-    assert "neuronium.ai" not in low and "ейрони" not in low, "Нейроний не раскрываем (FR-SITE372)"
+    assert "neuronium.ai" not in low and "ейрони" not in low, "платформа на сайте не названа (FR-SITE372)"
 
 
 def test_neuronium_link_opens_a_real_page():
